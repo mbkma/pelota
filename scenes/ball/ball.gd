@@ -113,6 +113,8 @@ var spin: Vector3 = Vector3.ZERO
 var bounces_since_stroke: int = 0
 ## Where the ball last touched the ground
 var last_bounce_position: Vector3 = Vector3.ZERO
+## Seconds the AI reacts late to the last stroke (a disguised drop shot)
+var reaction_delay: float = 0.0
 var _rolling: bool = false
 ## How the ball turns (rad/s, world axis), for its look only
 var _angular_velocity: Vector3 = Vector3.ZERO
@@ -153,8 +155,10 @@ func _physics_process(delta: float) -> void:
 			on_net_cord.emit()
 
 
-## Applies a stroke to the ball with given velocity and spin
-func apply_stroke(stroke_velocity: Vector3, spin_amount: Vector3) -> void:
+## Applies a stroke to the ball with given velocity and spin; the AI reacts `delay` seconds late
+## to it.
+func apply_stroke(stroke_velocity: Vector3, spin_amount: Vector3, delay: float) -> void:
+	reaction_delay = delay
 	spin = spin_amount.clamp(-Vector3.ONE, Vector3.ONE)
 	velocity = stroke_velocity
 	_rolling = false

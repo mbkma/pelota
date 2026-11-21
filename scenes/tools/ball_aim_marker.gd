@@ -1,5 +1,5 @@
-## Marker painted on the court for where a stroke is aimed. The disc shows the radius in which
-## the ball may land; the dot marks the aim point itself.
+## Marker painted on the court for where a stroke is aimed. The ellipse shows where the ball may
+## land, along and across its flight; the dot marks the aim point itself.
 class_name BallAimMarker
 extends Node3D
 
@@ -13,9 +13,14 @@ const DEFAULT_RADIUS: float = 0.3
 @onready var _area_material: StandardMaterial3D = _area.get_active_material(0)
 
 
-## Sets the landing uncertainty radius in meters.
-func set_radius(radius: float) -> void:
-	_area.scale = Vector3(radius, 1.0, radius)
+## Sets the landing area: radii (m) across (x) and along (y) the flight of a ball hit from `from`
+## to the marker.
+func set_spread(spread: Vector2, from: Vector3) -> void:
+	var along: Vector3 = global_position - from
+	var yaw: float = atan2(along.x, along.z) if along.length_squared() > 0.0001 else 0.0
+	_area.global_basis = (
+		Basis(Vector3.UP, yaw) * Basis.from_scale(Vector3(spread.x, 1.0, spread.y))
+	)
 
 
 ## Highlights the marker, e.g. for a perfectly timed stroke.

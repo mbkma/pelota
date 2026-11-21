@@ -16,7 +16,7 @@ enum Phase {
 const SERVE_DELAY: float = 2.0
 ## Seconds the AI needs to react to the opponent's shot before it moves to meet the ball (a pro
 ## returner's first step comes ~0.25-0.3 s after the serve is hit); a fast serve away from the
-## returner is an ace.
+## returner is an ace. A disguised drop shot adds to it (see Ball.reaction_delay).
 const REACTION_TIME: float = 0.28
 ## Angle (rad) within which a ball moving toward the player counts as incoming
 const INCOMING_ANGLE: float = PI / 6.0
@@ -110,7 +110,7 @@ func update(delta: float) -> void:
 	match _current_phase:
 		Phase.ANTICIPATION:
 			_incoming_time = _incoming_time + delta if _is_ball_incoming() else 0.0
-			if _incoming_time >= REACTION_TIME:
+			if _incoming_time >= REACTION_TIME + player.ball.reaction_delay:
 				_current_phase = Phase.LOCK_IN
 		Phase.LOCK_IN:
 			_lock_in()

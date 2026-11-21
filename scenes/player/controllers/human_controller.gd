@@ -7,6 +7,15 @@
 ## may land in and the more of the shot's attack pace it gets. Releasing within the perfect
 ## window before contact is a perfect shot, which stands out with the full pace, spin and
 ## precision; still holding at contact plays a weak ball the aimed way, less wide and shorter.
+## Risk: how far a shot may land off its aim depends on more than timing (see ShotRisk). Sending
+## the ball back the way it came, a little across the body, is safe; changing its direction
+## (a crosscourt ball down the line), hitting on the run and going for pace spread it more. A
+## tapped stroke button plays a safe rally ball higher over the net, a held one goes for pace. The
+## aim marker shows the landing area as an ellipse along the flight. Drop shots have tiny margins
+## that only touch widens; they get harder from deep in the court and off a fast ball.
+## Reflex: a player who meets the ball without pressing a stroke button still plays it, a weak
+## block the aimed way. Pressing a stroke button before the swing turns it into a proper shot.
+## A shot that misses names what went wrong (e.g. "WIDE" and "CHANGED DIRECTION").
 ## Pace: every shot has a rally speed (ATP averages: forehand ~115 km/h, backhand ~105 km/h)
 ## and an attack pace on top (winners up to ~165 km/h) that only comes through in full when
 ## the shot is perfectly timed, met in position and the player was set early with time to
@@ -45,8 +54,10 @@
 ## is mostly the incoming pace sent back, and only a ball above the net can be put away (see
 ## Player). The drop shot button plays a drop volley.
 ## Player stats shape all of it: shot side and volley skill set the stroke speed, spin skills
-## the spin, timing widens the perfect windows, and precision (shot control, return skill,
-## net game, serve accuracy, all reduced by pressure) shrinks the landing area.
+## the spin, timing widens the perfect windows, precision (shot control, return skill, net game,
+## serve accuracy, all reduced by pressure) shrinks the landing area and touch that of drop
+## shots. Their curves (see ShotRisk) make a top player's edge clearly felt.
+## A neutral aim goes deep crosscourt with room to the lines, the safest rally ball.
 class_name HumanController
 extends Controller
 
@@ -61,6 +72,9 @@ enum Mode {
 	SERVE_AIM,
 	## Serve button released: toss and swing; a press near contact times the serve.
 	SERVE_SWING,
+	## No stroke button pressed but the ball comes within reach: a reflex block, the direction
+	## still moves the player.
+	REFLEX,
 }
 
 enum ServeType {
@@ -69,23 +83,26 @@ enum ServeType {
 	KICK,
 }
 
+## What spreads a rally shot and how the player's skills weigh in (editable in the inspector).
+const SHOT_RISK: ShotRisk = preload("res://scenes/player/controllers/shot_risk.tres")
 ## Seconds a stroke button has to be held for the full attack pace.
 const FULL_CHARGE_TIME: float = 0.8
 ## How far ahead (m) the slide target along the baseline lies; sets the slide speed.
 const SERVE_SLIDE_LOOKAHEAD: float = 1.1
 ## Closest the server may stand to the center mark (m).
 const SERVE_CENTER_MARGIN: float = 0.3
-## Aim targets stay this far inside the lines (m).
-const AIM_LINE_MARGIN: float = 0.5
 ## Speed factor of the automatic adjustment toward the ball once a stroke button is pressed;
 ## the player has to get into position on their own to arrive in time and set.
 const SHOT_ADJUST_SPEED: float = 0.75
 ## A shot keeps its side (forehand or backhand) until the ball passes this far (m) on the other
 ## side of the player: switching sides starts the swing anew.
 const SIDE_SWITCH_MARGIN: float = 0.3
-## Depth range (m from the net) of drop shot targets.
-const DROP_SHOT_DEPTH_MIN: float = 1.5
-const DROP_SHOT_DEPTH_MAX: float = 4.0
+## Reflex: a ball the player can reach without a stroke button pressed is blocked back once the
+## contact is REFLEX_LEAD_TIME (s) away and the player will be within REFLEX_REACH (m) of where it
+## should stand to meet it. It lands within REFLEX_ERROR_RADIUS (m) of the late shot's target.
+const REFLEX_LEAD_TIME: float = 0.5
+const REFLEX_REACH: float = 0.6
+const REFLEX_ERROR_RADIUS: float = 1.6
 
 ## Releasing the stroke button at most this many seconds before contact is perfect timing
 ## (for a player with average timing at the standard contact; the timing stat scales it).
@@ -104,19 +121,6 @@ const TIMING_SPEED: Vector2 = Vector2(0.8, 0.92)
 const TIMING_ATTACK: Vector2 = Vector2(0.0, 0.5)
 const TIMING_SPIN: Vector2 = Vector2(0.85, 1.05)
 const TIMING_SPIN_PERFECT: float = 1.3
-## Shot quality (worse of timing and positioning) for the ratings shown above the player: a
-## perfect rating takes perfect timing and the ball met in the racket's sweet spot.
-const RATING_PERFECT: float = 1.0
-const RATING_GREAT: float = 0.7
-const RATING_GOOD: float = 0.4
-const RATING_COLOR_PERFECT := Palette.AMBER
-const RATING_COLOR_GREAT := Palette.TEAL_LIGHT
-const RATING_COLOR_GOOD := Palette.CREAM
-const RATING_COLOR_BAD := Palette.RED_LIGHT
-## Landing area radius (m) of a rally shot from the worst timing to just outside the perfect
-## window, and with perfect timing.
-const RALLY_ERROR_RADIUS: Vector2 = Vector2(2.5, 0.9)
-const RALLY_ERROR_RADIUS_PERFECT: float = 0.25
 ## Still holding the stroke button at contact: a weak ball still goes the aimed way, but less
 ## wide (LATE_SHOT_LATERAL_FACTOR of the aim's distance from the middle) and shorter, landing
 ## between LATE_SHOT_DEPTH.x (m from the net, for the shortest aim) and LATE_SHOT_DEPTH.y (the
@@ -194,11 +198,16 @@ var _pending_stroke: Stroke = null
 var _base_stroke_power: float = 0.0
 var _base_attack_power: float = 0.0
 var _base_stroke_spin: Vector3 = Vector3.ZERO
-## Precision in [0, 1] of the current rally shot (shot control, return and volley skill).
-var _shot_precision: float = 0.5
+## Skill in [0, 1] of the current rally shot: precision (shot control, return and volley skill),
+## touch for a drop shot.
+var _shot_skill: float = 0.5
+## Landing spread the current rally shot got (see ShotRisk); null for an untimed shot.
+var _spread: ShotRisk.Spread = null
 
 ## Random direction inside the unit circle, drawn once per shot or serve.
 var _error_direction: Vector2 = Vector2.ZERO
+## Share in [0, 1] of the spread's net error the current shot gets, drawn once per shot.
+var _net_error: float = 0.0
 ## Flight time (s) of the current shot if it ends up late, drawn once per shot.
 var _late_flight_time: float = 0.0
 ## Timing quality in [0, 1] once the stroke button was released (shot) or pressed (serve).
@@ -249,8 +258,12 @@ func update(delta: float) -> void:
 			var action: int = _just_pressed_action()
 			if action >= 0:
 				_begin_shot(action)
+			elif _reflex_step():
+				_begin_reflex()
 		Mode.SHOT:
 			_update_shot(delta)
+		Mode.REFLEX:
+			_update_reflex()
 		Mode.SERVE_READY:
 			var action: int = _just_pressed_action()
 			if action >= 0:
@@ -288,7 +301,7 @@ func on_lifecycle_phase_changed(current_phase: MatchLifecycleBus.Phase) -> void:
 
 func get_move_direction() -> Vector3:
 	match _mode:
-		Mode.FREE:
+		Mode.FREE, Mode.REFLEX:
 			return _to_world(_get_direction())
 		Mode.SHOT:
 			if _moves_freely():
@@ -304,7 +317,7 @@ func get_stroke() -> Stroke:
 
 
 func get_aim_marker_position() -> Variant:
-	if _mode == Mode.FREE:
+	if _mode == Mode.FREE or _mode == Mode.REFLEX:
 		return null
 	return _aiming_at
 
@@ -318,16 +331,17 @@ func get_ideal_range() -> PackedVector3Array:
 	return PackedVector3Array() if _has_ball_passed() else _ideal_range
 
 
-func get_aim_marker_radius() -> float:
+func get_aim_marker_spread() -> Vector2:
 	match _mode:
 		Mode.SHOT:
-			return _rally_error_radius(_displayed_shot_quality())
+			var spread: ShotRisk.Spread = _shot_spread(_displayed_shot_quality())
+			return Vector2(spread.lateral, spread.depth)
 		Mode.SERVE_READY, Mode.SERVE_AIM:
 			# Before the toss the marker shows the best the serve can get.
-			return _serve_error_radius(1.0)
+			return Vector2.ONE * _serve_error_radius(1.0)
 		Mode.SERVE_SWING:
-			return _serve_error_radius(_displayed_serve_quality())
-	return BallAimMarker.DEFAULT_RADIUS
+			return Vector2.ONE * _serve_error_radius(_displayed_serve_quality())
+	return Vector2.ONE * BallAimMarker.DEFAULT_RADIUS
 
 
 ## While the opponent's ball comes in the stroke button can start a shot (the timing is still
@@ -338,7 +352,8 @@ func get_stroke_indicator_quality() -> Variant:
 	if player.is_playing_out():
 		return null
 	match _mode:
-		Mode.FREE:
+		Mode.FREE, Mode.REFLEX:
+			# A reflex only comes for an incoming ball.
 			if _is_ball_incoming():
 				return 0.0
 			return null
@@ -368,6 +383,7 @@ func _just_pressed_action() -> int:
 
 func _draw_error_direction() -> void:
 	_error_direction = Vector2.from_angle(randf() * TAU) * sqrt(randf())
+	_net_error = randf()
 
 
 ## Rally
@@ -382,9 +398,54 @@ func _begin_shot(action: InputDevice.Action) -> void:
 	_timed = false
 	_is_volley_shot = false
 	_forehand_side = null
+	_spread = null
+	_shot_skill = player.stats.rally_precision01(
+		player.get_stamina_ratio(), player.is_returning_serve(), false
+	)
 	_draw_error_direction()
 	_late_flight_time = randf_range(LATE_SHOT_FLIGHT_TIME.x, LATE_SHOT_FLIGHT_TIME.y)
 	_aiming_at = _rally_aim_target()
+
+
+## Starts a reflex block (see Mode.REFLEX): a shot that is never timed.
+func _begin_reflex() -> void:
+	_begin_shot(InputDevice.Action.STRIKE)
+	_mode = Mode.REFLEX
+	_charging = false
+
+
+## Plays the reflex block for the ball within reach, or drops it once the player moved away from
+## the ball. A stroke button pressed before the swing turns it into a proper shot.
+func _update_reflex() -> void:
+	if player.get_current_state() == PlayerStateMachine.State.STROKING:
+		if player.queued_stroke:
+			_apply_shot_timing(player.queued_stroke)
+		return
+	var action: int = _just_pressed_action()
+	if action >= 0:
+		_begin_shot(action)
+		return
+	var step: TrajectoryStep = _reflex_step()
+	if not step:
+		player.cancel_stroke()
+		_enter_free_mode()
+		return
+	_aiming_at = _rally_aim_target()
+	_pending_stroke = _build_rally_stroke(step)
+
+
+## Where a ball the player can reach without a stroke button is met (see REFLEX_LEAD_TIME), null
+## if it cannot be reached in time or the point is over.
+func _reflex_step() -> TrajectoryStep:
+	if player.is_playing_out() or not _is_ball_incoming():
+		return null
+	var step: TrajectoryStep = _shot_contact_step()
+	if not step or step.time > REFLEX_LEAD_TIME:
+		return null
+	var travel := Vector3(player.velocity.x, 0.0, player.velocity.z) * step.time
+	var offset: Vector3 = ideal_position_for_step(step) - (player.global_position + travel)
+	offset.y = 0.0
+	return step if offset.length() <= REFLEX_REACH else null
 
 
 func _update_charge(delta: float) -> void:
@@ -494,9 +555,12 @@ func _shot_contact_step() -> TrajectoryStep:
 
 
 ## Timing quality in [0, 1] of releasing the stroke button `seconds_to_contact` before contact.
-## Taking the ball earlier narrows the perfect window, taking it later widens it.
+## Taking the ball earlier narrows the perfect window, taking it later widens it; a drop shot
+## narrows it too.
 func _shot_timing_quality(seconds_to_contact: float) -> float:
 	var window: float = PERFECT_TIMING_WINDOW
+	if _stroke_action == InputDevice.Action.DROP_SHOT:
+		window *= SHOT_RISK.drop_timing_window
 	if _pending_stroke:
 		window *= lerpf(
 			1.0, EARLY_CONTACT_TIMING_WINDOW, ContactWindow.early_share(_pending_stroke.earliness)
@@ -520,31 +584,66 @@ func _displayed_shot_quality() -> float:
 	return _shot_timing_quality(player.get_seconds_to_contact())
 
 
-func _rally_error_radius(quality: float) -> float:
-	var radius: float = _by_timing(quality, RALLY_ERROR_RADIUS, RALLY_ERROR_RADIUS_PERFECT)
-	return radius * lerpf(1.25, 0.75, _shot_precision)
+## Landing spread of the current rally shot timed `quality` (see ShotRisk): where it is met (the
+## player's position until the ball comes in), the incoming ball, the player's run and charge.
+func _shot_spread(quality: float) -> ShotRisk.Spread:
+	var shot := ShotRisk.Shot.new()
+	shot.forward = -player.global_basis.z
+	shot.right = player.global_basis.x
+	shot.contact = player.global_position
+	shot.is_drop = _stroke_action == InputDevice.Action.DROP_SHOT
+	if _pending_stroke:
+		shot.contact = _pending_stroke.step.point
+		shot.is_forehand = _pending_stroke.is_forehand()
+		shot.earliness = _pending_stroke.earliness
+	shot.target = _aiming_at
+	shot.player_velocity = player.velocity
+	if is_instance_valid(player.ball):
+		shot.incoming_velocity = player.ball.velocity
+		shot.incoming_topspin = player.ball.spin.y
+	shot.timing = quality
+	# A volley has no backswing to charge: it spreads like a rally ball.
+	shot.charge = 0.5 if _is_volley_shot else _charge01()
+	shot.skill = _shot_skill
+	return SHOT_RISK.spread(shot)
 
 
-## Points a rally stroke at the current aim with its landing error, speed and attack pace by
-## timing. Still holding the button at contact plays a weak, shorter ball the aimed way.
+## Points a rally stroke at the current aim with its landing error, net clearance, speed and
+## attack pace by timing. Still holding the button at contact (or a reflex block) plays a weak,
+## shorter ball the aimed way.
 func _apply_shot_timing(stroke: Stroke) -> void:
 	var quality: float = _effective_shot_quality()
 	stroke.stroke_spin = _base_stroke_spin * _by_timing(quality, TIMING_SPIN, TIMING_SPIN_PERFECT)
 	if not _timed:
+		_spread = null
 		var late_target: Vector3 = _late_shot_target()
-		var late_error: Vector2 = _error_direction * LATE_SHOT_ERROR_RADIUS
+		var late_radius: float = (
+			REFLEX_ERROR_RADIUS if _mode == Mode.REFLEX else LATE_SHOT_ERROR_RADIUS
+		)
+		var late_error: Vector2 = _error_direction * late_radius
 		stroke.intended_stroke_target = late_target
 		stroke.stroke_target = late_target + Vector3(late_error.x, 0.0, late_error.y)
 		var distance: float = absf(stroke.stroke_target.z - stroke.step.point.z)
 		stroke.stroke_power = minf(_base_stroke_power, distance / _late_flight_time)
 		stroke.attack_power = 0.0
+		stroke.net_clearance = Player.STROKE_NET_CLEARANCE
+		stroke.disguise_time = 0.0
 		return
 
-	var error: Vector2 = _error_direction * _rally_error_radius(quality)
+	_spread = _shot_spread(quality)
+	var error: Vector2 = _error_direction * Vector2(_spread.lateral, _spread.depth)
+	var across: Vector3 = Vector3.UP.cross(_spread.along)
 	stroke.intended_stroke_target = _aiming_at
-	stroke.stroke_target = _aiming_at + Vector3(error.x, 0.0, error.y)
+	stroke.stroke_target = _aiming_at + across * error.x + _spread.along * error.y
 	stroke.stroke_power = _base_stroke_power * _by_timing(quality, TIMING_SPEED, 1.0)
 	stroke.attack_power = _base_attack_power * _by_timing(quality, TIMING_ATTACK, 1.0)
+	var safe_clearance: float = 0.0
+	if not stroke.is_volley() and not stroke.is_drop():
+		safe_clearance = SHOT_RISK.extra_net_clearance(_charge01())
+	stroke.net_clearance = Player.STROKE_NET_CLEARANCE + safe_clearance - _spread.net * _net_error
+	stroke.disguise_time = 0.0
+	if stroke.is_drop():
+		stroke.disguise_time = SHOT_RISK.disguise_time(_shot_skill, quality)
 
 
 ## Target of a late shot: the aimed way, less wide and shorter (never deeper than the aim).
@@ -582,9 +681,12 @@ func _build_rally_stroke(step: TrajectoryStep) -> Stroke:
 	var spin_skill: float = player.stats.spin_control01(stroke.stroke_type, stamina)
 	stroke.stroke_spin.y *= lerpf(0.6, 1.1, spin_skill)
 
-	_shot_precision = player.stats.rally_precision01(
-		stamina, player.is_returning_serve(), is_volley
-	)
+	if stroke.is_drop():
+		_shot_skill = spin_skill
+	else:
+		_shot_skill = player.stats.rally_precision01(
+			stamina, player.is_returning_serve(), is_volley
+		)
 	# A volley has no backswing to charge.
 	if not is_volley:
 		stroke.attack_power *= _charge01()
@@ -766,12 +868,13 @@ func _build_serve_stroke() -> Stroke:
 
 
 ## Timing quality in [0, 1]: 1 within the perfect window before contact, falling to 0 at
-## `earliest` seconds before contact. The player's timing stat scales the perfect window.
+## `earliest` seconds before contact. The player's timing stat scales the perfect window (see
+## ShotRisk.timing_window_curve).
 func _timing_quality_for(
 	seconds_to_contact: float, perfect_window: float, earliest: float
 ) -> float:
 	var timing_skill: float = player.stats.timing01(player.get_stamina_ratio())
-	var window: float = perfect_window * lerpf(0.75, 1.35, timing_skill)
+	var window: float = perfect_window * SHOT_RISK.timing_window_curve.sample(timing_skill)
 	var early_by: float = seconds_to_contact - window
 	return 1.0 - clampf(early_by / (earliest - window), 0.0, 1.0)
 
@@ -864,92 +967,31 @@ func _serve_slide_direction() -> Vector3:
 	return player.compute_move_dir()
 
 
-## Rally target in the opponent's court: aim x picks the side, aim y the depth.
-## A volley aims shorter, and a neutral aim goes toward the open court away from the opponent.
+## Rally target in the opponent's court for the current aim (see ShotAim.rally_target).
 func _rally_aim_target() -> Vector3:
-	var depth_min: float = GameConstants.SERVICE_LINE
-	var depth_max: float = GameConstants.COURT_LENGTH_HALF - AIM_LINE_MARGIN
-	var aim_x: float = _aim.value.x
-	if _stroke_action == InputDevice.Action.DROP_SHOT:
-		depth_min = DROP_SHOT_DEPTH_MIN
-		depth_max = DROP_SHOT_DEPTH_MAX
-	elif _is_volley_shot:
-		depth_min = _volley_depth_min()
-		depth_max = GameConstants.VOLLEY_DEPTH_MAX
-		aim_x = _toward_open_court(aim_x)
-
-	var lateral: float = aim_x * (GameConstants.COURT_WIDTH_HALF - AIM_LINE_MARGIN)
-	var depth: float = lerpf(depth_min, depth_max, (_aim.value.y + 1.0) * 0.5)
-	return _opponent_court_point(lateral, depth)
+	var contact_height: float = _pending_stroke.step.point.y if _pending_stroke else 0.0
+	var is_drop: bool = _stroke_action == InputDevice.Action.DROP_SHOT
+	return _aim.rally_target(player, is_drop, _is_volley_shot, contact_height)
 
 
-## Shortest volley target: a high ball can be angled off short, a low one only goes deep.
-func _volley_depth_min() -> float:
-	var put_away: float = 0.0
-	if _pending_stroke and _pending_stroke.step:
-		put_away = Player.volley_put_away_share(_pending_stroke.step.point.y)
-	return lerpf(GameConstants.VOLLEY_DEPTH_LOW_BALL, GameConstants.VOLLEY_DEPTH_MIN, put_away)
-
-
-## Remaps an aim axis in [-1, 1] so that neutral points to the open court side (away from the
-## opponent) while full deflection still reaches both sidelines.
-func _toward_open_court(aim_x: float) -> float:
-	var right_x: float = signf(player.global_basis.x.x)
-	var open_side: float = -signf(player.session.get_opponent_position(player).x) * right_x
-	var neutral: float = open_side * GameConstants.VOLLEY_OPEN_COURT_AIM
-	if aim_x < 0.0:
-		return lerpf(neutral, -1.0, -aim_x)
-	return lerpf(neutral, 1.0, aim_x)
-
-
-## Serve target in the diagonal service box: aim x picks the side, aim y the depth.
 func _serve_aim_target() -> Vector3:
-	var right_x: float = signf(player.global_basis.x.x)
-	var box_sign: float = -_serve_side * right_x
-	var inner: float = box_sign * AIM_LINE_MARGIN
-	var outer: float = box_sign * (GameConstants.COURT_WIDTH_HALF - AIM_LINE_MARGIN)
-	var lateral: float = lerpf(minf(inner, outer), maxf(inner, outer), (_aim.value.x + 1.0) * 0.5)
-	var depth: float = lerpf(
-		GameConstants.SERVICE_LINE * 0.5,
-		GameConstants.SERVICE_LINE - AIM_LINE_MARGIN,
-		(_aim.value.y + 1.0) * 0.5
-	)
-	return _opponent_court_point(lateral, depth)
-
-
-## World point on the opponent's half: `lateral` along this player's right, `depth` from the net.
-func _opponent_court_point(lateral: float, depth: float) -> Vector3:
-	var right_x: float = signf(player.global_basis.x.x)
-	var opponent_side: float = -signf(player.global_position.z)
-	return Vector3(lateral * right_x, 0.0, depth * opponent_side)
+	return _aim.serve_target(player, _serve_side)
 
 
 func _on_player_ball_hit() -> void:
 	_show_shot_rating()
 	_clear_ideal_position()
-	if _mode == Mode.SHOT:
+	if _mode == Mode.SHOT or _mode == Mode.REFLEX:
 		_enter_free_mode()
 	_aim.reset()
 	_device.vibrate(0.64, 0.4, 0.1)
 
 
-## Shows how good the shot was: the worse of timing and positioning decides the rating, and a
-## poor rating names what went wrong. A well-hit shot lifts the player's confidence a little.
+## Shows how good the shot was, or how and why it misses (see ShotFeedback).
 func _show_shot_rating() -> void:
-	var timing: float = _timing_quality if _timed else 0.0
-	var positioning: float = player.last_positioning_quality
-	var quality: float = minf(timing, positioning)
-	player.mental_state.on_stroke(quality)
-	if quality >= RATING_PERFECT:
-		player.show_shot_feedback("PERFECT!", RATING_COLOR_PERFECT)
-	elif quality >= RATING_GREAT:
-		player.show_shot_feedback("GREAT", RATING_COLOR_GREAT)
-	elif quality >= RATING_GOOD:
-		player.show_shot_feedback("GOOD", RATING_COLOR_GOOD)
-	elif positioning < timing:
-		player.show_shot_feedback("OUT OF POSITION", RATING_COLOR_BAD)
-	elif not _timed:
-		var miss_text: String = "MISTIMED" if _mode == Mode.SERVE_SWING else "LATE"
-		player.show_shot_feedback(miss_text, RATING_COLOR_BAD)
-	else:
-		player.show_shot_feedback("EARLY", RATING_COLOR_BAD)
+	var kind: ShotFeedback.Kind = ShotFeedback.Kind.SHOT
+	if _mode == Mode.SERVE_SWING:
+		kind = ShotFeedback.Kind.SERVE
+	elif _mode == Mode.REFLEX:
+		kind = ShotFeedback.Kind.REFLEX
+	ShotFeedback.show(player, kind, _timing_quality if _timed else null, _spread)

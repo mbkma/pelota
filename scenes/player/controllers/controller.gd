@@ -61,9 +61,10 @@ func get_ideal_range() -> PackedVector3Array:
 	return PackedVector3Array()
 
 
-## Radius (m) in which the aimed stroke may land, shown by the aim marker
-func get_aim_marker_radius() -> float:
-	return BallAimMarker.DEFAULT_RADIUS
+## Radii (m) of the ellipse the aimed stroke may land in, across (x) and along (y) its flight,
+## shown by the aim marker
+func get_aim_marker_spread() -> Vector2:
+	return Vector2.ONE * BallAimMarker.DEFAULT_RADIUS
 
 
 ## Timing quality in [0, 1] the stroke indicator shows while the stroke button can be used;

@@ -92,7 +92,7 @@ const FAST_BALL_CONTROL_LOSS: Vector2 = Vector2(0.7, 0.35)
 ## the Australian Open 2019 final the players are back within ~1.3 m of the middle of the court
 ## by the time the opponent hits.
 const RECOVERY_DELAY: float = 0.25
-## Height (m) by which strokes and serves aim to pass over the net cord
+## Height (m) by which strokes (by default, see Stroke.net_clearance) and serves pass the net cord
 const STROKE_NET_CLEARANCE: float = 0.15
 const SERVE_NET_CLEARANCE: float = 0.03
 ## Moving backward faster than BACKWARD_RUN_SPEED (m/s), within about 60 degrees of straight
@@ -726,10 +726,10 @@ func _hit_ball(stroke: Stroke) -> void:
 		stroke.stroke_target,
 		-sign(position.z) * stroke.stroke_power,
 		spin,
-		SERVE_NET_CLEARANCE if is_serve else STROKE_NET_CLEARANCE
+		SERVE_NET_CLEARANCE if is_serve else stroke.net_clearance
 	)
 
-	ball.apply_stroke(stroke_velocity, spin)
+	ball.apply_stroke(stroke_velocity, spin, stroke.disguise_time)
 	_change_stamina(-_stroke_stamina_cost(stroke))
 	play_stroke_sound(stroke)
 	ball_hit.emit()
@@ -913,7 +913,7 @@ func _update_controller_ui() -> void:
 	ball_aim_marker.visible = aim_position != null and UiSettings.is_shown(aim_element)
 	if aim_position != null:
 		ball_aim_marker.global_position = _on_court(aim_position)
-		ball_aim_marker.set_radius(controller.get_aim_marker_radius())
+		ball_aim_marker.set_spread(controller.get_aim_marker_spread(), global_position)
 		ball_aim_marker.set_highlighted(controller.is_aim_marker_highlighted())
 
 

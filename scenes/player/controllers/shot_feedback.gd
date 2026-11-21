@@ -1,0 +1,94 @@
+## Rating shown above a human player after its shot or serve (see Player.show_shot_feedback): the
+## worse of timing and positioning decides it, and a poor rating names what went wrong. A rally
+## shot that misses the opponent's court says how and why instead (e.g. "WIDE" and "CHANGED
+## DIRECTION"). A well-hit shot lifts the player's confidence a little.
+class_name ShotFeedback
+extends RefCounted
+
+enum Kind {
+	SERVE,
+	SHOT,
+	## Played without a stroke button (see HumanController)
+	REFLEX,
+}
+
+## Shot quality (worse of timing and positioning) for the ratings: a perfect rating takes perfect
+## timing and the ball met in the racket's sweet spot.
+const RATING_PERFECT: float = 1.0
+const RATING_GREAT: float = 0.7
+const RATING_GOOD: float = 0.4
+const RATING_COLOR_PERFECT := Palette.AMBER
+const RATING_COLOR_GREAT := Palette.TEAL_LIGHT
+const RATING_COLOR_GOOD := Palette.CREAM
+const RATING_COLOR_BAD := Palette.RED_LIGHT
+## What a missed shot names as having gone wrong, by the main cause of its spread; without one it
+## was aimed too close to the lines or too low over the net.
+const MISS_CAUSE_TEXT: Dictionary[ShotRisk.Cause, String] = {
+	ShotRisk.Cause.TIMING: "MISTIMED",
+	ShotRisk.Cause.DIRECTION_CHANGE: "CHANGED DIRECTION",
+	ShotRisk.Cause.ON_THE_RUN: "ON THE RUN",
+	ShotRisk.Cause.PACE: "TOO MUCH PACE",
+	ShotRisk.Cause.DROP_FROM_DEEP: "DROP SHOT FROM DEEP",
+	ShotRisk.Cause.DROP_OFF_PACE: "DROP SHOT OFF PACE",
+}
+
+
+## Shows the rating of the ball `player` just hit with a stroke of `kind`, timed with `timing`
+## in [0, 1] (null if it was not timed) and spread by `spread` (null without one).
+static func show(player: Player, kind: Kind, timing: Variant, spread: ShotRisk.Spread) -> void:
+	var timed: bool = timing != null
+	var timing_quality: float = timing if timed else 0.0
+	var positioning: float = player.last_positioning_quality
+	var quality: float = minf(timing_quality, positioning)
+	player.mental_state.on_stroke(quality)
+	var miss: String = "" if kind == Kind.SERVE else predicted_miss(player)
+	if not miss.is_empty():
+		var cause: String = _miss_cause(miss, kind, timed, positioning, spread)
+		player.show_shot_feedback("%s\n%s" % [miss, cause], RATING_COLOR_BAD)
+	elif kind == Kind.REFLEX:
+		player.show_shot_feedback("REFLEX", RATING_COLOR_BAD)
+	elif quality >= RATING_PERFECT:
+		player.show_shot_feedback("PERFECT!", RATING_COLOR_PERFECT)
+	elif quality >= RATING_GREAT:
+		player.show_shot_feedback("GREAT", RATING_COLOR_GREAT)
+	elif quality >= RATING_GOOD:
+		player.show_shot_feedback("GOOD", RATING_COLOR_GOOD)
+	elif positioning < timing_quality:
+		player.show_shot_feedback("OUT OF POSITION", RATING_COLOR_BAD)
+	elif not timed:
+		var miss_text: String = "MISTIMED" if kind == Kind.SERVE else "LATE"
+		player.show_shot_feedback(miss_text, RATING_COLOR_BAD)
+	else:
+		player.show_shot_feedback("EARLY", RATING_COLOR_BAD)
+
+
+## How the ball `player` just hit misses the opponent's court ("NET", "WIDE" or "LONG") by its
+## predicted flight; empty if it lands in.
+static func predicted_miss(player: Player) -> String:
+	var own_side: float = signf(player.global_position.z)
+	for step in player.ball.predict_trajectory():
+		if step.bounces == 0:
+			continue
+		if signf(step.point.z) == own_side:
+			return "NET"
+		if absf(step.point.x) > GameConstants.COURT_WIDTH_HALF + Ball.RADIUS:
+			return "WIDE"
+		if absf(step.point.z) > GameConstants.COURT_LENGTH_HALF + Ball.RADIUS:
+			return "LONG"
+		return ""
+	return ""
+
+
+## What made a shot `miss` (see predicted_miss).
+static func _miss_cause(
+	miss: String, kind: Kind, timed: bool, positioning: float, spread: ShotRisk.Spread
+) -> String:
+	if kind == Kind.REFLEX:
+		return "REFLEX"
+	if not timed:
+		return "LATE"
+	if positioning < RATING_GOOD:
+		return "OUT OF POSITION"
+	if spread and spread.cause in MISS_CAUSE_TEXT:
+		return MISS_CAUSE_TEXT[spread.cause]
+	return "TOO LOW" if miss == "NET" else "TOO CLOSE TO THE LINE"
