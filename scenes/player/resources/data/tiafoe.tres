@@ -9,7 +9,7 @@
 [ext_resource type="Texture2D" path="res://assets/textures/players/kit/shirt_trims.png" id="3_nl3yf"]
 [ext_resource type="Script" path="res://scenes/player/player_data.gd" id="3_rmdpg"]
 [ext_resource type="Script" path="res://scenes/player/player_stats_profile.gd" id="4_ruuvi"]
-[ext_resource type="Texture2D" path="res://assets/textures/players/skin/light_2.png" id="5_2r5k1"]
+[ext_resource type="Texture2D" path="res://assets/textures/players/skin/light.png" id="5_2r5k1"]
 [ext_resource type="PackedScene" path="res://assets/models/players/generic_d/generic_d.glb" id="6_2id0l"]
 
 [sub_resource type="Resource" id="Resource_ffexu"]
@@ -28,6 +28,7 @@ accessory_color = Color(0.95, 0.95, 0.95, 1)
 [sub_resource type="Resource" id="Resource_cfeag"]
 script = ExtResource("1_80wx5")
 skin_texture = ExtResource("5_2r5k1")
+skin_tint = Color(0.52, 0.43, 0.37, 1)
 eye_texture = ExtResource("1_nl3yf")
 hair_color = Color(0.05, 0.04, 0.03, 1)
 kit = SubResource("Resource_ffexu")

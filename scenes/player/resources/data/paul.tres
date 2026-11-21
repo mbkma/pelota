@@ -10,7 +10,7 @@
 [ext_resource type="Resource" path="res://scenes/player/racket/designs/yonex_vcore.tres" id="3_swipm"]
 [ext_resource type="Script" path="res://scenes/player/player_stats_profile.gd" id="4_lk3m6"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/kit/shorts_side_stripe.png" id="4_pwk3u"]
-[ext_resource type="Texture2D" path="res://assets/textures/players/skin/dark.png" id="6_5mknp"]
+[ext_resource type="Texture2D" path="res://assets/textures/players/skin/light.png" id="6_5mknp"]
 [ext_resource type="PackedScene" path="res://assets/models/players/generic_c/generic_c.glb" id="7_pwk3u"]
 
 [sub_resource type="Resource" id="Resource_856r0"]

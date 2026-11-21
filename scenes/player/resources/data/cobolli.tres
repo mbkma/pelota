@@ -9,7 +9,7 @@
 [ext_resource type="Texture2D" path="res://assets/textures/players/kit/shirt_fade.png" id="3_ra5jy"]
 [ext_resource type="Resource" path="res://scenes/player/racket/designs/head_radical.tres" id="3_sig6m"]
 [ext_resource type="Script" path="res://scenes/player/player_stats_profile.gd" id="4_f2se5"]
-[ext_resource type="Texture2D" path="res://assets/textures/players/skin/dark.png" id="5_x6byg"]
+[ext_resource type="Texture2D" path="res://assets/textures/players/skin/olive.png" id="5_x6byg"]
 [ext_resource type="PackedScene" path="res://assets/models/players/generic_c/generic_c.glb" id="6_4dwqw"]
 
 [sub_resource type="Resource" id="Resource_nbpr3"]

@@ -10,7 +10,7 @@
 [ext_resource type="Resource" path="res://scenes/player/racket/designs/babolat_pure_drive.tres" id="3_w1syc"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/kit/shorts_waistband.png" id="4_p88sd"]
 [ext_resource type="Script" path="res://scenes/player/player_stats_profile.gd" id="4_tp4yu"]
-[ext_resource type="Texture2D" path="res://assets/textures/players/skin/light_mature.png" id="5_s3ow6"]
+[ext_resource type="Texture2D" path="res://assets/textures/players/skin/light.png" id="5_s3ow6"]
 [ext_resource type="PackedScene" path="res://assets/models/players/generic_g/generic_g.glb" id="7_2rvbn"]
 
 [sub_resource type="Resource" id="Resource_httek"]
@@ -30,6 +30,7 @@ accessory_color = Color(0.12, 0.12, 0.14, 1)
 [sub_resource type="Resource" id="Resource_1d5b3"]
 script = ExtResource("1_nnr62")
 skin_texture = ExtResource("5_s3ow6")
+skin_tint = Color(0.52, 0.43, 0.37, 1)
 eye_texture = ExtResource("1_synn0")
 hair_color = Color(0.45, 0.2, 0.08, 1)
 kit = SubResource("Resource_httek")

@@ -10,7 +10,7 @@
 [ext_resource type="Texture2D" path="res://assets/textures/players/kit/shirt_trims.png" id="3_jqp7v"]
 [ext_resource type="Script" path="res://scenes/player/player_stats_profile.gd" id="4_2dssj"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/kit/shorts_side_panels.png" id="4_duljx"]
-[ext_resource type="Texture2D" path="res://assets/textures/players/skin/dark.png" id="6_3lnjf"]
+[ext_resource type="Texture2D" path="res://assets/textures/players/skin/light.png" id="6_3lnjf"]
 [ext_resource type="PackedScene" path="res://assets/models/players/generic_f/generic_f.glb" id="7_fjwd4"]
 
 [sub_resource type="Resource" id="Resource_c2qx7"]

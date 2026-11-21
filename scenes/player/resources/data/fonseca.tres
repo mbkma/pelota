@@ -10,7 +10,7 @@
 [ext_resource type="Resource" path="res://scenes/player/racket/designs/yonex_vcore.tres" id="3_rb0ht"]
 [ext_resource type="Script" path="res://scenes/player/player_stats_profile.gd" id="4_wol2c"]
 [ext_resource type="PackedScene" path="res://assets/models/players/generic_c/generic_c.glb" id="6_2alxu"]
-[ext_resource type="Texture2D" path="res://assets/textures/players/skin/dark.png" id="6_ma4ac"]
+[ext_resource type="Texture2D" path="res://assets/textures/players/skin/light.png" id="6_ma4ac"]
 
 [sub_resource type="Resource" id="Resource_aud26"]
 script = ExtResource("2_a7da1")

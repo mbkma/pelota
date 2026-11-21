@@ -11,7 +11,7 @@
 [ext_resource type="Script" path="res://scenes/player/player_stats_profile.gd" id="4_5svfh"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/kit/shorts_waistband.png" id="4_v3thb"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/kit/socks_stripes.png" id="5_cn2rr"]
-[ext_resource type="Texture2D" path="res://assets/textures/players/skin/dark_mature.png" id="7_o7x1s"]
+[ext_resource type="Texture2D" path="res://assets/textures/players/skin/olive_mature.png" id="7_o7x1s"]
 [ext_resource type="PackedScene" path="res://assets/models/players/generic_c/generic_c.glb" id="8_cn2rr"]
 
 [sub_resource type="Resource" id="Resource_o7x1s"]
