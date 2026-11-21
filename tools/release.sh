@@ -7,13 +7,16 @@
 # Usage:
 #   tools/release.sh [version] [--publish] [--force]
 #
-#   version    defaults to config/version of project.godot
-#   --publish  also tags the current commit v<version> (an existing tag is kept as it is),
-#              pushes the tag and creates a draft GitHub release with the archives and the
-#              version's section of CHANGELOG.md ("## Pelota <version>") as its notes (needs
-#              the gh CLI, logged in); review and publish the draft on GitHub. Do not mark it as
-#              a pre-release: releases/latest only leads to full releases. An existing build of
-#              the version is published as it is, without building again
+#   version    defaults to config/version of project.godot; another version is written there
+#              first, so the game shows it
+#   --publish  also tags the current commit v<version> (an existing tag is kept as it is; a
+#              new one first gets the version and the release notes committed: project.godot
+#              and CHANGELOG.md, if they changed), pushes the tag and creates a draft GitHub
+#              release with the archives and the version's section of CHANGELOG.md
+#              ("## Pelota <version>") as its notes (needs the gh CLI, logged in); review and
+#              publish the draft on GitHub. Do not mark it as a pre-release: releases/latest
+#              only leads to full releases. An existing build of the version is published as
+#              it is, without building again (unless the version was just written)
 #   --force    with --publish: builds again even if the version is built already
 #
 # The Godot binary is taken from $GODOT, or `godot` on the PATH; its export templates must be
@@ -30,13 +33,12 @@ for arg in "$@"; do
 	case "$arg" in
 		--publish) PUBLISH=true ;;
 		--force) FORCE=true ;;
-		-h|--help) sed -n '2,20p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+		-h|--help) sed -n '2,23p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
 		*) VERSION="$arg" ;;
 	esac
 done
-if [[ -z "$VERSION" ]]; then
-	VERSION="$(sed -n 's/^config\/version="\(.*\)"$/\1/p' "$ROOT/project.godot")"
-fi
+PROJECT_VERSION="$(sed -n 's/^config\/version="\(.*\)"$/\1/p' "$ROOT/project.godot")"
+VERSION="${VERSION:-$PROJECT_VERSION}"
 NAME="Pelota-$VERSION"
 OUT="$ROOT/build/$VERSION"
 LINUX_ARCHIVE="$NAME-linux-x86_64.tar.gz"
@@ -103,6 +105,13 @@ if $PUBLISH; then
 	fi
 fi
 
+# A build made before the version was set shows the old one, so it is built again
+if [[ "$VERSION" != "$PROJECT_VERSION" ]]; then
+	echo "Setting config/version of project.godot to $VERSION (was $PROJECT_VERSION)"
+	sed -i "s/^config\/version=\".*\"$/config\/version=\"$VERSION\"/" "$ROOT/project.godot"
+	FORCE=true
+fi
+
 if $PUBLISH && ! $FORCE && built; then
 	echo "$NAME is built already, publishing it as it is (--force builds again):"
 	ls -lh "${ARCHIVES[@]}"
@@ -116,6 +125,10 @@ if $PUBLISH; then
 		echo "Tag $TAG exists already (at $(git -C "$ROOT" rev-parse --short "$TAG^{commit}")," \
 			"HEAD is at $(git -C "$ROOT" rev-parse --short HEAD)), using it"
 	else
+		if ! git -C "$ROOT" diff --quiet HEAD -- project.godot CHANGELOG.md; then
+			echo "Committing the version and the release notes"
+			git -C "$ROOT" commit -m "Pelota $VERSION" -- project.godot CHANGELOG.md
+		fi
 		echo "Tagging the current commit $TAG"
 		git -C "$ROOT" tag -a "$TAG" -m "Pelota $VERSION"
 	fi

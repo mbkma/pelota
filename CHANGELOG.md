@@ -1,5 +1,23 @@
 # Release Notes
 
+## Pelota 0.3.0-alpha
+
+The third alpha is all about the players: no more look-alikes, every player in the draw now has
+their own build, face and kit.
+
+### Highlights
+
+- **A body for every player.** Alcaraz, Auger-Aliassime, Djokovic, Medvedev, Nadal, Rublev,
+  Ruud, Sinner, Tsitsipas and Zverev each have their own body. Everyone else in the draw gets
+  one of eight bodies that fits their real height, instead of all sharing the same one.
+- **Real tennis kits.** Shirts, shorts and socks in each player's colors, with designs like
+  contrast sleeves, yokes, chest bands, sashes, side panels, stripes and fades. Shoes match the
+  kit, and some players wear a headband or wristbands. The fabric shows its knit and its folds.
+- **Faces that differ.** Six skin tones, from light to dark and young to mature, with fine
+  pores. Seven eye colors, and the hair color now carries over to eyebrows and eyelashes.
+- **A new tennis ball.** Optic yellow felt with fuzzy fibers, a white rubber seam and a
+  printed logo.
+
 ## Pelota 0.2.0-alpha
 
 The second alpha: a much richer tournament, new ways to control your player, matches you can
