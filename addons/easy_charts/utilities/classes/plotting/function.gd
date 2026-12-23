@@ -50,6 +50,8 @@ func get_point(index: int) -> Array:
 	return [self.__x[index], self.__y[index]]
 
 func add_point(x: float, y: Variant) -> void:
+	if self.__x.is_empty() and self.__y.is_empty():
+		self._initial_size = 0
 	self.__x.append(x)
 	self.__y.append(y)
 
@@ -71,6 +73,9 @@ func pop_front_point() -> void:
 
 func count_points() -> int:
 	return self.__x.size()
+
+func get_marker_color() -> Color:
+	return props.get("marker_color", Color.DARK_SLATE_GRAY)
 
 func get_color() -> Color:
 	return props.get("color", Color.DARK_SLATE_GRAY)

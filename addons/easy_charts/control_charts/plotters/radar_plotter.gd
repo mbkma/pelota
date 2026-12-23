@@ -72,16 +72,14 @@ func _draw_scale_labels() -> void:
 	if grid_levels <= 0:
 		return
 
-	var range := _get_value_range()
-	var min_value: float = range.x
-	var max_value: float = range.y
+	var max_value: float = float(function.props.get("radar_max_value", 100.0))
 	var label_color: Color = function.props.get("radar_scale_label_color", Color("#888888"))
 	var font: Font = get_chart_properties().font
 	var font_size: int = max(10, get_chart_properties().font_size - 1)
 
 	for level in range(1, grid_levels + 1):
 		var ratio: float = float(level) / float(grid_levels)
-		var label_value := int(round(min_value + ((max_value - min_value) * ratio)))
+		var label_value := int(round(max_value * ratio))
 		var label := str(label_value)
 		var label_position := _center + Vector2(0, -_radius * ratio)
 		var label_size := font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size)
@@ -126,15 +124,10 @@ func _draw_series() -> void:
 	if axis_count < 3:
 		return
 
-	var range := _get_value_range()
-	var min_value: float = range.x
-	var max_value: float = range.y
-	var range_width: float = max_value - min_value
-
 	var points := PackedVector2Array()
 	_points.clear()
 	for i in range(axis_count):
-		var normalized_value := clampf((float(_values[i]) - min_value) / range_width, 0.0, 1.0)
+		var normalized_value := clampf(float(_values[i]) / 100.0, 0.0, 1.0)
 		var direction := _get_axis_direction(i, axis_count)
 		var position := _center + (direction * _radius * normalized_value)
 		points.push_back(position)
@@ -172,14 +165,6 @@ func _build_ring_points(axis_count: int, factor: float) -> PackedVector2Array:
 func _get_axis_direction(index: int, axis_count: int) -> Vector2:
 	var angle := -PI * 0.5 + TAU * (float(index) / float(axis_count))
 	return Vector2(cos(angle), sin(angle))
-
-
-func _get_value_range() -> Vector2:
-	var min_value: float = float(function.props.get("radar_min_value", 0.0))
-	var max_value: float = float(function.props.get("radar_max_value", 100.0))
-	if max_value <= min_value:
-		max_value = min_value + 1.0
-	return Vector2(min_value, max_value)
 
 
 func _input(event: InputEvent) -> void:

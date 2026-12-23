@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cqfq31uiw71sk" path="res://addons/easy_charts/utilities/containers/legend/function_legend.gd" id="1"]
 
-[node name="FunctionLegend" type="VBoxContainer" unique_id=1678360332]
+[node name="FunctionLegend" type="VBoxContainer" unique_id=509675794]
 offset_right = 80.0
 offset_bottom = 26.0
 script = ExtResource("1")

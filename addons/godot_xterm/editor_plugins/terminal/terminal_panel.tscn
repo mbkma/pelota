@@ -6,12 +6,13 @@
 bg_color = Color(0.113329, 0.129458, 0.156802, 1)
 
 [node name="Panel" type="Panel" unique_id=959228286]
-custom_minimum_size = Vector2(0, 198)
+custom_minimum_size = Vector2(0, 202)
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = 216.0
 offset_right = 2304.0
-offset_bottom = -233.0
+offset_bottom = -449.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1")
@@ -82,7 +83,6 @@ item_7/text = "Kill Terminal"
 item_7/id = 7
 
 [node name="SizeLabel" type="Label" parent="." unique_id=1230843022]
-visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -96,7 +96,7 @@ offset_bottom = 15.5
 grow_horizontal = 2
 grow_vertical = 2
 text = "Size:
-(3456 x 1035 px)"
+(4224 x 827 px)"
 
 [node name="Panel" type="Panel" parent="SizeLabel" unique_id=583552501]
 show_behind_parent = true
