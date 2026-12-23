@@ -16,8 +16,6 @@ const CHEER_TEMPO := Vector2(0.85, 1.15)
 ## skeleton bones (CUSTOM0) and their weights (CUSTOM1), and the part they belong to (UV2.x, see
 ## CrowdBaker.Part) for the clothes colors.
 @export var mesh: ArrayMesh
-## Lengths (s) of the clips
-@export var clip_lengths: PackedFloat32Array = []
 
 ## Copies of the mesh without its most detailed levels, by the most triangles they keep
 var _capped_meshes: Dictionary[int, ArrayMesh] = {}
@@ -35,6 +33,11 @@ static func custom_format_flags() -> int:
 ## crowd shader.
 static func cheer_tempo(look: float) -> float:
 	return lerpf(CHEER_TEMPO.x, CHEER_TEMPO.y, fposmod(look * 13.0, 1.0))
+
+
+## Lengths (s) of the clips, as baked into the material for the crowd shader.
+func get_clip_lengths() -> PackedFloat32Array:
+	return get_material().get_shader_parameter("clip_length")
 
 
 ## The crowd shader material of the mesh; the crowd sets its time.

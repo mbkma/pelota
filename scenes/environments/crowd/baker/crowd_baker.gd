@@ -117,18 +117,20 @@ func _bake_character(source: String, clips: Array[Animation]) -> CrowdCharacter:
 		"head_pivot", to_model * skeleton.get_bone_global_rest(head).origin
 	)
 	material.set_shader_parameter("atlas", atlas.compressed_texture())
-	var bone_texture: ImageTexture = _bone_texture(model, skeleton, to_model, clips, character)
+	var bone_texture: ImageTexture = _bone_texture(model, skeleton, to_model, clips)
 	material.set_shader_parameter("bone_texture", bone_texture)
 	# The shader takes the frame counts as baked, not from the lengths: float rounding there
 	# could count a frame more and show the next clip's first frame.
 	var starts := PackedFloat32Array()
 	var frames := PackedFloat32Array()
+	var lengths := PackedFloat32Array()
 	for clip in _baked_clips(clips):
+		lengths.append(clip.length)
 		starts.append(_sum(frames))
 		frames.append(_frame_count(clip.length))
 	material.set_shader_parameter("clip_start", starts)
 	material.set_shader_parameter("clip_frames", frames)
-	material.set_shader_parameter("clip_length", character.clip_lengths)
+	material.set_shader_parameter("clip_length", lengths)
 
 	var importer := ImporterMesh.new()
 	importer.add_surface(
@@ -298,13 +300,9 @@ static func _contains_any(text: String, words: PackedStringArray) -> bool:
 
 ## Skinning matrix of every bone at every frame of every clip, then of MIRRORED_CLIPS mirrored,
 ## three texels per bone (the rows of its 3x4 matrix in the model's space), one texture row per
-## frame. Fills the clip lengths of `character`.
+## frame.
 func _bone_texture(
-	model: Node3D,
-	skeleton: Skeleton3D,
-	to_model: Transform3D,
-	clips: Array[Animation],
-	character: CrowdCharacter
+	model: Node3D, skeleton: Skeleton3D, to_model: Transform3D, clips: Array[Animation]
 ) -> ImageTexture:
 	var library := AnimationLibrary.new()
 	for i in clips.size():
@@ -349,8 +347,6 @@ func _bone_texture(
 				mirrored.append(MIRROR * skinning[mirrored_bones[bone]] * MIRROR)
 			frames.append(mirrored)
 		baked.append(frames)
-	for clip in _baked_clips(clips):
-		character.clip_lengths.append(clip.length)
 
 	var total_frames: int = 0
 	for frames in baked:

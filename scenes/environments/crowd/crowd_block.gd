@@ -72,7 +72,7 @@ func cheer(share: float, time: float) -> void:
 	var cheer_clips: Array = Array(CrowdCharacter.CHEER_CLIPS)
 	for i in _multimeshes.size():
 		var buffer: PackedFloat32Array = _buffers[i]
-		var clip_lengths: PackedFloat32Array = _config.characters[i].clip_lengths
+		var clip_lengths: PackedFloat32Array = _config.characters[i].get_clip_lengths()
 		var changed: bool = false
 		for instance in _multimeshes[i].instance_count:
 			if randf() >= share:
