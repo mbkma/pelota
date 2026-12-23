@@ -25,7 +25,7 @@ nodes/import_as_skeleton_bones=false
 nodes/use_name_suffixes=true
 nodes/use_node_type_suffixes=true
 meshes/ensure_tangents=true
-meshes/generate_lods=true
+meshes/generate_lods=false
 meshes/create_shadow_meshes=true
 meshes/light_baking=1
 meshes/lightmap_texel_size=0.2
@@ -43,7 +43,7 @@ materials/extract_path="res://assets/materials"
 _subresources={
 "nodes": {
 "PATH:Rig/Skeleton3D": {
-"retarget/bone_map": Resource("res://scenes/player/rig/mpfb_bone_map.tres")
+"retarget/bone_map": Resource("uid://ddbjr0lysxfwv", "res://scenes/player/rig/mpfb_bone_map.tres")
 }
 }
 }

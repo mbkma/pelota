@@ -1,37 +1,43 @@
 [gd_resource type="Resource" script_class="PlayerData" format=3 uid="uid://b3l0eexjokr7l"]
 
-[ext_resource type="Texture2D" uid="uid://bynv87mlhlj00" path="res://assets/textures/players/eyes/green.png" id="1_bjxxn"]
+[ext_resource type="Texture2D" uid="uid://sl16i8cs44sr" path="res://assets/textures/players/kit/shorts_side_stripe.png" id="kit_shorts_side_stripe"]
+[ext_resource type="Texture2D" uid="uid://beal33pib0txu" path="res://assets/textures/players/kit/shirt_collar.png" id="kit_shirt_collar"]
+[ext_resource type="Texture2D" uid="uid://c4ceqhd1p20e7" path="res://assets/textures/players/eyes/brownlight.png" id="1_bjxxn"]
 [ext_resource type="Script" uid="uid://dg7ef54pw6mxq" path="res://scenes/player/player_appearance.gd" id="1_nl22o"]
 [ext_resource type="AudioStream" uid="uid://col2hmbthwyjj" path="res://assets/sounds/effects/umpire/names/fritz.ogg" id="2_31lfd"]
 [ext_resource type="Script" uid="uid://cd0bttd1hdx0f" path="res://scenes/player/kit/kit_design.gd" id="2_hxf8b"]
 [ext_resource type="Script" uid="uid://b8ajwhseg4rnn" path="res://scenes/player/resources/ai_play_style.gd" id="2_t3q1t"]
 [ext_resource type="Script" uid="uid://lol13m6x68fn" path="res://scenes/player/player_data.gd" id="3_31lfd"]
-[ext_resource type="Texture2D" uid="uid://cdneaigcaalb5" path="res://assets/textures/players/kit/shirt_yoke.png" id="3_hxf8b"]
 [ext_resource type="Resource" uid="uid://d2w3na6lskwvr" path="res://scenes/player/racket/designs/head_radical.tres" id="3_t3q1t"]
 [ext_resource type="Script" uid="uid://cm16m50fsryb1" path="res://scenes/player/player_stats_profile.gd" id="4_8mujk"]
-[ext_resource type="Texture2D" uid="uid://cxyv0h7p0v5yl" path="res://assets/textures/players/kit/shorts_waistband.png" id="4_nj02l"]
 [ext_resource type="Texture2D" uid="uid://c62f2lf7du1ci" path="res://assets/textures/players/skin/light.png" id="6_ughpt"]
-[ext_resource type="PackedScene" uid="uid://bndwmbbrnbf3b" path="res://assets/models/players/generic_g/generic_g.glb" id="7_oq3g5"]
+[ext_resource type="PackedScene" uid="uid://dieusd0m0aq6g" path="res://assets/models/players/fritz/fritz.glb" id="7_oq3g5"]
 
 [sub_resource type="Resource" id="Resource_xmdhw"]
 script = ExtResource("2_hxf8b")
-shirt_pattern = ExtResource("3_hxf8b")
-shirt_color = Color(0.2, 0.55, 0.85, 1)
-shirt_second_color = Color(0.9, 0.45, 0.6, 1)
-shirt_trim_color = Color(0.9, 0.45, 0.6, 1)
-shorts_pattern = ExtResource("4_nj02l")
-shorts_color = Color(0.1, 0.12, 0.3, 1)
-shorts_second_color = Color(0.9, 0.45, 0.6, 1)
-shorts_trim_color = Color(0.2, 0.55, 0.85, 1)
-socks_stripe_color = Color(0.9, 0.45, 0.6, 1)
-shoes_trim_color = Color(0.9, 0.45, 0.6, 1)
-accessory_color = Color(0.2, 0.55, 0.85, 1)
+headband = true
+shirt_pattern = ExtResource("kit_shirt_collar")
+shorts_pattern = ExtResource("kit_shorts_side_stripe")
+shirt_color = Color(0.13, 0.68, 0.66, 1)
+shirt_second_color = Color(0.95, 0.95, 0.95, 1)
+shirt_trim_color = Color(0.95, 0.95, 0.95, 1)
+shorts_color = Color(0.95, 0.95, 0.95, 1)
+shorts_second_color = Color(0.95, 0.95, 0.95, 1)
+shorts_trim_color = Color(0.13, 0.68, 0.66, 1)
+socks_color = Color(0.95, 0.95, 0.95, 1)
+socks_stripe_color = Color(0.62, 0.65, 0.69, 1)
+shoes_color = Color(0.95, 0.95, 0.95, 1)
+shoes_sole_color = Color(0.95, 0.95, 0.95, 1)
+shoes_trim_color = Color(0.95, 0.95, 0.95, 1)
+accessory_color = Color(0.95, 0.95, 0.95, 1)
+wristbands = true
 
 [sub_resource type="Resource" id="Resource_lo8ud"]
 script = ExtResource("1_nl22o")
+hair_color = Color(0.27, 0.19, 0.15, 1)
+skin_tint = Color(0.98, 0.93, 0.87, 1)
 skin_texture = ExtResource("6_ughpt")
 eye_texture = ExtResource("1_bjxxn")
-hair_color = Color(0.45, 0.2, 0.08, 1)
 kit = SubResource("Resource_xmdhw")
 
 [sub_resource type="Resource" id="Resource_ojb0t"]

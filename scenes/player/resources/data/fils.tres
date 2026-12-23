@@ -1,37 +1,42 @@
 [gd_resource type="Resource" script_class="PlayerData" format=3 uid="uid://cph5kro180krl"]
 
+[ext_resource type="Texture2D" uid="uid://sl16i8cs44sr" path="res://assets/textures/players/kit/shorts_side_stripe.png" id="kit_shorts_side_stripe"]
+[ext_resource type="Texture2D" uid="uid://bvxdgbfu40ksb" path="res://assets/textures/players/kit/shirt_shards.png" id="kit_shirt_shards"]
 [ext_resource type="Script" uid="uid://dg7ef54pw6mxq" path="res://scenes/player/player_appearance.gd" id="1_0svmd"]
-[ext_resource type="Texture2D" uid="uid://y5jg21ft27a5" path="res://assets/textures/players/eyes/bluegreen.png" id="1_dsyfm"]
+[ext_resource type="Texture2D" uid="uid://l5pga7tcd7iv" path="res://assets/textures/players/eyes/brown.png" id="1_dsyfm"]
 [ext_resource type="Script" uid="uid://cd0bttd1hdx0f" path="res://scenes/player/kit/kit_design.gd" id="2_dsyfm"]
 [ext_resource type="AudioStream" uid="uid://ds6xb37i7rk2v" path="res://assets/sounds/effects/umpire/names/fils.ogg" id="2_huo4d"]
 [ext_resource type="Script" uid="uid://b8ajwhseg4rnn" path="res://scenes/player/resources/ai_play_style.gd" id="2_nvf54"]
 [ext_resource type="Script" uid="uid://lol13m6x68fn" path="res://scenes/player/player_data.gd" id="3_huo4d"]
 [ext_resource type="Resource" uid="uid://8qpgsde8obog" path="res://scenes/player/racket/designs/babolat_pure_aero.tres" id="3_nvf54"]
-[ext_resource type="Texture2D" uid="uid://dmshcbmveseia" path="res://assets/textures/players/kit/shirt_sash.png" id="3_w66s3"]
 [ext_resource type="Script" uid="uid://cm16m50fsryb1" path="res://scenes/player/player_stats_profile.gd" id="4_3q7ck"]
 [ext_resource type="Texture2D" uid="uid://c62f2lf7du1ci" path="res://assets/textures/players/skin/light.png" id="5_w66s3"]
-[ext_resource type="PackedScene" uid="uid://gx62enfvovh8" path="res://assets/models/players/generic_c/generic_c.glb" id="6_getwj"]
+[ext_resource type="PackedScene" uid="uid://ba7otoxxvbku4" path="res://assets/models/players/fils/fils.glb" id="6_getwj"]
 
 [sub_resource type="Resource" id="Resource_flp8t"]
 script = ExtResource("2_dsyfm")
-shirt_pattern = ExtResource("3_w66s3")
+shirt_pattern = ExtResource("kit_shirt_shards")
+shorts_pattern = ExtResource("kit_shorts_side_stripe")
 shirt_color = Color(0.95, 0.95, 0.95, 1)
-shirt_second_color = Color(0.12, 0.12, 0.14, 1)
-shirt_trim_color = Color(0.12, 0.12, 0.14, 1)
-shorts_color = Color(0.35, 0.35, 0.38, 1)
-shorts_second_color = Color(0.12, 0.12, 0.14, 1)
-shorts_trim_color = Color(0.95, 0.95, 0.95, 1)
-socks_stripe_color = Color(0.12, 0.12, 0.14, 1)
-shoes_trim_color = Color(0.12, 0.12, 0.14, 1)
-wristbands = true
+shirt_second_color = Color(0.07, 0.07, 0.08, 1)
+shirt_trim_color = Color(0.35, 0.65, 0.75, 1)
+shorts_color = Color(0.95, 0.95, 0.95, 1)
+shorts_second_color = Color(0.07, 0.07, 0.08, 1)
+shorts_trim_color = Color(0.35, 0.65, 0.75, 1)
+socks_color = Color(0.95, 0.95, 0.95, 1)
+socks_stripe_color = Color(0.62, 0.65, 0.69, 1)
+shoes_color = Color(0.95, 0.95, 0.95, 1)
+shoes_sole_color = Color(0.95, 0.95, 0.95, 1)
+shoes_trim_color = Color(0.35, 0.65, 0.75, 1)
 accessory_color = Color(0.95, 0.95, 0.95, 1)
+wristbands = true
 
 [sub_resource type="Resource" id="Resource_yukgo"]
 script = ExtResource("1_0svmd")
+hair_color = Color(0.13, 0.1, 0.09, 1)
+skin_tint = Color(0.56, 0.49, 0.45, 1)
 skin_texture = ExtResource("5_w66s3")
-skin_tint = Color(0.65, 0.57, 0.5, 1)
 eye_texture = ExtResource("1_dsyfm")
-hair_color = Color(0.05, 0.04, 0.03, 1)
 kit = SubResource("Resource_flp8t")
 
 [sub_resource type="Resource" id="Resource_m5h5m"]

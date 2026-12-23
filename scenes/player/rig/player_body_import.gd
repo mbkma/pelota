@@ -5,7 +5,7 @@
 @tool
 extends EditorScenePostImport
 
-## Mesh slots every body has (see Model)
+## Mesh slots every body has (see Model); some also have a Beard, a Cap, a Collar or a Necklace
 const SLOTS: Array[StringName] = [
 	&"Body",
 	&"Eyes",

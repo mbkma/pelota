@@ -10,6 +10,8 @@ extends Resource
 @export var shirt_color: Color = Color.WHITE
 @export var shirt_second_color: Color = Color(0.1, 0.12, 0.25)
 @export var shirt_trim_color: Color = Color(0.1, 0.12, 0.25)
+## Whether the collar of a polo shirt has the trim color (of a body that has one)
+@export var collar_trimmed: bool = false
 
 @export_group("Shorts")
 @export var shorts_pattern: Texture2D
@@ -30,4 +32,5 @@ extends Resource
 @export_group("Accessories")
 @export var headband: bool = false
 @export var wristbands: bool = false
+## Color of the headband, the wristbands and the cap (of a body that has one)
 @export var accessory_color: Color = Color.WHITE

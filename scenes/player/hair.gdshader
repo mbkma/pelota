@@ -1,4 +1,4 @@
-// Hair cards (also eyebrows and eyelashes): the texture gives the strands (alpha) and their light
+// Hair cards (the eyelashes): the texture gives the strands (alpha) and their light
 // variation, the color the hue, so any hair color works with any hair texture. Strands brighter or
 // darker than the texture's average (its smallest mip level) vary the shade. Alpha hashing keeps
 // thin strands visible at a distance and needs no depth sorting.

@@ -101,61 +101,172 @@ const SPEED_PER_CM: float = 0.15
 ## A one-handed backhand: better slice, a little weaker backhand
 const ONE_HANDED_SLICE: float = 5.0
 const ONE_HANDED_BACKHAND: float = -1.5
-## Clothes colors of generated players
-const SHIRT_COLORS: Array[Color] = [
-	Color(0.95, 0.95, 0.95),
-	Color(0.12, 0.12, 0.14),
-	Color(0.1, 0.25, 0.55),
-	Color(0.2, 0.55, 0.85),
-	Color(0.75, 0.15, 0.15),
-	Color(0.95, 0.5, 0.15),
-	Color(0.15, 0.55, 0.3),
-	Color(0.95, 0.85, 0.3),
-	Color(0.5, 0.25, 0.6),
-	Color(0.9, 0.45, 0.6),
-	Color(0.4, 0.75, 0.75),
-]
-const SHORTS_COLORS: Array[Color] = [
-	Color(0.08, 0.08, 0.1),
-	Color(0.95, 0.95, 0.95),
-	Color(0.1, 0.12, 0.3),
-	Color(0.35, 0.35, 0.38),
-]
-## Kit patterns of the generated players (assets/textures/players/kit/), plain ones included as
-## empty strings
+## Outfits of the generated players: the pattern of the shirt (assets/textures/players/kit/), its
+## main, second and trim color, and the color of the shorts
 const KIT_DIR: String = "res://assets/textures/players/kit/"
-const SHIRT_PATTERNS: Array[String] = [
-	"", "trims", "sleeves", "yoke", "chest_band", "side_panels", "sash", "fade"
+const KITS: Array[Array] = [
+	[
+		"collar",
+		Color(0.95, 0.95, 0.95),
+		Color(0.08, 0.11, 0.22),
+		Color(0.08, 0.11, 0.22),
+		Color(0.08, 0.11, 0.22)
+	],
+	[
+		"shoulders",
+		Color(0.95, 0.95, 0.95),
+		Color(0.12, 0.27, 0.66),
+		Color(0.12, 0.27, 0.66),
+		Color(0.95, 0.95, 0.95)
+	],
+	[
+		"collar",
+		Color(0.08, 0.11, 0.22),
+		Color(0.95, 0.95, 0.95),
+		Color(0.95, 0.95, 0.95),
+		Color(0.95, 0.95, 0.95)
+	],
+	[
+		"side_panels",
+		Color(0.12, 0.38, 0.62),
+		Color(0.08, 0.11, 0.22),
+		Color(0.95, 0.95, 0.95),
+		Color(0.08, 0.11, 0.22)
+	],
+	[
+		"heather",
+		Color(0.62, 0.65, 0.69),
+		Color(0.24, 0.25, 0.28),
+		Color(0.24, 0.25, 0.28),
+		Color(0.07, 0.07, 0.08)
+	],
+	[
+		"collar",
+		Color(0.07, 0.07, 0.08),
+		Color(0.62, 0.65, 0.69),
+		Color(0.62, 0.65, 0.69),
+		Color(0.07, 0.07, 0.08)
+	],
+	[
+		"trims",
+		Color(0.55, 0.72, 0.88),
+		Color(0.95, 0.95, 0.95),
+		Color(0.95, 0.95, 0.95),
+		Color(0.08, 0.11, 0.22)
+	],
+	[
+		"fade",
+		Color(0.1, 0.52, 0.5),
+		Color(0.08, 0.11, 0.22),
+		Color(0.95, 0.95, 0.95),
+		Color(0.08, 0.11, 0.22)
+	],
+	[
+		"pinstripes",
+		Color(0.12, 0.27, 0.66),
+		Color(0.08, 0.11, 0.22),
+		Color(0.95, 0.95, 0.95),
+		Color(0.95, 0.95, 0.95)
+	],
+	[
+		"shards",
+		Color(0.08, 0.11, 0.22),
+		Color(0.14, 0.2, 0.4),
+		Color(0.2, 0.7, 0.72),
+		Color(0.07, 0.07, 0.08)
+	],
+	[
+		"diagonals",
+		Color(0.95, 0.95, 0.95),
+		Color(0.62, 0.65, 0.69),
+		Color(0.08, 0.11, 0.22),
+		Color(0.08, 0.11, 0.22)
+	],
+	[
+		"collar",
+		Color(0.45, 0.1, 0.17),
+		Color(0.95, 0.95, 0.95),
+		Color(0.95, 0.95, 0.95),
+		Color(0.24, 0.25, 0.28)
+	],
+	[
+		"shoulders",
+		Color(0.94, 0.36, 0.16),
+		Color(0.24, 0.25, 0.28),
+		Color(0.24, 0.25, 0.28),
+		Color(0.24, 0.25, 0.28)
+	],
+	[
+		"chest_band",
+		Color(0.95, 0.95, 0.95),
+		Color(0.1, 0.27, 0.22),
+		Color(0.1, 0.27, 0.22),
+		Color(0.1, 0.27, 0.22)
+	],
+	[
+		"heather",
+		Color(0.14, 0.36, 0.3),
+		Color(0.28, 0.52, 0.44),
+		Color(0.95, 0.95, 0.95),
+		Color(0.95, 0.95, 0.95)
+	],
+	[
+		"camo",
+		Color(0.2, 0.26, 0.4),
+		Color(0.13, 0.17, 0.29),
+		Color(0.42, 0.52, 0.66),
+		Color(0.07, 0.07, 0.08)
+	],
+	[
+		"collar",
+		Color(0.9, 0.86, 0.35),
+		Color(0.08, 0.11, 0.22),
+		Color(0.08, 0.11, 0.22),
+		Color(0.08, 0.11, 0.22)
+	],
+	[
+		"sleeves",
+		Color(0.95, 0.95, 0.95),
+		Color(0.8, 0.12, 0.13),
+		Color(0.8, 0.12, 0.13),
+		Color(0.07, 0.07, 0.08)
+	],
 ]
-const SHORTS_PATTERNS: Array[String] = ["", "", "side_stripe", "waistband", "side_panels"]
-const SOCKS_PATTERNS: Array[String] = ["", "", "stripes"]
-## Bodies of the generated players (made from pelota-files/player/presets/generic_*.json, see
-## pelota-files/tools/blender/generate_players.py): their height (cm) and the skin tones that suit them. A
-## player gets one of the two bodies nearest their height.
+const WRISTBANDS_SHARE: float = 0.33
+## Bodies of the generated players (pelota-files/player/presets/generic_*.json, made by
+## pelota-files/tools/blender/generate_players.py) and their height (cm); some are made to wear a
+## headband. A player gets one of the bodies nearest their height. A player with a body of their
+## own, or one who none of these suits (generic_e and generic_f), is given it in the editor.
 const BODY_DIR: String = "res://assets/models/players/"
-const GENERIC_BODIES: Dictionary[String, Dictionary] = {
-	"generic_a": {"height": 178, "skins": ["light", "light_2", "light_mature"]},
-	"generic_b": {"height": 182, "skins": ["light_2", "olive"]},
-	"generic_c": {"height": 185, "skins": ["dark", "dark_mature"]},
-	"generic_d": {"height": 187, "skins": ["light", "light_2"]},
-	"generic_e": {"height": 189, "skins": ["olive", "olive_mature"]},
-	"generic_f": {"height": 191, "skins": ["olive_mature", "dark"]},
-	"generic_g": {"height": 194, "skins": ["light", "light_mature", "olive"]},
-	"generic_h": {"height": 198, "skins": ["light", "light_2"]},
+const GENERIC_BODIES: Dictionary[String, int] = {
+	"generic_a": 178,
+	"generic_b": 182,
+	"generic_c": 185,
+	"generic_d": 187,
+	"generic_g": 194,
+	"generic_h": 198,
+	"generic_j": 186,
+	"generic_l": 191,
 }
+const GENERIC_HEADBAND_BODIES: Dictionary[String, int] = {
+	"generic_i": 181,
+	"generic_k": 190,
+}
+const HEADBAND_SHARE: float = 0.15
 ## Skin tones, eye colors and hair colors of the generated players
 const SKIN_DIR: String = "res://assets/textures/players/skin/"
+const SKINS: Array[String] = ["light", "light_2", "light_mature", "olive", "olive_mature"]
 const EYE_DIR: String = "res://assets/textures/players/eyes/"
 const EYE_COLORS: Array[String] = [
 	"brown", "brownlight", "blue", "lightblue", "green", "grey", "bluegreen"
 ]
 const HAIR_COLORS: Array[Color] = [
-	Color(0.05, 0.04, 0.03),
-	Color(0.12, 0.08, 0.05),
-	Color(0.25, 0.17, 0.1),
-	Color(0.4, 0.28, 0.15),
-	Color(0.6, 0.48, 0.28),
-	Color(0.45, 0.2, 0.08),
+	Color(0.13, 0.1, 0.09),
+	Color(0.2, 0.145, 0.115),
+	Color(0.36, 0.26, 0.19),
+	Color(0.5, 0.38, 0.26),
+	Color(0.76, 0.6, 0.38),
+	Color(0.62, 0.36, 0.19),
 ]
 
 
@@ -306,52 +417,36 @@ static func _play_style(style: String) -> AiPlayStyle:
 
 ## Gives a generated player of `height` (cm) a body and an appearance.
 static func _set_look(player: PlayerData, height: int, rng: RandomNumberGenerator) -> void:
-	var bodies: Array = GENERIC_BODIES.keys()
+	var headband: bool = rng.randf() < HEADBAND_SHARE
+	var heights: Dictionary[String, int] = GENERIC_HEADBAND_BODIES if headband else GENERIC_BODIES
+	var bodies: Array = heights.keys()
 	bodies.sort_custom(
 		func(a: String, b: String) -> bool:
-			return absi(GENERIC_BODIES[a].height - height) < absi(GENERIC_BODIES[b].height - height)
+			return absi(heights[a] - height) < absi(heights[b] - height)
 	)
-	var body: String = bodies[rng.randi() % 2]
+	var body: String = bodies[0] if headband else bodies[rng.randi() % 3]
 	player.body = load(BODY_DIR + body + "/" + body + ".glb")
-	player.appearance = _appearance(GENERIC_BODIES[body].skins, rng)
+	player.appearance = _appearance(headband, rng)
 
 
-static func _appearance(skin_tones: Array, rng: RandomNumberGenerator) -> PlayerAppearance:
+static func _appearance(headband: bool, rng: RandomNumberGenerator) -> PlayerAppearance:
 	var appearance := PlayerAppearance.new()
-	appearance.skin_texture = load(SKIN_DIR + _pick(skin_tones, rng) + ".png")
+	appearance.skin_texture = load(SKIN_DIR + _pick(SKINS, rng) + ".png")
 	appearance.eye_texture = load(EYE_DIR + _pick(EYE_COLORS, rng) + ".png")
 	appearance.hair_color = _pick(HAIR_COLORS, rng)
+	var outfit: Array = _pick(KITS, rng)
 	var kit := KitDesign.new()
-	var shirt: Color = _pick(SHIRT_COLORS, rng)
-	var shorts: Color = _pick(SHORTS_COLORS, rng)
-	var accent: Color = _pick(
-		SHIRT_COLORS.filter(func(color: Color) -> bool: return color != shirt), rng
-	)
-	kit.shirt_pattern = _kit_pattern("shirt", SHIRT_PATTERNS, rng)
-	kit.shirt_color = shirt
-	kit.shirt_second_color = accent
-	kit.shirt_trim_color = accent
-	kit.shorts_pattern = _kit_pattern("shorts", SHORTS_PATTERNS, rng)
-	kit.shorts_color = shorts
-	kit.shorts_second_color = accent
-	kit.shorts_trim_color = shirt
-	kit.socks_pattern = _kit_pattern("socks", SOCKS_PATTERNS, rng)
-	kit.socks_stripe_color = accent
-	kit.shoes_trim_color = accent
-	kit.headband = rng.randf() < 0.15
-	kit.wristbands = rng.randf() < 0.25
-	kit.accessory_color = shirt
+	kit.shirt_pattern = load(KIT_DIR + "shirt_" + outfit[0] + ".png")
+	kit.shirt_color = outfit[1]
+	kit.shirt_second_color = outfit[2]
+	kit.shirt_trim_color = outfit[3]
+	kit.shorts_color = outfit[4]
+	kit.shoes_trim_color = outfit[4]
+	kit.headband = headband
+	kit.wristbands = rng.randf() < WRISTBANDS_SHARE
 	appearance.kit = kit
 	return appearance
 
 
 static func _pick(values: Array, rng: RandomNumberGenerator) -> Variant:
 	return values[rng.randi() % values.size()]
-
-
-## A pattern of `garment` from `patterns`, none for a plain one.
-static func _kit_pattern(
-	garment: String, patterns: Array[String], rng: RandomNumberGenerator
-) -> Texture2D:
-	var pattern: String = _pick(patterns, rng)
-	return null if pattern.is_empty() else load(KIT_DIR + garment + "_" + pattern + ".png")

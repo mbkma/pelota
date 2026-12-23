@@ -13,8 +13,10 @@ const UNSET_COLOR := Color(0, 0, 0, 0)
 @export var skin_tint: Color = UNSET_COLOR
 ## Eye color (from assets/textures/players/eyes/)
 @export var eye_texture: Texture2D
-## Color of the hair, the eyebrows and the eyelashes
+## Color of the hair and the eyebrows
 @export var hair_color: Color = UNSET_COLOR
+## Color of the beard; unset it is the hair's
+@export var beard_color: Color = UNSET_COLOR
 @export var kit: KitDesign
 
 

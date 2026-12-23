@@ -11,7 +11,10 @@
 [ext_resource type="Script" uid="uid://bdi2jtuqtbtwe" path="res://scenes/player/stroke_clip.gd" id="16_strk"]
 [ext_resource type="Material" path="res://scenes/player/materials/skin.tres" id="20_skin"]
 [ext_resource type="Material" path="res://scenes/player/materials/eyes.tres" id="21_eyes"]
-[ext_resource type="Material" path="res://scenes/player/materials/hair.tres" id="22_hair"]
+[ext_resource type="Material" path="res://scenes/player/materials/strand_hair.tres" id="22_hair"]
+[ext_resource type="Material" path="res://scenes/player/materials/hair.tres" id="27_lashes"]
+[ext_resource type="Material" path="res://scenes/player/materials/necklace.tres" id="28_necklace"]
+[ext_resource type="Material" path="res://scenes/player/materials/short_hairs.tres" id="29_short_hairs"]
 [ext_resource type="Material" path="res://scenes/player/materials/cloth.tres" id="23_cloth"]
 [ext_resource type="Material" path="res://scenes/player/materials/shorts.tres" id="24_shorts"]
 [ext_resource type="Material" path="res://scenes/player/materials/shoes.tres" id="25_shoes"]
@@ -175,6 +178,9 @@ base_appearance = ExtResource("4_base")
 skin_material = ExtResource("20_skin")
 eye_material = ExtResource("21_eyes")
 hair_material = ExtResource("22_hair")
+short_hairs_material = ExtResource("29_short_hairs")
+eyelash_material = ExtResource("27_lashes")
+necklace_material = ExtResource("28_necklace")
 shirt_material = ExtResource("26_shirt")
 shorts_material = ExtResource("24_shorts")
 cloth_material = ExtResource("23_cloth")

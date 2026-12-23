@@ -23,6 +23,9 @@ const SWEAT_DROP_BURSTS: float = 0.6
 const SWEAT_DROP_BURST_TIME: float = 0.3
 ## How fast (rad/s) the body turns
 const BODY_TURN_SPEED: float = 10.0
+## Eyebrows are this much darker than the hair, so light ones still show
+const EYEBROW_DARKENING: float = 0.15
+const EYELASH_COLOR := Color(0.05, 0.035, 0.03)
 ## Bone the racket is held by (see the body's RacketAttachment)
 const RACKET_GRIP_BONE: StringName = &"RacketGrip"
 ## Hand that holds and tosses the ball for a serve (see the body's TossAttachment)
@@ -40,12 +43,16 @@ const BOUNCE_STEADY_SHARE: float = 0.55
 @export var base_appearance: PlayerAppearance
 @export_group("Materials")
 ## Materials the body's slots are drawn with, which the appearance sets the textures and colors of:
-## the skin (skin.gdshader), the eyes, the hair, eyebrows and eyelashes (hair.gdshader, taking the
-## strands from the body's own texture), and the kit (kit.gdshader): the shirt and the shorts
-## (with their folds), the cloth of the socks and the accessories, and the shoes
+## the skin (skin.gdshader), the eyes, the hair (strand_hair.gdshader), the eyebrows and the beard
+## (short_hairs.gdshader), the eyelashes (hair.gdshader, taking the strands from the body's own
+## texture), and the kit (kit.gdshader): the shirt and the shorts (with their folds), the cloth of
+## the socks and the accessories, and the shoes
 @export var skin_material: ShaderMaterial
 @export var eye_material: StandardMaterial3D
 @export var hair_material: ShaderMaterial
+@export var short_hairs_material: ShaderMaterial
+@export var eyelash_material: ShaderMaterial
+@export var necklace_material: StandardMaterial3D
 @export var shirt_material: ShaderMaterial
 @export var shorts_material: ShaderMaterial
 @export var cloth_material: ShaderMaterial
@@ -324,20 +331,40 @@ func _toss_flight_time(release: Vector3, contact: Vector3) -> float:
 func load_appearance(player_appearance: PlayerAppearance) -> void:
 	appearance = player_appearance.merged_onto(base_appearance)
 	var kit: KitDesign = appearance.kit
+	var beard_color: Color = appearance.beard_color
+	if beard_color == PlayerAppearance.UNSET_COLOR:
+		beard_color = appearance.hair_color
 	_skin_material = _dress(
 		&"Body",
 		skin_material,
-		{"skin_texture": appearance.skin_texture, "tint": appearance.skin_tint}
+		{
+			"skin_texture": appearance.skin_texture,
+			"tint": appearance.skin_tint,
+			"beard_color": beard_color,
+		}
 	)
 	var eyes: StandardMaterial3D = eye_material.duplicate()
 	eyes.albedo_texture = appearance.eye_texture
 	_slot_mesh(&"Eyes").material_override = eyes
-	for slot in [&"Hair", &"Eyebrows", &"Eyelashes"]:
-		_dress(
-			slot,
-			hair_material,
-			{"hair_texture": _body_texture(slot), "hair_color": appearance.hair_color}
-		)
+	_dress(&"Hair", hair_material, {"hair_color": appearance.hair_color})
+	_dress(
+		&"Eyebrows",
+		short_hairs_material,
+		{"hair_color": appearance.hair_color.darkened(EYEBROW_DARKENING)}
+	)
+	_dress(
+		&"Eyelashes",
+		eyelash_material,
+		{"hair_texture": _body_texture(&"Eyelashes"), "hair_color": EYELASH_COLOR}
+	)
+	if _has_slot(&"Beard"):
+		_dress(&"Beard", short_hairs_material, {"hair_color": beard_color})
+	if _has_slot(&"Cap"):
+		_dress(&"Cap", cloth_material, {"pattern": null, "main_color": kit.accessory_color})
+	if _has_slot(&"Collar"):
+		_dress(&"Collar", cloth_material, {"pattern": null, "main_color": collar_color(kit)})
+	if _has_slot(&"Necklace"):
+		_slot_mesh(&"Necklace").material_override = necklace_material
 	var shirt: ShaderMaterial = _dress(
 		&"Shirt",
 		shirt_material,
@@ -415,6 +442,16 @@ func shed_sweat(speed: float, stamina_ratio: float, delta: float) -> void:
 	sweat_drops.emitting = _drop_burst_left > 0.0
 
 
+## Color of a polo shirt's collar: the shirt's, or the trim's when the kit has one there.
+static func collar_color(kit: KitDesign) -> Color:
+	return kit.shirt_trim_color if kit.collar_trimmed else kit.shirt_color
+
+
+## Whether the body has a mesh in `slot`: not every one has a beard, a cap, a collar or a necklace.
+func _has_slot(slot: StringName) -> bool:
+	return _body.find_child(slot, true, false) != null
+
+
 ## Mesh of the body in `slot`.
 func _slot_mesh(slot: StringName) -> MeshInstance3D:
 	var mesh: MeshInstance3D = _body.find_child(slot, true, false)
@@ -432,8 +469,7 @@ func _dress(slot: StringName, material: ShaderMaterial, parameters: Dictionary) 
 	return dressed
 
 
-## The texture the body brings for the mesh in `slot` (the strands of its hair, eyebrows and
-## eyelashes).
+## The texture the body brings for the mesh in `slot` (the strands of its eyelashes).
 func _body_texture(slot: StringName) -> Texture2D:
 	var material: BaseMaterial3D = _slot_mesh(slot).mesh.surface_get_material(0)
 	assert(
