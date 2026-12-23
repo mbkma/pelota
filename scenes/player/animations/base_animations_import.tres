@@ -21,29 +21,29 @@ markers = Dictionary[StringName, float]({
 
 [sub_resource type="Resource" id="forehand"]
 script = ExtResource("2_clip")
-source = &"forehand"
+source = &"forehand_mocap"
 name = &"forehand"
 markers = Dictionary[StringName, float]({
-&"hit": 1.033,
-&"swing": 0.9
+&"hit": 1.45,
+&"swing": 1.325
 })
 
 [sub_resource type="Resource" id="forehand_down"]
 script = ExtResource("2_clip")
-source = &"forehand_down"
+source = &"forehand_down_mocap"
 name = &"forehand_down"
 markers = Dictionary[StringName, float]({
-&"hit": 0.5,
-&"swing": 0.367
+&"hit": 1.45,
+&"swing": 1.325
 })
 
 [sub_resource type="Resource" id="forehand_up"]
 script = ExtResource("2_clip")
-source = &"forehand_up"
+source = &"forehand_up_mocap"
 name = &"forehand_up"
 markers = Dictionary[StringName, float]({
-&"hit": 0.5,
-&"swing": 0.4
+&"hit": 1.45,
+&"swing": 1.325
 })
 
 [sub_resource type="Resource" id="forehand_open"]
@@ -57,38 +57,38 @@ markers = Dictionary[StringName, float]({
 
 [sub_resource type="Resource" id="backhand"]
 script = ExtResource("2_clip")
-source = &"backhand"
+source = &"backhand_mocap"
 name = &"backhand"
 markers = Dictionary[StringName, float]({
-&"hit": 1.59,
+&"hit": 1.475,
 &"swing": 1.333
 })
 
 [sub_resource type="Resource" id="backhand_down"]
 script = ExtResource("2_clip")
-source = &"backhand_down"
+source = &"backhand_down_mocap"
 name = &"backhand_down"
 markers = Dictionary[StringName, float]({
-&"hit": 0.5,
-&"swing": 0.1
+&"hit": 1.475,
+&"swing": 1.333
 })
 
 [sub_resource type="Resource" id="backhand_up"]
 script = ExtResource("2_clip")
-source = &"backhand_up"
+source = &"backhand_up_mocap"
 name = &"backhand_up"
 markers = Dictionary[StringName, float]({
-&"hit": 0.5,
-&"swing": 0.333
+&"hit": 1.475,
+&"swing": 1.333
 })
 
 [sub_resource type="Resource" id="backhand_slice"]
 script = ExtResource("2_clip")
-source = &"backhand_slice"
+source = &"backhand_slice_mocap"
 name = &"backhand_slice"
 markers = Dictionary[StringName, float]({
-&"hit": 0.233,
-&"swing": 0.1
+&"hit": 0.469,
+&"swing": 0.325
 })
 
 [resource]
