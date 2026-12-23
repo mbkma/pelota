@@ -19,8 +19,9 @@ const STAMINA_MOVE_DRAIN_BASE: float = 6.0
 ## Ball within this distance (m) of the swing's contact point at contact: perfect positioning.
 const PERFECT_CONTACT_DISTANCE: float = 0.15
 ## The ball is only hit if it passes the racket's strings: within this distance (m) of the sweet
-## spot where the racket meets it (with the hand reaching for the ball, see Model.reach_toward).
+## spot where the racket meets it, reached out toward the ball by at most MAX_REACH (m) (_reach).
 const RACKET_HEAD_RADIUS: float = 0.15
+const MAX_REACH: float = 0.45
 ## At the worst control: extra landing error (m) and share of the target's width (from the middle)
 const POOR_POSITION_ERROR_RADIUS: float = 1.2
 const POOR_POSITION_LATERAL_FACTOR: float = 0.75
@@ -168,6 +169,7 @@ var _movement := MovementController.new()
 var _swing_timer: SwingTimer
 ## Seconds until the racket is expected to meet the ball; INF while no contact is predicted.
 var _seconds_to_contact: float = INF
+var _reach: Vector3 = Vector3.ZERO
 ## Sound of a stroke hit on the run, started RUNNING_HIT_TIME before contact so that its hit
 ## lands on the contact; null for other strokes
 var _running_sound: AudioStream = null
@@ -261,7 +263,6 @@ func _process(delta: float) -> void:
 	controller.update(delta)
 	_update_controller_ui()
 	_consume_controller_stroke()
-	model.look_at_point(ball.global_position if is_instance_valid(ball) else null)
 
 
 ## Serves or queues the stroke the controller decided on, once per decision.
@@ -507,20 +508,19 @@ func _update_stroke_timing() -> void:
 func _on_swing_released() -> void:
 	# The swing has to face the net to meet the ball at the swing's contact point.
 	model.set_body_yaw(0.0)
-	model.reach_toward(Vector3.ZERO)
+	_reach = Vector3.ZERO
 	_running_sound = _pick_running_sound()
 	_start_running_sound_when_due()
 	_set_state(PlayerStateMachine.State.STROKING)
 
 
-## Lets the racket hand reach from where the swing meets the ball toward where the ball will be
-## then (see Model.reach_toward).
+## Reaches (_reach) from the swing's contact point toward the ball at contact, at most MAX_REACH.
 func _reach_for_ball() -> void:
 	if not is_instance_valid(ball) or not queued_stroke or _seconds_to_contact <= 0.0:
 		return
 	var contact: Vector3 = model.get_contact_point(_swing_timer.swing)
 	contact += _body_travel(_seconds_to_contact)
-	model.reach_toward(ball.position_in(_seconds_to_contact) - contact)
+	_reach = (ball.position_in(_seconds_to_contact) - contact).limit_length(MAX_REACH)
 
 
 ## Seconds until the ball crosses the depth (z) of the contact point before its second bounce,
@@ -557,7 +557,7 @@ func _body_travel(seconds: float) -> Vector3:
 ## contact point: 1 within PERFECT_CONTACT_DISTANCE, 0 as far as the racket reaches.
 func positioning_quality(contact_distance: float) -> float:
 	var off_by: float = contact_distance - PERFECT_CONTACT_DISTANCE
-	var reach: float = Model.MAX_REACH + RACKET_HEAD_RADIUS + Ball.RADIUS
+	var reach: float = MAX_REACH + RACKET_HEAD_RADIUS + Ball.RADIUS
 	var tolerance: float = reach - PERFECT_CONTACT_DISTANCE
 	return 1.0 - clampf(off_by / tolerance, 0.0, 1.0)
 
@@ -673,7 +673,7 @@ func _on_stroke_contact() -> void:
 		cancel_stroke()
 		return
 	var delta: float = get_physics_process_delta_time()
-	if ball.passing_distance(contact_point + model.reach, delta) > RACKET_HEAD_RADIUS + Ball.RADIUS:
+	if ball.passing_distance(contact_point + _reach, delta) > RACKET_HEAD_RADIUS + Ball.RADIUS:
 		cancel_stroke()
 		return
 	last_positioning_quality = positioning_quality(ball.passing_distance(contact_point, delta))

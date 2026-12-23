@@ -25,13 +25,6 @@ const SWEAT_DROP_BURST_TIME: float = 0.3
 const BODY_TURN_SPEED: float = 10.0
 ## Bone the racket is held by (see the body's RacketAttachment)
 const RACKET_GRIP_BONE: StringName = &"RacketGrip"
-## Farthest (m) the racket reaches out of the swing for the ball; it reaches out over
-## REACH_IN_TIME (s) before the `hit` marker and back over REACH_OUT_TIME after it.
-const MAX_REACH: float = 0.45
-const REACH_IN_TIME: float = 0.2
-const REACH_OUT_TIME: float = 0.3
-## The head turns toward what it looks at (and back) with this time constant (s)
-const LOOK_FADE_TIME: float = 0.2
 ## Hand that holds and tosses the ball for a serve (see the body's TossAttachment)
 const TOSS_HAND_BONE: StringName = &"LeftHand"
 
@@ -61,23 +54,12 @@ const TOSS_HAND_BONE: StringName = &"LeftHand"
 ## Ball held in the tossing hand before the serve: moved onto the body's TossAttachment
 @export var held_ball: Node3D
 ## How far (m) the serve toss falls from its highest point before the racket meets it
-@export_range(0.0, 1.0, 0.01, "suffix:m") var toss_drop: float = 0.35
-## Lets the racket reach out of the swing for the ball around contact (see reach_toward); moved
-## onto the body's skeleton
-@export var arm_reach: RacketReachModifier
-## Keeps the chest turned as in the stroke while the hips run with the legs; moved onto the body's
-## skeleton
-@export var torso_twist: TorsoTwistModifier
-## Turns the head to look at look_target (see look_at_point); moved onto the body's skeleton
-@export var head_look: LookAtModifier3D
-@export var look_target: Marker3D
+@export_range(0.0, 1.0, 0.01, "suffix:m") var toss_drop: float = 0.6
 
 ## The player's appearance merged onto the base appearance (see load_appearance)
 var appearance: PlayerAppearance
 ## How much the player sweats, in [0, 1]
 var sweat: float = 0.0
-## World offset (m) the racket hand reaches by at contact (see reach_toward)
-var reach: Vector3 = Vector3.ZERO
 
 ## Yaw (rad) of the body relative to the player's facing, in [-PI, PI]
 var body_yaw: float = 0.0
@@ -91,8 +73,6 @@ var _racket_sweet_spot: Vector3
 ## Body transform facing the player's facing
 var _body_base_transform: Transform3D
 
-## Point the head looks at, null for none (see look_at_point)
-var _look_point: Variant = null
 ## Seconds left of the current burst of sweat drops
 var _drop_burst_left: float = 0.0
 ## Skin material and its dry roughness, and the sweat patches drawn over the shirt
@@ -117,16 +97,6 @@ func _ready() -> void:
 			"'%s' has no 'hit' marker" % clip.animation
 		)
 	_find_contact_points()
-	animator.mixer_applied.connect(_reach_with_swing)
-	animator.mixer_applied.connect(_twist_torso_with_swing)
-
-
-func _process(delta: float) -> void:
-	var looking: bool = _look_point != null and _is_in_front(_look_point)
-	if looking:
-		look_target.global_position = _look_point
-	var follow: float = 1.0 - exp(-delta / LOOK_FADE_TIME)
-	head_look.influence = lerpf(head_look.influence, 1.0 if looking else 0.0, follow)
 
 
 ## Shows `body` (an imported player body) instead of the scene's default body; none keeps the
@@ -148,17 +118,11 @@ func load_body(body: PackedScene) -> void:
 	_find_contact_points()
 
 
-## Moves the racket, the sweat drops and the held ball onto the attachments of `body`, and the
-## torso twist, the arm reach and the head look onto its skeleton (in this order of processing).
+## Moves the racket, the sweat drops and the held ball onto the attachments of `body`.
 func _attach_to(body: Node3D) -> void:
-	var skeleton: Skeleton3D = body.get_node("%GeneralSkeleton")
 	racket.reparent(body.get_node("%RacketAttachment"), false)
 	sweat_drops.reparent(body.get_node("%HeadAttachment"), false)
 	held_ball.reparent(body.get_node("%TossAttachment"), false)
-	torso_twist.reparent(skeleton, false)
-	arm_reach.reparent(skeleton, false)
-	head_look.reparent(skeleton, false)
-	head_look.target_node = head_look.get_path_to(look_target)
 
 
 ## Turns the body toward `yaw` (rad, relative to the player's facing) the shorter way round, at
@@ -181,7 +145,6 @@ func _find_contact_points() -> void:
 	_skeleton_in_model = global_transform.affine_inverse() * _skeleton.global_transform
 	set_body_yaw(yaw)
 	_racket_sweet_spot = racket.transform * racket.sweet_spot.position
-	arm_reach.sweet_spot = _racket_sweet_spot
 	var grip: int = _skeleton.find_bone(RACKET_GRIP_BONE)
 	for clip in stroke_clips:
 		var animation: Animation = animator.get_animation(clip.animation)
@@ -245,67 +208,6 @@ func get_racket_contact_point(stroke: Stroke) -> Vector3:
 	return get_contact_point(get_stroke_blend(stroke))
 
 
-## Lets the racket hand reach out by `offset` (world, m; at most MAX_REACH) at the `hit` marker
-## of the playing swing, to meet a ball the swing alone would miss.
-func reach_toward(offset: Vector3) -> void:
-	reach = offset.limit_length(MAX_REACH)
-	arm_reach.reach = reach
-
-
-## Turns the head toward `point` (world) while it is in front of the body, or back to the
-## animation for null.
-func look_at_point(point: Variant) -> void:
-	_look_point = point
-
-
-## Whether `point` (world) is in front of the body: the head turns only that far.
-func _is_in_front(point: Vector3) -> bool:
-	# The model faces -z at body yaw 0.
-	var facing: Vector3 = -(global_basis * Basis(Vector3.UP, body_yaw)).z
-	var offset: Vector3 = point - global_position
-	return offset.x * facing.x + offset.z * facing.z > 0.0
-
-
-## Turns the chest back to the stroke's turn as far as the hips run with the legs (see
-## TorsoTwistModifier).
-func _twist_torso_with_swing() -> void:
-	var swing: StrokeBlend = animator.get_stroke()
-	torso_twist.influence = animator.get_running_legs() if swing else 0.0
-	if torso_twist.influence <= 0.0:
-		return
-	var clip_times: Vector2 = animator.get_stroke_clip_times()
-	var hips: int = _skeleton.find_bone(TorsoTwistModifier.HIPS_BONE)
-	torso_twist.stroke_hips = (
-		ClipPose
-		. blended_bone_pose(
-			animator.get_animation(swing.low.animation),
-			clip_times.x,
-			animator.get_animation(swing.high.animation),
-			clip_times.y,
-			swing.weight,
-			_skeleton,
-			hips
-		)
-		. basis
-		. get_rotation_quaternion()
-	)
-
-
-## Lets the racket reach out around the `hit` marker of the swing just applied.
-func _reach_with_swing() -> void:
-	var swing: StrokeBlend = animator.get_stroke()
-	if not swing:
-		arm_reach.influence = 0.0
-		return
-	var hit_time: float = animator.get_marker_time(swing, PlayerAnimator.HIT_MARKER)
-	var time: float = animator.get_stroke_time()
-	arm_reach.influence = (
-		smoothstep(hit_time - REACH_IN_TIME, hit_time, time)
-		if time <= hit_time
-		else 1.0 - smoothstep(hit_time, hit_time + REACH_OUT_TIME, time)
-	)
-
-
 ## Shows or hides the ball in the tossing hand.
 func hold_ball(holding: bool) -> void:
 	held_ball.visible = holding
@@ -342,18 +244,16 @@ func get_serve_seconds_to_contact() -> float:
 	)
 
 
-## Pose of the model for a replay: the animation, the body's yaw and the racket's reach.
+## Pose of the model for a replay: the animation and the body's yaw.
 func get_snapshot() -> Dictionary:
 	var snapshot: Dictionary = animator.get_snapshot()
 	snapshot["body_yaw"] = body_yaw
-	snapshot["reach"] = reach
 	return snapshot
 
 
 ## Reproduce a pose recorded with `get_snapshot` (used by replays).
 func apply_snapshot(snapshot: Dictionary) -> void:
 	set_body_yaw(snapshot["body_yaw"])
-	reach_toward(snapshot["reach"])
 	animator.apply_snapshot(snapshot)
 
 

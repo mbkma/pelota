@@ -7,9 +7,7 @@
 [ext_resource type="AnimationLibrary" uid="uid://bai5xelq5f7fg" path="res://scenes/player/animations/player_animations.tres" id="5_library"]
 [ext_resource type="Script" uid="uid://d3nm5cxs313ml" path="res://scenes/player/player_animator.gd" id="7_animator"]
 [ext_resource type="AnimationNodeBlendTree" uid="uid://cl8jd25st54sp" path="res://scenes/player/animations/player_animation_tree.tres" id="8_tree"]
-[ext_resource type="Script" uid="uid://cmu00yagkg44i" path="res://scenes/player/rig/racket_reach_modifier.gd" id="9_reach"]
 [ext_resource type="PackedScene" path="res://scenes/ball/tennis_ball.tscn" id="10_ball"]
-[ext_resource type="Script" uid="uid://5yv0vmxyfjbc" path="res://scenes/player/rig/torso_twist_modifier.gd" id="11_twist"]
 [ext_resource type="Script" uid="uid://bdi2jtuqtbtwe" path="res://scenes/player/stroke_clip.gd" id="16_strk"]
 [ext_resource type="Material" path="res://scenes/player/materials/skin.tres" id="20_skin"]
 [ext_resource type="Material" path="res://scenes/player/materials/eyes.tres" id="21_eyes"]
@@ -80,7 +78,7 @@ height = 0.016
 radial_segments = 8
 rings = 4
 
-[node name="Model" type="Node3D" unique_id=1656989274 node_paths=PackedStringArray("animator", "racket", "sweat_drops", "held_ball", "arm_reach", "torso_twist", "head_look", "look_target")]
+[node name="Model" type="Node3D" unique_id=1656989274 node_paths=PackedStringArray("animator", "racket", "sweat_drops", "held_ball")]
 script = ExtResource("1_model")
 base_appearance = ExtResource("4_base")
 skin_material = ExtResource("20_skin")
@@ -95,10 +93,6 @@ racket = NodePath("Racket")
 sweat_drops = NodePath("SweatDrops")
 stroke_clips = Array[ExtResource("16_strk")]([SubResource("StrokeClip_serve"), SubResource("StrokeClip_backhand_slice"), SubResource("StrokeClip_backhand"), SubResource("StrokeClip_backhand_down"), SubResource("StrokeClip_backhand_up"), SubResource("StrokeClip_forehand"), SubResource("StrokeClip_forehand_down"), SubResource("StrokeClip_forehand_up")])
 held_ball = NodePath("HeldBall")
-arm_reach = NodePath("ArmReach")
-torso_twist = NodePath("TorsoTwist")
-head_look = NodePath("HeadLook")
-look_target = NodePath("LookTarget")
 
 [node name="Body" parent="." unique_id=833081922 instance=ExtResource("2_body")]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, 0)
@@ -117,60 +111,6 @@ draw_pass_1 = SubResource("SphereMesh_sweat")
 [node name="HeldBall" parent="." unique_id=1739420533 instance=ExtResource("10_ball")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.048, -0.001, 0.052)
 visible = false
-
-[node name="TorsoTwist" type="SkeletonModifier3D" parent="." unique_id=1925301446]
-unique_name_in_owner = false
-process_mode = 0
-process_priority = 0
-process_physics_priority = 0
-process_thread_group = 0
-physics_interpolation_mode = 0
-auto_translate_mode = 0
-editor_description = ""
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-rotation_edit_mode = 0
-rotation_order = 2
-top_level = false
-visible = true
-visibility_parent = NodePath("")
-active = true
-influence = 0.0
-script = ExtResource("11_twist")
-
-[node name="ArmReach" type="SkeletonModifier3D" parent="." unique_id=1462935880]
-unique_name_in_owner = false
-process_mode = 0
-process_priority = 0
-process_physics_priority = 0
-process_thread_group = 0
-physics_interpolation_mode = 0
-auto_translate_mode = 0
-editor_description = ""
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-rotation_edit_mode = 0
-rotation_order = 2
-top_level = false
-visible = true
-visibility_parent = NodePath("")
-active = true
-influence = 0.0
-script = ExtResource("9_reach")
-
-[node name="HeadLook" type="LookAtModifier3D" parent="." unique_id=640219732]
-influence = 0.0
-bone_name = "Head"
-duration = 0.15
-transition_type = 1
-ease_type = 1
-use_angle_limitation = true
-symmetry_limitation = true
-primary_limit_angle = 2.443461
-primary_damp_threshold = 1.0
-secondary_limit_angle = 1.396263
-secondary_damp_threshold = 1.0
-
-[node name="LookTarget" type="Marker3D" parent="." unique_id=2021632140]
-top_level = true
 
 [node name="AnimationTree" type="AnimationTree" parent="." unique_id=697911821]
 root_node = NodePath("../Body")

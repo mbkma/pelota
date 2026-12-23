@@ -11,12 +11,12 @@ loop = true
 
 [sub_resource type="Resource" id="serve"]
 script = ExtResource("2_clip")
-source = &"serve"
+source = &"serve_mocap"
 name = &"serve"
 markers = Dictionary[StringName, float]({
-&"toss": 0.267,
-&"swing": 0.433,
-&"hit": 0.7
+&"toss": 0.533,
+&"swing": 1.2,
+&"hit": 1.3
 })
 
 [sub_resource type="Resource" id="forehand"]

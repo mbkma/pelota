@@ -1,0 +1,251 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/tools/animation_viewer/animation_viewer.gd" id="1_viewer"]
+[ext_resource type="PackedScene" uid="uid://b5t7f8r1backb" path="res://scenes/player/model.tscn" id="2_model"]
+[ext_resource type="PackedScene" uid="uid://b2t51ehdhdsfk" path="res://scenes/ball/ball.tscn" id="3_ball"]
+
+[sub_resource type="Environment" id="Environment_viewer"]
+background_mode = 1
+background_color = Color(0.22, 0.24, 0.28, 1)
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.5
+tonemap_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="Material_ground"]
+albedo_color = Color(0.36, 0.42, 0.38, 1)
+roughness = 0.9
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ground"]
+material = SubResource("Material_ground")
+size = Vector2(30, 30)
+
+[sub_resource type="ImmediateMesh" id="ImmediateMesh_lines"]
+
+[node name="AnimationViewer" type="Node3D"]
+process_priority = 100
+script = ExtResource("1_viewer")
+ball_scene = ExtResource("3_ball")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_viewer")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866, -0.354, 0.354, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 0, 6, 0)
+shadow_enabled = true
+
+[node name="Ground" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6)
+mesh = SubResource("PlaneMesh_ground")
+
+[node name="Lines" type="MeshInstance3D" parent="."]
+unique_name_in_owner = true
+mesh = SubResource("ImmediateMesh_lines")
+cast_shadow = 0
+
+[node name="Model" parent="." instance=ExtResource("2_model")]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6)
+
+[node name="CameraPivot" type="Node3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 6)
+
+[node name="Camera" type="Camera3D" parent="CameraPivot"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5)
+fov = 45.0
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Root" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Sidebar" type="PanelContainer" parent="UI/Root"]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 248.0
+offset_bottom = -112.0
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="UI/Root/Sidebar"]
+layout_mode = 2
+
+[node name="AnimationsLabel" type="Label" parent="UI/Root/Sidebar/VBox"]
+layout_mode = 2
+text = "Animations"
+
+[node name="Animations" type="ItemList" parent="UI/Root/Sidebar/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Mode" type="OptionButton" parent="UI/Root/Sidebar/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Clip: the bare clip on the AnimationPlayer.
+Game: played the way a match plays it (stroke clock, fades, locomotion)."
+selected = 0
+item_count = 2
+popup/item_0/text = "Clip"
+popup/item_0/id = 0
+popup/item_1/text = "Game"
+popup/item_1/id = 1
+
+[node name="GameTiming" type="CheckBox" parent="UI/Root/Sidebar/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Game mode: time strokes with the SwingTimer like in a match. The serve holds the ball, tosses it at `toss` and holds at `swing` until the ball has fallen far enough; other strokes meet a ball arriving after the time to contact."
+button_pressed = true
+text = "Game timing (toss / ball)"
+
+[node name="TimeToContactRow" type="HBoxContainer" parent="UI/Root/Sidebar/VBox"]
+layout_mode = 2
+
+[node name="TimeToContactLabel" type="Label" parent="UI/Root/Sidebar/VBox/TimeToContactRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Time to contact"
+
+[node name="TimeToContact" type="SpinBox" parent="UI/Root/Sidebar/VBox/TimeToContactRow"]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Game timing of strokes other than the serve: seconds the ball takes to the contact point."
+min_value = 0.1
+max_value = 3.0
+step = 0.05
+value = 1.2
+suffix = "s"
+
+[node name="PlaybackLabel" type="Label" parent="UI/Root/Sidebar/VBox"]
+layout_mode = 2
+text = "Playback"
+
+[node name="Repeat" type="CheckBox" parent="UI/Root/Sidebar/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+button_pressed = true
+text = "Repeat"
+
+[node name="AutoAdvance" type="CheckBox" parent="UI/Root/Sidebar/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Play all in turn"
+
+[node name="Follow" type="CheckBox" parent="UI/Root/Sidebar/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+button_pressed = true
+text = "Camera follows hips"
+
+[node name="Trails" type="CheckBox" parent="UI/Root/Sidebar/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+button_pressed = true
+text = "Racket / hips trails"
+
+[node name="StatsPanel" type="PanelContainer" parent="UI/Root"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -468.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = 48.0
+grow_horizontal = 0
+
+[node name="Stats" type="RichTextLabel" parent="UI/Root/StatsPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+
+[node name="Transport" type="PanelContainer" parent="UI/Root"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = -104.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="VBox" type="VBoxContainer" parent="UI/Root/Transport"]
+layout_mode = 2
+
+[node name="Buttons" type="HBoxContainer" parent="UI/Root/Transport/VBox"]
+layout_mode = 2
+
+[node name="PlayPause" type="Button" parent="UI/Root/Transport/VBox/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(72, 0)
+layout_mode = 2
+tooltip_text = "Pause / play (Space)"
+text = "Pause"
+
+[node name="Restart" type="Button" parent="UI/Root/Transport/VBox/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Restart"
+
+[node name="StepBack" type="Button" parent="UI/Root/Transport/VBox/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "One frame back (Clip mode)"
+text = "<"
+
+[node name="StepForward" type="Button" parent="UI/Root/Transport/VBox/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "One frame forward"
+text = ">"
+
+[node name="SpeedTitle" type="Label" parent="UI/Root/Transport/VBox/Buttons"]
+layout_mode = 2
+text = "  Speed"
+
+[node name="Speed" type="HSlider" parent="UI/Root/Transport/VBox/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_vertical = 4
+min_value = 0.05
+max_value = 2.0
+step = 0.05
+value = 1.0
+
+[node name="SpeedLabel" type="Label" parent="UI/Root/Transport/VBox/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "x1.00"
+
+[node name="Help" type="Label" parent="UI/Root/Transport/VBox/Buttons"]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_colors/font_color = Color(1, 1, 1, 0.5)
+text = "Drag: orbit   Wheel: zoom   1 / 2 / 3: front / side / top   Space: pause"
+
+[node name="MarkerBar" type="Control" parent="UI/Root/Transport/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Timeline" type="HSlider" parent="UI/Root/Transport/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+step = 0.001

@@ -10,8 +10,7 @@
 ## (`swing`, `hit`, `toss`, ...) lie between its two clips' by its weight; each clip is played
 ## from its own times so that both reach every marker together. Passing a marker emits
 ## `stroke_marker_reached`. While the player runs during a stroke's preparation, the legs and hips
-## keep running under it (the upper body keeps the stroke's turn, see TorsoTwistModifier); from
-## the forward swing on, the stroke's own footwork takes over.
+## keep running under it; from the forward swing on, the stroke's own footwork takes over.
 ## The tree is advanced here, right after the clock (callback mode manual), so a marker's pose is
 ## on the skeleton when it is reached.
 class_name PlayerAnimator
@@ -270,11 +269,6 @@ func get_stroke_time() -> float:
 ## Times (s) in the playing stroke's low and high clip at the stroke clock.
 func get_stroke_clip_times() -> Vector2:
 	return Vector2(_clip_time(_low_keys), _clip_time(_high_keys))
-
-
-## Share in [0, 1] of the legs and hips running under the stroke rather than following it.
-func get_running_legs() -> float:
-	return _running_legs
 
 
 ## Seconds until the playing stroke reaches `marker` at its current speed.
