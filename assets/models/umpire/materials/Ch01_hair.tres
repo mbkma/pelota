@@ -1,0 +1,14 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://byoun2pmq37nt"]
+
+[ext_resource type="Texture2D" uid="uid://uawlq1bgom0d" path="res://assets/models/umpire/umpire_0.png" id="1_s4lkb"]
+[ext_resource type="Texture2D" uid="uid://0p2qji0l2lom" path="res://assets/models/umpire/umpire_3.png" id="2_8d51f"]
+
+[resource]
+resource_name = "Ch01_hair"
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+albedo_color = Color(0.9063318, 0.9063318, 0.9063318, 1)
+albedo_texture = ExtResource("1_s4lkb")
+normal_enabled = true
+normal_texture = ExtResource("2_8d51f")

@@ -3,3 +3,7 @@
 
 # Exclude github directory
 /.github        export-ignore
+
+# Models are stored with Git LFS (install git-lfs before cloning)
+*.glb filter=lfs diff=lfs merge=lfs -text
+*.fbx filter=lfs diff=lfs merge=lfs -text

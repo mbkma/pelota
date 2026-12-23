@@ -1,0 +1,15 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bc6d4sssfap3n"]
+
+[ext_resource type="Texture2D" uid="uid://uawlq1bgom0d" path="res://assets/models/umpire/umpire_0.png" id="1_6svgt"]
+[ext_resource type="Texture2D" uid="uid://0p2qji0l2lom" path="res://assets/models/umpire/umpire_3.png" id="2_ue6cb"]
+
+[resource]
+resource_name = "Ch01_body"
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+albedo_color = Color(0.9063318, 0.9063318, 0.9063318, 1)
+albedo_texture = ExtResource("1_6svgt")
+roughness = 0.85
+normal_enabled = true
+normal_texture = ExtResource("2_ue6cb")
