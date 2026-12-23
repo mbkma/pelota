@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://qggb6a4vvyx0"]
 
-[ext_resource type="Script" path="res://scenes/tools/ideal_position_marker.gd" id="1_marker"]
+[ext_resource type="Script" uid="uid://7c6pli3m42bo" path="res://scenes/tools/ideal_position_marker.gd" id="1_marker"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ring"]
 render_priority = 10
@@ -19,16 +19,16 @@ ring_segments = 8
 size = Vector3(0.12, 0.002, 1)
 
 [node name="IdealPositionMarker" type="Node3D" unique_id=1314660412]
-script = ExtResource("1_marker")
 top_level = true
 visible = false
+script = ExtResource("1_marker")
 
 [node name="Ring" type="MeshInstance3D" parent="." unique_id=772134096]
 transform = Transform3D(1, 0, 0, 0, 0.02, 0, 0, 0, 1, 0, 0.006, 0)
 cast_shadow = 0
 mesh = SubResource("TorusMesh_ring")
 
-[node name="Range" type="MeshInstance3D" parent="."]
+[node name="Range" type="MeshInstance3D" parent="." unique_id=398331152]
 top_level = true
 visible = false
 cast_shadow = 0

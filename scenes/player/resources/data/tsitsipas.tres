@@ -1,12 +1,12 @@
 [gd_resource type="Resource" script_class="PlayerData" format=3 uid="uid://cu53kxc2gh82n"]
 
-[ext_resource type="Script" path="res://scenes/player/player_data.gd" id="1"]
-[ext_resource type="Resource" path="res://scenes/player/resources/appearances/tsitsipas.tres" id="1_2gm7t"]
-[ext_resource type="Script" path="res://scenes/player/player_stats_profile.gd" id="2"]
-[ext_resource type="AudioStream" path="res://assets/sounds/effects/umpire/names/tsitsipas.ogg" id="2_lfh2n"]
-[ext_resource type="Resource" path="res://scenes/player/resources/play_styles/tsitsipas.tres" id="3_07l03"]
-[ext_resource type="Resource" path="res://scenes/player/racket/designs/wilson_blade.tres" id="3_8b0w5"]
-[ext_resource type="PackedScene" path="res://assets/models/players/tsitsipas/tsitsipas.glb" id="20_body"]
+[ext_resource type="Script" uid="uid://lol13m6x68fn" path="res://scenes/player/player_data.gd" id="1"]
+[ext_resource type="Resource" uid="uid://c82trw2mnec4c" path="res://scenes/player/resources/appearances/tsitsipas.tres" id="1_2gm7t"]
+[ext_resource type="Script" uid="uid://cm16m50fsryb1" path="res://scenes/player/player_stats_profile.gd" id="2"]
+[ext_resource type="AudioStream" uid="uid://cyqr1j7jlxywj" path="res://assets/sounds/effects/umpire/names/tsitsipas.ogg" id="2_lfh2n"]
+[ext_resource type="Resource" uid="uid://c84nk47c0ud1l" path="res://scenes/player/resources/play_styles/tsitsipas.tres" id="3_07l03"]
+[ext_resource type="Resource" uid="uid://b6gdxyikoqwjj" path="res://scenes/player/racket/designs/wilson_blade.tres" id="3_8b0w5"]
+[ext_resource type="PackedScene" uid="uid://j0qmqokqs4os" path="res://assets/models/players/tsitsipas/tsitsipas.glb" id="20_body"]
 
 [sub_resource type="Resource" id="Resource_tsitsipas_stats"]
 script = ExtResource("2")

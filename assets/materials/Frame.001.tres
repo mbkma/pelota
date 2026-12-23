@@ -1,6 +1,6 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://cjmc6wkoalgbr"]
 
-[ext_resource type="Texture2D" uid="uid://tit0iv0b75iv" path="res://assets/models/racket/textures/rk_frame_nm.png" id="1_normal"]
+[ext_resource type="Texture2D" uid="uid://b6j2cg0kvm8b4" path="res://assets/models/racket/textures/rk_frame_nm.png" id="1_normal"]
 
 [resource]
 resource_name = "Frame.001"

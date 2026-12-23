@@ -1,26 +1,26 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bmrjf7fpbo1n1"]
 
-[ext_resource type="Script" path="res://scenes/tournament/draw/path_row.gd" id="1_path"]
+[ext_resource type="Script" uid="uid://vj4br183voko" path="res://scenes/tournament/draw/path_row.gd" id="1_path"]
 
-[node name="PathRow" type="HBoxContainer"]
+[node name="PathRow" type="HBoxContainer" unique_id=65907537]
 theme_override_constants/separation = 10
 script = ExtResource("1_path")
 
-[node name="RoundLabel" type="Label" parent="."]
+[node name="RoundLabel" type="Label" parent="." unique_id=1702530536]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(44, 0)
 layout_mode = 2
 theme_type_variation = &"MutedLabel"
 text = "R128"
 
-[node name="ResultBadge" type="PanelContainer" parent="."]
+[node name="ResultBadge" type="PanelContainer" parent="." unique_id=1637257089]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(30, 0)
 layout_mode = 2
 size_flags_vertical = 4
 theme_type_variation = &"BadgeTeal"
 
-[node name="ResultLabel" type="Label" parent="ResultBadge"]
+[node name="ResultLabel" type="Label" parent="ResultBadge" unique_id=747148003]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"BoldLabel"
@@ -28,7 +28,7 @@ theme_override_font_sizes/font_size = 15
 text = "W"
 horizontal_alignment = 1
 
-[node name="OpponentLabel" type="Label" parent="."]
+[node name="OpponentLabel" type="Label" parent="." unique_id=1545772312]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -36,7 +36,7 @@ theme_override_font_sizes/font_size = 17
 text = "C. Alcaraz (2)"
 text_overrun_behavior = 3
 
-[node name="ScoreLabel" type="Label" parent="."]
+[node name="ScoreLabel" type="Label" parent="." unique_id=302016839]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 17

@@ -130,7 +130,7 @@ const SHIRT_PATTERNS: Array[String] = [
 const SHORTS_PATTERNS: Array[String] = ["", "", "side_stripe", "waistband", "side_panels"]
 const SOCKS_PATTERNS: Array[String] = ["", "", "stripes"]
 ## Bodies of the generated players (made from pelota-files/player/presets/generic_*.json, see
-## tools/blender/generate_players.py): their height (cm) and the skin tones that suit them. A
+## pelota-files/tools/blender/generate_players.py): their height (cm) and the skin tones that suit them. A
 ## player gets one of the two bodies nearest their height.
 const BODY_DIR: String = "res://assets/models/players/"
 const GENERIC_BODIES: Dictionary[String, Dictionary] = {

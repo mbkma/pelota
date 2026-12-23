@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://t81lrrw2om8c" path="res://scenes/menus/tutorial_menu/tutorial_menu.gd" id="1_menu"]
 [ext_resource type="Resource" uid="uid://dqixh11j4u5wu" path="res://scenes/menus/tutorial_menu/tutorial_pages.tres" id="2_pages"]
-[ext_resource type="PackedScene" path="res://scenes/ui/game_logo.tscn" id="3_logo"]
+[ext_resource type="PackedScene" uid="uid://3ma2valdq8kk" path="res://scenes/ui/game_logo.tscn" id="3_logo"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_image"]
 content_margin_left = 4.0

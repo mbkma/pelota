@@ -1,12 +1,11 @@
-[gd_resource type="Resource" script_class="RacketDesign" format=3]
+[gd_resource type="Resource" script_class="RacketDesign" format=3 uid="uid://c731jty5tjwui"]
 
-[ext_resource type="Script" path="res://scenes/player/racket/racket_design.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://assets/models/racket/textures/designs/head_speed_frame.png" id="2_frame"]
-[ext_resource type="Texture2D" path="res://assets/models/racket/textures/designs/head_speed_strings.png" id="3_strings"]
+[ext_resource type="Script" uid="uid://dp6rv8dd1ep7l" path="res://scenes/player/racket/racket_design.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://b3me8pymbdbd3" path="res://assets/models/racket/textures/designs/head_speed_frame.png" id="2_frame"]
+[ext_resource type="Texture2D" uid="uid://cvpvbr08gcrec" path="res://assets/models/racket/textures/designs/head_speed_strings.png" id="3_strings"]
 
 [resource]
 script = ExtResource("1_script")
-brand = 0
 model = "SPEED"
 frame_texture = ExtResource("2_frame")
 strings_texture = ExtResource("3_strings")

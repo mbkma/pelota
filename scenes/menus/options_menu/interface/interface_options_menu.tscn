@@ -1,11 +1,11 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cu1k7ws1u06v7"]
 
-[ext_resource type="Script" path="res://scenes/menus/options_menu/interface/interface_options_menu.gd" id="1_menu"]
+[ext_resource type="Script" uid="uid://d2unc2je0mt8" path="res://scenes/menus/options_menu/interface/interface_options_menu.gd" id="1_menu"]
 [ext_resource type="Script" uid="uid://1nf36h0gms3q" path="res://addons/maaacks_game_template/base/nodes/utilities/capture_focus.gd" id="2_focus"]
 [ext_resource type="PackedScene" uid="uid://bsxh6v7j0257h" path="res://addons/maaacks_game_template/base/nodes/menus/options_menu/option_control/toggle_option_control.tscn" id="3_toggle"]
 [ext_resource type="PackedScene" uid="uid://b6bl3n5mp3m1e" path="res://addons/maaacks_game_template/base/nodes/menus/options_menu/option_control/list_option_control.tscn" id="4_list"]
 
-[node name="Interface" type="MarginContainer"]
+[node name="Interface" type="MarginContainer" unique_id=1468178807]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -13,7 +13,7 @@ theme_override_constants/margin_top = 24
 theme_override_constants/margin_bottom = 24
 script = ExtResource("1_menu")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="."]
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=2142495836]
 custom_minimum_size = Vector2(400, 0)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -21,7 +21,7 @@ alignment = 1
 script = ExtResource("2_focus")
 search_depth = 2
 
-[node name="CameraViewControl" parent="VBoxContainer" instance=ExtResource("4_list")]
+[node name="CameraViewControl" parent="VBoxContainer" unique_id=593168159 instance=ExtResource("4_list")]
 unique_name_in_owner = true
 layout_mode = 2
 lock_titles = true
@@ -33,7 +33,7 @@ key = "CameraView"
 section = "GameSettings"
 property_type = 2
 
-[node name="StrokeIndicatorControl" parent="VBoxContainer" instance=ExtResource("3_toggle")]
+[node name="StrokeIndicatorControl" parent="VBoxContainer" unique_id=293719937 instance=ExtResource("3_toggle")]
 unique_name_in_owner = true
 layout_mode = 2
 option_name = "Stroke Indicator"
@@ -41,7 +41,7 @@ option_section = 4
 key = "ShowStrokeIndicator"
 section = "GameSettings"
 
-[node name="AimMarkerControl" parent="VBoxContainer" instance=ExtResource("3_toggle")]
+[node name="AimMarkerControl" parent="VBoxContainer" unique_id=1167371340 instance=ExtResource("3_toggle")]
 unique_name_in_owner = true
 layout_mode = 2
 option_name = "Aim Marker"
@@ -49,7 +49,7 @@ option_section = 4
 key = "ShowAimMarker"
 section = "GameSettings"
 
-[node name="AiAimMarkerControl" parent="VBoxContainer" instance=ExtResource("3_toggle")]
+[node name="AiAimMarkerControl" parent="VBoxContainer" unique_id=919858047 instance=ExtResource("3_toggle")]
 unique_name_in_owner = true
 layout_mode = 2
 option_name = "AI Aim Marker"
@@ -57,7 +57,7 @@ option_section = 4
 key = "ShowAiAimMarker"
 section = "GameSettings"
 
-[node name="PositionMarkerControl" parent="VBoxContainer" instance=ExtResource("3_toggle")]
+[node name="PositionMarkerControl" parent="VBoxContainer" unique_id=213604432 instance=ExtResource("3_toggle")]
 unique_name_in_owner = true
 layout_mode = 2
 option_name = "Position Marker"
@@ -65,7 +65,7 @@ option_section = 4
 key = "ShowPositionMarker"
 section = "GameSettings"
 
-[node name="ShotRatingControl" parent="VBoxContainer" instance=ExtResource("3_toggle")]
+[node name="ShotRatingControl" parent="VBoxContainer" unique_id=1142584038 instance=ExtResource("3_toggle")]
 unique_name_in_owner = true
 layout_mode = 2
 option_name = "Shot Rating"
@@ -73,7 +73,7 @@ option_section = 4
 key = "ShowShotRating"
 section = "GameSettings"
 
-[node name="ScorePanelControl" parent="VBoxContainer" instance=ExtResource("3_toggle")]
+[node name="ScorePanelControl" parent="VBoxContainer" unique_id=1037634277 instance=ExtResource("3_toggle")]
 unique_name_in_owner = true
 layout_mode = 2
 option_name = "Score Panel"
@@ -81,7 +81,7 @@ option_section = 4
 key = "ShowScorePanel"
 section = "GameSettings"
 
-[node name="PlayerStatusControl" parent="VBoxContainer" instance=ExtResource("3_toggle")]
+[node name="PlayerStatusControl" parent="VBoxContainer" unique_id=1700680103 instance=ExtResource("3_toggle")]
 unique_name_in_owner = true
 layout_mode = 2
 option_name = "Player Status"
@@ -89,7 +89,7 @@ option_section = 4
 key = "ShowPlayerStatus"
 section = "GameSettings"
 
-[node name="AiPlayerStatusControl" parent="VBoxContainer" instance=ExtResource("3_toggle")]
+[node name="AiPlayerStatusControl" parent="VBoxContainer" unique_id=2098263738 instance=ExtResource("3_toggle")]
 unique_name_in_owner = true
 layout_mode = 2
 option_name = "AI Player Status"

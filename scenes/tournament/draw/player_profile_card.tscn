@@ -1,78 +1,78 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://7j5yresxxr3y"]
 
-[ext_resource type="Script" path="res://scenes/tournament/draw/player_profile_card.gd" id="1_profile"]
-[ext_resource type="PackedScene" path="res://scenes/tournament/draw/player_avatar.tscn" id="2_avatar"]
-[ext_resource type="PackedScene" path="res://scenes/tournament/draw/country_flag.tscn" id="3_flag"]
-[ext_resource type="PackedScene" path="res://scenes/tournament/draw/path_row.tscn" id="4_path"]
+[ext_resource type="Script" uid="uid://xdcojclyvsew" path="res://scenes/tournament/draw/player_profile_card.gd" id="1_profile"]
+[ext_resource type="PackedScene" uid="uid://bdcinpxjkqss" path="res://scenes/tournament/draw/player_avatar.tscn" id="2_avatar"]
+[ext_resource type="PackedScene" uid="uid://3sd6kfiu4wcd" path="res://scenes/tournament/draw/country_flag.tscn" id="3_flag"]
+[ext_resource type="PackedScene" uid="uid://bmrjf7fpbo1n1" path="res://scenes/tournament/draw/path_row.tscn" id="4_path"]
 
-[node name="PlayerProfileCard" type="PanelContainer"]
+[node name="PlayerProfileCard" type="PanelContainer" unique_id=1035769578]
 theme_type_variation = &"SideCard"
 script = ExtResource("1_profile")
 path_row_scene = ExtResource("4_path")
 
-[node name="Content" type="VBoxContainer" parent="."]
+[node name="Content" type="VBoxContainer" parent="." unique_id=1836258221]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="TitleLabel" type="Label" parent="Content"]
+[node name="TitleLabel" type="Label" parent="Content" unique_id=739172755]
 layout_mode = 2
 theme_type_variation = &"CardTitleLabel"
 text = "PROFILE"
 
-[node name="Head" type="HBoxContainer" parent="Content"]
+[node name="Head" type="HBoxContainer" parent="Content" unique_id=1776306231]
 layout_mode = 2
 theme_override_constants/separation = 14
 
-[node name="PlayerAvatar" parent="Content/Head" instance=ExtResource("2_avatar")]
+[node name="PlayerAvatar" parent="Content/Head" unique_id=738376258 instance=ExtResource("2_avatar")]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(72, 72)
 layout_mode = 2
 initials_font_size = 28
 
-[node name="Names" type="VBoxContainer" parent="Content/Head"]
+[node name="Names" type="VBoxContainer" parent="Content/Head" unique_id=1389900446]
 layout_mode = 2
-alignment = 1
 theme_override_constants/separation = -4
+alignment = 1
 
-[node name="FirstNameLabel" type="Label" parent="Content/Head/Names"]
+[node name="FirstNameLabel" type="Label" parent="Content/Head/Names" unique_id=1515403296]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 22
 text = "CARLOS"
 
-[node name="LastNameLabel" type="Label" parent="Content/Head/Names"]
+[node name="LastNameLabel" type="Label" parent="Content/Head/Names" unique_id=330243606]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"BoldLabel"
 theme_override_font_sizes/font_size = 32
 text = "ALCARAZ"
 
-[node name="Country" type="HBoxContainer" parent="Content"]
+[node name="Country" type="HBoxContainer" parent="Content" unique_id=1379565844]
 layout_mode = 2
 
-[node name="CountryFlag" parent="Content/Country" instance=ExtResource("3_flag")]
+[node name="CountryFlag" parent="Content/Country" unique_id=1177776681 instance=ExtResource("3_flag")]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="CountryLabel" type="Label" parent="Content/Country"]
+[node name="CountryLabel" type="Label" parent="Content/Country" unique_id=578924745]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 18
 text = "Spain"
 
-[node name="Facts" type="GridContainer" parent="Content"]
+[node name="Facts" type="GridContainer" parent="Content" unique_id=880881277]
 layout_mode = 2
 theme_override_constants/v_separation = 4
 columns = 2
 
-[node name="RankingTitleLabel" type="Label" parent="Content/Facts"]
+[node name="RankingTitleLabel" type="Label" parent="Content/Facts" unique_id=1873403809]
 custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
 theme_type_variation = &"MutedLabel"
 theme_override_font_sizes/font_size = 17
 text = "Ranking"
 
-[node name="RankingLabel" type="Label" parent="Content/Facts"]
+[node name="RankingLabel" type="Label" parent="Content/Facts" unique_id=318734968]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -82,14 +82,14 @@ text = "#3"
 horizontal_alignment = 2
 autowrap_mode = 3
 
-[node name="SeedTitleLabel" type="Label" parent="Content/Facts"]
+[node name="SeedTitleLabel" type="Label" parent="Content/Facts" unique_id=532971965]
 custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
 theme_type_variation = &"MutedLabel"
 theme_override_font_sizes/font_size = 17
 text = "Seed"
 
-[node name="SeedLabel" type="Label" parent="Content/Facts"]
+[node name="SeedLabel" type="Label" parent="Content/Facts" unique_id=2013329914]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -99,14 +99,14 @@ text = "3"
 horizontal_alignment = 2
 autowrap_mode = 3
 
-[node name="AgeTitleLabel" type="Label" parent="Content/Facts"]
+[node name="AgeTitleLabel" type="Label" parent="Content/Facts" unique_id=1719877627]
 custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
 theme_type_variation = &"MutedLabel"
 theme_override_font_sizes/font_size = 17
 text = "Age"
 
-[node name="AgeLabel" type="Label" parent="Content/Facts"]
+[node name="AgeLabel" type="Label" parent="Content/Facts" unique_id=452492946]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -116,14 +116,14 @@ text = "23"
 horizontal_alignment = 2
 autowrap_mode = 3
 
-[node name="HeightTitleLabel" type="Label" parent="Content/Facts"]
+[node name="HeightTitleLabel" type="Label" parent="Content/Facts" unique_id=248874873]
 custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
 theme_type_variation = &"MutedLabel"
 theme_override_font_sizes/font_size = 17
 text = "Height"
 
-[node name="HeightLabel" type="Label" parent="Content/Facts"]
+[node name="HeightLabel" type="Label" parent="Content/Facts" unique_id=75097661]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -133,14 +133,14 @@ text = "183 cm"
 horizontal_alignment = 2
 autowrap_mode = 3
 
-[node name="PlaysTitleLabel" type="Label" parent="Content/Facts"]
+[node name="PlaysTitleLabel" type="Label" parent="Content/Facts" unique_id=2048675010]
 custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
 theme_type_variation = &"MutedLabel"
 theme_override_font_sizes/font_size = 17
 text = "Plays"
 
-[node name="PlaysLabel" type="Label" parent="Content/Facts"]
+[node name="PlaysLabel" type="Label" parent="Content/Facts" unique_id=2105958420]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -150,7 +150,7 @@ text = "Right-handed, two-handed backhand"
 horizontal_alignment = 2
 autowrap_mode = 3
 
-[node name="StandingTitleLabel" type="Label" parent="Content/Facts"]
+[node name="StandingTitleLabel" type="Label" parent="Content/Facts" unique_id=476238122]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
@@ -158,7 +158,7 @@ theme_type_variation = &"MutedLabel"
 theme_override_font_sizes/font_size = 17
 text = "US Open"
 
-[node name="StandingLabel" type="Label" parent="Content/Facts"]
+[node name="StandingLabel" type="Label" parent="Content/Facts" unique_id=960169347]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -168,15 +168,15 @@ text = "Into the R16  (3-0)"
 horizontal_alignment = 2
 autowrap_mode = 3
 
-[node name="Separator" type="HSeparator" parent="Content"]
+[node name="Separator" type="HSeparator" parent="Content" unique_id=989185104]
 layout_mode = 2
 
-[node name="PathTitleLabel" type="Label" parent="Content"]
+[node name="PathTitleLabel" type="Label" parent="Content" unique_id=399156108]
 layout_mode = 2
 theme_type_variation = &"MutedLabel"
 theme_override_font_sizes/font_size = 18
 text = "Path"
 
-[node name="PathRows" type="VBoxContainer" parent="Content"]
+[node name="PathRows" type="VBoxContainer" parent="Content" unique_id=26308697]
 unique_name_in_owner = true
 layout_mode = 2

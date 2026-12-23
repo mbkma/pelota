@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bgtage3xu44li" path="res://scenes/environments/crowd/crowd.gd" id="1_a7rkt"]
 [ext_resource type="Script" uid="uid://dfeyuegrtu4mk" path="res://scenes/environments/crowd/crowd_audio_config.gd" id="5_gs5kl"]
-[ext_resource type="Resource" path="res://scenes/environments/us_open/arthur_ashe/seating.res" id="6_seating"]
+[ext_resource type="Resource" uid="uid://caw7xep3jkeol" path="res://scenes/environments/us_open/arthur_ashe/seating.res" id="6_seating"]
 [ext_resource type="Resource" uid="uid://cd1vrmlg6sfga" path="res://scenes/environments/crowd/spectators.tres" id="7_spectators"]
 [ext_resource type="AudioStream" uid="uid://cm4f71rp8uubs" path="res://assets/sounds/effects/crowd/ambience_01.wav" id="crowd_ambience_01"]
 [ext_resource type="AudioStream" uid="uid://wo2dki21qy4i" path="res://assets/sounds/effects/crowd/ambience_02.wav" id="crowd_ambience_02"]

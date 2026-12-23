@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="AnimationSetImport" format=3]
+[gd_resource type="Resource" script_class="AnimationSetImport" format=3 uid="uid://bowdsuk2wvljw"]
 
 [ext_resource type="Script" uid="uid://b8hbrkn7o3y3c" path="res://scenes/player/rig/animation_set_import.gd" id="1_set"]
 [ext_resource type="Script" uid="uid://l46m2y770xo0" path="res://scenes/player/rig/animation_clip_import.gd" id="2_clip"]
@@ -14,9 +14,9 @@ script = ExtResource("2_clip")
 source = &"serve_mocap"
 name = &"serve"
 markers = Dictionary[StringName, float]({
-&"toss": 0.533,
+&"hit": 1.3,
 &"swing": 1.2,
-&"hit": 1.3
+&"toss": 0.533
 })
 
 [sub_resource type="Resource" id="forehand"]
@@ -24,8 +24,8 @@ script = ExtResource("2_clip")
 source = &"forehand"
 name = &"forehand"
 markers = Dictionary[StringName, float]({
-&"swing": 0.9,
-&"hit": 1.033
+&"hit": 1.033,
+&"swing": 0.9
 })
 
 [sub_resource type="Resource" id="forehand_down"]
@@ -33,8 +33,8 @@ script = ExtResource("2_clip")
 source = &"forehand_down"
 name = &"forehand_down"
 markers = Dictionary[StringName, float]({
-&"swing": 0.367,
-&"hit": 0.5
+&"hit": 0.5,
+&"swing": 0.367
 })
 
 [sub_resource type="Resource" id="forehand_up"]
@@ -42,8 +42,8 @@ script = ExtResource("2_clip")
 source = &"forehand_up"
 name = &"forehand_up"
 markers = Dictionary[StringName, float]({
-&"swing": 0.4,
-&"hit": 0.5
+&"hit": 0.5,
+&"swing": 0.4
 })
 
 [sub_resource type="Resource" id="forehand_open"]
@@ -51,8 +51,8 @@ script = ExtResource("2_clip")
 source = &"forehand_open"
 name = &"forehand_open"
 markers = Dictionary[StringName, float]({
-&"swing": 0.9,
-&"hit": 1.033
+&"hit": 1.033,
+&"swing": 0.9
 })
 
 [sub_resource type="Resource" id="backhand"]
@@ -60,8 +60,8 @@ script = ExtResource("2_clip")
 source = &"backhand"
 name = &"backhand"
 markers = Dictionary[StringName, float]({
-&"swing": 1.333,
-&"hit": 1.59
+&"hit": 1.59,
+&"swing": 1.333
 })
 
 [sub_resource type="Resource" id="backhand_down"]
@@ -69,8 +69,8 @@ script = ExtResource("2_clip")
 source = &"backhand_down"
 name = &"backhand_down"
 markers = Dictionary[StringName, float]({
-&"swing": 0.1,
-&"hit": 0.5
+&"hit": 0.5,
+&"swing": 0.1
 })
 
 [sub_resource type="Resource" id="backhand_up"]
@@ -78,8 +78,8 @@ script = ExtResource("2_clip")
 source = &"backhand_up"
 name = &"backhand_up"
 markers = Dictionary[StringName, float]({
-&"swing": 0.333,
-&"hit": 0.5
+&"hit": 0.5,
+&"swing": 0.333
 })
 
 [sub_resource type="Resource" id="backhand_slice"]
@@ -87,8 +87,8 @@ script = ExtResource("2_clip")
 source = &"backhand_slice"
 name = &"backhand_slice"
 markers = Dictionary[StringName, float]({
-&"swing": 0.1,
-&"hit": 0.233
+&"hit": 0.233,
+&"swing": 0.1
 })
 
 [resource]

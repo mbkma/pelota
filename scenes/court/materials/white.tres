@@ -1,19 +1,18 @@
-[gd_resource type="StandardMaterial3D" format=3]
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cn3nqp7ejayn5"]
 
-[ext_resource type="Texture2D" path="res://assets/textures/pbr/fabric_082a/fabric_082a_roughness.jpg" id="1_roughness"]
-[ext_resource type="Texture2D" path="res://assets/textures/pbr/fabric_082a/fabric_082a_normalgl.jpg" id="2_normalgl"]
+[ext_resource type="Texture2D" uid="uid://cnqr0ba5j6sg4" path="res://assets/textures/pbr/fabric_082a/fabric_082a_roughness.jpg" id="1_roughness"]
+[ext_resource type="Texture2D" uid="uid://d3h0hp1e1rjmg" path="res://assets/textures/pbr/fabric_082a/fabric_082a_normalgl.jpg" id="2_normalgl"]
 
 [resource]
 resource_name = "white"
 vertex_color_use_as_albedo = true
-albedo_color = Color(0.94, 0.94, 0.92, 1.0)
+albedo_color = Color(0.94, 0.94, 0.92, 1)
 roughness = 0.8
 roughness_texture = ExtResource("1_roughness")
-roughness_texture_channel = 0
 normal_enabled = true
 normal_scale = 0.6
 normal_texture = ExtResource("2_normalgl")
-uv1_scale = Vector3(8.0, 8.0, 8.0)
+uv1_scale = Vector3(8, 8, 8)
 uv1_triplanar = true
 uv1_world_triplanar = true
 texture_filter = 5

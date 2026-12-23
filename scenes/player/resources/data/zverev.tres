@@ -1,12 +1,12 @@
 [gd_resource type="Resource" script_class="PlayerData" format=3 uid="uid://c53uv3c4e0lmn"]
 
-[ext_resource type="Script" path="res://scenes/player/player_data.gd" id="1"]
-[ext_resource type="Resource" path="res://scenes/player/resources/appearances/zverev.tres" id="1_28pbg"]
-[ext_resource type="Script" path="res://scenes/player/player_stats_profile.gd" id="2"]
-[ext_resource type="AudioStream" path="res://assets/sounds/effects/umpire/names/zverev.ogg" id="2_0nh3o"]
-[ext_resource type="Resource" path="res://scenes/player/resources/play_styles/zverev.tres" id="3_j2vlj"]
-[ext_resource type="Resource" path="res://scenes/player/racket/designs/head_gravity.tres" id="3_vjol0"]
-[ext_resource type="PackedScene" path="res://assets/models/players/zverev/zverev.glb" id="20_body"]
+[ext_resource type="Script" uid="uid://lol13m6x68fn" path="res://scenes/player/player_data.gd" id="1"]
+[ext_resource type="Resource" uid="uid://t1k752568ugt" path="res://scenes/player/resources/appearances/zverev.tres" id="1_28pbg"]
+[ext_resource type="Script" uid="uid://cm16m50fsryb1" path="res://scenes/player/player_stats_profile.gd" id="2"]
+[ext_resource type="AudioStream" uid="uid://j6qm340g70il" path="res://assets/sounds/effects/umpire/names/zverev.ogg" id="2_0nh3o"]
+[ext_resource type="Resource" uid="uid://cp5xo4rh8to34" path="res://scenes/player/resources/play_styles/zverev.tres" id="3_j2vlj"]
+[ext_resource type="Resource" uid="uid://bymiqna37o3lb" path="res://scenes/player/racket/designs/head_gravity.tres" id="3_vjol0"]
+[ext_resource type="PackedScene" uid="uid://bjiu8u635bbj2" path="res://assets/models/players/zverev/zverev.glb" id="20_body"]
 
 [sub_resource type="Resource" id="Resource_zverev_stats"]
 script = ExtResource("2")

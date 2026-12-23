@@ -1,6 +1,6 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://dnvb2ogqs8r7v"]
 
-[ext_resource type="Texture2D" uid="uid://dkwulm2x4cpn2" path="res://assets/models/racket/textures/rk_gut_nm.png" id="1_normal"]
+[ext_resource type="Texture2D" uid="uid://dbml7p58vor7x" path="res://assets/models/racket/textures/rk_gut_nm.png" id="1_normal"]
 
 [resource]
 resource_name = "strings.001"

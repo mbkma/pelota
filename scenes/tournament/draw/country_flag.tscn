@@ -1,11 +1,13 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://3sd6kfiu4wcd"]
 
-[ext_resource type="Script" path="res://scenes/tournament/draw/country_flag.gd" id="1_flag"]
+[ext_resource type="Texture2D" uid="uid://dcrorbk0onl3q" path="res://assets/textures/flags/USA.svg" id="1_8bvrh"]
+[ext_resource type="Script" uid="uid://cavtiacrf28sw" path="res://scenes/tournament/draw/country_flag.gd" id="1_flag"]
 
-[node name="CountryFlag" type="TextureRect"]
+[node name="CountryFlag" type="TextureRect" unique_id=460165756]
 custom_minimum_size = Vector2(24, 18)
 size_flags_vertical = 4
 mouse_filter = 2
+texture = ExtResource("1_8bvrh")
 expand_mode = 1
 script = ExtResource("1_flag")
 country_code = "USA"

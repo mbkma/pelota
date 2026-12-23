@@ -13,4 +13,3 @@ script = ExtResource("1")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1117245061]
 shape = SubResource("3")
-

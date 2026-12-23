@@ -43,7 +43,7 @@ License: [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
 
 #### Player Shorts (mindfront_male_swimming_trunks_01)
 Author: Mindfront (Sweden)  
-Source: [MakeHuman asset pack pants03](https://static.makehumancommunity.org/assets/assetpacks.html), reworked for the kit (see `tools/blender/make_player_kit.py`)  
+Source: [MakeHuman asset pack pants03](https://static.makehumancommunity.org/assets/assetpacks.html), reworked for the kit (see `pelota-files/tools/blender/make_player_kit.py`)  
 License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 #### Godot Engine Logo

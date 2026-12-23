@@ -1,6 +1,6 @@
 ## What a player wears: the colors of each garment of the kit and the patterns they are laid out in
 ## (see scenes/player/materials/kit.gdshader). A pattern is a mask from assets/textures/players/kit/
-## for its garment (made by tools/blender/make_player_textures.py): its green parts take the second
+## for its garment (made by pelota-files/tools/blender/make_player_textures.py): its green parts take the second
 ## color, its blue parts the trim color, the rest the main color; none is plain.
 class_name KitDesign
 extends Resource

@@ -7,7 +7,7 @@
 [ext_resource type="AnimationLibrary" uid="uid://bai5xelq5f7fg" path="res://scenes/player/animations/player_animations.tres" id="5_library"]
 [ext_resource type="Script" uid="uid://d3nm5cxs313ml" path="res://scenes/player/player_animator.gd" id="7_animator"]
 [ext_resource type="AnimationNodeBlendTree" uid="uid://cl8jd25st54sp" path="res://scenes/player/animations/player_animation_tree.tres" id="8_tree"]
-[ext_resource type="PackedScene" path="res://scenes/ball/tennis_ball.tscn" id="10_ball"]
+[ext_resource type="PackedScene" uid="uid://bvt7ms0611d53" path="res://scenes/ball/tennis_ball.tscn" id="10_ball"]
 [ext_resource type="Script" uid="uid://bdi2jtuqtbtwe" path="res://scenes/player/stroke_clip.gd" id="16_strk"]
 [ext_resource type="Material" path="res://scenes/player/materials/skin.tres" id="20_skin"]
 [ext_resource type="Material" path="res://scenes/player/materials/eyes.tres" id="21_eyes"]

@@ -1,6 +1,6 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://7rrkl80b17le"]
 
-[ext_resource type="Script" path="res://scenes/tools/animation_viewer/animation_viewer.gd" id="1_viewer"]
+[ext_resource type="Script" uid="uid://bttwt1k5vtg1e" path="res://scenes/tools/animation_viewer/animation_viewer.gd" id="1_viewer"]
 [ext_resource type="PackedScene" uid="uid://b5t7f8r1backb" path="res://scenes/player/model.tscn" id="2_model"]
 [ext_resource type="PackedScene" uid="uid://b2t51ehdhdsfk" path="res://scenes/ball/ball.tscn" id="3_ball"]
 
@@ -22,43 +22,43 @@ size = Vector2(30, 30)
 
 [sub_resource type="ImmediateMesh" id="ImmediateMesh_lines"]
 
-[node name="AnimationViewer" type="Node3D"]
+[node name="AnimationViewer" type="Node3D" unique_id=1125509357]
 process_priority = 100
 script = ExtResource("1_viewer")
 ball_scene = ExtResource("3_ball")
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=388206957]
 environment = SubResource("Environment_viewer")
 
-[node name="Sun" type="DirectionalLight3D" parent="."]
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=400828372]
 transform = Transform3D(0.866, -0.354, 0.354, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 0, 6, 0)
 shadow_enabled = true
 
-[node name="Ground" type="MeshInstance3D" parent="."]
+[node name="Ground" type="MeshInstance3D" parent="." unique_id=916781487]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6)
 mesh = SubResource("PlaneMesh_ground")
 
-[node name="Lines" type="MeshInstance3D" parent="."]
+[node name="Lines" type="MeshInstance3D" parent="." unique_id=579925316]
 unique_name_in_owner = true
-mesh = SubResource("ImmediateMesh_lines")
 cast_shadow = 0
+mesh = SubResource("ImmediateMesh_lines")
 
-[node name="Model" parent="." instance=ExtResource("2_model")]
+[node name="Model" parent="." unique_id=1331892017 instance=ExtResource("2_model")]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6)
 
-[node name="CameraPivot" type="Node3D" parent="."]
+[node name="CameraPivot" type="Node3D" parent="." unique_id=580790172]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 6)
 
-[node name="Camera" type="Camera3D" parent="CameraPivot"]
+[node name="Camera" type="Camera3D" parent="CameraPivot" unique_id=1595384843]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5)
 fov = 45.0
 
-[node name="UI" type="CanvasLayer" parent="."]
+[node name="UI" type="CanvasLayer" parent="." unique_id=552334987]
 
-[node name="Root" type="Control" parent="UI"]
+[node name="Root" type="Control" parent="UI" unique_id=1735276439]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -67,7 +67,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Sidebar" type="PanelContainer" parent="UI/Root"]
+[node name="Sidebar" type="PanelContainer" parent="UI/Root" unique_id=209539079]
 layout_mode = 1
 anchors_preset = 9
 anchor_bottom = 1.0
@@ -77,19 +77,19 @@ offset_right = 248.0
 offset_bottom = -112.0
 grow_vertical = 2
 
-[node name="VBox" type="VBoxContainer" parent="UI/Root/Sidebar"]
+[node name="VBox" type="VBoxContainer" parent="UI/Root/Sidebar" unique_id=1358899381]
 layout_mode = 2
 
-[node name="AnimationsLabel" type="Label" parent="UI/Root/Sidebar/VBox"]
+[node name="AnimationsLabel" type="Label" parent="UI/Root/Sidebar/VBox" unique_id=1305834326]
 layout_mode = 2
 text = "Animations"
 
-[node name="Animations" type="ItemList" parent="UI/Root/Sidebar/VBox"]
+[node name="Animations" type="ItemList" parent="UI/Root/Sidebar/VBox" unique_id=434460065]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Mode" type="OptionButton" parent="UI/Root/Sidebar/VBox"]
+[node name="Mode" type="OptionButton" parent="UI/Root/Sidebar/VBox" unique_id=990159161]
 unique_name_in_owner = true
 layout_mode = 2
 tooltip_text = "Clip: the bare clip on the AnimationPlayer.
@@ -101,59 +101,59 @@ popup/item_0/id = 0
 popup/item_1/text = "Game"
 popup/item_1/id = 1
 
-[node name="GameTiming" type="CheckBox" parent="UI/Root/Sidebar/VBox"]
+[node name="GameTiming" type="CheckBox" parent="UI/Root/Sidebar/VBox" unique_id=956302293]
 unique_name_in_owner = true
 layout_mode = 2
 tooltip_text = "Game mode: time strokes with the SwingTimer like in a match. The serve holds the ball, tosses it at `toss` and holds at `swing` until the ball has fallen far enough; other strokes meet a ball arriving after the time to contact."
 button_pressed = true
 text = "Game timing (toss / ball)"
 
-[node name="TimeToContactRow" type="HBoxContainer" parent="UI/Root/Sidebar/VBox"]
+[node name="TimeToContactRow" type="HBoxContainer" parent="UI/Root/Sidebar/VBox" unique_id=1231530365]
 layout_mode = 2
 
-[node name="TimeToContactLabel" type="Label" parent="UI/Root/Sidebar/VBox/TimeToContactRow"]
+[node name="TimeToContactLabel" type="Label" parent="UI/Root/Sidebar/VBox/TimeToContactRow" unique_id=1874012732]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Time to contact"
 
-[node name="TimeToContact" type="SpinBox" parent="UI/Root/Sidebar/VBox/TimeToContactRow"]
+[node name="TimeToContact" type="SpinBox" parent="UI/Root/Sidebar/VBox/TimeToContactRow" unique_id=1539912094]
 unique_name_in_owner = true
 layout_mode = 2
 tooltip_text = "Game timing of strokes other than the serve: seconds the ball takes to the contact point."
 min_value = 0.1
 max_value = 3.0
 step = 0.05
-value = 1.2
+value = 1.2000000000000002
 suffix = "s"
 
-[node name="PlaybackLabel" type="Label" parent="UI/Root/Sidebar/VBox"]
+[node name="PlaybackLabel" type="Label" parent="UI/Root/Sidebar/VBox" unique_id=403245891]
 layout_mode = 2
 text = "Playback"
 
-[node name="Repeat" type="CheckBox" parent="UI/Root/Sidebar/VBox"]
+[node name="Repeat" type="CheckBox" parent="UI/Root/Sidebar/VBox" unique_id=1995241059]
 unique_name_in_owner = true
 layout_mode = 2
 button_pressed = true
 text = "Repeat"
 
-[node name="AutoAdvance" type="CheckBox" parent="UI/Root/Sidebar/VBox"]
+[node name="AutoAdvance" type="CheckBox" parent="UI/Root/Sidebar/VBox" unique_id=140606471]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Play all in turn"
 
-[node name="Follow" type="CheckBox" parent="UI/Root/Sidebar/VBox"]
+[node name="Follow" type="CheckBox" parent="UI/Root/Sidebar/VBox" unique_id=429009043]
 unique_name_in_owner = true
 layout_mode = 2
 button_pressed = true
 text = "Camera follows hips"
 
-[node name="Trails" type="CheckBox" parent="UI/Root/Sidebar/VBox"]
+[node name="Trails" type="CheckBox" parent="UI/Root/Sidebar/VBox" unique_id=600046599]
 unique_name_in_owner = true
 layout_mode = 2
 button_pressed = true
 text = "Racket / hips trails"
 
-[node name="StatsPanel" type="PanelContainer" parent="UI/Root"]
+[node name="StatsPanel" type="PanelContainer" parent="UI/Root" unique_id=540916528]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
@@ -164,14 +164,14 @@ offset_right = -8.0
 offset_bottom = 48.0
 grow_horizontal = 0
 
-[node name="Stats" type="RichTextLabel" parent="UI/Root/StatsPanel"]
+[node name="Stats" type="RichTextLabel" parent="UI/Root/StatsPanel" unique_id=744326680]
 unique_name_in_owner = true
 layout_mode = 2
 bbcode_enabled = true
 fit_content = true
 scroll_active = false
 
-[node name="Transport" type="PanelContainer" parent="UI/Root"]
+[node name="Transport" type="PanelContainer" parent="UI/Root" unique_id=1229136554]
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
@@ -184,41 +184,41 @@ offset_bottom = -8.0
 grow_horizontal = 2
 grow_vertical = 0
 
-[node name="VBox" type="VBoxContainer" parent="UI/Root/Transport"]
+[node name="VBox" type="VBoxContainer" parent="UI/Root/Transport" unique_id=329810674]
 layout_mode = 2
 
-[node name="Buttons" type="HBoxContainer" parent="UI/Root/Transport/VBox"]
+[node name="Buttons" type="HBoxContainer" parent="UI/Root/Transport/VBox" unique_id=679982820]
 layout_mode = 2
 
-[node name="PlayPause" type="Button" parent="UI/Root/Transport/VBox/Buttons"]
+[node name="PlayPause" type="Button" parent="UI/Root/Transport/VBox/Buttons" unique_id=951807017]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(72, 0)
 layout_mode = 2
 tooltip_text = "Pause / play (Space)"
 text = "Pause"
 
-[node name="Restart" type="Button" parent="UI/Root/Transport/VBox/Buttons"]
+[node name="Restart" type="Button" parent="UI/Root/Transport/VBox/Buttons" unique_id=560096827]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Restart"
 
-[node name="StepBack" type="Button" parent="UI/Root/Transport/VBox/Buttons"]
+[node name="StepBack" type="Button" parent="UI/Root/Transport/VBox/Buttons" unique_id=218805440]
 unique_name_in_owner = true
 layout_mode = 2
 tooltip_text = "One frame back (Clip mode)"
 text = "<"
 
-[node name="StepForward" type="Button" parent="UI/Root/Transport/VBox/Buttons"]
+[node name="StepForward" type="Button" parent="UI/Root/Transport/VBox/Buttons" unique_id=1850476255]
 unique_name_in_owner = true
 layout_mode = 2
 tooltip_text = "One frame forward"
 text = ">"
 
-[node name="SpeedTitle" type="Label" parent="UI/Root/Transport/VBox/Buttons"]
+[node name="SpeedTitle" type="Label" parent="UI/Root/Transport/VBox/Buttons" unique_id=328451505]
 layout_mode = 2
 text = "  Speed"
 
-[node name="Speed" type="HSlider" parent="UI/Root/Transport/VBox/Buttons"]
+[node name="Speed" type="HSlider" parent="UI/Root/Transport/VBox/Buttons" unique_id=1088865512]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
@@ -228,24 +228,24 @@ max_value = 2.0
 step = 0.05
 value = 1.0
 
-[node name="SpeedLabel" type="Label" parent="UI/Root/Transport/VBox/Buttons"]
+[node name="SpeedLabel" type="Label" parent="UI/Root/Transport/VBox/Buttons" unique_id=1779156001]
 unique_name_in_owner = true
 layout_mode = 2
 text = "x1.00"
 
-[node name="Help" type="Label" parent="UI/Root/Transport/VBox/Buttons"]
+[node name="Help" type="Label" parent="UI/Root/Transport/VBox/Buttons" unique_id=1827575921]
 layout_mode = 2
 size_flags_horizontal = 10
 theme_override_colors/font_color = Color(1, 1, 1, 0.5)
 text = "Drag: orbit   Wheel: zoom   1 / 2 / 3: front / side / top   Space: pause"
 
-[node name="MarkerBar" type="Control" parent="UI/Root/Transport/VBox"]
+[node name="MarkerBar" type="Control" parent="UI/Root/Transport/VBox" unique_id=464468566]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 18)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="Timeline" type="HSlider" parent="UI/Root/Transport/VBox"]
+[node name="Timeline" type="HSlider" parent="UI/Root/Transport/VBox" unique_id=786563085]
 unique_name_in_owner = true
 layout_mode = 2
 step = 0.001

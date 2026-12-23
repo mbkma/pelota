@@ -1,8 +1,17 @@
-[gd_resource type="ShaderMaterial" format=3]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://daus2me3xcsr2"]
 
-[ext_resource type="Shader" path="res://scenes/player/materials/skin.gdshader" id="1_shader"]
-[ext_resource type="Texture2D" path="res://assets/textures/players/skin/pores_normal.png" id="2_pores"]
+[ext_resource type="Shader" uid="uid://n3xo2tn1joh8" path="res://scenes/player/materials/skin.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" uid="uid://bb3lsemhl1rru" path="res://assets/textures/players/skin/pores_normal.png" id="2_pores"]
 
 [resource]
+render_priority = 0
 shader = ExtResource("1_shader")
+shader_parameter/tint = Color(1, 1, 1, 1)
 shader_parameter/pores_texture = ExtResource("2_pores")
+shader_parameter/pore_scale = 24.0
+shader_parameter/pore_strength = 0.35
+shader_parameter/roughness = 0.7
+shader_parameter/specular = 0.35
+shader_parameter/sweat = 0.0
+shader_parameter/wet_roughness = 0.25
+shader_parameter/wet_clearcoat = 0.6

@@ -1,12 +1,12 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://c24j8nrlq15uu"]
 
-[ext_resource type="Script" path="res://scenes/environments/us_open/serve_clock.gd" id="1_clock"]
+[ext_resource type="Script" uid="uid://b06v1l5n3irdq" path="res://scenes/environments/us_open/serve_clock.gd" id="1_clock"]
 [ext_resource type="FontFile" uid="uid://cv0pw4voe03yw" path="res://assets/fonts/HumanSans-Regular.otf" id="2_font"]
 
-[node name="ServeClock" type="Node3D"]
+[node name="ServeClock" type="Node3D" unique_id=782750350]
 script = ExtResource("1_clock")
 
-[node name="Seconds" type="Label3D" parent="."]
+[node name="Seconds" type="Label3D" parent="." unique_id=495341322]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0.01)
 pixel_size = 0.004
 text = "25"
@@ -14,7 +14,7 @@ font = ExtResource("2_font")
 font_size = 56
 outline_size = 0
 
-[node name="Caption" type="Label3D" parent="."]
+[node name="Caption" type="Label3D" parent="." unique_id=1811641334]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.06, 0.01)
 pixel_size = 0.004
 text = "SERVE"

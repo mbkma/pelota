@@ -1,10 +1,10 @@
-[gd_resource type="ShaderMaterial" format=3]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://b2vkgodi5me21"]
 
-[ext_resource type="Shader" path="res://scenes/court/hard_court.gdshader" id="1_shader"]
-[ext_resource type="Texture2D" path="res://assets/textures/pbr/concrete_012/concrete_012_normalgl.jpg" id="2_normal"]
-[ext_resource type="Texture2D" path="res://assets/textures/pbr/concrete_012/concrete_012_roughness.jpg" id="3_roughness"]
-[ext_resource type="Texture2D" path="res://assets/textures/court/court_tone.tres" id="4_tone"]
-[ext_resource type="Texture2D" path="res://assets/textures/court/court_scuffs.png" id="5_scuffs"]
+[ext_resource type="Shader" uid="uid://bdocrn01ksns7" path="res://scenes/court/hard_court.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" uid="uid://cve7fyhew6l6t" path="res://assets/textures/pbr/concrete_012/concrete_012_normalgl.jpg" id="2_normal"]
+[ext_resource type="Texture2D" uid="uid://dnmoegbcywt3q" path="res://assets/textures/pbr/concrete_012/concrete_012_roughness.jpg" id="3_roughness"]
+[ext_resource type="Texture2D" uid="uid://bouxyr7y4gam1" path="res://assets/textures/court/court_tone.tres" id="4_tone"]
+[ext_resource type="Texture2D" uid="uid://l3aw35yd132w" path="res://assets/textures/court/court_scuffs.png" id="5_scuffs"]
 
 [resource]
 resource_name = "line"
@@ -14,9 +14,16 @@ shader_parameter/paint_color = Color(0.95, 0.95, 0.94, 1)
 shader_parameter/roughness = 0.66
 shader_parameter/grain_normal = ExtResource("2_normal")
 shader_parameter/grain_roughness = ExtResource("3_roughness")
+shader_parameter/grain_size = 0.6
+shader_parameter/grain_strength = 0.35
+shader_parameter/grain_roughness_variation = 0.12
 shader_parameter/tone_noise = ExtResource("4_tone")
-shader_parameter/scuffs = ExtResource("5_scuffs")
+shader_parameter/tone_size = Vector2(18, 3.1)
 shader_parameter/tone_variation = Vector2(0.03, 0.02)
+shader_parameter/scuffs = ExtResource("5_scuffs")
+shader_parameter/scuff_size = 6.0
+shader_parameter/scuff_amount = 0.5
 shader_parameter/scuff_strength = 0.3
 shader_parameter/scuff_desaturation = 0.0
 shader_parameter/scuff_lift = -0.12
+shader_parameter/scuff_polish = 0.12

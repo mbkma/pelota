@@ -5,13 +5,13 @@
 [ext_resource type="PackedScene" uid="uid://dxgwhssxo575k" path="res://scenes/windows/main_menu_options_window.tscn" id="3_2k5l7"]
 [ext_resource type="PackedScene" uid="uid://3ero8hgeuhg" path="res://scenes/windows/main_menu_credits_window.tscn" id="4_vsp5b"]
 [ext_resource type="PackedScene" uid="uid://d20e40buc2w5h" path="res://scenes/menus/player_select_menu/player_opponent_select_menu.tscn" id="6_psel"]
-[ext_resource type="PackedScene" path="res://scenes/ui/game_logo.tscn" id="7_logo"]
-[ext_resource type="PackedScene" path="res://scenes/ui/music/music_director.tscn" id="8_music"]
-[ext_resource type="PackedScene" path="res://scenes/menus/main_menu/menu_background.tscn" id="9_background"]
-[ext_resource type="PackedScene" path="res://scenes/menus/tutorial_menu/tutorial_menu.tscn" id="10_tutorial"]
-[ext_resource type="PackedScene" path="res://scenes/menus/modes_menu/modes_menu.tscn" id="13_modes"]
+[ext_resource type="PackedScene" uid="uid://3ma2valdq8kk" path="res://scenes/ui/game_logo.tscn" id="7_logo"]
+[ext_resource type="PackedScene" uid="uid://daeh1yeyax474" path="res://scenes/ui/music/music_director.tscn" id="8_music"]
+[ext_resource type="PackedScene" uid="uid://c3j4t2lmd1ysn" path="res://scenes/menus/main_menu/menu_background.tscn" id="9_background"]
+[ext_resource type="PackedScene" uid="uid://bdf7ax5oi54kv" path="res://scenes/menus/tutorial_menu/tutorial_menu.tscn" id="10_tutorial"]
 [ext_resource type="PackedScene" path="res://scenes/menus/player_select_menu/training_select_menu.tscn" id="11_training_select"]
 [ext_resource type="PackedScene" path="res://scenes/menus/player_select_menu/tournament_select_menu.tscn" id="12_tournament_select"]
+[ext_resource type="PackedScene" path="res://scenes/menus/modes_menu/modes_menu.tscn" id="13_modes"]
 
 [sub_resource type="Animation" id="1"]
 resource_name = "Intro"
@@ -325,8 +325,8 @@ graph_offset = Vector2(-180.277, 49)
 script = ExtResource("2_ixa71")
 player_select_packed_scene = ExtResource("6_psel")
 music_director_scene = ExtResource("8_music")
-tutorial_packed_scene = ExtResource("10_tutorial")
 modes_packed_scene = ExtResource("13_modes")
+tutorial_packed_scene = ExtResource("10_tutorial")
 training_select_packed_scene = ExtResource("11_training_select")
 training_scene_path = "res://scenes/training/training.tscn"
 tournament_select_packed_scene = ExtResource("12_tournament_select")
@@ -378,13 +378,13 @@ modulate = Color(1, 1, 1, 0)
 [node name="MenuButtonsBoxContainer" parent="MenuContainer/MenuButtonsMargin/MenuButtonsContainer" index="0" unique_id=2017477786]
 lock = true
 
-[node name="ContinueMatchButton" type="Button" parent="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer" index="0"]
+[node name="ContinueMatchButton" type="Button" parent="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer" index="0" unique_id=1050162917]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 text = "Continue Match"
 
-[node name="ModesButton" type="Button" parent="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer" index="2"]
+[node name="ModesButton" type="Button" parent="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer" index="2" unique_id=1161548077]
 layout_mode = 2
 text = "Modes"
 

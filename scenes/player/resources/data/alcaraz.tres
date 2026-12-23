@@ -1,12 +1,12 @@
 [gd_resource type="Resource" script_class="PlayerData" format=3 uid="uid://cngw1dhrbgb21"]
 
-[ext_resource type="Resource" path="res://scenes/player/resources/appearances/alcaraz.tres" id="1_ek37y"]
-[ext_resource type="Script" path="res://scenes/player/player_data.gd" id="2_4xwx5"]
-[ext_resource type="AudioStream" path="res://assets/sounds/effects/umpire/names/alcaraz.ogg" id="2_r5to5"]
-[ext_resource type="Resource" path="res://scenes/player/racket/designs/babolat_pure_aero.tres" id="3_s3j1s"]
-[ext_resource type="Script" path="res://scenes/player/player_stats_profile.gd" id="3_vajur"]
-[ext_resource type="Resource" path="res://scenes/player/resources/play_styles/alcaraz.tres" id="4_2h7j1"]
-[ext_resource type="PackedScene" path="res://assets/models/players/alcaraz/alcaraz.glb" id="20_body"]
+[ext_resource type="Resource" uid="uid://hwe6mip5e5lg" path="res://scenes/player/resources/appearances/alcaraz.tres" id="1_ek37y"]
+[ext_resource type="Script" uid="uid://lol13m6x68fn" path="res://scenes/player/player_data.gd" id="2_4xwx5"]
+[ext_resource type="AudioStream" uid="uid://b3wc468b2oikv" path="res://assets/sounds/effects/umpire/names/alcaraz.ogg" id="2_r5to5"]
+[ext_resource type="Resource" uid="uid://8qpgsde8obog" path="res://scenes/player/racket/designs/babolat_pure_aero.tres" id="3_s3j1s"]
+[ext_resource type="Script" uid="uid://cm16m50fsryb1" path="res://scenes/player/player_stats_profile.gd" id="3_vajur"]
+[ext_resource type="Resource" uid="uid://b0seuahgkv5th" path="res://scenes/player/resources/play_styles/alcaraz.tres" id="4_2h7j1"]
+[ext_resource type="PackedScene" uid="uid://4ygmhuguii20" path="res://assets/models/players/alcaraz/alcaraz.glb" id="20_body"]
 
 [sub_resource type="Resource" id="Resource_alcaraz_stats"]
 script = ExtResource("3_vajur")

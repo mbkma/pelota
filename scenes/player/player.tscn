@@ -94,4 +94,3 @@ top_level = true
 visible = false
 
 [node name="StrokeIndicator" parent="." unique_id=507737745 instance=ExtResource("17_stroke_indicator")]
-

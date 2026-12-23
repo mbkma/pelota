@@ -1,19 +1,16 @@
-[gd_resource type="StandardMaterial3D" format=3]
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cqg2a46q8sose"]
 
-[ext_resource type="Texture2D" path="res://assets/textures/pbr/fabric_084/fabric_084_roughness.jpg" id="1_roughness"]
-[ext_resource type="Texture2D" path="res://assets/textures/pbr/fabric_084/fabric_084_normalgl.jpg" id="2_normalgl"]
+[ext_resource type="Texture2D" uid="uid://cncsi02hyvbjj" path="res://assets/textures/pbr/fabric_084/fabric_084_roughness.jpg" id="1_roughness"]
+[ext_resource type="Texture2D" uid="uid://ou6phxwpr60m" path="res://assets/textures/pbr/fabric_084/fabric_084_normalgl.jpg" id="2_normalgl"]
 
 [resource]
 resource_name = "towel"
 vertex_color_use_as_albedo = true
-albedo_color = Color(0.12, 0.13, 0.2, 1.0)
-roughness = 1.0
+albedo_color = Color(0.12, 0.13, 0.2, 1)
 roughness_texture = ExtResource("1_roughness")
-roughness_texture_channel = 0
 normal_enabled = true
-normal_scale = 1.0
 normal_texture = ExtResource("2_normalgl")
-uv1_scale = Vector3(3.0, 3.0, 3.0)
+uv1_scale = Vector3(3, 3, 3)
 uv1_triplanar = true
 uv1_world_triplanar = true
 texture_filter = 5

@@ -1,8 +1,8 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dljqwl0ojjgsd"]
 
-[ext_resource type="Script" path="res://scenes/tournament/draw/head_to_head_card.gd" id="1_h2h"]
+[ext_resource type="Script" uid="uid://6h85dca8gxgx" path="res://scenes/tournament/draw/head_to_head_card.gd" id="1_h2h"]
 [ext_resource type="PackedScene" path="res://scenes/tournament/draw/player_avatar.tscn" id="2_avatar"]
-[ext_resource type="PackedScene" path="res://scenes/tournament/draw/country_flag.tscn" id="3_flag"]
+[ext_resource type="PackedScene" uid="uid://3sd6kfiu4wcd" path="res://scenes/tournament/draw/country_flag.tscn" id="3_flag"]
 [ext_resource type="PackedScene" path="res://scenes/tournament/draw/tape_row.tscn" id="4_tape"]
 [ext_resource type="PackedScene" path="res://scenes/tournament/draw/rating_row.tscn" id="5_rating"]
 
@@ -18,41 +18,41 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(1, 0.5)
 
-[node name="HeadToHeadCard" type="PanelContainer"]
+[node name="HeadToHeadCard" type="PanelContainer" unique_id=572699494]
 theme_type_variation = &"SideCard"
 script = ExtResource("1_h2h")
 
-[node name="Content" type="VBoxContainer" parent="."]
+[node name="Content" type="VBoxContainer" parent="." unique_id=2142422920]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="Title" type="HBoxContainer" parent="Content"]
+[node name="Title" type="HBoxContainer" parent="Content" unique_id=1270010403]
 layout_mode = 2
 
-[node name="TitleLabel" type="Label" parent="Content/Title"]
+[node name="TitleLabel" type="Label" parent="Content/Title" unique_id=448349794]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"CardTitleLabel"
 text = "HEAD 2 HEAD"
 
-[node name="RoundLabel" type="Label" parent="Content/Title"]
+[node name="RoundLabel" type="Label" parent="Content/Title" unique_id=261747333]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"MutedLabel"
 text = "1st Round"
 
-[node name="Faceoff" type="HBoxContainer" parent="Content"]
+[node name="Faceoff" type="HBoxContainer" parent="Content" unique_id=1316599542]
 layout_mode = 2
-alignment = 1
 theme_override_constants/separation = 12
+alignment = 1
 
-[node name="LeftAvatar" parent="Content/Faceoff" instance=ExtResource("2_avatar")]
+[node name="LeftAvatar" parent="Content/Faceoff" unique_id=1245825066 instance=ExtResource("2_avatar")]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(72, 72)
 layout_mode = 2
 initials_font_size = 28
 
-[node name="LeftPercentLabel" type="Label" parent="Content/Faceoff"]
+[node name="LeftPercentLabel" type="Label" parent="Content/Faceoff" unique_id=1383830033]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(72, 0)
 layout_mode = 2
@@ -62,7 +62,7 @@ theme_override_font_sizes/font_size = 30
 text = "50%"
 horizontal_alignment = 1
 
-[node name="Ring" type="TextureProgressBar" parent="Content/Faceoff"]
+[node name="Ring" type="TextureProgressBar" parent="Content/Faceoff" unique_id=938723833]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(80, 80)
 layout_mode = 2
@@ -76,7 +76,7 @@ texture_progress = SubResource("ring_texture")
 tint_under = Color(0.843, 0.459, 0.447, 1)
 tint_progress = Color(0.349, 0.675, 0.725, 1)
 
-[node name="VsLabel" type="Label" parent="Content/Faceoff/Ring"]
+[node name="VsLabel" type="Label" parent="Content/Faceoff/Ring" unique_id=848534627]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -89,7 +89,7 @@ text = "VS"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="RightPercentLabel" type="Label" parent="Content/Faceoff"]
+[node name="RightPercentLabel" type="Label" parent="Content/Faceoff" unique_id=1616315236]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(72, 0)
 layout_mode = 2
@@ -99,60 +99,59 @@ theme_override_font_sizes/font_size = 30
 text = "50%"
 horizontal_alignment = 1
 
-[node name="RightAvatar" parent="Content/Faceoff" instance=ExtResource("2_avatar")]
+[node name="RightAvatar" parent="Content/Faceoff" unique_id=1082247966 instance=ExtResource("2_avatar")]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(72, 72)
 layout_mode = 2
 initials_font_size = 28
 
-[node name="Names" type="HBoxContainer" parent="Content"]
+[node name="Names" type="HBoxContainer" parent="Content" unique_id=1086956179]
 layout_mode = 2
 
-[node name="LeftName" type="VBoxContainer" parent="Content/Names"]
+[node name="LeftName" type="VBoxContainer" parent="Content/Names" unique_id=1022890302]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 0
 
-[node name="LeftFirstNameLabel" type="Label" parent="Content/Names/LeftName"]
+[node name="LeftFirstNameLabel" type="Label" parent="Content/Names/LeftName" unique_id=1773716179]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
 text = "Carlos"
 
-[node name="LeftLastNameLabel" type="Label" parent="Content/Names/LeftName"]
+[node name="LeftLastNameLabel" type="Label" parent="Content/Names/LeftName" unique_id=1332575730]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"BoldLabel"
 theme_override_font_sizes/font_size = 22
 text = "Alcaraz"
 
-[node name="LeftCountry" type="HBoxContainer" parent="Content/Names/LeftName"]
+[node name="LeftCountry" type="HBoxContainer" parent="Content/Names/LeftName" unique_id=2068717238]
 layout_mode = 2
-alignment = 0
 
-[node name="LeftFlag" parent="Content/Names/LeftName/LeftCountry" instance=ExtResource("3_flag")]
+[node name="LeftFlag" parent="Content/Names/LeftName/LeftCountry" unique_id=1960757415 instance=ExtResource("3_flag")]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="LeftCodeLabel" type="Label" parent="Content/Names/LeftName/LeftCountry"]
+[node name="LeftCodeLabel" type="Label" parent="Content/Names/LeftName/LeftCountry" unique_id=92730945]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"MutedLabel"
 text = "ESP"
 
-[node name="RightName" type="VBoxContainer" parent="Content/Names"]
+[node name="RightName" type="VBoxContainer" parent="Content/Names" unique_id=1312078007]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 0
 
-[node name="RightFirstNameLabel" type="Label" parent="Content/Names/RightName"]
+[node name="RightFirstNameLabel" type="Label" parent="Content/Names/RightName" unique_id=2044328185]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
 text = "Carlos"
 horizontal_alignment = 2
 
-[node name="RightLastNameLabel" type="Label" parent="Content/Names/RightName"]
+[node name="RightLastNameLabel" type="Label" parent="Content/Names/RightName" unique_id=149800040]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"BoldLabel"
@@ -160,21 +159,21 @@ theme_override_font_sizes/font_size = 22
 text = "Alcaraz"
 horizontal_alignment = 2
 
-[node name="RightCountry" type="HBoxContainer" parent="Content/Names/RightName"]
+[node name="RightCountry" type="HBoxContainer" parent="Content/Names/RightName" unique_id=1245222033]
 layout_mode = 2
 alignment = 2
 
-[node name="RightCodeLabel" type="Label" parent="Content/Names/RightName/RightCountry"]
+[node name="RightCodeLabel" type="Label" parent="Content/Names/RightName/RightCountry" unique_id=1250839154]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"MutedLabel"
 text = "ESP"
 
-[node name="RightFlag" parent="Content/Names/RightName/RightCountry" instance=ExtResource("3_flag")]
+[node name="RightFlag" parent="Content/Names/RightName/RightCountry" unique_id=833199462 instance=ExtResource("3_flag")]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="CaptionLabel" type="Label" parent="Content"]
+[node name="CaptionLabel" type="Label" parent="Content" unique_id=1458411070]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.714, 0.196, 1)
@@ -183,54 +182,51 @@ text = "Win chance"
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="Separator" type="HSeparator" parent="Content"]
+[node name="Separator" type="HSeparator" parent="Content" unique_id=193375844]
 layout_mode = 2
 
-[node name="Tape" type="VBoxContainer" parent="Content"]
+[node name="Tape" type="VBoxContainer" parent="Content" unique_id=1461194246]
 layout_mode = 2
 theme_override_constants/separation = 4
 
-[node name="RankingRow" parent="Content/Tape" instance=ExtResource("4_tape")]
+[node name="RankingRow" parent="Content/Tape" unique_id=1196134224 instance=ExtResource("4_tape")]
 unique_name_in_owner = true
 layout_mode = 2
 title = "Ranking"
 
-[node name="AgeRow" parent="Content/Tape" instance=ExtResource("4_tape")]
+[node name="AgeRow" parent="Content/Tape" unique_id=1548780999 instance=ExtResource("4_tape")]
 unique_name_in_owner = true
 layout_mode = 2
-title = "Age"
 
-[node name="HeightRow" parent="Content/Tape" instance=ExtResource("4_tape")]
+[node name="HeightRow" parent="Content/Tape" unique_id=1991705329 instance=ExtResource("4_tape")]
 unique_name_in_owner = true
 layout_mode = 2
 title = "Height"
 
-[node name="PlaysRow" parent="Content/Tape" instance=ExtResource("4_tape")]
+[node name="PlaysRow" parent="Content/Tape" unique_id=1003380977 instance=ExtResource("4_tape")]
 unique_name_in_owner = true
 layout_mode = 2
 title = "Plays"
 
-[node name="TournamentRow" parent="Content/Tape" instance=ExtResource("4_tape")]
+[node name="TournamentRow" parent="Content/Tape" unique_id=1700701030 instance=ExtResource("4_tape")]
 unique_name_in_owner = true
 layout_mode = 2
 title = "Tournament"
 
-[node name="Ratings" type="VBoxContainer" parent="Content"]
+[node name="Ratings" type="VBoxContainer" parent="Content" unique_id=1273783022]
 layout_mode = 2
 theme_override_constants/separation = 6
 
-[node name="ServeRow" parent="Content/Ratings" instance=ExtResource("5_rating")]
+[node name="ServeRow" parent="Content/Ratings" unique_id=1325986590 instance=ExtResource("5_rating")]
 unique_name_in_owner = true
 layout_mode = 2
-title = "Serve"
 
-[node name="ReturnRow" parent="Content/Ratings" instance=ExtResource("5_rating")]
+[node name="ReturnRow" parent="Content/Ratings" unique_id=1190786471 instance=ExtResource("5_rating")]
 unique_name_in_owner = true
 layout_mode = 2
 title = "Return"
 
-[node name="RallyRow" parent="Content/Ratings" instance=ExtResource("5_rating")]
+[node name="RallyRow" parent="Content/Ratings" unique_id=850000479 instance=ExtResource("5_rating")]
 unique_name_in_owner = true
 layout_mode = 2
 title = "Rally"
-

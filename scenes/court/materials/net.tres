@@ -1,8 +1,11 @@
-[gd_resource type="ShaderMaterial" format=3]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://jm3tfh7ie1e2"]
 
-[ext_resource type="Shader" path="res://scenes/court/net.gdshader" id="1_shader"]
+[ext_resource type="Shader" uid="uid://dwxtbp2813osj" path="res://scenes/court/net.gdshader" id="1_shader"]
 
 [resource]
 resource_name = "net"
 render_priority = 0
 shader = ExtResource("1_shader")
+shader_parameter/cord_color = Color(0.03, 0.03, 0.035, 1)
+shader_parameter/cell = 0.045
+shader_parameter/cord = 0.003

@@ -33,7 +33,7 @@ size_flags_vertical = 3
 theme_override_constants/separation = 8
 alignment = 1
 
-[node name="KeyboardLayoutControl" parent="VBoxContainer/MarginContainer/VBoxContainer" instance=ExtResource("4_list")]
+[node name="KeyboardLayoutControl" parent="VBoxContainer/MarginContainer/VBoxContainer" unique_id=1756726360 instance=ExtResource("4_list")]
 layout_mode = 2
 lock_titles = true
 option_values = [0, 1]
@@ -75,7 +75,7 @@ min_value = 0.25
 max_value = 2.0
 tick_count = 8
 
-[node name="GamepadVibrationControl" parent="VBoxContainer/MarginContainer/VBoxContainer" instance=ExtResource("3_toggle")]
+[node name="GamepadVibrationControl" parent="VBoxContainer/MarginContainer/VBoxContainer" unique_id=164241433 instance=ExtResource("3_toggle")]
 layout_mode = 2
 option_name = "Gamepad Vibration"
 option_section = 1

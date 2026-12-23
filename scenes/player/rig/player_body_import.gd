@@ -1,4 +1,4 @@
-## Post-import script of the player bodies (see tools/blender/generate_players.py): a rig
+## Post-import script of the player bodies (see pelota-files/tools/blender/generate_players.py): a rig
 ## retargeted to the Pelota skeleton profile (see mpfb_bone_map.tres) with its meshes named by
 ## slot. Adds the attachments the player model hangs the racket, the sweat drops and the ball held
 ## for the serve on, and gives the shirt its rest positions for the sweat patches.

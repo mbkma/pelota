@@ -1,6 +1,6 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://drx3hmbv7njr4"]
 
-[ext_resource type="ArrayMesh" path="res://scenes/environments/us_open/props/meshes/bench_mat.res" id="1_mesh"]
+[ext_resource type="ArrayMesh" uid="uid://dy0wpcoge6jb0" path="res://scenes/environments/us_open/props/meshes/bench_mat.res" id="1_mesh"]
 
-[node name="BenchMat" type="MeshInstance3D"]
+[node name="BenchMat" type="MeshInstance3D" unique_id=1842335156]
 mesh = ExtResource("1_mesh")

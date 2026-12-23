@@ -17,7 +17,7 @@
 [ext_resource type="PackedScene" uid="uid://daep44axg5840" path="res://scenes/ui/hud/player_status_panel.tscn" id="22_status_panel"]
 [ext_resource type="PackedScene" uid="uid://dwg7xu576cxge" path="res://scenes/ui/hud/match_stats_panel.tscn" id="23_stats_panel"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rxyny"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4veo4"]
 resource_name = "bag_body"
 vertex_color_use_as_albedo = true
 albedo_color = Color(0.07, 0.07, 0.08, 1)
@@ -28,7 +28,7 @@ uv1_scale = Vector3(4, 4, 4)
 uv1_triplanar = true
 texture_filter = 5
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7h384"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qro3u"]
 resource_name = "bag_accent"
 vertex_color_use_as_albedo = true
 albedo_color = Color(0.92, 0.92, 0.92, 1)
@@ -39,7 +39,7 @@ uv1_scale = Vector3(4, 4, 4)
 uv1_triplanar = true
 texture_filter = 5
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f1y76"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fevwx"]
 resource_name = "bag_body"
 vertex_color_use_as_albedo = true
 albedo_color = Color(0.78, 0.07, 0.1, 1)
@@ -50,7 +50,7 @@ uv1_scale = Vector3(4, 4, 4)
 uv1_triplanar = true
 texture_filter = 5
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_devkr"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rxyny"]
 resource_name = "bag_accent"
 vertex_color_use_as_albedo = true
 albedo_color = Color(0.92, 0.92, 0.92, 1)
@@ -106,12 +106,12 @@ match_manager = NodePath("../MatchManager")
 [node name="Stadium" parent="." unique_id=1694125535 instance=ExtResource("6_4vere")]
 
 [node name="TennisBag" parent="Stadium/Courtside/Player1Bench" parent_id_path=PackedInt32Array(1694125535, 1847627363) index="9" unique_id=882284073]
-surface_material_override/0 = SubResource("StandardMaterial3D_rxyny")
-surface_material_override/1 = SubResource("StandardMaterial3D_7h384")
+surface_material_override/0 = SubResource("StandardMaterial3D_4veo4")
+surface_material_override/1 = SubResource("StandardMaterial3D_qro3u")
 
 [node name="TennisBag" parent="Stadium/Courtside/Player2Bench" parent_id_path=PackedInt32Array(1694125535, 1279010953) index="9" unique_id=1319553045]
-surface_material_override/0 = SubResource("StandardMaterial3D_f1y76")
-surface_material_override/1 = SubResource("StandardMaterial3D_devkr")
+surface_material_override/0 = SubResource("StandardMaterial3D_fevwx")
+surface_material_override/1 = SubResource("StandardMaterial3D_rxyny")
 
 [node name="TrajectoryDrawer" parent="." unique_id=1508546488 node_paths=PackedStringArray("match_manager") instance=ExtResource("11_324nl")]
 match_manager = NodePath("../MatchManager")

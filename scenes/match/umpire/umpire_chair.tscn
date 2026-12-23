@@ -1,6 +1,6 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://c0iih3krq7g4v"]
 
-[ext_resource type="ArrayMesh" path="res://scenes/match/umpire/umpire_chair.res" id="1_juacu"]
+[ext_resource type="ArrayMesh" uid="uid://bpfstpey5a32n" path="res://scenes/match/umpire/umpire_chair.res" id="1_juacu"]
 
 [node name="UmpireChair" type="MeshInstance3D" unique_id=2088921819]
 mesh = ExtResource("1_juacu")

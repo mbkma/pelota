@@ -1,8 +1,8 @@
-[gd_resource type="Resource" script_class="RacketDesign" format=3]
+[gd_resource type="Resource" script_class="RacketDesign" format=3 uid="uid://bf0eofsonnlnt"]
 
-[ext_resource type="Script" path="res://scenes/player/racket/racket_design.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://assets/models/racket/textures/designs/tecnifibre_tf40_frame.png" id="2_frame"]
-[ext_resource type="Texture2D" path="res://assets/models/racket/textures/designs/tecnifibre_tf40_strings.png" id="3_strings"]
+[ext_resource type="Script" uid="uid://dp6rv8dd1ep7l" path="res://scenes/player/racket/racket_design.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://m348i1ighr1k" path="res://assets/models/racket/textures/designs/tecnifibre_tf40_frame.png" id="2_frame"]
+[ext_resource type="Texture2D" uid="uid://eg85q227oaql" path="res://assets/models/racket/textures/designs/tecnifibre_tf40_strings.png" id="3_strings"]
 
 [resource]
 script = ExtResource("1_script")

@@ -21,22 +21,22 @@
 
 [resource]
 _data = {
+&"backhand": ExtResource("15_backhand"),
+&"backhand_down": ExtResource("16_backhand_down"),
+&"backhand_slice": ExtResource("18_backhand_slice"),
+&"backhand_up": ExtResource("17_backhand_up"),
+&"forehand": ExtResource("11_forehand"),
+&"forehand_down": ExtResource("12_forehand_down"),
+&"forehand_open": ExtResource("14_forehand_open"),
+&"forehand_up": ExtResource("13_forehand_up"),
 &"idle": ExtResource("1_idle"),
-&"walk": ExtResource("2_walk"),
 &"run": ExtResource("3_run"),
+&"run_backward": ExtResource("9_run_backward"),
+&"serve": ExtResource("10_serve"),
 &"strafe_left": ExtResource("4_strafe_left"),
 &"strafe_right": ExtResource("5_strafe_right"),
 &"strafe_walk_left": ExtResource("6_strafe_walk_left"),
 &"strafe_walk_right": ExtResource("7_strafe_walk_right"),
-&"walk_backward": ExtResource("8_walk_backward"),
-&"run_backward": ExtResource("9_run_backward"),
-&"serve": ExtResource("10_serve"),
-&"forehand": ExtResource("11_forehand"),
-&"forehand_down": ExtResource("12_forehand_down"),
-&"forehand_up": ExtResource("13_forehand_up"),
-&"forehand_open": ExtResource("14_forehand_open"),
-&"backhand": ExtResource("15_backhand"),
-&"backhand_down": ExtResource("16_backhand_down"),
-&"backhand_up": ExtResource("17_backhand_up"),
-&"backhand_slice": ExtResource("18_backhand_slice")
+&"walk": ExtResource("2_walk"),
+&"walk_backward": ExtResource("8_walk_backward")
 }

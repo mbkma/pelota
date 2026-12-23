@@ -1,15 +1,15 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://d1264clxem38u"]
 
-[ext_resource type="Script" path="res://scenes/tournament/draw/set_score.gd" id="1_set"]
+[ext_resource type="Script" uid="uid://xrrjrmk57hl0" path="res://scenes/tournament/draw/set_score.gd" id="1_set"]
 
-[node name="SetScore" type="Control"]
+[node name="SetScore" type="Control" unique_id=668147073]
 custom_minimum_size = Vector2(24, 34)
 layout_mode = 3
 anchors_preset = 0
 mouse_filter = 2
 script = ExtResource("1_set")
 
-[node name="GamesLabel" type="Label" parent="."]
+[node name="GamesLabel" type="Label" parent="." unique_id=304071881]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
@@ -21,7 +21,7 @@ theme_override_font_sizes/font_size = 21
 text = "6"
 vertical_alignment = 1
 
-[node name="TiebreakLabel" type="Label" parent="."]
+[node name="TiebreakLabel" type="Label" parent="." unique_id=208405986]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 12.0

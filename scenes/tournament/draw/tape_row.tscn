@@ -1,11 +1,11 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bpsaa4lgbp64o"]
 
-[ext_resource type="Script" path="res://scenes/tournament/draw/tape_row.gd" id="1_tape"]
+[ext_resource type="Script" uid="uid://c0b2wpoaq1lgu" path="res://scenes/tournament/draw/tape_row.gd" id="1_tape"]
 
-[node name="TapeRow" type="HBoxContainer"]
+[node name="TapeRow" type="HBoxContainer" unique_id=202167213]
 script = ExtResource("1_tape")
 
-[node name="LeftValueLabel" type="Label" parent="."]
+[node name="LeftValueLabel" type="Label" parent="." unique_id=796519569]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -14,14 +14,14 @@ theme_override_colors/font_color = Color(0.349, 0.675, 0.725, 1)
 theme_override_font_sizes/font_size = 19
 text = "#1"
 
-[node name="TitleLabel" type="Label" parent="."]
+[node name="TitleLabel" type="Label" parent="." unique_id=899231234]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"MutedLabel"
 text = "Age"
 horizontal_alignment = 1
 
-[node name="RightValueLabel" type="Label" parent="."]
+[node name="RightValueLabel" type="Label" parent="." unique_id=1277929596]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3

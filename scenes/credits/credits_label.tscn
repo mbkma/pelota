@@ -23,6 +23,41 @@ Author: [url=]Name[/url]
 Source: [url=]Domain : webpage.html[/url]  
 License: [url=]License[/url]
 
+[font_size=24]Music[/font_size]
+Author: Infraction  
+Source: [url=https://www.youtube.com/@InfractionMusic]YouTube: Infraction - No Copyright Music[/url]  
+License: Copyright free, see the channel's terms
+
+[font_size=24]UI Sounds[/font_size]
+Author: Kenney Vleugels  
+Source: [url=https://www.kenney.nl]kenney.nl[/url]  
+License: CC0 (UI SFX Set)
+
+[font_size=24]Country Flags[/font_size]
+Author: [url=https://github.com/lipis/flag-icons/graphs/contributors]Panayiotis Lipiridis and contributors[/url]  
+Source: [url=https://github.com/lipis/flag-icons]github: flag-icons[/url]  
+License: [url=https://github.com/lipis/flag-icons/blob/main/LICENSE]MIT License[/url]
+
+[font_size=24]PBR Textures[/font_size]
+Author: Lennart Demes  
+Source: [url=https://ambientcg.com]ambientCG[/url] (Bricks101, Concrete012, Concrete034, Fabric034, Fabric036, Fabric082A, Fabric084, Metal029, PavingStones136, Plaster001, Plastic010, Rubber004)  
+License: [url=https://docs.ambientcg.com/license/]CC0 1.0[/url]
+
+[font_size=24]Sky (Kloofendal 43d Clear, Pure Sky)[/font_size]
+Author: Greg Zaal  
+Source: [url=https://polyhaven.com/a/kloofendal_43d_clear_puresky]Poly Haven[/url]  
+License: [url=https://polyhaven.com/license]CC0 1.0[/url]
+
+[font_size=24]Player Bodies, Skin, Eyes, Hair, Shirt and Shoes[/font_size]
+Author: [url=http://www.makehumancommunity.org]The MakeHuman team[/url] and contributors of the MakeHuman asset packs  
+Source: [url=https://static.makehumancommunity.org/assets/assetpacks.html]MakeHuman system assets and hair01 pack[/url], made into players with [url=https://static.makehumancommunity.org/mpfb.html]MPFB[/url]  
+License: [url=https://creativecommons.org/publicdomain/zero/1.0/]CC0 1.0[/url]
+
+[font_size=24]Player Shorts (mindfront_male_swimming_trunks_01)[/font_size]
+Author: Mindfront (Sweden)  
+Source: [url=https://static.makehumancommunity.org/assets/assetpacks.html]MakeHuman asset pack pants03[/url], reworked for the kit (see `pelota-files/tools/blender/make_player_kit.py`)  
+License: [url=https://creativecommons.org/licenses/by/4.0/]CC BY 4.0[/url]
+
 [font_size=24]Godot Engine Logo[/font_size]
 Author: Andrea Calabró  
 Source: [url=https://godotengine.org/press/]godotengine.org : press[/url]  

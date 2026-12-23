@@ -1,27 +1,55 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://b85n6jryax0rs"]
 
-[ext_resource type="ArrayMesh" path="res://scenes/environments/us_open/props/meshes/tennis_bag.res" id="1_mesh"]
-[ext_resource type="Script" path="res://scenes/environments/us_open/props/tennis_bag.gd" id="2_script"]
-[ext_resource type="FontFile" path="res://assets/fonts/Lato-Black.ttf" id="3_font"]
+[ext_resource type="ArrayMesh" uid="uid://qwu1mq4o26ex" path="res://scenes/environments/us_open/props/meshes/tennis_bag.res" id="1_mesh"]
+[ext_resource type="Texture2D" uid="uid://d3h0hp1e1rjmg" path="res://assets/textures/pbr/fabric_082a/fabric_082a_normalgl.jpg" id="2_4nk3s"]
+[ext_resource type="Script" uid="uid://buyanafki0plw" path="res://scenes/environments/us_open/props/tennis_bag.gd" id="2_script"]
+[ext_resource type="Texture2D" uid="uid://cnqr0ba5j6sg4" path="res://assets/textures/pbr/fabric_082a/fabric_082a_roughness.jpg" id="3_1nj68"]
+[ext_resource type="FontFile" uid="uid://cvdcijvox3kcx" path="res://assets/fonts/Lato-Black.ttf" id="3_font"]
 
-[node name="TennisBag" type="MeshInstance3D"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_spf44"]
+resource_name = "bag_body"
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.07, 0.07, 0.08, 1)
+roughness_texture = ExtResource("3_1nj68")
+normal_enabled = true
+normal_texture = ExtResource("2_4nk3s")
+uv1_scale = Vector3(4, 4, 4)
+uv1_triplanar = true
+texture_filter = 5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_symov"]
+resource_name = "bag_accent"
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.92, 0.92, 0.92, 1)
+roughness_texture = ExtResource("3_1nj68")
+normal_enabled = true
+normal_texture = ExtResource("2_4nk3s")
+uv1_scale = Vector3(4, 4, 4)
+uv1_triplanar = true
+texture_filter = 5
+
+[node name="TennisBag" type="MeshInstance3D" unique_id=227182876]
 mesh = ExtResource("1_mesh")
+surface_material_override/0 = SubResource("StandardMaterial3D_spf44")
+surface_material_override/1 = SubResource("StandardMaterial3D_symov")
 script = ExtResource("2_script")
 
-[node name="FrontLabel" type="Label3D" parent="."]
+[node name="FrontLabel" type="Label3D" parent="." unique_id=494799207]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0.167)
 pixel_size = 0.0016
 double_sided = false
+modulate = Color(0.95, 0.95, 0.95, 1)
+text = "HEAD"
 font = ExtResource("3_font")
 font_size = 64
 outline_size = 0
-text = "HEAD"
 
-[node name="BackLabel" type="Label3D" parent="."]
+[node name="BackLabel" type="Label3D" parent="." unique_id=658620977]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.15, -0.167)
 pixel_size = 0.0016
 double_sided = false
+modulate = Color(0.95, 0.95, 0.95, 1)
+text = "HEAD"
 font = ExtResource("3_font")
 font_size = 64
 outline_size = 0
-text = "HEAD"

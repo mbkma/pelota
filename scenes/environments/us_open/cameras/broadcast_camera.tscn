@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://th88e8qmqhm8"]
 
 [ext_resource type="Material" path="res://scenes/environments/us_open/cameras/materials/steel.tres" id="1_kv0u0"]
 [ext_resource type="Material" path="res://scenes/environments/us_open/cameras/materials/rubber.tres" id="2_dbyva"]

@@ -1,6 +1,6 @@
-[gd_resource type="ShaderMaterial" format=3]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bplp0o0to4u6h"]
 
-[ext_resource type="Shader" path="res://scenes/environments/us_open/arthur_ashe/flag.gdshader" id="1_shader"]
+[ext_resource type="Shader" uid="uid://dp4w3dem8lekj" path="res://scenes/environments/us_open/arthur_ashe/flag.gdshader" id="1_shader"]
 
 [resource]
 resource_name = "flag"

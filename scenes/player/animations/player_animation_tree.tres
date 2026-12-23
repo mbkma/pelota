@@ -126,7 +126,6 @@ blend_point_6/name = &"walk_backward"
 blend_point_7/node = SubResource("AnimationNodeAnimation_0bmij")
 blend_point_7/pos = Vector2(0, -3.9)
 blend_point_7/name = &"run_backward"
-triangles = PackedInt32Array(0, 1, 2, 1, 2, 3, 0, 1, 4, 1, 4, 5, 0, 2, 6, 0, 4, 6, 2, 3, 7, 2, 6, 7, 4, 5, 7, 4, 6, 7)
 
 [sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_atuv1"]
 
@@ -199,7 +198,6 @@ blend_point_6/name = &"walk_backward"
 blend_point_7/node = SubResource("AnimationNodeAnimation_rback")
 blend_point_7/pos = Vector2(0, -3.9)
 blend_point_7/name = &"run_backward"
-triangles = PackedInt32Array(0, 1, 2, 1, 2, 3, 0, 1, 4, 1, 4, 5, 0, 2, 6, 0, 4, 6, 2, 3, 7, 2, 6, 7, 4, 5, 7, 4, 6, 7)
 
 [sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_moving"]
 

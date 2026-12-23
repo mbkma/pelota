@@ -1,31 +1,31 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cvmxc16q3p20"]
 
-[ext_resource type="Script" path="res://scenes/ui/device_lanes/device_lanes.gd" id="1_lanes"]
+[ext_resource type="Script" uid="uid://5p0re2urcrsu" path="res://scenes/ui/device_lanes/device_lanes.gd" id="1_lanes"]
 [ext_resource type="PackedScene" path="res://scenes/ui/device_lanes/device_row.tscn" id="2_row"]
 
-[node name="DeviceLanes" type="VBoxContainer"]
+[node name="DeviceLanes" type="VBoxContainer" unique_id=1359842024]
 theme_override_constants/separation = 6
 script = ExtResource("1_lanes")
 device_row_scene = ExtResource("2_row")
 
-[node name="LaneHeaderRow" type="HBoxContainer" parent="."]
+[node name="LaneHeaderRow" type="HBoxContainer" parent="." unique_id=1750333655]
 layout_mode = 2
 
-[node name="Player1LaneLabel" type="Label" parent="LaneHeaderRow"]
+[node name="Player1LaneLabel" type="Label" parent="LaneHeaderRow" unique_id=1602029347]
 custom_minimum_size = Vector2(140, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 text = "P1"
 horizontal_alignment = 1
 
-[node name="UnassignedLaneLabel" type="Label" parent="LaneHeaderRow"]
+[node name="UnassignedLaneLabel" type="Label" parent="LaneHeaderRow" unique_id=174435748]
 custom_minimum_size = Vector2(140, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 text = "CPU"
 horizontal_alignment = 1
 
-[node name="Player2LaneLabel" type="Label" parent="LaneHeaderRow"]
+[node name="Player2LaneLabel" type="Label" parent="LaneHeaderRow" unique_id=1226129540]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(140, 0)
 layout_mode = 2
@@ -33,7 +33,7 @@ size_flags_horizontal = 3
 text = "P2"
 horizontal_alignment = 1
 
-[node name="DeviceRows" type="VBoxContainer" parent="."]
+[node name="DeviceRows" type="VBoxContainer" parent="." unique_id=1473548116]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 10

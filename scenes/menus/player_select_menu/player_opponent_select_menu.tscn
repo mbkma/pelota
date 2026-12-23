@@ -2,9 +2,9 @@
 
 [ext_resource type="Script" uid="uid://brpopqn7ny3l2" path="res://scenes/menus/player_select_menu/player_opponent_select_menu.gd" id="1_7c5wh"]
 [ext_resource type="PackedScene" uid="uid://dlwq4kmdb3bhs" path="res://addons/easy_charts/control_charts/chart.tscn" id="2_5c2p6"]
-[ext_resource type="PackedScene" path="res://scenes/ui/game_logo.tscn" id="5_logo"]
-[ext_resource type="PackedScene" path="res://scenes/ui/device_lanes/device_lanes.tscn" id="8_lanes"]
+[ext_resource type="PackedScene" uid="uid://3ma2valdq8kk" path="res://scenes/ui/game_logo.tscn" id="5_logo"]
 [ext_resource type="Texture2D" uid="uid://cjihyox0240ol" path="res://assets/models/stadium/textures/us_open_logo-alpha.png" id="6_usopen"]
+[ext_resource type="PackedScene" path="res://scenes/ui/device_lanes/device_lanes.tscn" id="8_lanes"]
 
 [node name="PlayerOpponentSelectMenu" type="Control" unique_id=312600420]
 layout_mode = 3
@@ -120,7 +120,7 @@ text = "Move a controller left or right to pick a side, then confirm with A / En
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="DeviceLanes" parent="MarginContainer/VBoxContainer/SelectorsRow/DevicesColumn" instance=ExtResource("8_lanes")]
+[node name="DeviceLanes" parent="MarginContainer/VBoxContainer/SelectorsRow/DevicesColumn" unique_id=902439035 instance=ExtResource("8_lanes")]
 unique_name_in_owner = true
 layout_mode = 2
 

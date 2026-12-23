@@ -1,12 +1,11 @@
-[gd_resource type="Resource" script_class="RacketDesign" format=3]
+[gd_resource type="Resource" script_class="RacketDesign" format=3 uid="uid://cqcnoeccdv3ua"]
 
-[ext_resource type="Script" path="res://scenes/player/racket/racket_design.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://assets/models/racket/textures/designs/head_boom_frame.png" id="2_frame"]
-[ext_resource type="Texture2D" path="res://assets/models/racket/textures/designs/head_boom_strings.png" id="3_strings"]
+[ext_resource type="Script" uid="uid://dp6rv8dd1ep7l" path="res://scenes/player/racket/racket_design.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://bxvibniv2l6as" path="res://assets/models/racket/textures/designs/head_boom_frame.png" id="2_frame"]
+[ext_resource type="Texture2D" uid="uid://cbrxjs81go3i0" path="res://assets/models/racket/textures/designs/head_boom_strings.png" id="3_strings"]
 
 [resource]
 script = ExtResource("1_script")
-brand = 0
 model = "BOOM"
 frame_texture = ExtResource("2_frame")
 strings_texture = ExtResource("3_strings")

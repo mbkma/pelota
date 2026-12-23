@@ -1,4 +1,4 @@
-## Post-import script of the player animation sets (see tools/blender/export_player_assets.py): a
+## Post-import script of the player animation sets (see pelota-files/tools/blender/export_player_assets.py): a
 ## rig retargeted to the Pelota skeleton profile (see game_rig_bone_map.tres) with its animations.
 ## Saves the animations listed in the set's AnimationSetImport (SPECS_DIR/<file name>_import.tres)
 ## with their names, loop modes and markers. The import keeps only the tracks of the profile's

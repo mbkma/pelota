@@ -1,9 +1,15 @@
-[gd_resource type="ShaderMaterial" format=3]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://c60ahyadcnpku"]
 
-[ext_resource type="Shader" path="res://scenes/environments/us_open/cameras/lens_glass.gdshader" id="1_shader"]
+[ext_resource type="Shader" uid="uid://mxcfll1wdm41" path="res://scenes/environments/us_open/cameras/lens_glass.gdshader" id="1_shader"]
 
 [resource]
 resource_name = "lens_glass"
 render_priority = 0
 shader = ExtResource("1_shader")
+shader_parameter/glass_color = Color(0.01, 0.012, 0.02, 1)
+shader_parameter/coating_face = Color(0.18, 0.55, 0.32, 1)
+shader_parameter/coating_side = Color(0.55, 0.22, 0.65, 1)
+shader_parameter/coating_edge = Color(0.8, 0.55, 0.25, 1)
+shader_parameter/coating_strength = 0.6
 shader_parameter/glass_radius = 0.072
+shader_parameter/element_rings = 4.0

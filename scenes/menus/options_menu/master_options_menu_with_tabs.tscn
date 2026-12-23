@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dwyoafhyv8ci7"]
 
-[ext_resource type="Script" path="res://scenes/menus/options_menu/options_tab_container.gd" id="1_fqpxk"]
+[ext_resource type="Script" uid="uid://bb6gnr33gtco1" path="res://scenes/menus/options_menu/options_tab_container.gd" id="1_fqpxk"]
 [ext_resource type="PackedScene" uid="uid://cj6u5nvm7lw8w" path="res://scenes/menus/options_menu/input/input_options_menu.tscn" id="2_w1dvr"]
 [ext_resource type="PackedScene" uid="uid://b2g4dr5hdu7sw" path="res://scenes/menus/options_menu/input/input_extras_menu.tscn" id="3_bn2s3"]
 [ext_resource type="PackedScene" uid="uid://p38eqskw82l3" path="res://scenes/menus/options_menu/audio/audio_options_menu.tscn" id="4_6wkjv"]
@@ -42,7 +42,7 @@ visible = false
 layout_mode = 2
 metadata/_tab_index = 4
 
-[node name="Interface" parent="." instance=ExtResource("7_interface")]
+[node name="Interface" parent="." unique_id=774839563 instance=ExtResource("7_interface")]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 5

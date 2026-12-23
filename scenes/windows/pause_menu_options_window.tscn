@@ -2,11 +2,10 @@
 
 [ext_resource type="PackedScene" uid="uid://crndfbb22ri4s" path="res://addons/maaacks_game_template/base/nodes/windows/overlaid_window_scene_container.tscn" id="1_a6sle"]
 [ext_resource type="PackedScene" uid="uid://dwyoafhyv8ci7" path="res://scenes/menus/options_menu/master_options_menu_with_tabs.tscn" id="2_r1t3m"]
-[ext_resource type="Script" path="res://scenes/windows/options_window.gd" id="options_window_script"]
+[ext_resource type="Script" uid="uid://dkt13c4a0f8i1" path="res://scenes/windows/options_window.gd" id="options_window_script"]
 
 [node name="PauseMenuOptionsOverlaidWindow" unique_id=701085877 instance=ExtResource("1_a6sle")]
-script = ExtResource("options_window_script")
-pauses_game = true
+process_mode = 3
 anchors_preset = 15
 anchor_left = 0.0
 anchor_top = 0.0
@@ -16,7 +15,9 @@ offset_left = 0.0
 offset_top = 0.0
 offset_right = 0.0
 offset_bottom = 0.0
+script = ExtResource("options_window_script")
 packed_scene = ExtResource("2_r1t3m")
+pauses_game = true
 title_visible = false
 
 [node name="TitleMargin" parent="ContentContainer/BoxContainer" parent_id_path=PackedInt32Array(394030069) index="0" unique_id=1262022916]

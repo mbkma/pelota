@@ -1,6 +1,6 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://d1wdhs74h74wq"]
 
-[ext_resource type="ArrayMesh" path="res://scenes/environments/us_open/props/meshes/hanging_towel.res" id="1_mesh"]
+[ext_resource type="ArrayMesh" uid="uid://bhi2ykp2ajf5r" path="res://scenes/environments/us_open/props/meshes/hanging_towel.res" id="1_mesh"]
 
-[node name="HangingTowel" type="MeshInstance3D"]
+[node name="HangingTowel" type="MeshInstance3D" unique_id=1908252002]
 mesh = ExtResource("1_mesh")

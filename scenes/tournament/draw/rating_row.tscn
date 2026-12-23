@@ -1,15 +1,15 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bxaf1eex5caxi"]
 
-[ext_resource type="Script" path="res://scenes/tournament/draw/rating_row.gd" id="1_rating"]
+[ext_resource type="Script" uid="uid://duujt73t670hm" path="res://scenes/tournament/draw/rating_row.gd" id="1_rating"]
 
-[node name="RatingRow" type="VBoxContainer"]
+[node name="RatingRow" type="VBoxContainer" unique_id=914305262]
 theme_override_constants/separation = 2
 script = ExtResource("1_rating")
 
-[node name="Values" type="HBoxContainer" parent="."]
+[node name="Values" type="HBoxContainer" parent="." unique_id=1010415916]
 layout_mode = 2
 
-[node name="LeftValueLabel" type="Label" parent="Values"]
+[node name="LeftValueLabel" type="Label" parent="Values" unique_id=270932832]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"BoldLabel"
@@ -17,7 +17,7 @@ theme_override_colors/font_color = Color(0.349, 0.675, 0.725, 1)
 theme_override_font_sizes/font_size = 17
 text = "80"
 
-[node name="TitleLabel" type="Label" parent="Values"]
+[node name="TitleLabel" type="Label" parent="Values" unique_id=578630250]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -25,7 +25,7 @@ theme_type_variation = &"MutedLabel"
 text = "Serve"
 horizontal_alignment = 1
 
-[node name="RightValueLabel" type="Label" parent="Values"]
+[node name="RightValueLabel" type="Label" parent="Values" unique_id=2086214344]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"BoldLabel"
@@ -33,11 +33,11 @@ theme_override_colors/font_color = Color(0.843, 0.459, 0.447, 1)
 theme_override_font_sizes/font_size = 17
 text = "75"
 
-[node name="Bars" type="HBoxContainer" parent="."]
+[node name="Bars" type="HBoxContainer" parent="." unique_id=1019155074]
 layout_mode = 2
 theme_override_constants/separation = 4
 
-[node name="LeftBar" type="ProgressBar" parent="Bars"]
+[node name="LeftBar" type="ProgressBar" parent="Bars" unique_id=1297793117]
 unique_name_in_owner = true
 self_modulate = Color(0.349, 0.675, 0.725, 1)
 custom_minimum_size = Vector2(0, 8)
@@ -49,7 +49,7 @@ value = 80.0
 fill_mode = 1
 show_percentage = false
 
-[node name="RightBar" type="ProgressBar" parent="Bars"]
+[node name="RightBar" type="ProgressBar" parent="Bars" unique_id=379115337]
 unique_name_in_owner = true
 self_modulate = Color(0.843, 0.459, 0.447, 1)
 custom_minimum_size = Vector2(0, 8)

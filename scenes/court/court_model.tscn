@@ -1,6 +1,6 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://b3mshir3ft1xs"]
 
-[ext_resource type="ArrayMesh" path="res://scenes/court/court_model.res" id="1_5fbo7"]
+[ext_resource type="ArrayMesh" uid="uid://bsmpfuvsfi4kq" path="res://scenes/court/court_model.res" id="1_5fbo7"]
 
 [node name="CourtModel" type="MeshInstance3D" unique_id=492667839]
 mesh = ExtResource("1_5fbo7")

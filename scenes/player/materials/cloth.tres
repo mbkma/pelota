@@ -1,8 +1,18 @@
-[gd_resource type="ShaderMaterial" format=3]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://1xytv7p2psi4"]
 
-[ext_resource type="Shader" path="res://scenes/player/materials/kit.gdshader" id="1_shader"]
-[ext_resource type="Texture2D" path="res://assets/textures/players/kit/knit_normal.png" id="2_knit"]
+[ext_resource type="Shader" uid="uid://dee14ybp5unsb" path="res://scenes/player/materials/kit.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" uid="uid://dbobjw80w25c2" path="res://assets/textures/players/kit/knit_normal.png" id="2_knit"]
 
 [resource]
+render_priority = 0
 shader = ExtResource("1_shader")
+shader_parameter/main_color = Color(1, 1, 1, 1)
+shader_parameter/second_color = Color(0.1, 0.1, 0.1, 1)
+shader_parameter/trim_color = Color(0.5, 0.5, 0.5, 1)
+shader_parameter/detail_strength = 0.0
+shader_parameter/normal_strength = 0.0
 shader_parameter/knit_texture = ExtResource("2_knit")
+shader_parameter/knit_scale = 60.0
+shader_parameter/knit_strength = 0.3
+shader_parameter/roughness = 0.85
+shader_parameter/sheen = 0.3

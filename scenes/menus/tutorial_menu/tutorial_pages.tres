@@ -13,10 +13,6 @@
 [ext_resource type="Texture2D" uid="uid://cdgpxq217wg7c" path="res://assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_k.svg" id="10_res"]
 [ext_resource type="Texture2D" uid="uid://dxgbd6470yls1" path="res://assets/kenney_input-prompts/Xbox Series/Vector/xbox_button_x.svg" id="11_res"]
 [ext_resource type="Texture2D" uid="uid://rj5ercxvfhk8" path="res://assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_l.svg" id="12_res"]
-[ext_resource type="Texture2D" uid="uid://tm0fuy7mjt57" path="res://assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_q.svg" id="25_res"]
-[ext_resource type="Texture2D" uid="uid://bij6au1txp4aw" path="res://assets/kenney_input-prompts/Keyboard & Mouse/Vector/mouse_left.svg" id="26_res"]
-[ext_resource type="Texture2D" uid="uid://bcd7s6ed7slbv" path="res://assets/kenney_input-prompts/Keyboard & Mouse/Vector/mouse_right.svg" id="27_res"]
-[ext_resource type="Texture2D" uid="uid://rxnmlsglu3rn" path="res://assets/kenney_input-prompts/Keyboard & Mouse/Vector/mouse_move.svg" id="28_res"]
 [ext_resource type="Texture2D" uid="uid://da8j1yfxleoeg" path="res://assets/kenney_input-prompts/Xbox Series/Vector/xbox_button_y.svg" id="13_res"]
 [ext_resource type="Texture2D" uid="uid://8jgo43kaxqqt" path="res://assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_enter.svg" id="14_res"]
 [ext_resource type="Texture2D" uid="uid://bgny2jpo75ifi" path="res://assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_escape.svg" id="17_res"]
@@ -27,6 +23,10 @@
 [ext_resource type="Texture2D" uid="uid://b7748qrjik1no" path="res://assets/textures/ui/tutorial/stroke.png" id="22_res"]
 [ext_resource type="Texture2D" uid="uid://dfibr80eqm2h6" path="res://assets/textures/ui/tutorial/serve.png" id="23_res"]
 [ext_resource type="Texture2D" uid="uid://chq3edlfnnvqn" path="res://assets/textures/ui/tutorial/volley.png" id="24_res"]
+[ext_resource type="Texture2D" uid="uid://tm0fuy7mjt57" path="res://assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_q.svg" id="25_res"]
+[ext_resource type="Texture2D" uid="uid://bij6au1txp4aw" path="res://assets/kenney_input-prompts/Keyboard & Mouse/Vector/mouse_left.svg" id="26_res"]
+[ext_resource type="Texture2D" uid="uid://bcd7s6ed7slbv" path="res://assets/kenney_input-prompts/Keyboard & Mouse/Vector/mouse_right.svg" id="27_res"]
+[ext_resource type="Texture2D" uid="uid://rxnmlsglu3rn" path="res://assets/kenney_input-prompts/Keyboard & Mouse/Vector/mouse_move.svg" id="28_res"]
 
 [sub_resource type="Resource" id="Control_0"]
 script = ExtResource("2_control")
@@ -58,6 +58,13 @@ Get there early: once you press a shot button your player only shuffles slowly t
 image = ExtResource("21_res")
 controls = Array[ExtResource("2_control")]([SubResource("Control_0")])
 
+[sub_resource type="Resource" id="Control_5"]
+script = ExtResource("2_control")
+description = "Aim"
+keyboard_icons = Array[Texture2D]([ExtResource("3_res"), ExtResource("4_res"), ExtResource("5_res"), ExtResource("6_res")])
+mouse_icons = Array[Texture2D]([ExtResource("28_res")])
+gamepad_icons = Array[Texture2D]([ExtResource("7_res")])
+
 [sub_resource type="Resource" id="Control_1"]
 script = ExtResource("2_control")
 description = "Topspin shot / flat serve"
@@ -78,13 +85,6 @@ description = "Drop shot / kick serve"
 keyboard_icons = Array[Texture2D]([ExtResource("12_res")])
 mouse_icons = Array[Texture2D]([ExtResource("25_res")])
 gamepad_icons = Array[Texture2D]([ExtResource("13_res")])
-
-[sub_resource type="Resource" id="Control_5"]
-script = ExtResource("2_control")
-description = "Aim"
-keyboard_icons = Array[Texture2D]([ExtResource("3_res"), ExtResource("4_res"), ExtResource("5_res"), ExtResource("6_res")])
-mouse_icons = Array[Texture2D]([ExtResource("28_res")])
-gamepad_icons = Array[Texture2D]([ExtResource("7_res")])
 
 [sub_resource type="Resource" id="Page_2"]
 script = ExtResource("1_page")

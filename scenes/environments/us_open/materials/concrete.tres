@@ -1,8 +1,8 @@
-[gd_resource type="StandardMaterial3D" format=3]
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dxihb2vn7wyfr"]
 
-[ext_resource type="Texture2D" path="res://assets/textures/pbr/concrete_034/concrete_034_color.jpg" id="1_color"]
-[ext_resource type="Texture2D" path="res://assets/textures/pbr/concrete_034/concrete_034_normalgl.jpg" id="2_normal"]
-[ext_resource type="Texture2D" path="res://assets/textures/pbr/concrete_034/concrete_034_roughness.jpg" id="3_roughness"]
+[ext_resource type="Texture2D" uid="uid://bgs8ha7cmcyxg" path="res://assets/textures/pbr/concrete_034/concrete_034_color.jpg" id="1_color"]
+[ext_resource type="Texture2D" uid="uid://ccs37xb5v32uj" path="res://assets/textures/pbr/concrete_034/concrete_034_normalgl.jpg" id="2_normal"]
+[ext_resource type="Texture2D" uid="uid://qh0ukbr6m4k2" path="res://assets/textures/pbr/concrete_034/concrete_034_roughness.jpg" id="3_roughness"]
 
 [resource]
 resource_name = "concrete"
@@ -10,7 +10,6 @@ vertex_color_use_as_albedo = true
 albedo_color = Color(0.97, 1, 0.89, 1)
 albedo_texture = ExtResource("1_color")
 roughness_texture = ExtResource("3_roughness")
-roughness_texture_channel = 0
 normal_enabled = true
 normal_scale = 0.8
 normal_texture = ExtResource("2_normal")

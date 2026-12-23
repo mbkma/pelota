@@ -1,6 +1,6 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://og36ffnpnyi3"]
 
-[ext_resource type="ArrayMesh" path="res://scenes/environments/us_open/props/meshes/water_bottle.res" id="1_mesh"]
+[ext_resource type="ArrayMesh" uid="uid://fy5viddou3bj" path="res://scenes/environments/us_open/props/meshes/water_bottle.res" id="1_mesh"]
 
-[node name="WaterBottle" type="MeshInstance3D"]
+[node name="WaterBottle" type="MeshInstance3D" unique_id=1848297759]
 mesh = ExtResource("1_mesh")

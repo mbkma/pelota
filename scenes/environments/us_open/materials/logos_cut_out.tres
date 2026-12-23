@@ -1,11 +1,13 @@
-[gd_resource type="StandardMaterial3D" format=3]
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://r04ex0bd88ko"]
 
-[ext_resource type="Texture2D" path="res://scenes/environments/us_open/sponsor_logos.png" id="1_atlas"]
+[ext_resource type="Texture2D" uid="uid://b3c4l3ylpt5m6" path="res://scenes/environments/us_open/sponsor_logos.png" id="1_atlas"]
 
 [resource]
 resource_name = "logos_cut_out"
 transparency = 2
+alpha_scissor_threshold = 0.5
 alpha_antialiasing_mode = 1
+alpha_antialiasing_edge = 0.3
 cull_mode = 2
 vertex_color_use_as_albedo = true
 albedo_texture = ExtResource("1_atlas")

@@ -1,6 +1,8 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://vipejdl5nkny"]
 
 [ext_resource type="PackedScene" uid="uid://d20e40buc2w5h" path="res://scenes/menus/player_select_menu/player_opponent_select_menu.tscn" id="1_select"]
 
-[node name="TournamentSelectMenu" instance=ExtResource("1_select")]
+[node name="TournamentSelectMenu" unique_id=2012645864 instance=ExtResource("1_select")]
 mode = 2
+
+[editable path="MarginContainer/VBoxContainer/HeaderRow/GameLogo"]

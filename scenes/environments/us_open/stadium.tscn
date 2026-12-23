@@ -8,42 +8,72 @@
 [ext_resource type="PackedScene" uid="uid://b0fek2dc3mv3s" path="res://scenes/environments/us_open/serve_speed_panel.tscn" id="5"]
 [ext_resource type="PackedScene" uid="uid://dyg40a5hhkqva" path="res://scenes/court/court.tscn" id="5_2qn74"]
 [ext_resource type="Script" uid="uid://bn6tlcpxi7l1t" path="res://scenes/environments/us_open/cameras/free_look_camera.gd" id="5_tvjv8"]
-[ext_resource type="PackedScene" path="res://scenes/environments/us_open/serve_clock.tscn" id="6"]
+[ext_resource type="PackedScene" uid="uid://c24j8nrlq15uu" path="res://scenes/environments/us_open/serve_clock.tscn" id="6"]
 [ext_resource type="PackedScene" uid="uid://dks1w680ij0jk" path="res://scenes/environments/us_open/rolex_clock.tscn" id="6_rolex"]
 [ext_resource type="Script" uid="uid://b0cpbi4vts8nb" path="res://scenes/environments/us_open/cameras/tv_camera.gd" id="6_tvcam"]
 [ext_resource type="Script" uid="uid://cwhjwue5t16nc" path="res://scenes/environments/us_open/look_at.gd" id="7_af67j"]
 [ext_resource type="PackedScene" path="res://scenes/environments/us_open/cameras/broadcast_camera.tscn" id="8_camera"]
 [ext_resource type="Script" uid="uid://by6vagmrxlde0" path="res://scenes/environments/us_open/cameras/courtside_camera.gd" id="9_courtside"]
+[ext_resource type="Texture2D" uid="uid://d3h0hp1e1rjmg" path="res://assets/textures/pbr/fabric_082a/fabric_082a_normalgl.jpg" id="10_a2u7u"]
+[ext_resource type="Texture2D" uid="uid://cnqr0ba5j6sg4" path="res://assets/textures/pbr/fabric_082a/fabric_082a_roughness.jpg" id="11_dujh3"]
 [ext_resource type="Script" uid="uid://djcugw2c1c2j3" path="res://scenes/environments/us_open/cameras/aerial_camera.gd" id="c_aerial"]
 [ext_resource type="Script" uid="uid://b114k3iwcqat" path="res://scenes/environments/us_open/cameras/player_close_up_camera.gd" id="c_close_up"]
 [ext_resource type="Script" uid="uid://ccihr5b5gqvfu" path="res://scenes/environments/us_open/cameras/crowd_shot_camera.gd" id="c_crowd"]
-[ext_resource type="Resource" path="res://scenes/environments/us_open/arthur_ashe/seating.res" id="c_seating"]
+[ext_resource type="Resource" uid="uid://caw7xep3jkeol" path="res://scenes/environments/us_open/arthur_ashe/seating.res" id="c_seating"]
 [ext_resource type="PackedScene" path="res://scenes/environments/us_open/props/tennis_bag.tscn" id="p_bag"]
 [ext_resource type="PackedScene" path="res://scenes/environments/us_open/props/water_bottle.tscn" id="p_bottle"]
 [ext_resource type="PackedScene" path="res://scenes/environments/us_open/props/bench_box.tscn" id="p_box"]
 [ext_resource type="PackedScene" path="res://scenes/environments/us_open/props/bench_chair.tscn" id="p_chair"]
 [ext_resource type="PackedScene" path="res://scenes/environments/us_open/props/hanging_towel.tscn" id="p_hanging"]
 [ext_resource type="PackedScene" path="res://scenes/environments/us_open/props/bench_mat.tscn" id="p_mat"]
-[ext_resource type="ArrayMesh" path="res://scenes/environments/us_open/props/meshes/photographer.res" id="p_photographer_mesh"]
+[ext_resource type="ArrayMesh" uid="uid://b77tb1u2ux353" path="res://scenes/environments/us_open/props/meshes/photographer.res" id="p_photographer_mesh"]
 [ext_resource type="Script" uid="uid://g0qefmhonlf0" path="res://scenes/environments/us_open/props/prop_row.gd" id="p_row"]
-[ext_resource type="ArrayMesh" path="res://scenes/environments/us_open/props/meshes/operator_stool.res" id="p_stool_mesh"]
+[ext_resource type="ArrayMesh" uid="uid://blpq8t4b66ijj" path="res://scenes/environments/us_open/props/meshes/operator_stool.res" id="p_stool_mesh"]
 [ext_resource type="PackedScene" path="res://scenes/environments/us_open/props/towel.tscn" id="p_towel"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w8q41"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tnopl"]
+resource_name = "bag_body"
+vertex_color_use_as_albedo = true
 albedo_color = Color(0.07, 0.07, 0.08, 1)
-roughness = 0.6
+roughness_texture = ExtResource("11_dujh3")
+normal_enabled = true
+normal_texture = ExtResource("10_a2u7u")
+uv1_scale = Vector3(4, 4, 4)
+uv1_triplanar = true
+texture_filter = 5
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0wna5"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dbrwx"]
+resource_name = "bag_accent"
+vertex_color_use_as_albedo = true
 albedo_color = Color(0.92, 0.92, 0.92, 1)
-roughness = 0.6
+roughness_texture = ExtResource("11_dujh3")
+normal_enabled = true
+normal_texture = ExtResource("10_a2u7u")
+uv1_scale = Vector3(4, 4, 4)
+uv1_triplanar = true
+texture_filter = 5
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6kl1q"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6s7hc"]
+resource_name = "bag_body"
+vertex_color_use_as_albedo = true
 albedo_color = Color(0.78, 0.07, 0.1, 1)
-roughness = 0.6
+roughness_texture = ExtResource("11_dujh3")
+normal_enabled = true
+normal_texture = ExtResource("10_a2u7u")
+uv1_scale = Vector3(4, 4, 4)
+uv1_triplanar = true
+texture_filter = 5
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a2u7u"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lc6ti"]
+resource_name = "bag_accent"
+vertex_color_use_as_albedo = true
 albedo_color = Color(0.92, 0.92, 0.92, 1)
-roughness = 0.6
+roughness_texture = ExtResource("11_dujh3")
+normal_enabled = true
+normal_texture = ExtResource("10_a2u7u")
+uv1_scale = Vector3(4, 4, 4)
+uv1_triplanar = true
+texture_filter = 5
 
 [sub_resource type="BoxShape3D" id="1"]
 size = Vector3(38.3846, 2, 46.8104)
@@ -100,8 +130,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.46, -0.15)
 
 [node name="TennisBag" parent="Courtside/Player1Bench" unique_id=882284073 instance=ExtResource("p_bag")]
 transform = Transform3D(0.85665274, 0, -0.51589346, 0, 1, 0, 0.51589346, 0, 0.85665274, -1.1136291, 0.53240067, -0.29510784)
-surface_material_override/0 = SubResource("StandardMaterial3D_w8q41")
-surface_material_override/1 = SubResource("StandardMaterial3D_0wna5")
+surface_material_override/0 = SubResource("StandardMaterial3D_tnopl")
+surface_material_override/1 = SubResource("StandardMaterial3D_dbrwx")
 
 [node name="Racket1" parent="Courtside/Player1Bench" unique_id=148243648 instance=ExtResource("2_racket")]
 transform = Transform3D(-0.450777, -0.876572, -0.168585, 0.874721, -0.471428, 0.11233, -0.177941, -0.0968293, 0.979266, -0.15899706, 0.294125, 0.083176136)
@@ -141,8 +171,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.46, -0.15)
 
 [node name="TennisBag" parent="Courtside/Player2Bench" unique_id=1319553045 instance=ExtResource("p_bag")]
 transform = Transform3D(0.983824, 0, 0.17913769, 0, 1, 0, -0.17913769, 0, 0.983824, 1.2446275, 0.52806574, -0.26740646)
-surface_material_override/0 = SubResource("StandardMaterial3D_6kl1q")
-surface_material_override/1 = SubResource("StandardMaterial3D_a2u7u")
+surface_material_override/0 = SubResource("StandardMaterial3D_6s7hc")
+surface_material_override/1 = SubResource("StandardMaterial3D_lc6ti")
 brand = 2
 
 [node name="Racket1" parent="Courtside/Player2Bench" unique_id=1828059495 instance=ExtResource("2_racket")]

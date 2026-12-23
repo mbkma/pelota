@@ -1,13 +1,13 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://jnjvs50c6ku5"]
 
-[ext_resource type="Script" path="res://scenes/training/training_session.gd" id="1_session"]
+[ext_resource type="Script" uid="uid://cma7rrmmd5flg" path="res://scenes/training/training_session.gd" id="1_session"]
 [ext_resource type="PackedScene" uid="uid://dkonwbmg06m5n" path="res://scenes/player/player.tscn" id="2_player"]
 [ext_resource type="PackedScene" uid="uid://d237t32p1sgei" path="res://scenes/environments/us_open/stadium.tscn" id="3_stadium"]
-[ext_resource type="PackedScene" path="res://scenes/training/ball_machine.tscn" id="4_machine"]
+[ext_resource type="PackedScene" uid="uid://dsjpud6vxx6l8" path="res://scenes/training/ball_machine.tscn" id="4_machine"]
 [ext_resource type="PackedScene" uid="uid://fnykupeneorb" path="res://scenes/windows/pause_menu.tscn" id="5_pause"]
 [ext_resource type="PackedScene" uid="uid://daep44axg5840" path="res://scenes/ui/hud/player_status_panel.tscn" id="6_status"]
 
-[node name="TennisTraining" type="Node" node_paths=PackedStringArray("player", "ball_machine", "stadium", "court", "cameras", "shot_result_label")]
+[node name="TennisTraining" type="Node" unique_id=1108004642 node_paths=PackedStringArray("player", "ball_machine", "stadium", "court", "cameras", "shot_result_label")]
 process_mode = 1
 script = ExtResource("1_session")
 player = NodePath("Player")
@@ -17,15 +17,15 @@ court = NodePath("Stadium/Court")
 cameras = NodePath("Stadium/Cameras")
 shot_result_label = NodePath("Hud/ShotResultLabel")
 
-[node name="Player" parent="." instance=ExtResource("2_player")]
+[node name="Player" parent="." unique_id=1298395186 instance=ExtResource("2_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 12)
 
-[node name="BallMachine" parent="." instance=ExtResource("4_machine")]
+[node name="BallMachine" parent="." unique_id=995018107 instance=ExtResource("4_machine")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, -13.5)
 
-[node name="Stadium" parent="." instance=ExtResource("3_stadium")]
+[node name="Stadium" parent="." unique_id=1264282531 instance=ExtResource("3_stadium")]
 
-[node name="Hud" type="Control" parent="."]
+[node name="Hud" type="Control" parent="." unique_id=565695165]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -34,14 +34,14 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="PlayerStatusPanel" parent="Hud" node_paths=PackedStringArray("player") instance=ExtResource("6_status")]
+[node name="PlayerStatusPanel" parent="Hud" unique_id=857013768 node_paths=PackedStringArray("player") instance=ExtResource("6_status")]
 layout_mode = 0
 offset_left = 16.0
 offset_top = 16.0
 player = NodePath("../../Player")
 name_color = Color(0.349, 0.675, 0.725, 1)
 
-[node name="ControlsLabel" type="Label" parent="Hud"]
+[node name="ControlsLabel" type="Label" parent="Hud" unique_id=1322772946]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -58,7 +58,7 @@ theme_override_font_sizes/font_size = 22
 text = "E / RT  request a ball      Esc / Start  menu"
 horizontal_alignment = 1
 
-[node name="ShotResultLabel" type="Label" parent="Hud"]
+[node name="ShotResultLabel" type="Label" parent="Hud" unique_id=1132056443]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -71,6 +71,7 @@ grow_horizontal = 2
 theme_override_font_sizes/font_size = 40
 horizontal_alignment = 1
 
-[node name="PauseMenu" parent="." instance=ExtResource("5_pause")]
+[node name="PauseMenu" parent="." unique_id=1285825272 instance=ExtResource("5_pause")]
 visible = false
+match_stats_panel_path = NodePath("")
 opponent_controllable = false

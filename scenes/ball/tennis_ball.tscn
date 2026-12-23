@@ -1,7 +1,7 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bvt7ms0611d53"]
 
-[ext_resource type="Shader" path="res://scenes/ball/tennis_ball.gdshader" id="1_shader"]
-[ext_resource type="FontFile" path="res://assets/fonts/Lato-Black.ttf" id="2_font"]
+[ext_resource type="Shader" uid="uid://dwh4mde6uw534" path="res://scenes/ball/tennis_ball.gdshader" id="1_shader"]
+[ext_resource type="FontFile" uid="uid://cvdcijvox3kcx" path="res://assets/fonts/Lato-Black.ttf" id="2_font"]
 
 [sub_resource type="FontVariation" id="FontVariation_brand"]
 base_font = ExtResource("2_font")
@@ -11,51 +11,91 @@ variation_transform = Transform2D(0.88, 0, 0, 1, 0, 0)
 base_font = ExtResource("2_font")
 variation_transform = Transform2D(1, 0, 0.22, 1, 0, 0)
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_logo"]
-resource_local_to_scene = true
-viewport_path = NodePath("Logo")
-
 [sub_resource type="SphereMesh" id="SphereMesh_ball"]
 radius = 0.033
 height = 0.066
 radial_segments = 48
 rings = 24
 
+[sub_resource type="ViewportTexture" id="ViewportTexture_logo"]
+viewport_path = NodePath("Logo")
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_felt"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("1_shader")
+shader_parameter/felt_color = Color(0.7, 0.79, 0.07, 1)
+shader_parameter/seam_color = Color(0.9, 0.88, 0.82, 1)
 shader_parameter/logo = SubResource("ViewportTexture_logo")
+shader_parameter/logo_center = Vector2(0, 0.05)
+shader_parameter/logo_half_size = Vector2(0.64, 0.384)
+shader_parameter/seam_shape = 0.8
+shader_parameter/seam_half_width = 0.045
+shader_parameter/bump_depth = 0.0004
+shader_parameter/fiber_scale = 30.0
+shader_parameter/shell = 0.0
+shader_parameter/fuzz_length = 0.05
+shader_parameter/fuzz_coverage = 0.45
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_fuzz_inner"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("1_shader")
+shader_parameter/felt_color = Color(0.7, 0.79, 0.07, 1)
+shader_parameter/seam_color = Color(0.9, 0.88, 0.82, 1)
 shader_parameter/logo = SubResource("ViewportTexture_logo")
+shader_parameter/logo_center = Vector2(0, 0.05)
+shader_parameter/logo_half_size = Vector2(0.64, 0.384)
+shader_parameter/seam_shape = 0.8
+shader_parameter/seam_half_width = 0.045
+shader_parameter/bump_depth = 0.0004
+shader_parameter/fiber_scale = 30.0
 shader_parameter/shell = 0.33
+shader_parameter/fuzz_length = 0.05
+shader_parameter/fuzz_coverage = 0.45
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_fuzz_middle"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("1_shader")
+shader_parameter/felt_color = Color(0.7, 0.79, 0.07, 1)
+shader_parameter/seam_color = Color(0.9, 0.88, 0.82, 1)
 shader_parameter/logo = SubResource("ViewportTexture_logo")
+shader_parameter/logo_center = Vector2(0, 0.05)
+shader_parameter/logo_half_size = Vector2(0.64, 0.384)
+shader_parameter/seam_shape = 0.8
+shader_parameter/seam_half_width = 0.045
+shader_parameter/bump_depth = 0.0004
+shader_parameter/fiber_scale = 30.0
 shader_parameter/shell = 0.66
+shader_parameter/fuzz_length = 0.05
+shader_parameter/fuzz_coverage = 0.45
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_fuzz_outer"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("1_shader")
+shader_parameter/felt_color = Color(0.7, 0.79, 0.07, 1)
+shader_parameter/seam_color = Color(0.9, 0.88, 0.82, 1)
 shader_parameter/logo = SubResource("ViewportTexture_logo")
+shader_parameter/logo_center = Vector2(0, 0.05)
+shader_parameter/logo_half_size = Vector2(0.64, 0.384)
+shader_parameter/seam_shape = 0.8
+shader_parameter/seam_half_width = 0.045
+shader_parameter/bump_depth = 0.0004
+shader_parameter/fiber_scale = 30.0
 shader_parameter/shell = 1.0
+shader_parameter/fuzz_length = 0.05
+shader_parameter/fuzz_coverage = 0.45
 
-[node name="TennisBall" type="Node3D"]
+[node name="TennisBall" type="Node3D" unique_id=551535815]
 
-[node name="Logo" type="SubViewport" parent="."]
+[node name="Logo" type="SubViewport" parent="." unique_id=288584040]
 transparent_bg = true
 size = Vector2i(640, 384)
 render_target_update_mode = 1
 
-[node name="Brand" type="Label" parent="Logo"]
+[node name="Brand" type="Label" parent="Logo" unique_id=174326538]
 offset_right = 640.0
 offset_bottom = 196.0
 theme_override_colors/font_color = Color(0.07, 0.07, 0.06, 1)
@@ -65,7 +105,7 @@ text = "Wilson"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Event" type="Label" parent="Logo"]
+[node name="Event" type="Label" parent="Logo" unique_id=1571951977]
 offset_top = 206.0
 offset_right = 640.0
 offset_bottom = 384.0
@@ -76,21 +116,21 @@ text = "us open"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Felt" type="MeshInstance3D" parent="."]
+[node name="Felt" type="MeshInstance3D" parent="." unique_id=1479441871]
 mesh = SubResource("SphereMesh_ball")
 surface_material_override/0 = SubResource("ShaderMaterial_felt")
 
-[node name="FuzzInner" type="MeshInstance3D" parent="."]
+[node name="FuzzInner" type="MeshInstance3D" parent="." unique_id=2045140441]
 cast_shadow = 0
 mesh = SubResource("SphereMesh_ball")
 surface_material_override/0 = SubResource("ShaderMaterial_fuzz_inner")
 
-[node name="FuzzMiddle" type="MeshInstance3D" parent="."]
+[node name="FuzzMiddle" type="MeshInstance3D" parent="." unique_id=1728799027]
 cast_shadow = 0
 mesh = SubResource("SphereMesh_ball")
 surface_material_override/0 = SubResource("ShaderMaterial_fuzz_middle")
 
-[node name="FuzzOuter" type="MeshInstance3D" parent="."]
+[node name="FuzzOuter" type="MeshInstance3D" parent="." unique_id=731125921]
 cast_shadow = 0
 mesh = SubResource("SphereMesh_ball")
 surface_material_override/0 = SubResource("ShaderMaterial_fuzz_outer")

@@ -2,13 +2,13 @@
 
 [ext_resource type="Script" uid="uid://d3p0bhe2y18kq" path="res://scenes/ui/music/music_playlist.gd" id="1_playlist"]
 [ext_resource type="Script" uid="uid://blqe5a8nk505h" path="res://scenes/ui/music/music_track.gd" id="2_track"]
-[ext_resource type="AudioStream" path="res://assets/sounds/music/road_trippin.ogg" id="s_road_trippin"]
-[ext_resource type="AudioStream" path="res://assets/sounds/music/such_a_good_day.ogg" id="s_such_a_good_day"]
-[ext_resource type="AudioStream" path="res://assets/sounds/music/funk_up.ogg" id="s_funk_up"]
-[ext_resource type="AudioStream" path="res://assets/sounds/music/exciting_trip.ogg" id="s_exciting_trip"]
-[ext_resource type="AudioStream" path="res://assets/sounds/music/lemonade.ogg" id="s_lemonade"]
-[ext_resource type="AudioStream" path="res://assets/sounds/music/runaway_bay.ogg" id="s_runaway_bay"]
-[ext_resource type="AudioStream" path="res://assets/sounds/music/smiling_faces.ogg" id="s_smiling_faces"]
+[ext_resource type="AudioStream" uid="uid://br5nqcnwiof14" path="res://assets/sounds/music/exciting_trip.ogg" id="s_exciting_trip"]
+[ext_resource type="AudioStream" uid="uid://l0u05g0051er" path="res://assets/sounds/music/funk_up.ogg" id="s_funk_up"]
+[ext_resource type="AudioStream" uid="uid://dy255ky6asqfp" path="res://assets/sounds/music/lemonade.ogg" id="s_lemonade"]
+[ext_resource type="AudioStream" uid="uid://dr5drrhh50u84" path="res://assets/sounds/music/road_trippin.ogg" id="s_road_trippin"]
+[ext_resource type="AudioStream" uid="uid://fu1vwbg0wch8" path="res://assets/sounds/music/runaway_bay.ogg" id="s_runaway_bay"]
+[ext_resource type="AudioStream" uid="uid://bpenoe48f7s87" path="res://assets/sounds/music/smiling_faces.ogg" id="s_smiling_faces"]
+[ext_resource type="AudioStream" uid="uid://bebio3extfyvt" path="res://assets/sounds/music/such_a_good_day.ogg" id="s_such_a_good_day"]
 
 [sub_resource type="Resource" id="Resource_road_trippin"]
 script = ExtResource("2_track")

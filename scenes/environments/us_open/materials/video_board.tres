@@ -1,8 +1,9 @@
-[gd_resource type="ShaderMaterial" format=3]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://28h5we8vnc5k"]
 
-[ext_resource type="Shader" path="res://scenes/environments/us_open/arthur_ashe/video_board.gdshader" id="1_shader"]
+[ext_resource type="Shader" uid="uid://cvsbd8q1l01h5" path="res://scenes/environments/us_open/arthur_ashe/video_board.gdshader" id="1_shader"]
 
 [resource]
 resource_name = "video_board"
 render_priority = 0
 shader = ExtResource("1_shader")
+shader_parameter/energy = 1.3

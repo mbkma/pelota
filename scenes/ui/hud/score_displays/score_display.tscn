@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bu1ji7n825w7x"]
 
-[ext_resource type="Script" path="res://scenes/ui/hud/score_displays/score_display.gd" id="1_display"]
+[ext_resource type="Script" uid="uid://slrhm3pk2ysj" path="res://scenes/ui/hud/score_displays/score_display.gd" id="1_display"]
 
 [node name="ScoreDisplay" type="Control" unique_id=1169990610]
 layout_mode = 3

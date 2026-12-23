@@ -1,9 +1,10 @@
-[gd_resource type="BoneMap" format=3]
+[gd_resource type="BoneMap" format=3 uid="uid://ddbjr0lysxfwv"]
 
 [ext_resource type="SkeletonProfile" path="res://scenes/player/rig/pelota_skeleton_profile.tres" id="1_profile"]
 
 [resource]
 profile = ExtResource("1_profile")
+bonemap = null
 bone_map/Root = &""
 bone_map/Hips = &"root"
 bone_map/Spine = &"spine05"

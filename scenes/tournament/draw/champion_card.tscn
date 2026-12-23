@@ -1,60 +1,62 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://d2suot8pxjkqm"]
 
-[ext_resource type="Script" path="res://scenes/tournament/draw/champion_card.gd" id="1_champion"]
+[ext_resource type="Script" uid="uid://0y5e4wfpww17" path="res://scenes/tournament/draw/champion_card.gd" id="1_champion"]
 [ext_resource type="PackedScene" path="res://scenes/tournament/draw/player_avatar.tscn" id="2_avatar"]
 [ext_resource type="PackedScene" path="res://scenes/tournament/draw/country_flag.tscn" id="3_flag"]
-[ext_resource type="Texture2D" path="res://addons/at-icons/control/trophy.svg" id="4_trophy"]
+[ext_resource type="Texture2D" uid="uid://dcrorbk0onl3q" path="res://assets/textures/flags/USA.svg" id="4_hy6o6"]
+[ext_resource type="Texture2D" uid="uid://cfl2nnwxdefkh" path="res://addons/at-icons/control/trophy.svg" id="4_trophy"]
 
-[node name="ChampionCard" type="PanelContainer"]
+[node name="ChampionCard" type="PanelContainer" unique_id=1985230503]
 custom_minimum_size = Vector2(380, 116)
 theme_type_variation = &"ChampionCard"
 script = ExtResource("1_champion")
 
-[node name="Row" type="HBoxContainer" parent="."]
+[node name="Row" type="HBoxContainer" parent="." unique_id=1665586406]
 layout_mode = 2
 theme_override_constants/separation = 14
 
-[node name="PlayerAvatar" parent="Row" instance=ExtResource("2_avatar")]
+[node name="PlayerAvatar" parent="Row" unique_id=1648943137 instance=ExtResource("2_avatar")]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
 initials_font_size = 26
 
-[node name="Text" type="VBoxContainer" parent="Row"]
+[node name="Text" type="VBoxContainer" parent="Row" unique_id=1084422980]
 layout_mode = 2
 size_flags_horizontal = 3
-alignment = 1
 theme_override_constants/separation = 0
+alignment = 1
 
-[node name="TitleLabel" type="Label" parent="Row/Text"]
+[node name="TitleLabel" type="Label" parent="Row/Text" unique_id=917761841]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"InkLabel"
 theme_override_font_sizes/font_size = 15
 text = "US OPEN CHAMPION"
 
-[node name="NameLabel" type="Label" parent="Row/Text"]
+[node name="NameLabel" type="Label" parent="Row/Text" unique_id=760510148]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"InkLabel"
 theme_override_font_sizes/font_size = 28
 text = "Carlos Alcaraz"
 
-[node name="Country" type="HBoxContainer" parent="Row/Text"]
+[node name="Country" type="HBoxContainer" parent="Row/Text" unique_id=997598120]
 layout_mode = 2
 
-[node name="CountryFlag" parent="Row/Text/Country" instance=ExtResource("3_flag")]
+[node name="CountryFlag" parent="Row/Text/Country" unique_id=1180019080 instance=ExtResource("3_flag")]
 unique_name_in_owner = true
 layout_mode = 2
+texture = ExtResource("4_hy6o6")
 
-[node name="CountryLabel" type="Label" parent="Row/Text/Country"]
+[node name="CountryLabel" type="Label" parent="Row/Text/Country" unique_id=26600991]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"InkLabel"
 theme_override_font_sizes/font_size = 16
 text = "Spain"
 
-[node name="Trophy" type="TextureRect" parent="Row"]
+[node name="Trophy" type="TextureRect" parent="Row" unique_id=1697994324]
 custom_minimum_size = Vector2(56, 56)
 layout_mode = 2
 size_flags_vertical = 4

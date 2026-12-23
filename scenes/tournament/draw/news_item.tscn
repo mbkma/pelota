@@ -1,16 +1,16 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://brb16jnhfxdf8"]
 
-[ext_resource type="Script" path="res://scenes/tournament/draw/news_item.gd" id="1_news"]
+[ext_resource type="Script" uid="uid://25alhjrf78gh" path="res://scenes/tournament/draw/news_item.gd" id="1_news"]
 
-[node name="NewsItem" type="MarginContainer"]
+[node name="NewsItem" type="MarginContainer" unique_id=789181110]
 script = ExtResource("1_news")
 
-[node name="Button" type="Button" parent="."]
+[node name="Button" type="Button" parent="." unique_id=366897684]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"DrawLine"
 
-[node name="Margin" type="MarginContainer" parent="."]
+[node name="Margin" type="MarginContainer" parent="." unique_id=1552335219]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/margin_left = 6
@@ -18,12 +18,12 @@ theme_override_constants/margin_top = 4
 theme_override_constants/margin_right = 6
 theme_override_constants/margin_bottom = 4
 
-[node name="Row" type="HBoxContainer" parent="Margin"]
+[node name="Row" type="HBoxContainer" parent="Margin" unique_id=989551115]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 12
 
-[node name="Badge" type="PanelContainer" parent="Margin/Row"]
+[node name="Badge" type="PanelContainer" parent="Margin/Row" unique_id=163371763]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(58, 0)
 layout_mode = 2
@@ -31,7 +31,7 @@ size_flags_vertical = 0
 mouse_filter = 2
 theme_type_variation = &"BadgeRed"
 
-[node name="RoundLabel" type="Label" parent="Margin/Row/Badge"]
+[node name="RoundLabel" type="Label" parent="Margin/Row/Badge" unique_id=757501868]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"BoldLabel"
@@ -39,7 +39,7 @@ theme_override_font_sizes/font_size = 15
 text = "R32"
 horizontal_alignment = 1
 
-[node name="TextLabel" type="Label" parent="Margin/Row"]
+[node name="TextLabel" type="Label" parent="Margin/Row" unique_id=1976083082]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
