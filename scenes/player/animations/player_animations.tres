@@ -18,6 +18,26 @@
 [ext_resource type="Animation" uid="uid://ogu0gqv5pp4m" path="res://scenes/player/animations/backhand_down.tres" id="16_backhand_down"]
 [ext_resource type="Animation" uid="uid://xvbbl7g46bm6" path="res://scenes/player/animations/backhand_up.tres" id="17_backhand_up"]
 [ext_resource type="Animation" uid="uid://dqpr0ts53emjr" path="res://scenes/player/animations/backhand_slice.tres" id="18_backhand_slice"]
+[ext_resource type="Animation" uid="uid://bynwlijtk88fn" path="res://scenes/player/animations/forehand_return.tres" id="19_forehand_return"]
+[ext_resource type="Animation" uid="uid://ce73wpj2yeyhs" path="res://scenes/player/animations/forehand_return_down.tres" id="20_forehand_return_down"]
+[ext_resource type="Animation" uid="uid://d2ugq8sv43kbx" path="res://scenes/player/animations/forehand_return_up.tres" id="21_forehand_return_up"]
+[ext_resource type="Animation" uid="uid://bhamb4300hta5" path="res://scenes/player/animations/backhand_return.tres" id="22_backhand_return"]
+[ext_resource type="Animation" uid="uid://c8yega8rww64j" path="res://scenes/player/animations/backhand_return_down.tres" id="23_backhand_return_down"]
+[ext_resource type="Animation" uid="uid://c3lo4310k0rrk" path="res://scenes/player/animations/backhand_return_up.tres" id="24_backhand_return_up"]
+[ext_resource type="Animation" uid="uid://b6jguwwr8yarw" path="res://scenes/player/animations/backhand_slice_down.tres" id="25_backhand_slice_down"]
+[ext_resource type="Animation" uid="uid://c8ff5nwgko6a4" path="res://scenes/player/animations/ready.tres" id="26_ready"]
+[ext_resource type="Animation" uid="uid://x128jeuow2g6" path="res://scenes/player/animations/split_step.tres" id="27_split_step"]
+[ext_resource type="Animation" uid="uid://ujpewockv5gn" path="res://scenes/player/animations/serve_bounce.tres" id="28_serve_bounce"]
+[ext_resource type="Animation" uid="uid://ik5qwrpojd00" path="res://scenes/player/animations/forehand_volley.tres" id="29_forehand_volley"]
+[ext_resource type="Animation" uid="uid://dyrt7ottbmxms" path="res://scenes/player/animations/forehand_volley_down.tres" id="30_forehand_volley_down"]
+[ext_resource type="Animation" uid="uid://b8dchqmxy0iod" path="res://scenes/player/animations/forehand_volley_up.tres" id="31_forehand_volley_up"]
+[ext_resource type="Animation" uid="uid://d2novq5e11mgv" path="res://scenes/player/animations/backhand_volley.tres" id="32_backhand_volley"]
+[ext_resource type="Animation" uid="uid://c63bst1kq2tef" path="res://scenes/player/animations/backhand_volley_down.tres" id="33_backhand_volley_down"]
+[ext_resource type="Animation" uid="uid://j1gyk62ctovn" path="res://scenes/player/animations/backhand_volley_up.tres" id="34_backhand_volley_up"]
+[ext_resource type="Animation" uid="uid://drrlwidtafyhj" path="res://scenes/player/animations/forehand_drop.tres" id="35_forehand_drop"]
+[ext_resource type="Animation" uid="uid://c4k62a5syl55l" path="res://scenes/player/animations/forehand_drop_down.tres" id="36_forehand_drop_down"]
+[ext_resource type="Animation" uid="uid://i1yy2ixhv7ab" path="res://scenes/player/animations/backhand_drop.tres" id="37_backhand_drop"]
+[ext_resource type="Animation" uid="uid://bvk5spwacmju4" path="res://scenes/player/animations/backhand_drop_down.tres" id="38_backhand_drop_down"]
 
 [resource]
 _data = {
@@ -38,5 +58,25 @@ _data = {
 &"strafe_walk_left": ExtResource("6_strafe_walk_left"),
 &"strafe_walk_right": ExtResource("7_strafe_walk_right"),
 &"walk": ExtResource("2_walk"),
-&"walk_backward": ExtResource("8_walk_backward")
+&"walk_backward": ExtResource("8_walk_backward"),
+&"forehand_return": ExtResource("19_forehand_return"),
+&"forehand_return_down": ExtResource("20_forehand_return_down"),
+&"forehand_return_up": ExtResource("21_forehand_return_up"),
+&"backhand_return": ExtResource("22_backhand_return"),
+&"backhand_return_down": ExtResource("23_backhand_return_down"),
+&"backhand_return_up": ExtResource("24_backhand_return_up"),
+&"backhand_slice_down": ExtResource("25_backhand_slice_down"),
+&"ready": ExtResource("26_ready"),
+&"split_step": ExtResource("27_split_step"),
+&"serve_bounce": ExtResource("28_serve_bounce"),
+&"forehand_volley": ExtResource("29_forehand_volley"),
+&"forehand_volley_down": ExtResource("30_forehand_volley_down"),
+&"forehand_volley_up": ExtResource("31_forehand_volley_up"),
+&"backhand_volley": ExtResource("32_backhand_volley"),
+&"backhand_volley_down": ExtResource("33_backhand_volley_down"),
+&"backhand_volley_up": ExtResource("34_backhand_volley_up"),
+&"forehand_drop": ExtResource("35_forehand_drop"),
+&"forehand_drop_down": ExtResource("36_forehand_drop_down"),
+&"backhand_drop": ExtResource("37_backhand_drop"),
+&"backhand_drop_down": ExtResource("38_backhand_drop_down")
 }

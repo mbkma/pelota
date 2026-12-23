@@ -4,13 +4,16 @@
 ## clips are gait cycles of equal length that all start at the left foot's touchdown (see the
 ## Mixamo locomotion import); the blend space plays them in sync, so blending never mixes
 ## different steps, at the cadence of the running speed.
-## Strokes: a StrokeBlend plays on a stroke clock this animator runs (the tree only seeks its
-## clips to it, and the animator fades the stroke in and out by the clock, not by the clips): its speed can change at any time, and it can hold at a marker, e.g. with the
-## racket taken back (`swing`) until the forward swing has to start. The blend's marker times
-## (`swing`, `hit`, `toss`, ...) lie between its two clips' by its weight; each clip is played
-## from its own times so that both reach every marker together. Passing a marker emits
-## `stroke_marker_reached`. While the player runs during a stroke's preparation, the legs and hips
-## keep running under it; from the forward swing on, the stroke's own footwork takes over.
+## Strokes: a StrokeBlend plays on a stroke clock this animator runs (the tree only seeks its clips
+## to it, and the animator fades the stroke in and out by the clock, not by the clips): its speed
+## can change at any time, and it can hold at a marker, e.g. with the racket taken back (`swing`)
+## until the forward swing has to start. The blend's marker times (`swing`, `hit`, `toss`, ...) lie
+## between its two clips' by its weight; each clip is played from its own times so that both reach
+## every marker together. Passing a marker emits `stroke_marker_reached`. While the player runs
+## during a stroke's preparation, the legs and hips keep running under it; from the forward swing
+## on, the stroke's own footwork takes over.
+## Gestures (the split step, bouncing the ball before the serve) play full body over locomotion and
+## under the strokes, on a clock of their own like a stroke's.
 ## The tree is advanced here, right after the clock (callback mode manual), so a marker's pose is
 ## on the skeleton when it is reached.
 class_name PlayerAnimator
@@ -64,10 +67,24 @@ const _HIGH_SELECT: StringName = &"parameters/HighSelect/transition_request"
 const _LOW_SEEK: StringName = &"parameters/LowSeek/seek_request"
 const _HIGH_SEEK: StringName = &"parameters/HighSeek/seek_request"
 const _STROKE_SELECT_NODE: StringName = &"LowSelect"
+const _GESTURE_BLEND: StringName = &"parameters/Gesture/blend_amount"
+const _GESTURE_CLOCK: StringName = &"parameters/GestureClock/scale"
+const _GESTURE_SELECT: StringName = &"parameters/GestureSelect/transition_request"
+const _GESTURE_SEEK: StringName = &"parameters/GestureSeek/seek_request"
 
 ## Seconds a stroke fades in over when it starts, and out over when it ends
 @export var stroke_fade_in_time: float = 0.2
 @export var stroke_fade_out_time: float = 0.25
+## Seconds a swing played faster than natural takes to slow down to its natural speed after the hit
+@export var follow_through_ease_time: float = 0.25
+## Seconds a gesture fades in and out over
+@export var gesture_fade_in_time: float = 0.12
+@export var gesture_fade_out_time: float = 0.3
+## Seconds a standing player takes to get into or out of the ready stance
+@export var ready_stance_time: float = 0.35
+
+## Whether a standing player waits in the ready stance rather than at ease
+var ready_stance: bool = false
 
 ## Stroke playing (also while it fades out), null when none is
 var _stroke: StrokeBlend = null
@@ -88,6 +105,14 @@ var _low_keys: PackedFloat32Array
 var _high_keys: PackedFloat32Array
 var _blend_keys: PackedFloat32Array
 var _marker_names: Array[StringName] = []
+## Gesture playing (also while it fades out; empty: none), its clock (s), how often it still plays
+## and its share in [0, 1] over locomotion
+var _gesture: StringName = &""
+var _gesture_time: float = 0.0
+var _gesture_plays_left: int = 0
+var _gesture_weight: float = 0.0
+## Share in [0, 1] of the ready stance over standing at ease
+var _ready_weight: float = 0.0
 ## Share in [0, 1] of the stroke over locomotion
 var _stroke_weight: float = 0.0
 ## Locomotion velocity (m/s) the animation follows, smoothed
@@ -112,6 +137,8 @@ func _ready() -> void:
 	callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
 	set(_STROKE_CLOCK, 0.0)
 	set(_STROKE_BLEND, 0.0)
+	set(_GESTURE_CLOCK, 0.0)
+	set(_GESTURE_BLEND, 0.0)
 	active = true
 
 
@@ -121,6 +148,9 @@ func _process(delta: float) -> void:
 	_advance_stroke(delta)
 	_fade_stroke(delta)
 	_update_running_legs(delta)
+	_advance_gesture(delta)
+	_ready_weight = move_toward(_ready_weight, float(ready_stance), delta / ready_stance_time)
+	_apply_ready_weight()
 	advance(delta)
 
 
@@ -172,6 +202,35 @@ func _cadence(speed: float) -> float:
 		return _run_cadence * sqrt(speed / _run_speed)
 	var run_share: float = clampf(inverse_lerp(_walk_speed, _run_speed, speed), 0.0, 1.0)
 	return lerpf(_walk_cadence, _run_cadence, run_share)
+
+
+## Plays the gesture `animation` `plays` times in a row.
+func play_gesture(animation: StringName, plays: int = 1) -> void:
+	_gesture = animation
+	_gesture_time = 0.0
+	_gesture_plays_left = plays
+	set(_GESTURE_SELECT, String(animation))
+	set(_GESTURE_SEEK, 0.0)
+
+
+## Lets the gesture play to the end of its clip, however often it was still to play.
+func finish_gesture() -> void:
+	_gesture_plays_left = mini(_gesture_plays_left, 1)
+
+
+## Fades the gesture out right away.
+func stop_gesture() -> void:
+	_gesture_plays_left = 0
+
+
+## Gesture playing, empty when none is (or it only fades out).
+func get_gesture() -> StringName:
+	return _gesture if _gesture_plays_left > 0 else &""
+
+
+## Time (s) in the clip of the gesture playing.
+func get_gesture_time() -> float:
+	return _gesture_time
 
 
 ## Whether the AnimationTree can play the given animation as a stroke.
@@ -292,12 +351,19 @@ func get_snapshot() -> Dictionary:
 			"weight": _stroke.weight,
 			"time": _stroke_time,
 		}
-	return {"locomotion": _locomotion_velocity, "stroke": stroke_snapshot}
+	return {
+		"locomotion": _locomotion_velocity,
+		"stroke": stroke_snapshot,
+		"gesture": get_gesture(),
+		"gesture_time": _gesture_time,
+		"ready": ready_stance,
+	}
 
 
 ## Reproduce a pose recorded with `get_snapshot` (used by replays).
 func apply_snapshot(snapshot: Dictionary) -> void:
 	_apply_locomotion(snapshot["locomotion"])
+	_apply_gesture_snapshot(snapshot)
 	var stroke_snapshot: Dictionary = snapshot["stroke"]
 	if stroke_snapshot.is_empty():
 		stop_stroke()
@@ -321,6 +387,11 @@ func _advance_stroke(delta: float) -> void:
 		return
 	var previous_time: float = _stroke_time
 	_stroke_time += delta * _stroke_speed
+	if _stroke_released and _stroke_speed > 1.0 and _stroke_time > _key_time(HIT_MARKER):
+		# The follow-through runs out into its natural speed, however fast the swing was.
+		_stroke_speed = lerpf(
+			_stroke_speed, 1.0, 1.0 - exp(-3.0 * delta / follow_through_ease_time)
+		)
 	if not _hold_marker.is_empty():
 		_stroke_time = minf(_stroke_time, _key_time(_hold_marker))
 	if _stroke_fading and _stroke_time >= maxf(_blend_keys[-1], _fade_end_time):
@@ -332,9 +403,6 @@ func _advance_stroke(delta: float) -> void:
 	for marker in _marker_names:
 		var marker_time: float = _key_time(marker)
 		if previous_time < marker_time and marker_time <= _stroke_time:
-			if marker == HIT_MARKER:
-				# The follow-through plays at its natural speed, however fast the swing was.
-				_stroke_speed = 1.0
 			stroke_marker_reached.emit(marker)
 	if _stroke and _stroke_time >= _fade_start_time():
 		stop_stroke()
@@ -343,9 +411,7 @@ func _advance_stroke(delta: float) -> void:
 ## Stroke clock time (s) at which the playing stroke starts to fade out: so that it ends with the
 ## clips, but not before MIN_FOLLOW_THROUGH after `hit`.
 func _fade_start_time() -> float:
-	return maxf(
-		_blend_keys[-1] - stroke_fade_out_time, _key_time(HIT_MARKER) + MIN_FOLLOW_THROUGH
-	)
+	return maxf(_blend_keys[-1] - stroke_fade_out_time, _key_time(HIT_MARKER) + MIN_FOLLOW_THROUGH)
 
 
 ## Fades the stroke in while it plays and out once it fades (or is gone).
@@ -354,7 +420,43 @@ func _fade_stroke(delta: float) -> void:
 		_stroke_weight = minf(_stroke_weight + delta / stroke_fade_in_time, 1.0)
 	else:
 		_stroke_weight = maxf(_stroke_weight - delta / stroke_fade_out_time, 0.0)
-	set(_STROKE_BLEND, _stroke_weight)
+	set(_STROKE_BLEND, smoothstep(0.0, 1.0, _stroke_weight))
+
+
+## Runs the gesture clock and fades the gesture in while it plays and out after it.
+func _advance_gesture(delta: float) -> void:
+	if _gesture.is_empty():
+		return
+	var length: float = get_animation(_gesture).length
+	_gesture_time += delta
+	if _gesture_plays_left > 0 and _gesture_time >= length:
+		_gesture_plays_left -= 1
+		if _gesture_plays_left > 0:
+			_gesture_time -= length
+	if _gesture_plays_left > 0:
+		_gesture_weight = minf(_gesture_weight + delta / gesture_fade_in_time, 1.0)
+	else:
+		_gesture_weight = maxf(_gesture_weight - delta / gesture_fade_out_time, 0.0)
+	set(_GESTURE_SEEK, minf(_gesture_time, length))
+	set(_GESTURE_BLEND, smoothstep(0.0, 1.0, _gesture_weight))
+	if _gesture_weight == 0.0:
+		_gesture = &""
+
+
+func _apply_ready_weight() -> void:
+	for branch in _LOCOMOTION_BRANCHES:
+		set("parameters/%s/Stance/blend_amount" % branch, smoothstep(0.0, 1.0, _ready_weight))
+
+
+func _apply_gesture_snapshot(snapshot: Dictionary) -> void:
+	ready_stance = snapshot["ready"]
+	var gesture: StringName = snapshot["gesture"]
+	if gesture.is_empty():
+		stop_gesture()
+		return
+	if gesture != get_gesture():
+		play_gesture(gesture)
+	_gesture_time = snapshot["gesture_time"]
 
 
 ## Seeks both stroke clips to the stroke clock.

@@ -1,0 +1,114 @@
+## What the player does between its strokes: it waits in the ready stance, split steps for the
+## opponent's hit and bounces the ball before it serves (see PlayerAnimator's gestures).
+class_name PlayerGestures
+extends Node
+
+const SPLIT_STEP_ANIMATION: StringName = &"split_step"
+const SPLIT_STEP_LAND_MARKER: StringName = &"land"
+
+@export var player: Player
+@export var model: Model
+@export var lifecycle_bus: MatchLifecycleBus
+@export_group("Split step")
+## The player hops as the opponent swings and lands this long after the opponent's contact, seeing
+## by then where the ball goes.
+@export_range(-0.1, 0.3, 0.01, "suffix:s") var land_delay: float = 0.06
+## A player running faster than this runs on instead.
+@export_range(0.0, 6.0, 0.1, "suffix:m/s") var split_step_max_speed: float = 3.0
+## Setting off faster than this after the landing cuts the split step short.
+@export_range(0.0, 6.0, 0.1, "suffix:m/s") var leave_speed: float = 1.0
+@export_group("Ball bounce")
+## How often the server bounces the ball in a row
+@export_range(1, 10) var bounces: int = 3
+## Seconds the server stands still before it bounces the ball, and holds it before it does so again
+@export_range(0.0, 5.0, 0.05, "suffix:s") var bounce_delay: float = 0.25
+@export_range(0.0, 5.0, 0.05, "suffix:s") var bounce_pause: float = 1.6
+## Moving slower than this counts as standing still.
+@export_range(0.0, 1.0, 0.05, "suffix:m/s") var bounce_max_speed: float = 0.3
+
+## Whether the split step for the opponent's next hit is still to come
+var _split_step_due: bool = false
+## Seconds until the server may bounce the ball (again)
+var _bounce_wait: float = 0.0
+
+@onready var _animator: PlayerAnimator = model.animator
+
+
+func _ready() -> void:
+	lifecycle_bus.phase_changed.connect(_on_phase_changed)
+
+
+func _physics_process(delta: float) -> void:
+	if not player.is_physics_processing():
+		# A replay shows the recorded gestures.
+		return
+	model.returning_serve = player.is_returning_serve()
+	_animator.ready_stance = _is_opponent_serving() or _is_in_phase(MatchLifecycleBus.Phase.RALLY)
+	_update_split_step()
+	if _is_in_phase(MatchLifecycleBus.Phase.SERVE_SETUP):
+		_update_bounce(delta)
+
+
+func _update_split_step() -> void:
+	var land_time: float = _animator.get_animation(SPLIT_STEP_ANIMATION).get_marker_time(
+		SPLIT_STEP_LAND_MARKER
+	)
+	if _animator.get_gesture() == SPLIT_STEP_ANIMATION:
+		if _animator.get_gesture_time() > land_time and _speed() > leave_speed:
+			_animator.stop_gesture()
+		return
+	if player.opponent == null:
+		return
+	if player.opponent.get_seconds_to_contact() + land_delay > land_time:
+		_split_step_due = true
+	elif _split_step_due:
+		_split_step_due = false
+		if not _is_playing_stroke() and _speed() < split_step_max_speed:
+			_animator.play_gesture(SPLIT_STEP_ANIMATION)
+
+
+func _update_bounce(delta: float) -> void:
+	if _speed() > bounce_max_speed:
+		_animator.finish_gesture()
+		_bounce_wait = maxf(_bounce_wait, bounce_delay)
+	elif _animator.get_gesture().is_empty():
+		_bounce_wait -= delta
+		if _bounce_wait <= 0.0:
+			_animator.play_gesture(Model.BOUNCE_ANIMATION, bounces)
+			_bounce_wait = bounce_pause
+
+
+func _speed() -> float:
+	return Vector2(player.velocity.x, player.velocity.z).length()
+
+
+func _is_playing_stroke() -> bool:
+	return (
+		player.get_current_state()
+		in [PlayerStateMachine.State.PREPARING_STROKE, PlayerStateMachine.State.STROKING]
+	)
+
+
+func _is_in_phase(phase: MatchLifecycleBus.Phase) -> bool:
+	return lifecycle_bus.get_phase() == phase
+
+
+func _is_opponent_serving() -> bool:
+	return (
+		player.opponent != null
+		and (
+			player.opponent.get_lifecycle_bus().get_phase()
+			in [MatchLifecycleBus.Phase.SERVE_SETUP, MatchLifecycleBus.Phase.SERVING]
+		)
+	)
+
+
+func _on_phase_changed(phase: MatchLifecycleBus.Phase) -> void:
+	match phase:
+		MatchLifecycleBus.Phase.SERVE_SETUP:
+			_bounce_wait = bounce_delay
+		MatchLifecycleBus.Phase.SERVING:
+			# A ball still bouncing is back in the hand before the toss.
+			_animator.finish_gesture()
+		MatchLifecycleBus.Phase.POINT_ENDED:
+			_animator.stop_gesture()

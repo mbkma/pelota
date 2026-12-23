@@ -1,5 +1,27 @@
 [gd_resource type="AnimationNodeBlendTree" format=3 uid="uid://cl8jd25st54sp"]
 
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_vliv1"]
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_k3ymg"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_g00t3"]
+
+[sub_resource type="AnimationNodeTransition" id="AnimationNodeTransition_3ltei"]
+input_0/name = "split_step"
+input_0/auto_advance = false
+input_0/break_loop_at_end = false
+input_0/reset = true
+input_1/name = "serve_bounce"
+input_1/auto_advance = false
+input_1/break_loop_at_end = false
+input_1/reset = true
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_nowfb"]
+animation = &"serve_bounce"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_3tt45"]
+animation = &"split_step"
+
 [sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_civy7"]
 
 [sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_vliv1"]
@@ -41,6 +63,74 @@ input_8/name = "serve"
 input_8/auto_advance = false
 input_8/break_loop_at_end = false
 input_8/reset = true
+input_9/name = "forehand_return"
+input_9/auto_advance = false
+input_9/break_loop_at_end = false
+input_9/reset = true
+input_10/name = "forehand_return_down"
+input_10/auto_advance = false
+input_10/break_loop_at_end = false
+input_10/reset = true
+input_11/name = "forehand_return_up"
+input_11/auto_advance = false
+input_11/break_loop_at_end = false
+input_11/reset = true
+input_12/name = "backhand_return"
+input_12/auto_advance = false
+input_12/break_loop_at_end = false
+input_12/reset = true
+input_13/name = "backhand_return_down"
+input_13/auto_advance = false
+input_13/break_loop_at_end = false
+input_13/reset = true
+input_14/name = "backhand_return_up"
+input_14/auto_advance = false
+input_14/break_loop_at_end = false
+input_14/reset = true
+input_15/name = "backhand_slice_down"
+input_15/auto_advance = false
+input_15/break_loop_at_end = false
+input_15/reset = true
+input_16/name = "forehand_volley"
+input_16/auto_advance = false
+input_16/break_loop_at_end = false
+input_16/reset = true
+input_17/name = "forehand_volley_down"
+input_17/auto_advance = false
+input_17/break_loop_at_end = false
+input_17/reset = true
+input_18/name = "forehand_volley_up"
+input_18/auto_advance = false
+input_18/break_loop_at_end = false
+input_18/reset = true
+input_19/name = "backhand_volley"
+input_19/auto_advance = false
+input_19/break_loop_at_end = false
+input_19/reset = true
+input_20/name = "backhand_volley_down"
+input_20/auto_advance = false
+input_20/break_loop_at_end = false
+input_20/reset = true
+input_21/name = "backhand_volley_up"
+input_21/auto_advance = false
+input_21/break_loop_at_end = false
+input_21/reset = true
+input_22/name = "forehand_drop"
+input_22/auto_advance = false
+input_22/break_loop_at_end = false
+input_22/reset = true
+input_23/name = "forehand_drop_down"
+input_23/auto_advance = false
+input_23/break_loop_at_end = false
+input_23/reset = true
+input_24/name = "backhand_drop"
+input_24/auto_advance = false
+input_24/break_loop_at_end = false
+input_24/reset = true
+input_25/name = "backhand_drop_down"
+input_25/auto_advance = false
+input_25/break_loop_at_end = false
+input_25/reset = true
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_3ltei"]
 animation = &"backhand"
@@ -48,8 +138,20 @@ animation = &"backhand"
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_nhq7s"]
 animation = &"backhand_down"
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_atuv1"]
+animation = &"backhand_return"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_xvrgu"]
+animation = &"backhand_return_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ubl1x"]
+animation = &"backhand_return_up"
+
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ch82x"]
 animation = &"backhand_slice"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_fvbk5"]
+animation = &"backhand_slice_down"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_5wcsu"]
 animation = &"backhand_up"
@@ -62,6 +164,15 @@ animation = &"forehand_down"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_b0wyn"]
 animation = &"forehand_open"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_xlwwy"]
+animation = &"forehand_return"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_hqwn2"]
+animation = &"forehand_return_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_f6ay8"]
+animation = &"forehand_return_up"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_2kep4"]
 animation = &"forehand_up"
@@ -129,17 +240,26 @@ blend_point_7/name = &"run_backward"
 
 [sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_atuv1"]
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_n52i6"]
+animation = &"ready"
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_y2o1e"]
+
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_xvrgu"]
 nodes/output/position = Vector2(700, 0)
 nodes/Idle/node = SubResource("AnimationNodeAnimation_yewcw")
-nodes/Idle/position = Vector2(200, -120)
+nodes/Idle/position = Vector2(0, -200)
 nodes/Move/node = SubResource("AnimationNodeBlendSpace2D_3tt45")
 nodes/Move/position = Vector2(0, 100)
 nodes/Cadence/node = SubResource("AnimationNodeTimeScale_nowfb")
 nodes/Cadence/position = Vector2(250, 100)
 nodes/Moving/node = SubResource("AnimationNodeBlend2_atuv1")
 nodes/Moving/position = Vector2(480, 0)
-node_connections = [&"output", 0, &"Moving", &"Cadence", 0, &"Move", &"Moving", 0, &"Idle", &"Moving", 1, &"Cadence"]
+nodes/Ready/node = SubResource("AnimationNodeAnimation_n52i6")
+nodes/Ready/position = Vector2(0, -80)
+nodes/Stance/node = SubResource("AnimationNodeBlend2_y2o1e")
+nodes/Stance/position = Vector2(250, -140)
+node_connections = [&"output", 0, &"Moving", &"Cadence", 0, &"Move", &"Moving", 0, &"Stance", &"Moving", 1, &"Cadence", &"Stance", 0, &"Idle", &"Stance", 1, &"Ready"]
 
 [sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_cadence"]
 
@@ -201,17 +321,26 @@ blend_point_7/name = &"run_backward"
 
 [sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_moving"]
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_w63e4"]
+animation = &"ready"
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_ndosx"]
+
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_locomotion"]
 nodes/output/position = Vector2(700, 0)
 nodes/Idle/node = SubResource("AnimationNodeAnimation_vliv1")
-nodes/Idle/position = Vector2(200, -120)
+nodes/Idle/position = Vector2(0, -200)
 nodes/Move/node = SubResource("AnimationNodeBlendSpace2D_3ltei")
 nodes/Move/position = Vector2(0, 100)
 nodes/Cadence/node = SubResource("AnimationNodeTimeScale_cadence")
 nodes/Cadence/position = Vector2(250, 100)
 nodes/Moving/node = SubResource("AnimationNodeBlend2_moving")
 nodes/Moving/position = Vector2(480, 0)
-node_connections = [&"output", 0, &"Moving", &"Cadence", 0, &"Move", &"Moving", 0, &"Idle", &"Moving", 1, &"Cadence"]
+nodes/Ready/node = SubResource("AnimationNodeAnimation_w63e4")
+nodes/Ready/position = Vector2(0, -80)
+nodes/Stance/node = SubResource("AnimationNodeBlend2_ndosx")
+nodes/Stance/position = Vector2(250, -140)
+node_connections = [&"output", 0, &"Moving", &"Cadence", 0, &"Move", &"Moving", 0, &"Stance", &"Moving", 1, &"Cadence", &"Stance", 0, &"Idle", &"Stance", 1, &"Ready"]
 
 [sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_ubl1x"]
 
@@ -252,6 +381,74 @@ input_8/name = "serve"
 input_8/auto_advance = false
 input_8/break_loop_at_end = false
 input_8/reset = true
+input_9/name = "forehand_return"
+input_9/auto_advance = false
+input_9/break_loop_at_end = false
+input_9/reset = true
+input_10/name = "forehand_return_down"
+input_10/auto_advance = false
+input_10/break_loop_at_end = false
+input_10/reset = true
+input_11/name = "forehand_return_up"
+input_11/auto_advance = false
+input_11/break_loop_at_end = false
+input_11/reset = true
+input_12/name = "backhand_return"
+input_12/auto_advance = false
+input_12/break_loop_at_end = false
+input_12/reset = true
+input_13/name = "backhand_return_down"
+input_13/auto_advance = false
+input_13/break_loop_at_end = false
+input_13/reset = true
+input_14/name = "backhand_return_up"
+input_14/auto_advance = false
+input_14/break_loop_at_end = false
+input_14/reset = true
+input_15/name = "backhand_slice_down"
+input_15/auto_advance = false
+input_15/break_loop_at_end = false
+input_15/reset = true
+input_16/name = "forehand_volley"
+input_16/auto_advance = false
+input_16/break_loop_at_end = false
+input_16/reset = true
+input_17/name = "forehand_volley_down"
+input_17/auto_advance = false
+input_17/break_loop_at_end = false
+input_17/reset = true
+input_18/name = "forehand_volley_up"
+input_18/auto_advance = false
+input_18/break_loop_at_end = false
+input_18/reset = true
+input_19/name = "backhand_volley"
+input_19/auto_advance = false
+input_19/break_loop_at_end = false
+input_19/reset = true
+input_20/name = "backhand_volley_down"
+input_20/auto_advance = false
+input_20/break_loop_at_end = false
+input_20/reset = true
+input_21/name = "backhand_volley_up"
+input_21/auto_advance = false
+input_21/break_loop_at_end = false
+input_21/reset = true
+input_22/name = "forehand_drop"
+input_22/auto_advance = false
+input_22/break_loop_at_end = false
+input_22/reset = true
+input_23/name = "forehand_drop_down"
+input_23/auto_advance = false
+input_23/break_loop_at_end = false
+input_23/reset = true
+input_24/name = "backhand_drop"
+input_24/auto_advance = false
+input_24/break_loop_at_end = false
+input_24/reset = true
+input_25/name = "backhand_drop_down"
+input_25/auto_advance = false
+input_25/break_loop_at_end = false
+input_25/reset = true
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_k6vjh"]
 animation = &"backhand"
@@ -259,8 +456,20 @@ animation = &"backhand"
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_u81ri"]
 animation = &"backhand_down"
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_t5w35"]
+animation = &"backhand_return"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_7t64c"]
+animation = &"backhand_return_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_raidf"]
+animation = &"backhand_return_up"
+
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_5ba1e"]
 animation = &"backhand_slice"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_oxku7"]
+animation = &"backhand_slice_down"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_nb3hy"]
 animation = &"backhand_up"
@@ -273,6 +482,15 @@ animation = &"forehand_down"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_fvwmi"]
 animation = &"forehand_open"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_fgr0r"]
+animation = &"forehand_return"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_w4ub1"]
+animation = &"forehand_return_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_70xvr"]
+animation = &"forehand_return_up"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_nvjra"]
 animation = &"forehand_up"
@@ -287,6 +505,66 @@ filters = ["%GeneralSkeleton:Hips", "%GeneralSkeleton:LeftFoot", "%GeneralSkelet
 [sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_stroke"]
 
 [sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_f6ay8"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_forehand_volley"]
+animation = &"forehand_volley"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_forehand_volley_down"]
+animation = &"forehand_volley_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_forehand_volley_up"]
+animation = &"forehand_volley_up"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_backhand_volley"]
+animation = &"backhand_volley"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_backhand_volley_down"]
+animation = &"backhand_volley_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_backhand_volley_up"]
+animation = &"backhand_volley_up"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_forehand_drop"]
+animation = &"forehand_drop"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_forehand_drop_down"]
+animation = &"forehand_drop_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_backhand_drop"]
+animation = &"backhand_drop"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_backhand_drop_down"]
+animation = &"backhand_drop_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_forehand_volley"]
+animation = &"forehand_volley"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_forehand_volley_down"]
+animation = &"forehand_volley_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_forehand_volley_up"]
+animation = &"forehand_volley_up"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_backhand_volley"]
+animation = &"backhand_volley"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_backhand_volley_down"]
+animation = &"backhand_volley_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_backhand_volley_up"]
+animation = &"backhand_volley_up"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_forehand_drop"]
+animation = &"forehand_drop"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_forehand_drop_down"]
+animation = &"forehand_drop_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_backhand_drop"]
+animation = &"backhand_drop"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_backhand_drop_down"]
+animation = &"backhand_drop_down"
 
 [resource]
 nodes/output/position = Vector2(900, 0)
@@ -339,11 +617,91 @@ nodes/HighSeek/position = Vector2(-350, 1150)
 nodes/HeightBlend/node = SubResource("AnimationNodeBlend2_civy7")
 nodes/HeightBlend/position = Vector2(-100, 600)
 nodes/StrokeClock/node = SubResource("AnimationNodeTimeScale_f6ay8")
-nodes/StrokeClock/position = Vector2(150, 600)
+nodes/StrokeClock/position = Vector2(250, 600)
 nodes/Stroke/node = SubResource("AnimationNodeBlend2_stroke")
-nodes/Stroke/position = Vector2(400, 0)
+nodes/Stroke/position = Vector2(450, 0)
 nodes/LegLocomotion/node = SubResource("AnimationNodeBlendTree_xvrgu")
 nodes/LegLocomotion/position = Vector2(400, -300)
 nodes/RunningLegs/node = SubResource("AnimationNodeBlend2_xlwwy")
 nodes/RunningLegs/position = Vector2(650, 0)
-node_connections = [&"output", 0, &"RunningLegs", &"LowSelect", 0, &"Low_forehand", &"LowSelect", 1, &"Low_forehand_down", &"LowSelect", 2, &"Low_forehand_up", &"LowSelect", 3, &"Low_forehand_open", &"LowSelect", 4, &"Low_backhand", &"LowSelect", 5, &"Low_backhand_down", &"LowSelect", 6, &"Low_backhand_up", &"LowSelect", 7, &"Low_backhand_slice", &"LowSelect", 8, &"Low_serve", &"LowSeek", 0, &"LowSelect", &"HighSelect", 0, &"High_forehand", &"HighSelect", 1, &"High_forehand_down", &"HighSelect", 2, &"High_forehand_up", &"HighSelect", 3, &"High_forehand_open", &"HighSelect", 4, &"High_backhand", &"HighSelect", 5, &"High_backhand_down", &"HighSelect", 6, &"High_backhand_up", &"HighSelect", 7, &"High_backhand_slice", &"HighSelect", 8, &"High_serve", &"HighSeek", 0, &"HighSelect", &"HeightBlend", 0, &"LowSeek", &"HeightBlend", 1, &"HighSeek", &"StrokeClock", 0, &"HeightBlend", &"Stroke", 0, &"Locomotion", &"Stroke", 1, &"StrokeClock", &"RunningLegs", 0, &"Stroke", &"RunningLegs", 1, &"LegLocomotion"]
+nodes/Low_forehand_return/node = SubResource("AnimationNodeAnimation_fgr0r")
+nodes/Low_forehand_return/position = Vector2(-900, 1600)
+nodes/Low_forehand_return_down/node = SubResource("AnimationNodeAnimation_w4ub1")
+nodes/Low_forehand_return_down/position = Vector2(-900, 1670)
+nodes/Low_forehand_return_up/node = SubResource("AnimationNodeAnimation_70xvr")
+nodes/Low_forehand_return_up/position = Vector2(-900, 1740)
+nodes/Low_backhand_return/node = SubResource("AnimationNodeAnimation_t5w35")
+nodes/Low_backhand_return/position = Vector2(-900, 1810)
+nodes/Low_backhand_return_down/node = SubResource("AnimationNodeAnimation_7t64c")
+nodes/Low_backhand_return_down/position = Vector2(-900, 1880)
+nodes/Low_backhand_return_up/node = SubResource("AnimationNodeAnimation_raidf")
+nodes/Low_backhand_return_up/position = Vector2(-900, 1950)
+nodes/Low_backhand_slice_down/node = SubResource("AnimationNodeAnimation_oxku7")
+nodes/Low_backhand_slice_down/position = Vector2(-900, 2020)
+nodes/High_forehand_return/node = SubResource("AnimationNodeAnimation_xlwwy")
+nodes/High_forehand_return/position = Vector2(-900, 2300)
+nodes/High_forehand_return_down/node = SubResource("AnimationNodeAnimation_hqwn2")
+nodes/High_forehand_return_down/position = Vector2(-900, 2370)
+nodes/High_forehand_return_up/node = SubResource("AnimationNodeAnimation_f6ay8")
+nodes/High_forehand_return_up/position = Vector2(-900, 2440)
+nodes/High_backhand_return/node = SubResource("AnimationNodeAnimation_atuv1")
+nodes/High_backhand_return/position = Vector2(-900, 2510)
+nodes/High_backhand_return_down/node = SubResource("AnimationNodeAnimation_xvrgu")
+nodes/High_backhand_return_down/position = Vector2(-900, 2580)
+nodes/High_backhand_return_up/node = SubResource("AnimationNodeAnimation_ubl1x")
+nodes/High_backhand_return_up/position = Vector2(-900, 2650)
+nodes/High_backhand_slice_down/node = SubResource("AnimationNodeAnimation_fvbk5")
+nodes/High_backhand_slice_down/position = Vector2(-900, 2720)
+nodes/GestureSelect/node = SubResource("AnimationNodeTransition_3ltei")
+nodes/GestureSelect/position = Vector2(-350, 150)
+nodes/Gesture_split_step/node = SubResource("AnimationNodeAnimation_3tt45")
+nodes/Gesture_split_step/position = Vector2(-600, 60)
+nodes/Gesture_serve_bounce/node = SubResource("AnimationNodeAnimation_nowfb")
+nodes/Gesture_serve_bounce/position = Vector2(-600, 140)
+nodes/GestureSeek/node = SubResource("AnimationNodeTimeSeek_g00t3")
+nodes/GestureSeek/position = Vector2(-150, 150)
+nodes/GestureClock/node = SubResource("AnimationNodeTimeScale_k3ymg")
+nodes/GestureClock/position = Vector2(50, 150)
+nodes/Gesture/node = SubResource("AnimationNodeBlend2_vliv1")
+nodes/Gesture/position = Vector2(250, 0)
+nodes/Low_forehand_volley/node = SubResource("AnimationNodeAnimation_low_forehand_volley")
+nodes/Low_forehand_volley/position = Vector2(-900, 3000)
+nodes/Low_forehand_volley_down/node = SubResource("AnimationNodeAnimation_low_forehand_volley_down")
+nodes/Low_forehand_volley_down/position = Vector2(-900, 3070)
+nodes/Low_forehand_volley_up/node = SubResource("AnimationNodeAnimation_low_forehand_volley_up")
+nodes/Low_forehand_volley_up/position = Vector2(-900, 3140)
+nodes/Low_backhand_volley/node = SubResource("AnimationNodeAnimation_low_backhand_volley")
+nodes/Low_backhand_volley/position = Vector2(-900, 3210)
+nodes/Low_backhand_volley_down/node = SubResource("AnimationNodeAnimation_low_backhand_volley_down")
+nodes/Low_backhand_volley_down/position = Vector2(-900, 3280)
+nodes/Low_backhand_volley_up/node = SubResource("AnimationNodeAnimation_low_backhand_volley_up")
+nodes/Low_backhand_volley_up/position = Vector2(-900, 3350)
+nodes/Low_forehand_drop/node = SubResource("AnimationNodeAnimation_low_forehand_drop")
+nodes/Low_forehand_drop/position = Vector2(-900, 3420)
+nodes/Low_forehand_drop_down/node = SubResource("AnimationNodeAnimation_low_forehand_drop_down")
+nodes/Low_forehand_drop_down/position = Vector2(-900, 3490)
+nodes/Low_backhand_drop/node = SubResource("AnimationNodeAnimation_low_backhand_drop")
+nodes/Low_backhand_drop/position = Vector2(-900, 3560)
+nodes/Low_backhand_drop_down/node = SubResource("AnimationNodeAnimation_low_backhand_drop_down")
+nodes/Low_backhand_drop_down/position = Vector2(-900, 3630)
+nodes/High_forehand_volley/node = SubResource("AnimationNodeAnimation_high_forehand_volley")
+nodes/High_forehand_volley/position = Vector2(-900, 3800)
+nodes/High_forehand_volley_down/node = SubResource("AnimationNodeAnimation_high_forehand_volley_down")
+nodes/High_forehand_volley_down/position = Vector2(-900, 3870)
+nodes/High_forehand_volley_up/node = SubResource("AnimationNodeAnimation_high_forehand_volley_up")
+nodes/High_forehand_volley_up/position = Vector2(-900, 3940)
+nodes/High_backhand_volley/node = SubResource("AnimationNodeAnimation_high_backhand_volley")
+nodes/High_backhand_volley/position = Vector2(-900, 4010)
+nodes/High_backhand_volley_down/node = SubResource("AnimationNodeAnimation_high_backhand_volley_down")
+nodes/High_backhand_volley_down/position = Vector2(-900, 4080)
+nodes/High_backhand_volley_up/node = SubResource("AnimationNodeAnimation_high_backhand_volley_up")
+nodes/High_backhand_volley_up/position = Vector2(-900, 4150)
+nodes/High_forehand_drop/node = SubResource("AnimationNodeAnimation_high_forehand_drop")
+nodes/High_forehand_drop/position = Vector2(-900, 4220)
+nodes/High_forehand_drop_down/node = SubResource("AnimationNodeAnimation_high_forehand_drop_down")
+nodes/High_forehand_drop_down/position = Vector2(-900, 4290)
+nodes/High_backhand_drop/node = SubResource("AnimationNodeAnimation_high_backhand_drop")
+nodes/High_backhand_drop/position = Vector2(-900, 4360)
+nodes/High_backhand_drop_down/node = SubResource("AnimationNodeAnimation_high_backhand_drop_down")
+nodes/High_backhand_drop_down/position = Vector2(-900, 4430)
+node_connections = [&"output", 0, &"RunningLegs", &"LowSelect", 0, &"Low_forehand", &"LowSelect", 1, &"Low_forehand_down", &"LowSelect", 2, &"Low_forehand_up", &"LowSelect", 3, &"Low_forehand_open", &"LowSelect", 4, &"Low_backhand", &"LowSelect", 5, &"Low_backhand_down", &"LowSelect", 6, &"Low_backhand_up", &"LowSelect", 7, &"Low_backhand_slice", &"LowSelect", 8, &"Low_serve", &"LowSelect", 9, &"Low_forehand_return", &"LowSelect", 10, &"Low_forehand_return_down", &"LowSelect", 11, &"Low_forehand_return_up", &"LowSelect", 12, &"Low_backhand_return", &"LowSelect", 13, &"Low_backhand_return_down", &"LowSelect", 14, &"Low_backhand_return_up", &"LowSelect", 15, &"Low_backhand_slice_down", &"LowSelect", 16, &"Low_forehand_volley", &"LowSelect", 17, &"Low_forehand_volley_down", &"LowSelect", 18, &"Low_forehand_volley_up", &"LowSelect", 19, &"Low_backhand_volley", &"LowSelect", 20, &"Low_backhand_volley_down", &"LowSelect", 21, &"Low_backhand_volley_up", &"LowSelect", 22, &"Low_forehand_drop", &"LowSelect", 23, &"Low_forehand_drop_down", &"LowSelect", 24, &"Low_backhand_drop", &"LowSelect", 25, &"Low_backhand_drop_down", &"LowSeek", 0, &"LowSelect", &"HighSelect", 0, &"High_forehand", &"HighSelect", 1, &"High_forehand_down", &"HighSelect", 2, &"High_forehand_up", &"HighSelect", 3, &"High_forehand_open", &"HighSelect", 4, &"High_backhand", &"HighSelect", 5, &"High_backhand_down", &"HighSelect", 6, &"High_backhand_up", &"HighSelect", 7, &"High_backhand_slice", &"HighSelect", 8, &"High_serve", &"HighSelect", 9, &"High_forehand_return", &"HighSelect", 10, &"High_forehand_return_down", &"HighSelect", 11, &"High_forehand_return_up", &"HighSelect", 12, &"High_backhand_return", &"HighSelect", 13, &"High_backhand_return_down", &"HighSelect", 14, &"High_backhand_return_up", &"HighSelect", 15, &"High_backhand_slice_down", &"HighSelect", 16, &"High_forehand_volley", &"HighSelect", 17, &"High_forehand_volley_down", &"HighSelect", 18, &"High_forehand_volley_up", &"HighSelect", 19, &"High_backhand_volley", &"HighSelect", 20, &"High_backhand_volley_down", &"HighSelect", 21, &"High_backhand_volley_up", &"HighSelect", 22, &"High_forehand_drop", &"HighSelect", 23, &"High_forehand_drop_down", &"HighSelect", 24, &"High_backhand_drop", &"HighSelect", 25, &"High_backhand_drop_down", &"HighSeek", 0, &"HighSelect", &"HeightBlend", 0, &"LowSeek", &"HeightBlend", 1, &"HighSeek", &"StrokeClock", 0, &"HeightBlend", &"Stroke", 0, &"Gesture", &"Stroke", 1, &"StrokeClock", &"RunningLegs", 0, &"Stroke", &"RunningLegs", 1, &"LegLocomotion", &"GestureSelect", 0, &"Gesture_split_step", &"GestureSelect", 1, &"Gesture_serve_bounce", &"GestureSeek", 0, &"GestureSelect", &"GestureClock", 0, &"GestureSeek", &"Gesture", 0, &"Locomotion", &"Gesture", 1, &"GestureClock"]

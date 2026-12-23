@@ -25,37 +25,128 @@ stroke_types = Array[int]([3])
 [sub_resource type="Resource" id="StrokeClip_backhand_slice"]
 script = ExtResource("16_strk")
 animation = &"backhand_slice"
-stroke_types = Array[int]([4, 5, 9])
+stroke_types = Array[int]([4])
 
 [sub_resource type="Resource" id="StrokeClip_backhand"]
 script = ExtResource("16_strk")
 animation = &"backhand"
-stroke_types = Array[int]([2, 7])
+stroke_types = Array[int]([2])
 
 [sub_resource type="Resource" id="StrokeClip_backhand_down"]
 script = ExtResource("16_strk")
 animation = &"backhand_down"
-stroke_types = Array[int]([2, 7])
+stroke_types = Array[int]([2])
 
 [sub_resource type="Resource" id="StrokeClip_backhand_up"]
 script = ExtResource("16_strk")
 animation = &"backhand_up"
-stroke_types = Array[int]([2, 7])
+stroke_types = Array[int]([2])
 
 [sub_resource type="Resource" id="StrokeClip_forehand"]
 script = ExtResource("16_strk")
 animation = &"forehand"
-stroke_types = Array[int]([0, 1, 6, 8])
+stroke_types = Array[int]([0])
 
 [sub_resource type="Resource" id="StrokeClip_forehand_down"]
 script = ExtResource("16_strk")
 animation = &"forehand_down"
-stroke_types = Array[int]([0, 1, 6, 8])
+stroke_types = Array[int]([0])
 
 [sub_resource type="Resource" id="StrokeClip_forehand_up"]
 script = ExtResource("16_strk")
 animation = &"forehand_up"
-stroke_types = Array[int]([0, 1, 6, 8])
+stroke_types = Array[int]([0])
+
+[sub_resource type="Resource" id="StrokeClip_backhand_slice_down"]
+script = ExtResource("16_strk")
+animation = &"backhand_slice_down"
+stroke_types = Array[int]([4])
+
+[sub_resource type="Resource" id="StrokeClip_forehand_return"]
+script = ExtResource("16_strk")
+animation = &"forehand_return"
+stroke_types = Array[int]([0])
+returns_serve = true
+
+[sub_resource type="Resource" id="StrokeClip_forehand_return_down"]
+script = ExtResource("16_strk")
+animation = &"forehand_return_down"
+stroke_types = Array[int]([0])
+returns_serve = true
+
+[sub_resource type="Resource" id="StrokeClip_forehand_return_up"]
+script = ExtResource("16_strk")
+animation = &"forehand_return_up"
+stroke_types = Array[int]([0])
+returns_serve = true
+
+[sub_resource type="Resource" id="StrokeClip_backhand_return"]
+script = ExtResource("16_strk")
+animation = &"backhand_return"
+stroke_types = Array[int]([2])
+returns_serve = true
+
+[sub_resource type="Resource" id="StrokeClip_backhand_return_down"]
+script = ExtResource("16_strk")
+animation = &"backhand_return_down"
+stroke_types = Array[int]([2])
+returns_serve = true
+
+[sub_resource type="Resource" id="StrokeClip_backhand_return_up"]
+script = ExtResource("16_strk")
+animation = &"backhand_return_up"
+stroke_types = Array[int]([2])
+returns_serve = true
+
+[sub_resource type="Resource" id="StrokeClip_forehand_volley"]
+script = ExtResource("16_strk")
+animation = &"forehand_volley"
+stroke_types = Array[int]([6, 8])
+
+[sub_resource type="Resource" id="StrokeClip_forehand_volley_down"]
+script = ExtResource("16_strk")
+animation = &"forehand_volley_down"
+stroke_types = Array[int]([6, 8])
+
+[sub_resource type="Resource" id="StrokeClip_forehand_volley_up"]
+script = ExtResource("16_strk")
+animation = &"forehand_volley_up"
+stroke_types = Array[int]([6, 8])
+
+[sub_resource type="Resource" id="StrokeClip_backhand_volley"]
+script = ExtResource("16_strk")
+animation = &"backhand_volley"
+stroke_types = Array[int]([7, 9])
+
+[sub_resource type="Resource" id="StrokeClip_backhand_volley_down"]
+script = ExtResource("16_strk")
+animation = &"backhand_volley_down"
+stroke_types = Array[int]([7, 9])
+
+[sub_resource type="Resource" id="StrokeClip_backhand_volley_up"]
+script = ExtResource("16_strk")
+animation = &"backhand_volley_up"
+stroke_types = Array[int]([7, 9])
+
+[sub_resource type="Resource" id="StrokeClip_forehand_drop"]
+script = ExtResource("16_strk")
+animation = &"forehand_drop"
+stroke_types = Array[int]([1])
+
+[sub_resource type="Resource" id="StrokeClip_forehand_drop_down"]
+script = ExtResource("16_strk")
+animation = &"forehand_drop_down"
+stroke_types = Array[int]([1])
+
+[sub_resource type="Resource" id="StrokeClip_backhand_drop"]
+script = ExtResource("16_strk")
+animation = &"backhand_drop"
+stroke_types = Array[int]([5])
+
+[sub_resource type="Resource" id="StrokeClip_backhand_drop_down"]
+script = ExtResource("16_strk")
+animation = &"backhand_drop_down"
+stroke_types = Array[int]([5])
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_sweat"]
 emission_shape = 1
@@ -91,7 +182,7 @@ shoes_material = ExtResource("25_shoes")
 animator = NodePath("AnimationTree")
 racket = NodePath("Racket")
 sweat_drops = NodePath("SweatDrops")
-stroke_clips = Array[ExtResource("16_strk")]([SubResource("StrokeClip_serve"), SubResource("StrokeClip_backhand_slice"), SubResource("StrokeClip_backhand"), SubResource("StrokeClip_backhand_down"), SubResource("StrokeClip_backhand_up"), SubResource("StrokeClip_forehand"), SubResource("StrokeClip_forehand_down"), SubResource("StrokeClip_forehand_up")])
+stroke_clips = Array[ExtResource("16_strk")]([SubResource("StrokeClip_serve"), SubResource("StrokeClip_backhand_slice"), SubResource("StrokeClip_backhand"), SubResource("StrokeClip_backhand_down"), SubResource("StrokeClip_backhand_up"), SubResource("StrokeClip_forehand"), SubResource("StrokeClip_forehand_down"), SubResource("StrokeClip_forehand_up"), SubResource("StrokeClip_backhand_slice_down"), SubResource("StrokeClip_forehand_return"), SubResource("StrokeClip_forehand_return_down"), SubResource("StrokeClip_forehand_return_up"), SubResource("StrokeClip_backhand_return"), SubResource("StrokeClip_backhand_return_down"), SubResource("StrokeClip_backhand_return_up"), SubResource("StrokeClip_forehand_volley"), SubResource("StrokeClip_forehand_volley_down"), SubResource("StrokeClip_forehand_volley_up"), SubResource("StrokeClip_backhand_volley"), SubResource("StrokeClip_backhand_volley_down"), SubResource("StrokeClip_backhand_volley_up"), SubResource("StrokeClip_forehand_drop"), SubResource("StrokeClip_forehand_drop_down"), SubResource("StrokeClip_backhand_drop"), SubResource("StrokeClip_backhand_drop_down")])
 held_ball = NodePath("HeldBall")
 
 [node name="Body" parent="." unique_id=833081922 instance=ExtResource("2_body")]

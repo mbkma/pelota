@@ -32,6 +32,9 @@ const LOCOMOTION_DIRECTIONS: Dictionary[StringName, Vector2] = {
 	&"strafe_walk_left": Vector2(-1, 0),
 	&"strafe_walk_right": Vector2(1, 0),
 }
+## Gestures and how often they play in a row in Game mode, and the ready stance's clip
+const GESTURES: Dictionary[StringName, int] = {&"split_step": 1, &"serve_bounce": 3}
+const READY_ANIMATION: StringName = &"ready"
 const TRAVEL_SPEED_META: StringName = &"travel_speed"
 ## Seconds a locomotion clip plays in Game mode before it counts as finished
 const LOCOMOTION_PLAY_TIME: float = 3.0
@@ -243,8 +246,13 @@ func _restart() -> void:
 	var clip: StrokeClip = _stroke_clip(_animation)
 	if clip:
 		_play_stroke(clip)
+	elif _animation in GESTURES:
+		_animator.stop_stroke()
+		_model.hold_ball(_animation == Model.BOUNCE_ANIMATION)
+		_animator.play_gesture(_animation, GESTURES[_animation])
 	else:
 		_animator.stop_stroke()
+		_animator.ready_stance = _animation == READY_ANIMATION
 		var direction: Vector2 = LOCOMOTION_DIRECTIONS.get(_animation, Vector2.ZERO)
 		_locomotion = direction * float(animation.get_meta(TRAVEL_SPEED_META, 0.0))
 

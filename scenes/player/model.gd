@@ -27,6 +27,14 @@ const BODY_TURN_SPEED: float = 10.0
 const RACKET_GRIP_BONE: StringName = &"RacketGrip"
 ## Hand that holds and tosses the ball for a serve (see the body's TossAttachment)
 const TOSS_HAND_BONE: StringName = &"LeftHand"
+## Gesture that bounces the held ball, and its markers where the ball leaves the hand and is back
+const BOUNCE_ANIMATION: StringName = &"serve_bounce"
+const BOUNCE_DROP_MARKER: StringName = &"drop"
+const BOUNCE_CATCH_MARKER: StringName = &"catch"
+## Share of a bounce's time the ball takes down to the ground, and share of each way it would do at
+## constant speed (the rest is gravity's)
+const BOUNCE_DOWN_SHARE: float = 0.45
+const BOUNCE_STEADY_SHARE: float = 0.55
 
 ## Appearance every player's appearance builds on
 @export var base_appearance: PlayerAppearance
@@ -56,6 +64,8 @@ const TOSS_HAND_BONE: StringName = &"LeftHand"
 ## How far (m) the serve toss falls from its highest point before the racket meets it
 @export_range(0.0, 1.0, 0.01, "suffix:m") var toss_drop: float = 0.6
 
+## Whether the player returns a serve next: it swings the return clips then
+var returning_serve: bool = false
 ## The player's appearance merged onto the base appearance (see load_appearance)
 var appearance: PlayerAppearance
 ## How much the player sweats, in [0, 1]
@@ -73,6 +83,9 @@ var _racket_sweet_spot: Vector3
 ## Body transform facing the player's facing
 var _body_base_transform: Transform3D
 
+## Where the held ball lies in the tossing hand
+var _held_ball_grip: Transform3D
+
 ## Seconds left of the current burst of sweat drops
 var _drop_burst_left: float = 0.0
 ## Skin material and its dry roughness, and the sweat patches drawn over the shirt
@@ -84,6 +97,7 @@ var _sweat_patches: ShaderMaterial
 
 
 func _ready() -> void:
+	_held_ball_grip = held_ball.transform
 	_attach_to(_body)
 	_body_base_transform = _body.transform
 	set_body_yaw(0.0)
@@ -97,6 +111,11 @@ func _ready() -> void:
 			"'%s' has no 'hit' marker" % clip.animation
 		)
 	_find_contact_points()
+
+
+func _process(_delta: float) -> void:
+	if held_ball.visible:
+		_place_held_ball()
 
 
 ## Shows `body` (an imported player body) instead of the scene's default body; none keeps the
@@ -163,6 +182,14 @@ func get_stroke_blend(stroke: Stroke) -> StrokeBlend:
 	var clips: Array[StrokeClip] = stroke_clips.filter(
 		func(clip: StrokeClip) -> bool: return clip.supports(stroke.stroke_type)
 	)
+	if returning_serve:
+		var returns: Array[StrokeClip] = clips.filter(
+			func(clip: StrokeClip) -> bool: return clip.returns_serve
+		)
+		if not returns.is_empty():
+			clips = returns
+	else:
+		clips = clips.filter(func(clip: StrokeClip) -> bool: return not clip.returns_serve)
 	assert(not clips.is_empty(), "Model: no StrokeClip for stroke type %d" % stroke.stroke_type)
 	if not stroke.step:
 		return StrokeBlend.new(clips[0], clips[0], 0.0)
@@ -213,10 +240,36 @@ func hold_ball(holding: bool) -> void:
 	held_ball.visible = holding
 
 
+## Puts the held ball into the tossing hand, or on its way to the ground and back during a bounce.
+func _place_held_ball() -> void:
+	held_ball.transform = _held_ball_grip
+	if animator.get_gesture() != BOUNCE_ANIMATION:
+		return
+	var bounce: Animation = animator.get_animation(BOUNCE_ANIMATION)
+	var flight: float = inverse_lerp(
+		bounce.get_marker_time(BOUNCE_DROP_MARKER),
+		bounce.get_marker_time(BOUNCE_CATCH_MARKER),
+		animator.get_gesture_time()
+	)
+	if flight <= 0.0 or flight >= 1.0:
+		return
+	# Seen from the ground, the way up is the way down played backward.
+	var fallen: float = (
+		flight / BOUNCE_DOWN_SHARE
+		if flight < BOUNCE_DOWN_SHARE
+		else (1.0 - flight) / (1.0 - BOUNCE_DOWN_SHARE)
+	)
+	var drop: float = fallen * lerpf(fallen, 1.0, BOUNCE_STEADY_SHARE)
+	held_ball.global_position.y = lerpf(
+		held_ball.global_position.y, global_position.y + Ball.RADIUS, drop
+	)
+
+
 ## Tosses `ball` from the tossing hand, where it replaces the held ball: up so that it falls
 ## toss_drop from its highest point onto the contact point of the serve being played. Returns the
 ## seconds until it gets there.
 func toss(ball: Ball) -> float:
+	held_ball.transform = _held_ball_grip
 	var release: Vector3 = held_ball.global_position
 	var contact: Vector3 = get_contact_point(animator.get_stroke())
 	var flight_time: float = _toss_flight_time(release, contact)
@@ -237,7 +290,7 @@ func get_serve_seconds_to_contact() -> float:
 		_skeleton.find_bone(TOSS_HAND_BONE),
 		animation.get_marker_time(PlayerAnimator.TOSS_MARKER)
 	)
-	var release: Vector3 = global_transform * _skeleton_in_model * hand * held_ball.position
+	var release: Vector3 = global_transform * _skeleton_in_model * hand * _held_ball_grip.origin
 	return (
 		animator.seconds_until_marker(PlayerAnimator.TOSS_MARKER)
 		+ _toss_flight_time(release, get_contact_point(serve))
@@ -248,12 +301,14 @@ func get_serve_seconds_to_contact() -> float:
 func get_snapshot() -> Dictionary:
 	var snapshot: Dictionary = animator.get_snapshot()
 	snapshot["body_yaw"] = body_yaw
+	snapshot["holds_ball"] = held_ball.visible
 	return snapshot
 
 
 ## Reproduce a pose recorded with `get_snapshot` (used by replays).
 func apply_snapshot(snapshot: Dictionary) -> void:
 	set_body_yaw(snapshot["body_yaw"])
+	hold_ball(snapshot["holds_ball"])
 	animator.apply_snapshot(snapshot)
 
 

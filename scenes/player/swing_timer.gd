@@ -1,11 +1,13 @@
 ## Times a stroke's swing so that its `hit` marker meets the ball. The swing prepares early: up to
 ## PREPARATION_LEAD seconds before it would have to start at its natural speed, it takes the racket
-## back to its `swing` marker and holds it there. The forward swing from `swing` to `hit` then
-## starts when the ball is that far away, and plays at its natural speed. When the ball leaves less
-## time, the whole take-back plays faster, up to MAX_PREPARATION_SPEED, and only a ball leaving
-## even less time starts it part of the way through. Only a ball that leaves less time than the
-## forward swing takes speeds the forward swing up (at most at the player's max speed) and, when
-## even that is too slow, starts it part of the way through.
+## back to its `swing` marker, slowly enough (down to MIN_PREPARATION_SPEED) to get there just when
+## the forward swing starts, so that the racket never stands still; only with even more time it
+## holds there. The forward swing from `swing` to `hit` starts when the ball is that far away, and
+## plays at its natural speed. When the ball leaves less time, the whole take-back plays faster, up
+## to MAX_PREPARATION_SPEED, and only a ball leaving even less time starts it part of the way
+## through. Only a ball that leaves less time than the forward swing takes speeds the forward swing
+## up (at most at the player's max speed) and, when even that is too slow, starts it part of the
+## way through.
 ## A ball whose height changes while the swing prepares moves it to the clips for that height,
 ## as far through as it was; another stroke (e.g. a backhand instead of a forehand) prepares
 ## anew.
@@ -17,6 +19,8 @@ const PREPARATION_LEAD: float = 0.6
 ## Fastest the preparation (the take-back) plays; a preparation that would have to be faster starts
 ## later in the clip instead, cutting the take-back short.
 const MAX_PREPARATION_SPEED: float = 3.0
+## Slowest the preparation plays when there is time to spare
+const MIN_PREPARATION_SPEED: float = 0.5
 
 ## Swing preparing or swinging, null while there is none
 var swing: StrokeBlend = null
@@ -118,8 +122,8 @@ func _start_preparation(time_to_contact: float) -> void:
 	_pace(time_to_contact)
 
 
-## Prepares at least at the natural speed, faster when the preparation would not be done by the
-## time the forward swing has to start; releases the forward swing then.
+## Prepares so that the preparation is done when the forward swing has to start; releases the
+## forward swing then.
 func _pace(time_to_contact: float) -> void:
 	var forward_time: float = _forward_time()
 	if time_to_contact <= forward_time:
@@ -129,7 +133,7 @@ func _pace(time_to_contact: float) -> void:
 	var preparation_left: float = time_to_contact - forward_time
 	var time: float = _animator.get_stroke_time()
 	_animator.set_stroke_speed(
-		clampf((swing_time - time) / preparation_left, 1.0, MAX_PREPARATION_SPEED)
+		clampf((swing_time - time) / preparation_left, MIN_PREPARATION_SPEED, MAX_PREPARATION_SPEED)
 	)
 
 

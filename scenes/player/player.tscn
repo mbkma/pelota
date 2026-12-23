@@ -34,6 +34,7 @@
 [ext_resource type="AudioStream" uid="uid://duq0lntnm0sem" path="res://assets/sounds/effects/strokes/running_hit_11.wav" id="stroke_running_hit_11"]
 [ext_resource type="AudioStream" uid="uid://cianpey1wgecp" path="res://assets/sounds/effects/strokes/running_hit_15.wav" id="stroke_running_hit_15"]
 [ext_resource type="AudioStream" uid="uid://bouhwl14km5uo" path="res://assets/sounds/effects/strokes/running_hit_16.wav" id="stroke_running_hit_16"]
+[ext_resource type="Script" path="res://scenes/player/player_gestures.gd" id="gestures"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_0l77o"]
 radius = 0.0950554
@@ -94,3 +95,9 @@ top_level = true
 visible = false
 
 [node name="StrokeIndicator" parent="." unique_id=507737745 instance=ExtResource("17_stroke_indicator")]
+
+[node name="PlayerGestures" type="Node" parent="." node_paths=PackedStringArray("player", "model", "lifecycle_bus")]
+script = ExtResource("gestures")
+player = NodePath("..")
+model = NodePath("../Model")
+lifecycle_bus = NodePath("../MatchLifecycleBus")
