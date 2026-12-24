@@ -46,3 +46,4 @@ body = ExtResource("20_body")
 appearance = ExtResource("1_0ll37")
 racket = ExtResource("9_racket")
 name_call = ExtResource("2_3sx02")
+fact = "He writes with his right hand and plays tennis with his left. He won the US Open four times."

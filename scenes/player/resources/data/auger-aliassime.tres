@@ -45,3 +45,4 @@ body = ExtResource("20_body")
 appearance = ExtResource("1_gigr2")
 racket = ExtResource("3_5fxvq")
 name_call = ExtResource("2_u22i6")
+fact = "He was born on August 8, the same birthday as Roger Federer."

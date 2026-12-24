@@ -80,3 +80,4 @@ body = ExtResource("7_brr2w")
 appearance = SubResource("Resource_vdluu")
 racket = ExtResource("3_1aqhc")
 name_call = ExtResource("2_g01fa")
+fact = "He beat Novak Djokovic to win the bronze medal at the Tokyo Olympics."

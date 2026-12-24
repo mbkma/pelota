@@ -37,9 +37,13 @@ seating = ExtResource("6_seating")
 spectators = ExtResource("7_spectators")
 
 [node name="AmbiencePlayer1" type="AudioStreamPlayer" parent="." unique_id=604594858]
+bus = &"Crowd"
 
 [node name="AmbiencePlayer2" type="AudioStreamPlayer" parent="." unique_id=2055287706]
+bus = &"Crowd"
 
 [node name="CheerPlayer1" type="AudioStreamPlayer" parent="." unique_id=1134290882]
+bus = &"Crowd"
 
 [node name="CheerPlayer2" type="AudioStreamPlayer" parent="." unique_id=2069597245]
+bus = &"Crowd"

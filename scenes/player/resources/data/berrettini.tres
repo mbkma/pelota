@@ -83,3 +83,4 @@ body = ExtResource("8_7r5hi")
 appearance = SubResource("Resource_iun6l")
 racket = ExtResource("3_3vaxl")
 name_call = ExtResource("2_wbgyr")
+fact = "In 2021 he became the first Italian to play a singles final at Wimbledon."

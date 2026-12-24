@@ -45,3 +45,4 @@ body = ExtResource("20_body")
 appearance = ExtResource("1_0pjq8")
 racket = ExtResource("3_lpvpi")
 name_call = ExtResource("2_gdpu0")
+fact = "His father Christian was a top 40 player. Casper reached the US Open final in 2022."

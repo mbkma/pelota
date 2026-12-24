@@ -82,3 +82,4 @@ body = ExtResource("7_tvr1t")
 appearance = SubResource("Resource_kjo4n")
 racket = ExtResource("3_6y3i3")
 name_call = ExtResource("2_ku880")
+fact = "Born in South Africa, he grew up in New Zealand, went to college in Texas and plays for Great Britain."

@@ -82,3 +82,4 @@ body = ExtResource("8_6qifu")
 appearance = SubResource("Resource_w75cg")
 racket = ExtResource("3_vndq4")
 name_call = ExtResource("2_ox581")
+fact = "His nickname is \"Demon\". He was born in Sydney to a Uruguayan father and a Spanish mother."

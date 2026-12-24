@@ -80,3 +80,4 @@ body = ExtResource("7_f73i7")
 appearance = SubResource("Resource_uc7uh")
 racket = ExtResource("3_b5lhw")
 name_call = ExtResource("2_rua3d")
+fact = "His father, also called Martin, won the US Open men's doubles in 2006."

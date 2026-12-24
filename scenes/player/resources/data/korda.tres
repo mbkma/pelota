@@ -81,3 +81,4 @@ body = ExtResource("7_72xv0")
 appearance = SubResource("Resource_hjg2x")
 racket = ExtResource("3_uso4n")
 name_call = ExtResource("2_i6mma")
+fact = "His father Petr won the Australian Open in 1998. His sisters Jessica and Nelly are pro golfers."

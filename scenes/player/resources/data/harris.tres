@@ -78,3 +78,4 @@ body = ExtResource("8_vaut2")
 appearance = SubResource("Resource_55isa")
 racket = ExtResource("3_6b3ot")
 name_call = ExtResource("2_5hovm")
+fact = "He reached the US Open quarterfinals in 2021."

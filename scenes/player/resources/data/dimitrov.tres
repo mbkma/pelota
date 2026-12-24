@@ -83,3 +83,4 @@ body = ExtResource("8_olx18")
 appearance = SubResource("Resource_116s8")
 racket = ExtResource("3_3j2b1")
 name_call = ExtResource("2_o01v2")
+fact = "He beat Roger Federer in five sets at the 2019 US Open to reach the semifinals."

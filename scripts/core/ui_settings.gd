@@ -71,7 +71,7 @@ func set_shown(element: Element, shown: bool) -> void:
 
 
 func get_camera_view() -> CameraView:
-	return PlayerConfig.get_config(SECTION, CAMERA_VIEW_KEY, CameraView.BROADCAST)
+	return PlayerConfig.get_config(SECTION, CAMERA_VIEW_KEY, CameraView.ELEVATED)
 
 
 func set_camera_view(view: CameraView) -> void:

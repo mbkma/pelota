@@ -79,3 +79,4 @@ body = ExtResource("7_26oia")
 appearance = SubResource("Resource_tymr4")
 racket = ExtResource("3_bxgte")
 name_call = ExtResource("2_pgtx3")
+fact = "He was the US college champion in 2023, for the University of Georgia."

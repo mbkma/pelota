@@ -38,7 +38,7 @@
 ## ◇ WHY YOU'LL LIKE IT ◇
 
 - **Easy to learn, hard to master.** Three shot buttons and a direction. Then it is all about timing.
-- **Matches that feel like a broadcast.** A packed stadium, a chair umpire calling the score, TV graphics and camera cuts between points.
+- **Matches that feel like a broadcast.** A packed stadium, a chair umpire calling the score, two commentators with stories to tell, TV graphics and camera cuts between points.
 - **Play your way.** Quick match, a full 128-player tournament draw, or practice against a ball machine.
 - **Play with friends.** Share a keyboard and a gamepad, or plug in several gamepads. Split screen included.
 - **Scales to your PC.** Graphics presets from low to ultra, and a crowd you can thin out with a slider.

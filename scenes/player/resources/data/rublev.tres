@@ -45,3 +45,4 @@ body = ExtResource("20_body")
 appearance = ExtResource("1_lksp7")
 racket = ExtResource("3_c860u")
 name_call = ExtResource("2_qii1l")
+fact = "His mother is a tennis coach and taught him to play."

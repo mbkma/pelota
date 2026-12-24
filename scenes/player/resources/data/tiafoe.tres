@@ -84,3 +84,4 @@ body = ExtResource("6_2id0l")
 appearance = SubResource("Resource_cfeag")
 racket = ExtResource("3_ilvji")
 name_call = ExtResource("2_rmdpg")
+fact = "He grew up around the tennis center in Maryland where his father was the janitor."

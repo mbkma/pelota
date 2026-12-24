@@ -45,3 +45,4 @@ body = ExtResource("20_body")
 appearance = ExtResource("1_fsr4u")
 racket = ExtResource("3_rn4jr")
 name_call = ExtResource("2_7yvlh")
+fact = "As a boy he practiced in an empty swimming pool in Belgrade in the winter."

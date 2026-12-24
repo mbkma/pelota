@@ -103,6 +103,8 @@ var _is_replay_mode: bool = false
 var _playing_out: bool = false
 ## Device the controller plays with; InputDevice.NO_DEVICE_ID for the AI
 var _controller_device_id: int = InputDevice.NO_DEVICE_ID
+## Whether the player warms up for a match (see WarmUp)
+var _is_warming_up: bool = false
 ## Whether another device takes over once the point is over
 var _controller_change_pending: bool = false
 
@@ -136,10 +138,13 @@ func _ready() -> void:
 	GlobalGameData.match_input_devices_changed.connect(_on_match_input_devices_changed)
 
 
-## The controller of the device controlling the team, the AI without one.
+## The controller of the device controlling the team, the AI without one; in the warm-up everybody's
+## is the same.
 func _add_controller() -> void:
 	_controller_device_id = GlobalGameData.get_match_input_device(team_index)
-	if GlobalGameData.is_human_controlled(team_index):
+	if _is_warming_up:
+		controller = WarmUpController.new(self)
+	elif GlobalGameData.is_human_controlled(team_index):
 		controller = HumanController.new(self)
 	else:
 		controller = AiController.new(self)
@@ -155,6 +160,15 @@ func _on_match_input_devices_changed() -> void:
 	var phase: MatchLifecycleBus.Phase = _lifecycle_bus.get_phase()
 	if _controller_change_pending and phase not in CONTROLLER_CHANGE_DEFERRED_PHASES:
 		_change_controller()
+
+
+## Starts or ends the warm-up, played by a controller of its own (see WarmUpController). It costs
+## no stamina.
+func set_warming_up(warming_up: bool) -> void:
+	stop()
+	_is_warming_up = warming_up
+	_stamina = PlayerStamina.new(stats)
+	_change_controller()
 
 
 func _change_controller() -> void:
@@ -496,7 +510,9 @@ func _on_stroke_marker_reached(marker: StringName) -> void:
 
 	match marker:
 		PlayerAnimator.TOSS_MARKER:
-			_spawn_serve_ball()
+			# A serve called off after the swing began tosses no ball.
+			if queued_stroke:
+				_spawn_serve_ball()
 		PlayerAnimator.HIT_MARKER:
 			_on_stroke_contact()
 

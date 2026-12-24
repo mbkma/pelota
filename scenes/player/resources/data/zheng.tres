@@ -80,3 +80,4 @@ body = ExtResource("7_18vta")
 appearance = SubResource("Resource_cagj6")
 racket = ExtResource("3_udtgn")
 name_call = ExtResource("2_5nul3")
+fact = "He was the US college champion twice in a row, for Columbia in New York."

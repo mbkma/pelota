@@ -79,3 +79,4 @@ body = ExtResource("6_kkg08")
 appearance = SubResource("Resource_3f0do")
 racket = ExtResource("3_fgbdc")
 name_call = ExtResource("2_c2775")
+fact = "He cleaned boats in Sydney to earn money while he was injured."

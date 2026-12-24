@@ -1,6 +1,7 @@
 ## The chair umpire: calls the score like at the US Open, from the server's side ("Fifteen,
 ## love"), "Deuce", "Advantage" and "Game", "Game and first set", "Game, set and match" with the
 ## player's name, the tiebreak and its scores ("Three, one" and the leader's name), and a let;
+## "Ready? Play." opens the match;
 ## the electronic line calling calls a serve or a rally ball out "Fault", with its own voice
 ## from the sound effects, not the umpire's. The umpire's calls are heard as in a TV broadcast,
 ## from the umpire's microphone (not from the chair's position), and the crowd is turned down
@@ -31,6 +32,8 @@ var _games_played: int = 0
 var _sets_completed: int = 0
 ## Number of calls started; a call (with its name) stops when a newer one starts
 var _call_count: int = 0
+## Whether a score is being called or about to be
+var _calling_score: bool = false
 ## Ball the umpire follows, null while none is in play
 var _ball: Ball
 
@@ -91,6 +94,11 @@ func call_let() -> void:
 	_say([calls.let])
 
 
+## Opens play: "Ready? Play." Returns once it is said.
+func call_ready_play() -> void:
+	await _say([calls.ready_play])
+
+
 ## Calls the score after a point `winner` won, after a random delay, letting a call still going
 ## (e.g. "Fault") finish first.
 func call_point(score: Score, winner: int) -> void:
@@ -99,12 +107,23 @@ func call_point(score: Score, winner: int) -> void:
 	_sets_completed = score.completed_sets.size()
 	if clips.is_empty():
 		return
+	_calling_score = true
 	await get_tree().create_timer(randf_range(SCORE_CALL_DELAY.x, SCORE_CALL_DELAY.y)).timeout
 	if _line_call_player.playing:
 		await _line_call_player.finished
 	if _audio_stream_player.playing:
 		await _audio_stream_player.finished
-	_say(clips)
+	await _say(clips)
+	_calling_score = false
+
+
+## Whether the umpire is calling a score, or about to after a point.
+func is_calling() -> bool:
+	return _calling_score
+
+
+func is_speaking() -> bool:
+	return _audio_stream_player.playing
 
 
 ## What the umpire says after a point `winner` won, `score` the score now.

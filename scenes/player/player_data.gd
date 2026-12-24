@@ -32,6 +32,8 @@ extends Resource
 	"grunt_frequency": 0.0,
 	"victory": [],
 }
+## A true sentence about the player, shown on TV before a match (see PlayerFactsCard); may be empty
+@export_multiline var fact: String = ""
 
 
 ## "Carlos Alcaraz"

@@ -80,3 +80,4 @@ body = ExtResource("7_gjnxn")
 appearance = SubResource("Resource_77ba5")
 racket = ExtResource("3_gpbd7")
 name_call = ExtResource("2_0fugq")
+fact = "In 2023 he became the first man from China to win a title on the main tour."

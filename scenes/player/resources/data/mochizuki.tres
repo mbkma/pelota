@@ -77,3 +77,4 @@ body = ExtResource("7_l7310")
 appearance = SubResource("Resource_mbax7")
 racket = ExtResource("3_yrf00")
 name_call = ExtResource("2_1meog")
+fact = "In 2019 he became the first Japanese boy to win the junior title at Wimbledon."

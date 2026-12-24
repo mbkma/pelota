@@ -81,3 +81,4 @@ body = ExtResource("7_2rvbn")
 appearance = SubResource("Resource_1d5b3")
 racket = ExtResource("3_w1syc")
 name_call = ExtResource("2_5mgnf")
+fact = "He hits his second serve almost as hard as his first."

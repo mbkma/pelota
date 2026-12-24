@@ -80,3 +80,4 @@ body = ExtResource("7_61d7v")
 appearance = SubResource("Resource_qk4rw")
 racket = ExtResource("3_vsfc8")
 name_call = ExtResource("2_be547")
+fact = "In 2018 he drove 1,000 km to Paris with his grandmother for a late place in the French Open, and won his match."

@@ -86,3 +86,4 @@ body = ExtResource("7_oq3g5")
 appearance = SubResource("Resource_lo8ud")
 racket = ExtResource("3_t3q1t")
 name_call = ExtResource("2_31lfd")
+fact = "His mother, Kathy May, was a top ten player herself."

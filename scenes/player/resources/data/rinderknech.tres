@@ -82,3 +82,4 @@ body = ExtResource("7_iti2d")
 appearance = SubResource("Resource_jlyr4")
 racket = ExtResource("3_5f6m4")
 name_call = ExtResource("2_ohvpc")
+fact = "He played college tennis at Texas A&M and lost the 2025 Shanghai final to his cousin."

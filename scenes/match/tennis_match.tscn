@@ -16,6 +16,11 @@
 [ext_resource type="Script" uid="uid://ghfnq4x36r3e" path="res://scenes/match/replay/match_replay_controller.gd" id="20_replay"]
 [ext_resource type="PackedScene" uid="uid://daep44axg5840" path="res://scenes/ui/hud/player_status_panel.tscn" id="22_status_panel"]
 [ext_resource type="PackedScene" uid="uid://dwg7xu576cxge" path="res://scenes/ui/hud/match_stats_panel.tscn" id="23_stats_panel"]
+[ext_resource type="PackedScene" path="res://scenes/match/commentary/commentary.tscn" id="24_commentary"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud/skip_prompt.tscn" id="25_skip_prompt"]
+[ext_resource type="Script" path="res://scenes/match/warm_up.gd" id="26_warm_up"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud/player_graphics/tv_head_to_head_card.tscn" id="27_head_to_head"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud/player_graphics/player_facts_card.tscn" id="28_player_facts"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4veo4"]
 resource_name = "bag_body"
@@ -123,13 +128,49 @@ transform = Transform3D(1.3113417e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113417e-07, -7.3
 match_manager = NodePath("../MatchManager")
 _trajectory_drawer = NodePath("../TrajectoryDrawer")
 
-[node name="MatchManager" parent="." unique_id=1993417814 node_paths=PackedStringArray("court", "stadium", "television_hud", "umpire", "crowd", "cameras") instance=ExtResource("8_2s2ac")]
+[node name="Commentary" parent="." node_paths=PackedStringArray("match_manager", "umpire") instance=ExtResource("24_commentary")]
+match_manager = NodePath("../MatchManager")
+umpire = NodePath("../Umpire")
+
+[node name="HeadToHeadCard" parent="." instance=ExtResource("27_head_to_head")]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -430.0
+offset_right = 430.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PlayerFactsCard" parent="." instance=ExtResource("28_player_facts")]
+visible = false
+anchors_preset = 4
+anchor_top = 0.44
+anchor_bottom = 0.44
+offset_left = 104.0
+offset_right = 704.0
+grow_vertical = 2
+
+[node name="WarmUp" type="Node" parent="." node_paths=PackedStringArray("match_manager", "head_to_head", "player_facts")]
+script = ExtResource("26_warm_up")
+match_manager = NodePath("../MatchManager")
+head_to_head = NodePath("../HeadToHeadCard")
+player_facts = NodePath("../PlayerFactsCard")
+
+[node name="SkipPrompt" parent="." instance=ExtResource("25_skip_prompt")]
+
+[node name="MatchManager" parent="." unique_id=1993417814 node_paths=PackedStringArray("court", "stadium", "television_hud", "umpire", "crowd", "cameras", "commentary", "skip_prompt", "warm_up") instance=ExtResource("8_2s2ac")]
 court = NodePath("../Stadium/Court")
 stadium = NodePath("../Stadium")
 television_hud = NodePath("../TelevisionHUD")
 umpire = NodePath("../Umpire")
 crowd = NodePath("../Crowd")
 cameras = NodePath("../Stadium/Cameras")
+commentary = NodePath("../Commentary")
+skip_prompt = NodePath("../SkipPrompt")
+warm_up = NodePath("../WarmUp")
 
 [node name="MatchReplay" type="Node" parent="." unique_id=1093746211 node_paths=PackedStringArray("match_manager")]
 process_mode = 3

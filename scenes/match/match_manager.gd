@@ -5,6 +5,14 @@ extends PlaySession
 
 ## Emitted whenever the match active ball reference changes
 signal active_ball_changed(ball: Ball)
+## Emitted when the players begin to warm up
+signal match_started
+## Emitted when the players have warmed up and the match is about to begin
+signal warm_up_ended
+## Emitted after a point, once it is scored
+signal point_played(report: PointReport)
+## Emitted when a first serve is missed and the second is to follow
+signal serve_missed
 ## Emitted when a player has won the match
 signal match_finished(winner_index: int)
 ## Emitted when a set has ended and the match pauses until continue_after_set_break()
@@ -18,10 +26,10 @@ enum MatchState { NOT_STARTED, IDLE, SERVE, SECOND_SERVE, PLAY, FAULT, GAME_OVER
 const MOST_EXCITING_RALLY_SHOTS: int = 12
 ## Seconds the ball flies on after a first serve fault or a let before the serve is taken again
 const SERVE_AGAIN_BREAK: float = 2.0
-## Seconds between the end of a point and the players walking to their positions for the next,
-## after the calmest and the most exciting point: time for the crowd to react and the umpire to
-## call the score, and in a broadcast match for the cameras to cut away (see
-## MatchCameras.cover_point_break). A point ending a game adds GAME_BREAK_BONUS.
+## Seconds at least between the end of a point and the players walking to their positions for the
+## next, after the calmest and the most exciting point: time for the crowd to react. A point ending
+## a game adds GAME_BREAK_BONUS. The break goes on until the umpire and the commentators have
+## finished; a story of theirs is a cutscene that can be skipped (see _hold_break).
 const POINT_BREAK: Vector2 = Vector2(3.5, 5.0)
 const GAME_BREAK_BONUS: float = 2.0
 
@@ -33,6 +41,9 @@ const GAME_BREAK_BONUS: float = 2.0
 @export var umpire: Umpire
 @export var crowd: Crowd
 @export var cameras: MatchCameras
+@export var commentary: Commentary
+@export var skip_prompt: SkipPrompt
+@export var warm_up: WarmUp
 
 ## Ball in play, null between points
 var ball: Ball
@@ -61,6 +72,11 @@ var _serve_clipped_net: bool = false
 var _point_serve_number: int = 0
 ## Whether the current point is a break point
 var _point_is_break_point: bool = false
+## Seconds the current break has lasted (see _hold_break), and whether it was skipped
+var _break_seconds: float = 0.0
+var _break_skipped: bool = false
+## How the current point ended, once it has
+var _point_ending: PointReport.Ending = PointReport.Ending.WINNER
 ## Whether each player volleyed during the current point
 var _point_volleyed: Array[bool] = [false, false]
 
@@ -91,6 +107,7 @@ func _ready() -> void:
 		bus.point_ended.connect(stadium.stop_serve_clocks.unbind(1))
 		television_hud.set_player(i, player.player_data)
 		cameras.register_player_view(player)
+	skip_prompt.skipped.connect(_on_break_skipped)
 	active_ball_changed.connect(crowd.follow_ball)
 	active_ball_changed.connect(umpire.follow_ball)
 	umpire.set_players([player0.player_data, player1.player_data])
@@ -102,6 +119,9 @@ func _ready() -> void:
 	stadium.aim_ball_camera(get_server())
 
 	await place_players()
+	if not resumed:
+		await _hold_warm_up()
+	await umpire.call_ready_play()
 	cameras.open_match()
 	_start_point()
 
@@ -113,6 +133,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	_break_seconds += delta
 	if current_state == MatchState.NOT_STARTED or current_state == MatchState.GAME_OVER:
 		return
 	for i in 2:
@@ -149,6 +170,19 @@ func is_return_of_serve(_player: Player) -> bool:
 	return match_data.rally_length == 1
 
 
+## Whether a player is serving or a rally is on, in the match (not in the warm-up).
+func is_ball_in_play() -> bool:
+	if current_state == MatchState.NOT_STARTED:
+		return false
+	return [player0, player1].any(
+		func(player: Player) -> bool:
+			return (
+				player.get_lifecycle_bus().get_phase()
+				in [MatchLifecycleBus.Phase.SERVING, MatchLifecycleBus.Phase.RALLY]
+			)
+	)
+
+
 func is_second_serve() -> bool:
 	return current_state == MatchState.SECOND_SERVE
 
@@ -169,6 +203,7 @@ func add_point(winner: int) -> void:
 	var completed_sets_before: int = score.completed_sets.size()
 	var games_before: int = score.games_played
 	var excitement: float = _point_excitement()
+	var report: PointReport = _report_point(winner)
 	match_data.add_point(winner)
 	var game_ended: bool = score.games_played > games_before
 	if game_ended:
@@ -178,6 +213,10 @@ func add_point(winner: int) -> void:
 	television_hud.on_point_played(match_data, winner)
 	stadium.show_match_time(match_data.elapsed_seconds)
 	umpire.call_point(score, winner)
+	report.game_ended = game_ended
+	report.set_ended = score.completed_sets.size() > completed_sets_before
+	report.match_ended = score.is_match_over()
+	point_played.emit(report)
 	if score.is_match_over():
 		SavedMatch.delete_saved(_is_tournament_match())
 		_end_match(winner)
@@ -188,10 +227,9 @@ func add_point(winner: int) -> void:
 	var point_break: float = (
 		lerpf(POINT_BREAK.x, POINT_BREAK.y, excitement) + (GAME_BREAK_BONUS if game_ended else 0.0)
 	)
-	if _has_human_player():
-		await get_tree().create_timer(point_break).timeout
-	else:
-		await cameras.cover_point_break(point_break, get_player(winner), excitement, game_ended)
+	await _hold_break(
+		point_break, cameras.cover_story.bind(get_player(winner), excitement, game_ended)
+	)
 	if score.completed_sets.size() > completed_sets_before:
 		await _hold_set_break()
 	await place_players()
@@ -262,7 +300,9 @@ func _request_serve() -> void:
 func _serve_again_after_break() -> void:
 	_end_point_for_players()
 	_retire_ball()
-	await get_tree().create_timer(SERVE_AGAIN_BREAK).timeout
+	await get_tree().create_timer(SERVE_AGAIN_BREAK, false).timeout
+	while commentary.is_busy():
+		await get_tree().process_frame
 	_request_serve()
 
 
@@ -322,6 +362,7 @@ func _process_serve_ground_contact() -> void:
 			_call_fault()
 		current_state = MatchState.SECOND_SERVE
 		_serve_again_after_break()
+		serve_missed.emit()
 	else:
 		# Double fault: the point ends.
 		server_statistics.double_faults += 1
@@ -368,12 +409,22 @@ func _handle_fault() -> void:
 		# Out; a ball into the net is not called.
 		if crossed_net:
 			_call_fault()
+		_point_ending = PointReport.Ending.OUT if crossed_net else PointReport.Ending.NET
+		if _point_serve_number == 0:
+			_point_ending = PointReport.Ending.DOUBLE_FAULT
 		point_winner = last_hitter.opponent
 		# Out or into the net; a missed second serve is already counted as a double fault.
 		if _point_serve_number > 0:
 			last_hitter_statistics.errors += 1
 	else:
 		point_winner = last_hitter
+		_point_ending = (
+			PointReport.Ending.NET_WINNER
+			if _point_volleyed[get_player_index(last_hitter)]
+			else PointReport.Ending.WINNER
+		)
+		if match_data.rally_length == 1:
+			_point_ending = PointReport.Ending.ACE
 		# Not reached by the opponent; an unreturned serve is counted as an ace.
 		if match_data.rally_length > 1:
 			last_hitter_statistics.winners += 1
@@ -394,6 +445,63 @@ func _end_point_for_players() -> void:
 	player1.end_point()
 
 
+## The players warm up while the broadcast introduces the match; it can be skipped.
+func _hold_warm_up() -> void:
+	match_started.emit()
+	warm_up.begin()
+	cameras.cover_warm_up(player0)
+	_break_skipped = false
+	skip_prompt.open()
+	await _wait_in_break(
+		func() -> bool: return not warm_up.is_running() and not commentary.is_busy()
+	)
+	if not _break_skipped:
+		warm_up_ended.emit()
+	await _wait_in_break(func() -> bool: return not commentary.is_busy())
+	skip_prompt.close()
+	cameras.end_cutaways()
+	warm_up.end()
+	_remove_balls()
+	active_ball_changed.emit(null)
+	await place_players()
+
+
+## Returns after `seconds` at least, once the umpire and the commentators have finished. While they
+## tell a story `cover_story` shows it with other cameras, and it can be skipped.
+func _hold_break(seconds: float, cover_story: Callable) -> void:
+	_break_skipped = false
+	_break_seconds = 0.0
+	await _wait_in_break(
+		func() -> bool: return commentary.is_telling_story() or _is_break_over(seconds)
+	)
+	if not commentary.is_telling_story():
+		return
+	cover_story.call()
+	skip_prompt.open()
+	await _wait_in_break(
+		func() -> bool: return _is_break_over(seconds) and cameras.can_end_cutaways()
+	)
+	cameras.end_cutaways()
+	_break_seconds = 0.0
+	await _wait_in_break(func() -> bool: return _break_seconds >= MatchCameras.RETURN_LEAD)
+	skip_prompt.close()
+
+
+## Returns once `is_over` or the break is skipped.
+func _wait_in_break(is_over: Callable) -> void:
+	while not _break_skipped and not is_over.call():
+		await get_tree().process_frame
+
+
+func _is_break_over(seconds: float) -> bool:
+	return _break_seconds >= seconds and not umpire.is_calling() and not commentary.is_busy()
+
+
+func _on_break_skipped() -> void:
+	_break_skipped = true
+	commentary.skip()
+
+
 ## Pauses the match after a set: the music plays and the statistics are shown until
 ## continue_after_set_break() is called.
 func _hold_set_break() -> void:
@@ -403,6 +511,21 @@ func _hold_set_break() -> void:
 	await set_break_ended
 	crowd.end_changeover()
 	get_tree().call_group(MusicDirector.GROUP, &"stop")
+
+
+## The point `winner` won, before it is scored: whether it ended a game, a set or the match is not
+## known yet.
+func _report_point(winner: int) -> PointReport:
+	var score: Score = match_data.score
+	var report := PointReport.new()
+	report.winner = winner
+	report.server = match_data.get_server()
+	report.ending = _point_ending
+	report.rally_length = match_data.rally_length
+	report.was_break_point = _point_is_break_point
+	report.was_tiebreak = score.is_tiebreak
+	report.loser_scored = score.points[1 - winner] != Score.TennisPoint.LOVE
+	return report
 
 
 ## How exciting the finished point was, in [0, 1]: long rallies, and big points.
@@ -509,10 +632,6 @@ func _is_tournament_match() -> bool:
 	return GlobalGameData.tournament != null
 
 
-func _has_human_player() -> bool:
-	return player0.controller is HumanController or player1.controller is HumanController
-
-
 ## The human controlled player when exactly one player is human, otherwise null.
 func _get_single_human_player() -> Player:
 	var human_players: Array[Player] = []
@@ -567,7 +686,7 @@ func _on_ball_on_net_cord() -> void:
 
 
 func _on_player_serve_requested(serving_player: Player) -> void:
-	if serving_player == get_server():
+	if current_state != MatchState.NOT_STARTED and serving_player == get_server():
 		# The last point is over for the receiver as well.
 		serving_player.opponent.get_lifecycle_bus().set_phase(MatchLifecycleBus.Phase.IDLE)
 		# The serve clock only runs before a first serve.
@@ -577,7 +696,7 @@ func _on_player_serve_requested(serving_player: Player) -> void:
 
 
 func _on_player_serve_completed(serving_player: Player) -> void:
-	if serving_player != get_server():
+	if current_state == MatchState.NOT_STARTED or serving_player != get_server():
 		return
 	serving_player.opponent.get_lifecycle_bus().set_phase(MatchLifecycleBus.Phase.RALLY)
 	cameras.settle_after_serve()
@@ -591,8 +710,8 @@ func _on_player_serve_completed(serving_player: Player) -> void:
 
 func _on_player_ball_hit(player_index: int) -> void:
 	var player: Player = get_player(player_index)
-	# A ball hit back after the point ended does not count.
-	if player.ball != ball:
+	# Neither a ball in the warm-up nor one hit back after the point ended counts.
+	if current_state == MatchState.NOT_STARTED or player.ball != ball:
 		return
 	match_data.rally_length += 1
 	if player.queued_stroke.is_volley():

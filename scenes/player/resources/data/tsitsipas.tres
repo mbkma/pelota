@@ -45,3 +45,4 @@ body = ExtResource("20_body")
 appearance = ExtResource("1_2gm7t")
 racket = ExtResource("3_8b0w5")
 name_call = ExtResource("2_lfh2n")
+fact = "His father once saved him from drowning off the coast of Crete."

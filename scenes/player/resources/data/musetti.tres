@@ -83,3 +83,4 @@ body = ExtResource("6_0vn44")
 appearance = SubResource("Resource_y0o6c")
 racket = ExtResource("3_yvh2n")
 name_call = ExtResource("2_2fntj")
+fact = "He won the bronze medal at the Paris Olympics in 2024."

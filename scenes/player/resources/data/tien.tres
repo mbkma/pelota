@@ -80,3 +80,4 @@ body = ExtResource("6_c1rxn")
 appearance = SubResource("Resource_2xnak")
 racket = ExtResource("3_l1vx7")
 name_call = ExtResource("2_aipj6")
+fact = "His mother was a teacher, so he is called Learner. His father is a lawyer, so his sister is called Justice."

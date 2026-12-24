@@ -81,3 +81,4 @@ body = ExtResource("6_4dwqw")
 appearance = SubResource("Resource_55sek")
 racket = ExtResource("3_sig6m")
 name_call = ExtResource("2_nqo3j")
+fact = "He played soccer in the youth teams of Roma before he chose tennis."

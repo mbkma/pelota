@@ -81,3 +81,4 @@ body = ExtResource("6_he1h6")
 appearance = SubResource("Resource_bvuy3")
 racket = ExtResource("3_75h41")
 name_call = ExtResource("2_2n6n2")
+fact = "He won the very first tour tournament he played in."

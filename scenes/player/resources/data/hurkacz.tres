@@ -81,3 +81,4 @@ body = ExtResource("7_2up8o")
 appearance = SubResource("Resource_1j12o")
 racket = ExtResource("3_5gg1v")
 name_call = ExtResource("2_ohyv5")
+fact = "He was the last man to play Roger Federer at Wimbledon, in 2021."

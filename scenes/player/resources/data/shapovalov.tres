@@ -84,3 +84,4 @@ body = ExtResource("8_6h4g0")
 appearance = SubResource("Resource_hayvg")
 racket = ExtResource("3_dtalj")
 name_call = ExtResource("2_3so23")
+fact = "He was 18 when he beat Rafael Nadal in Montreal. His mother taught him the game."

@@ -81,3 +81,4 @@ body = ExtResource("6_2alxu")
 appearance = SubResource("Resource_ma4ac")
 racket = ExtResource("3_rb0ht")
 name_call = ExtResource("2_4af6x")
+fact = "He comes from Rio de Janeiro and won the junior US Open in 2023."

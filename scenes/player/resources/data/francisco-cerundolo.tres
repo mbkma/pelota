@@ -80,3 +80,4 @@ body = ExtResource("7_0hbe3")
 appearance = SubResource("Resource_br760")
 racket = ExtResource("3_1djg1")
 name_call = ExtResource("2_6d1k1")
+fact = "His brother Juan Manuel is on the tour too, and their father was a professional."

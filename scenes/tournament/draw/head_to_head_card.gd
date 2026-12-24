@@ -1,7 +1,7 @@
 ## The head to head of a match of the draw: both players with their chance to win the match
 ## (from simulated matches, see MatchSimulator) on a ring between them, the result once played,
 ## and the tale of the tape: ranking, age, height, hand, tournament record and how they serve,
-## return and rally.
+## return and rally. Also shown on TV before a match (see WarmUp).
 class_name HeadToHeadCard
 extends PanelContainer
 
@@ -33,12 +33,28 @@ static var _win_chances: Dictionary = {}
 ## Shows `tournament_match` of `tournament`.
 func show_match(tournament_match: TournamentMatch, tournament: Tournament) -> void:
 	var players: Array[PlayerData] = tournament_match.players
-	_round_label.text = tournament.round_name(tournament_match.round_index)
 	var best_of: int = (
 		tournament.best_of_sets
 		if tournament_match.has_player(tournament.player)
 		else Tournament.SIMULATED_BEST_OF_SETS
 	)
+	show_players(players, best_of)
+	_round_label.text = tournament.round_name(tournament_match.round_index)
+	if tournament_match.is_played():
+		_caption_label.text = (
+			"%s won %s" % [tournament_match.get_winner().short_name(), tournament_match.score]
+		)
+	_tournament_row.show_values(
+		_win_loss(tournament.win_loss(players[0])), _win_loss(tournament.win_loss(players[1]))
+	)
+	_tournament_row.show()
+
+
+## Shows two players about to play over `best_of` sets, without a tournament.
+func show_players(players: Array[PlayerData], best_of: int) -> void:
+	_round_label.text = ""
+	_tournament_row.hide()
+	_caption_label.text = "Win chance  ·  best of %d sets" % best_of
 	var chance: float = _win_chance(players[0], players[1], best_of)
 	_ring.value = chance
 	_percent_labels[0].text = "%d%%" % roundi(chance * 100.0)
@@ -49,19 +65,10 @@ func show_match(tournament_match: TournamentMatch, tournament: Tournament) -> vo
 		_last_name_labels[i].text = players[i].last_name
 		_flags[i].country_code = players[i].country_code
 		_code_labels[i].text = players[i].country_code
-	if tournament_match.is_played():
-		_caption_label.text = (
-			"%s won %s" % [tournament_match.get_winner().short_name(), tournament_match.score]
-		)
-	else:
-		_caption_label.text = "Win chance  ·  best of %d sets" % best_of
 	_ranking_row.show_values(_ranking(players[0]), _ranking(players[1]))
 	_age_row.show_values(str(players[0].age), str(players[1].age))
 	_height_row.show_values("%d cm" % players[0].height, "%d cm" % players[1].height)
 	_plays_row.show_values(_hand(players[0]), _hand(players[1]))
-	_tournament_row.show_values(
-		_win_loss(tournament.win_loss(players[0])), _win_loss(tournament.win_loss(players[1]))
-	)
 	var stats: Array[PlayerStatsProfile] = [players[0].stats, players[1].stats]
 	_serve_row.show_ratings(
 		MatchSimulator.serve_rating(stats[0]), MatchSimulator.serve_rating(stats[1])

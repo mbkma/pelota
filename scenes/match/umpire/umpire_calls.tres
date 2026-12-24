@@ -257,6 +257,7 @@
 [ext_resource type="AudioStream" uid="uid://tuvqakugpd7r" path="res://assets/sounds/effects/umpire/calls/tiebreak_20-20.ogg" id="255_call"]
 [ext_resource type="AudioStream" uid="uid://dtd0mtbu2l0xf" path="res://assets/sounds/effects/umpire/calls/let.ogg" id="256_call"]
 [ext_resource type="AudioStream" uid="uid://bgx6rdfhjd1lb" path="res://assets/sounds/effects/umpire/calls/fault.ogg" id="257_call"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/umpire/calls/ready_play.ogg" id="258_call"]
 
 [resource]
 script = ExtResource("1_script")
@@ -515,4 +516,5 @@ tiebreak_scores = Dictionary[String, AudioStream]({
 "9-9": ExtResource("79_call")
 })
 let = ExtResource("256_call")
+ready_play = ExtResource("258_call")
 fault = ExtResource("257_call")

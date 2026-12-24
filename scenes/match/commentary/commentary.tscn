@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/match/commentary/commentary.gd" id="1_script"]
+[ext_resource type="Resource" path="res://scenes/match/commentary/commentary_library.tres" id="2_library"]
+
+[node name="Commentary" type="Node"]
+script = ExtResource("1_script")
+library = ExtResource("2_library")
+
+[node name="Lead" type="AudioStreamPlayer" parent="."]
+bus = &"Commentary"
+
+[node name="Analyst" type="AudioStreamPlayer" parent="."]
+bus = &"Commentary"

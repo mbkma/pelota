@@ -6,17 +6,24 @@
 ## the view is behind a human player (see show_from_behind), a camera that has a twin on the other
 ## end of the court, or a player's own view, is shown from that player's end or through their
 ## eyes, also after they change ends.
-## Between points of a broadcast match the director cuts away from the picked camera now and
-## then, like a real tennis broadcast (see cover_point_break).
+## While the commentators tell a story the director cuts away from the picked camera, like a real
+## tennis broadcast (see cover_story).
 class_name MatchCameras
 extends Node3D
+
+## Emitted when the broadcast of the warm-up cuts to `shot`; `player` is the one in close-up or null
+signal warm_up_shot_shown(shot: Shot, player: Player)
 
 ## Shots the director cuts to between points
 enum Shot { PICKED, WINNER_CLOSE_UP, LOSER_CLOSE_UP, CROWD, AERIAL }
 
-## Seconds the picked camera stays on after a point before the first cutaway (shortest, longest)
+## Seconds the picked camera stays on before the first cutaway (shortest, longest)
 const REACTION_HOLD: Vector2 = Vector2(1.2, 2.2)
-## Seconds a cutaway lasts (shortest, longest); none shorter than the shortest is cut to
+## Seconds the picked camera shows the warm-up between the other shots
+const WARM_UP_COURT_SHOT: float = 10.0
+## Seconds each player is shown up close in the warm-up: time to read about them
+const WARM_UP_CLOSE_UP: float = 7.0
+## Seconds a cutaway lasts (shortest, longest)
 const CUTAWAY_LENGTH: Vector2 = Vector2(2.5, 4.5)
 ## Seconds the picked camera is back on before the break ends, so the players are seen getting
 ## ready for the next point
@@ -38,7 +45,9 @@ const EXCITED_WEIGHTS: Dictionary[Shot, float] = {
 	Shot.AERIAL: 0.04,
 }
 const AERIAL_WEIGHT_AFTER_GAME: float = 0.2
-## Weight of going back to the picked camera after the first cutaway: one or two cutaways a break
+## Shots shown in a break before one can be shown again
+const SHOTS_BEFORE_REPEAT: int = 3
+## Weight of going back to the picked camera after the first cutaway
 const RETURN_WEIGHT: float = 1.2
 ## Weight factor of the shot the previous break opened with, so breaks do not look alike
 const REPEAT_FACTOR: float = 0.35
@@ -73,11 +82,17 @@ var _break_count: int = 0
 ## Shot the previous break opened with, and breaks since the last aerial shot
 var _last_opening: Shot = Shot.PICKED
 var _breaks_since_aerial: int = AERIAL_COOLDOWN
+## Seconds the active camera has been on
+var _shot_seconds: float = 0.0
 
 
 func _ready() -> void:
 	_picked = active_cam
 	activate(active_cam)
+
+
+func _process(delta: float) -> void:
+	_shot_seconds += delta
 
 
 ## Adds `player`'s own view to the cameras. A match or a training adds its players: from then on
@@ -110,6 +125,8 @@ func pick(camera: Camera3D) -> void:
 
 
 func activate(camera: Camera3D) -> void:
+	if camera != active_cam:
+		_shot_seconds = 0.0
 	active_cam = camera
 	camera.make_current()
 
@@ -155,39 +172,63 @@ func settle_after_serve() -> void:
 			(camera as TvCamera).settle_after_serve()
 
 
-## Covers the `duration` seconds break after a point `winner` won like a real tennis broadcast,
-## returning when it is over, with the picked camera on. The picked camera stays on while the
-## players react; then the director may cut away, more often and to the players and the crowd
-## the more `excitement` (0 to 1) the point had, and now and then to the stadium from above,
-## more likely when the point ended a game (`game_ended`). The picked camera is back on shortly
-## before the break ends. Picking a camera ends the cutaways.
-func cover_point_break(
-	duration: float, winner: Player, excitement: float, game_ended: bool
-) -> void:
+## Covers a story told after a point `winner` won like a real tennis broadcast, until
+## end_cutaways(). The picked camera stays on for a moment; then the director cuts between the
+## players, the crowd and the picked camera, more often away from it the more `excitement` (0 to 1)
+## the point had, and now and then to the stadium from above, more likely when the point ended a
+## game (`game_ended`). Picking a camera ends the cutaways too.
+func cover_story(winner: Player, excitement: float, game_ended: bool) -> void:
 	_break_count += 1
 	var break_number: int = _break_count
 	_breaks_since_aerial += 1
-	var time_left: float = duration
-	var hold: float = minf(randf_range(REACTION_HOLD.x, REACTION_HOLD.y), time_left)
-	await _wait(hold)
-	time_left -= hold
+	await _wait(randf_range(REACTION_HOLD.x, REACTION_HOLD.y))
 	var shown: Array[Shot] = []
-	while break_number == _break_count and time_left - RETURN_LEAD >= CUTAWAY_LENGTH.x:
+	while break_number == _break_count:
 		var shot: Shot = _pick_cutaway(shown, excitement, game_ended)
 		if shown.is_empty():
 			_last_opening = shot
-		if shot == Shot.PICKED:
-			break
-		shown.append(shot)
+		if shot != Shot.PICKED:
+			shown.append(shot)
 		_cut_to(shot, winner)
-		var length: float = minf(
-			randf_range(CUTAWAY_LENGTH.x, CUTAWAY_LENGTH.y), time_left - RETURN_LEAD
-		)
-		await _wait(length)
-		time_left -= length
-	if break_number == _break_count:
-		activate(_for_viewer(_picked))
-	await _wait(time_left)
+		# A long break may show a shot again, but not twice in a row.
+		if shown.size() >= SHOTS_BEFORE_REPEAT:
+			shown = [shot]
+		await _wait(randf_range(CUTAWAY_LENGTH.x, CUTAWAY_LENGTH.y))
+
+
+## Covers the warm-up before a match, until end_cutaways(): the stadium from above and the players
+## up close, but mostly the picked camera, which shows them hitting.
+func cover_warm_up(player: Player) -> void:
+	_break_count += 1
+	var break_number: int = _break_count
+	var shots: Dictionary[Shot, float] = {
+		Shot.AERIAL: CUTAWAY_LENGTH.y,
+		Shot.PICKED: WARM_UP_COURT_SHOT,
+		Shot.WINNER_CLOSE_UP: WARM_UP_CLOSE_UP,
+		Shot.LOSER_CLOSE_UP: WARM_UP_CLOSE_UP,
+	}
+	var subjects: Dictionary[Shot, Player] = {
+		Shot.WINNER_CLOSE_UP: player, Shot.LOSER_CLOSE_UP: player.opponent
+	}
+	for shot in shots:
+		_cut_to(shot, player)
+		warm_up_shot_shown.emit(shot, subjects.get(shot))
+		await _wait(shots[shot])
+		if break_number != _break_count:
+			return
+	_cut_to(Shot.PICKED, player)
+	warm_up_shot_shown.emit(Shot.PICKED, null)
+
+
+## Whether end_cutaways() would not cut a shot off that has only just begun.
+func can_end_cutaways() -> bool:
+	return active_cam == _for_viewer(_picked) or _shot_seconds >= CUTAWAY_LENGTH.x
+
+
+## Puts the picked camera back on.
+func end_cutaways() -> void:
+	_break_count += 1
+	activate(_for_viewer(_picked))
 
 
 ## The next cutaway, by the weights of the shots for the point: none (PICKED) or a shot not
@@ -220,6 +261,8 @@ func _pick_cutaway(shown: Array[Shot], excitement: float, game_ended: bool) -> S
 
 func _cut_to(shot: Shot, winner: Player) -> void:
 	match shot:
+		Shot.PICKED:
+			activate(_for_viewer(_picked))
 		Shot.WINNER_CLOSE_UP:
 			_cut_to_close_up(winner)
 		Shot.LOSER_CLOSE_UP:

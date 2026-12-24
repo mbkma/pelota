@@ -44,6 +44,30 @@ attack_us = 20000.0
 release_ms = 400.0
 sidechain = &"Umpire"
 
+[sub_resource type="AudioEffectCompressor" id="AudioEffectCompressor_commentary_duck"]
+resource_name = "CommentaryDuck"
+threshold = -20.0
+ratio = 4.0
+attack_us = 60000.0
+release_ms = 700.0
+sidechain = &"Commentary"
+
+[sub_resource type="AudioEffectHighPassFilter" id="AudioEffectHighPassFilter_commentary"]
+resource_name = "HeadsetLowCut"
+cutoff_hz = 90.0
+db = 1
+
+[sub_resource type="AudioEffectCompressor" id="AudioEffectCompressor_commentary"]
+resource_name = "BroadcastCompressor"
+threshold = -20.0
+ratio = 3.0
+gain = 18.0
+
+[sub_resource type="AudioEffectHardLimiter" id="AudioEffectHardLimiter_commentary"]
+resource_name = "BroadcastLimiter"
+pre_gain_db = 7.0
+ceiling_db = -0.5
+
 [resource]
 bus/0/effect/0/effect = SubResource("AudioEffectHardLimiter_master")
 bus/0/effect/0/enabled = true
@@ -83,3 +107,17 @@ bus/4/volume_db = 0.0
 bus/4/send = &"Master"
 bus/4/effect/0/effect = SubResource("AudioEffectCompressor_umpire_duck")
 bus/4/effect/0/enabled = false
+bus/4/effect/1/effect = SubResource("AudioEffectCompressor_commentary_duck")
+bus/4/effect/1/enabled = true
+bus/5/name = &"Commentary"
+bus/5/solo = false
+bus/5/mute = false
+bus/5/bypass_fx = false
+bus/5/volume_db = 0.0
+bus/5/send = &"Master"
+bus/5/effect/0/effect = SubResource("AudioEffectHighPassFilter_commentary")
+bus/5/effect/0/enabled = true
+bus/5/effect/1/effect = SubResource("AudioEffectCompressor_commentary")
+bus/5/effect/1/enabled = true
+bus/5/effect/2/effect = SubResource("AudioEffectHardLimiter_commentary")
+bus/5/effect/2/enabled = true

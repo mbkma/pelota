@@ -1,0 +1,252 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://resources/themes/us_open_tv.tres" id="theme"]
+[ext_resource type="Script" uid="uid://6h85dca8gxgx" path="res://scenes/tournament/draw/head_to_head_card.gd" id="card"]
+[ext_resource type="PackedScene" path="res://scenes/tournament/draw/player_avatar.tscn" id="avatar"]
+[ext_resource type="PackedScene" uid="uid://3sd6kfiu4wcd" path="res://scenes/tournament/draw/country_flag.tscn" id="flag"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud/player_graphics/tv_tape_row.tscn" id="tape"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud/player_graphics/tv_rating_row.tscn" id="rating"]
+[ext_resource type="Texture2D" uid="uid://cjihyox0240ol" path="res://assets/models/stadium/textures/us_open_logo-alpha.png" id="logo"]
+
+[sub_resource type="Gradient" id="white"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="white_texture"]
+gradient = SubResource("white")
+width = 8
+height = 8
+
+[node name="TvHeadToHeadCard" type="PanelContainer"]
+custom_minimum_size = Vector2(860, 0)
+mouse_filter = 2
+theme = ExtResource("theme")
+script = ExtResource("card")
+
+[node name="Rows" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Band" type="PanelContainer" parent="Rows"]
+layout_mode = 2
+theme_type_variation = &"YellowBand"
+
+[node name="Title" type="HBoxContainer" parent="Rows/Band"]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="Rows/Band/Title"]
+layout_mode = 2
+theme_type_variation = &"BandLabel"
+size_flags_horizontal = 3
+text = "HEAD TO HEAD"
+
+[node name="RoundLabel" type="Label" parent="Rows/Band/Title"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"BandLabel"
+theme_override_font_sizes/font_size = 26
+text = ""
+
+[node name="Margin" type="MarginContainer" parent="Rows"]
+layout_mode = 2
+theme_override_constants/margin_left = 36
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 36
+theme_override_constants/margin_bottom = 28
+
+[node name="Content" type="VBoxContainer" parent="Rows/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Faceoff" type="HBoxContainer" parent="Rows/Margin/Content"]
+layout_mode = 2
+
+[node name="Left" type="VBoxContainer" parent="Rows/Margin/Content/Faceoff"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="LeftAvatar" parent="Rows/Margin/Content/Faceoff/Left" instance=ExtResource("avatar")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(84, 84)
+layout_mode = 2
+size_flags_horizontal = 0
+colors = Array[Color]([Color(0.13, 0.17, 0.5, 1)])
+initials_font_size = 34
+
+[node name="LeftFirstNameLabel" type="Label" parent="Rows/Margin/Content/Faceoff/Left"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Jannik"
+
+[node name="LeftLastNameLabel" type="Label" parent="Rows/Margin/Content/Faceoff/Left"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"BoldLabel"
+theme_override_colors/font_color = Color(0.97, 0.8, 0.24, 1)
+theme_override_font_sizes/font_size = 44
+text = "Sinner"
+
+[node name="Country" type="HBoxContainer" parent="Rows/Margin/Content/Faceoff/Left"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="LeftFlag" parent="Rows/Margin/Content/Faceoff/Left/Country" instance=ExtResource("flag")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(36, 27)
+layout_mode = 2
+
+[node name="LeftCodeLabel" type="Label" parent="Rows/Margin/Content/Faceoff/Left/Country"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+theme_override_font_sizes/font_size = 24
+text = "ITA"
+
+[node name="Logo" type="TextureRect" parent="Rows/Margin/Content/Faceoff"]
+custom_minimum_size = Vector2(240, 176)
+layout_mode = 2
+texture = ExtResource("logo")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Right" type="VBoxContainer" parent="Rows/Margin/Content/Faceoff"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="RightAvatar" parent="Rows/Margin/Content/Faceoff/Right" instance=ExtResource("avatar")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(84, 84)
+layout_mode = 2
+size_flags_horizontal = 8
+colors = Array[Color]([Color(0.13, 0.17, 0.5, 1)])
+initials_font_size = 34
+
+[node name="RightFirstNameLabel" type="Label" parent="Rows/Margin/Content/Faceoff/Right"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+horizontal_alignment = 2
+text = "Jannik"
+
+[node name="RightLastNameLabel" type="Label" parent="Rows/Margin/Content/Faceoff/Right"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"BoldLabel"
+theme_override_colors/font_color = Color(0.45, 0.8, 1, 1)
+theme_override_font_sizes/font_size = 44
+horizontal_alignment = 2
+text = "Sinner"
+
+[node name="Country" type="HBoxContainer" parent="Rows/Margin/Content/Faceoff/Right"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 2
+
+[node name="RightCodeLabel" type="Label" parent="Rows/Margin/Content/Faceoff/Right/Country"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+theme_override_font_sizes/font_size = 24
+text = "ITA"
+
+[node name="RightFlag" parent="Rows/Margin/Content/Faceoff/Right/Country" instance=ExtResource("flag")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(36, 27)
+layout_mode = 2
+
+[node name="Chance" type="HBoxContainer" parent="Rows/Margin/Content"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="LeftPercentLabel" type="Label" parent="Rows/Margin/Content/Chance"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"BoldLabel"
+theme_override_colors/font_color = Color(0.97, 0.8, 0.24, 1)
+theme_override_font_sizes/font_size = 40
+text = "50%"
+
+[node name="Ring" type="TextureProgressBar" parent="Rows/Margin/Content/Chance"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.001
+value = 0.5
+nine_patch_stretch = true
+texture_under = SubResource("white_texture")
+texture_progress = SubResource("white_texture")
+tint_under = Color(0.45, 0.8, 1, 1)
+tint_progress = Color(0.97, 0.8, 0.24, 1)
+
+[node name="RightPercentLabel" type="Label" parent="Rows/Margin/Content/Chance"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"BoldLabel"
+theme_override_colors/font_color = Color(0.45, 0.8, 1, 1)
+theme_override_font_sizes/font_size = 40
+text = "50%"
+
+[node name="CaptionLabel" type="Label" parent="Rows/Margin/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+text = "Win chance"
+
+[node name="Separator" type="HSeparator" parent="Rows/Margin/Content"]
+layout_mode = 2
+
+[node name="Tape" type="VBoxContainer" parent="Rows/Margin/Content"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="RankingRow" parent="Rows/Margin/Content/Tape" instance=ExtResource("tape")]
+unique_name_in_owner = true
+layout_mode = 2
+title = "World ranking"
+
+[node name="AgeRow" parent="Rows/Margin/Content/Tape" instance=ExtResource("tape")]
+unique_name_in_owner = true
+layout_mode = 2
+title = "Age"
+
+[node name="HeightRow" parent="Rows/Margin/Content/Tape" instance=ExtResource("tape")]
+unique_name_in_owner = true
+layout_mode = 2
+title = "Height"
+
+[node name="PlaysRow" parent="Rows/Margin/Content/Tape" instance=ExtResource("tape")]
+unique_name_in_owner = true
+layout_mode = 2
+title = "Plays"
+
+[node name="TournamentRow" parent="Rows/Margin/Content/Tape" instance=ExtResource("tape")]
+unique_name_in_owner = true
+layout_mode = 2
+title = "Tournament"
+
+[node name="Ratings" type="VBoxContainer" parent="Rows/Margin/Content"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ServeRow" parent="Rows/Margin/Content/Ratings" instance=ExtResource("rating")]
+unique_name_in_owner = true
+layout_mode = 2
+title = "Serve"
+
+[node name="ReturnRow" parent="Rows/Margin/Content/Ratings" instance=ExtResource("rating")]
+unique_name_in_owner = true
+layout_mode = 2
+title = "Return"
+
+[node name="RallyRow" parent="Rows/Margin/Content/Ratings" instance=ExtResource("rating")]
+unique_name_in_owner = true
+layout_mode = 2
+title = "Rally"

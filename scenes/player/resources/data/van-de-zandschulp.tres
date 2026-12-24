@@ -81,3 +81,4 @@ body = ExtResource("7_k8ln2")
 appearance = SubResource("Resource_3crsn")
 racket = ExtResource("3_tvyqn")
 name_call = ExtResource("2_y77s4")
+fact = "He beat Carlos Alcaraz in straight sets at the 2024 US Open, months after thinking about retiring."

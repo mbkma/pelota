@@ -82,3 +82,4 @@ body = ExtResource("5_gykfq")
 appearance = SubResource("Resource_vc2x8")
 racket = ExtResource("3_nst88")
 name_call = ExtResource("2_ms6sw")
+fact = "He plays with some of the loosest strings on the tour."

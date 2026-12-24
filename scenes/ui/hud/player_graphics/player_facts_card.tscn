@@ -1,0 +1,213 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://resources/themes/us_open_tv.tres" id="theme"]
+[ext_resource type="Script" path="res://scenes/ui/hud/player_graphics/player_facts_card.gd" id="card"]
+[ext_resource type="PackedScene" uid="uid://3sd6kfiu4wcd" path="res://scenes/tournament/draw/country_flag.tscn" id="flag"]
+[ext_resource type="Texture2D" uid="uid://cjihyox0240ol" path="res://assets/models/stadium/textures/us_open_logo-alpha.png" id="logo"]
+
+[node name="PlayerFactsCard" type="PanelContainer"]
+custom_minimum_size = Vector2(600, 0)
+mouse_filter = 2
+theme = ExtResource("theme")
+script = ExtResource("card")
+
+[node name="Rows" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Band" type="PanelContainer" parent="Rows"]
+layout_mode = 2
+theme_type_variation = &"YellowBand"
+
+[node name="Title" type="HBoxContainer" parent="Rows/Band"]
+layout_mode = 2
+
+[node name="CountryLabel" type="Label" parent="Rows/Band/Title"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"BandLabel"
+theme_override_font_sizes/font_size = 28
+size_flags_horizontal = 3
+text = "Italy"
+
+[node name="CountryFlag" parent="Rows/Band/Title" instance=ExtResource("flag")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(44, 33)
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="Rows"]
+layout_mode = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 26
+
+[node name="Content" type="VBoxContainer" parent="Rows/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Name" type="HBoxContainer" parent="Rows/Margin/Content"]
+layout_mode = 2
+
+[node name="Names" type="VBoxContainer" parent="Rows/Margin/Content/Name"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = -4
+
+[node name="FirstNameLabel" type="Label" parent="Rows/Margin/Content/Name/Names"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Jannik"
+
+[node name="LastNameLabel" type="Label" parent="Rows/Margin/Content/Name/Names"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"BoldLabel"
+theme_override_colors/font_color = Color(0.97, 0.8, 0.24, 1)
+theme_override_font_sizes/font_size = 46
+autowrap_mode = 2
+text = "Sinner"
+
+[node name="Logo" type="TextureRect" parent="Rows/Margin/Content/Name"]
+custom_minimum_size = Vector2(130, 96)
+layout_mode = 2
+texture = ExtResource("logo")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Separator" type="HSeparator" parent="Rows/Margin/Content"]
+layout_mode = 2
+
+[node name="Grid" type="GridContainer" parent="Rows/Margin/Content"]
+layout_mode = 2
+theme_override_constants/v_separation = 2
+columns = 2
+
+[node name="RankingTitle" type="Label" parent="Rows/Margin/Content/Grid"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+theme_override_font_sizes/font_size = 26
+text = "World ranking"
+
+[node name="RankingLabel" type="Label" parent="Rows/Margin/Content/Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"BoldLabel"
+theme_override_font_sizes/font_size = 28
+size_flags_horizontal = 3
+horizontal_alignment = 2
+text = "-"
+
+[node name="AgeTitle" type="Label" parent="Rows/Margin/Content/Grid"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+theme_override_font_sizes/font_size = 26
+text = "Age"
+
+[node name="AgeLabel" type="Label" parent="Rows/Margin/Content/Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"BoldLabel"
+theme_override_font_sizes/font_size = 28
+size_flags_horizontal = 3
+horizontal_alignment = 2
+text = "-"
+
+[node name="HeightTitle" type="Label" parent="Rows/Margin/Content/Grid"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+theme_override_font_sizes/font_size = 26
+text = "Height"
+
+[node name="HeightLabel" type="Label" parent="Rows/Margin/Content/Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"BoldLabel"
+theme_override_font_sizes/font_size = 28
+size_flags_horizontal = 3
+horizontal_alignment = 2
+text = "-"
+
+[node name="PlaysTitle" type="Label" parent="Rows/Margin/Content/Grid"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+theme_override_font_sizes/font_size = 26
+text = "Plays"
+
+[node name="PlaysLabel" type="Label" parent="Rows/Margin/Content/Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"BoldLabel"
+theme_override_font_sizes/font_size = 28
+size_flags_horizontal = 3
+horizontal_alignment = 2
+text = "-"
+
+[node name="BackhandTitle" type="Label" parent="Rows/Margin/Content/Grid"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+theme_override_font_sizes/font_size = 26
+text = "Backhand"
+
+[node name="BackhandLabel" type="Label" parent="Rows/Margin/Content/Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"BoldLabel"
+theme_override_font_sizes/font_size = 28
+size_flags_horizontal = 3
+horizontal_alignment = 2
+text = "-"
+
+[node name="RacketTitle" type="Label" parent="Rows/Margin/Content/Grid"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+theme_override_font_sizes/font_size = 26
+text = "Racket"
+
+[node name="RacketLabel" type="Label" parent="Rows/Margin/Content/Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"BoldLabel"
+theme_override_font_sizes/font_size = 28
+size_flags_horizontal = 3
+horizontal_alignment = 2
+text = "-"
+
+[node name="StrengthsTitle" type="Label" parent="Rows/Margin/Content/Grid"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+theme_override_font_sizes/font_size = 26
+text = "Strengths"
+
+[node name="StrengthsLabel" type="Label" parent="Rows/Margin/Content/Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"BoldLabel"
+theme_override_font_sizes/font_size = 28
+size_flags_horizontal = 3
+horizontal_alignment = 2
+text = "-"
+
+[node name="Fact" type="VBoxContainer" parent="Rows/Margin/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Separator" type="HSeparator" parent="Rows/Margin/Content/Fact"]
+layout_mode = 2
+
+[node name="FactTitle" type="Label" parent="Rows/Margin/Content/Fact"]
+layout_mode = 2
+theme_type_variation = &"BoldLabel"
+theme_override_colors/font_color = Color(0.97, 0.8, 0.24, 1)
+theme_override_font_sizes/font_size = 24
+text = "DID YOU KNOW?"
+
+[node name="FactLabel" type="Label" parent="Rows/Margin/Content/Fact"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 27
+autowrap_mode = 3
+text = "..."

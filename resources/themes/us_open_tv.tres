@@ -1,0 +1,75 @@
+[gd_resource type="Theme" format=3]
+
+[ext_resource type="FontFile" uid="uid://cvdcijvox3kcx" path="res://assets/fonts/Lato-Black.ttf" id="1_black"]
+[ext_resource type="FontFile" path="res://assets/fonts/Lato-Bold.ttf" id="2_bold"]
+
+[sub_resource type="StyleBoxFlat" id="panel"]
+bg_color = Color(0.06, 0.07, 0.22, 0.97)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.26, 0.3, 0.78, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+shadow_color = Color(0, 0, 0, 0.35)
+shadow_size = 18
+
+[sub_resource type="StyleBoxFlat" id="band"]
+content_margin_left = 32.0
+content_margin_top = 8.0
+content_margin_right = 32.0
+content_margin_bottom = 8.0
+bg_color = Color(0.97, 0.8, 0.24, 1)
+
+[sub_resource type="StyleBoxFlat" id="avatar"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.97, 0.8, 0.24, 1)
+corner_radius_top_left = 999
+corner_radius_top_right = 999
+corner_radius_bottom_right = 999
+corner_radius_bottom_left = 999
+
+[sub_resource type="StyleBoxLine" id="separator"]
+color = Color(0.26, 0.3, 0.78, 0.7)
+thickness = 2
+
+[sub_resource type="StyleBoxFlat" id="bar_background"]
+bg_color = Color(1, 1, 1, 0.1)
+
+[sub_resource type="StyleBoxFlat" id="bar_fill"]
+bg_color = Color(1, 1, 1, 1)
+
+[resource]
+default_font = ExtResource("2_bold")
+default_font_size = 26
+BandLabel/base_type = &"Label"
+BandLabel/colors/font_color = Color(0.06, 0.07, 0.22, 1)
+BandLabel/fonts/font = ExtResource("1_black")
+BandLabel/font_sizes/font_size = 32
+Avatar/base_type = &"PanelContainer"
+Avatar/styles/panel = SubResource("avatar")
+AvatarLabel/base_type = &"Label"
+AvatarLabel/colors/font_color = Color(1, 1, 1, 1)
+AvatarLabel/fonts/font = ExtResource("1_black")
+BoldLabel/base_type = &"Label"
+BoldLabel/colors/font_color = Color(1, 1, 1, 1)
+BoldLabel/fonts/font = ExtResource("1_black")
+HSeparator/styles/separator = SubResource("separator")
+Label/colors/font_color = Color(1, 1, 1, 1)
+Label/fonts/font = ExtResource("2_bold")
+MutedLabel/base_type = &"Label"
+MutedLabel/colors/font_color = Color(0.68, 0.76, 0.95, 1)
+MutedLabel/fonts/font = ExtResource("2_bold")
+PanelContainer/styles/panel = SubResource("panel")
+RatingBar/base_type = &"ProgressBar"
+RatingBar/styles/background = SubResource("bar_background")
+RatingBar/styles/fill = SubResource("bar_fill")
+YellowBand/base_type = &"PanelContainer"
+YellowBand/styles/panel = SubResource("band")

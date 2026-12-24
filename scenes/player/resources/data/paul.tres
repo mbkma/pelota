@@ -80,3 +80,4 @@ body = ExtResource("7_pwk3u")
 appearance = SubResource("Resource_cb8hr")
 racket = ExtResource("3_swipm")
 name_call = ExtResource("2_l7fc1")
+fact = "He won the junior title at the French Open in 2015, an American on clay."

@@ -18,5 +18,7 @@ extends Resource
 ## "Three, one", the leader's name follows), and the ties ("2-2" is "Two all")
 @export var tiebreak_scores: Dictionary[String, AudioStream] = {}
 @export var let: AudioStream
+## "Ready? Play.", before the first point
+@export var ready_play: AudioStream
 ## Electronic line call: a serve or a rally ball out
 @export var fault: AudioStream

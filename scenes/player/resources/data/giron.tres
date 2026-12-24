@@ -80,3 +80,4 @@ body = ExtResource("6_v0nxe")
 appearance = SubResource("Resource_st4q5")
 racket = ExtResource("3_nwvb7")
 name_call = ExtResource("2_7efle")
+fact = "He won the US college title for UCLA in 2014 and came back from two hip surgeries."
