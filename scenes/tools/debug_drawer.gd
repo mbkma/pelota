@@ -19,15 +19,9 @@ const BISECTOR_LENGTH: float = 24.0
 @export var bisector_angle_color: Color = Color(0.904, 0.809, 0.149, 1.0)
 @export var match_manager: MatchManager
 
-var _material := StandardMaterial3D.new()
 ## Line vertices and their colors of the current frame
 var _vertices := PackedVector3Array()
 var _colors := PackedColorArray()
-
-
-func _ready() -> void:
-	_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	_material.vertex_color_use_as_albedo = true
 
 
 func _process(_delta: float) -> void:
@@ -51,7 +45,7 @@ func _process(_delta: float) -> void:
 	if _vertices.is_empty():
 		return
 
-	mesh.surface_begin(Mesh.PRIMITIVE_LINES, _material)
+	mesh.surface_begin(Mesh.PRIMITIVE_LINES)
 	for i in _vertices.size():
 		mesh.surface_set_color(_colors[i])
 		mesh.surface_add_vertex(_vertices[i])

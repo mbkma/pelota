@@ -50,9 +50,7 @@ var _selected_player: PlayerData
 
 func _ready() -> void:
 	# Back from a match the music goes on (no music director when the screen is run directly).
-	var music_director: MusicDirector = get_tree().root.get_node_or_null(^"MusicDirector")
-	if music_director:
-		music_director.resume()
+	get_tree().call_group(MusicDirector.GROUP, &"resume")
 	_tournament = GlobalGameData.tournament
 	_badge_name_label.text = Tournament.NAME.to_upper()
 	_badge_category_label.text = Tournament.CATEGORY.to_upper()

@@ -1,9 +1,158 @@
 [gd_scene format=3 uid="uid://bu1ji7n825w7x"]
 
 [ext_resource type="Script" uid="uid://slrhm3pk2ysj" path="res://scenes/ui/hud/score_displays/score_display.gd" id="1_display"]
+[ext_resource type="Texture2D" uid="uid://b3c4l3ylpt5m6" path="res://scenes/environments/us_open/sponsor_logos.png" id="2_logos"]
+[ext_resource type="FontFile" uid="uid://cvdcijvox3kcx" path="res://assets/fonts/Lato-Black.ttf" id="3_black"]
+[ext_resource type="PackedScene" uid="uid://yisiy4ak8dc1" path="res://scenes/ui/hud/score_displays/score_row.tscn" id="4_row"]
 
-[node name="ScoreDisplay" type="Control" unique_id=1169990610]
+[sub_resource type="AtlasTexture" id="AtlasTexture_ibm"]
+atlas = ExtResource("2_logos")
+region = Rect2(339.005, 567.992, 345.006, 123.003)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_band"]
+content_margin_left = 12.0
+content_margin_top = 0.0
+content_margin_right = 12.0
+content_margin_bottom = 0.0
+bg_color = Color(0.97, 0.8, 0.24, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.06, 0.07, 0.22, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.26, 0.3, 0.78, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="Gradient" id="Gradient_sheen"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(1, 1, 1, 0, 0.55, 0.7, 1, 0.07, 0.6, 0.75, 1, 0.2)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_sheen"]
+gradient = SubResource("Gradient_sheen")
+fill_from = Vector2(0, 0)
+fill_to = Vector2(1, 1)
+
+[sub_resource type="Gradient" id="Gradient_glow"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(0.45, 0.8, 1, 0, 0.45, 0.8, 1, 0.9, 0.45, 0.8, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_glow"]
+gradient = SubResource("Gradient_glow")
+fill_from = Vector2(0, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="ScoreDisplay" type="Control"]
 layout_mode = 3
 anchors_preset = 0
 mouse_filter = 2
+mouse_behavior_recursive = 1
 script = ExtResource("1_display")
+
+[node name="Tab" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 0
+offset_bottom = 32.0
+theme_override_constants/separation = 0
+
+[node name="TabLogo" type="ColorRect" parent="Tab"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+color = Color(0.02, 0.02, 0.03, 1)
+
+[node name="Ibm" type="TextureRect" parent="Tab/TabLogo"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 6.0
+offset_right = -8.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("AtlasTexture_ibm")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Band" type="PanelContainer" parent="Tab"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_band")
+
+[node name="TabLabel" type="Label" parent="Tab/Band"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 1
+text = "BREAK POINT"
+theme_override_colors/font_color = Color(0.06, 0.07, 0.22, 1)
+theme_override_fonts/font = ExtResource("3_black")
+theme_override_font_sizes/font_size = 23
+vertical_alignment = 1
+
+[node name="Panel" type="Control" parent="."]
+unique_name_in_owner = true
+clip_contents = true
+anchors_preset = 0
+offset_right = 455.0
+offset_bottom = 84.0
+
+[node name="Background" type="Panel" parent="Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Sheen" type="TextureRect" parent="Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_sheen")
+expand_mode = 1
+
+[node name="Glow" type="TextureRect" parent="Panel"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 3.0
+grow_horizontal = 2
+texture = SubResource("GradientTexture2D_glow")
+expand_mode = 1
+
+[node name="Separator" type="ColorRect" parent="Panel"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 8.0
+offset_top = 42.0
+offset_right = -8.0
+offset_bottom = 43.0
+grow_horizontal = 2
+color = Color(0.26, 0.3, 0.78, 0.55)
+
+[node name="Player1Row" parent="Panel" instance=ExtResource("4_row")]
+unique_name_in_owner = true
+layout_mode = 0
+
+[node name="Player2Row" parent="Panel" instance=ExtResource("4_row")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 42.0
+offset_bottom = 84.0
+
+[node name="GraphicTimer" type="Timer" parent="."]
+unique_name_in_owner = true
+one_shot = true
+
+[connection signal="timeout" from="GraphicTimer" to="." method="_hide_graphic"]

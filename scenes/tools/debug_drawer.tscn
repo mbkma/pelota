@@ -4,6 +4,11 @@
 
 [sub_resource type="ImmediateMesh" id="ImmediateMesh_af1eo"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lines"]
+shading_mode = 0
+vertex_color_use_as_albedo = true
+
 [node name="DebugDrawer" type="MeshInstance3D" unique_id=1887163694]
+material_override = SubResource("StandardMaterial3D_lines")
 mesh = SubResource("ImmediateMesh_af1eo")
 script = ExtResource("1_jnyvj")

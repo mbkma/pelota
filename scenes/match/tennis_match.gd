@@ -28,9 +28,7 @@ func _init() -> void:
 func _enter_tree() -> void:
 	# The menu music stops when the match begins (no music director when the match is run
 	# directly).
-	var music_director: MusicDirector = get_tree().root.get_node_or_null(^"MusicDirector")
-	if music_director:
-		music_director.stop()
+	get_tree().call_group(MusicDirector.GROUP, &"stop")
 
 	match_manager.player0 = player0
 	match_manager.player1 = player1

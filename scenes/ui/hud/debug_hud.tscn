@@ -18,6 +18,27 @@ corner_detail = 5
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mcxbm"]
 bg_color = Color(0, 0, 0, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_chart_area"]
+content_margin_left = 15.0
+content_margin_top = 15.0
+content_margin_right = 15.0
+content_margin_bottom = 15.0
+draw_center = false
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_chart"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_plot_area"]
+draw_center = false
+
+[sub_resource type="Theme" id="Theme_chart"]
+Chart/colors/origin_color = Color(1, 1, 1, 1)
+Chart/colors/text_color = Color(1, 1, 1, 1)
+Chart/colors/tick_color = Color(1, 1, 1, 1)
+Chart/colors/tick_grid_line_color = Color(0.3, 0.3, 0.3, 1)
+Chart/styles/chart_area = SubResource("StyleBoxFlat_chart_area")
+Chart/styles/panel = SubResource("StyleBoxEmpty_chart")
+Chart/styles/plot_area = SubResource("StyleBoxFlat_plot_area")
+
 [node name="MatchDebugHud" type="CanvasLayer" unique_id=1590995445]
 layer = 128
 script = ExtResource("1_88p7u")
@@ -443,6 +464,7 @@ text = "=== SPEED HISTORY ==="
 custom_minimum_size = Vector2(0, 180)
 layout_mode = 2
 mouse_filter = 2
+theme = SubResource("Theme_chart")
 
 [node name="Logs" type="VBoxContainer" parent="DebugHud/TabContainer" unique_id=1839428126]
 visible = false

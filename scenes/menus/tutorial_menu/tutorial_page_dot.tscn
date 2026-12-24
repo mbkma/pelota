@@ -1,0 +1,4 @@
+[gd_scene format=3 uid="uid://c8ocv8u6eh1b"]
+
+[node name="TutorialPageDot" type="Label"]
+text = "●"

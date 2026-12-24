@@ -1,10 +1,13 @@
 ## Plays a random song when the game starts and the next random song whenever one ends,
 ## announcing each with the now-playing banner. Lives at the scene root so it keeps running
 ## across scene changes; matches and the training pause it and the menus resume it: the song
-## goes on where it was paused.
+## goes on where it was paused. Reached through its GROUP, which is empty when a scene is run
+## directly.
 class_name MusicDirector
 extends CanvasLayer
 
+## Group of the director (set in its scene)
+const GROUP: StringName = &"music_director"
 const FADE_OUT_TIME: float = 1.5
 const FADE_IN_TIME: float = 1.0
 
@@ -19,7 +22,7 @@ var _fade: Tween
 ## Whether the music is stopped (fading out or paused) until resumed
 var _stopped: bool = false
 
-@onready var _banner: NowPlayingBanner = $NowPlayingBanner
+@onready var _banner: NowPlayingBanner = %NowPlayingBanner
 
 
 func _ready() -> void:

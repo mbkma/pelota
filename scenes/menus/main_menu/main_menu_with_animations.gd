@@ -95,9 +95,8 @@ func _close_sub_menu() -> void:
 ## Starts the music director the first time the main menu opens; afterwards (e.g. back from a
 ## match) resumes the music.
 func _start_music_once() -> void:
-	var director: MusicDirector = get_tree().root.get_node_or_null(^"MusicDirector")
-	if director:
-		director.resume()
+	if get_tree().has_group(MusicDirector.GROUP):
+		get_tree().call_group(MusicDirector.GROUP, &"resume")
 		return
 	get_tree().root.add_child.call_deferred(music_director_scene.instantiate())
 

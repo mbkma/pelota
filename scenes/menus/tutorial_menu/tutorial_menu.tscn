@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://t81lrrw2om8c" path="res://scenes/menus/tutorial_menu/tutorial_menu.gd" id="1_menu"]
 [ext_resource type="Resource" uid="uid://dqixh11j4u5wu" path="res://scenes/menus/tutorial_menu/tutorial_pages.tres" id="2_pages"]
 [ext_resource type="PackedScene" uid="uid://3ma2valdq8kk" path="res://scenes/ui/game_logo.tscn" id="3_logo"]
+[ext_resource type="PackedScene" uid="uid://e2koxpt10ls5" path="res://scenes/menus/tutorial_menu/tutorial_control_row.tscn" id="4_row"]
+[ext_resource type="PackedScene" uid="uid://c8ocv8u6eh1b" path="res://scenes/menus/tutorial_menu/tutorial_page_dot.tscn" id="5_dot"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_image"]
 content_margin_left = 4.0
@@ -29,6 +31,8 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_menu")
 tutorial = ExtResource("2_pages")
+control_row_scene = ExtResource("4_row")
+page_dot_scene = ExtResource("5_dot")
 
 [node name="Backdrop" type="ColorRect" parent="." unique_id=1081402116]
 layout_mode = 1

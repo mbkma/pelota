@@ -71,7 +71,7 @@ func _ready() -> void:
 	_trajectory_button.toggled.connect(_trajectory_drawer.set_visible)
 	_trajectory_drawer.visible = _trajectory_button.button_pressed
 	_camera_selector.item_selected.connect(_on_camera_selected)
-	_setup_ball_speed_plot()
+	_reset_ball_speed_history()
 	_log_filter_input.text_changed.connect(_on_log_filter_changed)
 	_log_clear_button.pressed.connect(_on_log_clear_pressed)
 	_log_object_dropdown.item_selected.connect(_on_log_object_filter_changed)
@@ -237,25 +237,6 @@ func _on_camera_selected(index: int) -> void:
 
 func _set_simulation_speed(new_speed: float) -> void:
 	Engine.time_scale = clampf(new_speed, MIN_SIM_SPEED, MAX_SIM_SPEED)
-
-
-func _setup_ball_speed_plot() -> void:
-	var chart_theme := Theme.new()
-	chart_theme.set_color("text_color", "Chart", Color.WHITE)
-	chart_theme.set_color("tick_color", "Chart", Color.WHITE)
-	chart_theme.set_color("origin_color", "Chart", Color.WHITE)
-	chart_theme.set_color("tick_grid_line_color", "Chart", Color(0.3, 0.3, 0.3, 1.0))
-	var chart_area := StyleBoxFlat.new()
-	chart_area.draw_center = false
-	chart_area.set_content_margin_all(15)
-	chart_theme.set_stylebox("chart_area", "Chart", chart_area)
-	var plot_area := StyleBoxFlat.new()
-	plot_area.draw_center = false
-	plot_area.set_border_width_all(0)
-	chart_theme.set_stylebox("plot_area", "Chart", plot_area)
-	chart_theme.set_stylebox("panel", "Chart", StyleBoxEmpty.new())
-	_ball_speed_plot.theme = chart_theme
-	_reset_ball_speed_history()
 
 
 func _reset_ball_speed_history() -> void:

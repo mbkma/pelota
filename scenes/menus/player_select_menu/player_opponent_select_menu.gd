@@ -20,13 +20,11 @@ const PLAYER1_CHART_COLOR := Palette.PLAYER_1
 const PLAYER2_CHART_COLOR := Palette.PLAYER_2
 const READY_COLOR := Palette.AMBER
 
-@export var chart_scene: PackedScene
 ## What the players are picked for: a match picks both, a training and a tournament the
 ## player's own.
 @export var mode: Mode = Mode.MATCH
 
 var _players: Array[PlayerData] = []
-var _chart: Chart
 
 @onready var player_option_button: OptionButton = %PlayerOptionButton
 @onready var opponent_option_button: OptionButton = %OpponentOptionButton
@@ -37,7 +35,7 @@ var _chart: Chart
 @onready var selected_player_label: Label = %SelectedPlayerLabel
 @onready var selected_opponent_label: Label = %SelectedOpponentLabel
 @onready var device_lanes: DeviceLanes = %DeviceLanes
-@onready var chart_host: Control = %ChartHost
+@onready var stats_chart: Chart = %StatsChart
 @onready var start_button: Button = %StartButton
 @onready var title_label: Label = %TitleLabel
 @onready var devices_hint_label: Label = %DevicesHintLabel
@@ -49,8 +47,6 @@ func _ready() -> void:
 		_apply_one_player_layout()
 	_players = GlobalGameData.get_players()
 	_populate_option_buttons()
-	_apply_player_colors()
-	_build_chart()
 	device_lanes.changed.connect(_refresh_control_labels)
 	device_lanes.character_step_requested.connect(_cycle_character)
 	player_option_button.item_selected.connect(_on_player_selected)
@@ -98,13 +94,6 @@ func _apply_one_player_layout() -> void:
 		start_button.text = "Start %s" % Tournament.NAME
 	device_lanes.one_player = true
 	opponent_select_column.hide()
-
-
-func _apply_player_colors() -> void:
-	player1_header_label.add_theme_color_override("font_color", PLAYER1_CHART_COLOR)
-	player2_header_label.add_theme_color_override("font_color", PLAYER2_CHART_COLOR)
-	selected_player_label.add_theme_color_override("font_color", PLAYER1_CHART_COLOR)
-	selected_opponent_label.add_theme_color_override("font_color", PLAYER2_CHART_COLOR)
 
 
 ## Device lanes
@@ -209,25 +198,6 @@ func _player_summary(player_data: PlayerData) -> String:
 ################
 
 
-func _build_chart() -> void:
-	_chart = chart_scene.instantiate()
-	_chart.name = "StatsRadarChart"
-	_chart.set_anchors_preset(Control.PRESET_FULL_RECT)
-	_chart.mouse_filter = Control.MOUSE_FILTER_PASS
-	var transparent_style := StyleBoxEmpty.new()
-
-	# Easy Charts uses these theme styleboxes internally when plotting.
-	_chart.add_theme_stylebox_override("panel", transparent_style)
-	_chart.add_theme_stylebox_override("normal", transparent_style)
-	_chart.add_theme_stylebox_override("chart_area", transparent_style)
-	_chart.add_theme_stylebox_override("plot_area", transparent_style)
-
-	var canvas := _chart.get_node_or_null("Canvas") as PanelContainer
-	if canvas:
-		canvas.add_theme_stylebox_override("panel", transparent_style)
-	chart_host.add_child(_chart)
-
-
 func _plot_stats(player_data: PlayerData, opponent_data: PlayerData) -> void:
 	var x_values: Array = [
 		"Serve", "Serve Acc", "Forehand", "Backhand", "Speed", "Agility", "Stamina", "Focus"
@@ -272,7 +242,7 @@ func _plot_stats(player_data: PlayerData, opponent_data: PlayerData) -> void:
 	var functions: Array[Function] = [player_function]
 	if not _picks_one_player():
 		functions.append(opponent_function)
-	_chart.plot(functions, chart_properties)
+	stats_chart.plot(functions, chart_properties)
 
 
 func _radar_style(

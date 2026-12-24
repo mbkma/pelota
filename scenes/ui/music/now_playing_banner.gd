@@ -1,15 +1,14 @@
 ## Banner announcing the song that just started: slides in with the cover, title and artist,
-## stays a few seconds and slides out again.
+## stays a few seconds and slides out again. Its container keeps it in the screen's corner; the
+## slide is an offset from that place.
 class_name NowPlayingBanner
 extends PanelContainer
 
 const SLIDE_IN_TIME: float = 0.6
 const SHOW_TIME: float = 6.0
 const SLIDE_OUT_TIME: float = 0.5
-## Distance (px) from the right screen edge while shown, and from the bottom edge (kept clear
-## for bottom-wide buttons in menus)
-const MARGIN: float = 32.0
-const BOTTOM_MARGIN: float = 96.0
+## Distance (px) to the right of its place where it is out of the screen, beyond its own width
+const HIDDEN_MARGIN: float = 52.0
 
 var _tween: Tween
 var _time: float = 0.0
@@ -41,12 +40,8 @@ func announce(track: MusicTrack) -> void:
 	_artist_label.text = track.artist
 	_artist_label.visible = not track.artist.is_empty()
 	visible = true
-	reset_size()
-
-	var viewport_size: Vector2 = get_viewport_rect().size
-	var shown_x: float = viewport_size.x - size.x - MARGIN
-	var hidden_x: float = viewport_size.x + 20.0
-	position = Vector2(hidden_x, viewport_size.y - size.y - BOTTOM_MARGIN)
+	var hidden_x: float = get_combined_minimum_size().x + HIDDEN_MARGIN
+	offset_transform_position.x = hidden_x
 	modulate.a = 0.0
 
 	if _tween:
@@ -55,16 +50,16 @@ func announce(track: MusicTrack) -> void:
 	_tween.set_parallel(true)
 	(
 		_tween
-		. tween_property(self, "position:x", shown_x, SLIDE_IN_TIME)
+		. tween_property(self, ^"offset_transform_position:x", 0.0, SLIDE_IN_TIME)
 		. set_trans(Tween.TRANS_BACK)
 		. set_ease(Tween.EASE_OUT)
 	)
-	_tween.tween_property(self, "modulate:a", 1.0, SLIDE_IN_TIME * 0.6)
+	_tween.tween_property(self, ^"modulate:a", 1.0, SLIDE_IN_TIME * 0.6)
 	_tween.chain().tween_interval(SHOW_TIME)
 	(
 		_tween
 		. chain()
-		. tween_property(self, "position:x", hidden_x, SLIDE_OUT_TIME)
+		. tween_property(self, ^"offset_transform_position:x", hidden_x, SLIDE_OUT_TIME)
 		. set_trans(Tween.TRANS_CUBIC)
 		. set_ease(Tween.EASE_IN)
 	)

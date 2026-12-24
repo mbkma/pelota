@@ -6,6 +6,8 @@
 [ext_resource type="Texture2D" uid="uid://cjihyox0240ol" path="res://assets/models/stadium/textures/us_open_logo-alpha.png" id="6_usopen"]
 [ext_resource type="PackedScene" path="res://scenes/ui/device_lanes/device_lanes.tscn" id="8_lanes"]
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_canvas"]
+
 [node name="PlayerOpponentSelectMenu" type="Control" unique_id=312600420]
 layout_mode = 3
 anchors_preset = 15
@@ -14,7 +16,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_7c5wh")
-chart_scene = ExtResource("2_5c2p6")
 
 [node name="Backdrop" type="ColorRect" parent="." unique_id=1655902417]
 layout_mode = 1
@@ -89,6 +90,7 @@ theme_override_constants/separation = 6
 [node name="Player1HeaderLabel" type="Label" parent="MarginContainer/VBoxContainer/SelectorsRow/PlayerSelectColumn" unique_id=988596473]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_colors/font_color = Color(0.349, 0.675, 0.725, 1)
 text = "Player 1"
 
 [node name="PlayerOptionButton" type="OptionButton" parent="MarginContainer/VBoxContainer/SelectorsRow/PlayerSelectColumn" unique_id=71821610]
@@ -106,6 +108,7 @@ text = "CPU"
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 52)
 layout_mode = 2
+theme_override_colors/font_color = Color(0.349, 0.675, 0.725, 1)
 
 [node name="DevicesColumn" type="VBoxContainer" parent="MarginContainer/VBoxContainer/SelectorsRow" unique_id=1222689901]
 layout_mode = 2
@@ -133,6 +136,7 @@ theme_override_constants/separation = 6
 [node name="Player2HeaderLabel" type="Label" parent="MarginContainer/VBoxContainer/SelectorsRow/OpponentSelectColumn" unique_id=1318130551]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_colors/font_color = Color(0.843, 0.459, 0.447, 1)
 text = "Player 2"
 horizontal_alignment = 2
 
@@ -152,14 +156,21 @@ horizontal_alignment = 2
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 52)
 layout_mode = 2
+theme_override_colors/font_color = Color(0.843, 0.459, 0.447, 1)
 horizontal_alignment = 2
 
 [node name="ChartHost" type="Control" parent="MarginContainer/VBoxContainer" unique_id=224375027]
-unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 320)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+
+[node name="StatsChart" parent="MarginContainer/VBoxContainer/ChartHost" instance=ExtResource("2_5c2p6")]
+unique_name_in_owner = true
+layout_mode = 1
+
+[node name="Canvas" parent="MarginContainer/VBoxContainer/ChartHost/StatsChart" index="0"]
+theme_override_styles/panel = SubResource("StyleBoxEmpty_canvas")
 
 [node name="StartButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1464888804]
 unique_name_in_owner = true
@@ -169,3 +180,4 @@ text = "Start Match"
 [connection signal="pressed" from="MarginContainer/VBoxContainer/StartButton" to="." method="_on_start_button_pressed"]
 
 [editable path="MarginContainer/VBoxContainer/HeaderRow/GameLogo"]
+[editable path="MarginContainer/VBoxContainer/ChartHost/StatsChart"]

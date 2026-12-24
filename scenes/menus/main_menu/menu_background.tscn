@@ -4,6 +4,95 @@
 [ext_resource type="PackedScene" uid="uid://cxo4shm4p8nco" path="res://scenes/environments/crowd/crowd.tscn" id="2_crowd"]
 [ext_resource type="Script" uid="uid://bry6gcmxt6ttq" path="res://scenes/menus/main_menu/menu_camera_director.gd" id="4_orbit"]
 [ext_resource type="Script" uid="uid://bbm42b3x42v74" path="res://scenes/menus/main_menu/menu_background.gd" id="5_background"]
+[ext_resource type="Script" uid="uid://gbwvgtqgwnll" path="res://scenes/menus/main_menu/camera_shot.gd" id="6_shot"]
+
+[sub_resource type="Resource" id="CameraShot_main_camera"]
+resource_name = "Main camera"
+script = ExtResource("6_shot")
+from_position = Vector3(0, 9.9, 32.2)
+to_position = Vector3(0, 9.9, 32.2)
+from_focus = Vector3(0, 1.0, 0)
+to_focus = Vector3(0, 1.0, -2)
+from_fov = 27.0
+to_fov = 21.0
+duration = 11.0
+
+[sub_resource type="Resource" id="CameraShot_airship"]
+resource_name = "Airship"
+script = ExtResource("6_shot")
+from_position = Vector3(-26, 62, 38)
+to_position = Vector3(26, 50, 30)
+from_focus = Vector3(0, 0, 0)
+to_focus = Vector3(0, 0, -4)
+from_fov = 42.0
+to_fov = 42.0
+duration = 16.0
+
+[sub_resource type="Resource" id="CameraShot_crane"]
+resource_name = "Crane"
+script = ExtResource("6_shot")
+from_position = Vector3(-3, 0.8, 16.5)
+to_position = Vector3(3, 3.6, 17.5)
+from_focus = Vector3(0, 0.6, 6)
+to_focus = Vector3(0, 4.0, -20)
+from_fov = 55.0
+to_fov = 48.0
+duration = 12.0
+
+[sub_resource type="Resource" id="CameraShot_sideline"]
+resource_name = "Sideline"
+script = ExtResource("6_shot")
+from_position = Vector3(10.5, 1.5, 15)
+to_position = Vector3(10.5, 1.5, -13)
+from_focus = Vector3(0, 1.0, 8)
+to_focus = Vector3(0, 1.0, -8)
+from_fov = 38.0
+to_fov = 38.0
+duration = 14.0
+
+[sub_resource type="Resource" id="CameraShot_skycam"]
+resource_name = "Skycam"
+script = ExtResource("6_shot")
+from_position = Vector3(2.5, 8.5, 19)
+to_position = Vector3(2.5, 5.0, -5)
+from_focus = Vector3(0, 1.0, -8)
+to_focus = Vector3(0, 1.0, 6)
+from_fov = 50.0
+to_fov = 50.0
+duration = 13.0
+
+[sub_resource type="Resource" id="CameraShot_bench"]
+resource_name = "Bench"
+script = ExtResource("6_shot")
+from_position = Vector3(-1.5, 2.2, 8.5)
+to_position = Vector3(-4.0, 1.6, 5.8)
+from_focus = Vector3(-7.5, 0.7, 2.4)
+to_focus = Vector3(-7.5, 0.7, 2.4)
+from_fov = 30.0
+to_fov = 24.0
+duration = 9.0
+
+[sub_resource type="Resource" id="CameraShot_crowd_across"]
+resource_name = "Crowd across"
+script = ExtResource("6_shot")
+from_position = Vector3(10, 2.5, -6)
+to_position = Vector3(10, 2.5, -6)
+from_focus = Vector3(-22, 5.5, -14)
+to_focus = Vector3(-22, 5.5, 8)
+from_fov = 20.0
+to_fov = 20.0
+duration = 12.0
+
+[sub_resource type="Resource" id="CameraShot_crowd_back"]
+resource_name = "Crowd back"
+script = ExtResource("6_shot")
+from_position = Vector3(-11, 2.0, 6)
+to_position = Vector3(-11, 2.0, 6)
+from_focus = Vector3(22, 5.0, 10)
+to_focus = Vector3(22, 5.0, -10)
+from_fov = 20.0
+to_fov = 20.0
+duration = 12.0
 
 [node name="MenuBackground" type="Node3D" unique_id=1795337440]
 script = ExtResource("5_background")
@@ -18,6 +107,7 @@ play_ambience = false
 current = true
 fov = 55.0
 script = ExtResource("4_orbit")
+shots = Array[ExtResource("6_shot")]([SubResource("CameraShot_main_camera"), SubResource("CameraShot_airship"), SubResource("CameraShot_crane"), SubResource("CameraShot_sideline"), SubResource("CameraShot_skycam"), SubResource("CameraShot_bench"), SubResource("CameraShot_crowd_across"), SubResource("CameraShot_crowd_back")])
 
 [node name="Shade" type="CanvasLayer" parent="." unique_id=1323076509]
 layer = -1

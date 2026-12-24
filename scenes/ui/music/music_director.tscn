@@ -45,28 +45,45 @@ spacing_glyph = 3
 base_font = ExtResource("4_font")
 variation_embolden = 0.7
 
-[node name="MusicDirector" type="CanvasLayer" unique_id=1630458105]
+[node name="MusicDirector" type="CanvasLayer" unique_id=1630458105 groups=["music_director"]]
 layer = 50
 script = ExtResource("1_director")
 playlist = ExtResource("2_playlist")
 
-[node name="NowPlayingBanner" type="PanelContainer" parent="." unique_id=1146306172]
+[node name="BannerMargin" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 96
+
+[node name="NowPlayingBanner" type="PanelContainer" parent="BannerMargin" unique_id=1146306172]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(420, 0)
+offset_transform_enabled = true
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_banner")
 script = ExtResource("3_banner")
 
-[node name="HBox" type="HBoxContainer" parent="NowPlayingBanner" unique_id=1846716430]
+[node name="HBox" type="HBoxContainer" parent="BannerMargin/NowPlayingBanner" unique_id=1846716430]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 16
 
-[node name="CoverFrame" type="PanelContainer" parent="NowPlayingBanner/HBox" unique_id=1213914702]
+[node name="CoverFrame" type="PanelContainer" parent="BannerMargin/NowPlayingBanner/HBox" unique_id=1213914702]
 layout_mode = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_cover")
 
-[node name="Cover" type="TextureRect" parent="NowPlayingBanner/HBox/CoverFrame" unique_id=1406513860]
+[node name="Cover" type="TextureRect" parent="BannerMargin/NowPlayingBanner/HBox/CoverFrame" unique_id=1406513860]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(104, 104)
 layout_mode = 2
@@ -74,19 +91,19 @@ mouse_filter = 2
 expand_mode = 1
 stretch_mode = 6
 
-[node name="Texts" type="VBoxContainer" parent="NowPlayingBanner/HBox" unique_id=1917380924]
+[node name="Texts" type="VBoxContainer" parent="BannerMargin/NowPlayingBanner/HBox" unique_id=1917380924]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
 mouse_filter = 2
 theme_override_constants/separation = 2
 
-[node name="NowPlayingRow" type="HBoxContainer" parent="NowPlayingBanner/HBox/Texts" unique_id=1540330561]
+[node name="NowPlayingRow" type="HBoxContainer" parent="BannerMargin/NowPlayingBanner/HBox/Texts" unique_id=1540330561]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 8
 
-[node name="Equalizer" type="HBoxContainer" parent="NowPlayingBanner/HBox/Texts/NowPlayingRow" unique_id=1067208436]
+[node name="Equalizer" type="HBoxContainer" parent="BannerMargin/NowPlayingBanner/HBox/Texts/NowPlayingRow" unique_id=1067208436]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 14)
 layout_mode = 2
@@ -94,32 +111,32 @@ size_flags_vertical = 4
 mouse_filter = 2
 theme_override_constants/separation = 3
 
-[node name="Bar1" type="ColorRect" parent="NowPlayingBanner/HBox/Texts/NowPlayingRow/Equalizer" unique_id=1262650127]
+[node name="Bar1" type="ColorRect" parent="BannerMargin/NowPlayingBanner/HBox/Texts/NowPlayingRow/Equalizer" unique_id=1262650127]
 custom_minimum_size = Vector2(4, 14)
 layout_mode = 2
 mouse_filter = 2
 color = Color(1, 0.714, 0.196, 1)
 
-[node name="Bar2" type="ColorRect" parent="NowPlayingBanner/HBox/Texts/NowPlayingRow/Equalizer" unique_id=1729616352]
+[node name="Bar2" type="ColorRect" parent="BannerMargin/NowPlayingBanner/HBox/Texts/NowPlayingRow/Equalizer" unique_id=1729616352]
 custom_minimum_size = Vector2(4, 14)
 layout_mode = 2
 mouse_filter = 2
 color = Color(1, 0.714, 0.196, 1)
 
-[node name="Bar3" type="ColorRect" parent="NowPlayingBanner/HBox/Texts/NowPlayingRow/Equalizer" unique_id=1435183206]
+[node name="Bar3" type="ColorRect" parent="BannerMargin/NowPlayingBanner/HBox/Texts/NowPlayingRow/Equalizer" unique_id=1435183206]
 custom_minimum_size = Vector2(4, 14)
 layout_mode = 2
 mouse_filter = 2
 color = Color(1, 0.714, 0.196, 1)
 
-[node name="NowPlayingLabel" type="Label" parent="NowPlayingBanner/HBox/Texts/NowPlayingRow" unique_id=1376226316]
+[node name="NowPlayingLabel" type="Label" parent="BannerMargin/NowPlayingBanner/HBox/Texts/NowPlayingRow" unique_id=1376226316]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.714, 0.196, 1)
 theme_override_fonts/font = SubResource("FontVariation_caps")
 theme_override_font_sizes/font_size = 13
 text = "NOW PLAYING"
 
-[node name="TitleLabel" type="Label" parent="NowPlayingBanner/HBox/Texts" unique_id=1110434386]
+[node name="TitleLabel" type="Label" parent="BannerMargin/NowPlayingBanner/HBox/Texts" unique_id=1110434386]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.933, 0.843, 0.553, 1)
@@ -127,7 +144,7 @@ theme_override_fonts/font = SubResource("FontVariation_bold")
 theme_override_font_sizes/font_size = 26
 text = "Title"
 
-[node name="ArtistLabel" type="Label" parent="NowPlayingBanner/HBox/Texts" unique_id=1938452311]
+[node name="ArtistLabel" type="Label" parent="BannerMargin/NowPlayingBanner/HBox/Texts" unique_id=1938452311]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 0.7)

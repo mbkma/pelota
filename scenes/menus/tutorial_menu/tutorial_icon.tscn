@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://2hv0cuqr207y"]
+
+[node name="TutorialIcon" type="TextureRect"]
+custom_minimum_size = Vector2(40, 40)
+expand_mode = 1
+stretch_mode = 5

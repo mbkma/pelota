@@ -10,35 +10,33 @@ enum SplitscreenMode { NORMAL, VERTICAL_SPLIT, HORIZONTAL_SPLIT }
 const FOLLOW_DISTANCE: float = 7.0
 const FOLLOW_HEIGHT: float = 4.5
 const FOLLOW_LOOK_AHEAD: float = 9.0
-const FOLLOW_FOV: float = 60.0
 
 @export var cameras: MatchCameras
 @export var player0: Player
 @export var player1: Player
 
 var _mode: SplitscreenMode = SplitscreenMode.NORMAL
-## Follow cameras [player0, player1] per split mode
-var _split_cameras: Dictionary[SplitscreenMode, Array] = {}
 
 @onready var _split_containers: Dictionary[SplitscreenMode, Control] = {
 	SplitscreenMode.VERTICAL_SPLIT: $HBoxContainer,
 	SplitscreenMode.HORIZONTAL_SPLIT: $VBoxContainer,
 }
+## Follow cameras [player0, player1] per split mode
+@onready var _split_cameras: Dictionary[SplitscreenMode, Array] = {
+	SplitscreenMode.VERTICAL_SPLIT:
+	[
+		$HBoxContainer/LeftView/LeftViewport/Camera,
+		$HBoxContainer/RightView/RightViewport/Camera,
+	],
+	SplitscreenMode.HORIZONTAL_SPLIT:
+	[
+		$VBoxContainer/TopView/TopViewport/Camera,
+		$VBoxContainer/BottomView/BottomViewport/Camera,
+	],
+}
 
 
 func _ready() -> void:
-	_split_cameras = {
-		SplitscreenMode.VERTICAL_SPLIT:
-		[
-			_create_camera($HBoxContainer/LeftView/LeftViewport),
-			_create_camera($HBoxContainer/RightView/RightViewport),
-		],
-		SplitscreenMode.HORIZONTAL_SPLIT:
-		[
-			_create_camera($VBoxContainer/TopView/TopViewport),
-			_create_camera($VBoxContainer/BottomView/BottomViewport),
-		],
-	}
 	_set_mode(SplitscreenMode.NORMAL)
 	# A player taken over by a human (from the pause menu) steers with its split view too.
 	player0.controller_changed.connect(_set_view_cameras)
@@ -55,13 +53,6 @@ func _process(_delta: float) -> void:
 	var split_cameras: Array = _split_cameras[_mode]
 	_follow(split_cameras[0], player0)
 	_follow(split_cameras[1], player1)
-
-
-func _create_camera(viewport: SubViewport) -> Camera3D:
-	var camera := Camera3D.new()
-	camera.fov = FOLLOW_FOV
-	viewport.add_child(camera)
-	return camera
 
 
 func _set_mode(mode: SplitscreenMode) -> void:

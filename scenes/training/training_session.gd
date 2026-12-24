@@ -26,9 +26,7 @@ var _hit_speed_kmh: float = 0.0
 
 func _enter_tree() -> void:
 	# The menu music stops when the training begins (no music director when run directly).
-	var music_director: MusicDirector = get_tree().root.get_node_or_null(^"MusicDirector")
-	if music_director:
-		music_director.stop()
+	get_tree().call_group(MusicDirector.GROUP, &"stop")
 
 	if GlobalGameData.selected_training_player:
 		player.player_data = GlobalGameData.selected_training_player

@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://e2koxpt10ls5"]
+
+[ext_resource type="Script" uid="uid://n240incsohgc" path="res://scenes/menus/tutorial_menu/tutorial_control_row.gd" id="1_row"]
+[ext_resource type="PackedScene" uid="uid://2hv0cuqr207y" path="res://scenes/menus/tutorial_menu/tutorial_icon.tscn" id="2_icon"]
+
+[node name="TutorialControlRow" type="HBoxContainer"]
+theme_override_constants/separation = 6
+script = ExtResource("1_row")
+icon_scene = ExtResource("2_icon")
+
+[node name="KeyboardIcons" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Separator" type="Label" parent="."]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.5)
+layout_mode = 2
+text = "/"
+
+[node name="GamepadIcons" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Spacer" type="Control" parent="."]
+custom_minimum_size = Vector2(12, 0)
+layout_mode = 2
+
+[node name="Description" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Description"

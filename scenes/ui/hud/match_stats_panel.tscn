@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dwg7xu576cxge"]
 
 [ext_resource type="Script" uid="uid://xu64bd1yo2ki" path="res://scenes/ui/hud/match_stats_panel.gd" id="1_stats"]
+[ext_resource type="PackedScene" uid="uid://eu0d3r0v8xuj" path="res://scenes/ui/hud/match_stats_row.tscn" id="2_row"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
 content_margin_left = 24.0
@@ -23,6 +24,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_stats")
+row_scene = ExtResource("2_row")
 tournament_scene_path = "res://scenes/tournament/tournament_screen.tscn"
 
 [node name="Center" type="CenterContainer" parent="." unique_id=1873360284]
@@ -71,11 +73,10 @@ size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.843, 0.459, 0.447, 1)
 horizontal_alignment = 1
 
-[node name="StatsGrid" type="GridContainer" parent="Center/Panel/VBox" unique_id=1592641027]
+[node name="StatsRows" type="VBoxContainer" parent="Center/Panel/VBox" unique_id=1592641027]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_constants/v_separation = 4
-columns = 3
+theme_override_constants/separation = 4
 
 [node name="FooterLabel" type="Label" parent="Center/Panel/VBox" unique_id=1416322098]
 unique_name_in_owner = true

@@ -39,3 +39,12 @@ layout_mode = 2
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 1080)
 layout_mode = 2
+
+[node name="RestartTimer" type="Timer" parent="."]
+unique_name_in_owner = true
+wait_time = 1.5
+one_shot = true
+
+[connection signal="gui_input" from="." to="." method="_on_gui_input"]
+[connection signal="scroll_started" from="ScrollContainer" to="." method="_on_scroll_started"]
+[connection signal="timeout" from="RestartTimer" to="." method="_on_scroll_restart_timer_timeout"]
