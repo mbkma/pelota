@@ -397,15 +397,12 @@ func _end_point_for_players() -> void:
 ## Pauses the match after a set: the music plays and the statistics are shown until
 ## continue_after_set_break() is called.
 func _hold_set_break() -> void:
-	var music_director: MusicDirector = get_tree().root.get_node_or_null(^"MusicDirector")
-	if music_director:
-		music_director.resume()
+	get_tree().call_group(MusicDirector.GROUP, &"resume")
 	crowd.start_changeover()
 	set_break_started.emit(match_data.score.completed_sets.size())
 	await set_break_ended
 	crowd.end_changeover()
-	if music_director:
-		music_director.stop()
+	get_tree().call_group(MusicDirector.GROUP, &"stop")
 
 
 ## How exciting the finished point was, in [0, 1]: long rallies, and big points.
