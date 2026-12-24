@@ -73,7 +73,7 @@ func rally_target(player: Player, is_drop: bool, is_volley: bool, contact_height
 		depth_min = lerpf(
 			GameConstants.VOLLEY_DEPTH_LOW_BALL,
 			GameConstants.VOLLEY_DEPTH_MIN,
-			Player.volley_put_away_share(contact_height)
+			ContactQuality.volley_put_away_share(contact_height)
 		)
 		depth_max = GameConstants.VOLLEY_DEPTH_MAX
 		aim.x = _toward_neutral(aim.x, _open_court_neutral(player))

@@ -74,7 +74,7 @@ const STYLE_RALLY_SPEED: float = 1.5
 const SAFE_SPEED_FACTOR: float = 0.92
 const SLICE_SPEED_FACTOR: float = 0.72
 ## Attack pace (m/s) of a neutral and of an attacking groundstroke from the weakest to the best
-## stroke; it only comes through when the ball is met in position and set (see Player).
+## stroke; it only comes through when the ball is met in position and set (see ContactQuality).
 const NEUTRAL_ATTACK: Vector2 = Vector2(3.0, 5.0)
 const ATTACK_ATTACK: Vector2 = Vector2(9.0, 13.0)
 ## Share of the attack pace a slice keeps.
@@ -173,7 +173,7 @@ static func _volley_target(context: AiPointContext) -> Vector2:
 		if context.intent == AiPointContext.ShotIntent.ATTACK
 		else VOLLEY_DEPTH_NEUTRAL_HIGH_BALL
 	)
-	var put_away: float = Player.volley_put_away_share(context.ball_position.y)
+	var put_away: float = ContactQuality.volley_put_away_share(context.ball_position.y)
 	var depth: float = lerpf(GameConstants.VOLLEY_DEPTH_LOW_BALL, high_ball_depth, put_away)
 	return Vector2(open_side * VOLLEY_WIDTH, depth / GameConstants.COURT_LENGTH_HALF)
 
@@ -232,7 +232,8 @@ static func _shot_speed(context: AiPointContext, stroke_type: Stroke.StrokeType)
 			serve_speed *= SECOND_SERVE_SPEED_FACTOR
 		return serve_speed
 
-	# A volley's own pace; the incoming pace it redirects is added at contact (see Player).
+	# A volley's own pace; the incoming pace it redirects is added at contact (see
+	# ContactQuality).
 	if _is_drop_volley(stroke_type):
 		return lerpf(
 			GameConstants.DROP_VOLLEY_SPEED.x, GameConstants.DROP_VOLLEY_SPEED.y, stats.volley01()

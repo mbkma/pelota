@@ -71,7 +71,8 @@ var opportunity: float = 0.0
 ## How far the ball can be attacked where it is met, in [0, 1]: not when it is met low near the
 ## net (see ATTACK_HEIGHT)
 var attackable: float = 1.0
-## How much a deep incoming ball pushes the player back, in [0, 1] (see Player.depth_pressure)
+## How much a deep incoming ball pushes the player back, in [0, 1] (see
+## ContactQuality.depth_pressure)
 var depth_pressure: float = 0.0
 var intent: ShotIntent = ShotIntent.NEUTRAL
 var target_lane: TargetLane = TargetLane.CROSS
@@ -110,7 +111,7 @@ func _init(target_player: Player, step: TrajectoryStep) -> void:
 	if not step.is_volley_contact():
 		var is_return: bool = target_player.is_returning_serve()
 		var bounce_depth: float = absf(_bounce_point(target_player.ball).z)
-		depth_pressure = Player.depth_pressure(bounce_depth, is_return)
+		depth_pressure = ContactQuality.depth_pressure(bounce_depth, is_return)
 		if is_return:
 			return
 		var short: float = clampf(

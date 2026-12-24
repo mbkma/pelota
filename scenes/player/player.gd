@@ -14,81 +14,21 @@ signal ball_spawned(ball: Ball)
 signal controller_changed
 
 const DISTANCE_THRESHOLD: float = 0.01
-const STAMINA_STROKE_COST_BASE: float = 5.5
-const STAMINA_MOVE_DRAIN_BASE: float = 6.0
-## Ball within this distance (m) of the swing's contact point at contact: perfect positioning.
-const PERFECT_CONTACT_DISTANCE: float = 0.15
 ## The ball is only hit if it passes the racket's strings: within this distance (m) of the sweet
 ## spot where the racket meets it, reached out toward the ball by at most MAX_REACH (m) (_reach).
 const RACKET_HEAD_RADIUS: float = 0.15
 const MAX_REACH: float = 0.45
-## At the worst control: extra landing error (m) and share of the target's width (from the middle)
-const POOR_POSITION_ERROR_RADIUS: float = 1.2
-const POOR_POSITION_LATERAL_FACTOR: float = 0.75
-## Share of the target depth (distance from the net) reached at the worst control: a weak shot
-## lands shorter instead of being looped up high.
-const POOR_POSITION_DEPTH_FACTOR: float = 0.55
-## Flight time of a shot at the worst control as a share of the clean shot's, drawn per shot. The
-## shorter ball keeps about the clean flight time, so it is slower without looping up: some come
-## a little flatter, some a little higher.
-const POOR_POSITION_FLIGHT_TIME: Vector2 = Vector2(0.95, 1.2)
-## Share of the spin kept at the worst control: a mishit comes off the racket flat, so it does
-## not loop up.
-const POOR_POSITION_SPIN_FACTOR: float = 0.35
-## Depth pressure: a deep ball pushes the player back and rushes the shot. It rises from none
-## for a ball bouncing DEEP_BALL_START (m from the net) to full at the baseline, and for a
-## serve over the last DEEP_SERVE_RANGE (m) before the service line.
-const DEEP_BALL_START: float = 8.0
-const DEEP_SERVE_RANGE: float = 2.5
-## Share of the shot control a fully deep ball takes away, for the weakest and for the best
-## shot control. A deep ball cannot be attacked at all.
-const DEEP_BALL_CONTROL_LOSS: Vector2 = Vector2(0.6, 0.35)
 ## Readiness: a player moving slower than SET_SPEED (m/s) is set for the shot; being set for
 ## FULL_READINESS_SET_TIME seconds before contact is full readiness.
 const SET_SPEED: float = 1.0
 const FULL_READINESS_SET_TIME: float = 0.5
 ## A groundstroke swung while moving faster than this share of move_speed is hit on the run
 const RUNNING_STROKE_SPEED_SHARE: float = 0.5
-## Volume (dB) of the stroke sounds: the racket hits and grunts are heard loud and close, as
-## on a TV broadcast
-const STROKE_SOUND_DB: float = 6.0
-## Seconds into a sound of stroke_sounds_running its racket hit is
-const RUNNING_HIT_TIME: float = 0.5
-## Seconds a running stroke sound fades out over when the stroke misses the ball
-const RUNNING_SOUND_FADE_OUT: float = 0.05
 ## Readiness: seconds the ball flies toward the player before contact. Below RUSHED_FLIGHT_TIME
 ## (a hard serve or drive) there is no time to attack, from RELAXED_FLIGHT_TIME on (a slow or
 ## short ball) there is plenty.
 const RUSHED_FLIGHT_TIME: float = 0.75
 const RELAXED_FLIGHT_TIME: float = 1.35
-## Shot rating label: start height above the player (m) and how long it shows (s)
-const SHOT_FEEDBACK_HEIGHT: float = 2.2
-const SHOT_FEEDBACK_TIME: float = 1.4
-## Share of the incoming ball's speed a volley sends back: a punch volley redirects the pace,
-## a drop volley absorbs it.
-const VOLLEY_PACE_TRANSFER: float = 0.55
-const DROP_VOLLEY_PACE_TRANSFER: float = 0.1
-## Volley contact heights (m): a ball at LOW_VOLLEY_HEIGHT or lower has to be lifted over the
-## net, so it is played slower (LOW_VOLLEY_PACE_FACTOR) and with more backspin; above the net
-## cord it can be hit down with the put-away pace, fully from HIGH_VOLLEY_HEIGHT on, and flatter.
-const LOW_VOLLEY_HEIGHT: float = 0.4
-const HIGH_VOLLEY_HEIGHT: float = 1.7
-const LOW_VOLLEY_PACE_FACTOR: float = 0.75
-const LOW_VOLLEY_SPIN_FACTOR: float = 2.0
-const HIGH_VOLLEY_SPIN_FACTOR: float = 0.3
-## Contact earliness (see ContactWindow): a groundstroke taken early on the rise sends back up to
-## EARLY_PACE_TRANSFER of the incoming ball's speed (as far as it is met cleanly), but risks up
-## to EARLY_CONTROL_RISK of the control (for the worst timing; the best timing halves it). One
-## taken late, low and deep, keeps LATE_ATTACK_SHARE of the attack pace.
-const EARLY_PACE_TRANSFER: float = 0.15
-const EARLY_CONTROL_RISK: float = 0.3
-const LATE_ATTACK_SHARE: float = 0.5
-## A fast ball is hard to control: from FAST_BALL_SPEED.x (m/s at contact; a rally ball arrives at
-## ~10-14 m/s) it takes away control, at FAST_BALL_SPEED.y (a hard first serve) up to
-## FAST_BALL_CONTROL_LOSS of it, for the least and for the most precise player (for a return, by
-## its return skill). A big serve gets a weak return back: short, slower and scattered.
-const FAST_BALL_SPEED: Vector2 = Vector2(13.0, 20.0)
-const FAST_BALL_CONTROL_LOSS: Vector2 = Vector2(0.7, 0.35)
 ## Seconds after contact a player starts recovering, still in the follow-through: in tracking of
 ## the Australian Open 2019 final the players are back within ~1.3 m of the middle of the court
 ## by the time the opponent hits.
@@ -108,28 +48,12 @@ const CONTROLLER_CHANGE_DEFERRED_PHASES: Array[MatchLifecycleBus.Phase] = [
 @export var move_speed: float = 5.6
 ## Team slot index; picks the input device (or AI) controlling this player.
 @export var team_index: int = 0
-## World-space marker used to visualize shot aim target.
-@export var ball_aim_marker: BallAimMarker
-## Shows where to stand to meet the incoming ball (for controllers that provide it), colored by
-## how well the player stands there.
-@export var ideal_position_marker: IdealPositionMarker
-## Circle above the head while the stroke button can be used (see StrokeIndicator)
-@export var stroke_indicator: StrokeIndicator
 ## Opposing player reference for serve/rally synchronization.
 @export var opponent: Player
 ## Ball scene spawned as the toss ball when serving.
 @export var ball_scene: PackedScene
 ## Maximum stroke playback speed used to reach the ball when the swing starts late.
 @export var max_stroke_speed: float = 1.8
-
-## Flat stroke sound effect pool (strokes without a grunt).
-@export var stroke_sounds_flat: Array[AudioStream]
-## Slice stroke sound effect pool used for slice/drop-shot variants.
-@export var stroke_sounds_slice: Array[AudioStream]
-## Volume (dB) a slice is quieter by when stroke_sounds_slice is empty and it plays a flat hit
-@export var slice_fallback_db: float = -8.0
-## Groundstrokes hit on the run: a shoe squeak and then the hit, RUNNING_HIT_TIME into the sound.
-@export var stroke_sounds_running: Array[AudioStream]
 
 ## Deceleration rate in m/s² without movement input.
 @export var friction: float = 12.0
@@ -165,18 +89,12 @@ var _swing_timer: SwingTimer
 ## Seconds until the racket is expected to meet the ball; INF while no contact is predicted.
 var _seconds_to_contact: float = INF
 var _reach: Vector3 = Vector3.ZERO
-## Sound of a stroke hit on the run, started RUNNING_HIT_TIME before contact so that its hit
-## lands on the contact; null for other strokes
-var _running_sound: AudioStream = null
-var _running_sound_started: bool = false
-var _stroke_sound_fade: Tween
 ## Seconds the player has been set (moving slower than SET_SPEED).
 var _set_time: float = 0.0
 ## Seconds the active ball has been flying toward this player.
 var _incoming_time: float = 0.0
-var _feedback_tween: Tween
 var _last_consumed_decision: Stroke = null
-var _stamina: float = 1.0
+var _stamina: PlayerStamina
 ## Whether the player has turned to run backward
 var _leg_turn := LegTurn.new()
 
@@ -189,10 +107,11 @@ var _controller_device_id: int = InputDevice.NO_DEVICE_ID
 var _controller_change_pending: bool = false
 
 @onready var model: Model = $Model
-@onready var audio_stream_player: AudioStreamPlayer = $AudioStreamPlayer
 @onready var first_person_camera: Camera3D = $FirstPersonCamera
 @onready var label_3d: Label3D = $Label3D
-@onready var _shot_feedback_label: Label3D = $ShotFeedbackLabel
+@onready var shot_rating_label: ShotRatingLabel = $ShotRatingLabel
+@onready var _stroke_sounds: StrokeSounds = $StrokeSounds
+@onready var _controller_markers: ControllerMarkers = $ControllerMarkers
 
 @onready var _state_machine: PlayerStateMachine = $PlayerStateMachine
 @onready var _lifecycle_bus: MatchLifecycleBus = $MatchLifecycleBus
@@ -201,7 +120,7 @@ var _controller_change_pending: bool = false
 func _ready() -> void:
 	mental_state = PlayerMentalState.new(player_data.stats)
 	stats = PlayerRuntimeStats.new(player_data.stats, mental_state)
-	_stamina = stats.stamina_capacity()
+	_stamina = PlayerStamina.new(stats)
 	label_3d.text = player_data.last_name
 	model.load_body(player_data.body)
 	model.load_appearance(player_data.appearance)
@@ -259,7 +178,7 @@ func _process(delta: float) -> void:
 	# Before the controller plans where to meet the ball, which depends on the stance.
 	model.update_stance(ball)
 	controller.update(delta)
-	_update_controller_ui()
+	_controller_markers.update(controller)
 	_consume_controller_stroke()
 
 
@@ -363,7 +282,10 @@ func apply_movement(direction: Vector3, delta: float) -> void:
 		else:
 			_set_state(PlayerStateMachine.State.IDLE)
 
-	_update_stamina(direction, delta)
+	if direction.length_squared() > 0.001:
+		_stamina.drain_running(_movement.get_velocity().length() / move_speed, delta)
+	else:
+		_stamina.recover(delta)
 
 
 func _movement_purpose() -> LegTurn.Purpose:
@@ -469,7 +391,7 @@ func get_seconds_to_contact() -> float:
 func _update_stroke_timing() -> void:
 	if _swing_timer.is_released():
 		_seconds_to_contact = model.animator.seconds_until_marker(PlayerAnimator.HIT_MARKER)
-		_start_running_sound_when_due()
+		_stroke_sounds.update_swing(_seconds_to_contact)
 		_reach_for_ball()
 		return
 	if queued_stroke and queued_stroke.stroke_type == Stroke.StrokeType.SERVE:
@@ -504,8 +426,9 @@ func _update_stroke_timing() -> void:
 
 func _on_swing_released() -> void:
 	_reach = Vector3.ZERO
-	_running_sound = _pick_running_sound()
-	_start_running_sound_when_due()
+	var speed: float = Vector2(velocity.x, velocity.z).length()
+	_stroke_sounds.start_swing(queued_stroke, speed >= move_speed * RUNNING_STROKE_SPEED_SHARE)
+	_stroke_sounds.update_swing(_seconds_to_contact)
 	_set_state(PlayerStateMachine.State.STROKING)
 
 
@@ -548,15 +471,6 @@ func _body_travel(seconds: float) -> Vector3:
 	return travel.limit_length(to_target.length())
 
 
-## Positioning quality in [0, 1] for a ball passing `contact_distance` meters off the swing's
-## contact point: 1 within PERFECT_CONTACT_DISTANCE, 0 as far as the racket reaches.
-func positioning_quality(contact_distance: float) -> float:
-	var off_by: float = contact_distance - PERFECT_CONTACT_DISTANCE
-	var reach: float = MAX_REACH + RACKET_HEAD_RADIUS + Ball.RADIUS
-	var tolerance: float = reach - PERFECT_CONTACT_DISTANCE
-	return 1.0 - clampf(off_by / tolerance, 0.0, 1.0)
-
-
 ## Readiness in [0, 1] at contact: how long the player has been set and how much time the
 ## incoming ball gave; the worse of both counts.
 func _readiness() -> float:
@@ -574,67 +488,6 @@ func _update_readiness(delta: float) -> void:
 		is_instance_valid(ball) and ball.velocity.z * signf(global_position.z) > 0.0
 	)
 	_incoming_time = _incoming_time + delta if ball_incoming else 0.0
-
-
-## Pressure in [0, 1] of a ball that bounced `bounce_z` (m) from the net: none for a ball
-## landing short, full for one landing on the baseline (for a serve: on the service line).
-static func depth_pressure(bounce_z: float, is_return: bool) -> float:
-	var start: float = (
-		GameConstants.SERVICE_LINE - DEEP_SERVE_RANGE if is_return else DEEP_BALL_START
-	)
-	var end: float = GameConstants.SERVICE_LINE if is_return else GameConstants.COURT_LENGTH_HALF
-	return clampf(inverse_lerp(start, end, absf(bounce_z)), 0.0, 1.0)
-
-
-## Applies how well the ball was met (`control`: the positioning, lowered by a deep incoming
-## ball): the stroke's attack pace only comes through in full with full control and its full
-## share (readiness, or the contact height of a volley); with poor control it is also shortened,
-## narrowed, flattened, a little scattered and weakened to about the clean shot's flight time
-## over its shorter distance (see POOR_POSITION_FLIGHT_TIME).
-func _apply_contact_quality(stroke: Stroke, control: float, attack_share: float) -> void:
-	stroke.stroke_power += stroke.attack_power * control * attack_share
-	var flight_time: float = (
-		_forward_distance(stroke.stroke_target)
-		/ stroke.stroke_power
-		* lerpf(randf_range(POOR_POSITION_FLIGHT_TIME.x, POOR_POSITION_FLIGHT_TIME.y), 1.0, control)
-	)
-	stroke.stroke_target.z *= lerpf(POOR_POSITION_DEPTH_FACTOR, 1.0, control)
-	stroke.stroke_target.x *= lerpf(POOR_POSITION_LATERAL_FACTOR, 1.0, control)
-	stroke.stroke_spin.y *= lerpf(POOR_POSITION_SPIN_FACTOR, 1.0, control)
-	var error_radius: float = POOR_POSITION_ERROR_RADIUS * (1.0 - control)
-	var error: Vector2 = Vector2.from_angle(randf() * TAU) * sqrt(randf()) * error_radius
-	stroke.stroke_target += Vector3(error.x, 0.0, error.y)
-	stroke.stroke_power = minf(
-		stroke.stroke_power, _forward_distance(stroke.stroke_target) / flight_time
-	)
-
-
-## Distance (m) along the court's length from the ball to `target`.
-func _forward_distance(target: Vector3) -> float:
-	return absf(target.z - ball.global_position.z)
-
-
-## A volley is a short punch without a backswing: its pace is mostly the incoming ball's pace
-## sent back. A ball below the net cord has to be lifted, so it is played slower and with more
-## backspin; a high ball is hit flatter.
-func _apply_volley_contact(stroke: Stroke, contact_height: float) -> void:
-	var transfer: float = DROP_VOLLEY_PACE_TRANSFER if stroke.is_drop() else VOLLEY_PACE_TRANSFER
-	stroke.stroke_power += ball.velocity.length() * transfer
-	var lift: float = clampf(
-		inverse_lerp(LOW_VOLLEY_HEIGHT, Ball.NET_CENTER_HEIGHT, contact_height), 0.0, 1.0
-	)
-	stroke.stroke_power *= lerpf(LOW_VOLLEY_PACE_FACTOR, 1.0, lift)
-	var height01: float = clampf(
-		inverse_lerp(LOW_VOLLEY_HEIGHT, HIGH_VOLLEY_HEIGHT, contact_height), 0.0, 1.0
-	)
-	stroke.stroke_spin.y *= lerpf(LOW_VOLLEY_SPIN_FACTOR, HIGH_VOLLEY_SPIN_FACTOR, height01)
-
-
-## Share in [0, 1] of a volley's put-away pace: only a ball above the net cord can be hit down.
-static func volley_put_away_share(contact_height: float) -> float:
-	return clampf(
-		inverse_lerp(Ball.NET_CENTER_HEIGHT, HIGH_VOLLEY_HEIGHT, contact_height), 0.0, 1.0
-	)
 
 
 func _on_stroke_marker_reached(marker: StringName) -> void:
@@ -657,7 +510,7 @@ func _on_stroke_contact() -> void:
 
 	var contact_point: Vector3 = model.get_contact_point(swing)
 	if stroke.stroke_type == Stroke.StrokeType.SERVE:
-		last_positioning_quality = positioning_quality(
+		last_positioning_quality = ContactQuality.positioning(
 			ball.passing_distance(contact_point, get_physics_process_delta_time())
 		)
 		_hit_ball(stroke)
@@ -671,40 +524,11 @@ func _on_stroke_contact() -> void:
 	if ball.passing_distance(contact_point + _reach, delta) > RACKET_HEAD_RADIUS + Ball.RADIUS:
 		cancel_stroke()
 		return
-	last_positioning_quality = positioning_quality(ball.passing_distance(contact_point, delta))
-	var control: float = last_positioning_quality
-	var attack_share: float = _readiness()
-	if stroke.is_volley():
-		var contact_height: float = ball.global_position.y
-		_apply_volley_contact(stroke, contact_height)
-		attack_share = volley_put_away_share(contact_height)
-	else:
-		var pressure: float = depth_pressure(ball.last_bounce_position.z, is_returning_serve())
-		var control_loss: float = lerpf(
-			DEEP_BALL_CONTROL_LOSS.x,
-			DEEP_BALL_CONTROL_LOSS.y,
-			stats.shot_control01(get_stamina_ratio())
-		)
-		control *= 1.0 - pressure * control_loss
-		control *= 1.0 - _fast_ball_control_loss()
-		attack_share *= 1.0 - pressure
-		var early: float = ContactWindow.early_share(stroke.earliness)
-		control *= (
-			1.0 - EARLY_CONTROL_RISK * early * lerpf(1.0, 0.5, stats.timing01(get_stamina_ratio()))
-		)
-		attack_share *= lerpf(1.0, LATE_ATTACK_SHARE, ContactWindow.late_share(stroke.earliness))
-		stroke.stroke_power += ball.velocity.length() * EARLY_PACE_TRANSFER * early * control
-	_apply_contact_quality(stroke, control, attack_share)
-	_hit_ball(stroke)
-
-
-## Share of the control the incoming ball's pace takes away (see FAST_BALL_SPEED).
-func _fast_ball_control_loss() -> float:
-	var pace: float = clampf(
-		inverse_lerp(FAST_BALL_SPEED.x, FAST_BALL_SPEED.y, ball.velocity.length()), 0.0, 1.0
+	last_positioning_quality = ContactQuality.positioning(
+		ball.passing_distance(contact_point, delta)
 	)
-	var precision: float = stats.rally_precision01(get_stamina_ratio(), is_returning_serve(), false)
-	return pace * lerpf(FAST_BALL_CONTROL_LOSS.x, FAST_BALL_CONTROL_LOSS.y, precision)
+	ContactQuality.apply(stroke, self, last_positioning_quality, _readiness())
+	_hit_ball(stroke)
 
 
 ## Execute ball hit with given stroke
@@ -727,57 +551,21 @@ func _hit_ball(stroke: Stroke) -> void:
 		stroke_velocity = ball.lowered_into_net(stroke_velocity, spin, stroke.net_miss)
 
 	ball.apply_stroke(stroke_velocity, spin, stroke.disguise_time)
-	_change_stamina(-_stroke_stamina_cost(stroke))
-	play_stroke_sound(stroke)
+	_stamina.drain_stroke(stroke)
+	_stroke_sounds.play_hit(
+		stroke, player_data.sounds.grunt_flat, player_data.sounds.grunt_frequency
+	)
 	ball_hit.emit()
 	cancel_stroke()
 
 
 func get_stamina_ratio() -> float:
-	return _stamina / stats.stamina_capacity()
-
-
-func _update_stamina(direction: Vector3, delta: float) -> void:
-	if direction.length_squared() > 0.001:
-		var movement_load: float = clampf(_movement.get_velocity().length() / move_speed, 0.0, 1.4)
-		var drain_rate: float = (
-			STAMINA_MOVE_DRAIN_BASE
-			* movement_load
-			* lerpf(1.25, 0.65, stats.stamina_preservation())
-		)
-		_change_stamina(-drain_rate * delta)
-	else:
-		var recovery_rate: float = (
-			stats.stamina_recovery_rate() * lerpf(0.8, 1.2, get_stamina_ratio())
-		)
-		_change_stamina(recovery_rate * delta)
-
-
-func _stroke_stamina_cost(stroke: Stroke) -> float:
-	var stroke_load: float = clampf(stroke.stroke_power / 36.0, 0.0, 1.4)
-	var topspin_load: float = clampf(absf(stroke.stroke_spin.y) / 12.0, 0.0, 1.0)
-	return (
-		STAMINA_STROKE_COST_BASE
-		* (0.85 + stroke_load * 0.9 + topspin_load * 0.35)
-		* lerpf(1.2, 0.75, stats.stamina_preservation())
-	)
-
-
-func _change_stamina(amount: float) -> void:
-	_stamina = clampf(_stamina + amount, 0.0, stats.stamina_capacity())
+	return _stamina.ratio()
 
 
 ## Drop the queued stroke. A swing already playing finishes its animation.
 func cancel_stroke() -> void:
-	if _running_sound_started:
-		# Missed: the sound's hit must not be heard
-		_stroke_sound_fade = create_tween()
-		_stroke_sound_fade.tween_property(
-			audio_stream_player, "volume_db", -60.0, RUNNING_SOUND_FADE_OUT
-		)
-		_stroke_sound_fade.tween_callback(audio_stream_player.stop)
-	_running_sound = null
-	_running_sound_started = false
+	_stroke_sounds.cancel_swing()
 	queued_stroke = null
 	_swing_timer.cancel()
 	_seconds_to_contact = INF
@@ -801,60 +589,6 @@ func _spawn_serve_ball() -> void:
 	ball_spawned.emit(serve_ball)
 
 
-## Play sound for given stroke at contact: a slice sound, a grunt or a flat hit. A stroke on the
-## run already plays its sound, whose hit lands now.
-func play_stroke_sound(stroke: Stroke) -> void:
-	if _running_sound:
-		if not _running_sound_started:
-			_play_stroke_sound(_running_sound, RUNNING_HIT_TIME)
-		_running_sound = null
-		_running_sound_started = false
-		return
-	var grunts: Array = player_data.sounds.grunt_flat
-	if _is_slice(stroke) and not stroke_sounds_slice.is_empty():
-		_play_stroke_sound(stroke_sounds_slice.pick_random())
-	elif _is_slice(stroke):
-		_play_stroke_sound(stroke_sounds_flat.pick_random(), 0.0, slice_fallback_db)
-	elif not grunts.is_empty() and randf() < player_data.sounds.grunt_frequency:
-		_play_stroke_sound(grunts.pick_random())
-	else:
-		_play_stroke_sound(stroke_sounds_flat.pick_random())
-
-
-func _play_stroke_sound(
-	sound: AudioStream, from_position: float = 0.0, db_offset: float = 0.0
-) -> void:
-	if _stroke_sound_fade:
-		_stroke_sound_fade.kill()
-	audio_stream_player.volume_db = STROKE_SOUND_DB + db_offset
-	audio_stream_player.stream = sound
-	audio_stream_player.play(from_position)
-
-
-func _is_slice(stroke: Stroke) -> bool:
-	return stroke.stroke_type == Stroke.StrokeType.BACKHAND_SLICE or stroke.is_drop()
-
-
-## A running stroke sound for a groundstroke swung on the run, otherwise null.
-func _pick_running_sound() -> AudioStream:
-	var stroke: Stroke = queued_stroke
-	if stroke.stroke_type == Stroke.StrokeType.SERVE or stroke.is_volley() or _is_slice(stroke):
-		return null
-	var speed: float = Vector2(velocity.x, velocity.z).length()
-	if speed < move_speed * RUNNING_STROKE_SPEED_SHARE:
-		return null
-	return stroke_sounds_running.pick_random()
-
-
-## Starts the running stroke sound once contact is RUNNING_HIT_TIME away, so that its hit lands
-## on the contact (part of the way in for a swing shorter than that).
-func _start_running_sound_when_due() -> void:
-	if not _running_sound or _running_sound_started or _seconds_to_contact > RUNNING_HIT_TIME:
-		return
-	_play_stroke_sound(_running_sound, RUNNING_HIT_TIME - maxf(_seconds_to_contact, 0.0))
-	_running_sound_started = true
-
-
 ## Set the active ball for this player
 func set_active_ball(b: Ball) -> void:
 	# Playing out a stroke after the point ended, the player keeps the ball it hits back.
@@ -862,54 +596,6 @@ func set_active_ball(b: Ball) -> void:
 		return
 	ball = b
 	controller.ball_changed(b)
-
-
-## `point` on the court's surface.
-static func _on_court(point: Vector3) -> Vector3:
-	return Vector3(point.x, 0.0, point.z)
-
-
-## Shows the stroke indicator and the aim and ideal position markers the controller reports (the
-## markers painted on the court), those turned on in the UI settings. The ideal position marker
-## is colored by how far the player stands from the range it may meet the ball from.
-func _update_controller_ui() -> void:
-	var indicator_quality: Variant = controller.get_stroke_indicator_quality()
-	stroke_indicator.visible = (
-		indicator_quality != null and UiSettings.is_shown(UiSettings.Element.STROKE_INDICATOR)
-	)
-	if stroke_indicator.visible:
-		stroke_indicator.set_quality(indicator_quality)
-
-	var ideal_position: Variant = controller.get_ideal_position()
-	ideal_position_marker.visible = (
-		ideal_position != null and UiSettings.is_shown(UiSettings.Element.POSITION_MARKER)
-	)
-	if ideal_position != null:
-		ideal_position_marker.global_position = _on_court(ideal_position)
-		var ideal_range: PackedVector3Array = controller.get_ideal_range()
-		var closest: Vector3 = ideal_position
-		if ideal_range.is_empty():
-			ideal_position_marker.hide_range()
-		else:
-			ideal_position_marker.show_range(ideal_range[0], ideal_range[1])
-			closest = Geometry3D.get_closest_point_to_segment(
-				global_position, ideal_range[0], ideal_range[1]
-			)
-		var offset: Vector3 = closest - global_position
-		offset.y = 0.0
-		ideal_position_marker.set_quality(positioning_quality(offset.length()))
-
-	var aim_position: Variant = controller.get_aim_marker_position()
-	var aim_element: UiSettings.Element = (
-		UiSettings.Element.AIM_MARKER
-		if controller is HumanController
-		else UiSettings.Element.AI_AIM_MARKER
-	)
-	ball_aim_marker.visible = aim_position != null and UiSettings.is_shown(aim_element)
-	if aim_position != null:
-		ball_aim_marker.global_position = _on_court(aim_position)
-		ball_aim_marker.set_spread(controller.get_aim_marker_spread(), global_position)
-		ball_aim_marker.set_highlighted(controller.is_aim_marker_highlighted())
 
 
 ## Called when stroke animation finishes
@@ -951,33 +637,6 @@ func _on_lifecycle_phase_changed(current_phase: MatchLifecycleBus.Phase) -> void
 	if _controller_change_pending:
 		_change_controller()
 	controller.stroll_home()
-
-
-## Shows a short rating of the last shot (e.g. "PERFECT!") rising above the player.
-func show_shot_feedback(text: String, color: Color) -> void:
-	if not UiSettings.is_shown(UiSettings.Element.SHOT_RATING):
-		return
-	_shot_feedback_label.text = text
-	_shot_feedback_label.modulate = color
-	_shot_feedback_label.position.y = SHOT_FEEDBACK_HEIGHT
-	_shot_feedback_label.visible = true
-	if _feedback_tween:
-		_feedback_tween.kill()
-	_feedback_tween = create_tween().set_parallel(true)
-	(
-		_feedback_tween
-		. tween_property(
-			_shot_feedback_label, "position:y", SHOT_FEEDBACK_HEIGHT + 0.8, SHOT_FEEDBACK_TIME
-		)
-		. set_ease(Tween.EASE_OUT)
-		. set_trans(Tween.TRANS_CUBIC)
-	)
-	(
-		_feedback_tween
-		. tween_property(_shot_feedback_label, "modulate:a", 0.0, SHOT_FEEDBACK_TIME * 0.5)
-		. set_delay(SHOT_FEEDBACK_TIME * 0.5)
-	)
-	_feedback_tween.chain().tween_callback(_shot_feedback_label.hide)
 
 
 ## Whether the next shot of this player is the return of a serve.

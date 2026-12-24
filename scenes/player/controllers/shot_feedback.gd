@@ -1,4 +1,4 @@
-## Rating shown above a human player after its shot or serve (see Player.show_shot_feedback): the
+## Rating shown above a human player after its shot or serve (see ShotRatingLabel): the
 ## worse of timing and positioning decides it, and a poor rating names what went wrong. A rally
 ## shot that misses the opponent's court says how and why instead (e.g. "WIDE" and "CHANGED
 ## DIRECTION"). A well-hit shot lifts the player's confidence a little.
@@ -44,22 +44,22 @@ static func show(player: Player, kind: Kind, timing: Variant, spread: ShotRisk.S
 	var miss: String = "" if kind == Kind.SERVE else predicted_miss(player)
 	if not miss.is_empty():
 		var cause: String = _miss_cause(miss, kind, timed, positioning, spread)
-		player.show_shot_feedback("%s\n%s" % [miss, cause], RATING_COLOR_BAD)
+		player.shot_rating_label.show_rating("%s\n%s" % [miss, cause], RATING_COLOR_BAD)
 	elif kind == Kind.REFLEX:
-		player.show_shot_feedback("REFLEX", RATING_COLOR_BAD)
+		player.shot_rating_label.show_rating("REFLEX", RATING_COLOR_BAD)
 	elif quality >= RATING_PERFECT:
-		player.show_shot_feedback("PERFECT!", RATING_COLOR_PERFECT)
+		player.shot_rating_label.show_rating("PERFECT!", RATING_COLOR_PERFECT)
 	elif quality >= RATING_GREAT:
-		player.show_shot_feedback("GREAT", RATING_COLOR_GREAT)
+		player.shot_rating_label.show_rating("GREAT", RATING_COLOR_GREAT)
 	elif quality >= RATING_GOOD:
-		player.show_shot_feedback("GOOD", RATING_COLOR_GOOD)
+		player.shot_rating_label.show_rating("GOOD", RATING_COLOR_GOOD)
 	elif positioning < timing_quality:
-		player.show_shot_feedback("OUT OF POSITION", RATING_COLOR_BAD)
+		player.shot_rating_label.show_rating("OUT OF POSITION", RATING_COLOR_BAD)
 	elif not timed:
 		var miss_text: String = "MISTIMED" if kind == Kind.SERVE else "LATE"
-		player.show_shot_feedback(miss_text, RATING_COLOR_BAD)
+		player.shot_rating_label.show_rating(miss_text, RATING_COLOR_BAD)
 	else:
-		player.show_shot_feedback("EARLY", RATING_COLOR_BAD)
+		player.shot_rating_label.show_rating("EARLY", RATING_COLOR_BAD)
 
 
 ## How the ball `player` just hit misses the opponent's court ("NET", "WIDE" or "LONG") by its

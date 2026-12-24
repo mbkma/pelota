@@ -1,0 +1,6 @@
+[gd_resource type="Resource" script_class="HumanStrokes" format=3]
+
+[ext_resource type="Script" uid="uid://bvgufps7aeid0" path="res://scenes/player/controllers/human_strokes.gd" id="1_strokes"]
+
+[resource]
+script = ExtResource("1_strokes")

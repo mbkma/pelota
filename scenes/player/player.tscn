@@ -34,21 +34,19 @@
 [ext_resource type="AudioStream" uid="uid://duq0lntnm0sem" path="res://assets/sounds/effects/strokes/running_hit_11.wav" id="stroke_running_hit_11"]
 [ext_resource type="AudioStream" uid="uid://cianpey1wgecp" path="res://assets/sounds/effects/strokes/running_hit_15.wav" id="stroke_running_hit_15"]
 [ext_resource type="AudioStream" uid="uid://bouhwl14km5uo" path="res://assets/sounds/effects/strokes/running_hit_16.wav" id="stroke_running_hit_16"]
-[ext_resource type="Script" path="res://scenes/player/player_gestures.gd" id="gestures"]
+[ext_resource type="Script" uid="uid://023csgudapra" path="res://scenes/player/player_gestures.gd" id="gestures"]
+[ext_resource type="Script" uid="uid://cav5duol71hc4" path="res://scenes/player/stroke_sounds.gd" id="stroke_sounds"]
+[ext_resource type="Script" uid="uid://xfigm1jst5rn" path="res://scenes/player/shot_rating_label.gd" id="rating_label"]
+[ext_resource type="Script" uid="uid://184fqf3xotky" path="res://scenes/player/controller_markers.gd" id="markers"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_0l77o"]
 radius = 0.0950554
 height = 1.58024
 
-[node name="Player" type="CharacterBody3D" unique_id=1602140429 node_paths=PackedStringArray("ball_aim_marker", "ideal_position_marker", "stroke_indicator") groups=["Players"]]
+[node name="Player" type="CharacterBody3D" unique_id=1602140429 groups=["Players"]]
 script = ExtResource("1")
 player_data = ExtResource("2_uxa8p")
-ball_aim_marker = NodePath("BallAimMarker")
-ideal_position_marker = NodePath("IdealPositionMarker")
-stroke_indicator = NodePath("StrokeIndicator")
 ball_scene = ExtResource("2_ball")
-stroke_sounds_flat = Array[AudioStream]([ExtResource("stroke_racket_hit_01"), ExtResource("stroke_racket_hit_02"), ExtResource("stroke_racket_hit_03"), ExtResource("stroke_racket_hit_04"), ExtResource("stroke_racket_hit_05"), ExtResource("stroke_racket_hit_06"), ExtResource("stroke_racket_hit_07"), ExtResource("stroke_racket_hit_08"), ExtResource("stroke_racket_hit_09"), ExtResource("stroke_racket_hit_10"), ExtResource("stroke_racket_hit_11"), ExtResource("stroke_racket_hit_12"), ExtResource("stroke_racket_hit_13"), ExtResource("stroke_racket_hit_14"), ExtResource("stroke_racket_hit_15"), ExtResource("stroke_racket_hit_16")])
-stroke_sounds_running = Array[AudioStream]([ExtResource("stroke_running_hit_01"), ExtResource("stroke_running_hit_02"), ExtResource("stroke_running_hit_05"), ExtResource("stroke_running_hit_06"), ExtResource("stroke_running_hit_08"), ExtResource("stroke_running_hit_09"), ExtResource("stroke_running_hit_11"), ExtResource("stroke_running_hit_15"), ExtResource("stroke_running_hit_16")])
 
 [node name="PlayerStateMachine" type="Node" parent="." unique_id=1516428128]
 script = ExtResource("11_ntx4g")
@@ -66,7 +64,7 @@ visible = false
 billboard = 1
 text = "Test"
 
-[node name="ShotFeedbackLabel" type="Label3D" parent="." unique_id=1730245831]
+[node name="ShotRatingLabel" type="Label3D" parent="." unique_id=1730245831]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
 visible = false
 pixel_size = 0.004
@@ -79,14 +77,19 @@ outline_modulate = Color(0.05, 0.08, 0.16, 1)
 text = "PERFECT!"
 font_size = 96
 outline_size = 18
+script = ExtResource("rating_label")
 
 [node name="FirstPersonCamera" type="Camera3D" parent="." unique_id=573308729]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6746259, -0.34675705)
 
 [node name="Model" parent="." unique_id=1656989274 instance=ExtResource("3_lm2ok")]
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1264019160]
+[node name="StrokeSounds" type="AudioStreamPlayer" parent="." unique_id=1264019160]
+volume_db = 6.0
 bus = &"SFX"
+script = ExtResource("stroke_sounds")
+flat = Array[AudioStream]([ExtResource("stroke_racket_hit_01"), ExtResource("stroke_racket_hit_02"), ExtResource("stroke_racket_hit_03"), ExtResource("stroke_racket_hit_04"), ExtResource("stroke_racket_hit_05"), ExtResource("stroke_racket_hit_06"), ExtResource("stroke_racket_hit_07"), ExtResource("stroke_racket_hit_08"), ExtResource("stroke_racket_hit_09"), ExtResource("stroke_racket_hit_10"), ExtResource("stroke_racket_hit_11"), ExtResource("stroke_racket_hit_12"), ExtResource("stroke_racket_hit_13"), ExtResource("stroke_racket_hit_14"), ExtResource("stroke_racket_hit_15"), ExtResource("stroke_racket_hit_16")])
+running = Array[AudioStream]([ExtResource("stroke_running_hit_01"), ExtResource("stroke_running_hit_02"), ExtResource("stroke_running_hit_05"), ExtResource("stroke_running_hit_06"), ExtResource("stroke_running_hit_08"), ExtResource("stroke_running_hit_09"), ExtResource("stroke_running_hit_11"), ExtResource("stroke_running_hit_15"), ExtResource("stroke_running_hit_16")])
 
 [node name="IdealPositionMarker" parent="." unique_id=1093858306 instance=ExtResource("16_ideal")]
 
@@ -101,3 +104,10 @@ script = ExtResource("gestures")
 player = NodePath("..")
 model = NodePath("../Model")
 lifecycle_bus = NodePath("../MatchLifecycleBus")
+
+[node name="ControllerMarkers" type="Node" parent="." node_paths=PackedStringArray("player", "ball_aim_marker", "ideal_position_marker", "stroke_indicator")]
+script = ExtResource("markers")
+player = NodePath("..")
+ball_aim_marker = NodePath("../BallAimMarker")
+ideal_position_marker = NodePath("../IdealPositionMarker")
+stroke_indicator = NodePath("../StrokeIndicator")

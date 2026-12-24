@@ -1,0 +1,159 @@
+## Pace and spin of the strokes and serves a human player hits, by its skills and before the timing
+## changes them (see HumanController). The ranges go from the weakest to the best stroke.
+class_name HumanStrokes
+extends Resource
+
+enum ServeType {
+	FLAT,
+	SLICE,
+	KICK,
+}
+
+## Share of a stroke's spin a player without and with full spin skill gets on the ball
+const SPIN_SKILL_SHARE: Vector2 = Vector2(0.6, 1.1)
+
+# Rally speed, before the timing share: Hawk-Eye tracking of the Australian Open has rally balls
+# cross the net ~0.55 m above the cord and peak at ~1.7 m, which takes ~125-130 km/h off the
+# racket with moderate topspin.
+@export_group("Rally speed")
+@export_custom(PROPERTY_HINT_NONE, "suffix:m/s") var forehand_speed := Vector2(33.0, 38.0)
+@export_custom(PROPERTY_HINT_NONE, "suffix:m/s") var backhand_speed := Vector2(31.5, 36.0)
+@export_custom(PROPERTY_HINT_NONE, "suffix:m/s") var slice_speed := Vector2(22.0, 26.0)
+@export_custom(PROPERTY_HINT_NONE, "suffix:m/s") var drop_shot_speed := Vector2(9.0, 13.0)
+
+# Attack pace on top: a perfect forehand of the best player reaches 52 m/s (~187 km/h). Touch
+# shots have none.
+@export_group("Attack pace")
+@export_custom(PROPERTY_HINT_NONE, "suffix:m/s") var forehand_attack := Vector2(10.0, 14.0)
+@export_custom(PROPERTY_HINT_NONE, "suffix:m/s") var backhand_attack := Vector2(8.0, 12.0)
+@export_custom(PROPERTY_HINT_NONE, "suffix:m/s") var slice_attack: float = 4.0
+
+@export_group("Serve")
+## Share of the perfectly timed flat serve speed (GameConstants.SERVE_SPEED) per serve type:
+## flat 103-121 mph, slice 90-106 mph, kick 79-92 mph.
+@export var serve_speed_share: Dictionary[ServeType, float] = {
+	ServeType.FLAT: 1.0,
+	ServeType.SLICE: 0.875,
+	ServeType.KICK: 0.76,
+}
+## Spin per serve type for a right-handed player (x: sidespin, y: topspin).
+@export var serve_spin: Dictionary[ServeType, Vector3] = {
+	ServeType.FLAT: Vector3(0.0, 0.2, 0.0),
+	ServeType.SLICE: Vector3(0.75, 0.15, 0.0),
+	ServeType.KICK: Vector3(-0.3, 1.0, 0.0),
+}
+## Speed factor of a second serve
+@export_range(0.5, 1.0, 0.01) var second_serve_speed_factor: float = 0.9
+
+
+## The stroke `player` meets the ball with at `step` after pressing `action`. A ball taken before
+## the bounce is volleyed (a drop shot becomes a drop volley).
+func create_rally_stroke(
+	player: Player, step: TrajectoryStep, action: InputDevice.Action, is_forehand: bool
+) -> Stroke:
+	var stroke := Stroke.new()
+	stroke.step = step
+	var is_drop: bool = action == InputDevice.Action.DROP_SHOT
+	if step.is_volley_contact():
+		if is_drop:
+			_set_drop_volley(stroke, player.stats, is_forehand)
+		else:
+			_set_volley(stroke, player.stats, is_forehand)
+	elif is_drop:
+		_set_drop_shot(stroke, player, is_forehand)
+	elif is_forehand:
+		_set_forehand(stroke, player.stats)
+	elif action == InputDevice.Action.SLICE:
+		_set_slice(stroke, player.stats)
+	else:
+		_set_backhand(stroke, player.stats)
+	stroke.stroke_spin.y *= _spin_share(player, stroke.stroke_type)
+	return stroke
+
+
+## The perfectly timed serve of `player`; the second serve is slower.
+func create_serve(player: Player, type: ServeType) -> Stroke:
+	var stroke := Stroke.new()
+	stroke.stroke_type = Stroke.StrokeType.SERVE
+	stroke.stroke_power = (
+		_by_skill(GameConstants.SERVE_SPEED, player.stats.serve_power01()) * serve_speed_share[type]
+	)
+	if player.session.is_second_serve():
+		stroke.stroke_power *= second_serve_speed_factor
+	stroke.intended_stroke_power = stroke.stroke_power
+
+	stroke.stroke_spin = serve_spin[type]
+	match type:
+		ServeType.SLICE:
+			stroke.stroke_spin *= _spin_share(player, Stroke.StrokeType.BACKHAND_SLICE)
+		ServeType.KICK:
+			stroke.stroke_spin *= _spin_share(player, Stroke.StrokeType.FOREHAND)
+	if player.player_data.hand == "L":
+		stroke.stroke_spin.x *= -1.0
+	return stroke
+
+
+## A volley is a short punch with backspin; volley skill sets its own pace, the incoming pace and
+## the contact height do the rest (see ContactQuality).
+func _set_volley(stroke: Stroke, stats: PlayerRuntimeStats, is_forehand: bool) -> void:
+	stroke.stroke_type = (
+		Stroke.StrokeType.FOREHAND_VOLLEY if is_forehand else Stroke.StrokeType.BACKHAND_VOLLEY
+	)
+	stroke.stroke_power = _by_skill(GameConstants.VOLLEY_PUNCH_SPEED, stats.volley01())
+	stroke.attack_power = GameConstants.VOLLEY_PUT_AWAY_PACE
+	stroke.stroke_spin = GameConstants.VOLLEY_SPIN
+
+
+func _set_drop_volley(stroke: Stroke, stats: PlayerRuntimeStats, is_forehand: bool) -> void:
+	stroke.stroke_type = (
+		Stroke.StrokeType.FOREHAND_DROP_VOLLEY
+		if is_forehand
+		else Stroke.StrokeType.BACKHAND_DROP_VOLLEY
+	)
+	stroke.stroke_power = _by_skill(GameConstants.DROP_VOLLEY_SPEED, stats.volley01())
+	stroke.stroke_spin = GameConstants.DROP_VOLLEY_SPIN
+
+
+func _set_drop_shot(stroke: Stroke, player: Player, is_forehand: bool) -> void:
+	stroke.stroke_type = (
+		Stroke.StrokeType.FOREHAND_DROP_SHOT
+		if is_forehand
+		else Stroke.StrokeType.BACKHAND_DROP_SHOT
+	)
+	var touch: float = player.stats.spin_control01(stroke.stroke_type, player.get_stamina_ratio())
+	stroke.stroke_power = _by_skill(drop_shot_speed, touch)
+	stroke.stroke_spin = GameConstants.DROP_SHOT_SPIN
+
+
+func _set_forehand(stroke: Stroke, stats: PlayerRuntimeStats) -> void:
+	var skill: float = stats.shot_side_skill01(false)
+	stroke.stroke_type = Stroke.StrokeType.FOREHAND
+	stroke.stroke_power = _by_skill(forehand_speed, skill)
+	stroke.attack_power = _by_skill(forehand_attack, skill)
+	stroke.stroke_spin = GameConstants.FOREHAND_SPIN
+
+
+func _set_backhand(stroke: Stroke, stats: PlayerRuntimeStats) -> void:
+	var skill: float = stats.shot_side_skill01(true)
+	stroke.stroke_type = Stroke.StrokeType.BACKHAND
+	stroke.stroke_power = _by_skill(backhand_speed, skill)
+	stroke.attack_power = _by_skill(backhand_attack, skill)
+	stroke.stroke_spin = GameConstants.BACKHAND_SPIN
+
+
+func _set_slice(stroke: Stroke, stats: PlayerRuntimeStats) -> void:
+	stroke.stroke_type = Stroke.StrokeType.BACKHAND_SLICE
+	stroke.stroke_power = _by_skill(slice_speed, stats.shot_side_skill01(true))
+	stroke.attack_power = slice_attack
+	stroke.stroke_spin = GameConstants.BACKHAND_SLICE_SPIN
+
+
+## Share of the spin of a stroke of `stroke_type` `player` gets on the ball by its spin skill.
+static func _spin_share(player: Player, stroke_type: Stroke.StrokeType) -> float:
+	return _by_skill(
+		SPIN_SKILL_SHARE, player.stats.spin_control01(stroke_type, player.get_stamina_ratio())
+	)
+
+
+static func _by_skill(speed_range: Vector2, skill: float) -> float:
+	return lerpf(speed_range.x, speed_range.y, skill)
