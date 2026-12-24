@@ -5,7 +5,7 @@
 
 [sub_resource type="Resource" id="idle"]
 script = ExtResource("2_clip")
-source = &"idle"
+source = &"idle_built"
 name = &"idle"
 loop = true
 
@@ -29,8 +29,8 @@ source = &"serve_bounce_built"
 name = &"serve_bounce"
 loop = true
 markers = Dictionary[StringName, float]({
-&"catch": 0.68,
-&"drop": 0.204
+&"catch": 0.502,
+&"drop": 0.167
 })
 
 [sub_resource type="Resource" id="serve"]
@@ -268,7 +268,71 @@ markers = Dictionary[StringName, float]({
 &"swing": 0.78
 })
 
+[sub_resource type="Resource" id="walk"]
+script = ExtResource("2_clip")
+source = &"walk_built"
+name = &"walk"
+loop = true
+cycle_time = 1.133
+travel_speed = 1.24
+
+[sub_resource type="Resource" id="run"]
+script = ExtResource("2_clip")
+source = &"run_built"
+name = &"run"
+loop = true
+cycle_time = 0.68
+travel_speed = 3.9
+
+[sub_resource type="Resource" id="run_backward"]
+script = ExtResource("2_clip")
+source = &"run_backward_built"
+name = &"run_backward"
+loop = true
+cycle_time = 0.72
+travel_speed = 2.4
+
+[sub_resource type="Resource" id="walk_backward"]
+script = ExtResource("2_clip")
+source = &"walk_backward_built"
+name = &"walk_backward"
+loop = true
+cycle_time = 1.133
+travel_speed = 1.24
+
+[sub_resource type="Resource" id="shuffle_left"]
+script = ExtResource("2_clip")
+source = &"shuffle_left_built"
+name = &"shuffle_left"
+loop = true
+cycle_time = 0.34
+travel_speed = 2.3
+
+[sub_resource type="Resource" id="shuffle_right"]
+script = ExtResource("2_clip")
+source = &"shuffle_right_built"
+name = &"shuffle_right"
+loop = true
+cycle_time = 0.34
+travel_speed = 2.3
+
+[sub_resource type="Resource" id="crossover_left"]
+script = ExtResource("2_clip")
+source = &"crossover_left_built"
+name = &"crossover_left"
+loop = true
+cycle_time = 0.384
+travel_speed = 3.2
+
+[sub_resource type="Resource" id="crossover_right"]
+script = ExtResource("2_clip")
+source = &"crossover_right_built"
+name = &"crossover_right"
+loop = true
+cycle_time = 0.384
+travel_speed = 3.2
+
 [resource]
 script = ExtResource("1_set")
 output_dir = "res://scenes/player/animations"
-clips = Array[ExtResource("2_clip")]([SubResource("idle"), SubResource("ready"), SubResource("split_step"), SubResource("serve_bounce"), SubResource("serve"), SubResource("forehand"), SubResource("forehand_down"), SubResource("forehand_up"), SubResource("forehand_open"), SubResource("forehand_return"), SubResource("forehand_return_down"), SubResource("forehand_return_up"), SubResource("backhand"), SubResource("backhand_down"), SubResource("backhand_up"), SubResource("backhand_return"), SubResource("backhand_return_down"), SubResource("backhand_return_up"), SubResource("backhand_slice"), SubResource("backhand_slice_down"), SubResource("forehand_volley"), SubResource("forehand_volley_down"), SubResource("forehand_volley_up"), SubResource("backhand_volley"), SubResource("backhand_volley_down"), SubResource("backhand_volley_up"), SubResource("forehand_drop"), SubResource("forehand_drop_down"), SubResource("backhand_drop"), SubResource("backhand_drop_down")])
+clips = Array[ExtResource("2_clip")]([SubResource("idle"), SubResource("ready"), SubResource("split_step"), SubResource("serve_bounce"), SubResource("serve"), SubResource("forehand"), SubResource("forehand_down"), SubResource("forehand_up"), SubResource("forehand_open"), SubResource("forehand_return"), SubResource("forehand_return_down"), SubResource("forehand_return_up"), SubResource("backhand"), SubResource("backhand_down"), SubResource("backhand_up"), SubResource("backhand_return"), SubResource("backhand_return_down"), SubResource("backhand_return_up"), SubResource("backhand_slice"), SubResource("backhand_slice_down"), SubResource("forehand_volley"), SubResource("forehand_volley_down"), SubResource("forehand_volley_up"), SubResource("backhand_volley"), SubResource("backhand_volley_down"), SubResource("backhand_volley_up"), SubResource("forehand_drop"), SubResource("forehand_drop_down"), SubResource("backhand_drop"), SubResource("backhand_drop_down"), SubResource("walk"), SubResource("walk_backward"), SubResource("run"), SubResource("run_backward"), SubResource("shuffle_left"), SubResource("shuffle_right"), SubResource("crossover_left"), SubResource("crossover_right")])

@@ -1,0 +1,81 @@
+## How far the player's legs turn away from the net to where it runs, and whether it has turned to
+## run backward. The chest turns less, or by the stroke being played (see TorsoModifier).
+class_name LegTurn
+extends RefCounted
+
+## Why the player moves
+enum Purpose { CHASE, RECOVER, STROLL }
+
+## Moving backward faster than BACKWARD_RUN_SPEED (m/s), within about 60 degrees of straight
+## back (BACKWARD_RUN_ALIGNMENT: share of the speed pointing backward), the player turns and runs
+## as fast as forward; slower than BACKPEDAL_SPEED it backpedals.
+const BACKWARD_RUN_SPEED: float = 3.5
+const BACKPEDAL_SPEED: float = 2.8
+const BACKWARD_RUN_ALIGNMENT: float = 0.5
+## The legs turn to where the player runs: not at all up to the first speed (m/s), where it shuffles
+## facing the net, and fully from the second on. Straight back the turn stops at MAX_TURN (rad),
+## side on, so that the player keeps the ball in sight.
+const TURN_SPEED: Vector2 = Vector2(2.2, 3.6)
+const BACKWARD_TURN_SPEED: Vector2 = Vector2(2.6, 3.8)
+const TURN_SHARE: float = 0.88
+const MAX_TURN: float = deg_to_rad(125.0)
+## Recovering after a shot, the player pushes off with a crossover step and then shuffles, watching
+## the opponent: its legs turn less and only at a higher speed.
+const RECOVERY_TURN_SPEED: Vector2 = Vector2(3.0, 4.6)
+const MAX_RECOVERY_TURN: float = deg_to_rad(60.0)
+## Farthest (rad) the legs turn away from the chest during a stroke: a player running around its
+## backhand shuffles rather than turning its back to the shot.
+const MAX_STROKE_TWIST: float = deg_to_rad(65.0)
+## Between points the player walks where it goes, turned that way from this speed (m/s) on.
+const STROLL_TURN_SPEED: Vector2 = Vector2(0.3, 0.9)
+
+## Whether the player has turned to run backward
+var running_backward: bool = false
+
+
+## Updates `running_backward` for a player moving at `local_velocity` (m/s, relative to the way it
+## faces the net).
+func update(local_velocity: Vector3, is_stroke_in_progress: bool) -> void:
+	var speed: float = Vector2(local_velocity.x, local_velocity.z).length()
+	if is_stroke_in_progress:
+		running_backward = false
+	elif running_backward:
+		running_backward = speed > BACKPEDAL_SPEED and local_velocity.z > 0.0
+	else:
+		running_backward = (
+			speed > BACKWARD_RUN_SPEED and local_velocity.z > BACKWARD_RUN_ALIGNMENT * speed
+		)
+
+
+## Yaw (rad) the legs of `model` turn to, relative to the player's facing: toward where the player
+## runs, the faster the more; shuffling and backpedaling it faces the net.
+func compute_yaw(local_velocity: Vector3, purpose: Purpose, model: Model) -> float:
+	var speed: float = Vector2(local_velocity.x, local_velocity.z).length()
+	if speed < 0.01:
+		return 0.0
+	# The body faces -z at yaw 0.
+	var direction: float = atan2(-local_velocity.x, -local_velocity.z)
+	if purpose == Purpose.STROLL:
+		# Straight back it goes on turning the way it does.
+		direction = model.body_yaw + angle_difference(model.body_yaw, direction)
+		return direction * smoothstep(STROLL_TURN_SPEED.x, STROLL_TURN_SPEED.y, speed)
+	var backward: float = clampf(local_velocity.z / speed, 0.0, 1.0)
+	var turn_speed: Vector2 = TURN_SPEED.lerp(BACKWARD_TURN_SPEED, backward)
+	var turn: float = clampf(direction * TURN_SHARE, -MAX_TURN, MAX_TURN)
+	if purpose == Purpose.RECOVER:
+		turn_speed = RECOVERY_TURN_SPEED
+		turn = clampf(turn, -MAX_RECOVERY_TURN, MAX_RECOVERY_TURN)
+	turn *= smoothstep(turn_speed.x, turn_speed.y, speed)
+	return _limit_twist(turn, model)
+
+
+## `turn` limited to MAX_STROKE_TWIST from the chest while a stroke is played.
+func _limit_twist(turn: float, model: Model) -> float:
+	var stroke_share: float = model.animator.get_stroke_share()
+	if stroke_share <= 0.0:
+		return turn
+	var chest_yaw: float = model.get_stroke_chest_yaw()
+	var twisted: float = clampf(turn, chest_yaw - MAX_STROKE_TWIST, chest_yaw + MAX_STROKE_TWIST)
+	# Only turns less, never the other way.
+	twisted = clampf(twisted, minf(turn, 0.0), maxf(turn, 0.0))
+	return lerpf(turn, twisted, stroke_share)

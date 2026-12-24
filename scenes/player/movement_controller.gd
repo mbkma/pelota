@@ -51,11 +51,11 @@ func stop() -> void:
 	_reset_momentum()
 
 
-## Drops the current target once body_position is within sqrt(threshold_sq) of it.
+## Drops the current target once body_position is within sqrt(threshold_sq) of it; the player brakes
+## its last bit of speed with its next step.
 func check_and_consume_reached(body_position: Vector3, threshold_sq: float) -> void:
 	if _target != null and body_position.distance_squared_to(_target) < threshold_sq:
 		_target = null
-		_reset_momentum()
 
 
 func _reset_momentum() -> void:

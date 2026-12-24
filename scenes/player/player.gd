@@ -96,13 +96,6 @@ const RECOVERY_DELAY: float = 0.25
 ## Height (m) by which strokes (by default, see Stroke.net_clearance) and serves pass the net cord
 const STROKE_NET_CLEARANCE: float = 0.15
 const SERVE_NET_CLEARANCE: float = 0.03
-## Moving backward faster than BACKWARD_RUN_SPEED (m/s), within about 60 degrees of straight
-## back (BACKWARD_RUN_ALIGNMENT: share of the speed pointing backward), the player turns and runs;
-## slower than BACKPEDAL_SPEED it faces the net again and backpedals. A step or two back to meet
-## a groundstroke is backpedaled.
-const BACKWARD_RUN_SPEED: float = 3.5
-const BACKPEDAL_SPEED: float = 2.8
-const BACKWARD_RUN_ALIGNMENT: float = 0.5
 ## Phases in which another controller takes over only once the point is over
 const CONTROLLER_CHANGE_DEFERRED_PHASES: Array[MatchLifecycleBus.Phase] = [
 	MatchLifecycleBus.Phase.SERVING, MatchLifecycleBus.Phase.RALLY
@@ -140,6 +133,8 @@ const CONTROLLER_CHANGE_DEFERRED_PHASES: Array[MatchLifecycleBus.Phase] = [
 
 ## Deceleration rate in m/s² without movement input.
 @export var friction: float = 12.0
+## Deceleration rate in m/s² once the point is over: the player runs out its last steps.
+@export var run_out_friction: float = 5.0
 ## Base acceleration in m/s² (pros sprint 5 m in ~1.0 s); the player's stats scale it.
 @export var acceleration: float = 11.0
 
@@ -183,7 +178,7 @@ var _feedback_tween: Tween
 var _last_consumed_decision: Stroke = null
 var _stamina: float = 1.0
 ## Whether the player has turned to run backward
-var _running_backward: bool = false
+var _leg_turn := LegTurn.new()
 
 var _is_replay_mode: bool = false
 ## Whether the player plays out a stroke after the point ended (see end_point)
@@ -294,7 +289,7 @@ func request_serve() -> void:
 ## Stop all player actions and clean up state
 func stop() -> void:
 	_playing_out = false
-	_halt()
+	cancel_movement()
 	cancel_stroke()
 	model.hold_ball(false)
 	set_active_ball(null)
@@ -324,8 +319,8 @@ func is_playing_out() -> bool:
 ## Puts the player at a court position facing the net, without any leftover movement.
 func place_at(target_position: Vector3) -> void:
 	_halt()
-	_running_backward = false
-	model.set_body_yaw(0.0)
+	_leg_turn.running_backward = false
+	model.face_net()
 	global_position = target_position
 	rotation.y = PI if target_position.z < 0.0 else 0.0
 
@@ -338,21 +333,26 @@ func _halt() -> void:
 
 ## Apply movement in given direction
 func apply_movement(direction: Vector3, delta: float) -> void:
+	_leg_turn.update(global_basis.inverse() * velocity, _state_machine.is_stroke_in_progress())
 	velocity = _movement.tick(
 		delta,
 		direction,
-		_body_facing(),
+		_running_facing(),
 		stats,
 		get_stamina_ratio(),
 		move_speed,
 		acceleration,
-		friction
+		run_out_friction if controller.is_strolling() else friction
 	)
 	move_and_slide()
 
-	var body_yaw_target: float = _body_yaw_target()
-	model.turn_body_toward(body_yaw_target, delta)
-	model.animator.set_locomotion(_locomotion_velocity(velocity, body_yaw_target), delta)
+	model.velocity = velocity
+	model.watched_point = _watched_point()
+	var leg_yaw: float = _leg_turn.compute_yaw(
+		global_basis.inverse() * velocity, _movement_purpose(), model
+	)
+	model.turn_body_toward(leg_yaw, delta)
+	model.animator.set_locomotion(_locomotion_velocity(velocity, model.body_yaw), delta)
 	model.shed_sweat(Vector2(velocity.x, velocity.z).length(), get_stamina_ratio(), delta)
 	if not _state_machine.is_stroke_in_progress():
 		if direction.length() > 0:
@@ -363,29 +363,23 @@ func apply_movement(direction: Vector3, delta: float) -> void:
 	_update_stamina(direction, delta)
 
 
-## Yaw (rad) the body turns to, relative to the player's facing: toward the running direction
-## when running backward, otherwise (and always during a stroke) toward the net.
-func _body_yaw_target() -> float:
-	var local_velocity: Vector3 = global_basis.inverse() * velocity
-	var horizontal := Vector2(local_velocity.x, local_velocity.z)
-	var speed: float = horizontal.length()
-	if _state_machine.is_stroke_in_progress():
-		_running_backward = false
-	elif _running_backward:
-		_running_backward = speed > BACKPEDAL_SPEED and local_velocity.z > 0.0
-	else:
-		_running_backward = (
-			speed > BACKWARD_RUN_SPEED and local_velocity.z > BACKWARD_RUN_ALIGNMENT * speed
-		)
-	if not _running_backward:
-		return 0.0
-	# The body faces -z at yaw 0.
-	return atan2(-local_velocity.x, -local_velocity.z)
+func _movement_purpose() -> LegTurn.Purpose:
+	if controller.is_strolling():
+		return LegTurn.Purpose.STROLL
+	if queued_stroke != null or _incoming_time > 0.0 or _leg_turn.running_backward:
+		return LegTurn.Purpose.CHASE
+	return LegTurn.Purpose.RECOVER
 
 
-## Velocity (m/s, x = right, y = forward) relative to where the body turns to (`body_yaw`), for
-## the locomotion animation: a body turning to run already runs, rather than sweeping through the
-## sideways steps while it turns.
+## What the player looks at: the ball in play.
+func _watched_point() -> Variant:
+	if not is_instance_valid(ball) or controller.is_strolling():
+		return null
+	return ball.global_position
+
+
+## Velocity (m/s, x = right, y = forward) relative to where the legs are turned to (`body_yaw`), for
+## the locomotion animation.
 func _locomotion_velocity(world_velocity: Vector3, body_yaw: float) -> Vector2:
 	var body_basis: Basis = global_basis * Basis(Vector3.UP, body_yaw)
 	var local_velocity: Vector3 = body_basis.inverse() * world_velocity
@@ -397,16 +391,16 @@ func _locomotion_velocity(world_velocity: Vector3, body_yaw: float) -> Vector2:
 func compute_move_dir(speed_factor: float = 1.0) -> Vector3:
 	_movement.check_and_consume_reached(position, DISTANCE_THRESHOLD)
 	return _movement.compute_direction(
-		position, _body_facing(), stats, get_stamina_ratio(), move_speed, speed_factor
+		position, _running_facing(), stats, get_stamina_ratio(), move_speed, speed_factor
 	)
 
 
-## Horizontal direction the body faces (turned e.g. to run backward); the player runs fastest
-## that way.
-func _body_facing() -> Vector3:
-	var facing: Vector3 = -(global_basis * Basis(Vector3.UP, model.body_yaw)).z
-	facing.y = 0.0
-	return facing.normalized()
+## Horizontal direction the player runs fastest in: toward the net, or once it has turned to run
+## backward, that way.
+func _running_facing() -> Vector3:
+	if _leg_turn.running_backward:
+		return Vector3(velocity.x, 0.0, velocity.z).normalized()
+	return _facing()
 
 
 ## Horizontal direction the player faces (toward the net).
@@ -506,8 +500,6 @@ func _update_stroke_timing() -> void:
 
 
 func _on_swing_released() -> void:
-	# The swing has to face the net to meet the ball at the swing's contact point.
-	model.set_body_yaw(0.0)
 	_reach = Vector3.ZERO
 	_running_sound = _pick_running_sound()
 	_start_running_sound_when_due()
@@ -794,8 +786,6 @@ func serve(stroke: Stroke) -> void:
 	queued_stroke = stroke
 	_lifecycle_bus.start_serving()
 	_swing_timer.prepare_serve(model.get_stroke_blend(stroke))
-	# The serve has to face the net to meet the ball at its contact point.
-	model.set_body_yaw(0.0)
 	_set_state(PlayerStateMachine.State.STROKING)
 
 
@@ -951,8 +941,11 @@ func get_replay_animation_snapshot() -> Dictionary:
 
 func _on_lifecycle_phase_changed(current_phase: MatchLifecycleBus.Phase) -> void:
 	controller.on_lifecycle_phase_changed(current_phase)
-	if _controller_change_pending and current_phase == MatchLifecycleBus.Phase.POINT_ENDED:
+	if current_phase != MatchLifecycleBus.Phase.POINT_ENDED:
+		return
+	if _controller_change_pending:
 		_change_controller()
+	controller.stroll_home()
 
 
 ## Shows a short rating of the last shot (e.g. "PERFECT!") rising above the player.

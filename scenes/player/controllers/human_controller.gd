@@ -15,6 +15,8 @@
 ## that only touch widens; they get harder from deep in the court and off a fast ball.
 ## Reflex: a player who meets the ball without pressing a stroke button still plays it, a weak
 ## block the aimed way. Pressing a stroke button before the swing turns it into a proper shot.
+## On its own: without a direction the player covers the court after its shot until the opponent
+## hits, and walks back after a point (see Controller). Any direction takes over at once.
 ## A shot that misses names what went wrong (e.g. "WIDE" and "CHANGED DIRECTION").
 ## Pace: every shot has a rally speed (ATP averages: forehand ~115 km/h, backhand ~105 km/h)
 ## and an attack pace on top (winners up to ~165 km/h) that only comes through in full when
@@ -302,7 +304,7 @@ func on_lifecycle_phase_changed(current_phase: MatchLifecycleBus.Phase) -> void:
 func get_move_direction() -> Vector3:
 	match _mode:
 		Mode.FREE, Mode.REFLEX:
-			return _to_world(_get_direction())
+			return _guided_direction(_to_world(_get_direction()), _is_ball_incoming())
 		Mode.SHOT:
 			if _moves_freely():
 				return _to_world(_get_direction())
@@ -980,6 +982,7 @@ func _serve_aim_target() -> Vector3:
 
 func _on_player_ball_hit() -> void:
 	_show_shot_rating()
+	_cover_court.call_deferred(player.queued_stroke.stroke_target)
 	_clear_ideal_position()
 	if _mode == Mode.SHOT or _mode == Mode.REFLEX:
 		_enter_free_mode()

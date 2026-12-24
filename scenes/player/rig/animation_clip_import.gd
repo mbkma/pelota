@@ -11,3 +11,8 @@ extends Resource
 ## Markers (s) the game times the clip by: `hit` (racket meets the ball), `toss` (serve toss
 ## released), `swing` (racket at its farthest back, the forward swing starts)
 @export var markers: Dictionary[StringName, float] = {}
+## A gait cycle (0: the clip is none): seconds a cycle takes in the captured motion and the speed
+## (m/s) the player moves at in it. The clip itself is one cycle from touchdown to touchdown of the
+## left foot, as long as every other gait's.
+@export_range(0.0, 2.0, 0.001, "suffix:s") var cycle_time: float = 0.0
+@export_range(0.0, 8.0, 0.01, "suffix:m/s") var travel_speed: float = 0.0

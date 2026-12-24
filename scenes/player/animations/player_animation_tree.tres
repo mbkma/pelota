@@ -192,16 +192,16 @@ animation = &"walk"
 animation = &"run"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_v5hjg"]
-animation = &"strafe_walk_left"
+animation = &"shuffle_left"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_umkf2"]
-animation = &"strafe_left"
+animation = &"crossover_left"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_1mnt1"]
-animation = &"strafe_walk_right"
+animation = &"shuffle_right"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_2occb"]
-animation = &"strafe_right"
+animation = &"crossover_right"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_we5au"]
 animation = &"walk_backward"
@@ -214,28 +214,28 @@ min_space = Vector2(-4.5, -4.5)
 max_space = Vector2(4.5, 4.5)
 sync_mode = 1
 blend_point_0/node = SubResource("AnimationNodeAnimation_sqj06")
-blend_point_0/pos = Vector2(0, 1.49)
+blend_point_0/pos = Vector2(0, 1.24)
 blend_point_0/name = &"walk"
 blend_point_1/node = SubResource("AnimationNodeAnimation_qkwjg")
 blend_point_1/pos = Vector2(0, 3.9)
 blend_point_1/name = &"run"
 blend_point_2/node = SubResource("AnimationNodeAnimation_v5hjg")
-blend_point_2/pos = Vector2(-1.54, 0)
-blend_point_2/name = &"strafe_walk_left"
+blend_point_2/pos = Vector2(-2.3, 0)
+blend_point_2/name = &"shuffle_left"
 blend_point_3/node = SubResource("AnimationNodeAnimation_umkf2")
-blend_point_3/pos = Vector2(-4.03, 0)
-blend_point_3/name = &"strafe_left"
+blend_point_3/pos = Vector2(-3.2, 0)
+blend_point_3/name = &"crossover_left"
 blend_point_4/node = SubResource("AnimationNodeAnimation_1mnt1")
-blend_point_4/pos = Vector2(1.54, 0)
-blend_point_4/name = &"strafe_walk_right"
+blend_point_4/pos = Vector2(2.3, 0)
+blend_point_4/name = &"shuffle_right"
 blend_point_5/node = SubResource("AnimationNodeAnimation_2occb")
-blend_point_5/pos = Vector2(4.03, 0)
-blend_point_5/name = &"strafe_right"
+blend_point_5/pos = Vector2(3.2, 0)
+blend_point_5/name = &"crossover_right"
 blend_point_6/node = SubResource("AnimationNodeAnimation_we5au")
-blend_point_6/pos = Vector2(0, -1.49)
+blend_point_6/pos = Vector2(0, -1.24)
 blend_point_6/name = &"walk_backward"
 blend_point_7/node = SubResource("AnimationNodeAnimation_0bmij")
-blend_point_7/pos = Vector2(0, -3.9)
+blend_point_7/pos = Vector2(0, -2.4)
 blend_point_7/name = &"run_backward"
 
 [sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_atuv1"]
@@ -273,16 +273,16 @@ animation = &"walk"
 animation = &"run"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_swlft"]
-animation = &"strafe_walk_left"
+animation = &"shuffle_left"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_civy7"]
-animation = &"strafe_left"
+animation = &"crossover_left"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_swrgt"]
-animation = &"strafe_walk_right"
+animation = &"shuffle_right"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_k3ymg"]
-animation = &"strafe_right"
+animation = &"crossover_right"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_wback"]
 animation = &"walk_backward"
@@ -295,28 +295,28 @@ min_space = Vector2(-4.5, -4.5)
 max_space = Vector2(4.5, 4.5)
 sync_mode = 1
 blend_point_0/node = SubResource("AnimationNodeAnimation_gwalk")
-blend_point_0/pos = Vector2(0, 1.49)
+blend_point_0/pos = Vector2(0, 1.24)
 blend_point_0/name = &"walk"
 blend_point_1/node = SubResource("AnimationNodeAnimation_g00t3")
 blend_point_1/pos = Vector2(0, 3.9)
 blend_point_1/name = &"run"
 blend_point_2/node = SubResource("AnimationNodeAnimation_swlft")
-blend_point_2/pos = Vector2(-1.54, 0)
-blend_point_2/name = &"strafe_walk_left"
+blend_point_2/pos = Vector2(-2.3, 0)
+blend_point_2/name = &"shuffle_left"
 blend_point_3/node = SubResource("AnimationNodeAnimation_civy7")
-blend_point_3/pos = Vector2(-4.03, 0)
-blend_point_3/name = &"strafe_left"
+blend_point_3/pos = Vector2(-3.2, 0)
+blend_point_3/name = &"crossover_left"
 blend_point_4/node = SubResource("AnimationNodeAnimation_swrgt")
-blend_point_4/pos = Vector2(1.54, 0)
-blend_point_4/name = &"strafe_walk_right"
+blend_point_4/pos = Vector2(2.3, 0)
+blend_point_4/name = &"shuffle_right"
 blend_point_5/node = SubResource("AnimationNodeAnimation_k3ymg")
-blend_point_5/pos = Vector2(4.03, 0)
-blend_point_5/name = &"strafe_right"
+blend_point_5/pos = Vector2(3.2, 0)
+blend_point_5/name = &"crossover_right"
 blend_point_6/node = SubResource("AnimationNodeAnimation_wback")
-blend_point_6/pos = Vector2(0, -1.49)
+blend_point_6/pos = Vector2(0, -1.24)
 blend_point_6/name = &"walk_backward"
 blend_point_7/node = SubResource("AnimationNodeAnimation_rback")
-blend_point_7/pos = Vector2(0, -3.9)
+blend_point_7/pos = Vector2(0, -2.4)
 blend_point_7/name = &"run_backward"
 
 [sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_moving"]
@@ -566,6 +566,13 @@ animation = &"backhand_drop"
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_backhand_drop_down"]
 animation = &"backhand_drop_down"
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ready_arms"]
+animation = &"ready"
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_ready_arms"]
+filter_enabled = true
+filters = ["%GeneralSkeleton:LeftHand", "%GeneralSkeleton:LeftIndexDistal", "%GeneralSkeleton:LeftIndexIntermediate", "%GeneralSkeleton:LeftLittleDistal", "%GeneralSkeleton:LeftLittleIntermediate", "%GeneralSkeleton:LeftLittleProximal", "%GeneralSkeleton:LeftLowerArm", "%GeneralSkeleton:LeftLowerArmTwist", "%GeneralSkeleton:LeftMiddleDistal", "%GeneralSkeleton:LeftMiddleIntermediate", "%GeneralSkeleton:LeftMiddleProximal", "%GeneralSkeleton:LeftRingDistal", "%GeneralSkeleton:LeftRingIntermediate", "%GeneralSkeleton:LeftRingProximal", "%GeneralSkeleton:LeftShoulder", "%GeneralSkeleton:LeftShoulderHelper", "%GeneralSkeleton:LeftThumbDistal", "%GeneralSkeleton:LeftThumbMetacarpal", "%GeneralSkeleton:LeftThumbProximal", "%GeneralSkeleton:LeftUpperArm", "%GeneralSkeleton:LeftUpperArmTwist", "%GeneralSkeleton:RacketGrip", "%GeneralSkeleton:RightHand", "%GeneralSkeleton:RightIndexDistal", "%GeneralSkeleton:RightIndexIntermediate", "%GeneralSkeleton:RightLittleDistal", "%GeneralSkeleton:RightLittleIntermediate", "%GeneralSkeleton:RightLittleProximal", "%GeneralSkeleton:RightLowerArm", "%GeneralSkeleton:RightLowerArmTwist", "%GeneralSkeleton:RightMiddleDistal", "%GeneralSkeleton:RightMiddleIntermediate", "%GeneralSkeleton:RightMiddleProximal", "%GeneralSkeleton:RightRingDistal", "%GeneralSkeleton:RightRingIntermediate", "%GeneralSkeleton:RightRingProximal", "%GeneralSkeleton:RightShoulder", "%GeneralSkeleton:RightShoulderHelper", "%GeneralSkeleton:RightThumbDistal", "%GeneralSkeleton:RightThumbMetacarpal", "%GeneralSkeleton:RightThumbProximal", "%GeneralSkeleton:RightUpperArm", "%GeneralSkeleton:RightUpperArmTwist"]
+
 [resource]
 nodes/output/position = Vector2(900, 0)
 nodes/Locomotion/node = SubResource("AnimationNodeBlendTree_locomotion")
@@ -662,6 +669,10 @@ nodes/GestureSeek/node = SubResource("AnimationNodeTimeSeek_g00t3")
 nodes/GestureSeek/position = Vector2(-150, 150)
 nodes/GestureClock/node = SubResource("AnimationNodeTimeScale_k3ymg")
 nodes/GestureClock/position = Vector2(50, 150)
+nodes/ReadyArmsPose/node = SubResource("AnimationNodeAnimation_ready_arms")
+nodes/ReadyArmsPose/position = Vector2(-100, -20)
+nodes/ReadyArms/node = SubResource("AnimationNodeBlend2_ready_arms")
+nodes/ReadyArms/position = Vector2(180, -200)
 nodes/Gesture/node = SubResource("AnimationNodeBlend2_vliv1")
 nodes/Gesture/position = Vector2(250, 0)
 nodes/Low_forehand_volley/node = SubResource("AnimationNodeAnimation_low_forehand_volley")
@@ -704,4 +715,4 @@ nodes/High_backhand_drop/node = SubResource("AnimationNodeAnimation_high_backhan
 nodes/High_backhand_drop/position = Vector2(-900, 4360)
 nodes/High_backhand_drop_down/node = SubResource("AnimationNodeAnimation_high_backhand_drop_down")
 nodes/High_backhand_drop_down/position = Vector2(-900, 4430)
-node_connections = [&"output", 0, &"RunningLegs", &"LowSelect", 0, &"Low_forehand", &"LowSelect", 1, &"Low_forehand_down", &"LowSelect", 2, &"Low_forehand_up", &"LowSelect", 3, &"Low_forehand_open", &"LowSelect", 4, &"Low_backhand", &"LowSelect", 5, &"Low_backhand_down", &"LowSelect", 6, &"Low_backhand_up", &"LowSelect", 7, &"Low_backhand_slice", &"LowSelect", 8, &"Low_serve", &"LowSelect", 9, &"Low_forehand_return", &"LowSelect", 10, &"Low_forehand_return_down", &"LowSelect", 11, &"Low_forehand_return_up", &"LowSelect", 12, &"Low_backhand_return", &"LowSelect", 13, &"Low_backhand_return_down", &"LowSelect", 14, &"Low_backhand_return_up", &"LowSelect", 15, &"Low_backhand_slice_down", &"LowSelect", 16, &"Low_forehand_volley", &"LowSelect", 17, &"Low_forehand_volley_down", &"LowSelect", 18, &"Low_forehand_volley_up", &"LowSelect", 19, &"Low_backhand_volley", &"LowSelect", 20, &"Low_backhand_volley_down", &"LowSelect", 21, &"Low_backhand_volley_up", &"LowSelect", 22, &"Low_forehand_drop", &"LowSelect", 23, &"Low_forehand_drop_down", &"LowSelect", 24, &"Low_backhand_drop", &"LowSelect", 25, &"Low_backhand_drop_down", &"LowSeek", 0, &"LowSelect", &"HighSelect", 0, &"High_forehand", &"HighSelect", 1, &"High_forehand_down", &"HighSelect", 2, &"High_forehand_up", &"HighSelect", 3, &"High_forehand_open", &"HighSelect", 4, &"High_backhand", &"HighSelect", 5, &"High_backhand_down", &"HighSelect", 6, &"High_backhand_up", &"HighSelect", 7, &"High_backhand_slice", &"HighSelect", 8, &"High_serve", &"HighSelect", 9, &"High_forehand_return", &"HighSelect", 10, &"High_forehand_return_down", &"HighSelect", 11, &"High_forehand_return_up", &"HighSelect", 12, &"High_backhand_return", &"HighSelect", 13, &"High_backhand_return_down", &"HighSelect", 14, &"High_backhand_return_up", &"HighSelect", 15, &"High_backhand_slice_down", &"HighSelect", 16, &"High_forehand_volley", &"HighSelect", 17, &"High_forehand_volley_down", &"HighSelect", 18, &"High_forehand_volley_up", &"HighSelect", 19, &"High_backhand_volley", &"HighSelect", 20, &"High_backhand_volley_down", &"HighSelect", 21, &"High_backhand_volley_up", &"HighSelect", 22, &"High_forehand_drop", &"HighSelect", 23, &"High_forehand_drop_down", &"HighSelect", 24, &"High_backhand_drop", &"HighSelect", 25, &"High_backhand_drop_down", &"HighSeek", 0, &"HighSelect", &"HeightBlend", 0, &"LowSeek", &"HeightBlend", 1, &"HighSeek", &"StrokeClock", 0, &"HeightBlend", &"Stroke", 0, &"Gesture", &"Stroke", 1, &"StrokeClock", &"RunningLegs", 0, &"Stroke", &"RunningLegs", 1, &"LegLocomotion", &"GestureSelect", 0, &"Gesture_split_step", &"GestureSelect", 1, &"Gesture_serve_bounce", &"GestureSeek", 0, &"GestureSelect", &"GestureClock", 0, &"GestureSeek", &"Gesture", 0, &"Locomotion", &"Gesture", 1, &"GestureClock"]
+node_connections = [&"output", 0, &"RunningLegs", &"LowSelect", 0, &"Low_forehand", &"LowSelect", 1, &"Low_forehand_down", &"LowSelect", 2, &"Low_forehand_up", &"LowSelect", 3, &"Low_forehand_open", &"LowSelect", 4, &"Low_backhand", &"LowSelect", 5, &"Low_backhand_down", &"LowSelect", 6, &"Low_backhand_up", &"LowSelect", 7, &"Low_backhand_slice", &"LowSelect", 8, &"Low_serve", &"LowSelect", 9, &"Low_forehand_return", &"LowSelect", 10, &"Low_forehand_return_down", &"LowSelect", 11, &"Low_forehand_return_up", &"LowSelect", 12, &"Low_backhand_return", &"LowSelect", 13, &"Low_backhand_return_down", &"LowSelect", 14, &"Low_backhand_return_up", &"LowSelect", 15, &"Low_backhand_slice_down", &"LowSelect", 16, &"Low_forehand_volley", &"LowSelect", 17, &"Low_forehand_volley_down", &"LowSelect", 18, &"Low_forehand_volley_up", &"LowSelect", 19, &"Low_backhand_volley", &"LowSelect", 20, &"Low_backhand_volley_down", &"LowSelect", 21, &"Low_backhand_volley_up", &"LowSelect", 22, &"Low_forehand_drop", &"LowSelect", 23, &"Low_forehand_drop_down", &"LowSelect", 24, &"Low_backhand_drop", &"LowSelect", 25, &"Low_backhand_drop_down", &"LowSeek", 0, &"LowSelect", &"HighSelect", 0, &"High_forehand", &"HighSelect", 1, &"High_forehand_down", &"HighSelect", 2, &"High_forehand_up", &"HighSelect", 3, &"High_forehand_open", &"HighSelect", 4, &"High_backhand", &"HighSelect", 5, &"High_backhand_down", &"HighSelect", 6, &"High_backhand_up", &"HighSelect", 7, &"High_backhand_slice", &"HighSelect", 8, &"High_serve", &"HighSelect", 9, &"High_forehand_return", &"HighSelect", 10, &"High_forehand_return_down", &"HighSelect", 11, &"High_forehand_return_up", &"HighSelect", 12, &"High_backhand_return", &"HighSelect", 13, &"High_backhand_return_down", &"HighSelect", 14, &"High_backhand_return_up", &"HighSelect", 15, &"High_backhand_slice_down", &"HighSelect", 16, &"High_forehand_volley", &"HighSelect", 17, &"High_forehand_volley_down", &"HighSelect", 18, &"High_forehand_volley_up", &"HighSelect", 19, &"High_backhand_volley", &"HighSelect", 20, &"High_backhand_volley_down", &"HighSelect", 21, &"High_backhand_volley_up", &"HighSelect", 22, &"High_forehand_drop", &"HighSelect", 23, &"High_forehand_drop_down", &"HighSelect", 24, &"High_backhand_drop", &"HighSelect", 25, &"High_backhand_drop_down", &"HighSeek", 0, &"HighSelect", &"HeightBlend", 0, &"LowSeek", &"HeightBlend", 1, &"HighSeek", &"StrokeClock", 0, &"HeightBlend", &"Stroke", 0, &"Gesture", &"Stroke", 1, &"StrokeClock", &"RunningLegs", 0, &"Stroke", &"RunningLegs", 1, &"LegLocomotion", &"GestureSelect", 0, &"Gesture_split_step", &"GestureSelect", 1, &"Gesture_serve_bounce", &"GestureSeek", 0, &"GestureSelect", &"GestureClock", 0, &"GestureSeek", &"ReadyArms", 0, &"Locomotion", &"ReadyArms", 1, &"ReadyArmsPose", &"Gesture", 0, &"ReadyArms", &"Gesture", 1, &"GestureClock"]

@@ -19,9 +19,11 @@ const SPLIT_STEP_LAND_MARKER: StringName = &"land"
 @export_range(0.0, 6.0, 0.1, "suffix:m/s") var leave_speed: float = 1.0
 @export_group("Ball bounce")
 ## How often the server bounces the ball in a row
-@export_range(1, 10) var bounces: int = 3
+@export_range(1, 10) var bounces: int = 4
 ## Seconds the server stands still before it bounces the ball, and holds it before it does so again
 @export_range(0.0, 5.0, 0.05, "suffix:s") var bounce_delay: float = 0.25
+## Seconds it takes to get into the stance it bounces the ball in
+@export_range(0.05, 1.0, 0.05, "suffix:s") var bounce_fade_in: float = 0.45
 @export_range(0.0, 5.0, 0.05, "suffix:s") var bounce_pause: float = 1.6
 ## Moving slower than this counts as standing still.
 @export_range(0.0, 1.0, 0.05, "suffix:m/s") var bounce_max_speed: float = 0.3
@@ -71,10 +73,10 @@ func _update_bounce(delta: float) -> void:
 	if _speed() > bounce_max_speed:
 		_animator.finish_gesture()
 		_bounce_wait = maxf(_bounce_wait, bounce_delay)
-	elif _animator.get_gesture().is_empty():
+	elif _animator.get_gesture().is_empty() or _animator.is_holding_gesture():
 		_bounce_wait -= delta
 		if _bounce_wait <= 0.0:
-			_animator.play_gesture(Model.BOUNCE_ANIMATION, bounces)
+			_animator.play_gesture(Model.BOUNCE_ANIMATION, bounces, bounce_fade_in, true)
 			_bounce_wait = bounce_pause
 
 

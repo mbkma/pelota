@@ -1,5 +1,6 @@
-## Post-import script of the player animation sets (see pelota-files/tools/blender/export_player_assets.py): a
-## rig retargeted to the Pelota skeleton profile (see game_rig_bone_map.tres) with its animations.
+## Post-import script of the player animation sets (see export_player_assets.py in
+## pelota-files/tools/blender): a rig retargeted to the Pelota skeleton profile (see
+## game_rig_bone_map.tres) with its animations.
 ## Saves the animations listed in the set's AnimationSetImport (SPECS_DIR/<file name>_import.tres)
 ## with their names, loop modes and markers. The import keeps only the tracks of the profile's
 ## bones, so the saved animations play on every body.
@@ -9,6 +10,9 @@ extends EditorScenePostImport
 const SPECS_DIR: String = "res://scenes/player/animations/"
 ## Mesh the exporter adds so the rig imports as a skeleton
 const SKIN_PROXY: StringName = &"SkinProxy"
+## Metadata of the saved gait cycles (see AnimationClipImport)
+const CYCLE_TIME_META: StringName = &"cycle_time"
+const TRAVEL_SPEED_META: StringName = &"travel_speed"
 
 
 func _post_import(scene: Node) -> Object:
@@ -29,6 +33,9 @@ func _post_import(scene: Node) -> Object:
 			var time: float = clip.markers[marker]
 			assert(time <= animation.length, "%s: %s after the end" % [clip.name, marker])
 			animation.add_marker(marker, time)
+		if clip.cycle_time > 0.0:
+			animation.set_meta(CYCLE_TIME_META, clip.cycle_time)
+			animation.set_meta(TRAVEL_SPEED_META, clip.travel_speed)
 		_check_tracks(animation, skeleton)
 		var path: String = spec.output_dir.path_join(String(clip.name) + ".tres")
 		var error: Error = ResourceSaver.save(animation, path)

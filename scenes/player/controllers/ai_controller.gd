@@ -74,6 +74,10 @@ const VOLLEY_MAX_HEIGHT: float = 2.3
 ## Share of the top speed the AI recovers at: it jogs back into position rather than sprinting,
 ## so like a tracked pro it is often still on its way when the opponent hits.
 const RECOVERY_SPEED_FACTOR: float = 0.7
+## Speeds (shares of the top speed) the AI runs to the ball at, the slowest first that gets it there
+## APPROACH_SET_TIME seconds before contact.
+const APPROACH_SPEED_FACTORS: Array[float] = [0.45, 0.55, 0.65, 0.75, 0.85]
+const APPROACH_SET_TIME: float = 0.6
 
 var _strategy: PointStrategy
 ## Stroke handed to the player (queued by the controller, executed by the player)
@@ -85,6 +89,8 @@ var _plays_at_net: bool = false
 var _committed: bool = false
 ## Whether the AI is recovering into position after its shot (see RECOVERY_SPEED_FACTOR).
 var _recovering: bool = false
+## Share of the top speed the AI runs to the ball at (see _pace_approach)
+var _approach_speed: float = 1.0
 ## Seconds the ball has been coming toward the player (see REACTION_TIME).
 var _incoming_time: float = 0.0
 
@@ -119,7 +125,7 @@ func update(delta: float) -> void:
 
 
 func get_move_direction() -> Vector3:
-	return player.compute_move_dir(RECOVERY_SPEED_FACTOR if _recovering else 1.0)
+	return _own_move_direction(RECOVERY_SPEED_FACTOR if _recovering else _approach_speed)
 
 
 func get_stroke() -> Stroke:
@@ -157,6 +163,7 @@ func _reset_to_anticipation() -> void:
 	_current_phase = Phase.ANTICIPATION
 	_pending_stroke = null
 	_incoming_time = 0.0
+	_approach_speed = 1.0
 
 
 ## Whether the ball flies toward the player fast enough to prepare a stroke.
@@ -190,7 +197,19 @@ func _lock_in() -> void:
 	player.label_3d.modulate = _intent_color(_pending_stroke.stroke_intent)
 	_log_stroke("Stroke at t=%.3f" % step.time, _pending_stroke)
 	move_to_contact(step, _pending_stroke)
+	_pace_approach(step)
 	_current_phase = Phase.WAITING_FOR_HIT
+
+
+## Runs to the ball only as fast as it takes to be set in time: rather than sprinting there and
+## waiting, the player arrives with the ball.
+func _pace_approach(step: TrajectoryStep) -> void:
+	var target: Vector3 = position_for_contact(step, _pending_stroke)
+	_approach_speed = 1.0
+	for speed_factor in APPROACH_SPEED_FACTORS:
+		if player.time_to_reach(target, speed_factor) <= step.time - APPROACH_SET_TIME:
+			_approach_speed = speed_factor
+			return
 
 
 ## Aims the pending stroke once, COMMIT_TIME before contact, from where the opponent stands then.
@@ -323,33 +342,6 @@ func _recovery_depth(hit_stroke: Stroke, landing: TrajectoryStep) -> float:
 	):
 		return depth - ATTACK_STEP_IN
 	return depth
-
-
-## Position at `depth` meters from the net on the bisector of the angle the opponent can play
-## into from `opponent_hit_position` (toward both ends of the service line).
-func _calculate_angle_bisector_position(opponent_hit_position: Vector3, depth: float) -> Vector3:
-	var opponent_xz := Vector3(opponent_hit_position.x, 0, opponent_hit_position.z)
-	var opponent_side: float = signf(opponent_xz.z)
-	var service_line_z: float = -opponent_side * GameConstants.SERVICE_LINE
-	var service_line_left := Vector3(-GameConstants.COURT_WIDTH_HALF, 0, service_line_z)
-	var service_line_right := Vector3(GameConstants.COURT_WIDTH_HALF, 0, service_line_z)
-	var bisector_direction: Vector3 = (
-		(
-			(service_line_left - opponent_xz).normalized()
-			+ (service_line_right - opponent_xz).normalized()
-		)
-		. normalized()
-	)
-
-	# Shown by the debug drawer
-	player.opponent_hit_position = opponent_xz
-	player.bisector_service_line_left = service_line_left
-	player.bisector_service_line_right = service_line_right
-	player.bisector_direction = bisector_direction
-
-	var position_z: float = depth * -opponent_side
-	var t: float = (position_z - opponent_xz.z) / bisector_direction.z
-	return Vector3(opponent_xz.x + t * bisector_direction.x, 0.0, position_z)
 
 
 func _intent_color(intent: int) -> Color:

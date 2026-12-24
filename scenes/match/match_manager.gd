@@ -563,6 +563,8 @@ func _on_ball_on_net_cord() -> void:
 
 func _on_player_serve_requested(serving_player: Player) -> void:
 	if serving_player == get_server():
+		# The last point is over for the receiver as well.
+		serving_player.opponent.get_lifecycle_bus().set_phase(MatchLifecycleBus.Phase.IDLE)
 		# The serve clock only runs before a first serve.
 		if not is_second_serve():
 			stadium.start_serve_clocks()
@@ -572,6 +574,7 @@ func _on_player_serve_requested(serving_player: Player) -> void:
 func _on_player_serve_completed(serving_player: Player) -> void:
 	if serving_player != get_server():
 		return
+	serving_player.opponent.get_lifecycle_bus().set_phase(MatchLifecycleBus.Phase.RALLY)
 	cameras.settle_after_serve()
 	if ball:
 		stadium.show_serve_speed(ball)

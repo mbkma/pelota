@@ -21,13 +21,15 @@ const SWEAT_DROP_STAMINA: float = 0.35
 const SWEAT_DROP_SPEED: float = 5.0
 const SWEAT_DROP_BURSTS: float = 0.6
 const SWEAT_DROP_BURST_TIME: float = 0.3
-## How fast (rad/s) the body turns
-const BODY_TURN_SPEED: float = 10.0
+## How fast (rad/s) the body turns at most, and the seconds it takes to ease into and out of a turn
+const BODY_TURN_SPEED: float = 8.0
+const BODY_TURN_TIME: float = 0.18
 ## Eyebrows are this much darker than the hair, so light ones still show
 const EYEBROW_DARKENING: float = 0.15
 const EYELASH_COLOR := Color(0.05, 0.035, 0.03)
 ## Bone the racket is held by (see the body's RacketAttachment)
 const RACKET_GRIP_BONE: StringName = &"RacketGrip"
+const CHEST_BONE: StringName = &"UpperChest"
 ## Hand that holds and tosses the ball for a serve (see the body's TossAttachment)
 const TOSS_HAND_BONE: StringName = &"LeftHand"
 ## Gesture that bounces the held ball, and its markers where the ball leaves the hand and is back
@@ -68,6 +70,9 @@ const BOUNCE_STEADY_SHARE: float = 0.55
 @export var stroke_clips: Array[StrokeClip] = []
 ## Ball held in the tossing hand before the serve: moved onto the body's TossAttachment
 @export var held_ball: Node3D
+## Skeleton modifiers moving the body on top of the animation (see TorsoModifier and
+## FootworkModifier): moved onto the body's skeleton
+@export var modifiers: Array[SkeletonModifier3D] = []
 ## How far (m) the serve toss falls from its highest point before the racket meets it
 @export_range(0.0, 1.0, 0.01, "suffix:m") var toss_drop: float = 0.6
 
@@ -78,8 +83,15 @@ var appearance: PlayerAppearance
 ## How much the player sweats, in [0, 1]
 var sweat: float = 0.0
 
+## Velocity (m/s) the player moves with
+var velocity: Vector3 = Vector3.ZERO
+## Point the player looks at (usually the ball), null when it looks ahead
+var watched_point: Variant = null
+
 ## Yaw (rad) of the body relative to the player's facing, in [-PI, PI]
 var body_yaw: float = 0.0
+## How fast (rad/s) the body turns now
+var _turn_velocity: float = 0.0
 ## Where the racket's sweet spot meets the ball in each stroke clip, in model space with the body
 ## facing the player's facing (see get_contact_point)
 var _contact_points: Dictionary[StrokeClip, Vector3] = {}
@@ -144,18 +156,41 @@ func load_body(body: PackedScene) -> void:
 	_find_contact_points()
 
 
-## Moves the racket, the sweat drops and the held ball onto the attachments of `body`.
+## Moves the racket, the sweat drops and the held ball onto the attachments of `body`, and the
+## modifiers onto its skeleton.
 func _attach_to(body: Node3D) -> void:
 	racket.reparent(body.get_node("%RacketAttachment"), false)
 	sweat_drops.reparent(body.get_node("%HeadAttachment"), false)
 	held_ball.reparent(body.get_node("%TossAttachment"), false)
+	var skeleton: Skeleton3D = body.get_node("%GeneralSkeleton")
+	for modifier in modifiers:
+		modifier.reparent(skeleton, false)
 
 
-## Turns the body toward `yaw` (rad, relative to the player's facing) the shorter way round, at
-## BODY_TURN_SPEED.
+## Turns the body smoothly toward `yaw` (rad, relative to the player's facing), always over its
+## front (a player running back turns the side to the net it runs to, never its back).
 func turn_body_toward(yaw: float, delta: float) -> void:
-	var max_step: float = BODY_TURN_SPEED * delta
-	set_body_yaw(body_yaw + clampf(wrapf(yaw - body_yaw, -PI, PI), -max_step, max_step))
+	# A critically damped spring
+	var rate: float = 2.0 / BODY_TURN_TIME
+	var pull: float = (yaw - body_yaw) * rate * rate - _turn_velocity * 2.0 * rate
+	_turn_velocity = clampf(_turn_velocity + pull * delta, -BODY_TURN_SPEED, BODY_TURN_SPEED)
+	set_body_yaw(body_yaw + _turn_velocity * delta)
+
+
+## Faces the net right away, for a player put somewhere else.
+func face_net() -> void:
+	_turn_velocity = 0.0
+	velocity = Vector3.ZERO
+	set_body_yaw(0.0)
+
+
+## Yaw (rad, relative to the player's facing) of the chest in the stroke being played.
+func get_stroke_chest_yaw() -> float:
+	var chest: int = _skeleton.find_bone(CHEST_BONE)
+	var rest: Quaternion = _skeleton.get_bone_global_rest(chest).basis.get_rotation_quaternion()
+	var turn: Quaternion = animator.get_stroke_rotation(_skeleton, chest) * rest.inverse()
+	var ahead: Vector3 = turn * Vector3.BACK
+	return atan2(ahead.x, ahead.z)
 
 
 func set_body_yaw(yaw: float) -> void:
@@ -309,6 +344,8 @@ func get_snapshot() -> Dictionary:
 	var snapshot: Dictionary = animator.get_snapshot()
 	snapshot["body_yaw"] = body_yaw
 	snapshot["holds_ball"] = held_ball.visible
+	snapshot["velocity"] = velocity
+	snapshot["watched_point"] = watched_point
 	return snapshot
 
 
@@ -316,6 +353,8 @@ func get_snapshot() -> Dictionary:
 func apply_snapshot(snapshot: Dictionary) -> void:
 	set_body_yaw(snapshot["body_yaw"])
 	hold_ball(snapshot["holds_ball"])
+	velocity = snapshot["velocity"]
+	watched_point = snapshot["watched_point"]
 	animator.apply_snapshot(snapshot)
 
 

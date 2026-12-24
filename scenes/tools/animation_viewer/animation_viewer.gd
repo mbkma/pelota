@@ -27,10 +27,10 @@ const LOCOMOTION_DIRECTIONS: Dictionary[StringName, Vector2] = {
 	&"run": Vector2(0, 1),
 	&"walk_backward": Vector2(0, -1),
 	&"run_backward": Vector2(0, -1),
-	&"strafe_left": Vector2(-1, 0),
-	&"strafe_right": Vector2(1, 0),
-	&"strafe_walk_left": Vector2(-1, 0),
-	&"strafe_walk_right": Vector2(1, 0),
+	&"crossover_left": Vector2(-1, 0),
+	&"crossover_right": Vector2(1, 0),
+	&"shuffle_left": Vector2(-1, 0),
+	&"shuffle_right": Vector2(1, 0),
 }
 ## Gestures and how often they play in a row in Game mode, and the ready stance's clip
 const GESTURES: Dictionary[StringName, int] = {&"split_step": 1, &"serve_bounce": 3}

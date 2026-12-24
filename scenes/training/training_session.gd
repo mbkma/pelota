@@ -38,6 +38,8 @@ func _enter_tree() -> void:
 
 func _ready() -> void:
 	player.session = self
+	# The ball machine may shoot at any time: the player waits ready for it.
+	player.get_lifecycle_bus().set_phase(MatchLifecycleBus.Phase.RALLY)
 	player.ball_hit.connect(_on_player_ball_hit)
 	stadium.show_bench_equipment([player])
 	cameras.register_player_view(player)
