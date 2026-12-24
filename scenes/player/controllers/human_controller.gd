@@ -42,7 +42,8 @@
 ## The aim marker shows the landing area: every shot draws one random direction inside it,
 ## and the ball lands at the aim plus that direction times the current radius.
 ## Positioning: after the stroke button is pressed the player only shuffles toward the ball at
-## SHOT_ADJUST_SPEED, so getting into position beforehand matters; a ball met off the racket's
+## SHOT_ADJUST_SPEED (a direction held toward it runs at full speed and brakes at the ball), so
+## getting into position beforehand matters; a ball met off the racket's
 ## sweet spot loses pace and accuracy (see Player). The player decides how early to take a
 ## groundstroke (see ContactWindow) by where it stands: it meets the ball at the point of the
 ## contact window closest to it, so stepping in takes the ball early on the rise (more pace but
@@ -307,7 +308,7 @@ func get_move_direction() -> Vector3:
 			return _guided_direction(_to_world(_get_direction()), _is_ball_incoming())
 		Mode.SHOT:
 			if _moves_freely():
-				return _to_world(_get_direction())
+				return _direction_to_spot(_to_world(_get_direction()))
 			return player.compute_move_dir(SHOT_ADJUST_SPEED)
 		Mode.SERVE_READY:
 			return _serve_slide_direction()
@@ -492,14 +493,11 @@ func _update_shot(delta: float) -> void:
 		return
 
 	_pending_stroke = _build_rally_stroke(step)
-	if _moves_freely():
-		player.cancel_movement()
-	else:
-		move_to_contact(step, _pending_stroke)
+	move_to_contact(step, _pending_stroke)
 
 
-## Whether the direction moves the player during the shot (aiming with a pointer, until the
-## swing): otherwise the player runs to the ball on its own.
+## Whether the direction guides the player to the ball (aiming with a pointer, until the swing;
+## see _direction_to_spot): otherwise the player runs there on its own.
 func _moves_freely() -> bool:
 	return (
 		_device.get_aim_mode() == InputDevice.AimMode.POINTER

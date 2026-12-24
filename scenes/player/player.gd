@@ -205,6 +205,7 @@ func _ready() -> void:
 	label_3d.text = player_data.last_name
 	model.load_body(player_data.body)
 	model.load_appearance(player_data.appearance)
+	model.load_stroke_style(player_data.stroke_style)
 	_swing_timer = SwingTimer.new(model.animator, max_stroke_speed)
 	model.racket.show_design(player_data.racket)
 	set_meta("logger_name", player_data.last_name)
@@ -255,6 +256,8 @@ func _set_state(new_state: PlayerStateMachine.State) -> void:
 
 
 func _process(delta: float) -> void:
+	# Before the controller plans where to meet the ball, which depends on the stance.
+	model.update_stance(ball)
 	controller.update(delta)
 	_update_controller_ui()
 	_consume_controller_stroke()
@@ -715,11 +718,13 @@ func _hit_ball(stroke: Stroke) -> void:
 	var spin: Vector3 = stroke.stroke_spin.clamp(-Vector3.ONE, Vector3.ONE)
 	var stroke_velocity: Vector3 = ball.calculate_velocity(
 		ball.position,
-		stroke.stroke_target,
+		MissMargin.tightened(stroke.stroke_target, position, is_serve),
 		-sign(position.z) * stroke.stroke_power,
 		spin,
 		SERVE_NET_CLEARANCE if is_serve else stroke.net_clearance
 	)
+	if stroke.net_miss > 0.0:
+		stroke_velocity = ball.lowered_into_net(stroke_velocity, spin, stroke.net_miss)
 
 	ball.apply_stroke(stroke_velocity, spin, stroke.disguise_time)
 	_change_stamina(-_stroke_stamina_cost(stroke))

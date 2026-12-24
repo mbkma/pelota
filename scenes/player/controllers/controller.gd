@@ -21,9 +21,15 @@ const COVER_NET_DEPTH: float = 7.0
 ## After a point the player watches the ball for STROLL_DELAY seconds, then walks back behind the
 ## baseline at STROLL_SPEED_FACTOR of its top speed, unless it is within STROLL_MIN_DISTANCE (m).
 const STROLL_DELAY: float = 0.9
-const STROLL_SPEED_FACTOR: float = 0.27
+const STROLL_SPEED_FACTOR: float = 0.235
 const STROLL_MIN_DISTANCE: float = 1.5
 const STROLL_BEHIND_BASELINE: float = 1.2
+## A human direction at most this far (cosine) off the way to the ball runs there; within
+## SPOT_RADIUS (m) of the spot the player stays on it whatever the direction.
+const SPOT_HEADING: float = 0.5
+const SPOT_RADIUS: float = 0.6
+## Share of the top speed a human direction still gets passing the ideal position.
+const PASSING_SPEED_FACTOR: float = 0.3
 
 const STROKE_STATES: Array[PlayerStateMachine.State] = [
 	PlayerStateMachine.State.PREPARING_STROKE, PlayerStateMachine.State.STROKING
@@ -295,8 +301,42 @@ func _cover_court(target: Vector3) -> void:
 func _guided_direction(given: Vector3, is_ball_incoming: bool) -> Vector3:
 	if given != Vector3.ZERO or (is_ball_incoming and not is_strolling()):
 		player.cancel_movement()
-		return given
+		return _slowed_at_ideal_position(given)
 	return _own_move_direction(COVER_SPEED_FACTOR)
+
+
+## The direction `given` by a human while the player has a spot to meet the ball at: heading there
+## it runs to the spot and brakes in time, instead of running past the ball.
+func _direction_to_spot(given: Vector3) -> Vector3:
+	var spot: Variant = player.get_movement_target()
+	if spot == null:
+		return given
+	var offset: Vector3 = spot - player.global_position
+	offset.y = 0.0
+	if offset.length() > SPOT_RADIUS and offset.normalized().dot(given.normalized()) < SPOT_HEADING:
+		return given
+	return player.compute_move_dir(given.length())
+
+
+## The direction `given` by a human, slowed on its way to the ideal position (at any depth of its
+## range) so the player arrives there set; holding on moves it past.
+func _slowed_at_ideal_position(given: Vector3) -> Vector3:
+	var ideal: Variant = get_ideal_position()
+	if ideal == null or given == Vector3.ZERO:
+		return given
+	var offset: Vector3 = ideal - player.global_position
+	var depths: PackedVector3Array = get_ideal_range()
+	if depths.size() == 2:
+		var near: float = minf(depths[0].z, depths[1].z)
+		var far: float = maxf(depths[0].z, depths[1].z)
+		offset.z = clampf(player.global_position.z, near, far) - player.global_position.z
+	offset.y = 0.0
+	if offset.normalized().dot(given.normalized()) < SPOT_HEADING:
+		return given
+	var stopping_speed: float = sqrt(
+		2.0 * MovementController.ARRIVAL_DECELERATION * offset.length()
+	)
+	return given.limit_length(maxf(stopping_speed / player.move_speed, PASSING_SPEED_FACTOR))
 
 
 ## Direction toward the player's movement target: walking after a point, otherwise at `speed_factor`

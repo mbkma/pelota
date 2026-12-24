@@ -15,14 +15,18 @@ const VOLLEY_DEPTH_NEUTRAL_HIGH_BALL: float = 7.0
 const SAFE_SLICE_CHANCE: float = 0.45
 
 ## Spread (standard deviation, m) of the landing point of a rally shot from no to full
-## precision, across and along the court. In Hawk-Eye tracking of the Australian Open ~15% of
-## rally shots miss, 53% of the misses long, 31% wide and 16% into the net (a ball aimed short
-## at the same pace flies too low).
-const RALLY_ERROR_SPREAD_WIDTH: Vector2 = Vector2(1.8, 0.8)
-const RALLY_ERROR_SPREAD_DEPTH: Vector2 = Vector2(2.6, 1.2)
+## precision, across and along the court. The pros miss ~15% of their rally shots (Hawk-Eye tracking
+## of the Australian Open), which plays like one unforced error after the other: here it is about
+## one shot in twenty, so that points are mostly won, not given away.
+const RALLY_ERROR_SPREAD_WIDTH: Vector2 = Vector2(1.3, 0.55)
+const RALLY_ERROR_SPREAD_DEPTH: Vector2 = Vector2(1.9, 0.85)
+## Share of the misses that go into the net (about half in the pros' matches), and how far (m)
+## below the cord they hit it.
+const NET_MISS_SHARE: float = 0.45
+const NET_MISS_DEPTH: Vector2 = Vector2(0.06, 0.35)
 ## How much the spread grows (share) with the difficulty of the incoming ball (see
 ## _difficulty), and its share for a safe and for an attacking shot.
-const DIFFICULTY_ERROR_GROWTH: float = 1.5
+const DIFFICULTY_ERROR_GROWTH: float = 0.9
 const SAFE_ERROR_FACTOR: float = 0.8
 const ATTACK_ERROR_FACTOR: float = 1.15
 ## Incoming pace (m/s off the opponent's racket) from which a ball is hard to control, and from
@@ -102,6 +106,12 @@ static func build_stroke(context: AiPointContext, stroke_type: Stroke.StrokeType
 	stroke.stroke_type = stroke_type
 	stroke.intended_stroke_target = _to_world_target(normalized_target, context)
 	stroke.stroke_target = _apply_consistency_error(stroke.intended_stroke_target, context)
+	var is_miss: bool = MissMargin.is_out(
+		stroke.stroke_target, context.player_position, context.is_serve
+	)
+	if is_miss and randf() < NET_MISS_SHARE:
+		stroke.stroke_target = stroke.intended_stroke_target
+		stroke.net_miss = randf_range(NET_MISS_DEPTH.x, NET_MISS_DEPTH.y)
 	stroke.intended_stroke_power = _shot_speed(context, stroke_type)
 	stroke.stroke_power = stroke.intended_stroke_power
 	stroke.attack_power = _attack_power(context, stroke_type)

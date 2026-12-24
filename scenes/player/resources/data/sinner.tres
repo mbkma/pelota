@@ -7,6 +7,7 @@
 [ext_resource type="Resource" uid="uid://c731jty5tjwui" path="res://scenes/player/racket/designs/head_speed.tres" id="3_3i8a4"]
 [ext_resource type="Resource" uid="uid://dlknm0vi72mmj" path="res://scenes/player/resources/play_styles/sinner.tres" id="3_09isn"]
 [ext_resource type="PackedScene" uid="uid://bru1or8wq1aud" path="res://assets/models/players/sinner/sinner.glb" id="20_body"]
+[ext_resource type="Resource" uid="uid://b2lg67qebbxj" path="res://scenes/player/resources/stroke_styles/sinner.tres" id="30_strokes"]
 
 [sub_resource type="Resource" id="Resource_sinner_stats"]
 script = ExtResource("2")
@@ -42,5 +43,6 @@ play_style = ExtResource("3_09isn")
 stats = SubResource("Resource_sinner_stats")
 body = ExtResource("20_body")
 appearance = ExtResource("1_pv02q")
+stroke_style = ExtResource("30_strokes")
 racket = ExtResource("3_3i8a4")
 name_call = ExtResource("2_u52eo")

@@ -21,6 +21,8 @@ extends Resource
 @export var body: PackedScene
 ## Textures and colors of the body
 @export var appearance: PlayerAppearance
+## The strokes the player swings in its own way; none swings the model's.
+@export var stroke_style: StrokeStyle
 ## The racket the player plays with: its brand and look
 @export var racket: RacketDesign
 ## The umpire saying the player's name (see UmpireCalls)

@@ -3,11 +3,16 @@
 [ext_resource type="Script" uid="uid://dsp7ykchk1iae" path="res://scenes/player/racket/racket.gd" id="1_racket"]
 [ext_resource type="ArrayMesh" path="res://scenes/player/racket/racket_mesh.res" id="2_mesh"]
 
-[node name="Racket" type="MeshInstance3D" unique_id=1015481159 node_paths=PackedStringArray("sweet_spot")]
+[node name="Racket" type="MeshInstance3D" unique_id=1015481159 node_paths=PackedStringArray("sweet_spot", "butt")]
 mesh = ExtResource("2_mesh")
 script = ExtResource("1_racket")
 sweet_spot = NodePath("SweetSpot")
+butt = NodePath("Butt")
 
 [node name="SweetSpot" type="Marker3D" parent="." unique_id=561196007]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.13126, 0.065617, 0.05207)
 gizmo_extents = 0.05
+
+[node name="Butt" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.292045, -0.129804, -0.115598)
+gizmo_extents = 0.03

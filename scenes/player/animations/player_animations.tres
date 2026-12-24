@@ -38,6 +38,63 @@
 [ext_resource type="Animation" uid="uid://c4k62a5syl55l" path="res://scenes/player/animations/forehand_drop_down.tres" id="36_forehand_drop_down"]
 [ext_resource type="Animation" uid="uid://i1yy2ixhv7ab" path="res://scenes/player/animations/backhand_drop.tres" id="37_backhand_drop"]
 [ext_resource type="Animation" uid="uid://bvk5spwacmju4" path="res://scenes/player/animations/backhand_drop_down.tres" id="38_backhand_drop_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/sinner_forehand.tres" id="39_sinner_forehand"]
+[ext_resource type="Animation" path="res://scenes/player/animations/sinner_forehand_down.tres" id="40_sinner_forehand_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/sinner_forehand_up.tres" id="41_sinner_forehand_up"]
+[ext_resource type="Animation" path="res://scenes/player/animations/sinner_backhand.tres" id="42_sinner_backhand"]
+[ext_resource type="Animation" path="res://scenes/player/animations/sinner_backhand_down.tres" id="43_sinner_backhand_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/sinner_backhand_up.tres" id="44_sinner_backhand_up"]
+[ext_resource type="Animation" path="res://scenes/player/animations/zverev_forehand.tres" id="45_zverev_forehand"]
+[ext_resource type="Animation" path="res://scenes/player/animations/zverev_forehand_down.tres" id="46_zverev_forehand_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/zverev_forehand_up.tres" id="47_zverev_forehand_up"]
+[ext_resource type="Animation" path="res://scenes/player/animations/zverev_backhand.tres" id="48_zverev_backhand"]
+[ext_resource type="Animation" path="res://scenes/player/animations/zverev_backhand_down.tres" id="49_zverev_backhand_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/zverev_backhand_up.tres" id="50_zverev_backhand_up"]
+[ext_resource type="Animation" path="res://scenes/player/animations/sinner_serve.tres" id="51_sinner_serve"]
+[ext_resource type="Animation" path="res://scenes/player/animations/zverev_serve.tres" id="52_zverev_serve"]
+[ext_resource type="Animation" path="res://scenes/player/animations/jog.tres" id="53_jog"]
+[ext_resource type="Animation" path="res://scenes/player/animations/sinner_forehand_return.tres" id="54_sinner_forehand_return"]
+[ext_resource type="Animation" path="res://scenes/player/animations/sinner_forehand_return_down.tres" id="55_sinner_forehand_return_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/sinner_forehand_return_up.tres" id="56_sinner_forehand_return_up"]
+[ext_resource type="Animation" path="res://scenes/player/animations/sinner_backhand_return.tres" id="57_sinner_backhand_return"]
+[ext_resource type="Animation" path="res://scenes/player/animations/sinner_backhand_return_down.tres" id="58_sinner_backhand_return_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/sinner_backhand_return_up.tres" id="59_sinner_backhand_return_up"]
+[ext_resource type="Animation" path="res://scenes/player/animations/sinner_forehand_volley.tres" id="60_sinner_forehand_volley"]
+[ext_resource type="Animation" path="res://scenes/player/animations/sinner_forehand_volley_down.tres" id="61_sinner_forehand_volley_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/sinner_forehand_volley_up.tres" id="62_sinner_forehand_volley_up"]
+[ext_resource type="Animation" path="res://scenes/player/animations/sinner_backhand_volley.tres" id="63_sinner_backhand_volley"]
+[ext_resource type="Animation" path="res://scenes/player/animations/sinner_backhand_volley_down.tres" id="64_sinner_backhand_volley_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/sinner_backhand_volley_up.tres" id="65_sinner_backhand_volley_up"]
+[ext_resource type="Animation" path="res://scenes/player/animations/sinner_backhand_slice.tres" id="66_sinner_backhand_slice"]
+[ext_resource type="Animation" path="res://scenes/player/animations/sinner_backhand_slice_down.tres" id="67_sinner_backhand_slice_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/sinner_forehand_drop.tres" id="68_sinner_forehand_drop"]
+[ext_resource type="Animation" path="res://scenes/player/animations/sinner_forehand_drop_down.tres" id="69_sinner_forehand_drop_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/sinner_backhand_drop.tres" id="70_sinner_backhand_drop"]
+[ext_resource type="Animation" path="res://scenes/player/animations/sinner_backhand_drop_down.tres" id="71_sinner_backhand_drop_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/zverev_forehand_return.tres" id="72_zverev_forehand_return"]
+[ext_resource type="Animation" path="res://scenes/player/animations/zverev_forehand_return_down.tres" id="73_zverev_forehand_return_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/zverev_forehand_return_up.tres" id="74_zverev_forehand_return_up"]
+[ext_resource type="Animation" path="res://scenes/player/animations/zverev_backhand_return.tres" id="75_zverev_backhand_return"]
+[ext_resource type="Animation" path="res://scenes/player/animations/zverev_backhand_return_down.tres" id="76_zverev_backhand_return_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/zverev_backhand_return_up.tres" id="77_zverev_backhand_return_up"]
+[ext_resource type="Animation" path="res://scenes/player/animations/zverev_forehand_volley.tres" id="78_zverev_forehand_volley"]
+[ext_resource type="Animation" path="res://scenes/player/animations/zverev_forehand_volley_down.tres" id="79_zverev_forehand_volley_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/zverev_forehand_volley_up.tres" id="80_zverev_forehand_volley_up"]
+[ext_resource type="Animation" path="res://scenes/player/animations/zverev_backhand_volley.tres" id="81_zverev_backhand_volley"]
+[ext_resource type="Animation" path="res://scenes/player/animations/zverev_backhand_volley_down.tres" id="82_zverev_backhand_volley_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/zverev_backhand_volley_up.tres" id="83_zverev_backhand_volley_up"]
+[ext_resource type="Animation" path="res://scenes/player/animations/zverev_backhand_slice.tres" id="84_zverev_backhand_slice"]
+[ext_resource type="Animation" path="res://scenes/player/animations/zverev_backhand_slice_down.tres" id="85_zverev_backhand_slice_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/zverev_forehand_drop.tres" id="86_zverev_forehand_drop"]
+[ext_resource type="Animation" path="res://scenes/player/animations/zverev_forehand_drop_down.tres" id="87_zverev_forehand_drop_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/zverev_backhand_drop.tres" id="88_zverev_backhand_drop"]
+[ext_resource type="Animation" path="res://scenes/player/animations/zverev_backhand_drop_down.tres" id="89_zverev_backhand_drop_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/djokovic_forehand_closed.tres" id="90_djokovic_forehand_closed"]
+[ext_resource type="Animation" path="res://scenes/player/animations/djokovic_forehand_closed_down.tres" id="91_djokovic_forehand_closed_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/djokovic_forehand_closed_up.tres" id="92_djokovic_forehand_closed_up"]
+[ext_resource type="Animation" path="res://scenes/player/animations/djokovic_backhand_closed.tres" id="93_djokovic_backhand_closed"]
+[ext_resource type="Animation" path="res://scenes/player/animations/djokovic_backhand_closed_down.tres" id="94_djokovic_backhand_closed_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/djokovic_backhand_closed_up.tres" id="95_djokovic_backhand_closed_up"]
 
 [resource]
 _data = {
@@ -78,5 +135,62 @@ _data = {
 &"forehand_drop": ExtResource("35_forehand_drop"),
 &"forehand_drop_down": ExtResource("36_forehand_drop_down"),
 &"backhand_drop": ExtResource("37_backhand_drop"),
-&"backhand_drop_down": ExtResource("38_backhand_drop_down")
+&"backhand_drop_down": ExtResource("38_backhand_drop_down"),
+&"sinner_forehand": ExtResource("39_sinner_forehand"),
+&"sinner_forehand_down": ExtResource("40_sinner_forehand_down"),
+&"sinner_forehand_up": ExtResource("41_sinner_forehand_up"),
+&"sinner_backhand": ExtResource("42_sinner_backhand"),
+&"sinner_backhand_down": ExtResource("43_sinner_backhand_down"),
+&"sinner_backhand_up": ExtResource("44_sinner_backhand_up"),
+&"zverev_forehand": ExtResource("45_zverev_forehand"),
+&"zverev_forehand_down": ExtResource("46_zverev_forehand_down"),
+&"zverev_forehand_up": ExtResource("47_zverev_forehand_up"),
+&"zverev_backhand": ExtResource("48_zverev_backhand"),
+&"zverev_backhand_down": ExtResource("49_zverev_backhand_down"),
+&"zverev_backhand_up": ExtResource("50_zverev_backhand_up"),
+&"sinner_forehand_return": ExtResource("54_sinner_forehand_return"),
+&"sinner_forehand_return_down": ExtResource("55_sinner_forehand_return_down"),
+&"sinner_forehand_return_up": ExtResource("56_sinner_forehand_return_up"),
+&"sinner_backhand_return": ExtResource("57_sinner_backhand_return"),
+&"sinner_backhand_return_down": ExtResource("58_sinner_backhand_return_down"),
+&"sinner_backhand_return_up": ExtResource("59_sinner_backhand_return_up"),
+&"sinner_forehand_volley": ExtResource("60_sinner_forehand_volley"),
+&"sinner_forehand_volley_down": ExtResource("61_sinner_forehand_volley_down"),
+&"sinner_forehand_volley_up": ExtResource("62_sinner_forehand_volley_up"),
+&"sinner_backhand_volley": ExtResource("63_sinner_backhand_volley"),
+&"sinner_backhand_volley_down": ExtResource("64_sinner_backhand_volley_down"),
+&"sinner_backhand_volley_up": ExtResource("65_sinner_backhand_volley_up"),
+&"sinner_backhand_slice": ExtResource("66_sinner_backhand_slice"),
+&"sinner_backhand_slice_down": ExtResource("67_sinner_backhand_slice_down"),
+&"sinner_forehand_drop": ExtResource("68_sinner_forehand_drop"),
+&"sinner_forehand_drop_down": ExtResource("69_sinner_forehand_drop_down"),
+&"sinner_backhand_drop": ExtResource("70_sinner_backhand_drop"),
+&"sinner_backhand_drop_down": ExtResource("71_sinner_backhand_drop_down"),
+&"zverev_forehand_return": ExtResource("72_zverev_forehand_return"),
+&"zverev_forehand_return_down": ExtResource("73_zverev_forehand_return_down"),
+&"zverev_forehand_return_up": ExtResource("74_zverev_forehand_return_up"),
+&"zverev_backhand_return": ExtResource("75_zverev_backhand_return"),
+&"zverev_backhand_return_down": ExtResource("76_zverev_backhand_return_down"),
+&"zverev_backhand_return_up": ExtResource("77_zverev_backhand_return_up"),
+&"zverev_forehand_volley": ExtResource("78_zverev_forehand_volley"),
+&"zverev_forehand_volley_down": ExtResource("79_zverev_forehand_volley_down"),
+&"zverev_forehand_volley_up": ExtResource("80_zverev_forehand_volley_up"),
+&"zverev_backhand_volley": ExtResource("81_zverev_backhand_volley"),
+&"zverev_backhand_volley_down": ExtResource("82_zverev_backhand_volley_down"),
+&"zverev_backhand_volley_up": ExtResource("83_zverev_backhand_volley_up"),
+&"zverev_backhand_slice": ExtResource("84_zverev_backhand_slice"),
+&"zverev_backhand_slice_down": ExtResource("85_zverev_backhand_slice_down"),
+&"zverev_forehand_drop": ExtResource("86_zverev_forehand_drop"),
+&"zverev_forehand_drop_down": ExtResource("87_zverev_forehand_drop_down"),
+&"zverev_backhand_drop": ExtResource("88_zverev_backhand_drop"),
+&"zverev_backhand_drop_down": ExtResource("89_zverev_backhand_drop_down"),
+&"djokovic_forehand_closed": ExtResource("90_djokovic_forehand_closed"),
+&"djokovic_forehand_closed_down": ExtResource("91_djokovic_forehand_closed_down"),
+&"djokovic_forehand_closed_up": ExtResource("92_djokovic_forehand_closed_up"),
+&"djokovic_backhand_closed": ExtResource("93_djokovic_backhand_closed"),
+&"djokovic_backhand_closed_down": ExtResource("94_djokovic_backhand_closed_down"),
+&"djokovic_backhand_closed_up": ExtResource("95_djokovic_backhand_closed_up"),
+&"sinner_serve": ExtResource("51_sinner_serve"),
+&"zverev_serve": ExtResource("52_zverev_serve"),
+&"jog": ExtResource("53_jog")
 }

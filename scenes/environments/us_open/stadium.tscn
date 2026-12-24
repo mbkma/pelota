@@ -489,10 +489,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.9, 0.22, -20.46)
 [node name="Positions" type="Node3D" parent="." unique_id=17340585]
 
 [node name="ServeFrontRight" type="Marker3D" parent="Positions" unique_id=1772300345]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 12)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 12.5)
 
 [node name="ServeFrontLeft" type="Marker3D" parent="Positions" unique_id=619357107]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 12)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 12.5)
 
 [node name="ReceiveFrontRight" type="Marker3D" parent="Positions" unique_id=1637183302]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 13)
@@ -501,10 +501,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 13)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 13)
 
 [node name="ServeBackRight" type="Marker3D" parent="Positions" unique_id=1467679428]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -12)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -12.5)
 
 [node name="ServeBackLeft" type="Marker3D" parent="Positions" unique_id=966667630]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -12)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -12.5)
 
 [node name="ReceiveBackRight" type="Marker3D" parent="Positions" unique_id=1283468245]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -13)

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="HandPose" format=3]
+
+[ext_resource type="Script" path="res://scenes/player/rig/hand_pose.gd" id="1_a2a1q"]
+
+[resource]
+script = ExtResource("1_a2a1q")
+rotations = Dictionary[StringName, Quaternion]({
+&"RightIndexDistal": Quaternion(0.24088447, -0.24591634, -0.28388786, 0.8949344),
+&"RightIndexIntermediate": Quaternion(0.21655962, 0.56024647, -0.19071874, 0.7764357),
+&"RightLittleDistal": Quaternion(0.039187707, -0.0123106865, -0.014677141, 0.99904823),
+&"RightLittleIntermediate": Quaternion(0.54067165, -0.16984989, -0.20250061, 0.7986356),
+&"RightMiddleDistal": Quaternion(0.1322882, -0.08161931, -0.09512044, 0.9832549),
+&"RightMiddleIntermediate": Quaternion(0.45683563, -0.28185904, -0.32848275, 0.77714604),
+&"RightRingDistal": Quaternion(0.036285043, -0.015671851, -0.018451018, 0.9990483),
+&"RightRingIntermediate": Quaternion(0.54574645, -0.235713, -0.27751327, 0.7547096),
+&"RightThumbDistal": Quaternion(0.093825, -0.26969096, 0.072443105, 0.95562315),
+&"RightThumbProximal": Quaternion(-0.16215262, -0.19894347, 0.06167692, 0.96453303),
+&"finger1-3.R": Quaternion(-0.021421453, 0.15423928, -0.49002868, 0.8576848),
+&"finger2-3.R": Quaternion(0.68430954, -0.15068457, -0.5636177, 0.4374354),
+&"finger3-3.R": Quaternion(0.86520565, -0.18323688, -0.41326678, 0.21691954),
+&"finger4-3.R": Quaternion(0.8730695, -0.13988394, -0.3364251, 0.32403746),
+&"finger5-3.R": Quaternion(0.69410974, 0.029408399, -0.21206647, 0.68729514)
+})

@@ -1,0 +1,117 @@
+## Hands on the racket on top of the played animation: the right hand's fingers close around the
+## handle (the captured motions know no fingers), and a left hand the animation brings to the
+## racket (a two-handed backhand, the ready stance) holds it: at the handle above the right hand,
+## or up to the throat. Comes after the modifiers that move the body.
+class_name RacketGripModifier
+extends SkeletonModifier3D
+
+@export var model: Model
+@export var right_grip: HandPose
+@export var left_grip: HandPose
+@export_group("Left hand")
+@export var upper_arm_bone: StringName = &"LeftUpperArm"
+@export var lower_arm_bone: StringName = &"LeftLowerArm"
+@export var hand_bone: StringName = &"LeftHand"
+## Where the handle lies in the left hand (m), and its direction toward the racket head: x from the
+## wrist to the middle knuckle, y toward the thumb, z out of the back of the hand
+@export var hold_point: Vector3 = Vector3(0.084, 0.0, -0.036)
+@export var hold_direction: Vector3 = Vector3(0.41, 0.90, 0.14)
+## Distance (m) of the palm from the racket up to which the hand holds it, and from which it does
+## not
+@export var hold_distance: Vector2 = Vector2(0.10, 0.20)
+## Where on the racket the left hand can hold it: distance (m) from the butt
+@export var hold_range: Vector2 = Vector2(0.14, 0.32)
+
+
+func _process_modification_with_delta(_delta: float) -> void:
+	var skeleton: Skeleton3D = get_skeleton()
+	_pose_fingers(skeleton, right_grip, 1.0)
+	_hold_with_left_hand(skeleton)
+
+
+func _pose_fingers(skeleton: Skeleton3D, pose: HandPose, share: float) -> void:
+	for bone_name in pose.rotations:
+		var bone: int = skeleton.find_bone(bone_name)
+		var animated: Quaternion = skeleton.get_bone_pose_rotation(bone)
+		skeleton.set_bone_pose_rotation(bone, animated.slerp(pose.rotations[bone_name], share))
+
+
+func _hold_with_left_hand(skeleton: Skeleton3D) -> void:
+	var hand: int = skeleton.find_bone(hand_bone)
+	var hand_pose: Transform3D = skeleton.get_bone_global_pose(hand)
+	var frame: Basis = hand_pose.basis.orthonormalized() * _hand_frame(skeleton, hand)
+	var grip: Transform3D = model.get_racket_pose(skeleton)
+	var butt: Vector3 = grip * model.racket.butt.position
+	var shaft: Vector3 = (grip * model.racket.sweet_spot.position - butt).normalized()
+
+	var palm: Vector3 = hand_pose.origin + frame * hold_point
+	var along: float = clampf((palm - butt).dot(shaft), hold_range.x, hold_range.y)
+	var hold: Vector3 = butt + shaft * along
+	var share: float = 1.0 - smoothstep(hold_distance.x, hold_distance.y, palm.distance_to(hold))
+	if share <= 0.0:
+		return
+
+	var turn := Quaternion((frame * hold_direction).normalized(), shaft)
+	turn = Quaternion.IDENTITY.slerp(turn, share)
+	var turned: Quaternion = turn * hand_pose.basis.get_rotation_quaternion()
+	var wrist: Vector3 = hand_pose.origin.lerp(hold - Basis(turn) * frame * hold_point, share)
+	_reach(skeleton, hand, wrist)
+	var parent: Quaternion = _rotation(skeleton, skeleton.get_bone_parent(hand))
+	skeleton.set_bone_pose_rotation(hand, parent.inverse() * turned)
+	_pose_fingers(skeleton, left_grip, share)
+
+
+## Directions of hold_point relative to the hand bone.
+func _hand_frame(skeleton: Skeleton3D, hand: int) -> Basis:
+	var rest: Transform3D = skeleton.get_bone_global_rest(hand)
+	var middle: Vector3 = _knuckle(skeleton, &"LeftMiddleIntermediate") - rest.origin
+	var across: Vector3 = (
+		_knuckle(skeleton, &"LeftIndexIntermediate") - _knuckle(skeleton, &"LeftLittleIntermediate")
+	)
+	var x: Vector3 = middle.normalized()
+	var z: Vector3 = across.cross(x).normalized()
+	return rest.basis.orthonormalized().inverse() * Basis(x, across.slide(x).normalized(), z)
+
+
+func _knuckle(skeleton: Skeleton3D, bone_name: StringName) -> Vector3:
+	return skeleton.get_bone_global_rest(skeleton.find_bone(bone_name)).origin
+
+
+## Bends the elbow and turns the upper arm so that the hand comes to `target`.
+func _reach(skeleton: Skeleton3D, hand: int, target: Vector3) -> void:
+	var upper: int = skeleton.find_bone(upper_arm_bone)
+	var lower: int = skeleton.find_bone(lower_arm_bone)
+	var shoulder: Vector3 = skeleton.get_bone_global_pose(upper).origin
+	var elbow: Vector3 = skeleton.get_bone_global_pose(lower).origin
+	var wrist: Vector3 = skeleton.get_bone_global_pose(hand).origin
+	var upper_length: float = shoulder.distance_to(elbow)
+	var lower_length: float = elbow.distance_to(wrist)
+	var reach: float = minf(shoulder.distance_to(target), (upper_length + lower_length) * 0.995)
+	var bend_axis: Vector3 = (shoulder - elbow).cross(wrist - elbow).normalized()
+	if bend_axis == Vector3.ZERO:
+		return
+	var angle: float = (shoulder - elbow).angle_to(wrist - elbow)
+	var wanted: float = acos(
+		clampf(
+			(
+				(upper_length ** 2 + lower_length ** 2 - reach ** 2)
+				/ (2.0 * upper_length * lower_length)
+			),
+			-1.0,
+			1.0
+		)
+	)
+	_turn(skeleton, lower, Quaternion(bend_axis, wanted - angle))
+	wrist = skeleton.get_bone_global_pose(hand).origin
+	var aim := Quaternion((wrist - shoulder).normalized(), (target - shoulder).normalized())
+	_turn(skeleton, upper, aim)
+
+
+## Turns `bone` by `turn` (in the skeleton's space).
+func _turn(skeleton: Skeleton3D, bone: int, turn: Quaternion) -> void:
+	var parent: Quaternion = _rotation(skeleton, skeleton.get_bone_parent(bone))
+	skeleton.set_bone_pose_rotation(bone, parent.inverse() * turn * _rotation(skeleton, bone))
+
+
+func _rotation(skeleton: Skeleton3D, bone: int) -> Quaternion:
+	return skeleton.get_bone_global_pose(bone).basis.get_rotation_quaternion()

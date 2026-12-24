@@ -28,6 +28,8 @@ var intended_stroke_power: float
 var intended_stroke_target: Vector3
 ## Height (m) by which the ball is played to pass over the net cord; below zero it hits the net.
 var net_clearance: float = Player.STROKE_NET_CLEARANCE
+## How far (m) below the net cord the shot hits the net, for a miss into the net; 0 clears it.
+var net_miss: float = 0.0
 ## Seconds the opponent's AI reacts late to the shot (a disguised drop shot).
 var disguise_time: float = 0.0
 
@@ -50,6 +52,7 @@ func take_shot_from(other: Stroke) -> void:
 	attack_power = other.attack_power
 	stroke_spin = other.stroke_spin
 	net_clearance = other.net_clearance
+	net_miss = other.net_miss
 	disguise_time = other.disguise_time
 	stroke_intent = other.stroke_intent
 

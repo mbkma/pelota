@@ -4,6 +4,10 @@
 class_name StrokeClip
 extends Resource
 
+## How the feet stand to the net at contact: OPEN side by side, the chest turned against the hips,
+## CLOSED the front foot stepped in toward the ball, the hips turned along. ANY plays for both.
+enum Stance { ANY, OPEN, CLOSED }
+
 ## Animation in the player AnimationLibrary. Must have a `hit` marker
 ## and must be an input of the StrokeSelect transition in the player AnimationTree.
 @export var animation: StringName
@@ -11,7 +15,23 @@ extends Resource
 @export var stroke_types: Array[Stroke.StrokeType] = []
 ## Whether this clip returns a serve: a returner swings it instead of the other clips of its types.
 @export var returns_serve: bool = false
+## The stance this clip is hit in.
+@export var stance: Stance = Stance.ANY
 
 
 func supports(stroke_type: Stroke.StrokeType) -> bool:
 	return stroke_type in stroke_types
+
+
+func has_stance(wanted: Stance) -> bool:
+	return stance == Stance.ANY or stance == wanted
+
+
+## Whether this clip plays in the same situations as `other`, so that a player's own one replaces it
+## (at whatever contact height).
+func replaces(other: StrokeClip) -> bool:
+	return (
+		returns_serve == other.returns_serve
+		and (stance == Stance.ANY or stance == other.stance)
+		and other.stroke_types.all(supports)
+	)

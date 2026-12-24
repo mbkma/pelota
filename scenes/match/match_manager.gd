@@ -213,12 +213,20 @@ func place_players() -> void:
 	player1.place_at(
 		stadium.positions[_get_player_position(server_index == 1, deuce_side, ends_switched)]
 	)
+	_set_server_back(get_player(server_index))
 	var front_player: Player = player0 if player0.global_position.z > 0.0 else player1
 	stadium.track_players(front_player, front_player.opponent)
 	cameras.track_players(front_player, front_player.opponent)
 	var human_player: Player = _get_single_human_player()
 	if human_player:
 		cameras.show_from_behind(human_player)
+
+
+## Moves a server whose own serve steps forward farther behind the baseline.
+func _set_server_back(server: Player) -> void:
+	var style: StrokeStyle = server.player_data.stroke_style
+	if style:
+		server.global_position.z += style.serve_setback * signf(server.global_position.z)
 
 
 ## Starts a point with the first serve. The serve must land on the far half, and the rally

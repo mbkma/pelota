@@ -3,6 +3,9 @@
 [ext_resource type="Script" uid="uid://bttwt1k5vtg1e" path="res://scenes/tools/animation_viewer/animation_viewer.gd" id="1_viewer"]
 [ext_resource type="PackedScene" uid="uid://b5t7f8r1backb" path="res://scenes/player/model.tscn" id="2_model"]
 [ext_resource type="PackedScene" uid="uid://b2t51ehdhdsfk" path="res://scenes/ball/ball.tscn" id="3_ball"]
+[ext_resource type="Resource" uid="uid://b2lg67qebbxj" path="res://scenes/player/resources/stroke_styles/sinner.tres" id="4_sinner"]
+[ext_resource type="Resource" uid="uid://buo4d7dwp0q0" path="res://scenes/player/resources/stroke_styles/zverev.tres" id="5_zverev"]
+[ext_resource type="Script" uid="uid://cd7gmjbx4gtio" path="res://scenes/player/stroke_style.gd" id="6_style"]
 
 [sub_resource type="Environment" id="Environment_viewer"]
 background_mode = 1
@@ -26,6 +29,7 @@ size = Vector2(30, 30)
 process_priority = 100
 script = ExtResource("1_viewer")
 ball_scene = ExtResource("3_ball")
+stroke_styles = Array[ExtResource("6_style")]([ExtResource("4_sinner"), ExtResource("5_zverev")])
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=388206957]
 environment = SubResource("Environment_viewer")

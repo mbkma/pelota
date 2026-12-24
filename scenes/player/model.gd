@@ -21,6 +21,14 @@ const SWEAT_DROP_STAMINA: float = 0.35
 const SWEAT_DROP_SPEED: float = 5.0
 const SWEAT_DROP_BURSTS: float = 0.6
 const SWEAT_DROP_BURST_TIME: float = 0.3
+## A forehand is hit with a closed stance, the player stepping into the ball, unless it has to run
+## farther than this (m) to the side or the ball is there sooner than this (s): then the feet stay
+## open. A backhand needs the full turn and is only hit open when there is no time for it at all.
+const OPEN_FOREHAND_RUN: float = 1.8
+const OPEN_FOREHAND_TIME: float = 0.95
+const OPEN_BACKHAND_TIME: float = 0.7
+## Distance (m) to the side a ball is met at without a step
+const STANDING_REACH: float = 0.8
 ## How fast (rad/s) the body turns at most, and the seconds it takes to ease into and out of a turn
 const BODY_TURN_SPEED: float = 8.0
 const BODY_TURN_TIME: float = 0.18
@@ -66,7 +74,7 @@ const BOUNCE_STEADY_SHARE: float = 0.55
 @export var racket: Racket
 ## Sweat drops flying off the head: moved onto the body's HeadAttachment
 @export var sweat_drops: GPUParticles3D
-## The stroke animations the player swings
+## The stroke animations a player swings, unless it has its own (see load_stroke_style)
 @export var stroke_clips: Array[StrokeClip] = []
 ## Ball held in the tossing hand before the serve: moved onto the body's TossAttachment
 @export var held_ball: Node3D
@@ -78,6 +86,8 @@ const BOUNCE_STEADY_SHARE: float = 0.55
 
 ## Whether the player returns a serve next: it swings the return clips then
 var returning_serve: bool = false
+## Stance the player hits its groundstrokes in, where there are clips for both
+var stance: StrokeClip.Stance = StrokeClip.Stance.CLOSED
 ## The player's appearance merged onto the base appearance (see load_appearance)
 var appearance: PlayerAppearance
 ## How much the player sweats, in [0, 1]
@@ -90,10 +100,14 @@ var watched_point: Variant = null
 
 ## Yaw (rad) of the body relative to the player's facing, in [-PI, PI]
 var body_yaw: float = 0.0
+## Whether the stance is chosen for the ball coming in
+var _stance_chosen: bool = false
 ## How fast (rad/s) the body turns now
 var _turn_velocity: float = 0.0
-## Where the racket's sweet spot meets the ball in each stroke clip, in model space with the body
-## facing the player's facing (see get_contact_point)
+## The stroke clips the player swings: stroke_clips with the player's own (see load_stroke_style)
+var _swung_clips: Array[StrokeClip] = []
+## Where the racket's sweet spot meets the ball in the stroke clips asked for so far, in model space
+## with the body facing the player's facing (see _contact_point)
 var _contact_points: Dictionary[StrokeClip, Vector3] = {}
 ## Skeleton in model space with the body facing the player's facing, and the racket's sweet spot
 ## relative to the racket grip bone
@@ -120,16 +134,8 @@ func _ready() -> void:
 	_attach_to(_body)
 	_body_base_transform = _body.transform
 	set_body_yaw(0.0)
-	for clip in stroke_clips:
-		assert(
-			animator.has_stroke_animation(clip.animation),
-			"'%s' is not a stroke animation of the AnimationTree" % clip.animation
-		)
-		assert(
-			animator.get_animation(clip.animation).has_marker(PlayerAnimator.HIT_MARKER),
-			"'%s' has no 'hit' marker" % clip.animation
-		)
-	_find_contact_points()
+	load_stroke_style(null)
+	_measure_body()
 
 
 func _process(_delta: float) -> void:
@@ -153,7 +159,49 @@ func load_body(body: PackedScene) -> void:
 	_body = new_body
 	_skeleton = new_body.get_node("%GeneralSkeleton")
 	animator.clear_caches()
-	_find_contact_points()
+	_measure_body()
+
+
+## Swings the strokes of `style` in place of the model's; none swings the model's.
+func load_stroke_style(style: StrokeStyle) -> void:
+	_swung_clips = style.applied_to(stroke_clips) if style else stroke_clips
+	for clip in _swung_clips:
+		assert(
+			animator.has_stroke_animation(clip.animation),
+			"'%s' is not a stroke animation of the AnimationTree" % clip.animation
+		)
+		assert(
+			animator.get_animation(clip.animation).has_marker(PlayerAnimator.HIT_MARKER),
+			"'%s' has no 'hit' marker" % clip.animation
+		)
+
+
+## Chooses the stance once for every `ball` coming in (null: none in play), as soon as the opponent
+## has hit it: by how far and how soon it passes the player (see OPEN_FOREHAND_RUN).
+func update_stance(ball: Ball) -> void:
+	var incoming: bool = (
+		is_instance_valid(ball) and ball.velocity.z * signf(global_position.z) > 0.0
+	)
+	if incoming and not _stance_chosen:
+		_choose_stance(ball)
+	_stance_chosen = incoming
+
+
+func _choose_stance(ball: Ball) -> void:
+	var passing: TrajectoryStep = null
+	for step in ball.predict_trajectory():
+		if step.bounces > 1:
+			break
+		passing = step
+		if absf(step.point.z) >= absf(global_position.z):
+			break
+	if not passing:
+		return
+	var side: float = (passing.point - global_position).dot(global_basis.x)
+	var is_open: bool = passing.time < OPEN_BACKHAND_TIME
+	if side > 0.0:
+		is_open = side - STANDING_REACH > OPEN_FOREHAND_RUN or passing.time < OPEN_FOREHAND_TIME
+	stance = StrokeClip.Stance.OPEN if is_open else StrokeClip.Stance.CLOSED
 
 
 ## Moves the racket, the sweat drops and the held ball onto the attachments of `body`, and the
@@ -198,30 +246,35 @@ func set_body_yaw(yaw: float) -> void:
 	_body.transform = Transform3D(Basis(Vector3.UP, body_yaw)) * _body_base_transform
 
 
-## Works out where the racket's sweet spot is at the `hit` marker of each stroke clip, for the
-## current body.
-func _find_contact_points() -> void:
+## Takes the measures of the current body the contact points depend on.
+func _measure_body() -> void:
 	var yaw: float = body_yaw
 	set_body_yaw(0.0)
 	_skeleton_in_model = global_transform.affine_inverse() * _skeleton.global_transform
 	set_body_yaw(yaw)
 	_racket_sweet_spot = racket.transform * racket.sweet_spot.position
-	var grip: int = _skeleton.find_bone(RACKET_GRIP_BONE)
-	for clip in stroke_clips:
+	_contact_points.clear()
+
+
+## Where the racket's sweet spot is at the `hit` marker of `clip`, in model space.
+func _contact_point(clip: StrokeClip) -> Vector3:
+	if clip not in _contact_points:
 		var animation: Animation = animator.get_animation(clip.animation)
 		var hit_time: float = animation.get_marker_time(PlayerAnimator.HIT_MARKER)
+		var grip: int = _skeleton.find_bone(RACKET_GRIP_BONE)
 		_contact_points[clip] = (
 			_skeleton_in_model
 			* ClipPose.bone_pose(animation, _skeleton, grip, hit_time)
 			* _racket_sweet_spot
 		)
+	return _contact_points[clip]
 
 
 ## Swing that meets the ball of `stroke` at its contact height (or plays the first clip of its
 ## type without one): the two clips of its type whose contact heights lie around it, blended, or
 ## the lowest or highest clip for a ball below or above all of them.
 func get_stroke_blend(stroke: Stroke) -> StrokeBlend:
-	var clips: Array[StrokeClip] = stroke_clips.filter(
+	var clips: Array[StrokeClip] = _swung_clips.filter(
 		func(clip: StrokeClip) -> bool: return clip.supports(stroke.stroke_type)
 	)
 	if returning_serve:
@@ -231,21 +284,23 @@ func get_stroke_blend(stroke: Stroke) -> StrokeBlend:
 		if not returns.is_empty():
 			clips = returns
 	else:
-		clips = clips.filter(func(clip: StrokeClip) -> bool: return not clip.returns_serve)
+		clips = clips.filter(
+			func(clip: StrokeClip) -> bool:
+				return not clip.returns_serve and clip.has_stance(stance)
+		)
 	assert(not clips.is_empty(), "Model: no StrokeClip for stroke type %d" % stroke.stroke_type)
 	if not stroke.step:
 		return StrokeBlend.new(clips[0], clips[0], 0.0)
 	clips.sort_custom(
-		func(a: StrokeClip, b: StrokeClip) -> bool:
-			return _contact_points[a].y < _contact_points[b].y
+		func(a: StrokeClip, b: StrokeClip) -> bool: return _contact_point(a).y < _contact_point(b).y
 	)
 	var height: float = stroke.step.point.y - global_position.y
-	if height <= _contact_points[clips[0]].y:
+	if height <= _contact_point(clips[0]).y:
 		return StrokeBlend.new(clips[0], clips[0], 0.0)
 	for i in range(1, clips.size()):
-		var high_height: float = _contact_points[clips[i]].y
+		var high_height: float = _contact_point(clips[i]).y
 		if height <= high_height:
-			var low_height: float = _contact_points[clips[i - 1]].y
+			var low_height: float = _contact_point(clips[i - 1]).y
 			var weight: float = inverse_lerp(low_height, high_height, height)
 			return StrokeBlend.new(clips[i - 1], clips[i], weight)
 	return StrokeBlend.new(clips[-1], clips[-1], 0.0)
@@ -255,9 +310,9 @@ func get_stroke_blend(stroke: Stroke) -> StrokeBlend:
 ## facing.
 func get_contact_point(swing: StrokeBlend) -> Vector3:
 	if swing.low == swing.high or swing.weight == 0.0:
-		return global_transform * _contact_points[swing.low]
+		return global_transform * _contact_point(swing.low)
 	if swing.weight == 1.0:
-		return global_transform * _contact_points[swing.high]
+		return global_transform * _contact_point(swing.high)
 	var low: Animation = animator.get_animation(swing.low.animation)
 	var high: Animation = animator.get_animation(swing.high.animation)
 	var grip: Transform3D = ClipPose.blended_bone_pose(
@@ -275,6 +330,12 @@ func get_contact_point(swing: StrokeBlend) -> Vector3:
 ## World position where the racket meets the ball for the given stroke.
 func get_racket_contact_point(stroke: Stroke) -> Vector3:
 	return get_contact_point(get_stroke_blend(stroke))
+
+
+## Where the racket is with `skeleton` in its current pose, relative to it.
+func get_racket_pose(skeleton: Skeleton3D) -> Transform3D:
+	var grip: int = skeleton.find_bone(RACKET_GRIP_BONE)
+	return skeleton.get_bone_global_pose(grip) * racket.transform
 
 
 ## Shows or hides the ball in the tossing hand.

@@ -24,6 +24,7 @@ const FRAME_RATE: float = 30.0
 ## their clip's travel speed
 const LOCOMOTION_DIRECTIONS: Dictionary[StringName, Vector2] = {
 	&"walk": Vector2(0, 1),
+	&"jog": Vector2(0, 1),
 	&"run": Vector2(0, 1),
 	&"walk_backward": Vector2(0, -1),
 	&"run_backward": Vector2(0, -1),
@@ -64,6 +65,8 @@ const RACKET_DROP_SEARCH_TIME: float = 0.4
 
 ## Ball tossed by the serve in Game mode (the player's ball scene)
 @export var ball_scene: PackedScene
+## The players' own stroke styles, whose clips are shown besides the model's
+@export var stroke_styles: Array[StrokeStyle] = []
 ## Fastest the swing timer plays a swing to meet the ball (see Player.max_stroke_speed)
 @export var max_stroke_speed: float = 1.8
 @export var grid_color: Color = Color(1, 1, 1, 0.15)
@@ -269,7 +272,10 @@ func _play_stroke(clip: StrokeClip) -> void:
 
 
 func _stroke_clip(animation: StringName) -> StrokeClip:
-	for clip in _model.stroke_clips:
+	var clips: Array[StrokeClip] = _model.stroke_clips.duplicate()
+	for style in stroke_styles:
+		clips.append_array(style.clips)
+	for clip in clips:
 		if clip.animation == animation:
 			return clip
 	return null

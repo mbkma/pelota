@@ -7,6 +7,7 @@
 [ext_resource type="Resource" uid="uid://cp5xo4rh8to34" path="res://scenes/player/resources/play_styles/zverev.tres" id="3_j2vlj"]
 [ext_resource type="Resource" uid="uid://bymiqna37o3lb" path="res://scenes/player/racket/designs/head_gravity.tres" id="3_vjol0"]
 [ext_resource type="PackedScene" uid="uid://bjiu8u635bbj2" path="res://assets/models/players/zverev/zverev.glb" id="20_body"]
+[ext_resource type="Resource" uid="uid://buo4d7dwp0q0" path="res://scenes/player/resources/stroke_styles/zverev.tres" id="30_strokes"]
 
 [sub_resource type="Resource" id="Resource_zverev_stats"]
 script = ExtResource("2")
@@ -43,5 +44,6 @@ play_style = ExtResource("3_j2vlj")
 stats = SubResource("Resource_zverev_stats")
 body = ExtResource("20_body")
 appearance = ExtResource("1_28pbg")
+stroke_style = ExtResource("30_strokes")
 racket = ExtResource("3_vjol0")
 name_call = ExtResource("2_0nh3o")

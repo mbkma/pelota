@@ -8,6 +8,8 @@ const FRAME_SURFACE: int = 1
 
 ## Middle of the strings, where the racket should meet the ball
 @export var sweet_spot: Marker3D
+## Bottom end of the handle, on its axis
+@export var butt: Marker3D
 
 
 ## Shows the frame and strings of `design`.

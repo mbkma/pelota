@@ -38,6 +38,7 @@ const SWING_MARKER: StringName = &"swing"
 
 ## Clips whose cycle time and speed set the cadence, moving forward or backward and to the side
 const WALK_ANIMATION: StringName = &"walk"
+const JOG_ANIMATION: StringName = &"jog"
 const RUN_ANIMATION: StringName = &"run"
 const SHUFFLE_ANIMATION: StringName = &"shuffle_left"
 const CROSSOVER_ANIMATION: StringName = &"crossover_left"
@@ -63,6 +64,11 @@ const STEPPING_TIME: float = 0.1
 ## to running, and the time constant (s) the legs change over with
 const RUNNING_LEGS_SPEED: Vector2 = Vector2(1.0, 2.5)
 const RUNNING_LEGS_TIME: float = 0.1
+## Around the hit the player steps into the stroke's own stance unless it really runs: the legs only
+## go on running between these speeds (m/s) then. The stance is taken from the first to the second
+## of STANCE_TIMES (s from `hit` on the stroke's timeline), and left from the third to the fourth.
+const STANCE_LEGS_SPEED: Vector2 = Vector2(2.6, 4.4)
+const STANCE_TIMES: Vector4 = Vector4(-0.55, -0.25, 0.12, 0.4)
 ## Seconds of the stroke's timeline after `hit` that play before the stroke may start to fade out:
 ## a clip ending soon after its hit (e.g. at the top of its follow-through) holds its last pose
 ## while it fades, so the follow-through is not faded away.
@@ -143,7 +149,7 @@ var _stroke_weight: float = 0.0
 var _locomotion_velocity: Vector2 = Vector2.ZERO
 ## Share of the steps over standing, following _step_share
 var _stepping: float = 0.0
-## The slower and the faster gait forward, and to the side
+## The gaits forward and to the side, from the slowest to the fastest
 var _forward_gaits: Array[Gait]
 var _side_gaits: Array[Gait]
 ## Length (s) of the gait cycle clips
@@ -162,7 +168,11 @@ class Gait:
 
 func _ready() -> void:
 	var walk: Animation = get_animation(WALK_ANIMATION)
-	_forward_gaits = [Gait.new(walk), Gait.new(get_animation(RUN_ANIMATION))]
+	_forward_gaits = [
+		Gait.new(walk),
+		Gait.new(get_animation(JOG_ANIMATION)),
+		Gait.new(get_animation(RUN_ANIMATION))
+	]
 	_side_gaits = [
 		Gait.new(get_animation(SHUFFLE_ANIMATION)), Gait.new(get_animation(CROSSOVER_ANIMATION))
 	]
@@ -222,11 +232,19 @@ func _apply_locomotion(velocity: Vector2) -> void:
 ## Lets the legs run under a stroke as far as the player runs; otherwise they follow the stroke's
 ## footwork.
 func _update_running_legs(delta: float) -> void:
-	var running: float = smoothstep(
-		RUNNING_LEGS_SPEED.x, RUNNING_LEGS_SPEED.y, _locomotion_velocity.length()
-	)
+	var speeds: Vector2 = RUNNING_LEGS_SPEED.lerp(STANCE_LEGS_SPEED, _stance_share())
+	var running: float = smoothstep(speeds.x, speeds.y, _locomotion_velocity.length())
 	_running_legs = lerpf(_running_legs, running, 1.0 - exp(-delta / RUNNING_LEGS_TIME))
 	set(_RUNNING_LEGS, _running_legs)
+
+
+## Share in [0, 1] the player stands in the stroke's stance by now (see STANCE_TIMES).
+func _stance_share() -> float:
+	if not _stroke:
+		return 0.0
+	var time: float = _stroke_time - _key_time(HIT_MARKER)
+	var taken: float = smoothstep(STANCE_TIMES.x, STANCE_TIMES.y, time)
+	return taken * (1.0 - smoothstep(STANCE_TIMES.z, STANCE_TIMES.w, time))
 
 
 ## Share of the steps over standing at `velocity` (m/s): full from the slower gait's speed on.
@@ -256,10 +274,13 @@ func _cadence(velocity: Vector2) -> float:
 	return speed / (stride * maxf(_stepping, 0.3))
 
 
-## Distance (m) covered in a cycle of the blend of `gaits` (the slower, the faster) at `speed`.
+## Distance (m) covered in a cycle of the blend of the two of `gaits` around `speed`.
 func _stride(gaits: Array[Gait], speed: float) -> float:
-	var share: float = clampf(inverse_lerp(gaits[0].speed, gaits[1].speed, speed), 0.0, 1.0)
-	return lerpf(gaits[0].stride, gaits[1].stride, share)
+	for i in range(1, gaits.size()):
+		if speed < gaits[i].speed:
+			var share: float = inverse_lerp(gaits[i - 1].speed, gaits[i].speed, speed)
+			return lerpf(gaits[i - 1].stride, gaits[i].stride, maxf(share, 0.0))
+	return gaits[-1].stride
 
 
 ## Plays the gesture `animation` `plays` times in a row, fading in over `fade_in_time` (s; by

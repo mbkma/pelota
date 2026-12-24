@@ -86,6 +86,8 @@ const VELOCITY_SOLVER_MAX_STEP: float = 6.0
 # slower (with a higher arc) by this factor, up to this many times.
 const NET_CLEARANCE_SPEED_FACTOR: float = 0.9
 const NET_CLEARANCE_MAX_ATTEMPTS: int = 8
+# Steps that lower a shot meant to hit the net (see lowered_into_net).
+const NET_MISS_ITERATIONS: int = 3
 
 
 ## Simulated ball state for one step.
@@ -186,9 +188,7 @@ func _turn(event: StepEvent, hit_wall: bool, delta: float) -> void:
 
 	var rate: float = _angular_velocity.length()
 	if rate > 0.001:
-		global_rotate(
-			_angular_velocity / rate, minf(rate * delta, MAX_VISUAL_ROTATION_PER_FRAME)
-		)
+		global_rotate(_angular_velocity / rate, minf(rate * delta, MAX_VISUAL_ROTATION_PER_FRAME))
 
 
 ## Angular velocity (rad/s) of a ball flying with `base_velocity` and `spin_value`: topspin
@@ -197,13 +197,9 @@ func _turn(event: StepEvent, hit_wall: bool, delta: float) -> void:
 func _spin_angular_velocity(base_velocity: Vector3, spin_value: Vector3) -> Vector3:
 	var rate: float = (
 		SPIN_RATE_MAX
-		* lerpf(
-			SPIN_RATE_SLOW_SHARE, 1.0, minf(base_velocity.length() / SPIN_RATE_FULL_SPEED, 1.0)
-		)
+		* lerpf(SPIN_RATE_SLOW_SHARE, 1.0, minf(base_velocity.length() / SPIN_RATE_FULL_SPEED, 1.0))
 	)
-	return (
-		(_sidespin_direction(base_velocity) * spin_value.y + Vector3.UP * spin_value.x) * rate
-	)
+	return (_sidespin_direction(base_velocity) * spin_value.y + Vector3.UP * spin_value.x) * rate
 
 
 ## Angular velocity (rad/s) of a ball rolling on the ground with `base_velocity`.
@@ -360,6 +356,19 @@ func calculate_velocity(
 		forward_speed *= NET_CLEARANCE_SPEED_FACTOR
 		shot_velocity = _solve_velocity(start_position, target_position, forward_speed, spin_value)
 	return shot_velocity
+
+
+## `shot_velocity` of a ball hit from here, aimed lower so that it hits the net `depth` (m) below
+## the cord.
+func lowered_into_net(shot_velocity: Vector3, spin_value: Vector3, depth: float) -> Vector3:
+	var lowered: Vector3 = shot_velocity
+	var seconds_to_net: float = absf(position.z / shot_velocity.z)
+	for _iteration in range(NET_MISS_ITERATIONS):
+		var clearance: float = _net_clearance(position, lowered, spin_value)
+		if clearance == INF:
+			break
+		lowered.y -= (clearance + depth) / seconds_to_net
+	return lowered
 
 
 ## How far above the net cord (m) a ball hit with `start_velocity` passes; INF if it does not
