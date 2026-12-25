@@ -17,7 +17,10 @@ extends Resource
 @export var break_points_saved: int = 0
 @export var break_points_faced: int = 0
 @export var winners: int = 0
+## Missed rally shots, forced and unforced; double faults are counted on their own
 @export var errors: int = 0
+## Errors on a ball the player had under control (see ShotPressure)
+@export var unforced_errors: int = 0
 @export var net_points_won: int = 0
 @export var net_points_played: int = 0
 @export var total_points_won: int = 0

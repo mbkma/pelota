@@ -10,7 +10,9 @@
 [ext_resource type="Script" uid="uid://lol13m6x68fn" path="res://scenes/player/player_data.gd" id="3_6d1k1"]
 [ext_resource type="Script" uid="uid://cm16m50fsryb1" path="res://scenes/player/player_stats_profile.gd" id="4_nkgoj"]
 [ext_resource type="Texture2D" uid="uid://c62f2lf7du1ci" path="res://assets/textures/players/skin/light.png" id="6_frenh"]
-[ext_resource type="PackedScene" uid="uid://bh5jau03o336v" path="res://assets/models/players/generic_d/generic_d.glb" id="7_0hbe3"]
+[ext_resource type="PackedScene" path="res://assets/models/players/francisco-cerundolo/francisco-cerundolo.glb" id="7_0hbe3"]
+[ext_resource type="Texture2D" path="res://assets/textures/players/faces/francisco-cerundolo.png" id="face"]
+[ext_resource type="Resource" path="res://scenes/player/resources/return_styles/sway.tres" id="return_style"]
 
 [sub_resource type="Resource" id="Resource_n07gk"]
 script = ExtResource("2_frenh")
@@ -30,6 +32,8 @@ accessory_color = Color(0.95, 0.95, 0.95, 1)
 
 [sub_resource type="Resource" id="Resource_br760"]
 script = ExtResource("1_ghe4h")
+skin_tint = Color(0.831, 0.862, 0.879, 1)
+face_texture = ExtResource("face")
 hair_color = Color(0.13, 0.1, 0.09, 1)
 skin_texture = ExtResource("6_frenh")
 eye_texture = ExtResource("1_547o8")
@@ -78,6 +82,9 @@ play_style = SubResource("Resource_kfpwb")
 stats = SubResource("Resource_lbfdp")
 body = ExtResource("7_0hbe3")
 appearance = SubResource("Resource_br760")
+return_style = ExtResource("return_style")
+first_return_depth = 3.2
+second_return_depth = 2.2
 racket = ExtResource("3_1djg1")
 name_call = ExtResource("2_6d1k1")
 fact = "His brother Juan Manuel is on the tour too, and their father was a professional."

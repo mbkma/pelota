@@ -26,6 +26,7 @@
 [ext_resource type="Script" path="res://scenes/player/rig/racket_grip_modifier.gd" id="40_grip"]
 [ext_resource type="Resource" path="res://scenes/player/rig/right_grip.tres" id="41_right"]
 [ext_resource type="Resource" path="res://scenes/player/rig/left_grip.tres" id="42_left"]
+[ext_resource type="Script" path="res://scenes/player/rig/mirror_modifier.gd" id="43_mirror"]
 
 [sub_resource type="Resource" id="StrokeClip_serve"]
 script = ExtResource("16_strk")
@@ -221,7 +222,7 @@ height = 0.016
 radial_segments = 8
 rings = 4
 
-[node name="Model" type="Node3D" unique_id=1656989274 node_paths=PackedStringArray("animator", "racket", "sweat_drops", "held_ball", "modifiers")]
+[node name="Model" type="Node3D" unique_id=1656989274 node_paths=PackedStringArray("animator", "racket", "sweat_drops", "held_ball", "modifiers", "mirror_modifier")]
 script = ExtResource("1_model")
 base_appearance = ExtResource("4_base")
 skin_material = ExtResource("20_skin")
@@ -239,7 +240,8 @@ racket = NodePath("Racket")
 sweat_drops = NodePath("SweatDrops")
 stroke_clips = Array[ExtResource("16_strk")]([SubResource("StrokeClip_serve"), SubResource("StrokeClip_backhand_slice"), SubResource("StrokeClip_backhand"), SubResource("StrokeClip_backhand_down"), SubResource("StrokeClip_backhand_up"), SubResource("StrokeClip_forehand"), SubResource("StrokeClip_forehand_down"), SubResource("StrokeClip_forehand_up"), SubResource("StrokeClip_backhand_slice_down"), SubResource("StrokeClip_forehand_return"), SubResource("StrokeClip_forehand_return_down"), SubResource("StrokeClip_forehand_return_up"), SubResource("StrokeClip_backhand_return"), SubResource("StrokeClip_backhand_return_down"), SubResource("StrokeClip_backhand_return_up"), SubResource("StrokeClip_forehand_volley"), SubResource("StrokeClip_forehand_volley_down"), SubResource("StrokeClip_forehand_volley_up"), SubResource("StrokeClip_backhand_volley"), SubResource("StrokeClip_backhand_volley_down"), SubResource("StrokeClip_backhand_volley_up"), SubResource("StrokeClip_forehand_drop"), SubResource("StrokeClip_forehand_drop_down"), SubResource("StrokeClip_backhand_drop"), SubResource("StrokeClip_backhand_drop_down"), SubResource("StrokeClip_djokovic_forehand_closed"), SubResource("StrokeClip_djokovic_forehand_closed_down"), SubResource("StrokeClip_djokovic_forehand_closed_up"), SubResource("StrokeClip_djokovic_backhand_closed"), SubResource("StrokeClip_djokovic_backhand_closed_down"), SubResource("StrokeClip_djokovic_backhand_closed_up")])
 held_ball = NodePath("HeldBall")
-modifiers = [NodePath("PoseTransitionModifier"), NodePath("FootworkModifier"), NodePath("TorsoModifier"), NodePath("RacketGripModifier")]
+modifiers = [NodePath("PoseTransitionModifier"), NodePath("RacketGripModifier"), NodePath("MirrorModifier"), NodePath("FootworkModifier"), NodePath("TorsoModifier")]
+mirror_modifier = NodePath("MirrorModifier")
 
 [node name="Body" parent="." unique_id=833081922 instance=ExtResource("2_body")]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, 0)
@@ -293,6 +295,11 @@ libraries/ = ExtResource("5_library")
 
 [node name="PoseTransitionModifier" type="SkeletonModifier3D" parent="."]
 script = ExtResource("32_transition")
+
+[node name="MirrorModifier" type="SkeletonModifier3D" parent="." node_paths=PackedStringArray("model")]
+active = false
+script = ExtResource("43_mirror")
+model = NodePath("..")
 
 [node name="FootworkModifier" type="SkeletonModifier3D" parent="." node_paths=PackedStringArray("model")]
 script = ExtResource("30_footwork")

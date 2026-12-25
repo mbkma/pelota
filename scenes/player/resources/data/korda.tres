@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://cm16m50fsryb1" path="res://scenes/player/player_stats_profile.gd" id="4_faovg"]
 [ext_resource type="Texture2D" uid="uid://c62f2lf7du1ci" path="res://assets/textures/players/skin/light.png" id="6_bj8p1"]
 [ext_resource type="PackedScene" uid="uid://chh8gaoqll5m0" path="res://assets/models/players/korda/korda.glb" id="7_72xv0"]
+[ext_resource type="Resource" path="res://scenes/player/resources/return_styles/tall.tres" id="return_style"]
 
 [sub_resource type="Resource" id="Resource_c0ojd"]
 script = ExtResource("2_yp3f0")
@@ -79,6 +80,9 @@ play_style = SubResource("Resource_gf1eo")
 stats = SubResource("Resource_rl6xr")
 body = ExtResource("7_72xv0")
 appearance = SubResource("Resource_hjg2x")
+return_style = ExtResource("return_style")
+first_return_depth = 1.5
+second_return_depth = 0.5
 racket = ExtResource("3_uso4n")
 name_call = ExtResource("2_i6mma")
 fact = "His father Petr won the Australian Open in 1998. His sisters Jessica and Nelly are pro golfers."

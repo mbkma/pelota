@@ -95,7 +95,9 @@ func _init(target_player: Player, step: TrajectoryStep) -> void:
 	player_stamina_ratio = target_player.get_stamina_ratio()
 	observe_opponent()
 
-	var side_dot: float = (ball_position - player_position).dot(target_player.basis.x)
+	var side_dot: float = (ball_position - player_position).dot(
+		target_player.model.forehand_direction()
+	)
 	ball_side = BallSide.FOREHAND if side_dot > 0.0 else BallSide.BACKHAND
 	if not step:
 		return

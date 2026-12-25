@@ -12,6 +12,8 @@
 [ext_resource type="Script" uid="uid://cm16m50fsryb1" path="res://scenes/player/player_stats_profile.gd" id="4_uh1eq"]
 [ext_resource type="Texture2D" uid="uid://c62f2lf7du1ci" path="res://assets/textures/players/skin/light.png" id="5_g0dfv"]
 [ext_resource type="PackedScene" uid="uid://cfa2w845fe1yq" path="res://assets/models/players/lehecka/lehecka.glb" id="6_b60sr"]
+[ext_resource type="Texture2D" path="res://assets/textures/players/faces/lehecka.png" id="face"]
+[ext_resource type="Resource" path="res://scenes/player/resources/return_styles/sway.tres" id="return_style"]
 
 [sub_resource type="Resource" id="Resource_qt3qu"]
 script = ExtResource("2_g0dfv")
@@ -33,6 +35,8 @@ wristbands = true
 
 [sub_resource type="Resource" id="Resource_66sag"]
 script = ExtResource("1_523ka")
+skin_tint = Color(0.852, 0.822, 0.838, 1)
+face_texture = ExtResource("face")
 hair_color = Color(0.52, 0.41, 0.29, 1)
 skin_texture = ExtResource("5_g0dfv")
 eye_texture = ExtResource("1_i3jkb")
@@ -82,5 +86,8 @@ play_style = SubResource("Resource_77ng8")
 stats = SubResource("Resource_qb6hn")
 body = ExtResource("6_b60sr")
 appearance = SubResource("Resource_66sag")
+return_style = ExtResource("return_style")
+first_return_depth = 1.7
+second_return_depth = 0.8
 racket = ExtResource("3_vj462")
 name_call = ExtResource("2_gi0sx")

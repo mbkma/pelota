@@ -77,7 +77,7 @@ const RECOVERY_SPEED_FACTOR: float = 0.7
 ## Speeds (shares of the top speed) the AI runs to the ball at, the slowest first that gets it there
 ## APPROACH_SET_TIME seconds before contact.
 const APPROACH_SPEED_FACTORS: Array[float] = [0.45, 0.55, 0.65, 0.75, 0.85]
-const APPROACH_SET_TIME: float = 0.6
+const APPROACH_SET_TIME: float = 0.75
 
 var _strategy: PointStrategy
 ## Stroke handed to the player (queued by the controller, executed by the player)

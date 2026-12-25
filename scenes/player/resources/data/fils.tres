@@ -12,6 +12,9 @@
 [ext_resource type="Script" uid="uid://cm16m50fsryb1" path="res://scenes/player/player_stats_profile.gd" id="4_3q7ck"]
 [ext_resource type="Texture2D" uid="uid://c62f2lf7du1ci" path="res://assets/textures/players/skin/light.png" id="5_w66s3"]
 [ext_resource type="PackedScene" uid="uid://ba7otoxxvbku4" path="res://assets/models/players/fils/fils.glb" id="6_getwj"]
+[ext_resource type="Texture2D" path="res://assets/textures/players/faces/fils.png" id="face"]
+[ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/fils.tres" id="fils_style"]
+[ext_resource type="Resource" path="res://scenes/player/resources/return_styles/hop.tres" id="return_style"]
 
 [sub_resource type="Resource" id="Resource_flp8t"]
 script = ExtResource("2_dsyfm")
@@ -33,8 +36,9 @@ wristbands = true
 
 [sub_resource type="Resource" id="Resource_yukgo"]
 script = ExtResource("1_0svmd")
+face_texture = ExtResource("face")
 hair_color = Color(0.13, 0.1, 0.09, 1)
-skin_tint = Color(0.56, 0.49, 0.45, 1)
+skin_tint = Color(0.745, 0.684, 0.670, 1)
 skin_texture = ExtResource("5_w66s3")
 eye_texture = ExtResource("1_dsyfm")
 kit = SubResource("Resource_flp8t")
@@ -83,5 +87,9 @@ play_style = SubResource("Resource_m5h5m")
 stats = SubResource("Resource_78vv7")
 body = ExtResource("6_getwj")
 appearance = SubResource("Resource_yukgo")
+stroke_style = ExtResource("fils_style")
+return_style = ExtResource("return_style")
+first_return_depth = 2.6
+second_return_depth = 1.4
 racket = ExtResource("3_nvf54")
 name_call = ExtResource("2_huo4d")

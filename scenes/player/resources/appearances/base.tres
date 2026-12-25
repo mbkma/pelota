@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="PlayerAppearance" format=3 uid="uid://dfcx5o2i6uloi"]
 
 [ext_resource type="Script" uid="uid://dg7ef54pw6mxq" path="res://scenes/player/player_appearance.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://n6m61cjmsnut" path="res://scenes/player/kit/kit_logo.gd" id="2_70hix"]
 [ext_resource type="Script" uid="uid://cd0bttd1hdx0f" path="res://scenes/player/kit/kit_design.gd" id="2_kit"]
 [ext_resource type="Texture2D" uid="uid://c62f2lf7du1ci" path="res://assets/textures/players/skin/light.png" id="3_skin"]
 [ext_resource type="Texture2D" uid="uid://l5pga7tcd7iv" path="res://assets/textures/players/eyes/brown.png" id="4_eyes"]

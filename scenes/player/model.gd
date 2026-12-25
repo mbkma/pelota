@@ -34,14 +34,22 @@ const BODY_TURN_SPEED: float = 8.0
 const BODY_TURN_TIME: float = 0.18
 ## Eyebrows are this much darker than the hair, so light ones still show
 const EYEBROW_DARKENING: float = 0.15
+## Garments logos are printed on (see KitLogo)
+const LOGO_SLOTS: Array[StringName] = [&"Shirt", &"Shorts", &"Shoes", &"Cap"]
 const EYELASH_COLOR := Color(0.05, 0.035, 0.03)
 ## Bone the racket is held by (see the body's RacketAttachment)
 const RACKET_GRIP_BONE: StringName = &"RacketGrip"
 const CHEST_BONE: StringName = &"UpperChest"
-## Hand that holds and tosses the ball for a serve (see the body's TossAttachment)
+## Hand that holds and tosses the ball for a serve in the clips (see the body's TossAttachment), and
+## that of a left-handed player
 const TOSS_HAND_BONE: StringName = &"LeftHand"
+const LEFT_HANDED_TOSS_HAND_BONE: StringName = &"RightHand"
+const TOES_BONES: Array[StringName] = [&"LeftToes", &"RightToes"]
+## The round front of the shoe, relative to the toes' bone: its middle and radius (m)
+const SHOE_FRONT := Vector3(0.0, 0.05, 0.0)
+const SHOE_FRONT_RADIUS: float = 0.05
 ## Gesture that bounces the held ball, and its markers where the ball leaves the hand and is back
-const BOUNCE_ANIMATION: StringName = &"serve_bounce"
+const DEFAULT_SERVE_BOUNCE: StringName = &"serve_bounce"
 const BOUNCE_DROP_MARKER: StringName = &"drop"
 const BOUNCE_CATCH_MARKER: StringName = &"catch"
 ## Share of a bounce's time the ball takes down to the ground, and share of each way it would do at
@@ -81,9 +89,15 @@ const BOUNCE_STEADY_SHARE: float = 0.55
 ## Skeleton modifiers moving the body on top of the animation (see TorsoModifier and
 ## FootworkModifier): moved onto the body's skeleton
 @export var modifiers: Array[SkeletonModifier3D] = []
+## The one of them that makes a left-handed player of the animations
+@export var mirror_modifier: MirrorModifier
 ## How far (m) the serve toss falls from its highest point before the racket meets it
 @export_range(0.0, 1.0, 0.01, "suffix:m") var toss_drop: float = 0.6
 
+## Whether the player plays left-handed (see load_handedness)
+var left_handed: bool = false
+## The gesture bouncing the ball before the player's serve (see StrokeStyle.serve_bounce)
+var serve_bounce: StringName = DEFAULT_SERVE_BOUNCE
 ## Whether the player returns a serve next: it swings the return clips then
 var returning_serve: bool = false
 ## Stance the player hits its groundstrokes in, where there are clips for both
@@ -116,7 +130,8 @@ var _racket_sweet_spot: Vector3
 ## Body transform facing the player's facing
 var _body_base_transform: Transform3D
 
-## Where the held ball lies in the tossing hand
+## Where the held ball lies in the tossing hand of the clips, and in that of the player
+var _clip_ball_grip: Transform3D
 var _held_ball_grip: Transform3D
 
 ## Seconds left of the current burst of sweat drops
@@ -130,11 +145,12 @@ var _sweat_patches: ShaderMaterial
 
 
 func _ready() -> void:
-	_held_ball_grip = held_ball.transform
+	_clip_ball_grip = held_ball.transform
 	_attach_to(_body)
 	_body_base_transform = _body.transform
 	set_body_yaw(0.0)
 	load_stroke_style(null)
+	load_handedness(false)
 	_measure_body()
 
 
@@ -162,9 +178,25 @@ func load_body(body: PackedScene) -> void:
 	_measure_body()
 
 
+## Plays left- or right-handed. A left-handed player has every animation mirrored (the clips are of
+## right-handed ones), the racket in the left hand (see MirrorModifier) and the ball for a serve in
+## the right one.
+func load_handedness(is_left_handed: bool) -> void:
+	left_handed = is_left_handed
+	animator.left_handed = left_handed
+	mirror_modifier.active = left_handed
+	_choose_toss_hand()
+
+
+## Direction, in the world, of the player's forehand side.
+func forehand_direction() -> Vector3:
+	return -global_basis.x if left_handed else global_basis.x
+
+
 ## Swings the strokes of `style` in place of the model's; none swings the model's.
 func load_stroke_style(style: StrokeStyle) -> void:
 	_swung_clips = style.applied_to(stroke_clips) if style else stroke_clips
+	serve_bounce = style.serve_bounce if style else DEFAULT_SERVE_BOUNCE
 	for clip in _swung_clips:
 		assert(
 			animator.has_stroke_animation(clip.animation),
@@ -197,7 +229,7 @@ func _choose_stance(ball: Ball) -> void:
 			break
 	if not passing:
 		return
-	var side: float = (passing.point - global_position).dot(global_basis.x)
+	var side: float = (passing.point - global_position).dot(forehand_direction())
 	var is_open: bool = passing.time < OPEN_BACKHAND_TIME
 	if side > 0.0:
 		is_open = side - STANDING_REACH > OPEN_FOREHAND_RUN or passing.time < OPEN_FOREHAND_TIME
@@ -213,6 +245,26 @@ func _attach_to(body: Node3D) -> void:
 	var skeleton: Skeleton3D = body.get_node("%GeneralSkeleton")
 	for modifier in modifiers:
 		modifier.reparent(skeleton, false)
+	_choose_toss_hand()
+
+
+## Puts the held ball into the hand the player tosses it with.
+func _choose_toss_hand() -> void:
+	var attachment: BoneAttachment3D = held_ball.get_parent()
+	attachment.bone_name = LEFT_HANDED_TOSS_HAND_BONE if left_handed else TOSS_HAND_BONE
+	_held_ball_grip = _clip_ball_grip
+	if left_handed:
+		var skeleton: Skeleton3D = attachment.get_parent()
+		var clip_hand: int = skeleton.find_bone(TOSS_HAND_BONE)
+		var hand: int = skeleton.find_bone(LEFT_HANDED_TOSS_HAND_BONE)
+		_held_ball_grip.origin = (
+			skeleton.get_bone_global_rest(hand).affine_inverse()
+			* (
+				MirrorModifier.MIRROR
+				* (skeleton.get_bone_global_rest(clip_hand) * _clip_ball_grip.origin)
+			)
+		)
+	held_ball.transform = _held_ball_grip
 
 
 ## Turns the body smoothly toward `yaw` (rad, relative to the player's facing), always over its
@@ -262,12 +314,19 @@ func _contact_point(clip: StrokeClip) -> Vector3:
 		var animation: Animation = animator.get_animation(clip.animation)
 		var hit_time: float = animation.get_marker_time(PlayerAnimator.HIT_MARKER)
 		var grip: int = _skeleton.find_bone(RACKET_GRIP_BONE)
-		_contact_points[clip] = (
-			_skeleton_in_model
-			* ClipPose.bone_pose(animation, _skeleton, grip, hit_time)
-			* _racket_sweet_spot
+		_contact_points[clip] = _on_racket_side(
+			(
+				_skeleton_in_model
+				* ClipPose.bone_pose(animation, _skeleton, grip, hit_time)
+				* _racket_sweet_spot
+			)
 		)
 	return _contact_points[clip]
+
+
+## `point` of a clip, in model space, where a left-handed player has it.
+func _on_racket_side(point: Vector3) -> Vector3:
+	return MirrorModifier.MIRROR * point if left_handed else point
 
 
 ## Swing that meets the ball of `stroke` at its contact height (or plays the first clip of its
@@ -324,7 +383,7 @@ func get_contact_point(swing: StrokeBlend) -> Vector3:
 		_skeleton,
 		_skeleton.find_bone(RACKET_GRIP_BONE)
 	)
-	return global_transform * _skeleton_in_model * grip * _racket_sweet_spot
+	return global_transform * _on_racket_side(_skeleton_in_model * grip * _racket_sweet_spot)
 
 
 ## World position where the racket meets the ball for the given stroke.
@@ -338,6 +397,19 @@ func get_racket_pose(skeleton: Skeleton3D) -> Transform3D:
 	return skeleton.get_bone_global_pose(grip) * racket.transform
 
 
+## How far (m) the tips of the feet reach in front of the player standing ready to serve.
+func get_serve_reach() -> float:
+	var bounce: Animation = animator.get_animation(serve_bounce)
+	var reach: float = 0.0
+	for bone in TOES_BONES:
+		var toes: Transform3D = (
+			_skeleton_in_model
+			* ClipPose.bone_pose(bounce, _skeleton, _skeleton.find_bone(bone), 0.0)
+		)
+		reach = maxf(reach, SHOE_FRONT_RADIUS - (toes * SHOE_FRONT).z)
+	return reach
+
+
 ## Shows or hides the ball in the tossing hand.
 func hold_ball(holding: bool) -> void:
 	held_ball.visible = holding
@@ -346,9 +418,11 @@ func hold_ball(holding: bool) -> void:
 ## Puts the held ball into the tossing hand, or on its way to the ground and back during a bounce.
 func _place_held_ball() -> void:
 	held_ball.transform = _held_ball_grip
-	if animator.get_gesture() != BOUNCE_ANIMATION:
+	if animator.get_gesture().is_empty():
 		return
-	var bounce: Animation = animator.get_animation(BOUNCE_ANIMATION)
+	var bounce: Animation = animator.get_animation(animator.get_gesture())
+	if not bounce.has_marker(BOUNCE_DROP_MARKER):
+		return
 	var flight: float = inverse_lerp(
 		bounce.get_marker_time(BOUNCE_DROP_MARKER),
 		bounce.get_marker_time(BOUNCE_CATCH_MARKER),
@@ -393,7 +467,9 @@ func get_serve_seconds_to_contact() -> float:
 		_skeleton.find_bone(TOSS_HAND_BONE),
 		animation.get_marker_time(PlayerAnimator.TOSS_MARKER)
 	)
-	var release: Vector3 = global_transform * _skeleton_in_model * hand * _held_ball_grip.origin
+	var release: Vector3 = (
+		global_transform * _on_racket_side(_skeleton_in_model * hand * _clip_ball_grip.origin)
+	)
 	return (
 		animator.seconds_until_marker(PlayerAnimator.TOSS_MARKER)
 		+ _toss_flight_time(release, get_contact_point(serve))
@@ -441,17 +517,19 @@ func load_appearance(player_appearance: PlayerAppearance) -> void:
 			"skin_texture": appearance.skin_texture,
 			"tint": appearance.skin_tint,
 			"beard_color": beard_color,
+			"face_texture": appearance.face_texture,
 		}
 	)
 	var eyes: StandardMaterial3D = eye_material.duplicate()
 	eyes.albedo_texture = appearance.eye_texture
 	_slot_mesh(&"Eyes").material_override = eyes
 	_dress(&"Hair", hair_material, {"hair_color": appearance.hair_color})
-	_dress(
-		&"Eyebrows",
-		short_hairs_material,
-		{"hair_color": appearance.hair_color.darkened(EYEBROW_DARKENING)}
-	)
+	if _has_slot(&"Eyebrows"):
+		_dress(
+			&"Eyebrows",
+			short_hairs_material,
+			{"hair_color": appearance.hair_color.darkened(EYEBROW_DARKENING)}
+		)
 	_dress(
 		&"Eyelashes",
 		eyelash_material,
@@ -505,6 +583,9 @@ func load_appearance(player_appearance: PlayerAppearance) -> void:
 	)
 	for slot in [&"Headband", &"WristbandLeft", &"WristbandRight"]:
 		_dress(slot, cloth_material, {"pattern": null, "main_color": kit.accessory_color})
+	for slot in LOGO_SLOTS:
+		if _has_slot(slot):
+			_print_logos(slot, kit.get_logos(slot))
 	_slot_mesh(&"Headband").visible = kit.headband
 	_slot_mesh(&"WristbandLeft").visible = kit.wristbands
 	_slot_mesh(&"WristbandRight").visible = kit.wristbands
@@ -547,7 +628,8 @@ static func collar_color(kit: KitDesign) -> Color:
 	return kit.shirt_trim_color if kit.collar_trimmed else kit.shirt_color
 
 
-## Whether the body has a mesh in `slot`: not every one has a beard, a cap, a collar or a necklace.
+## Whether the body has a mesh in `slot`: not every one has eyebrows (a face
+## painted from photos has its own), a beard, a cap, a collar or a necklace.
 func _has_slot(slot: StringName) -> bool:
 	return _body.find_child(slot, true, false) != null
 
@@ -567,6 +649,25 @@ func _dress(slot: StringName, material: ShaderMaterial, parameters: Dictionary) 
 		dressed.set_shader_parameter(parameter, parameters[parameter])
 	_slot_mesh(slot).material_override = dressed
 	return dressed
+
+
+## Prints `logos` on the garment in `slot`.
+func _print_logos(slot: StringName, logos: Array[KitLogo]) -> void:
+	var material: ShaderMaterial = _slot_mesh(slot).material_override
+	material.set_shader_parameter("logo_count", logos.size())
+	material.set_shader_parameter("logos_mirrored", slot == &"Shoes")
+	material.set_shader_parameter(
+		"logo_textures", logos.map(func(logo: KitLogo) -> Texture2D: return logo.texture)
+	)
+	# As vectors: colors in an array would be converted to linear ones once more
+	var colors := PackedVector4Array()
+	for logo in logos:
+		var color: Color = logo.color.srgb_to_linear()
+		colors.append(Vector4(color.r, color.g, color.b, color.a))
+	material.set_shader_parameter("logo_colors", colors)
+	material.set_shader_parameter(
+		"logo_places", logos.map(func(logo: KitLogo) -> Projection: return logo.get_projection())
+	)
 
 
 ## The texture the body brings for the mesh in `slot` (the strands of its eyelashes).

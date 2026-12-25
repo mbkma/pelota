@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://nny05gg36eqf" path="res://assets/textures/players/skin/olive.png" id="4_10m4b"]
 [ext_resource type="Script" uid="uid://cm16m50fsryb1" path="res://scenes/player/player_stats_profile.gd" id="4_swa3e"]
 [ext_resource type="PackedScene" uid="uid://dg8ka8yp631d3" path="res://assets/models/players/generic_e/generic_e.glb" id="5_cy6n5"]
+[ext_resource type="Resource" path="res://scenes/player/resources/return_styles/wide.tres" id="return_style"]
 
 [sub_resource type="Resource" id="Resource_uy8g5"]
 script = ExtResource("2_10m4b")
@@ -78,6 +79,9 @@ play_style = SubResource("Resource_p40m3")
 stats = SubResource("Resource_pil5i")
 body = ExtResource("5_cy6n5")
 appearance = SubResource("Resource_5p320")
+return_style = ExtResource("return_style")
+first_return_depth = 1.4
+second_return_depth = 0.6
 racket = ExtResource("3_rkx4q")
 name_call = ExtResource("2_t8td7")
 fact = "In 2025 he became the first man from Hong Kong to win a Grand Slam singles match in the Open era."

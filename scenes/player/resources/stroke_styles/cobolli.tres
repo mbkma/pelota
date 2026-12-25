@@ -1,0 +1,140 @@
+[gd_resource type="Resource" script_class="StrokeStyle" format=3]
+
+[ext_resource type="Script" uid="uid://cd7gmjbx4gtio" path="res://scenes/player/stroke_style.gd" id="1_style"]
+[ext_resource type="Script" uid="uid://bdi2jtuqtbtwe" path="res://scenes/player/stroke_clip.gd" id="2_clip"]
+
+[sub_resource type="Resource" id="StrokeClip_cobolli_forehand"]
+script = ExtResource("2_clip")
+animation = &"cobolli_forehand"
+stroke_types = Array[int]([0])
+
+[sub_resource type="Resource" id="StrokeClip_cobolli_forehand_down"]
+script = ExtResource("2_clip")
+animation = &"cobolli_forehand_down"
+stroke_types = Array[int]([0])
+
+[sub_resource type="Resource" id="StrokeClip_cobolli_forehand_up"]
+script = ExtResource("2_clip")
+animation = &"cobolli_forehand_up"
+stroke_types = Array[int]([0])
+
+[sub_resource type="Resource" id="StrokeClip_cobolli_backhand"]
+script = ExtResource("2_clip")
+animation = &"cobolli_backhand"
+stroke_types = Array[int]([2])
+
+[sub_resource type="Resource" id="StrokeClip_cobolli_backhand_down"]
+script = ExtResource("2_clip")
+animation = &"cobolli_backhand_down"
+stroke_types = Array[int]([2])
+
+[sub_resource type="Resource" id="StrokeClip_cobolli_backhand_up"]
+script = ExtResource("2_clip")
+animation = &"cobolli_backhand_up"
+stroke_types = Array[int]([2])
+
+[sub_resource type="Resource" id="StrokeClip_cobolli_serve"]
+script = ExtResource("2_clip")
+animation = &"cobolli_serve"
+stroke_types = Array[int]([3])
+
+[sub_resource type="Resource" id="StrokeClip_cobolli_forehand_return"]
+script = ExtResource("2_clip")
+animation = &"cobolli_forehand_return"
+stroke_types = Array[int]([0])
+returns_serve = true
+
+[sub_resource type="Resource" id="StrokeClip_cobolli_forehand_return_down"]
+script = ExtResource("2_clip")
+animation = &"cobolli_forehand_return_down"
+stroke_types = Array[int]([0])
+returns_serve = true
+
+[sub_resource type="Resource" id="StrokeClip_cobolli_forehand_return_up"]
+script = ExtResource("2_clip")
+animation = &"cobolli_forehand_return_up"
+stroke_types = Array[int]([0])
+returns_serve = true
+
+[sub_resource type="Resource" id="StrokeClip_cobolli_backhand_return"]
+script = ExtResource("2_clip")
+animation = &"cobolli_backhand_return"
+stroke_types = Array[int]([2])
+returns_serve = true
+
+[sub_resource type="Resource" id="StrokeClip_cobolli_backhand_return_down"]
+script = ExtResource("2_clip")
+animation = &"cobolli_backhand_return_down"
+stroke_types = Array[int]([2])
+returns_serve = true
+
+[sub_resource type="Resource" id="StrokeClip_cobolli_backhand_return_up"]
+script = ExtResource("2_clip")
+animation = &"cobolli_backhand_return_up"
+stroke_types = Array[int]([2])
+returns_serve = true
+
+[sub_resource type="Resource" id="StrokeClip_forehand_volley"]
+script = ExtResource("2_clip")
+animation = &"forehand_volley"
+stroke_types = Array[int]([6, 8])
+
+[sub_resource type="Resource" id="StrokeClip_forehand_volley_down"]
+script = ExtResource("2_clip")
+animation = &"forehand_volley_down"
+stroke_types = Array[int]([6, 8])
+
+[sub_resource type="Resource" id="StrokeClip_forehand_volley_up"]
+script = ExtResource("2_clip")
+animation = &"forehand_volley_up"
+stroke_types = Array[int]([6, 8])
+
+[sub_resource type="Resource" id="StrokeClip_backhand_volley"]
+script = ExtResource("2_clip")
+animation = &"backhand_volley"
+stroke_types = Array[int]([7, 9])
+
+[sub_resource type="Resource" id="StrokeClip_backhand_volley_down"]
+script = ExtResource("2_clip")
+animation = &"backhand_volley_down"
+stroke_types = Array[int]([7, 9])
+
+[sub_resource type="Resource" id="StrokeClip_backhand_volley_up"]
+script = ExtResource("2_clip")
+animation = &"backhand_volley_up"
+stroke_types = Array[int]([7, 9])
+
+[sub_resource type="Resource" id="StrokeClip_sinner_backhand_slice"]
+script = ExtResource("2_clip")
+animation = &"sinner_backhand_slice"
+stroke_types = Array[int]([4])
+
+[sub_resource type="Resource" id="StrokeClip_sinner_backhand_slice_down"]
+script = ExtResource("2_clip")
+animation = &"sinner_backhand_slice_down"
+stroke_types = Array[int]([4])
+
+[sub_resource type="Resource" id="StrokeClip_forehand_drop"]
+script = ExtResource("2_clip")
+animation = &"forehand_drop"
+stroke_types = Array[int]([1])
+
+[sub_resource type="Resource" id="StrokeClip_forehand_drop_down"]
+script = ExtResource("2_clip")
+animation = &"forehand_drop_down"
+stroke_types = Array[int]([1])
+
+[sub_resource type="Resource" id="StrokeClip_backhand_drop"]
+script = ExtResource("2_clip")
+animation = &"backhand_drop"
+stroke_types = Array[int]([5])
+
+[sub_resource type="Resource" id="StrokeClip_backhand_drop_down"]
+script = ExtResource("2_clip")
+animation = &"backhand_drop_down"
+stroke_types = Array[int]([5])
+
+[resource]
+script = ExtResource("1_style")
+clips = Array[ExtResource("2_clip")]([SubResource("StrokeClip_cobolli_forehand"), SubResource("StrokeClip_cobolli_forehand_down"), SubResource("StrokeClip_cobolli_forehand_up"), SubResource("StrokeClip_cobolli_backhand"), SubResource("StrokeClip_cobolli_backhand_down"), SubResource("StrokeClip_cobolli_backhand_up"), SubResource("StrokeClip_cobolli_serve"), SubResource("StrokeClip_cobolli_forehand_return"), SubResource("StrokeClip_cobolli_forehand_return_down"), SubResource("StrokeClip_cobolli_forehand_return_up"), SubResource("StrokeClip_cobolli_backhand_return"), SubResource("StrokeClip_cobolli_backhand_return_down"), SubResource("StrokeClip_cobolli_backhand_return_up"), SubResource("StrokeClip_forehand_volley"), SubResource("StrokeClip_forehand_volley_down"), SubResource("StrokeClip_forehand_volley_up"), SubResource("StrokeClip_backhand_volley"), SubResource("StrokeClip_backhand_volley_down"), SubResource("StrokeClip_backhand_volley_up"), SubResource("StrokeClip_sinner_backhand_slice"), SubResource("StrokeClip_sinner_backhand_slice_down"), SubResource("StrokeClip_forehand_drop"), SubResource("StrokeClip_forehand_drop_down"), SubResource("StrokeClip_backhand_drop"), SubResource("StrokeClip_backhand_drop_down")])
+serve_bounce = &"cobolli_serve_bounce"

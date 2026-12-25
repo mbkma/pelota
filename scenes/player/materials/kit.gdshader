@@ -1,9 +1,13 @@
 // A garment of the kit (see KitDesign): its pattern mask (green: the second color, blue: the trim
 // color, elsewhere the main color; none: plain) colors the cloth, a tiling knit gives it its weave,
-// and an optional normal map (folds, seams) and detail texture (stitching, wear: brightness around
-// 0.5) add the garment's own shape. Inside faces (seen through hems and collars) are darker.
+// and a normal map (folds, seams) and a detail texture (the shade in the folds, stitching, wear:
+// brightness around 0.5) add the garment's own shape. Logos lie on it where the body in its rest pose
+// has them (CUSTOM0, see player_body_import.gd). Inside faces (seen through hems and collars) are
+// darker.
 shader_type spatial;
 render_mode cull_disabled;
+
+const int MAX_LOGOS = 4;
 
 uniform sampler2D pattern : hint_default_black, filter_linear_mipmap_anisotropic;
 uniform vec3 main_color : source_color = vec3(1.0);
@@ -20,20 +24,56 @@ uniform float knit_strength : hint_range(0.0, 1.0) = 0.3;
 uniform float roughness : hint_range(0.0, 1.0) = 0.85;
 // Sheen of the fibers at grazing angles
 uniform float sheen : hint_range(0.0, 1.0) = 0.3;
+// The logos on this garment (see KitLogo): shape (alpha), linear color and where they lie
+uniform int logo_count : hint_range(0, 4) = 0;
+uniform sampler2D logo_textures[MAX_LOGOS] : filter_linear_mipmap, repeat_disable;
+uniform vec4 logo_colors[MAX_LOGOS];
+uniform mat4 logo_places[MAX_LOGOS];
+// Whether the logos show on both sides of the body, mirrored, as on a pair of shoes
+uniform bool logos_mirrored = false;
+
+varying vec3 rest_position;
+
+void vertex() {
+	rest_position = CUSTOM0.xyz;
+}
 
 void fragment() {
 	vec4 mask = texture(pattern, UV);
 	vec3 color = mix(main_color, second_color, mask.g);
 	color = mix(color, trim_color, mask.b);
 	float detail = texture(detail_texture, UV).r * 2.0;
+	float print = 0.0;
+	for (int i = 0; i < logo_count; i++) {
+		vec3 rest = rest_position;
+		if (logos_mirrored) {
+			rest.x = abs(rest.x);
+		}
+		vec3 at = (logo_places[i] * vec4(rest, 1.0)).xyz;
+		// Lettering reads the same way on both shoes
+		if (logos_mirrored && rest_position.x < 0.0) {
+			at.x = 1.0 - at.x;
+		}
+		float shape = textureLod(logo_textures[i], at.xy, 0.0).a;
+		// From afar the picture's own mipmaps, picked by how fast the place on the cloth changes
+		vec2 texels = at.xy * vec2(textureSize(logo_textures[i], 0));
+		float footprint = max(length(dFdx(texels)), length(dFdy(texels)));
+		if (footprint > 1.0) {
+			shape = textureLod(logo_textures[i], at.xy, log2(footprint)).a;
+		}
+		vec2 inside = step(vec2(0.0), at.xy) * step(at.xy, vec2(1.0));
+		shape *= inside.x * inside.y * step(-0.09, at.z) * logo_colors[i].a;
+		color = mix(color, logo_colors[i].rgb, shape);
+		print = max(print, shape);
+	}
 	color *= mix(1.0, detail, detail_strength);
 	vec3 shape = mix(vec3(0.5, 0.5, 1.0), texture(normal_texture, UV).rgb, normal_strength);
-	vec3 knit = mix(vec3(0.5, 0.5, 1.0), texture(knit_texture, UV * knit_scale).rgb, knit_strength);
+	vec3 knit = mix(vec3(0.5, 0.5, 1.0), texture(knit_texture, UV * knit_scale).rgb, knit_strength * (1.0 - print * 0.7));
 	vec3 n1 = shape * 2.0 - 1.0;
 	vec3 n2 = knit * 2.0 - 1.0;
 	NORMAL_MAP = normalize(vec3(n1.xy + n2.xy, n1.z * n2.z)) * 0.5 + 0.5;
 	ALBEDO = FRONT_FACING ? color : color * 0.55;
-	ROUGHNESS = roughness;
+	ROUGHNESS = mix(roughness, 0.55, print);
 	RIM = sheen;
 	RIM_TINT = 0.6;
 }

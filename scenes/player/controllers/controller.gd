@@ -19,11 +19,20 @@ const COVER_SPEED_FACTOR: float = 0.55
 const COVER_BEHIND_BASELINE: float = 0.9
 const COVER_NET_DEPTH: float = 7.0
 ## After a point the player watches the ball for STROLL_DELAY seconds, then walks back behind the
-## baseline at STROLL_SPEED_FACTOR of its top speed, unless it is within STROLL_MIN_DISTANCE (m).
-const STROLL_DELAY: float = 0.9
-const STROLL_SPEED_FACTOR: float = 0.235
-const STROLL_MIN_DISTANCE: float = 1.5
+## baseline at STROLL_SPEED_FACTOR of its top speed, unless it is within STROLL_MIN_DISTANCE (m):
+## to where it plays the next point from.
+const STROLL_DELAY: float = 0.6
+const STROLL_SPEED_FACTOR: float = 0.25
+const STROLL_MIN_DISTANCE: float = 0.6
+## Share of the top speed a player walks to its spot at to return a serve
+const RETURN_WALK_FACTOR: float = 0.4
 const STROLL_BEHIND_BASELINE: float = 1.2
+## On its way it walks toward the back fence first, to this far (m) behind the baseline and at least
+## STROLL_DETOUR (m) deeper than its spot, and turns around STROLL_TURN_RADIUS (m) before getting
+## there.
+const STROLL_DEPTH: float = 4.2
+const STROLL_DETOUR: float = 1.2
+const STROLL_TURN_RADIUS: float = 0.7
 ## A human direction at most this far (cosine) off the way to the ball runs there; within
 ## SPOT_RADIUS (m) of the spot the player stays on it whatever the direction.
 const SPOT_HEADING: float = 0.5
@@ -73,7 +82,8 @@ func is_strolling() -> bool:
 	)
 
 
-## Walks back behind the baseline after a point.
+## Walks back behind the baseline after a point, around to where the next one starts if it is on
+## this side.
 func stroll_home() -> void:
 	await get_tree().create_timer(STROLL_DELAY, false).timeout
 	if not is_strolling():
@@ -84,6 +94,19 @@ func stroll_home() -> void:
 		player.global_position.y,
 		(GameConstants.COURT_LENGTH_HALF + STROLL_BEHIND_BASELINE) * side
 	)
+	var next: Variant = player.session.get_next_position(player)
+	if next != null and signf(next.z) == side:
+		home = next
+	var turn := Vector3(
+		(player.global_position.x + home.x) * 0.5,
+		home.y,
+		maxf(GameConstants.COURT_LENGTH_HALF + STROLL_DEPTH, absf(home.z) + STROLL_DETOUR) * side
+	)
+	player.request_move_to(turn)
+	while turn.distance_to(player.global_position) > STROLL_TURN_RADIUS:
+		await get_tree().physics_frame
+		if not is_strolling() or player.get_movement_target() == null:
+			return
 	if home.distance_to(player.global_position) > STROLL_MIN_DISTANCE:
 		player.request_move_to(home)
 
@@ -204,7 +227,8 @@ func groundstroke_contact_step(
 func ideal_position_for_step(step: TrajectoryStep) -> Vector3:
 	var stroke := Stroke.new()
 	stroke.step = step
-	var is_forehand: bool = (step.point - player.global_position).dot(player.global_basis.x) > 0.0
+	var to_ball: Vector3 = step.point - player.global_position
+	var is_forehand: bool = to_ball.dot(player.model.forehand_direction()) > 0.0
 	if step.is_volley_contact():
 		stroke.stroke_type = (
 			Stroke.StrokeType.FOREHAND_VOLLEY if is_forehand else Stroke.StrokeType.BACKHAND_VOLLEY
@@ -301,6 +325,7 @@ func _cover_court(target: Vector3) -> void:
 func _guided_direction(given: Vector3, is_ball_incoming: bool) -> Vector3:
 	if given != Vector3.ZERO or (is_ball_incoming and not is_strolling()):
 		player.cancel_movement()
+		player.return_position.leave()
 		return _slowed_at_ideal_position(given)
 	return _own_move_direction(COVER_SPEED_FACTOR)
 
@@ -339,7 +364,12 @@ func _slowed_at_ideal_position(given: Vector3) -> Vector3:
 	return given.limit_length(maxf(stopping_speed / player.move_speed, PASSING_SPEED_FACTOR))
 
 
-## Direction toward the player's movement target: walking after a point, otherwise at `speed_factor`
-## of the top speed.
+## Direction toward the player's movement target: walking after a point and before a serve,
+## otherwise at `speed_factor` of the top speed.
 func _own_move_direction(speed_factor: float) -> Vector3:
-	return player.compute_move_dir(STROLL_SPEED_FACTOR if is_strolling() else speed_factor)
+	if is_strolling():
+		return player.compute_move_dir(STROLL_SPEED_FACTOR)
+	if not player.is_awaiting_serve():
+		return player.compute_move_dir(speed_factor)
+	player.return_position.step_in()
+	return player.compute_move_dir(RETURN_WALK_FACTOR)

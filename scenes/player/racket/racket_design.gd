@@ -9,4 +9,6 @@ enum Brand { HEAD, TECNIFIBRE, WILSON, BABOLAT, YONEX, DUNLOP, DIADEM }
 ## Model as printed on the frame
 @export var model: String = ""
 @export var frame_texture: Texture2D
+## The frame's texture for its back, with the lettering the right way round there
+@export var frame_back_texture: Texture2D
 @export var strings_texture: Texture2D

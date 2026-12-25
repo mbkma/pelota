@@ -11,6 +11,32 @@
 [ext_resource type="Script" uid="uid://cm16m50fsryb1" path="res://scenes/player/player_stats_profile.gd" id="4_86g7e"]
 [ext_resource type="Texture2D" uid="uid://c62f2lf7du1ci" path="res://assets/textures/players/skin/light.png" id="7_w3qm7"]
 [ext_resource type="PackedScene" uid="uid://cp5b0stgwrd6i" path="res://assets/models/players/shelton/shelton.glb" id="8_nytol"]
+[ext_resource type="Script" path="res://scenes/player/kit/kit_logo.gd" id="logo_script"]
+[ext_resource type="Texture2D" path="res://assets/textures/players/kit/logos/cloud.png" id="logo_cloud"]
+[ext_resource type="Texture2D" path="res://assets/textures/players/faces/shelton.png" id="face"]
+[ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/shelton.tres" id="shelton_style"]
+[ext_resource type="Resource" path="res://scenes/player/resources/return_styles/sway.tres" id="return_style"]
+
+[sub_resource type="Resource" id="KitLogo_chest_left"]
+script = ExtResource("logo_script")
+texture = ExtResource("logo_cloud")
+place = 0
+color = Color(0.07, 0.07, 0.08, 1)
+width = 0.034
+
+[sub_resource type="Resource" id="KitLogo_shorts_left"]
+script = ExtResource("logo_script")
+texture = ExtResource("logo_cloud")
+place = 6
+color = Color(0.07, 0.07, 0.08, 1)
+width = 0.031
+
+[sub_resource type="Resource" id="KitLogo_shoe_outsides"]
+script = ExtResource("logo_script")
+texture = ExtResource("logo_cloud")
+place = 9
+color = Color(0.07, 0.07, 0.08, 1)
+width = 0.05
 
 [sub_resource type="Resource" id="Resource_q866s"]
 script = ExtResource("2_s0nh3")
@@ -27,11 +53,13 @@ shoes_color = Color(0.95, 0.95, 0.95, 1)
 shoes_sole_color = Color(0.95, 0.95, 0.95, 1)
 shoes_trim_color = Color(0.72, 0.76, 0.92, 1)
 accessory_color = Color(0.95, 0.95, 0.95, 1)
+logos = Array[ExtResource("logo_script")]([SubResource("KitLogo_chest_left"), SubResource("KitLogo_shorts_left"), SubResource("KitLogo_shoe_outsides")])
 
 [sub_resource type="Resource" id="Resource_53wre"]
 script = ExtResource("1_g5lb8")
+face_texture = ExtResource("face")
 hair_color = Color(0.13, 0.1, 0.09, 1)
-skin_tint = Color(0.78, 0.68, 0.61, 1)
+skin_tint = Color(0.825, 0.833, 0.850, 1)
 skin_texture = ExtResource("7_w3qm7")
 eye_texture = ExtResource("1_bsx1l")
 kit = SubResource("Resource_q866s")
@@ -81,6 +109,10 @@ play_style = SubResource("Resource_eas61")
 stats = SubResource("Resource_1klo2")
 body = ExtResource("8_nytol")
 appearance = SubResource("Resource_53wre")
+stroke_style = ExtResource("shelton_style")
+return_style = ExtResource("return_style")
+first_return_depth = 2.7
+second_return_depth = 1.6
 racket = ExtResource("3_q40ml")
 name_call = ExtResource("2_c5u8f")
 fact = "His father Bryan, a former pro, was his coach when Florida won the national college title in 2021."

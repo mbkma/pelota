@@ -36,6 +36,7 @@ const TOSS_MARKER: StringName = &"toss"
 ## The racket is taken back the farthest: the forward swing to `hit` starts.
 const SWING_MARKER: StringName = &"swing"
 
+const READY_ANIMATION: StringName = &"ready"
 ## Clips whose cycle time and speed set the cadence, moving forward or backward and to the side
 const WALK_ANIMATION: StringName = &"walk"
 const JOG_ANIMATION: StringName = &"jog"
@@ -68,13 +69,14 @@ const RUNNING_LEGS_TIME: float = 0.1
 ## go on running between these speeds (m/s) then. The stance is taken from the first to the second
 ## of STANCE_TIMES (s from `hit` on the stroke's timeline), and left from the third to the fourth.
 const STANCE_LEGS_SPEED: Vector2 = Vector2(2.6, 4.4)
-const STANCE_TIMES: Vector4 = Vector4(-0.55, -0.25, 0.12, 0.4)
+const STANCE_TIMES: Vector4 = Vector4(-0.85, -0.5, 0.12, 0.4)
 ## Seconds of the stroke's timeline after `hit` that play before the stroke may start to fade out:
 ## a clip ending soon after its hit (e.g. at the top of its follow-through) holds its last pose
 ## while it fades, so the follow-through is not faded away.
 const MIN_FOLLOW_THROUGH: float = 0.3
-## The same for a player already running to recover: it brings the racket back in front on the way.
-const RUNNING_FOLLOW_THROUGH: float = 0.42
+## Share of the fade-out that is over when the stroke's clip ends: the follow-through plays nearly
+## to its end before the fade takes it.
+const FADE_BEFORE_END: float = 0.4
 
 ## Speeds (m/s) between which a player shuffling with the racket ready in front of it starts to
 ## swing its arms, running
@@ -92,6 +94,7 @@ const _HIGH_SELECT: StringName = &"parameters/HighSelect/transition_request"
 const _LOW_SEEK: StringName = &"parameters/LowSeek/seek_request"
 const _HIGH_SEEK: StringName = &"parameters/HighSeek/seek_request"
 const _STROKE_SELECT_NODE: StringName = &"LowSelect"
+const _WAIT_SELECT: String = "parameters/%s/WaitSelect/transition_request"
 const _GESTURE_BLEND: StringName = &"parameters/Gesture/blend_amount"
 const _GESTURE_CLOCK: StringName = &"parameters/GestureClock/scale"
 const _GESTURE_SELECT: StringName = &"parameters/GestureSelect/transition_request"
@@ -110,6 +113,16 @@ const _GESTURE_SEEK: StringName = &"parameters/GestureSeek/seek_request"
 
 ## Whether a standing player waits in the ready stance rather than at ease
 var ready_stance: bool = false
+## Loop the ready stance is: one of the inputs of WaitSelect in the tree (e.g. swaying or hopping)
+var waiting_animation: StringName = READY_ANIMATION:
+	set(value):
+		if value == waiting_animation:
+			return
+		waiting_animation = value
+		for branch in _LOCOMOTION_BRANCHES:
+			set(_WAIT_SELECT % branch, String(value))
+## Whether the player plays left-handed: the clips are mirrored (see MirrorModifier)
+var left_handed: bool = false
 
 ## Stroke playing (also while it fades out), null when none is
 var _stroke: StrokeBlend = null
@@ -200,6 +213,8 @@ func _process(delta: float) -> void:
 ## Moves the locomotion toward the velocity (m/s) relative to where the body faces (x = right,
 ## y = forward).
 func set_locomotion(velocity: Vector2, delta: float) -> void:
+	if left_handed:
+		velocity.x = -velocity.x
 	var follow: float = 1.0 - exp(-delta / LOCOMOTION_SMOOTHING_TIME)
 	var speed: float = lerpf(_locomotion_velocity.length(), velocity.length(), follow)
 	var direction: float = _locomotion_velocity.angle()
@@ -284,7 +299,8 @@ func _stride(gaits: Array[Gait], speed: float) -> float:
 
 
 ## Plays the gesture `animation` `plays` times in a row, fading in over `fade_in_time` (s; by
-## default gesture_fade_in_time). With `hold` it stays in its last pose then, until finish_gesture.
+## default gesture_fade_in_time; 0: at once). With `hold` it stays in its last pose then, until
+## finish_gesture.
 func play_gesture(
 	animation: StringName,
 	plays: int = 1,
@@ -298,6 +314,12 @@ func play_gesture(
 	_gesture_plays_left = plays
 	set(_GESTURE_SELECT, String(animation))
 	set(_GESTURE_SEEK, 0.0)
+
+
+## Takes the last pose of the gesture `animation` and stays in it, until finish_gesture.
+func hold_gesture(animation: StringName, fade_in_time: float) -> void:
+	play_gesture(animation, 1, fade_in_time, true)
+	_gesture_time = get_animation(animation).length
 
 
 ## Lets the gesture play to the end of its clip, however often it was still to play.
@@ -441,7 +463,8 @@ func get_ready_share() -> float:
 	return smoothstep(0.0, 1.0, _ready_weight)
 
 
-## Rotation of `bone` relative to the skeleton in the playing stroke's clips, whatever the legs do.
+## Rotation of `bone` (in the middle of the body) relative to the skeleton in the playing stroke's
+## clips, whatever the legs do.
 ## Without a stroke, the last one's.
 func get_stroke_rotation(skeleton: Skeleton3D, bone: int) -> Quaternion:
 	if not _stroke:
@@ -457,6 +480,10 @@ func get_stroke_rotation(skeleton: Skeleton3D, bone: int) -> Quaternion:
 		bone
 	)
 	_last_stroke_rotation = pose.basis.get_rotation_quaternion()
+	if left_handed:
+		_last_stroke_rotation = MirrorModifier.mirrored_rotation(
+			skeleton, bone, _last_stroke_rotation
+		)
 	return _last_stroke_rotation
 
 
@@ -488,6 +515,7 @@ func get_snapshot() -> Dictionary:
 		"gesture": get_gesture(),
 		"gesture_time": _gesture_time,
 		"ready": ready_stance,
+		"waiting": waiting_animation,
 	}
 
 
@@ -513,7 +541,7 @@ func apply_snapshot(snapshot: Dictionary) -> void:
 
 
 ## Runs the stroke clock: fires the markers it passes, holds at the hold marker and starts the
-## fade-out so that it ends with the clips.
+## fade-out near the end of the clips.
 func _advance_stroke(delta: float) -> void:
 	if not _stroke:
 		return
@@ -540,14 +568,13 @@ func _advance_stroke(delta: float) -> void:
 		stop_stroke()
 
 
-## Stroke clock time (s) at which the playing stroke starts to fade out: so that it ends with the
-## clips, but not before MIN_FOLLOW_THROUGH after `hit`, and earlier when the player runs already.
+## Stroke clock time (s) at which the playing stroke starts to fade out: near the end of its clips
+## (see FADE_BEFORE_END), but not before MIN_FOLLOW_THROUGH after `hit`.
 func _fade_start_time() -> float:
-	var hit: float = _key_time(HIT_MARKER)
-	var start: float = maxf(_blend_keys[-1] - stroke_fade_out_time, hit + MIN_FOLLOW_THROUGH)
-	if _running_legs > 0.5:
-		start = minf(start, hit + RUNNING_FOLLOW_THROUGH)
-	return start
+	return maxf(
+		_blend_keys[-1] - stroke_fade_out_time * FADE_BEFORE_END,
+		_key_time(HIT_MARKER) + MIN_FOLLOW_THROUGH
+	)
 
 
 ## Fades the stroke in while it plays and out once it fades (or is gone).
@@ -559,7 +586,12 @@ func _fade_stroke(delta: float) -> void:
 	set(_STROKE_BLEND, smoothstep(0.0, 1.0, _stroke_weight))
 
 
-## Runs the gesture clock and fades the gesture in while it plays and out after it.
+func _is_stroke_fading_in() -> bool:
+	return _stroke != null and not _stroke_fading and _stroke_weight < 1.0
+
+
+## Runs the gesture clock and fades the gesture in while it plays and out after it. A stroke takes
+## over from the gesture itself, not from the locomotion under it: the feet of a server stay put.
 func _advance_gesture(delta: float) -> void:
 	if _gesture.is_empty():
 		return
@@ -572,8 +604,9 @@ func _advance_gesture(delta: float) -> void:
 		if _gesture_plays_left > 0:
 			_gesture_time -= length
 	if _gesture_plays_left > 0:
-		_gesture_weight = minf(_gesture_weight + delta / _gesture_fade_in, 1.0)
-	else:
+		var fade: float = delta / _gesture_fade_in if _gesture_fade_in > 0.0 else 1.0
+		_gesture_weight = minf(_gesture_weight + fade, 1.0)
+	elif not _is_stroke_fading_in():
 		_gesture_weight = maxf(_gesture_weight - delta / gesture_fade_out_time, 0.0)
 	set(_GESTURE_SEEK, minf(_gesture_time, length))
 	set(_GESTURE_BLEND, smoothstep(0.0, 1.0, _gesture_weight))
@@ -587,11 +620,13 @@ func _apply_ready_weight() -> void:
 	var running: float = smoothstep(
 		RUNNING_ARMS_SPEED.x, RUNNING_ARMS_SPEED.y, _locomotion_velocity.length()
 	)
-	set(_READY_ARMS, get_ready_share() * (1.0 - running))
+	# Standing, the arms are those of the loop the player waits in.
+	set(_READY_ARMS, get_ready_share() * (1.0 - running) * _stepping)
 
 
 func _apply_gesture_snapshot(snapshot: Dictionary) -> void:
 	ready_stance = snapshot["ready"]
+	waiting_animation = snapshot["waiting"]
 	var gesture: StringName = snapshot["gesture"]
 	if gesture.is_empty():
 		stop_gesture()

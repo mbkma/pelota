@@ -3,10 +3,12 @@
 [ext_resource type="Script" uid="uid://dp6rv8dd1ep7l" path="res://scenes/player/racket/racket_design.gd" id="1_script"]
 [ext_resource type="Texture2D" uid="uid://dpbqp53x4qvtx" path="res://assets/models/racket/textures/designs/wilson_blade_frame.png" id="2_frame"]
 [ext_resource type="Texture2D" uid="uid://bgh3nmfwkkjmp" path="res://assets/models/racket/textures/designs/wilson_blade_strings.png" id="3_strings"]
+[ext_resource type="Texture2D" path="res://assets/models/racket/textures/designs/wilson_blade_frame_back.png" id="4_back"]
 
 [resource]
 script = ExtResource("1_script")
 brand = 2
 model = "BLADE"
 frame_texture = ExtResource("2_frame")
+frame_back_texture = ExtResource("4_back")
 strings_texture = ExtResource("3_strings")

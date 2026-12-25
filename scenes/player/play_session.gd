@@ -11,11 +11,18 @@ func _notification(what: int) -> void:
 	elif what == NOTIFICATION_EXIT_TREE:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
+
 ## Whether the next shot of `player` is the return of a serve.
 @abstract func is_return_of_serve(player: Player) -> bool
 
 ## Whether the next serve is a second serve.
 @abstract func is_second_serve() -> bool
+
+
+## Where `player` goes to after a point, to play the next one from; null if that is not known.
+func get_next_position(_player: Player) -> Variant:
+	return null
+
 
 ## Where the opponent of `player` stands, the one its shots are played against.
 @abstract func get_opponent_position(player: Player) -> Vector3

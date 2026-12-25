@@ -11,6 +11,9 @@
 [ext_resource type="Script" uid="uid://cm16m50fsryb1" path="res://scenes/player/player_stats_profile.gd" id="4_ruuvi"]
 [ext_resource type="Texture2D" uid="uid://c62f2lf7du1ci" path="res://assets/textures/players/skin/light.png" id="5_2r5k1"]
 [ext_resource type="PackedScene" uid="uid://bieusk0vu3pmj" path="res://assets/models/players/tiafoe/tiafoe.glb" id="6_2id0l"]
+[ext_resource type="Texture2D" path="res://assets/textures/players/faces/tiafoe.png" id="face"]
+[ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/tiafoe.tres" id="tiafoe_style"]
+[ext_resource type="Resource" path="res://scenes/player/resources/return_styles/sway.tres" id="return_style"]
 
 [sub_resource type="Resource" id="Resource_ffexu"]
 script = ExtResource("2_2r5k1")
@@ -32,8 +35,9 @@ wristbands = true
 
 [sub_resource type="Resource" id="Resource_cfeag"]
 script = ExtResource("1_80wx5")
+face_texture = ExtResource("face")
 hair_color = Color(0.13, 0.1, 0.09, 1)
-skin_tint = Color(0.5, 0.44, 0.41, 1)
+skin_tint = Color(0.492, 0.401, 0.374, 1)
 skin_texture = ExtResource("5_2r5k1")
 eye_texture = ExtResource("1_nl3yf")
 kit = SubResource("Resource_ffexu")
@@ -82,6 +86,10 @@ play_style = SubResource("Resource_f8xls")
 stats = SubResource("Resource_gbgwp")
 body = ExtResource("6_2id0l")
 appearance = SubResource("Resource_cfeag")
+stroke_style = ExtResource("tiafoe_style")
+return_style = ExtResource("return_style")
+first_return_depth = 2.1
+second_return_depth = 1.1
 racket = ExtResource("3_ilvji")
 name_call = ExtResource("2_rmdpg")
 fact = "He grew up around the tennis center in Maryland where his father was the janitor."

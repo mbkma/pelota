@@ -102,6 +102,14 @@ option_section = 3
 key = "Glow"
 section = "VideoSettings"
 
+[node name="NetLightsControl" parent="VBoxContainer" instance=ExtResource("4_toggle")]
+unique_name_in_owner = true
+layout_mode = 2
+option_name = "Net Lights"
+option_section = 3
+key = "NetLights"
+section = "VideoSettings"
+
 [node name="MeshDetailControl" parent="VBoxContainer" unique_id=302142728 instance=ExtResource("3_list")]
 unique_name_in_owner = true
 layout_mode = 2

@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://cm16m50fsryb1" path="res://scenes/player/player_stats_profile.gd" id="4_hvp1v"]
 [ext_resource type="Texture2D" uid="uid://nskneqkrfngh" path="res://assets/textures/players/skin/light_2.png" id="6_ppkak"]
 [ext_resource type="PackedScene" uid="uid://dg8ka8yp631d3" path="res://assets/models/players/generic_e/generic_e.glb" id="7_18vta"]
+[ext_resource type="Resource" path="res://scenes/player/resources/return_styles/hop.tres" id="return_style"]
 
 [sub_resource type="Resource" id="Resource_0wi4b"]
 script = ExtResource("2_c2vys")
@@ -78,6 +79,9 @@ play_style = SubResource("Resource_e2eh2")
 stats = SubResource("Resource_tpmdm")
 body = ExtResource("7_18vta")
 appearance = SubResource("Resource_cagj6")
+return_style = ExtResource("return_style")
+first_return_depth = 2.3
+second_return_depth = 1.4
 racket = ExtResource("3_udtgn")
 name_call = ExtResource("2_5nul3")
 fact = "He was the US college champion twice in a row, for Columbia in New York."

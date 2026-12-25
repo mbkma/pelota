@@ -32,10 +32,18 @@ const RELAXED_FLIGHT_TIME: float = 1.35
 ## Seconds after contact a player starts recovering, still in the follow-through: in tracking of
 ## the Australian Open 2019 final the players are back within ~1.3 m of the middle of the court
 ## by the time the opponent hits.
-const RECOVERY_DELAY: float = 0.25
+const RECOVERY_DELAY: float = 0.4
 ## Height (m) by which strokes (by default, see Stroke.net_clearance) and serves pass the net cord
 const STROKE_NET_CLEARANCE: float = 0.15
 const SERVE_NET_CLEARANCE: float = 0.03
+## Gap (m) between the server's front foot and the baseline
+const SERVE_LINE_GAP: float = 0.02
+## Acceleration (m/s²) of a player walking between the points
+const STROLL_ACCELERATION: float = 2.2
+## A strolling player looks at the ground this far (m) ahead.
+const STROLL_GAZE: float = 3.5
+## A server put to serve at most this far (m) from where it stands steps there
+const SERVE_STEP_DISTANCE: float = 0.5
 ## Phases in which another controller takes over only once the point is over
 const CONTROLLER_CHANGE_DEFERRED_PHASES: Array[MatchLifecycleBus.Phase] = [
 	MatchLifecycleBus.Phase.SERVING, MatchLifecycleBus.Phase.RALLY
@@ -71,6 +79,8 @@ var mental_state: PlayerMentalState
 ## Stroke waiting for the ball or being swung until racket contact.
 var queued_stroke: Stroke = null
 
+## Where it waits for the opponent's serve
+var return_position := ReturnPosition.new(self)
 var controller: Controller
 ## Match or training this player plays in; set by the session.
 var session: PlaySession
@@ -113,6 +123,7 @@ var _controller_change_pending: bool = false
 @onready var label_3d: Label3D = $Label3D
 @onready var shot_rating_label: ShotRatingLabel = $ShotRatingLabel
 @onready var _stroke_sounds: StrokeSounds = $StrokeSounds
+@onready var _gestures: PlayerGestures = $PlayerGestures
 @onready var _controller_markers: ControllerMarkers = $ControllerMarkers
 
 @onready var _state_machine: PlayerStateMachine = $PlayerStateMachine
@@ -127,6 +138,7 @@ func _ready() -> void:
 	model.load_body(player_data.body)
 	model.load_appearance(player_data.appearance)
 	model.load_stroke_style(player_data.stroke_style)
+	model.load_handedness(player_data.is_left_handed())
 	_swing_timer = SwingTimer.new(model.animator, max_stroke_speed)
 	model.racket.show_design(player_data.racket)
 	set_meta("logger_name", player_data.last_name)
@@ -261,6 +273,32 @@ func place_at(target_position: Vector3) -> void:
 	rotation.y = PI if target_position.z < 0.0 else 0.0
 
 
+## Puts the player in the stance of its serve, the front foot right behind the baseline, whose back
+## edge is at `line_position`.
+func place_to_serve(line_position: Vector3) -> void:
+	var spot: Vector3 = get_serve_spot(line_position)
+	var is_there: bool = global_position.distance_to(spot) < SERVE_STEP_DISTANCE
+	place_at(spot)
+	_gestures.stand_to_serve(not is_there)
+
+
+## Where the player stands to serve from the baseline's back edge at `line_position`.
+func get_serve_spot(line_position: Vector3) -> Vector3:
+	var behind: float = SERVE_LINE_GAP + model.get_serve_reach()
+	return line_position + Vector3(0.0, 0.0, behind * signf(line_position.z))
+
+
+## Whether the opponent is about to serve.
+func is_awaiting_serve() -> bool:
+	return (
+		opponent != null
+		and (
+			opponent.get_lifecycle_bus().get_phase()
+			in [MatchLifecycleBus.Phase.SERVE_SETUP, MatchLifecycleBus.Phase.SERVING]
+		)
+	)
+
+
 ## Drops the movement target and all momentum.
 func _halt() -> void:
 	_movement.stop()
@@ -277,7 +315,7 @@ func apply_movement(direction: Vector3, delta: float) -> void:
 		stats,
 		get_stamina_ratio(),
 		move_speed,
-		acceleration,
+		STROLL_ACCELERATION if controller.is_strolling() else acceleration,
 		run_out_friction if controller.is_strolling() else friction
 	)
 	move_and_slide()
@@ -310,10 +348,14 @@ func _movement_purpose() -> LegTurn.Purpose:
 	return LegTurn.Purpose.RECOVER
 
 
-## What the player looks at: the ball in play.
+## What the player looks at: the ball in play, the server, or strolling the ground ahead.
 func _watched_point() -> Variant:
-	if not is_instance_valid(ball) or controller.is_strolling():
-		return null
+	if controller.is_strolling():
+		if velocity.length() < 0.5:
+			return null
+		return global_position + velocity.normalized() * STROLL_GAZE
+	if not is_instance_valid(ball):
+		return opponent.global_position + Vector3.UP if is_awaiting_serve() else null
 	return ball.global_position
 
 

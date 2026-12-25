@@ -1,0 +1,21 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://scenes/player/racket/racket_frame.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" path="res://assets/models/racket/textures/rk_frame_nm.png" id="2_normal"]
+[ext_resource type="Texture2D" path="res://assets/models/racket/textures/designs/head_speed_frame.png" id="3_front"]
+[ext_resource type="Texture2D" path="res://assets/models/racket/textures/designs/head_speed_frame_back.png" id="4_back"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_shader")
+shader_parameter/front_texture = ExtResource("3_front")
+shader_parameter/back_texture = ExtResource("4_back")
+shader_parameter/normal_texture = ExtResource("2_normal")
+shader_parameter/normal_strength = 1.0
+shader_parameter/middle = Vector3(-0.13126, 0.065617, 0.05207)
+shader_parameter/front = Vector3(0.23, -0.31, 0.92)
+shader_parameter/grip_end = 0.036
+shader_parameter/roughness = 0.42
+shader_parameter/grip_roughness = 0.9
+shader_parameter/metallic = 0.15
+shader_parameter/lacquer = 0.8

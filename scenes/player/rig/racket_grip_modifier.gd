@@ -1,7 +1,7 @@
 ## Hands on the racket on top of the played animation: the right hand's fingers close around the
 ## handle (the captured motions know no fingers), and a left hand the animation brings to the
 ## racket (a two-handed backhand, the ready stance) holds it: at the handle above the right hand,
-## or up to the throat. Comes after the modifiers that move the body.
+## or up to the throat. Comes before the MirrorModifier: the hands are those of the clips.
 class_name RacketGripModifier
 extends SkeletonModifier3D
 

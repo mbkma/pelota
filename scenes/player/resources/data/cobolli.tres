@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="PlayerData" format=3 uid="uid://iu4gbikx7lsi"]
 
 [ext_resource type="Texture2D" uid="uid://bvxdgbfu40ksb" path="res://assets/textures/players/kit/shirt_shards.png" id="kit_shirt_shards"]
-[ext_resource type="Texture2D" uid="uid://l5pga7tcd7iv" path="res://assets/textures/players/eyes/brown.png" id="1_22rph"]
+[ext_resource type="Texture2D" uid="uid://cfrmmj228l4rv" path="res://assets/textures/players/eyes/grey.png" id="1_22rph"]
 [ext_resource type="Script" uid="uid://dg7ef54pw6mxq" path="res://scenes/player/player_appearance.gd" id="1_u7rou"]
 [ext_resource type="Script" uid="uid://cd0bttd1hdx0f" path="res://scenes/player/kit/kit_design.gd" id="2_22rph"]
 [ext_resource type="AudioStream" uid="uid://cld7tk0qw23l7" path="res://assets/sounds/effects/umpire/names/cobolli.ogg" id="2_nqo3j"]
@@ -11,6 +11,9 @@
 [ext_resource type="Script" uid="uid://cm16m50fsryb1" path="res://scenes/player/player_stats_profile.gd" id="4_f2se5"]
 [ext_resource type="Texture2D" uid="uid://c62f2lf7du1ci" path="res://assets/textures/players/skin/light.png" id="5_x6byg"]
 [ext_resource type="PackedScene" uid="uid://k2xfukeei6qn" path="res://assets/models/players/cobolli/cobolli.glb" id="6_4dwqw"]
+[ext_resource type="Texture2D" path="res://assets/textures/players/faces/cobolli.png" id="face"]
+[ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/cobolli.tres" id="cobolli_style"]
+[ext_resource type="Resource" path="res://scenes/player/resources/return_styles/hop.tres" id="return_style"]
 
 [sub_resource type="Resource" id="Resource_nbpr3"]
 script = ExtResource("2_22rph")
@@ -30,8 +33,9 @@ accessory_color = Color(0.95, 0.95, 0.95, 1)
 
 [sub_resource type="Resource" id="Resource_55sek"]
 script = ExtResource("1_u7rou")
+face_texture = ExtResource("face")
 hair_color = Color(0.36, 0.26, 0.18, 1)
-skin_tint = Color(0.97, 0.9, 0.83, 1)
+skin_tint = Color(0.950, 0.957, 0.976, 1)
 skin_texture = ExtResource("5_x6byg")
 eye_texture = ExtResource("1_22rph")
 kit = SubResource("Resource_nbpr3")
@@ -79,6 +83,10 @@ play_style = SubResource("Resource_1qcwb")
 stats = SubResource("Resource_p7jw0")
 body = ExtResource("6_4dwqw")
 appearance = SubResource("Resource_55sek")
+stroke_style = ExtResource("cobolli_style")
+return_style = ExtResource("return_style")
+first_return_depth = 2.8
+second_return_depth = 1.8
 racket = ExtResource("3_sig6m")
 name_call = ExtResource("2_nqo3j")
 fact = "He played soccer in the youth teams of Roma before he chose tennis."

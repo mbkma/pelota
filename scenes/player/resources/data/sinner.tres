@@ -8,6 +8,7 @@
 [ext_resource type="Resource" uid="uid://dlknm0vi72mmj" path="res://scenes/player/resources/play_styles/sinner.tres" id="3_09isn"]
 [ext_resource type="PackedScene" uid="uid://bru1or8wq1aud" path="res://assets/models/players/sinner/sinner.glb" id="20_body"]
 [ext_resource type="Resource" uid="uid://b2lg67qebbxj" path="res://scenes/player/resources/stroke_styles/sinner.tres" id="30_strokes"]
+[ext_resource type="Resource" path="res://scenes/player/resources/return_styles/sway.tres" id="return_style"]
 
 [sub_resource type="Resource" id="Resource_sinner_stats"]
 script = ExtResource("2")
@@ -44,6 +45,9 @@ stats = SubResource("Resource_sinner_stats")
 body = ExtResource("20_body")
 appearance = ExtResource("1_pv02q")
 stroke_style = ExtResource("30_strokes")
+return_style = ExtResource("return_style")
+first_return_depth = 1.9
+second_return_depth = 1.0
 racket = ExtResource("3_3i8a4")
 name_call = ExtResource("2_u52eo")
 fact = "He was one of Italy's best young ski racers before he left home at 13 to play tennis."

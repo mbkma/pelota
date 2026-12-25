@@ -88,7 +88,7 @@ func create_serve(player: Player, type: ServeType) -> Stroke:
 			stroke.stroke_spin *= _spin_share(player, Stroke.StrokeType.BACKHAND_SLICE)
 		ServeType.KICK:
 			stroke.stroke_spin *= _spin_share(player, Stroke.StrokeType.FOREHAND)
-	if player.player_data.hand == "L":
+	if player.player_data.is_left_handed():
 		stroke.stroke_spin.x *= -1.0
 	return stroke
 

@@ -120,6 +120,7 @@ static func _stat_texts(s: MatchStatistics) -> Dictionary[String, String]:
 		"Break points saved": _ratio(s.break_points_saved, s.break_points_faced),
 		"Winners": str(s.winners),
 		"Errors": str(s.errors),
+		"Unforced errors": str(s.unforced_errors),
 		"Net points won": _ratio(s.net_points_won, s.net_points_played),
 		"Total points won": str(s.total_points_won),
 		"Distance covered": "%d m" % roundi(s.distance_covered),

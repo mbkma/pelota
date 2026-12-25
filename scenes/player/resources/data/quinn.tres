@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://cm16m50fsryb1" path="res://scenes/player/player_stats_profile.gd" id="4_8pilc"]
 [ext_resource type="Texture2D" uid="uid://bflvdevgxobnc" path="res://assets/textures/players/skin/olive_mature.png" id="6_farim"]
 [ext_resource type="PackedScene" uid="uid://cgcfd1h03a012" path="res://assets/models/players/generic_l/generic_l.glb" id="7_26oia"]
+[ext_resource type="Resource" path="res://scenes/player/resources/return_styles/tall.tres" id="return_style"]
 
 [sub_resource type="Resource" id="Resource_qpbuu"]
 script = ExtResource("2_vcj5o")
@@ -77,6 +78,9 @@ play_style = SubResource("Resource_85y0n")
 stats = SubResource("Resource_50ydb")
 body = ExtResource("7_26oia")
 appearance = SubResource("Resource_tymr4")
+return_style = ExtResource("return_style")
+first_return_depth = 2.3
+second_return_depth = 1.3
 racket = ExtResource("3_bxgte")
 name_call = ExtResource("2_pgtx3")
 fact = "He was the US college champion in 2023, for the University of Georgia."

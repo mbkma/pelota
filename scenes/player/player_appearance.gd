@@ -11,6 +11,9 @@ const UNSET_COLOR := Color(0, 0, 0, 0)
 ## Skin tone (from assets/textures/players/skin/) and a tint over it
 @export var skin_texture: Texture2D
 @export var skin_tint: Color = UNSET_COLOR
+## The face painted from photos (see pelota-files/tools/faces/photo_faces.py), over the skin where
+## its alpha says so; it has the brows and a short beard, and its body the shape that goes with it
+@export var face_texture: Texture2D
 ## Eye color (from assets/textures/players/eyes/)
 @export var eye_texture: Texture2D
 ## Color of the hair and the eyebrows

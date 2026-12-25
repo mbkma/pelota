@@ -1,0 +1,173 @@
+[gd_resource type="Resource" script_class="AnimationSetImport" format=3]
+
+[ext_resource type="Script" uid="uid://b8hbrkn7o3y3c" path="res://scenes/player/rig/animation_set_import.gd" id="1_set"]
+[ext_resource type="Script" uid="uid://l46m2y770xo0" path="res://scenes/player/rig/animation_clip_import.gd" id="2_clip"]
+
+[sub_resource type="Resource" id="fils_forehand"]
+script = ExtResource("2_clip")
+source = &"fils_forehand_built"
+name = &"fils_forehand"
+markers = Dictionary[StringName, float]({
+&"hit": 0.908,
+&"swing": 0.767
+})
+
+[sub_resource type="Resource" id="fils_forehand_down"]
+script = ExtResource("2_clip")
+source = &"fils_forehand_down_built"
+name = &"fils_forehand_down"
+markers = Dictionary[StringName, float]({
+&"hit": 0.908,
+&"swing": 0.767
+})
+
+[sub_resource type="Resource" id="fils_forehand_up"]
+script = ExtResource("2_clip")
+source = &"fils_forehand_up_built"
+name = &"fils_forehand_up"
+markers = Dictionary[StringName, float]({
+&"hit": 0.908,
+&"swing": 0.767
+})
+
+[sub_resource type="Resource" id="fils_backhand"]
+script = ExtResource("2_clip")
+source = &"fils_backhand_built"
+name = &"fils_backhand"
+markers = Dictionary[StringName, float]({
+&"hit": 0.8,
+&"swing": 0.683
+})
+
+[sub_resource type="Resource" id="fils_backhand_down"]
+script = ExtResource("2_clip")
+source = &"fils_backhand_down_built"
+name = &"fils_backhand_down"
+markers = Dictionary[StringName, float]({
+&"hit": 0.8,
+&"swing": 0.683
+})
+
+[sub_resource type="Resource" id="fils_backhand_up"]
+script = ExtResource("2_clip")
+source = &"fils_backhand_up_built"
+name = &"fils_backhand_up"
+markers = Dictionary[StringName, float]({
+&"hit": 0.8,
+&"swing": 0.683
+})
+
+[sub_resource type="Resource" id="fils_serve"]
+script = ExtResource("2_clip")
+source = &"fils_serve_built"
+name = &"fils_serve"
+markers = Dictionary[StringName, float]({
+&"hit": 1.975,
+&"swing": 1.883,
+&"toss": 0.7
+})
+
+[sub_resource type="Resource" id="fils_forehand_return"]
+script = ExtResource("2_clip")
+source = &"fils_forehand_return_built"
+name = &"fils_forehand_return"
+markers = Dictionary[StringName, float]({
+&"hit": 0.561,
+&"swing": 0.42
+})
+
+[sub_resource type="Resource" id="fils_forehand_return_down"]
+script = ExtResource("2_clip")
+source = &"fils_forehand_return_down_built"
+name = &"fils_forehand_return_down"
+markers = Dictionary[StringName, float]({
+&"hit": 0.561,
+&"swing": 0.42
+})
+
+[sub_resource type="Resource" id="fils_forehand_return_up"]
+script = ExtResource("2_clip")
+source = &"fils_forehand_return_up_built"
+name = &"fils_forehand_return_up"
+markers = Dictionary[StringName, float]({
+&"hit": 0.561,
+&"swing": 0.42
+})
+
+[sub_resource type="Resource" id="fils_backhand_return"]
+script = ExtResource("2_clip")
+source = &"fils_backhand_return_built"
+name = &"fils_backhand_return"
+markers = Dictionary[StringName, float]({
+&"hit": 0.537,
+&"swing": 0.42
+})
+
+[sub_resource type="Resource" id="fils_backhand_return_down"]
+script = ExtResource("2_clip")
+source = &"fils_backhand_return_down_built"
+name = &"fils_backhand_return_down"
+markers = Dictionary[StringName, float]({
+&"hit": 0.537,
+&"swing": 0.42
+})
+
+[sub_resource type="Resource" id="fils_backhand_return_up"]
+script = ExtResource("2_clip")
+source = &"fils_backhand_return_up_built"
+name = &"fils_backhand_return_up"
+markers = Dictionary[StringName, float]({
+&"hit": 0.537,
+&"swing": 0.42
+})
+
+[sub_resource type="Resource" id="fils_backhand_slice"]
+script = ExtResource("2_clip")
+source = &"fils_backhand_slice_built"
+name = &"fils_backhand_slice"
+markers = Dictionary[StringName, float]({
+&"hit": 0.967,
+&"swing": 0.867
+})
+
+[sub_resource type="Resource" id="fils_backhand_slice_down"]
+script = ExtResource("2_clip")
+source = &"fils_backhand_slice_down_built"
+name = &"fils_backhand_slice_down"
+markers = Dictionary[StringName, float]({
+&"hit": 0.967,
+&"swing": 0.867
+})
+
+[sub_resource type="Resource" id="fils_backhand_drop"]
+script = ExtResource("2_clip")
+source = &"fils_backhand_drop_built"
+name = &"fils_backhand_drop"
+markers = Dictionary[StringName, float]({
+&"hit": 1.2087,
+&"swing": 1.0837
+})
+
+[sub_resource type="Resource" id="fils_backhand_drop_down"]
+script = ExtResource("2_clip")
+source = &"fils_backhand_drop_down_built"
+name = &"fils_backhand_drop_down"
+markers = Dictionary[StringName, float]({
+&"hit": 1.2087,
+&"swing": 1.0837
+})
+
+[sub_resource type="Resource" id="fils_serve_bounce"]
+script = ExtResource("2_clip")
+source = &"fils_serve_bounce_built"
+name = &"fils_serve_bounce"
+loop = true
+markers = Dictionary[StringName, float]({
+&"catch": 0.502,
+&"drop": 0.167
+})
+
+[resource]
+script = ExtResource("1_set")
+output_dir = "res://scenes/player/animations"
+clips = Array[ExtResource("2_clip")]([SubResource("fils_forehand"), SubResource("fils_forehand_down"), SubResource("fils_forehand_up"), SubResource("fils_backhand"), SubResource("fils_backhand_down"), SubResource("fils_backhand_up"), SubResource("fils_serve"), SubResource("fils_serve_bounce"), SubResource("fils_forehand_return"), SubResource("fils_forehand_return_down"), SubResource("fils_forehand_return_up"), SubResource("fils_backhand_return"), SubResource("fils_backhand_return_down"), SubResource("fils_backhand_return_up"), SubResource("fils_backhand_slice"), SubResource("fils_backhand_slice_down"), SubResource("fils_backhand_drop"), SubResource("fils_backhand_drop_down")])

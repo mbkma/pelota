@@ -1,0 +1,137 @@
+[gd_resource type="Resource" script_class="AnimationSetImport" format=3]
+
+[ext_resource type="Script" uid="uid://b8hbrkn7o3y3c" path="res://scenes/player/rig/animation_set_import.gd" id="1_set"]
+[ext_resource type="Script" uid="uid://l46m2y770xo0" path="res://scenes/player/rig/animation_clip_import.gd" id="2_clip"]
+
+[sub_resource type="Resource" id="cobolli_forehand"]
+script = ExtResource("2_clip")
+source = &"cobolli_forehand_built"
+name = &"cobolli_forehand"
+markers = Dictionary[StringName, float]({
+&"hit": 0.9,
+&"swing": 0.767
+})
+
+[sub_resource type="Resource" id="cobolli_forehand_down"]
+script = ExtResource("2_clip")
+source = &"cobolli_forehand_down_built"
+name = &"cobolli_forehand_down"
+markers = Dictionary[StringName, float]({
+&"hit": 0.9,
+&"swing": 0.767
+})
+
+[sub_resource type="Resource" id="cobolli_forehand_up"]
+script = ExtResource("2_clip")
+source = &"cobolli_forehand_up_built"
+name = &"cobolli_forehand_up"
+markers = Dictionary[StringName, float]({
+&"hit": 0.9,
+&"swing": 0.767
+})
+
+[sub_resource type="Resource" id="cobolli_backhand"]
+script = ExtResource("2_clip")
+source = &"cobolli_backhand_built"
+name = &"cobolli_backhand"
+markers = Dictionary[StringName, float]({
+&"hit": 0.958,
+&"swing": 0.833
+})
+
+[sub_resource type="Resource" id="cobolli_backhand_down"]
+script = ExtResource("2_clip")
+source = &"cobolli_backhand_down_built"
+name = &"cobolli_backhand_down"
+markers = Dictionary[StringName, float]({
+&"hit": 0.958,
+&"swing": 0.833
+})
+
+[sub_resource type="Resource" id="cobolli_backhand_up"]
+script = ExtResource("2_clip")
+source = &"cobolli_backhand_up_built"
+name = &"cobolli_backhand_up"
+markers = Dictionary[StringName, float]({
+&"hit": 0.958,
+&"swing": 0.833
+})
+
+[sub_resource type="Resource" id="cobolli_serve"]
+script = ExtResource("2_clip")
+source = &"cobolli_serve_built"
+name = &"cobolli_serve"
+markers = Dictionary[StringName, float]({
+&"hit": 1.208,
+&"swing": 1.117,
+&"toss": 0.4
+})
+
+[sub_resource type="Resource" id="cobolli_forehand_return"]
+script = ExtResource("2_clip")
+source = &"cobolli_forehand_return_built"
+name = &"cobolli_forehand_return"
+markers = Dictionary[StringName, float]({
+&"hit": 0.553,
+&"swing": 0.42
+})
+
+[sub_resource type="Resource" id="cobolli_forehand_return_down"]
+script = ExtResource("2_clip")
+source = &"cobolli_forehand_return_down_built"
+name = &"cobolli_forehand_return_down"
+markers = Dictionary[StringName, float]({
+&"hit": 0.553,
+&"swing": 0.42
+})
+
+[sub_resource type="Resource" id="cobolli_forehand_return_up"]
+script = ExtResource("2_clip")
+source = &"cobolli_forehand_return_up_built"
+name = &"cobolli_forehand_return_up"
+markers = Dictionary[StringName, float]({
+&"hit": 0.553,
+&"swing": 0.42
+})
+
+[sub_resource type="Resource" id="cobolli_backhand_return"]
+script = ExtResource("2_clip")
+source = &"cobolli_backhand_return_built"
+name = &"cobolli_backhand_return"
+markers = Dictionary[StringName, float]({
+&"hit": 0.545,
+&"swing": 0.42
+})
+
+[sub_resource type="Resource" id="cobolli_backhand_return_down"]
+script = ExtResource("2_clip")
+source = &"cobolli_backhand_return_down_built"
+name = &"cobolli_backhand_return_down"
+markers = Dictionary[StringName, float]({
+&"hit": 0.545,
+&"swing": 0.42
+})
+
+[sub_resource type="Resource" id="cobolli_backhand_return_up"]
+script = ExtResource("2_clip")
+source = &"cobolli_backhand_return_up_built"
+name = &"cobolli_backhand_return_up"
+markers = Dictionary[StringName, float]({
+&"hit": 0.545,
+&"swing": 0.42
+})
+
+[sub_resource type="Resource" id="cobolli_serve_bounce"]
+script = ExtResource("2_clip")
+source = &"cobolli_serve_bounce_built"
+name = &"cobolli_serve_bounce"
+loop = true
+markers = Dictionary[StringName, float]({
+&"catch": 0.502,
+&"drop": 0.167
+})
+
+[resource]
+script = ExtResource("1_set")
+output_dir = "res://scenes/player/animations"
+clips = Array[ExtResource("2_clip")]([SubResource("cobolli_forehand"), SubResource("cobolli_forehand_down"), SubResource("cobolli_forehand_up"), SubResource("cobolli_backhand"), SubResource("cobolli_backhand_down"), SubResource("cobolli_backhand_up"), SubResource("cobolli_serve"), SubResource("cobolli_serve_bounce"), SubResource("cobolli_forehand_return"), SubResource("cobolli_forehand_return_down"), SubResource("cobolli_forehand_return_up"), SubResource("cobolli_backhand_return"), SubResource("cobolli_backhand_return_down"), SubResource("cobolli_backhand_return_up")])

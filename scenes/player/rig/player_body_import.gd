@@ -1,15 +1,16 @@
-## Post-import script of the player bodies (see pelota-files/tools/blender/generate_players.py): a rig
-## retargeted to the Pelota skeleton profile (see mpfb_bone_map.tres) with its meshes named by
+## Post-import script of the player bodies (see pelota-files/tools/blender/generate_players.py): a
+## rig retargeted to the Pelota skeleton profile (see mpfb_bone_map.tres) with its meshes named by
 ## slot. Adds the attachments the player model hangs the racket, the sweat drops and the ball held
-## for the serve on, and gives the shirt its rest positions for the sweat patches.
+## for the serve on, and gives the garments their rest positions for the logos and the sweat
+## patches.
 @tool
 extends EditorScenePostImport
 
-## Mesh slots every body has (see Model); some also have a Beard, a Cap, a Collar or a Necklace
+## Mesh slots every body has (see Model); some also have Eyebrows, a Beard, a Cap, a Collar
+## or a Necklace
 const SLOTS: Array[StringName] = [
 	&"Body",
 	&"Eyes",
-	&"Eyebrows",
 	&"Eyelashes",
 	&"Hair",
 	&"Shirt",
@@ -20,8 +21,10 @@ const SLOTS: Array[StringName] = [
 	&"WristbandLeft",
 	&"WristbandRight",
 ]
-## Height (m) of the head bone of the default body: the shirt rest positions of every body are
-## scaled to it, so the sweat patches lie on the same parts of every shirt
+## Mesh slots that get their rest positions
+const REST_POSITION_SLOTS: Array[StringName] = [&"Shirt", &"Shorts", &"Shoes", &"Cap"]
+## Height (m) of the head bone of the default body: the rest positions of every body are scaled to
+## it, so the logos and the sweat patches lie on the same parts of every garment
 const REFERENCE_HEAD_HEIGHT: float = 1.683
 ## Attachments added to the skeleton, by the bone they follow
 const ATTACHMENTS: Dictionary[StringName, StringName] = {
@@ -44,9 +47,11 @@ func _post_import(scene: Node) -> Object:
 		skeleton.add_child(attachment)
 		attachment.owner = scene
 		attachment.unique_name_in_owner = true
-	var shirt: MeshInstance3D = _find_mesh(scene, &"Shirt")
 	var head_height: float = skeleton.get_bone_global_rest(skeleton.find_bone(&"Head")).origin.y
-	shirt.mesh = _with_rest_positions(shirt.mesh, REFERENCE_HEAD_HEIGHT / head_height)
+	for slot in REST_POSITION_SLOTS:
+		var garment: MeshInstance3D = _find_mesh(scene, slot)
+		if garment:
+			garment.mesh = _with_rest_positions(garment.mesh, REFERENCE_HEAD_HEIGHT / head_height)
 	return scene
 
 
@@ -54,8 +59,9 @@ func _find_mesh(scene: Node, slot: StringName) -> MeshInstance3D:
 	return scene.find_child(slot, true, false) as MeshInstance3D
 
 
-## `mesh` with each vertex's rest position, scaled by `scale`, also in CUSTOM0, for the sweat
-## patches (see sweat_patches.gdshader), which have to follow the cloth when the player moves.
+## `mesh` with each vertex's rest position, scaled by `scale`, also in CUSTOM0, for the logos (see
+## kit.gdshader) and the sweat patches (see sweat_patches.gdshader), which have to follow the cloth
+## when the player moves.
 func _with_rest_positions(mesh: ArrayMesh, scale: float) -> ArrayMesh:
 	var result := ArrayMesh.new()
 	result.resource_name = mesh.resource_name

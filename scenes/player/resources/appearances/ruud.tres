@@ -5,6 +5,30 @@
 [ext_resource type="Script" uid="uid://cd0bttd1hdx0f" path="res://scenes/player/kit/kit_design.gd" id="2_kit"]
 [ext_resource type="Texture2D" uid="uid://c62f2lf7du1ci" path="res://assets/textures/players/skin/light.png" id="3_skin"]
 [ext_resource type="Texture2D" uid="uid://gmnj4i3wksi0" path="res://assets/textures/players/eyes/blue.png" id="4_eyes"]
+[ext_resource type="Script" path="res://scenes/player/kit/kit_logo.gd" id="logo_script"]
+[ext_resource type="Texture2D" path="res://assets/textures/players/kit/logos/balls_and_wedges.png" id="logo_balls_and_wedges"]
+[ext_resource type="Texture2D" path="res://assets/textures/players/faces/ruud.png" id="face"]
+
+[sub_resource type="Resource" id="KitLogo_chest_left"]
+script = ExtResource("logo_script")
+texture = ExtResource("logo_balls_and_wedges")
+place = 0
+color = Color(0.949, 0.949, 0.949, 1)
+width = 0.034
+
+[sub_resource type="Resource" id="KitLogo_shorts_left"]
+script = ExtResource("logo_script")
+texture = ExtResource("logo_balls_and_wedges")
+place = 6
+color = Color(0.949, 0.949, 0.949, 1)
+width = 0.032
+
+[sub_resource type="Resource" id="KitLogo_shoe_outsides"]
+script = ExtResource("logo_script")
+texture = ExtResource("logo_balls_and_wedges")
+place = 9
+color = Color(0.157, 0.353, 0.298, 1)
+width = 0.05
 
 [sub_resource type="Resource" id="Resource_kit"]
 script = ExtResource("2_kit")
@@ -23,10 +47,13 @@ shoes_sole_color = Color(0.95, 0.95, 0.95, 1)
 shoes_trim_color = Color(0.1, 0.27, 0.22, 1)
 accessory_color = Color(0.95, 0.95, 0.95, 1)
 wristbands = true
+logos = Array[ExtResource("logo_script")]([SubResource("KitLogo_chest_left"), SubResource("KitLogo_shorts_left"), SubResource("KitLogo_shoe_outsides")])
 
 [resource]
 script = ExtResource("1_script")
 skin_texture = ExtResource("3_skin")
+skin_tint = Color(0.877, 0.877, 0.895, 1)
+face_texture = ExtResource("face")
 eye_texture = ExtResource("4_eyes")
 hair_color = Color(0.4, 0.29, 0.2, 1)
 kit = SubResource("Resource_kit")

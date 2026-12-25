@@ -11,6 +11,30 @@
 [ext_resource type="Script" uid="uid://cm16m50fsryb1" path="res://scenes/player/player_stats_profile.gd" id="4_6nyxb"]
 [ext_resource type="PackedScene" uid="uid://dgbk54un7oxcr" path="res://assets/models/players/khachanov/khachanov.glb" id="7_7iha8"]
 [ext_resource type="Texture2D" uid="uid://c62f2lf7du1ci" path="res://assets/textures/players/skin/light.png" id="7_21env"]
+[ext_resource type="Script" path="res://scenes/player/kit/kit_logo.gd" id="logo_script"]
+[ext_resource type="Texture2D" path="res://assets/textures/players/kit/logos/swoosh.png" id="logo_swoosh"]
+[ext_resource type="Resource" path="res://scenes/player/resources/return_styles/sway.tres" id="return_style"]
+
+[sub_resource type="Resource" id="KitLogo_chest_left"]
+script = ExtResource("logo_script")
+texture = ExtResource("logo_swoosh")
+place = 0
+color = Color(0.07, 0.07, 0.08, 1)
+width = 0.045
+
+[sub_resource type="Resource" id="KitLogo_shorts_left"]
+script = ExtResource("logo_script")
+texture = ExtResource("logo_swoosh")
+place = 6
+color = Color(0.949, 0.949, 0.949, 1)
+width = 0.041
+
+[sub_resource type="Resource" id="KitLogo_shoe_outsides"]
+script = ExtResource("logo_script")
+texture = ExtResource("logo_swoosh")
+place = 9
+color = Color(0.07, 0.07, 0.08, 1)
+width = 0.13
 
 [sub_resource type="Resource" id="Resource_ets37"]
 script = ExtResource("2_otnqs")
@@ -28,6 +52,7 @@ shoes_sole_color = Color(0.95, 0.95, 0.95, 1)
 shoes_trim_color = Color(0.24, 0.25, 0.28, 1)
 accessory_color = Color(0.95, 0.95, 0.95, 1)
 wristbands = true
+logos = Array[ExtResource("logo_script")]([SubResource("KitLogo_chest_left"), SubResource("KitLogo_shorts_left"), SubResource("KitLogo_shoe_outsides")])
 
 [sub_resource type="Resource" id="Resource_06nn5"]
 script = ExtResource("1_wrqtt")
@@ -81,6 +106,9 @@ play_style = SubResource("Resource_k5ct2")
 stats = SubResource("Resource_pjqst")
 body = ExtResource("7_7iha8")
 appearance = SubResource("Resource_06nn5")
+return_style = ExtResource("return_style")
+first_return_depth = 2.6
+second_return_depth = 1.6
 racket = ExtResource("3_25sjk")
 name_call = ExtResource("2_3uvvv")
 fact = "He won the silver medal at the Tokyo Olympics."

@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://cm16m50fsryb1" path="res://scenes/player/player_stats_profile.gd" id="4_55yb3"]
 [ext_resource type="Texture2D" uid="uid://c62f2lf7du1ci" path="res://assets/textures/players/skin/light.png" id="6_2wu28"]
 [ext_resource type="PackedScene" uid="uid://c855bp2eod7y5" path="res://assets/models/players/humbert/humbert.glb" id="7_2wu28"]
+[ext_resource type="Resource" path="res://scenes/player/resources/return_styles/sway.tres" id="return_style"]
 
 [sub_resource type="Resource" id="Resource_kl5xn"]
 script = ExtResource("2_u1v6b")
@@ -80,5 +81,8 @@ play_style = SubResource("Resource_vyjrm")
 stats = SubResource("Resource_48h4y")
 body = ExtResource("7_2wu28")
 appearance = SubResource("Resource_fum3d")
+return_style = ExtResource("return_style")
+first_return_depth = 1.3
+second_return_depth = 0.4
 racket = ExtResource("3_gld78")
 name_call = ExtResource("2_teb8m")

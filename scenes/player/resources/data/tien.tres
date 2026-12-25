@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://cm16m50fsryb1" path="res://scenes/player/player_stats_profile.gd" id="4_40t2e"]
 [ext_resource type="Texture2D" uid="uid://c62f2lf7du1ci" path="res://assets/textures/players/skin/light.png" id="6_2xnak"]
 [ext_resource type="PackedScene" uid="uid://b27t3i1o3277l" path="res://assets/models/players/tien/tien.glb" id="6_c1rxn"]
+[ext_resource type="Resource" path="res://scenes/player/resources/return_styles/sway.tres" id="return_style"]
 
 [sub_resource type="Resource" id="Resource_80nmw"]
 script = ExtResource("2_vev1s")
@@ -78,6 +79,9 @@ play_style = SubResource("Resource_ahiiy")
 stats = SubResource("Resource_c2w3y")
 body = ExtResource("6_c1rxn")
 appearance = SubResource("Resource_2xnak")
+return_style = ExtResource("return_style")
+first_return_depth = 1.6
+second_return_depth = 0.8
 racket = ExtResource("3_l1vx7")
 name_call = ExtResource("2_aipj6")
 fact = "His mother was a teacher, so he is called Learner. His father is a lawyer, so his sister is called Justice."

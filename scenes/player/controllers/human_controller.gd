@@ -525,6 +525,7 @@ func _shot_spread(quality: float) -> ShotRisk.Spread:
 	var shot := ShotRisk.Shot.new()
 	shot.forward = -player.global_basis.z
 	shot.right = player.global_basis.x
+	shot.is_left_handed = player.player_data.is_left_handed()
 	shot.contact = player.global_position
 	shot.is_drop = _stroke_action == InputDevice.Action.DROP_SHOT
 	if _pending_stroke:
@@ -599,7 +600,8 @@ func _late_shot_target() -> Vector3:
 ## for a ball near the middle, see SIDE_SWITCH_MARGIN).
 ## A ball taken before the bounce is volleyed (a drop shot becomes a drop volley).
 func _build_rally_stroke(step: TrajectoryStep) -> Stroke:
-	var side: float = (step.point - player.global_position).dot(player.global_basis.x)
+	var to_ball: Vector3 = step.point - player.global_position
+	var side: float = to_ball.dot(player.model.forehand_direction())
 	if _forehand_side == null or absf(side) > SIDE_SWITCH_MARGIN:
 		_forehand_side = side > 0.0
 	var stroke: Stroke = STROKES.create_rally_stroke(player, step, _stroke_action, _forehand_side)

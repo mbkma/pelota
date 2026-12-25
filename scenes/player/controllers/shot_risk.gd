@@ -120,6 +120,7 @@ class Shot:
 	## Topspin of the incoming ball in [-1, 1]
 	var incoming_topspin: float = 0.0
 	var is_forehand: bool = true
+	var is_left_handed: bool = false
 	var is_drop: bool = false
 	var earliness: float = ContactWindow.STANDARD
 	## Timing quality in [0, 1]
@@ -230,8 +231,8 @@ func _direction_factor(shot: Shot, along: Vector3, pace: float) -> float:
 	var back: Vector3 = -shot.incoming_velocity
 	back.y = 0.0
 	var natural: float = _ground_angle(back, shot) if back.length() > 0.01 else 0.0
-	# Across the body is to the left of a forehand, to the right of a backhand.
-	var across: float = -1.0 if shot.is_forehand else 1.0
+	# Across the body is to the left of a right-hander's forehand, to the right of its backhand.
+	var across: float = -1.0 if shot.is_forehand != shot.is_left_handed else 1.0
 	var pull: float = (
 		pull_degrees + (shot.earliness - ContactWindow.STANDARD) * pull_degrees_per_earliness
 	)

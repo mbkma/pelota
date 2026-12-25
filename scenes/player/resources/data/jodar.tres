@@ -10,7 +10,10 @@
 [ext_resource type="Resource" uid="uid://c731jty5tjwui" path="res://scenes/player/racket/designs/head_speed.tres" id="3_rr8yl"]
 [ext_resource type="Script" uid="uid://cm16m50fsryb1" path="res://scenes/player/player_stats_profile.gd" id="4_6gpjo"]
 [ext_resource type="Texture2D" uid="uid://bflvdevgxobnc" path="res://assets/textures/players/skin/olive_mature.png" id="6_t7gba"]
-[ext_resource type="PackedScene" uid="uid://bsgknp5b7w8gh" path="res://assets/models/players/generic_k/generic_k.glb" id="7_l1qvr"]
+[ext_resource type="PackedScene" path="res://assets/models/players/jodar/jodar.glb" id="7_l1qvr"]
+[ext_resource type="Texture2D" path="res://assets/textures/players/faces/jodar.png" id="face"]
+[ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/jodar.tres" id="jodar_style"]
+[ext_resource type="Resource" path="res://scenes/player/resources/return_styles/sway.tres" id="return_style"]
 
 [sub_resource type="Resource" id="Resource_w6rp6"]
 script = ExtResource("2_n37p2")
@@ -31,6 +34,8 @@ headband = true
 
 [sub_resource type="Resource" id="Resource_khowl"]
 script = ExtResource("1_cm12t")
+skin_tint = Color(1.000, 0.980, 1.000, 1)
+face_texture = ExtResource("face")
 hair_color = Color(0.13, 0.1, 0.09, 1)
 skin_texture = ExtResource("6_t7gba")
 eye_texture = ExtResource("1_xmu1e")
@@ -79,5 +84,9 @@ play_style = SubResource("Resource_geopl")
 stats = SubResource("Resource_xmu1e")
 body = ExtResource("7_l1qvr")
 appearance = SubResource("Resource_khowl")
+stroke_style = ExtResource("jodar_style")
+return_style = ExtResource("return_style")
+first_return_depth = 2.0
+second_return_depth = 1.0
 racket = ExtResource("3_rr8yl")
 name_call = ExtResource("2_0ytir")

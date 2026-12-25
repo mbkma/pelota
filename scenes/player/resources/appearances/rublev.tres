@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://cd0bttd1hdx0f" path="res://scenes/player/kit/kit_design.gd" id="2_kit"]
 [ext_resource type="Texture2D" uid="uid://nskneqkrfngh" path="res://assets/textures/players/skin/light_2.png" id="3_skin"]
 [ext_resource type="Texture2D" uid="uid://gmnj4i3wksi0" path="res://assets/textures/players/eyes/blue.png" id="4_eyes"]
+[ext_resource type="Texture2D" path="res://assets/textures/players/faces/rublev.png" id="face"]
 
 [sub_resource type="Resource" id="Resource_kit"]
 script = ExtResource("2_kit")
@@ -27,6 +28,8 @@ wristbands = true
 [resource]
 script = ExtResource("1_script")
 skin_texture = ExtResource("3_skin")
+skin_tint = Color(1.000, 1.000, 1.000, 1)
+face_texture = ExtResource("face")
 eye_texture = ExtResource("4_eyes")
-hair_color = Color(0.6, 0.38, 0.25, 1)
+hair_color = Color(0.42, 0.27, 0.17, 1)
 kit = SubResource("Resource_kit")

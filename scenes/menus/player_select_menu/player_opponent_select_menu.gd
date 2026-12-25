@@ -4,7 +4,8 @@ extends Control
 ## without a device is AI controlled. A device on a side picks that side's character with up
 ## and down and confirms with its accept button (A / Enter). The start button gets the focus
 ## once every human player has confirmed. Cancel (B / Esc) on a confirmed device takes the
-## confirmation back; otherwise it leaves the menu.
+## confirmation back; otherwise it leaves the menu. The selected players stand beside their stats
+## (see PlayerPreview).
 ## In training and for a tournament only player 1 is picked, and a device has to control it.
 
 signal selection_confirmed
@@ -35,6 +36,8 @@ var _players: Array[PlayerData] = []
 @onready var selected_player_label: Label = %SelectedPlayerLabel
 @onready var selected_opponent_label: Label = %SelectedOpponentLabel
 @onready var device_lanes: DeviceLanes = %DeviceLanes
+@onready var player_preview: PlayerPreview = %PlayerPreview
+@onready var opponent_preview: PlayerPreview = %OpponentPreview
 @onready var stats_chart: Chart = %StatsChart
 @onready var start_button: Button = %StartButton
 @onready var title_label: Label = %TitleLabel
@@ -94,6 +97,7 @@ func _apply_one_player_layout() -> void:
 		start_button.text = "Start %s" % Tournament.NAME
 	device_lanes.one_player = true
 	opponent_select_column.hide()
+	opponent_preview.hide()
 
 
 ## Device lanes
@@ -177,6 +181,9 @@ func _refresh_view() -> void:
 
 	selected_player_label.text = _player_summary(player)
 	selected_opponent_label.text = _player_summary(opponent)
+	player_preview.show_player(player)
+	if not _picks_one_player():
+		opponent_preview.show_player(opponent)
 	_plot_stats(player, opponent)
 
 

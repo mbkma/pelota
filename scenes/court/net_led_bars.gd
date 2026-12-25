@@ -2,7 +2,7 @@
 ## they flash red when a ball is called out (a "Fault"), as on the net posts at the US Open.
 ## The bars, their material and their AreaLight3Ds (one on each face, lighting the court on both
 ## sides of the net) are set up in court.tscn, dark: the lights are hidden and their energy set
-## there is the lit one.
+## there is the lit one. The graphics settings hide them in the lower presets.
 class_name NetLedBars
 extends Node3D
 

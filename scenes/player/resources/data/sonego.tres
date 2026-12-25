@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://cm16m50fsryb1" path="res://scenes/player/player_stats_profile.gd" id="4_qocta"]
 [ext_resource type="Texture2D" uid="uid://c62f2lf7du1ci" path="res://assets/textures/players/skin/light.png" id="6_4pmfy"]
 [ext_resource type="PackedScene" uid="uid://dr5m85tq8nh3" path="res://assets/models/players/sonego/sonego.glb" id="7_3uj7g"]
+[ext_resource type="Resource" path="res://scenes/player/resources/return_styles/tall.tres" id="return_style"]
 
 [sub_resource type="Resource" id="Resource_38657"]
 script = ExtResource("2_n7xkq")
@@ -81,5 +82,8 @@ play_style = SubResource("Resource_7wwmt")
 stats = SubResource("Resource_hdoyk")
 body = ExtResource("7_3uj7g")
 appearance = SubResource("Resource_mvt5d")
+return_style = ExtResource("return_style")
+first_return_depth = 1.4
+second_return_depth = 0.6
 racket = ExtResource("3_w4fwv")
 name_call = ExtResource("2_47bre")

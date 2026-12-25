@@ -1,0 +1,137 @@
+[gd_resource type="Resource" script_class="AnimationSetImport" format=3]
+
+[ext_resource type="Script" uid="uid://b8hbrkn7o3y3c" path="res://scenes/player/rig/animation_set_import.gd" id="1_set"]
+[ext_resource type="Script" uid="uid://l46m2y770xo0" path="res://scenes/player/rig/animation_clip_import.gd" id="2_clip"]
+
+[sub_resource type="Resource" id="fritz_forehand"]
+script = ExtResource("2_clip")
+source = &"fritz_forehand_built"
+name = &"fritz_forehand"
+markers = Dictionary[StringName, float]({
+&"hit": 1.033,
+&"swing": 0.9
+})
+
+[sub_resource type="Resource" id="fritz_forehand_down"]
+script = ExtResource("2_clip")
+source = &"fritz_forehand_down_built"
+name = &"fritz_forehand_down"
+markers = Dictionary[StringName, float]({
+&"hit": 1.033,
+&"swing": 0.9
+})
+
+[sub_resource type="Resource" id="fritz_forehand_up"]
+script = ExtResource("2_clip")
+source = &"fritz_forehand_up_built"
+name = &"fritz_forehand_up"
+markers = Dictionary[StringName, float]({
+&"hit": 1.033,
+&"swing": 0.9
+})
+
+[sub_resource type="Resource" id="fritz_backhand"]
+script = ExtResource("2_clip")
+source = &"fritz_backhand_built"
+name = &"fritz_backhand"
+markers = Dictionary[StringName, float]({
+&"hit": 1.042,
+&"swing": 0.917
+})
+
+[sub_resource type="Resource" id="fritz_backhand_down"]
+script = ExtResource("2_clip")
+source = &"fritz_backhand_down_built"
+name = &"fritz_backhand_down"
+markers = Dictionary[StringName, float]({
+&"hit": 1.042,
+&"swing": 0.917
+})
+
+[sub_resource type="Resource" id="fritz_backhand_up"]
+script = ExtResource("2_clip")
+source = &"fritz_backhand_up_built"
+name = &"fritz_backhand_up"
+markers = Dictionary[StringName, float]({
+&"hit": 1.042,
+&"swing": 0.917
+})
+
+[sub_resource type="Resource" id="fritz_serve"]
+script = ExtResource("2_clip")
+source = &"fritz_serve_built"
+name = &"fritz_serve"
+markers = Dictionary[StringName, float]({
+&"hit": 1.158,
+&"swing": 1.067,
+&"toss": 0.283
+})
+
+[sub_resource type="Resource" id="fritz_forehand_return"]
+script = ExtResource("2_clip")
+source = &"fritz_forehand_return_built"
+name = &"fritz_forehand_return"
+markers = Dictionary[StringName, float]({
+&"hit": 0.553,
+&"swing": 0.42
+})
+
+[sub_resource type="Resource" id="fritz_forehand_return_down"]
+script = ExtResource("2_clip")
+source = &"fritz_forehand_return_down_built"
+name = &"fritz_forehand_return_down"
+markers = Dictionary[StringName, float]({
+&"hit": 0.553,
+&"swing": 0.42
+})
+
+[sub_resource type="Resource" id="fritz_forehand_return_up"]
+script = ExtResource("2_clip")
+source = &"fritz_forehand_return_up_built"
+name = &"fritz_forehand_return_up"
+markers = Dictionary[StringName, float]({
+&"hit": 0.553,
+&"swing": 0.42
+})
+
+[sub_resource type="Resource" id="fritz_backhand_return"]
+script = ExtResource("2_clip")
+source = &"fritz_backhand_return_built"
+name = &"fritz_backhand_return"
+markers = Dictionary[StringName, float]({
+&"hit": 0.545,
+&"swing": 0.42
+})
+
+[sub_resource type="Resource" id="fritz_backhand_return_down"]
+script = ExtResource("2_clip")
+source = &"fritz_backhand_return_down_built"
+name = &"fritz_backhand_return_down"
+markers = Dictionary[StringName, float]({
+&"hit": 0.545,
+&"swing": 0.42
+})
+
+[sub_resource type="Resource" id="fritz_backhand_return_up"]
+script = ExtResource("2_clip")
+source = &"fritz_backhand_return_up_built"
+name = &"fritz_backhand_return_up"
+markers = Dictionary[StringName, float]({
+&"hit": 0.545,
+&"swing": 0.42
+})
+
+[sub_resource type="Resource" id="fritz_serve_bounce"]
+script = ExtResource("2_clip")
+source = &"fritz_serve_bounce_built"
+name = &"fritz_serve_bounce"
+loop = true
+markers = Dictionary[StringName, float]({
+&"catch": 0.502,
+&"drop": 0.167
+})
+
+[resource]
+script = ExtResource("1_set")
+output_dir = "res://scenes/player/animations"
+clips = Array[ExtResource("2_clip")]([SubResource("fritz_forehand"), SubResource("fritz_forehand_down"), SubResource("fritz_forehand_up"), SubResource("fritz_backhand"), SubResource("fritz_backhand_down"), SubResource("fritz_backhand_up"), SubResource("fritz_serve"), SubResource("fritz_serve_bounce"), SubResource("fritz_forehand_return"), SubResource("fritz_forehand_return_down"), SubResource("fritz_forehand_return_up"), SubResource("fritz_backhand_return"), SubResource("fritz_backhand_return_down"), SubResource("fritz_backhand_return_up")])

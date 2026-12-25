@@ -34,7 +34,9 @@ const LOCOMOTION_DIRECTIONS: Dictionary[StringName, Vector2] = {
 	&"shuffle_right": Vector2(1, 0),
 }
 ## Gestures and how often they play in a row in Game mode, and the ready stance's clip
-const GESTURES: Dictionary[StringName, int] = {&"split_step": 1, &"serve_bounce": 3}
+const GESTURES: Dictionary[StringName, int] = {&"split_step": 1, SERVE_BOUNCE_SUFFIX: 3}
+## The ball bounces of the players are named "<player>_serve_bounce".
+const SERVE_BOUNCE_SUFFIX: StringName = &"serve_bounce"
 const READY_ANIMATION: StringName = &"ready"
 const TRAVEL_SPEED_META: StringName = &"travel_speed"
 ## Seconds a locomotion clip plays in Game mode before it counts as finished
@@ -249,15 +251,19 @@ func _restart() -> void:
 	var clip: StrokeClip = _stroke_clip(_animation)
 	if clip:
 		_play_stroke(clip)
-	elif _animation in GESTURES:
+	elif _gesture_kind(_animation) in GESTURES:
 		_animator.stop_stroke()
-		_model.hold_ball(_animation == Model.BOUNCE_ANIMATION)
-		_animator.play_gesture(_animation, GESTURES[_animation])
+		_model.hold_ball(_gesture_kind(_animation) == SERVE_BOUNCE_SUFFIX)
+		_animator.play_gesture(_animation, GESTURES[_gesture_kind(_animation)])
 	else:
 		_animator.stop_stroke()
 		_animator.ready_stance = _animation == READY_ANIMATION
 		var direction: Vector2 = LOCOMOTION_DIRECTIONS.get(_animation, Vector2.ZERO)
 		_locomotion = direction * float(animation.get_meta(TRAVEL_SPEED_META, 0.0))
+
+
+func _gesture_kind(animation: StringName) -> StringName:
+	return SERVE_BOUNCE_SUFFIX if animation.ends_with(SERVE_BOUNCE_SUFFIX) else animation
 
 
 func _play_stroke(clip: StrokeClip) -> void:

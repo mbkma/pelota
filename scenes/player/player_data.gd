@@ -23,6 +23,14 @@ extends Resource
 @export var appearance: PlayerAppearance
 ## The strokes the player swings in its own way; none swings the model's.
 @export var stroke_style: StrokeStyle
+@export_group("Return")
+## How the player waits for a serve
+@export
+var return_style: ReturnStyle = preload("res://scenes/player/resources/return_styles/sway.tres")
+## How far (m) behind the baseline the player waits for a first and for a second serve
+@export_range(-1.0, 7.0, 0.1, "suffix:m") var first_return_depth: float = 1.8
+@export_range(-1.0, 7.0, 0.1, "suffix:m") var second_return_depth: float = 0.9
+@export_group("")
 ## The racket the player plays with: its brand and look
 @export var racket: RacketDesign
 ## The umpire saying the player's name (see UmpireCalls)
@@ -34,6 +42,10 @@ extends Resource
 }
 ## A true sentence about the player, shown on TV before a match (see PlayerFactsCard); may be empty
 @export_multiline var fact: String = ""
+
+
+func is_left_handed() -> bool:
+	return hand == "L"
 
 
 ## "Carlos Alcaraz"

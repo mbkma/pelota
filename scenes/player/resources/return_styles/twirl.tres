@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="ReturnStyle" format=3]
+
+[ext_resource type="Script" path="res://scenes/player/return_style.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+waiting_animation = &"return_twirl"
+step_in = 0.45

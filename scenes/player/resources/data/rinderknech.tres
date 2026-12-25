@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://cm16m50fsryb1" path="res://scenes/player/player_stats_profile.gd" id="4_id4hn"]
 [ext_resource type="Texture2D" uid="uid://nny05gg36eqf" path="res://assets/textures/players/skin/olive.png" id="6_fv14y"]
 [ext_resource type="PackedScene" uid="uid://bsgknp5b7w8gh" path="res://assets/models/players/generic_k/generic_k.glb" id="7_iti2d"]
+[ext_resource type="Resource" path="res://scenes/player/resources/return_styles/sway.tres" id="return_style"]
 
 [sub_resource type="Resource" id="Resource_dgjc8"]
 script = ExtResource("2_t2qle")
@@ -80,6 +81,9 @@ play_style = SubResource("Resource_qeb2n")
 stats = SubResource("Resource_ksbty")
 body = ExtResource("7_iti2d")
 appearance = SubResource("Resource_jlyr4")
+return_style = ExtResource("return_style")
+first_return_depth = 1.9
+second_return_depth = 1.0
 racket = ExtResource("3_5f6m4")
 name_call = ExtResource("2_ohvpc")
 fact = "He played college tennis at Texas A&M and lost the 2025 Shanghai final to his cousin."

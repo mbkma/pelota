@@ -12,6 +12,7 @@ extends MarginContainer
 	%ShadowsControl,
 	%AmbientOcclusionControl,
 	%GlowControl,
+	%NetLightsControl,
 	%MeshDetailControl,
 	%TextureFilteringControl,
 	%CrowdDetailControl,

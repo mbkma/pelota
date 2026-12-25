@@ -3,6 +3,9 @@
 ## the photographers' and TV camera operators' places; see CourtsidePropsBuilder), the courtside
 ## TV cameras (one on each player, one on the ball), the cameras on the TV camera platforms and
 ## the match cameras. The props and cameras are placed by hand: move them in the editor.
+## The serve positions lie on the baseline's back edge; the server stands right behind it (see
+## Player.place_to_serve). The receive positions give the side and width a returner stands at for an
+## average depth; how deep it stands is its own (see ReturnPosition).
 class_name Stadium
 extends Node3D
 

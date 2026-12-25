@@ -4,30 +4,73 @@
 [ext_resource type="Script" uid="uid://cd0bttd1hdx0f" path="res://scenes/player/kit/kit_design.gd" id="2_kit"]
 [ext_resource type="Texture2D" uid="uid://c62f2lf7du1ci" path="res://assets/textures/players/skin/light.png" id="3_skin"]
 [ext_resource type="Texture2D" uid="uid://c4ceqhd1p20e7" path="res://assets/textures/players/eyes/brownlight.png" id="4_eyes"]
+[ext_resource type="Texture2D" uid="uid://coq4kf0fqo638" path="res://assets/textures/players/faces/djokovic.png" id="face"]
 [ext_resource type="Texture2D" uid="uid://beal33pib0txu" path="res://assets/textures/players/kit/shirt_collar.png" id="kit_shirt_collar"]
 [ext_resource type="Texture2D" uid="uid://sl16i8cs44sr" path="res://assets/textures/players/kit/shorts_side_stripe.png" id="kit_shorts_side_stripe"]
+[ext_resource type="Texture2D" uid="uid://bh0jlphx6d36n" path="res://assets/textures/players/kit/logos/asics.png" id="logo_asics"]
+[ext_resource type="Texture2D" uid="uid://dewcsuwno0mx1" path="res://assets/textures/players/kit/logos/crocodile.png" id="logo_crocodile"]
+[ext_resource type="Texture2D" uid="uid://d0wg2ri2notys" path="res://assets/textures/players/kit/logos/crossed_stripes.png" id="logo_crossed_stripes"]
+[ext_resource type="Texture2D" uid="uid://dualap0g0avu0" path="res://assets/textures/players/kit/logos/lacoste.png" id="logo_lacoste"]
+[ext_resource type="Script" uid="uid://n6m61cjmsnut" path="res://scenes/player/kit/kit_logo.gd" id="logo_script"]
+
+[sub_resource type="Resource" id="KitLogo_chest_left"]
+script = ExtResource("logo_script")
+texture = ExtResource("logo_crocodile")
+color = Color(0.761, 0.604, 0.333, 1)
+width = 0.042
+
+[sub_resource type="Resource" id="KitLogo_sleeve_right"]
+script = ExtResource("logo_script")
+texture = ExtResource("logo_lacoste")
+place = 5
+color = Color(0.761, 0.604, 0.333, 1)
+width = 0.062
+
+[sub_resource type="Resource" id="KitLogo_sleeve_left"]
+script = ExtResource("logo_script")
+texture = ExtResource("logo_asics")
+place = 4
+color = Color(0.761, 0.604, 0.333, 1)
+width = 0.055
+
+[sub_resource type="Resource" id="KitLogo_shorts_left"]
+script = ExtResource("logo_script")
+texture = ExtResource("logo_crocodile")
+place = 6
+color = Color(0.761, 0.604, 0.333, 1)
+
+[sub_resource type="Resource" id="KitLogo_shoe_outsides"]
+script = ExtResource("logo_script")
+texture = ExtResource("logo_crossed_stripes")
+place = 9
+color = Color(0.761, 0.604, 0.333, 1)
+width = 0.098
+offset = Vector2(-0.012, -0.007)
 
 [sub_resource type="Resource" id="Resource_kit"]
 script = ExtResource("2_kit")
 shirt_pattern = ExtResource("kit_shirt_collar")
-shirt_color = Color(0.95, 0.95, 0.95, 1)
-shirt_second_color = Color(0.08, 0.11, 0.22, 1)
-shirt_trim_color = Color(0.08, 0.11, 0.22, 1)
+shirt_color = Color(0.051, 0.051, 0.0588, 1)
+shirt_second_color = Color(0.102, 0.102, 0.114, 1)
+shirt_trim_color = Color(0.761, 0.604, 0.333, 1)
 shorts_pattern = ExtResource("kit_shorts_side_stripe")
-shorts_color = Color(0.95, 0.95, 0.95, 1)
-shorts_second_color = Color(0.08, 0.11, 0.22, 1)
-shorts_trim_color = Color(0.08, 0.11, 0.22, 1)
-socks_color = Color(0.95, 0.95, 0.95, 1)
-socks_stripe_color = Color(0.62, 0.65, 0.69, 1)
-shoes_color = Color(0.95, 0.95, 0.95, 1)
-shoes_sole_color = Color(0.95, 0.95, 0.95, 1)
-shoes_trim_color = Color(0.08, 0.11, 0.22, 1)
+shorts_color = Color(0.051, 0.051, 0.0588, 1)
+shorts_second_color = Color(0.051, 0.051, 0.0588, 1)
+shorts_trim_color = Color(0.761, 0.604, 0.333, 1)
+socks_color = Color(0.0667, 0.0667, 0.0745, 1)
+socks_stripe_color = Color(0.761, 0.604, 0.333, 1)
+shoes_color = Color(0.0706, 0.0706, 0.0784, 1)
+shoes_sole_color = Color(0.761, 0.604, 0.333, 1)
+shoes_trim_color = Color(0.11, 0.11, 0.122, 1)
 wristbands = true
-accessory_color = Color(0.95, 0.95, 0.95, 1)
+accessory_color = Color(0.0667, 0.0667, 0.0745, 1)
+logos = Array[ExtResource("logo_script")]([SubResource("KitLogo_chest_left"), SubResource("KitLogo_sleeve_right"), SubResource("KitLogo_sleeve_left"), SubResource("KitLogo_shorts_left"), SubResource("KitLogo_shoe_outsides")])
 
 [resource]
 script = ExtResource("1_script")
 skin_texture = ExtResource("3_skin")
+skin_tint = Color(0.873, 0.844, 0.845, 1)
+face_texture = ExtResource("face")
 eye_texture = ExtResource("4_eyes")
 hair_color = Color(0.17, 0.13, 0.11, 1)
 kit = SubResource("Resource_kit")

@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://3ma2valdq8kk" path="res://scenes/ui/game_logo.tscn" id="5_logo"]
 [ext_resource type="Texture2D" uid="uid://cjihyox0240ol" path="res://assets/models/stadium/textures/us_open_logo-alpha.png" id="6_usopen"]
 [ext_resource type="PackedScene" path="res://scenes/ui/device_lanes/device_lanes.tscn" id="8_lanes"]
+[ext_resource type="PackedScene" path="res://scenes/menus/player_select_menu/player_preview.tscn" id="9_preview"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_canvas"]
 
@@ -159,18 +160,32 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.843, 0.459, 0.447, 1)
 horizontal_alignment = 2
 
-[node name="ChartHost" type="Control" parent="MarginContainer/VBoxContainer" unique_id=224375027]
+[node name="PreviewRow" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+
+[node name="PlayerPreview" parent="MarginContainer/VBoxContainer/PreviewRow" instance=ExtResource("9_preview")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ChartHost" type="Control" parent="MarginContainer/VBoxContainer/PreviewRow" unique_id=224375027]
 custom_minimum_size = Vector2(0, 320)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+size_flags_stretch_ratio = 1.5
 
-[node name="StatsChart" parent="MarginContainer/VBoxContainer/ChartHost" instance=ExtResource("2_5c2p6")]
+[node name="StatsChart" parent="MarginContainer/VBoxContainer/PreviewRow/ChartHost" instance=ExtResource("2_5c2p6")]
 unique_name_in_owner = true
 layout_mode = 1
 
-[node name="Canvas" parent="MarginContainer/VBoxContainer/ChartHost/StatsChart" index="0"]
+[node name="Canvas" parent="MarginContainer/VBoxContainer/PreviewRow/ChartHost/StatsChart" index="0"]
 theme_override_styles/panel = SubResource("StyleBoxEmpty_canvas")
+
+[node name="OpponentPreview" parent="MarginContainer/VBoxContainer/PreviewRow" instance=ExtResource("9_preview")]
+unique_name_in_owner = true
+layout_mode = 2
 
 [node name="StartButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1464888804]
 unique_name_in_owner = true
@@ -180,4 +195,4 @@ text = "Start Match"
 [connection signal="pressed" from="MarginContainer/VBoxContainer/StartButton" to="." method="_on_start_button_pressed"]
 
 [editable path="MarginContainer/VBoxContainer/HeaderRow/GameLogo"]
-[editable path="MarginContainer/VBoxContainer/ChartHost/StatsChart"]
+[editable path="MarginContainer/VBoxContainer/PreviewRow/ChartHost/StatsChart"]

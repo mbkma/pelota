@@ -12,6 +12,25 @@
 [ext_resource type="Script" uid="uid://cm16m50fsryb1" path="res://scenes/player/player_stats_profile.gd" id="4_8mujk"]
 [ext_resource type="Texture2D" uid="uid://c62f2lf7du1ci" path="res://assets/textures/players/skin/light.png" id="6_ughpt"]
 [ext_resource type="PackedScene" uid="uid://dieusd0m0aq6g" path="res://assets/models/players/fritz/fritz.glb" id="7_oq3g5"]
+[ext_resource type="Script" path="res://scenes/player/kit/kit_logo.gd" id="logo_script"]
+[ext_resource type="Texture2D" path="res://assets/textures/players/kit/logos/boss.png" id="logo_boss"]
+[ext_resource type="Texture2D" path="res://assets/textures/players/faces/fritz.png" id="face"]
+[ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/fritz.tres" id="fritz_style"]
+[ext_resource type="Resource" path="res://scenes/player/resources/return_styles/wide.tres" id="return_style"]
+
+[sub_resource type="Resource" id="KitLogo_chest_left"]
+script = ExtResource("logo_script")
+texture = ExtResource("logo_boss")
+place = 0
+color = Color(0.949, 0.949, 0.949, 1)
+width = 0.062
+
+[sub_resource type="Resource" id="KitLogo_shorts_left"]
+script = ExtResource("logo_script")
+texture = ExtResource("logo_boss")
+place = 6
+color = Color(0.07, 0.07, 0.08, 1)
+width = 0.056
 
 [sub_resource type="Resource" id="Resource_xmdhw"]
 script = ExtResource("2_hxf8b")
@@ -29,13 +48,15 @@ socks_stripe_color = Color(0.62, 0.65, 0.69, 1)
 shoes_color = Color(0.95, 0.95, 0.95, 1)
 shoes_sole_color = Color(0.95, 0.95, 0.95, 1)
 shoes_trim_color = Color(0.95, 0.95, 0.95, 1)
-accessory_color = Color(0.95, 0.95, 0.95, 1)
+accessory_color = Color(0.06, 0.06, 0.07, 1)
 wristbands = true
+logos = Array[ExtResource("logo_script")]([SubResource("KitLogo_chest_left"), SubResource("KitLogo_shorts_left")])
 
 [sub_resource type="Resource" id="Resource_lo8ud"]
 script = ExtResource("1_nl22o")
+face_texture = ExtResource("face")
 hair_color = Color(0.27, 0.19, 0.15, 1)
-skin_tint = Color(0.98, 0.93, 0.87, 1)
+skin_tint = Color(0.895, 0.932, 0.951, 1)
 skin_texture = ExtResource("6_ughpt")
 eye_texture = ExtResource("1_bjxxn")
 kit = SubResource("Resource_xmdhw")
@@ -84,6 +105,10 @@ play_style = SubResource("Resource_ojb0t")
 stats = SubResource("Resource_vtnfy")
 body = ExtResource("7_oq3g5")
 appearance = SubResource("Resource_lo8ud")
+stroke_style = ExtResource("fritz_style")
+return_style = ExtResource("return_style")
+first_return_depth = 1.6
+second_return_depth = 0.8
 racket = ExtResource("3_t3q1t")
 name_call = ExtResource("2_31lfd")
 fact = "His mother, Kathy May, was a top ten player herself."

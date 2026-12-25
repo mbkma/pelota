@@ -1,0 +1,245 @@
+[gd_resource type="Resource" script_class="AnimationSetImport" format=3]
+
+[ext_resource type="Script" uid="uid://b8hbrkn7o3y3c" path="res://scenes/player/rig/animation_set_import.gd" id="1_set"]
+[ext_resource type="Script" uid="uid://l46m2y770xo0" path="res://scenes/player/rig/animation_clip_import.gd" id="2_clip"]
+
+[sub_resource type="Resource" id="alcaraz_forehand"]
+script = ExtResource("2_clip")
+source = &"alcaraz_forehand_built"
+name = &"alcaraz_forehand"
+markers = Dictionary[StringName, float]({
+&"hit": 1.308,
+&"swing": 1.183
+})
+
+[sub_resource type="Resource" id="alcaraz_forehand_down"]
+script = ExtResource("2_clip")
+source = &"alcaraz_forehand_down_built"
+name = &"alcaraz_forehand_down"
+markers = Dictionary[StringName, float]({
+&"hit": 1.308,
+&"swing": 1.183
+})
+
+[sub_resource type="Resource" id="alcaraz_forehand_up"]
+script = ExtResource("2_clip")
+source = &"alcaraz_forehand_up_built"
+name = &"alcaraz_forehand_up"
+markers = Dictionary[StringName, float]({
+&"hit": 1.308,
+&"swing": 1.183
+})
+
+[sub_resource type="Resource" id="alcaraz_backhand"]
+script = ExtResource("2_clip")
+source = &"alcaraz_backhand_built"
+name = &"alcaraz_backhand"
+markers = Dictionary[StringName, float]({
+&"hit": 1.258,
+&"swing": 1.133
+})
+
+[sub_resource type="Resource" id="alcaraz_backhand_down"]
+script = ExtResource("2_clip")
+source = &"alcaraz_backhand_down_built"
+name = &"alcaraz_backhand_down"
+markers = Dictionary[StringName, float]({
+&"hit": 1.258,
+&"swing": 1.133
+})
+
+[sub_resource type="Resource" id="alcaraz_backhand_up"]
+script = ExtResource("2_clip")
+source = &"alcaraz_backhand_up_built"
+name = &"alcaraz_backhand_up"
+markers = Dictionary[StringName, float]({
+&"hit": 1.258,
+&"swing": 1.133
+})
+
+[sub_resource type="Resource" id="alcaraz_serve"]
+script = ExtResource("2_clip")
+source = &"alcaraz_serve_built"
+name = &"alcaraz_serve"
+markers = Dictionary[StringName, float]({
+&"hit": 1.408,
+&"swing": 1.317,
+&"toss": 0.517
+})
+
+[sub_resource type="Resource" id="alcaraz_forehand_return"]
+script = ExtResource("2_clip")
+source = &"alcaraz_forehand_return_built"
+name = &"alcaraz_forehand_return"
+markers = Dictionary[StringName, float]({
+&"hit": 0.545,
+&"swing": 0.42
+})
+
+[sub_resource type="Resource" id="alcaraz_forehand_return_down"]
+script = ExtResource("2_clip")
+source = &"alcaraz_forehand_return_down_built"
+name = &"alcaraz_forehand_return_down"
+markers = Dictionary[StringName, float]({
+&"hit": 0.545,
+&"swing": 0.42
+})
+
+[sub_resource type="Resource" id="alcaraz_forehand_return_up"]
+script = ExtResource("2_clip")
+source = &"alcaraz_forehand_return_up_built"
+name = &"alcaraz_forehand_return_up"
+markers = Dictionary[StringName, float]({
+&"hit": 0.545,
+&"swing": 0.42
+})
+
+[sub_resource type="Resource" id="alcaraz_backhand_return"]
+script = ExtResource("2_clip")
+source = &"alcaraz_backhand_return_built"
+name = &"alcaraz_backhand_return"
+markers = Dictionary[StringName, float]({
+&"hit": 0.545,
+&"swing": 0.42
+})
+
+[sub_resource type="Resource" id="alcaraz_backhand_return_down"]
+script = ExtResource("2_clip")
+source = &"alcaraz_backhand_return_down_built"
+name = &"alcaraz_backhand_return_down"
+markers = Dictionary[StringName, float]({
+&"hit": 0.545,
+&"swing": 0.42
+})
+
+[sub_resource type="Resource" id="alcaraz_backhand_return_up"]
+script = ExtResource("2_clip")
+source = &"alcaraz_backhand_return_up_built"
+name = &"alcaraz_backhand_return_up"
+markers = Dictionary[StringName, float]({
+&"hit": 0.545,
+&"swing": 0.42
+})
+
+[sub_resource type="Resource" id="alcaraz_forehand_volley"]
+script = ExtResource("2_clip")
+source = &"alcaraz_forehand_volley_built"
+name = &"alcaraz_forehand_volley"
+markers = Dictionary[StringName, float]({
+&"hit": 0.733,
+&"swing": 0.65
+})
+
+[sub_resource type="Resource" id="alcaraz_forehand_volley_down"]
+script = ExtResource("2_clip")
+source = &"alcaraz_forehand_volley_down_built"
+name = &"alcaraz_forehand_volley_down"
+markers = Dictionary[StringName, float]({
+&"hit": 0.733,
+&"swing": 0.65
+})
+
+[sub_resource type="Resource" id="alcaraz_forehand_volley_up"]
+script = ExtResource("2_clip")
+source = &"alcaraz_forehand_volley_up_built"
+name = &"alcaraz_forehand_volley_up"
+markers = Dictionary[StringName, float]({
+&"hit": 0.733,
+&"swing": 0.65
+})
+
+[sub_resource type="Resource" id="alcaraz_backhand_volley"]
+script = ExtResource("2_clip")
+source = &"alcaraz_backhand_volley_built"
+name = &"alcaraz_backhand_volley"
+markers = Dictionary[StringName, float]({
+&"hit": 0.7,
+&"swing": 0.617
+})
+
+[sub_resource type="Resource" id="alcaraz_backhand_volley_down"]
+script = ExtResource("2_clip")
+source = &"alcaraz_backhand_volley_down_built"
+name = &"alcaraz_backhand_volley_down"
+markers = Dictionary[StringName, float]({
+&"hit": 0.7,
+&"swing": 0.617
+})
+
+[sub_resource type="Resource" id="alcaraz_backhand_volley_up"]
+script = ExtResource("2_clip")
+source = &"alcaraz_backhand_volley_up_built"
+name = &"alcaraz_backhand_volley_up"
+markers = Dictionary[StringName, float]({
+&"hit": 0.7,
+&"swing": 0.617
+})
+
+[sub_resource type="Resource" id="alcaraz_backhand_slice"]
+script = ExtResource("2_clip")
+source = &"alcaraz_backhand_slice_built"
+name = &"alcaraz_backhand_slice"
+markers = Dictionary[StringName, float]({
+&"hit": 0.967,
+&"swing": 0.867
+})
+
+[sub_resource type="Resource" id="alcaraz_backhand_slice_down"]
+script = ExtResource("2_clip")
+source = &"alcaraz_backhand_slice_down_built"
+name = &"alcaraz_backhand_slice_down"
+markers = Dictionary[StringName, float]({
+&"hit": 0.967,
+&"swing": 0.867
+})
+
+[sub_resource type="Resource" id="alcaraz_forehand_drop"]
+script = ExtResource("2_clip")
+source = &"alcaraz_forehand_drop_built"
+name = &"alcaraz_forehand_drop"
+markers = Dictionary[StringName, float]({
+&"hit": 1.0471,
+&"swing": 0.9286
+})
+
+[sub_resource type="Resource" id="alcaraz_forehand_drop_down"]
+script = ExtResource("2_clip")
+source = &"alcaraz_forehand_drop_down_built"
+name = &"alcaraz_forehand_drop_down"
+markers = Dictionary[StringName, float]({
+&"hit": 1.0471,
+&"swing": 0.9286
+})
+
+[sub_resource type="Resource" id="alcaraz_backhand_drop"]
+script = ExtResource("2_clip")
+source = &"alcaraz_backhand_drop_built"
+name = &"alcaraz_backhand_drop"
+markers = Dictionary[StringName, float]({
+&"hit": 1.2087,
+&"swing": 1.0837
+})
+
+[sub_resource type="Resource" id="alcaraz_backhand_drop_down"]
+script = ExtResource("2_clip")
+source = &"alcaraz_backhand_drop_down_built"
+name = &"alcaraz_backhand_drop_down"
+markers = Dictionary[StringName, float]({
+&"hit": 1.2087,
+&"swing": 1.0837
+})
+
+[sub_resource type="Resource" id="alcaraz_serve_bounce"]
+script = ExtResource("2_clip")
+source = &"alcaraz_serve_bounce_built"
+name = &"alcaraz_serve_bounce"
+loop = true
+markers = Dictionary[StringName, float]({
+&"catch": 0.502,
+&"drop": 0.167
+})
+
+[resource]
+script = ExtResource("1_set")
+output_dir = "res://scenes/player/animations"
+clips = Array[ExtResource("2_clip")]([SubResource("alcaraz_forehand"), SubResource("alcaraz_forehand_down"), SubResource("alcaraz_forehand_up"), SubResource("alcaraz_backhand"), SubResource("alcaraz_backhand_down"), SubResource("alcaraz_backhand_up"), SubResource("alcaraz_serve"), SubResource("alcaraz_serve_bounce"), SubResource("alcaraz_forehand_return"), SubResource("alcaraz_forehand_return_down"), SubResource("alcaraz_forehand_return_up"), SubResource("alcaraz_backhand_return"), SubResource("alcaraz_backhand_return_down"), SubResource("alcaraz_backhand_return_up"), SubResource("alcaraz_forehand_volley"), SubResource("alcaraz_forehand_volley_down"), SubResource("alcaraz_forehand_volley_up"), SubResource("alcaraz_backhand_volley"), SubResource("alcaraz_backhand_volley_down"), SubResource("alcaraz_backhand_volley_up"), SubResource("alcaraz_backhand_slice"), SubResource("alcaraz_backhand_slice_down"), SubResource("alcaraz_forehand_drop"), SubResource("alcaraz_forehand_drop_down"), SubResource("alcaraz_backhand_drop"), SubResource("alcaraz_backhand_drop_down")])

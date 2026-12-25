@@ -15,4 +15,4 @@ shader_parameter/knit_texture = ExtResource("2_knit")
 shader_parameter/knit_scale = 60.0
 shader_parameter/knit_strength = 0.3
 shader_parameter/roughness = 0.85
-shader_parameter/sheen = 0.3
+shader_parameter/sheen = 0.06

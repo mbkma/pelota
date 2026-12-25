@@ -299,7 +299,10 @@ static func _shot_spin(
 			if context.is_second_serve
 			else lerpf(0.2, 0.45, style_topspin)
 		)
-		var serve_side: float = side_sign * lerpf(0.08, 0.3, context.play_style.aggression)
+		# It curves to the side of the hand that does not hold the racket.
+		var serve_side: float = lerpf(0.08, 0.3, context.play_style.aggression)
+		if context.player.player_data.is_left_handed():
+			serve_side = -serve_side
 		return Vector3(serve_side, serve_topspin, 0.0)
 	if stroke_type == Stroke.StrokeType.BACKHAND_SLICE:
 		return Vector3(-0.22 * side_sign, -0.86, 0.0)

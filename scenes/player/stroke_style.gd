@@ -5,9 +5,9 @@ class_name StrokeStyle
 extends Resource
 
 @export var clips: Array[StrokeClip] = []
-## How much farther (m) behind the baseline the player waits to serve, for a serve whose front foot
-## steps forward during the toss: it must not touch the baseline before contact.
-@export_range(0.0, 1.0, 0.01, "suffix:m") var serve_setback: float = 0.0
+## The gesture bouncing the ball before the serve. It stands on the spots the player's own serve
+## starts on, so that no foot moves in between: a serve of its own needs a bounce of its own.
+@export var serve_bounce: StringName = &"serve_bounce"
 
 
 ## `defaults` with the player's own clips in place of those they replace.

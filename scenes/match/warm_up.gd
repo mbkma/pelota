@@ -1,11 +1,8 @@
-## The players' warm-up before the match: they rally through the middle, then take turns serving,
-## while the TV graphics compare them (see HeadToHeadCard) and tell about each one in close-up
-## (see PlayerFactsCard). Balls out of play are replaced from the
-## net, like a ball kid does.
+## The players' warm-up before the match: they rally through the middle, while the TV graphics
+## compare them (see HeadToHeadCard) and tell about each one in close-up (see PlayerFactsCard).
+## Balls out of play are replaced from the net, like a ball kid does.
 class_name WarmUp
 extends Node
-
-enum Stage { NONE, RALLY, TO_SERVE, SERVE }
 
 ## Where a ball is tossed to a player from (m; z on the player's side of the net), how fast (m/s)
 ## and how far in front of the player it bounces (m)
@@ -14,29 +11,24 @@ const FEED_SPEED: float = 9.0
 const FEED_BOUNCE_AHEAD: float = 4.0
 ## Distance (m) of the players from the net in the rally
 const RALLY_DEPTH: float = 13.0
-## The spot (m) the players serve from
-const SERVE_SPOT: Vector2 = Vector2(1.0, 12.5)
 
 @export var match_manager: MatchManager
 @export var head_to_head: HeadToHeadCard
 @export var player_facts: PlayerFactsCard
 ## Seconds the players rally; then they let the ball go
-@export_range(0.0, 120.0, 1.0, "suffix:s") var rally_time: float = 27.0
-## Serves of each player
-@export_range(0, 10) var serves: int = 2
+@export_range(0.0, 120.0, 1.0, "suffix:s") var rally_time: float = 40.0
 ## Seconds the graphics take to fade in
 @export_range(0.0, 2.0, 0.05, "suffix:s") var graphics_fade_time: float = 0.3
 ## Seconds a ball lies dead before the next one is played
 @export_range(0.0, 5.0, 0.1, "suffix:s") var ball_pause: float = 0.8
 
-var _stage: Stage = Stage.NONE
+var _is_running: bool = false
 ## Whether the players have been compared already
 var _compared: bool = false
-## Seconds of the current stage, and since the ball is dead
-var _stage_seconds: float = 0.0
+## Seconds since the warm-up began, and since the ball is dead
+var _seconds: float = 0.0
 var _dead_seconds: float = 0.0
-var _serves_left: int = 0
-## Index of the player who gets the next ball or serves next
+## Index of the player who gets the next ball
 var _turn: int = 0
 
 
@@ -46,20 +38,11 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if _stage == Stage.NONE:
+	if not _is_running:
 		return
-	_stage_seconds += delta
+	_seconds += delta
 	_dead_seconds = 0.0 if _is_ball_live() else _dead_seconds + delta
-	match _stage:
-		Stage.RALLY:
-			_update_rally()
-		Stage.TO_SERVE:
-			if _players().all(_is_in_place) and _dead_seconds > ball_pause:
-				_start_stage(Stage.SERVE)
-				_serve()
-		Stage.SERVE:
-			if _is_serve_over():
-				_serve()
+	_update_rally()
 
 
 ## The players start to warm up.
@@ -74,14 +57,14 @@ func begin() -> void:
 	head_to_head.show_players(players, match_manager.match_data.score.best_of_sets)
 	_compared = false
 	_turn = 0
-	_serves_left = 2 * serves
-	_start_stage(Stage.RALLY)
+	_seconds = 0.0
+	_is_running = true
 	_feed()
 
 
 ## Ends the warm-up, also in the middle of it; the players are fresh again.
 func end() -> void:
-	_stage = Stage.NONE
+	_is_running = false
 	_hide_graphics()
 	for player in _players():
 		player.set_warming_up(false)
@@ -113,46 +96,30 @@ func _hide_graphics() -> void:
 
 
 func is_running() -> bool:
-	return _stage != Stage.NONE
+	return _is_running
 
 
 func _players() -> Array[Player]:
 	return [match_manager.player0, match_manager.player1]
 
 
-func _start_stage(stage: Stage) -> void:
-	_stage = stage
-	_stage_seconds = 0.0
-	_dead_seconds = 0.0
-
-
 func _update_rally() -> void:
-	var is_over: bool = _stage_seconds >= rally_time
+	var is_over: bool = _seconds >= rally_time
 	if is_over:
 		for player in _players():
 			(player.controller as WarmUpController).returns_balls = false
 	if _dead_seconds < ball_pause:
 		return
-	if not is_over:
+	if is_over:
+		_is_running = false
+	else:
 		_feed()
-		return
-	if _serves_left == 0:
-		_stage = Stage.NONE
-		return
-	_start_stage(Stage.TO_SERVE)
-	for player in _players():
-		player.request_move_to(_serve_spot(player))
 
 
 ## A ball in the rally counts until it has bounced twice.
 func _is_ball_live() -> bool:
 	var ball: Ball = match_manager.ball
 	return is_instance_valid(ball) and ball.bounces_since_stroke < 2
-
-
-func _is_serve_over() -> bool:
-	var phase: MatchLifecycleBus.Phase = _players()[1 - _turn].get_lifecycle_bus().get_phase()
-	return phase == MatchLifecycleBus.Phase.RALLY and _dead_seconds >= ball_pause
 
 
 ## Tosses a ball from the net to the player whose turn it is.
@@ -173,23 +140,3 @@ func _feed() -> void:
 	)
 	match_manager.get_parent().add_child(ball)
 	match_manager.set_active_ball(ball)
-
-
-## The next player serves; after the last serve the warm-up is over.
-func _serve() -> void:
-	if _serves_left == 0:
-		_stage = Stage.NONE
-		return
-	_serves_left -= 1
-	_dead_seconds = 0.0
-	_players()[_turn].request_serve()
-	_turn = 1 - _turn
-
-
-func _serve_spot(player: Player) -> Vector3:
-	var side: float = signf(player.global_position.z)
-	return Vector3(SERVE_SPOT.x * side, player.global_position.y, SERVE_SPOT.y * side)
-
-
-func _is_in_place(player: Player) -> bool:
-	return player.global_position.distance_to(_serve_spot(player)) < 0.3 or _stage_seconds > 5.0

@@ -8,6 +8,7 @@
 [ext_resource type="Resource" uid="uid://bymiqna37o3lb" path="res://scenes/player/racket/designs/head_gravity.tres" id="3_vjol0"]
 [ext_resource type="PackedScene" uid="uid://bjiu8u635bbj2" path="res://assets/models/players/zverev/zverev.glb" id="20_body"]
 [ext_resource type="Resource" uid="uid://buo4d7dwp0q0" path="res://scenes/player/resources/stroke_styles/zverev.tres" id="30_strokes"]
+[ext_resource type="Resource" path="res://scenes/player/resources/return_styles/sway.tres" id="return_style"]
 
 [sub_resource type="Resource" id="Resource_zverev_stats"]
 script = ExtResource("2")
@@ -45,6 +46,9 @@ stats = SubResource("Resource_zverev_stats")
 body = ExtResource("20_body")
 appearance = ExtResource("1_28pbg")
 stroke_style = ExtResource("30_strokes")
+return_style = ExtResource("return_style")
+first_return_depth = 3.6
+second_return_depth = 2.4
 racket = ExtResource("3_vjol0")
 name_call = ExtResource("2_0nh3o")
 fact = "He has lived with type 1 diabetes since he was four. His foundation helps children who have it too."

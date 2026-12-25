@@ -32,6 +32,8 @@ const SERVE_AGAIN_BREAK: float = 2.0
 ## finished; a story of theirs is a cutscene that can be skipped (see _hold_break).
 const POINT_BREAK: Vector2 = Vector2(3.5, 5.0)
 const GAME_BREAK_BONUS: float = 2.0
+## Seconds the next point waits at most for the players still walking to their positions
+const WALK_BREAK: float = 3.0
 
 @export var player0: Player
 @export var player1: Player
@@ -77,6 +79,9 @@ var _break_seconds: float = 0.0
 var _break_skipped: bool = false
 ## How the current point ended, once it has
 var _point_ending: PointReport.Ending = PointReport.Ending.WINNER
+## How hard the shot in the air makes the next one, and whether the last one was forced by it
+var _shot_pressure := ShotPressure.new()
+var _last_shot_forced: bool = false
 ## Whether each player volleyed during the current point
 var _point_volleyed: Array[bool] = [false, false]
 
@@ -134,6 +139,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 
 func _physics_process(delta: float) -> void:
 	_break_seconds += delta
+	_shot_pressure.advance(delta)
 	if current_state == MatchState.NOT_STARTED or current_state == MatchState.GAME_OVER:
 		return
 	for i in 2:
@@ -232,6 +238,8 @@ func add_point(winner: int) -> void:
 	)
 	if score.completed_sets.size() > completed_sets_before:
 		await _hold_set_break()
+	else:
+		await _wait_for_walking_players()
 	await place_players()
 	_start_point()
 
@@ -243,15 +251,10 @@ func place_players() -> void:
 	var deuce_side: bool = score.is_deuce_court()
 	var ends_switched: bool = score.are_ends_switched()
 
-	player0.place_at(
-		stadium.positions[_get_player_position(server_index == 0, deuce_side, not ends_switched)]
-	)
+	_place_player(player0, server_index == 0, deuce_side, not ends_switched)
 	# Wait one frame to avoid collisions
 	await get_tree().physics_frame
-	player1.place_at(
-		stadium.positions[_get_player_position(server_index == 1, deuce_side, ends_switched)]
-	)
-	_set_server_back(get_player(server_index))
+	_place_player(player1, server_index == 1, deuce_side, ends_switched)
 	var front_player: Player = player0 if player0.global_position.z > 0.0 else player1
 	stadium.track_players(front_player, front_player.opponent)
 	cameras.track_players(front_player, front_player.opponent)
@@ -260,11 +263,30 @@ func place_players() -> void:
 		cameras.show_from_behind(human_player)
 
 
-## Moves a server whose own serve steps forward farther behind the baseline.
-func _set_server_back(server: Player) -> void:
-	var style: StrokeStyle = server.player_data.stroke_style
-	if style:
-		server.global_position.z += style.serve_setback * signf(server.global_position.z)
+func _place_player(
+	player: Player, is_server: bool, serve_from_deuce_side: bool, on_front_end: bool
+) -> void:
+	var marker: Vector3 = stadium.positions[_get_player_position(
+		is_server, serve_from_deuce_side, on_front_end
+	)]
+	if is_server:
+		player.place_to_serve(marker)
+	else:
+		player.return_position.take(player.return_position.spot_for(marker, is_second_serve()))
+
+
+## Where `player` serves or returns the next point from.
+func get_next_position(player: Player) -> Variant:
+	var score: Score = match_data.score
+	if score.is_match_over() or current_state == MatchState.NOT_STARTED:
+		return null
+	var is_server: bool = player == get_server()
+	var marker: Vector3 = stadium.positions[_get_player_position(
+		is_server, score.is_deuce_court(), (player == player0) != score.are_ends_switched()
+	)]
+	if is_server:
+		return player.get_serve_spot(marker)
+	return player.return_position.spot_for(marker, is_second_serve())
 
 
 ## Starts a point with the first serve. The serve must land on the far half, and the rally
@@ -416,6 +438,8 @@ func _handle_fault() -> void:
 		# Out or into the net; a missed second serve is already counted as a double fault.
 		if _point_serve_number > 0:
 			last_hitter_statistics.errors += 1
+			if not _last_shot_forced:
+				last_hitter_statistics.unforced_errors += 1
 	else:
 		point_winner = last_hitter
 		_point_ending = (
@@ -485,6 +509,20 @@ func _hold_break(seconds: float, cover_story: Callable) -> void:
 	_break_seconds = 0.0
 	await _wait_in_break(func() -> bool: return _break_seconds >= MatchCameras.RETURN_LEAD)
 	skip_prompt.close()
+
+
+## Returns once both players have walked to their positions, after WALK_BREAK at the latest.
+func _wait_for_walking_players() -> void:
+	var over_at: float = _break_seconds + WALK_BREAK
+	await _wait_in_break(
+		func() -> bool:
+			return (
+				_break_seconds >= over_at
+				or [player0, player1].all(
+					func(player: Player) -> bool: return player.get_movement_target() == null
+				)
+			)
+	)
 
 
 ## Returns once `is_over` or the break is skipped.
@@ -713,6 +751,7 @@ func _on_player_ball_hit(player_index: int) -> void:
 	# Neither a ball in the warm-up nor one hit back after the point ended counts.
 	if current_state == MatchState.NOT_STARTED or player.ball != ball:
 		return
+	_judge_shot(player)
 	match_data.rally_length += 1
 	if player.queued_stroke.is_volley():
 		_point_volleyed[player_index] = true
@@ -721,3 +760,18 @@ func _on_player_ball_hit(player_index: int) -> void:
 			_swap_valid_rally_zone()
 		ground_contacts = 0
 	last_hitter = player
+
+
+## Notes whether the opponent's shot forced the one `player` just hit, and watches this one.
+func _judge_shot(player: Player) -> void:
+	var is_serve: bool = match_data.rally_length == 0
+	var is_return: bool = is_return_of_serve(player)
+	var depth: float = 0.0
+	if not player.queued_stroke.is_volley():
+		depth = ContactQuality.depth_pressure(ball.last_bounce_position.z, is_return)
+	_last_shot_forced = _shot_pressure.is_forcing(
+		player.global_position, depth, is_return and _point_serve_number == 1
+	)
+	_shot_pressure.watch_shot(
+		0.0 if is_serve else ball.velocity.length(), player.opponent.global_position
+	)

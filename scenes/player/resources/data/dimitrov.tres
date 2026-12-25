@@ -11,6 +11,23 @@
 [ext_resource type="Script" uid="uid://cm16m50fsryb1" path="res://scenes/player/player_stats_profile.gd" id="4_txhwo"]
 [ext_resource type="Texture2D" uid="uid://c62f2lf7du1ci" path="res://assets/textures/players/skin/light.png" id="7_luynm"]
 [ext_resource type="PackedScene" uid="uid://h2i0d1n63jaw" path="res://assets/models/players/dimitrov/dimitrov.glb" id="8_olx18"]
+[ext_resource type="Script" path="res://scenes/player/kit/kit_logo.gd" id="logo_script"]
+[ext_resource type="Texture2D" path="res://assets/textures/players/kit/logos/crocodile.png" id="logo_crocodile"]
+[ext_resource type="Resource" path="res://scenes/player/resources/return_styles/twirl.tres" id="return_style"]
+
+[sub_resource type="Resource" id="KitLogo_chest_left"]
+script = ExtResource("logo_script")
+texture = ExtResource("logo_crocodile")
+place = 0
+color = Color(0.949, 0.949, 0.949, 1)
+width = 0.042
+
+[sub_resource type="Resource" id="KitLogo_shorts_left"]
+script = ExtResource("logo_script")
+texture = ExtResource("logo_crocodile")
+place = 6
+color = Color(0.949, 0.949, 0.949, 1)
+width = 0.038
 
 [sub_resource type="Resource" id="Resource_jjwqp"]
 script = ExtResource("2_087xl")
@@ -29,6 +46,7 @@ shoes_sole_color = Color(0.95, 0.95, 0.95, 1)
 shoes_trim_color = Color(0.08, 0.11, 0.22, 1)
 accessory_color = Color(0.95, 0.95, 0.95, 1)
 wristbands = true
+logos = Array[ExtResource("logo_script")]([SubResource("KitLogo_chest_left"), SubResource("KitLogo_shorts_left")])
 
 [sub_resource type="Resource" id="Resource_116s8"]
 script = ExtResource("1_bdj6u")
@@ -81,6 +99,9 @@ play_style = SubResource("Resource_gh5tl")
 stats = SubResource("Resource_b8k06")
 body = ExtResource("8_olx18")
 appearance = SubResource("Resource_116s8")
+return_style = ExtResource("return_style")
+first_return_depth = 1.6
+second_return_depth = 0.6
 racket = ExtResource("3_3j2b1")
 name_call = ExtResource("2_o01v2")
 fact = "He beat Roger Federer in five sets at the 2019 US Open to reach the semifinals."

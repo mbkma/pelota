@@ -93,6 +93,19 @@ const STYLE_PATTERN: Dictionary[String, AiPlayStyle.PreferredPattern] = {
 	"counterpuncher": AiPlayStyle.PreferredPattern.CROSS_CROSS,
 	"all_court": AiPlayStyle.PreferredPattern.RANDOM,
 }
+## Return by playing style: meters behind the baseline for a first and a second serve; varied by
+## up to RETURN_VARIATION (m) per player
+const STYLE_RETURN: Dictionary[String, Vector2] = {
+	"big_server": Vector2(1.9, 1.0),
+	"aggressive": Vector2(1.7, 0.8),
+	"baseliner": Vector2(2.7, 1.7),
+	"counterpuncher": Vector2(2.3, 1.3),
+	"all_court": Vector2(1.6, 0.6),
+}
+const RETURN_VARIATION: float = 0.4
+const RETURN_STYLE_DIR: String = "res://scenes/player/resources/return_styles/"
+## How the generated players wait for a serve; the more often listed, the more players do
+const RETURN_STYLES: Array[String] = ["sway", "sway", "hop", "wide", "sway", "hop", "tall"]
 ## Serve power (stat points) per cm of height above or below AVERAGE_HEIGHT, and the speed lost
 ## per cm above it
 const AVERAGE_HEIGHT: float = 186.0
@@ -353,7 +366,15 @@ static func _generated(row: Dictionary) -> PlayerData:
 	player.stats = _stats(row, rng)
 	player.play_style = _play_style(row.style)
 	_set_look(player, int(row.height), rng)
+	_set_return(player, row.style, rng)
 	return player
+
+
+static func _set_return(player: PlayerData, style: String, rng: RandomNumberGenerator) -> void:
+	var variation: float = rng.randf_range(-RETURN_VARIATION, RETURN_VARIATION)
+	player.first_return_depth = snappedf(STYLE_RETURN[style].x + variation, 0.1)
+	player.second_return_depth = snappedf(STYLE_RETURN[style].y + variation * 0.7, 0.1)
+	player.return_style = load(RETURN_STYLE_DIR + _pick(RETURN_STYLES, rng) + ".tres")
 
 
 ## Overall level (mean stat) of the player ranked `rank`.

@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://cm16m50fsryb1" path="res://scenes/player/player_stats_profile.gd" id="4_8hv7i"]
 [ext_resource type="Texture2D" uid="uid://nskneqkrfngh" path="res://assets/textures/players/skin/light_2.png" id="5_biujs"]
 [ext_resource type="PackedScene" uid="uid://bh5jau03o336v" path="res://assets/models/players/generic_d/generic_d.glb" id="6_mpuqt"]
+[ext_resource type="Resource" path="res://scenes/player/resources/return_styles/sway.tres" id="return_style"]
 
 [sub_resource type="Resource" id="Resource_o4k3g"]
 script = ExtResource("2_biujs")
@@ -78,5 +79,8 @@ play_style = SubResource("Resource_kxw2q")
 stats = SubResource("Resource_uoiqc")
 body = ExtResource("6_mpuqt")
 appearance = SubResource("Resource_33klc")
+return_style = ExtResource("return_style")
+first_return_depth = 3.1
+second_return_depth = 2.0
 racket = ExtResource("3_k5ek4")
 name_call = ExtResource("2_m4f6x")

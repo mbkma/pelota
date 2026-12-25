@@ -16,6 +16,7 @@ const SCREEN_SPACE_AA: StringName = &"ScreenSpaceAa"
 const SHADOWS: StringName = &"Shadows"
 const AMBIENT_OCCLUSION: StringName = &"AmbientOcclusion"
 const GLOW: StringName = &"Glow"
+const NET_LIGHTS: StringName = &"NetLights"
 const MESH_DETAIL: StringName = &"MeshDetail"
 const TEXTURE_FILTERING: StringName = &"TextureFiltering"
 const CROWD_DETAIL: StringName = &"CrowdDetail"
@@ -44,6 +45,8 @@ const PRESET_VALUES: Dictionary[StringName, Array] = {
 		AmbientOcclusion.HIGH,
 	],
 	GLOW: [false, true, true, true],
+	# The light bars at the net posts: their area lights cost time on everything in view.
+	NET_LIGHTS: [false, false, true, true],
 	MESH_DETAIL: [4.0, 2.0, 1.0, 0.5],
 	TEXTURE_FILTERING:
 	[
@@ -204,6 +207,8 @@ func _configure(node: Node) -> void:
 		_configure_light(node)
 	elif node is WorldEnvironment:
 		_configure_environment((node as WorldEnvironment).environment)
+	elif node is NetLedBars:
+		(node as NetLedBars).visible = get_value(NET_LIGHTS)
 	elif node is Crowd:
 		(node as Crowd).detail = get_value(CROWD_DETAIL)
 		(node as Crowd).count = get_value(CROWD_COUNT)

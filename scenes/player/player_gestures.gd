@@ -1,10 +1,12 @@
-## What the player does between its strokes: it waits in the ready stance, split steps for the
-## opponent's hit and bounces the ball before it serves (see PlayerAnimator's gestures).
+## What the player does between its strokes: it waits for a serve in its own way (see ReturnStyle),
+## bounces on its toes during a rally, split steps for the opponent's hit and bounces
+## the ball before it serves (see PlayerAnimator's gestures).
 class_name PlayerGestures
 extends Node
 
 const SPLIT_STEP_ANIMATION: StringName = &"split_step"
 const SPLIT_STEP_LAND_MARKER: StringName = &"land"
+const RALLY_WAIT_ANIMATION: StringName = &"rally_hop"
 
 @export var player: Player
 @export var model: Model
@@ -14,7 +16,7 @@ const SPLIT_STEP_LAND_MARKER: StringName = &"land"
 ## by then where the ball goes.
 @export_range(-0.1, 0.3, 0.01, "suffix:s") var land_delay: float = 0.06
 ## A player running faster than this runs on instead.
-@export_range(0.0, 6.0, 0.1, "suffix:m/s") var split_step_max_speed: float = 3.0
+@export_range(0.0, 6.0, 0.1, "suffix:m/s") var split_step_max_speed: float = 4.2
 ## Setting off faster than this after the landing cuts the split step short.
 @export_range(0.0, 6.0, 0.1, "suffix:m/s") var leave_speed: float = 1.0
 @export_group("Ball bounce")
@@ -45,10 +47,21 @@ func _physics_process(delta: float) -> void:
 		# A replay shows the recorded gestures.
 		return
 	model.returning_serve = player.is_returning_serve()
-	_animator.ready_stance = _is_opponent_serving() or _is_in_phase(MatchLifecycleBus.Phase.RALLY)
+	var is_awaiting_serve: bool = player.is_awaiting_serve()
+	_animator.ready_stance = is_awaiting_serve or _is_in_phase(MatchLifecycleBus.Phase.RALLY)
+	if is_awaiting_serve:
+		_animator.waiting_animation = player.player_data.return_style.waiting_animation
+	elif _animator.ready_stance:
+		_animator.waiting_animation = RALLY_WAIT_ANIMATION
 	_update_split_step()
 	if _is_in_phase(MatchLifecycleBus.Phase.SERVE_SETUP):
 		_update_bounce(delta)
+
+
+## The server takes the stance it bounces the ball and starts its serve in: right away with
+## `at_once` (it is put there), otherwise stepping into it.
+func stand_to_serve(at_once: bool) -> void:
+	_animator.hold_gesture(model.serve_bounce, 0.0 if at_once else bounce_fade_in)
 
 
 func _update_split_step() -> void:
@@ -76,7 +89,7 @@ func _update_bounce(delta: float) -> void:
 	elif _animator.get_gesture().is_empty() or _animator.is_holding_gesture():
 		_bounce_wait -= delta
 		if _bounce_wait <= 0.0:
-			_animator.play_gesture(Model.BOUNCE_ANIMATION, bounces, bounce_fade_in, true)
+			_animator.play_gesture(model.serve_bounce, bounces, bounce_fade_in, true)
 			_bounce_wait = bounce_pause
 
 
@@ -93,16 +106,6 @@ func _is_playing_stroke() -> bool:
 
 func _is_in_phase(phase: MatchLifecycleBus.Phase) -> bool:
 	return lifecycle_bus.get_phase() == phase
-
-
-func _is_opponent_serving() -> bool:
-	return (
-		player.opponent != null
-		and (
-			player.opponent.get_lifecycle_bus().get_phase()
-			in [MatchLifecycleBus.Phase.SERVE_SETUP, MatchLifecycleBus.Phase.SERVING]
-		)
-	)
 
 
 func _on_phase_changed(phase: MatchLifecycleBus.Phase) -> void:

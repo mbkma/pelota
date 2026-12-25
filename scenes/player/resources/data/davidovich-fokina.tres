@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="PlayerData" format=3 uid="uid://p7yap8yu77o"]
 
 [ext_resource type="Texture2D" uid="uid://rxpwl4qghexd" path="res://assets/textures/players/kit/shirt_shoulders.png" id="kit_shirt_shoulders"]
-[ext_resource type="Texture2D" uid="uid://bynv87mlhlj00" path="res://assets/textures/players/eyes/green.png" id="1_5ms4a"]
+[ext_resource type="Texture2D" uid="uid://cfrmmj228l4rv" path="res://assets/textures/players/eyes/grey.png" id="1_5ms4a"]
 [ext_resource type="Script" uid="uid://dg7ef54pw6mxq" path="res://scenes/player/player_appearance.gd" id="1_khpjc"]
 [ext_resource type="Script" uid="uid://cd0bttd1hdx0f" path="res://scenes/player/kit/kit_design.gd" id="2_3jggc"]
 [ext_resource type="AudioStream" uid="uid://dxxucvialdduv" path="res://assets/sounds/effects/umpire/names/davidovich-fokina.ogg" id="2_mk16o"]
@@ -11,6 +11,8 @@
 [ext_resource type="Script" uid="uid://cm16m50fsryb1" path="res://scenes/player/player_stats_profile.gd" id="4_uenso"]
 [ext_resource type="Texture2D" uid="uid://c62f2lf7du1ci" path="res://assets/textures/players/skin/light.png" id="6_emvag"]
 [ext_resource type="PackedScene" uid="uid://xo8qkm1teijy" path="res://assets/models/players/davidovich-fokina/davidovich-fokina.glb" id="7_opday"]
+[ext_resource type="Texture2D" path="res://assets/textures/players/faces/davidovich-fokina.png" id="face"]
+[ext_resource type="Resource" path="res://scenes/player/resources/return_styles/hop.tres" id="return_style"]
 
 [sub_resource type="Resource" id="Resource_csdpj"]
 script = ExtResource("2_3jggc")
@@ -32,8 +34,9 @@ wristbands = true
 
 [sub_resource type="Resource" id="Resource_gqsxn"]
 script = ExtResource("1_khpjc")
+face_texture = ExtResource("face")
 hair_color = Color(0.8, 0.68, 0.47, 1)
-skin_tint = Color(0.98, 0.93, 0.87, 1)
+skin_tint = Color(0.940, 0.910, 0.910, 1)
 skin_texture = ExtResource("6_emvag")
 eye_texture = ExtResource("1_5ms4a")
 kit = SubResource("Resource_csdpj")
@@ -82,5 +85,8 @@ play_style = SubResource("Resource_hvdoh")
 stats = SubResource("Resource_i76hp")
 body = ExtResource("7_opday")
 appearance = SubResource("Resource_gqsxn")
+return_style = ExtResource("return_style")
+first_return_depth = 2.8
+second_return_depth = 1.7
 racket = ExtResource("3_qr5pw")
 name_call = ExtResource("2_mk16o")

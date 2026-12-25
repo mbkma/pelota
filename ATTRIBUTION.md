@@ -41,6 +41,21 @@ Author: [The MakeHuman team](http://www.makehumancommunity.org) and contributors
 Source: [MakeHuman system assets and hair01 pack](https://static.makehumancommunity.org/assets/assetpacks.html), made into players with [MPFB](https://static.makehumancommunity.org/mpfb.html)  
 License: [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
 
+#### Player Faces painted from Wikimedia Commons photos
+The photos were fitted to the players' heads and evened out in light and color (`assets/textures/players/faces/`); these textures
+are under the license of their photo.  
+- alcaraz: [Damir Džumhur vs Carlos Alcaraz, 2025 Roland Garros, 2025-05-30 (237) (cropped).jpg](https://commons.wikimedia.org/wiki/File:Damir_D%C5%BEumhur_vs_Carlos_Alcaraz,_2025_Roland_Garros,_2025-05-30_(237)_(cropped).jpg) by Like tears in rain, CC BY-SA 4.0
+- alcaraz: [Damir Džumhur vs Carlos Alcaraz, 2025 Roland Garros, 2025-05-30 (2) (cropped).jpg](https://commons.wikimedia.org/wiki/File:Damir_D%C5%BEumhur_vs_Carlos_Alcaraz,_2025_Roland_Garros,_2025-05-30_(2)_(cropped).jpg) by Like tears in rain, CC BY-SA 4.0
+- fritz: [Taylor Fritz (2025 DC Open) 01.jpg](https://commons.wikimedia.org/wiki/File:Taylor_Fritz_(2025_DC_Open)_01.jpg) by Hameltion, CC BY-SA 4.0
+- jodar: [Rafael Jódar at the Swiss Indoors Basel 2026 media conference. DSC00031.jpg](https://commons.wikimedia.org/wiki/File:Rafael_J%C3%B3dar_at_the_Swiss_Indoors_Basel_2026_media_conference._DSC00031.jpg) by Skyscraper2010, CC BY-SA 4.0
+- jodar: [Rafael Jódar at the Swiss Indoors Basel 2026 media conference. DSC00115.jpg](https://commons.wikimedia.org/wiki/File:Rafael_J%C3%B3dar_at_the_Swiss_Indoors_Basel_2026_media_conference._DSC00115.jpg) by Skyscraper2010, CC BY-SA 4.0
+- medvedev: [Daniil Medvedev (2025 DC Open) 02.jpg](https://commons.wikimedia.org/wiki/File:Daniil_Medvedev_(2025_DC_Open)_02.jpg) by Hameltion, CC BY-SA 4.0
+- medvedev: [Daniil Medvedev (2025 DC Open) 03.jpg](https://commons.wikimedia.org/wiki/File:Daniil_Medvedev_(2025_DC_Open)_03.jpg) by Hameltion, CC BY-SA 4.0
+- shelton: [Ben Shelton (2023 DC Open) 08.jpg](https://commons.wikimedia.org/wiki/File:Ben_Shelton_(2023_DC_Open)_08.jpg) by Hameltion, CC BY-SA 4.0
+- sinner: [Jannik Sinner (2024 US Open) 01.jpg](https://commons.wikimedia.org/wiki/File:Jannik_Sinner_(2024_US_Open)_01.jpg) by Hameltion, CC BY-SA 4.0
+- tiafoe: [Frances Tiafoe (2025 DC Open) 04.jpg](https://commons.wikimedia.org/wiki/File:Frances_Tiafoe_(2025_DC_Open)_04.jpg) by Hameltion, CC BY-SA 4.0
+- zverev: [Alexander Zverev in Miami.jpg](https://commons.wikimedia.org/wiki/File:Alexander_Zverev_in_Miami.jpg) by Rick Munroe, CC BY-SA 4.0
+
 #### Player Shorts (mindfront_male_swimming_trunks_01)
 Author: Mindfront (Sweden)  
 Source: [MakeHuman asset pack pants03](https://static.makehumancommunity.org/assets/assetpacks.html), reworked for the kit (see `pelota-files/tools/blender/make_player_kit.py`)  

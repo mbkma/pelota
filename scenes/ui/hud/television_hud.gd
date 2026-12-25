@@ -148,6 +148,10 @@ func _show_statistic(match_data: MatchData) -> void:
 		choices.append(["ACES", _counts(stats[0].aces, stats[1].aces)])
 	if stats[0].winners + stats[1].winners > 0:
 		choices.append(["WINNERS", _counts(stats[0].winners, stats[1].winners)])
+	if stats[0].unforced_errors + stats[1].unforced_errors > 0:
+		choices.append(
+			["UNFORCED ERRORS", _counts(stats[0].unforced_errors, stats[1].unforced_errors)]
+		)
 	if _recent_winners.size() == RECENT_POINTS:
 		choices.append(
 			[

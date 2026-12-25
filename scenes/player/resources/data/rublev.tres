@@ -7,6 +7,7 @@
 [ext_resource type="Resource" uid="uid://bymiqna37o3lb" path="res://scenes/player/racket/designs/head_gravity.tres" id="3_c860u"]
 [ext_resource type="Resource" uid="uid://b5q65y0421jdl" path="res://scenes/player/resources/play_styles/rublev.tres" id="3_t55ec"]
 [ext_resource type="PackedScene" uid="uid://cmqafhyy1gi46" path="res://assets/models/players/rublev/rublev.glb" id="20_body"]
+[ext_resource type="Resource" path="res://scenes/player/resources/return_styles/hop.tres" id="return_style"]
 
 [sub_resource type="Resource" id="Resource_rublev_stats"]
 script = ExtResource("2")
@@ -43,6 +44,9 @@ play_style = ExtResource("3_t55ec")
 stats = SubResource("Resource_rublev_stats")
 body = ExtResource("20_body")
 appearance = ExtResource("1_lksp7")
+return_style = ExtResource("return_style")
+first_return_depth = 1.8
+second_return_depth = 0.8
 racket = ExtResource("3_c860u")
 name_call = ExtResource("2_qii1l")
 fact = "His mother is a tennis coach and taught him to play."

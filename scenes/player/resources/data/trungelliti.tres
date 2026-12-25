@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://cm16m50fsryb1" path="res://scenes/player/player_stats_profile.gd" id="4_pu7q0"]
 [ext_resource type="Texture2D" uid="uid://nny05gg36eqf" path="res://assets/textures/players/skin/olive.png" id="6_4e350"]
 [ext_resource type="PackedScene" uid="uid://gx62enfvovh8" path="res://assets/models/players/generic_c/generic_c.glb" id="7_61d7v"]
+[ext_resource type="Resource" path="res://scenes/player/resources/return_styles/sway.tres" id="return_style"]
 
 [sub_resource type="Resource" id="Resource_7ja2k"]
 script = ExtResource("2_1o242")
@@ -78,6 +79,9 @@ play_style = SubResource("Resource_4k8un")
 stats = SubResource("Resource_1o242")
 body = ExtResource("7_61d7v")
 appearance = SubResource("Resource_qk4rw")
+return_style = ExtResource("return_style")
+first_return_depth = 2.8
+second_return_depth = 1.8
 racket = ExtResource("3_vsfc8")
 name_call = ExtResource("2_be547")
 fact = "In 2018 he drove 1,000 km to Paris with his grandmother for a late place in the French Open, and won his match."

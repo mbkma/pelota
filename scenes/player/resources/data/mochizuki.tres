@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://cm16m50fsryb1" path="res://scenes/player/player_stats_profile.gd" id="4_18kby"]
 [ext_resource type="Texture2D" uid="uid://nskneqkrfngh" path="res://assets/textures/players/skin/light_2.png" id="6_ehak8"]
 [ext_resource type="PackedScene" uid="uid://dg8ka8yp631d3" path="res://assets/models/players/generic_e/generic_e.glb" id="7_l7310"]
+[ext_resource type="Resource" path="res://scenes/player/resources/return_styles/wide.tres" id="return_style"]
 
 [sub_resource type="Resource" id="Resource_ehak8"]
 script = ExtResource("2_o5har")
@@ -75,6 +76,9 @@ play_style = SubResource("Resource_4wwx4")
 stats = SubResource("Resource_j2dp0")
 body = ExtResource("7_l7310")
 appearance = SubResource("Resource_mbax7")
+return_style = ExtResource("return_style")
+first_return_depth = 1.9
+second_return_depth = 0.8
 racket = ExtResource("3_yrf00")
 name_call = ExtResource("2_1meog")
 fact = "In 2019 he became the first Japanese boy to win the junior title at Wimbledon."
