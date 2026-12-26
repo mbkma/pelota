@@ -13,6 +13,13 @@ const MIN_CONTACT_HEIGHT: float = 0.2
 const VOLLEY_STEP_IN: float = 1.5
 ## Time (s) a volleying player wants to be in place before contact, to set for the punch
 const VOLLEY_SETUP_TIME: float = 0.2
+## Time (s) a player wants to be under the ball before it smashes it
+const SMASH_SETUP_TIME: float = 0.25
+## A player backs off farther than MAX_RETREAT from a ball that bounces up higher than this (m), as
+## far as there is time, and runs after one that lands behind it.
+const HIGH_BOUNCE: float = 1.6
+## Highest ball (m) a groundstroke reaches
+const MAX_GROUNDSTROKE_HEIGHT: float = 1.85
 ## Covering the court on its own: share of the top speed, distance (m) behind the baseline, and the
 ## distance (m) from the net a player closer to it stays at instead.
 const COVER_SPEED_FACTOR: float = 0.55
@@ -46,6 +53,8 @@ const STROKE_STATES: Array[PlayerStateMachine.State] = [
 
 ## Player this controller drives
 var player: Player
+## Where the player was sent to between the points (see walk_to), null when it goes its own way
+var errand: Variant = null
 
 
 func _init(controlled_player: Player) -> void:
@@ -69,6 +78,22 @@ func ball_changed(_ball: Ball) -> void:
 	pass
 
 
+## The opponent hit the ball in play (a serve if `is_serve`).
+func watch_shot(_is_serve: bool) -> void:
+	pass
+
+
+## The point is over, `won` by the player or not.
+func point_played(_won: bool) -> void:
+	pass
+
+
+## How far (m) to the side (along x) of its usual place, marked by `marker`, the player waits for a
+## serve.
+func get_return_lean(_marker: Vector3) -> float:
+	return 0.0
+
+
 ## Lifecycle callback from the player's lifecycle bus (serve/rally/point phases)
 func on_lifecycle_phase_changed(_current_phase: MatchLifecycleBus.Phase) -> void:
 	pass
@@ -82,11 +107,21 @@ func is_strolling() -> bool:
 	)
 
 
+## Sends the player walking to `spot` (e.g. to the net after the match), whatever its device says;
+## null lets it go its own way again.
+func walk_to(spot: Variant) -> void:
+	errand = spot
+	if spot == null:
+		player.cancel_movement()
+	else:
+		player.request_move_to(spot)
+
+
 ## Walks back behind the baseline after a point, around to where the next one starts if it is on
 ## this side.
 func stroll_home() -> void:
 	await get_tree().create_timer(STROLL_DELAY, false).timeout
-	if not is_strolling():
+	if not is_inside_tree() or not is_strolling() or errand != null:
 		return
 	var side: float = signf(player.global_position.z)
 	var home := Vector3(
@@ -105,7 +140,10 @@ func stroll_home() -> void:
 	player.request_move_to(turn)
 	while turn.distance_to(player.global_position) > STROLL_TURN_RADIUS:
 		await get_tree().physics_frame
-		if not is_strolling() or player.get_movement_target() == null:
+		# Another controller took over or the match was left.
+		if not is_inside_tree():
+			return
+		if not is_strolling() or player.get_movement_target() == null or errand != null:
 			return
 	if home.distance_to(player.global_position) > STROLL_MIN_DISTANCE:
 		player.request_move_to(home)
@@ -168,6 +206,9 @@ func position_for_contact(step: TrajectoryStep, stroke: Stroke) -> Vector3:
 func get_ideal_contact_step(
 	trajectory: Array[TrajectoryStep], window: ContactWindow
 ) -> TrajectoryStep:
+	var overhead: TrajectoryStep = _smash_step(trajectory, 1.0)
+	if overhead:
+		return overhead
 	var closest_step: TrajectoryStep = _closest_playable_step(trajectory)
 	if closest_step and closest_step.is_volley_contact() and closest_step.is_in_net_zone():
 		var intercept: TrajectoryStep = _volley_intercept_step(trajectory, 1.0)
@@ -181,11 +222,25 @@ func get_ideal_contact_step(
 ## at most MAX_RETREAT from where it stands (see ContactWindow); null if the ball does not bounce
 ## on this side.
 func contact_window(trajectory: Array[TrajectoryStep]) -> ContactWindow:
-	var deepest: float = absf(player.global_position.z) + MAX_RETREAT
+	var depth: float = absf(player.global_position.z)
+	var lands_behind: bool = false
+	for step in trajectory:
+		if step.bounces == 1:
+			lands_behind = absf(step.point.z) > depth
+			break
 	return ContactWindow.create(
 		trajectory,
 		signf(player.global_position.z),
-		func(step: TrajectoryStep) -> bool: return absf(ideal_position_for_step(step).z) <= deepest
+		func(step: TrajectoryStep) -> bool:
+			if lands_behind:
+				return true
+			var spot: Vector3 = ideal_position_for_step(step)
+			if absf(spot.z) <= depth + MAX_RETREAT:
+				return true
+			return (
+				step.point.y > HIGH_BOUNCE
+				and player.time_to_reach(spot) <= step.time - GROUNDSTROKE_SETUP_TIME
+			)
 	)
 
 
@@ -211,6 +266,8 @@ func groundstroke_contact_step(
 	var least_lateness: float = INF
 	for i in candidates.size():
 		var step: TrajectoryStep = candidates[i]
+		if step.point.y > MAX_GROUNDSTROKE_HEIGHT and i < candidates.size() - 1:
+			continue
 		var reach_time: float = player.time_to_reach(ideal_position_for_step(step))
 		var lateness: float = reach_time - (step.time - GROUNDSTROKE_SETUP_TIME)
 		if lateness <= 0.0 and (not best or absi(i - preferred_index) < best_offset):
@@ -229,7 +286,9 @@ func ideal_position_for_step(step: TrajectoryStep) -> Vector3:
 	stroke.step = step
 	var to_ball: Vector3 = step.point - player.global_position
 	var is_forehand: bool = to_ball.dot(player.model.forehand_direction()) > 0.0
-	if step.is_volley_contact():
+	if step.is_smash_contact():
+		stroke.stroke_type = Stroke.StrokeType.SMASH
+	elif step.is_volley_contact():
 		stroke.stroke_type = (
 			Stroke.StrokeType.FOREHAND_VOLLEY if is_forehand else Stroke.StrokeType.BACKHAND_VOLLEY
 		)
@@ -256,13 +315,43 @@ func _volley_intercept_step(
 			break
 		if signf(step.point.z) != side or not step.is_in_net_zone():
 			continue
-		if step.point.y < MIN_CONTACT_HEIGHT:
+		if step.point.y < MIN_CONTACT_HEIGHT or step.is_smash_contact():
 			continue
 		var body_position: Vector3 = ideal_position_for_step(step)
 		if absf(body_position.z) < closest_depth:
 			continue
 		if player.time_to_reach(body_position, speed_factor) <= step.time - VOLLEY_SETUP_TIME:
 			return step
+	return null
+
+
+## Where a player smashes the ball flying along `trajectory`, running at `speed_factor` of its top
+## speed: where it drops to the height the racket meets it at. Null if it does not come down that
+## high within SMASH_MAX_NET_DISTANCE of the net, or the player does not get under it in time; a
+## player already going for the smash (`is_committed`) stays with it.
+func _smash_step(
+	trajectory: Array[TrajectoryStep], speed_factor: float, is_committed: bool = false
+) -> TrajectoryStep:
+	var side: float = signf(player.global_position.z)
+	var height: float = player.model.get_smash_height()
+	var previous_height: float = 0.0
+	for step in trajectory:
+		if not step.is_volley_contact():
+			break
+		var is_dropping: bool = step.point.y < previous_height
+		previous_height = step.point.y
+		if signf(step.point.z) != side or not is_dropping or step.point.y > height:
+			continue
+		var depth: float = absf(step.point.z)
+		if not step.is_smash_contact() or depth > GameConstants.SMASH_MAX_NET_DISTANCE:
+			return null
+		var spot: Vector3 = ideal_position_for_step(step)
+		if absf(spot.z) < GameConstants.VOLLEY_MIN_NET_DISTANCE:
+			return null
+		if is_committed:
+			return step
+		var reach_time: float = player.time_to_reach(spot, speed_factor)
+		return step if reach_time <= step.time - SMASH_SETUP_TIME else null
 	return null
 
 
@@ -323,6 +412,8 @@ func _cover_court(target: Vector3) -> void:
 ## The movement direction `given` by a human; without one the player moves on its own, unless it
 ## waits for the ball coming in.
 func _guided_direction(given: Vector3, is_ball_incoming: bool) -> Vector3:
+	if errand != null:
+		return _own_move_direction(COVER_SPEED_FACTOR)
 	if given != Vector3.ZERO or (is_ball_incoming and not is_strolling()):
 		player.cancel_movement()
 		player.return_position.leave()

@@ -12,6 +12,8 @@ signal on_ground
 signal on_net
 ## Emitted when the ball clips the net cord and still goes over
 signal on_net_cord
+## Emitted with where the ball ran into the net or clipped its cord, and the velocity it had
+signal struck_net(point: Vector3, impact: Vector3)
 
 ## Result of a simulation step
 enum StepEvent { NONE, BOUNCED, ROLLING_STARTED, HIT_NET, CLIPPED_NET_CORD }
@@ -54,6 +56,8 @@ const ROLL_DECELERATION: float = 1.5
 const NET_CENTER_HEIGHT: float = 0.914
 const NET_POST_HEIGHT: float = 1.07
 const NET_HALF_WIDTH: float = 5.029
+## Share of its speed a ball clipping the cord shakes the net with
+const CORD_IMPACT_SHARE: float = 0.35
 # Share of the speed a ball keeps after clipping the cord, and after running into the net.
 const NET_CORD_SPEED_RETENTION: float = 0.45
 const NET_REBOUND: float = 0.1
@@ -88,6 +92,11 @@ const NET_CLEARANCE_SPEED_FACTOR: float = 0.9
 const NET_CLEARANCE_MAX_ATTEMPTS: int = 8
 # Steps that lower a shot meant to hit the net (see lowered_into_net).
 const NET_MISS_ITERATIONS: int = 3
+## Solving the pace of a lob for its height, and how far (m) off that it may be
+const LOB_SOLVER_ITERATIONS: int = 6
+const LOB_APEX_TOLERANCE: float = 0.1
+## A trajectory prediction ends after this many bounces since the last stroke
+const PREDICTED_BOUNCES: int = 3
 
 
 ## Simulated ball state for one step.
@@ -115,6 +124,8 @@ var spin: Vector3 = Vector3.ZERO
 var bounces_since_stroke: int = 0
 ## Where the ball last touched the ground
 var last_bounce_position: Vector3 = Vector3.ZERO
+## Velocity the ball met the ground or the net with last
+var impact: Vector3 = Vector3.ZERO
 ## Seconds the AI reacts late to the last stroke (a disguised drop shot)
 var reaction_delay: float = 0.0
 var _rolling: bool = false
@@ -134,7 +145,10 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	var state := State.new(global_position, velocity, spin, _rolling)
+	var velocity_before: Vector3 = velocity
 	var event: StepEvent = _simulate_step(state, delta)
+	if event != StepEvent.NONE:
+		impact = velocity_before
 
 	# Walls are the only obstacles left to the physics engine.
 	var collision: KinematicCollision3D = move_and_collide(state.position - global_position)
@@ -153,8 +167,10 @@ func _physics_process(delta: float) -> void:
 			on_ground.emit()
 		StepEvent.HIT_NET:
 			on_net.emit()
+			struck_net.emit(global_position, impact)
 		StepEvent.CLIPPED_NET_CORD:
 			on_net_cord.emit()
+			struck_net.emit(global_position, impact * CORD_IMPACT_SHARE)
 
 
 ## Applies a stroke to the ball with given velocity and spin; the AI reacts `delay` seconds late
@@ -358,6 +374,28 @@ func calculate_velocity(
 	return shot_velocity
 
 
+## Velocity of a lob that rises to `apex_height` (m) and lands on `target_position`.
+func calculate_lob_velocity(
+	start_position: Vector3, target_position: Vector3, apex_height: float, spin_value: Vector3
+) -> Vector3:
+	var distance: float = target_position.z - start_position.z
+	var rise: float = maxf(apex_height - start_position.y, 0.5)
+	var forward_speed: float = (
+		distance / (sqrt(2.0 * rise / GRAVITY) + sqrt(2.0 * apex_height / GRAVITY))
+	)
+	var lob_velocity: Vector3 = Vector3.ZERO
+	for _iteration in LOB_SOLVER_ITERATIONS:
+		lob_velocity = _solve_velocity(start_position, target_position, forward_speed, spin_value)
+		var apex: float = start_position.y
+		for step in _simulate_flight(start_position, lob_velocity, spin_value):
+			apex = maxf(apex, step.point.y)
+		if absf(apex - apex_height) < LOB_APEX_TOLERANCE:
+			break
+		# The rise goes with the square of the time in the air.
+		forward_speed *= sqrt(maxf(apex - start_position.y, 0.1) / rise)
+	return lob_velocity
+
+
 ## `shot_velocity` of a ball hit from here, aimed lower so that it hits the net `depth` (m) below
 ## the cord.
 func lowered_into_net(shot_velocity: Vector3, spin_value: Vector3, depth: float) -> Vector3:
@@ -505,6 +543,8 @@ func _simulate(
 			bounces += 1
 		simulated.append(TrajectoryStep.new(state.position, (step_index + 1) * time_step, bounces))
 		if stop_at_first_bounce and bounces >= landed_bounces:
+			break
+		if not stop_at_first_bounce and bounces >= maxi(PREDICTED_BOUNCES, landed_bounces):
 			break
 		if state.velocity.length() < GameConstants.TRAJECTORY_STOP_VELOCITY_THRESHOLD:
 			break

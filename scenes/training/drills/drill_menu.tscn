@@ -1,0 +1,111 @@
+[gd_scene format=3 uid="uid://hqaeaba20smm"]
+
+[ext_resource type="PackedScene" uid="uid://6gdbfi0172ji" path="res://addons/maaacks_game_template/base/nodes/windows/overlaid_window.tscn" id="1_window"]
+[ext_resource type="Script" path="res://scenes/training/drills/drill_menu.gd" id="2_menu"]
+[ext_resource type="PackedScene" uid="uid://c300rm4e0jgxm" path="res://scenes/training/drills/drill_row.tscn" id="3_row"]
+[ext_resource type="Resource" uid="uid://cnh4npuiukmij" path="res://scenes/training/drills/drill_catalog.tres" id="4_catalog"]
+[ext_resource type="PackedScene" uid="uid://cdw6288ihog8" path="res://scenes/training/drills/medal_goal.tscn" id="5_goal"]
+
+[node name="DrillMenu" instance=ExtResource("1_window")]
+process_mode = 3
+custom_minimum_size = Vector2(1160, 920)
+offset_left = -580.0
+offset_top = -460.0
+offset_right = 580.0
+offset_bottom = 460.0
+script = ExtResource("2_menu")
+catalog = ExtResource("4_catalog")
+row_scene = ExtResource("3_row")
+pauses_game = true
+update_content = true
+close_button_text = "Free Training"
+title = "Training"
+title_font_size = 26
+
+[node name="BodyMargin" parent="ContentContainer/BoxContainer" index="1"]
+visible = false
+
+[node name="Drills" type="HBoxContainer" parent="ContentContainer/BoxContainer" index="2"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 32
+
+[node name="DrillScroll" type="ScrollContainer" parent="ContentContainer/BoxContainer/Drills" index="0"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(440, 0)
+layout_mode = 2
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="ListMargin" type="MarginContainer" parent="ContentContainer/BoxContainer/Drills/DrillScroll" index="0"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 6
+
+[node name="DrillList" type="VBoxContainer" parent="ContentContainer/BoxContainer/Drills/DrillScroll/ListMargin" index="0"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="Details" type="VBoxContainer" parent="ContentContainer/BoxContainer/Drills" index="1"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="DrillTitle" type="Label" parent="ContentContainer/BoxContainer/Drills/Details" index="0"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"CardTitleLabel"
+theme_override_font_sizes/font_size = 32
+text = "Drill"
+
+[node name="DrillGoal" type="Label" parent="ContentContainer/BoxContainer/Drills/Details" index="1"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(560, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Goal"
+autowrap_mode = 3
+
+[node name="DrillTip" type="Label" parent="ContentContainer/BoxContainer/Drills/Details" index="2"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(560, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Tip"
+autowrap_mode = 3
+
+[node name="DrillBalls" type="Label" parent="ContentContainer/BoxContainer/Drills/Details" index="3"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+theme_override_font_sizes/font_size = 18
+text = "10 balls"
+
+[node name="DrillMedals" type="HBoxContainer" parent="ContentContainer/BoxContainer/Drills/Details" index="4"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 40
+
+[node name="Bronze" parent="ContentContainer/BoxContainer/Drills/Details/DrillMedals" index="0" instance=ExtResource("5_goal")]
+layout_mode = 2
+
+[node name="Silver" parent="ContentContainer/BoxContainer/Drills/Details/DrillMedals" index="1" instance=ExtResource("5_goal")]
+layout_mode = 2
+medal = 2
+
+[node name="Gold" parent="ContentContainer/BoxContainer/Drills/Details/DrillMedals" index="2" instance=ExtResource("5_goal")]
+layout_mode = 2
+medal = 3
+
+[node name="DrillBest" type="Label" parent="ContentContainer/BoxContainer/Drills/Details" index="5"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"BoldLabel"
+theme_override_font_sizes/font_size = 22
+text = "Not played yet"

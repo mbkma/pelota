@@ -3,7 +3,16 @@
 class_name PointStrategy
 extends RefCounted
 
+## Wide of this share of the half width a serve or shot opens the other side for the next
+const OPENING_WIDTH: float = 0.62
+
+## What the player has learned about its opponent
+var memory := OpponentMemory.new()
+
 var _player: Player
+## Side of the opponent's court the last shot opened for the next one (see
+## AiPointContext.planned_side)
+var _planned_side: float = 0.0
 ## Situation the pending stroke was planned in
 var _context: AiPointContext
 
@@ -14,7 +23,8 @@ func _init(player: Player) -> void:
 
 ## Stroke meeting the ball at `step`, or a serve when `step` is null.
 func compute_stroke(step: TrajectoryStep) -> Stroke:
-	_context = AiPointContext.new(_player, step)
+	_context = AiPointContext.new(_player, step, memory)
+	_context.planned_side = _planned_side
 	ShotPlanner.plan(_context)
 	_log("AI", _context)
 	return ShotExecutor.build_stroke(_context, ShotExecutor.choose_stroke_type(_context))
@@ -29,6 +39,27 @@ func reaim(stroke: Stroke) -> void:
 	stroke.take_shot_from(ShotExecutor.build_stroke(_context, stroke.stroke_type))
 
 
+## The stroke planned last was hit to `target`: remembers what it was, and plans to play the next
+## one into the court it opened.
+func stroke_hit(target: Vector3) -> void:
+	if not _context:
+		return
+	var side: float = signf(target.x)
+	var pattern: StringName = (
+		_context.serve_pattern(_context.serve_spot)
+		if _context.is_serve
+		else _context.lane_pattern(_context.target_lane)
+	)
+	memory.note_pattern(pattern, _context.opponent_side(side))
+	var width: float = absf(target.x) / GameConstants.COURT_WIDTH_HALF
+	_planned_side = -side if width >= OPENING_WIDTH and not _context.is_lob else 0.0
+
+
+func point_played(won: bool) -> void:
+	memory.note_point(won)
+	_planned_side = 0.0
+
+
 func _log(label: String, context: AiPointContext) -> void:
 	var message: String = (
 		(
@@ -37,7 +68,7 @@ func _log(label: String, context: AiPointContext) -> void:
 				label,
 				AiPointContext.ShotIntent.keys()[context.intent],
 				AiPointContext.TargetLane.keys()[context.target_lane],
-				" (angle)" if context.is_angle else "",
+				" (lob)" if context.is_lob else " (angle)" if context.is_angle else "",
 				context.player_stamina_ratio,
 				context.incoming_ball_speed,
 				context.ball_position.y,

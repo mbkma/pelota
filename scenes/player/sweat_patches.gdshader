@@ -7,15 +7,23 @@
 shader_type spatial;
 render_mode unshaded, blend_mul, depth_draw_never, cull_back, shadows_disabled;
 
+#include "res://scenes/player/cloth_sway.gdshaderinc"
+
 // How much the player sweats, in [0, 1]
 uniform float sweat : hint_range(0.0, 1.0) = 0.0;
 // Color the shirt is multiplied with where it is fully soaked
 uniform vec3 soaked_tint : source_color = vec3(0.66, 0.68, 0.74);
+// The shirt's (see kit.gdshader): the patches move with it
+uniform vec2 loose_heights = vec2(0.0);
 
 varying vec3 shirt_position;
 
 void vertex() {
 	shirt_position = CUSTOM0.xyz;
+	if (loose_heights.x != loose_heights.y) {
+		float looseness = clamp((loose_heights.x - shirt_position.y) / (loose_heights.x - loose_heights.y), 0.0, 1.0);
+		VERTEX = swayed(VERTEX, NORMAL, looseness * looseness);
+	}
 }
 
 // 1 where `position` is inside an ellipsoid patch around `center` with `radius`, fading out at its

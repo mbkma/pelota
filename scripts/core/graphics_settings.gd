@@ -1,7 +1,8 @@
 ## The graphics settings. A quality preset (low, medium, high or ultra) sets all of them at once,
-## always to its own values; changing one on its own makes the preset custom. They are kept in the player config (see
-## PlayerConfig) and applied to the renderer and every viewport, and to the lights, environments
-## and crowds of the scenes as they enter the tree, so changes show at once, also during a match.
+## always to its own values; changing one on its own makes the preset custom. They are kept in the
+## player config (see PlayerConfig) and applied to the renderer and every viewport, and to the
+## lights, environments and crowds of the scenes as they enter the tree, so changes show at once,
+## also during a match.
 extends Node
 
 enum Preset { LOW, MEDIUM, HIGH, ULTRA, CUSTOM }
@@ -17,6 +18,10 @@ const SHADOWS: StringName = &"Shadows"
 const AMBIENT_OCCLUSION: StringName = &"AmbientOcclusion"
 const GLOW: StringName = &"Glow"
 const NET_LIGHTS: StringName = &"NetLights"
+const DEPTH_OF_FIELD: StringName = &"DepthOfField"
+const MOTION_BLUR: StringName = &"MotionBlur"
+const COLOR_GRADING: StringName = &"ColorGrading"
+const REFLECTIONS: StringName = &"Reflections"
 const MESH_DETAIL: StringName = &"MeshDetail"
 const TEXTURE_FILTERING: StringName = &"TextureFiltering"
 const CROWD_DETAIL: StringName = &"CrowdDetail"
@@ -47,6 +52,13 @@ const PRESET_VALUES: Dictionary[StringName, Array] = {
 	GLOW: [false, true, true, true],
 	# The light bars at the net posts: their area lights cost time on everything in view.
 	NET_LIGHTS: [false, false, true, true],
+	# The look of a TV broadcast: long lenses blur what is out of focus, the shutter what moves fast
+	# (the ball and the racket), and the picture is graded.
+	DEPTH_OF_FIELD: [false, true, true, true],
+	MOTION_BLUR: [false, true, true, true],
+	COLOR_GRADING: [false, true, true, true],
+	# The stadium's reflection probe: rendered once, but it costs time on everything in it.
+	REFLECTIONS: [false, false, true, true],
 	MESH_DETAIL: [4.0, 2.0, 1.0, 0.5],
 	TEXTURE_FILTERING:
 	[
@@ -80,6 +92,16 @@ const SHADOW_FILTERS: Array[RenderingServer.ShadowQuality] = [
 	RenderingServer.SHADOW_QUALITY_SOFT_LOW,
 	RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM,
 ]
+## Shadows of the floodlights: the size of a viewport's atlas (a quarter of it for each light)
+const FLOODLIGHT_ATLAS_SIZES: Array[int] = [0, 2048, 2048, 4096, 8192]
+## Blur of what is out of focus, by Shadows level like the other soft edges
+const DOF_BLUR_QUALITIES: Array[RenderingServer.DOFBlurQuality] = [
+	RenderingServer.DOF_BLUR_QUALITY_LOW,
+	RenderingServer.DOF_BLUR_QUALITY_LOW,
+	RenderingServer.DOF_BLUR_QUALITY_LOW,
+	RenderingServer.DOF_BLUR_QUALITY_MEDIUM,
+	RenderingServer.DOF_BLUR_QUALITY_HIGH,
+]
 ## Ambient occlusion per AmbientOcclusion level (OFF turns it off instead): its quality and
 ## whether it is computed at half resolution
 const SSAO_QUALITIES: Array[RenderingServer.EnvironmentSSAOQuality] = [
@@ -100,6 +122,9 @@ const SSAO_FADEOUT_TO: float = 300.0
 const DESIGNED_SHADOWS: StringName = &"graphics_designed_shadows"
 const DESIGNED_SSAO: StringName = &"graphics_designed_ssao"
 const DESIGNED_GLOW: StringName = &"graphics_designed_glow"
+const DESIGNED_GRADING: StringName = &"graphics_designed_grading"
+const DESIGNED_NEAR_BLUR: StringName = &"graphics_designed_near_blur"
+const DESIGNED_FAR_BLUR: StringName = &"graphics_designed_far_blur"
 
 
 ## Custom settings that are a preset's (after the presets changed) are that preset.
@@ -181,6 +206,8 @@ func _apply() -> void:
 	if shadows != Shadows.OFF:
 		RenderingServer.directional_shadow_atlas_set_size(SHADOW_ATLAS_SIZES[shadows], true)
 	RenderingServer.directional_soft_shadow_filter_set_quality(SHADOW_FILTERS[shadows])
+	RenderingServer.positional_soft_shadow_filter_set_quality(SHADOW_FILTERS[shadows])
+	RenderingServer.camera_attributes_set_dof_blur_quality(DOF_BLUR_QUALITIES[shadows], false)
 	var ambient_occlusion: AmbientOcclusion = get_value(AMBIENT_OCCLUSION)
 	RenderingServer.environment_set_ssao_quality(
 		SSAO_QUALITIES[ambient_occlusion],
@@ -191,6 +218,11 @@ func _apply() -> void:
 		SSAO_FADEOUT_TO
 	)
 	_configure_tree(get_tree().root)
+
+
+## Applies the settings to `node` after it got something they concern, e.g. another environment.
+func apply_to(node: Node) -> void:
+	_configure(node)
 
 
 func _configure_tree(node: Node) -> void:
@@ -205,6 +237,15 @@ func _configure(node: Node) -> void:
 		_configure_viewport(node)
 	elif node is DirectionalLight3D:
 		_configure_light(node)
+	elif node is SpotLight3D:
+		_remember(node, DESIGNED_SHADOWS, node.shadow_enabled)
+		node.shadow_enabled = node.get_meta(DESIGNED_SHADOWS) and get_value(SHADOWS) != Shadows.OFF
+	elif node is Camera3D:
+		_configure_camera((node as Camera3D).attributes as CameraAttributesPractical)
+	elif node is MotionStreak:
+		(node as MotionStreak).enabled = get_value(MOTION_BLUR)
+	elif node is ReflectionProbe:
+		(node as ReflectionProbe).visible = get_value(REFLECTIONS)
 	elif node is WorldEnvironment:
 		_configure_environment((node as WorldEnvironment).environment)
 	elif node is NetLedBars:
@@ -224,21 +265,47 @@ func _configure_viewport(viewport: Viewport) -> void:
 	viewport.screen_space_aa = get_value(SCREEN_SPACE_AA)
 	viewport.mesh_lod_threshold = get_value(MESH_DETAIL)
 	viewport.anisotropic_filtering_level = get_value(TEXTURE_FILTERING)
+	# The floodlights are too far away for the coarser depth.
+	viewport.positional_shadow_atlas_16_bits = false
+	viewport.positional_shadow_atlas_size = FLOODLIGHT_ATLAS_SIZES[get_value(SHADOWS)]
+	for quadrant in 4:
+		viewport.set_positional_shadow_atlas_quadrant_subdiv(
+			quadrant, Viewport.SHADOW_ATLAS_QUADRANT_SUBDIV_1
+		)
+
+
+## Cameras without attributes of their own keep everything sharp.
+func _configure_camera(attributes: CameraAttributesPractical) -> void:
+	if not attributes:
+		return
+	_remember(attributes, DESIGNED_NEAR_BLUR, attributes.dof_blur_near_enabled)
+	_remember(attributes, DESIGNED_FAR_BLUR, attributes.dof_blur_far_enabled)
+	var blurs: bool = get_value(DEPTH_OF_FIELD)
+	attributes.dof_blur_near_enabled = blurs and attributes.get_meta(DESIGNED_NEAR_BLUR)
+	attributes.dof_blur_far_enabled = blurs and attributes.get_meta(DESIGNED_FAR_BLUR)
+
+
+## Keeps what `object` was made with (see DESIGNED_SHADOWS).
+static func _remember(object: Object, key: StringName, value: Variant) -> void:
+	if not object.has_meta(key):
+		object.set_meta(key, value)
 
 
 func _configure_light(light: DirectionalLight3D) -> void:
-	if not light.has_meta(DESIGNED_SHADOWS):
-		light.set_meta(DESIGNED_SHADOWS, light.shadow_enabled)
+	_remember(light, DESIGNED_SHADOWS, light.shadow_enabled)
 	var shadows: Shadows = get_value(SHADOWS)
 	light.shadow_enabled = light.get_meta(DESIGNED_SHADOWS) and shadows != Shadows.OFF
 	light.directional_shadow_mode = SHADOW_MODES[shadows]
 
 
 func _configure_environment(environment: Environment) -> void:
-	if not environment.has_meta(DESIGNED_SSAO):
-		environment.set_meta(DESIGNED_SSAO, environment.ssao_enabled)
-		environment.set_meta(DESIGNED_GLOW, environment.glow_enabled)
+	_remember(environment, DESIGNED_SSAO, environment.ssao_enabled)
+	_remember(environment, DESIGNED_GLOW, environment.glow_enabled)
+	_remember(environment, DESIGNED_GRADING, environment.adjustment_enabled)
 	environment.ssao_enabled = (
 		environment.get_meta(DESIGNED_SSAO) and get_value(AMBIENT_OCCLUSION) != AmbientOcclusion.OFF
 	)
 	environment.glow_enabled = environment.get_meta(DESIGNED_GLOW) and get_value(GLOW)
+	environment.adjustment_enabled = (
+		environment.get_meta(DESIGNED_GRADING) and get_value(COLOR_GRADING)
+	)

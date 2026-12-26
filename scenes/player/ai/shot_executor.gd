@@ -44,20 +44,17 @@ const FIRST_SERVE_ERROR_SPREAD: Vector2 = Vector2(1.05, 0.7)
 const SECOND_SERVE_ERROR_SPREAD: Vector2 = Vector2(1.2, 0.78)
 ## Serve targets (normalized x: 0 = T, 1 = sideline): down the T, at the body and wide. A first
 ## serve goes down the T or wide (45% each in the tracking data, 9% at the body), a second serve
-## to all three alike (36% T, 35% body, 29% wide), less close to the lines. Their depth (share of
-## the service line): a first serve lands ~1.2 m inside the service line, a second ~1.5 m.
+## to all three alike (36% T, 35% body, 29% wide; see ShotPlanner), less close to the lines. Their
+## depth (share of the service line): a first serve lands ~1.2 m inside the service line, a second
+## ~1.5 m.
 ## A precise server aims its first serve closer to the lines: from the least to the most precise.
 const FIRST_SERVE_T: Vector2 = Vector2(0.2, 0.06)
 const FIRST_SERVE_BODY: float = 0.5
 const FIRST_SERVE_WIDE: Vector2 = Vector2(0.8, 0.94)
-const FIRST_SERVE_T_CHANCE: float = 0.45
-const FIRST_SERVE_BODY_CHANCE: float = 0.09
 const FIRST_SERVE_DEPTH: float = 0.87
 const SECOND_SERVE_T: float = 0.22
 const SECOND_SERVE_BODY: float = 0.5
 const SECOND_SERVE_WIDE: float = 0.75
-const SECOND_SERVE_T_CHANCE: float = 0.36
-const SECOND_SERVE_BODY_CHANCE: float = 0.35
 const SECOND_SERVE_DEPTH: float = 0.78
 
 ## Share of the serve speed (GameConstants.SERVE_SPEED) a second serve keeps (ATP average
@@ -94,6 +91,14 @@ const ANGLE_TARGET: Vector2 = Vector2(0.95, 0.6)
 const ANGLE_SPEED_FACTOR: float = 0.8
 const ANGLE_ATTACK_FACTOR: float = 0.5
 const ANGLE_TOPSPIN: float = 0.15
+## Lob targets (normalized: width, depth), and how stretched (see AiPointContext.stretch) a player
+## lobs low to win the point and high to win time
+const LOB_TARGET: Vector2 = Vector2(0.45, 0.86)
+const LOB_STRETCH: Vector2 = Vector2(0.7, 1.2)
+## Smash target (normalized: width, depth), away from the opponent
+const SMASH_TARGET: Vector2 = Vector2(0.72, 0.72)
+## Share by which full boldness aims an attack wider (or none at all less wide)
+const BOLD_WIDTH: float = 0.12
 
 
 ## Stroke of `stroke_type` (see choose_stroke_type) playing the shot planned in `context`.
@@ -109,7 +114,7 @@ static func build_stroke(context: AiPointContext, stroke_type: Stroke.StrokeType
 	var is_miss: bool = MissMargin.is_out(
 		stroke.stroke_target, context.player_position, context.is_serve
 	)
-	if is_miss and randf() < NET_MISS_SHARE:
+	if is_miss and not stroke.is_lob() and randf() < NET_MISS_SHARE:
 		stroke.stroke_target = stroke.intended_stroke_target
 		stroke.net_miss = randf_range(NET_MISS_DEPTH.x, NET_MISS_DEPTH.y)
 	stroke.intended_stroke_power = _shot_speed(context, stroke_type)
@@ -117,6 +122,15 @@ static func build_stroke(context: AiPointContext, stroke_type: Stroke.StrokeType
 	stroke.attack_power = _attack_power(context, stroke_type)
 	stroke.stroke_spin = _shot_spin(context, normalized_target.x, stroke_type)
 	stroke.stroke_intent = context.intent
+	if stroke.is_lob():
+		var defensive: float = clampf(
+			inverse_lerp(LOB_STRETCH.x, LOB_STRETCH.y, context.stretch), 0.0, 1.0
+		)
+		stroke.apex_height = lerpf(GameConstants.LOB_APEX.y, GameConstants.LOB_APEX.x, defensive)
+		stroke.stroke_spin = Vector3(
+			0.0, lerpf(GameConstants.LOB_SPIN.y, GameConstants.LOB_SPIN.x, defensive), 0.0
+		)
+		stroke.attack_power = 0.0
 	stroke.step = context.closest_step
 	return stroke
 
@@ -126,8 +140,15 @@ static func build_stroke(context: AiPointContext, stroke_type: Stroke.StrokeType
 static func _normalized_target(context: AiPointContext) -> Vector2:
 	if context.is_serve:
 		return _serve_target(context)
+	if context.is_smash():
+		var away: float = -signf(context.opponent_position.x)
+		if absf(context.opponent_position.x) < 0.3:
+			away = signf(randf() - 0.5)
+		return Vector2(away * SMASH_TARGET.x, SMASH_TARGET.y)
 	if context.is_volley():
 		return _volley_target(context)
+	if context.is_lob:
+		return Vector2(context.lane_side(context.target_lane) * LOB_TARGET.x, LOB_TARGET.y)
 
 	var lane_sign: float = context.lane_side(context.target_lane)
 	if context.is_angle:
@@ -137,7 +158,7 @@ static func _normalized_target(context: AiPointContext) -> Vector2:
 			return Vector2(lane_sign * SAFE_TARGET.x, SAFE_TARGET.y)
 		AiPointContext.ShotIntent.ATTACK:
 			return Vector2(
-				lane_sign * ATTACK_TARGET_WIDTH,
+				lane_sign * ATTACK_TARGET_WIDTH * (1.0 + BOLD_WIDTH * context.boldness),
 				lerpf(ATTACK_TARGET_DEPTH.x, ATTACK_TARGET_DEPTH.y, randf())
 			)
 	return Vector2(lane_sign * NEUTRAL_TARGET.x, NEUTRAL_TARGET.y)
@@ -147,19 +168,19 @@ static func _normalized_target(context: AiPointContext) -> Vector2:
 ## close to the lines, a second serve with more margin.
 static func _serve_target(context: AiPointContext) -> Vector2:
 	var box_side: float = -signf(context.player_position.x)
-	var roll: float = randf()
+	var spot: OpponentMemory.ServeSpot = context.serve_spot
 	if context.is_second_serve:
 		var second_x: float = SECOND_SERVE_WIDE
-		if roll < SECOND_SERVE_T_CHANCE:
+		if spot == OpponentMemory.ServeSpot.T:
 			second_x = SECOND_SERVE_T
-		elif roll < SECOND_SERVE_T_CHANCE + SECOND_SERVE_BODY_CHANCE:
+		elif spot == OpponentMemory.ServeSpot.BODY:
 			second_x = SECOND_SERVE_BODY
 		return Vector2(box_side * second_x, SECOND_SERVE_DEPTH)
 	var precision: float = context.player.stats.serve_accuracy01(context.player_stamina_ratio)
 	var x: float = lerpf(FIRST_SERVE_WIDE.x, FIRST_SERVE_WIDE.y, precision)
-	if roll < FIRST_SERVE_T_CHANCE:
+	if spot == OpponentMemory.ServeSpot.T:
 		x = lerpf(FIRST_SERVE_T.x, FIRST_SERVE_T.y, precision)
-	elif roll < FIRST_SERVE_T_CHANCE + FIRST_SERVE_BODY_CHANCE:
+	elif spot == OpponentMemory.ServeSpot.BODY:
 		x = FIRST_SERVE_BODY
 	return Vector2(box_side * x, FIRST_SERVE_DEPTH)
 
@@ -197,6 +218,8 @@ static func choose_stroke_type(context: AiPointContext) -> Stroke.StrokeType:
 		return Stroke.StrokeType.SERVE
 
 	var is_forehand: bool = context.ball_side == AiPointContext.BallSide.FOREHAND
+	if context.is_smash():
+		return Stroke.StrokeType.SMASH
 	if context.is_volley():
 		var below_net: bool = context.ball_position.y < Ball.NET_CENTER_HEIGHT
 		var not_attack: bool = context.intent != AiPointContext.ShotIntent.ATTACK
@@ -210,6 +233,8 @@ static func choose_stroke_type(context: AiPointContext) -> Stroke.StrokeType:
 			Stroke.StrokeType.FOREHAND_VOLLEY if is_forehand else Stroke.StrokeType.BACKHAND_VOLLEY
 		)
 
+	if context.is_lob:
+		return Stroke.StrokeType.FOREHAND_LOB if is_forehand else Stroke.StrokeType.BACKHAND_LOB
 	if is_forehand:
 		return Stroke.StrokeType.FOREHAND
 	if context.intent == AiPointContext.ShotIntent.SAFE and randf() < SAFE_SLICE_CHANCE:
@@ -228,6 +253,7 @@ static func _shot_speed(context: AiPointContext, stroke_type: Stroke.StrokeType)
 		serve_speed *= lerpf(0.94, 1.0, style_power)
 		serve_speed *= lerpf(0.9, 1.0, context.player_stamina_ratio)
 		serve_speed *= 1.0 + randf_range(-SERVE_SPEED_VARIATION, SERVE_SPEED_VARIATION)
+		serve_speed *= context.difficulty.pace_factor
 		if context.is_second_serve:
 			serve_speed *= SECOND_SERVE_SPEED_FACTOR
 		return serve_speed
@@ -238,6 +264,8 @@ static func _shot_speed(context: AiPointContext, stroke_type: Stroke.StrokeType)
 		return lerpf(
 			GameConstants.DROP_VOLLEY_SPEED.x, GameConstants.DROP_VOLLEY_SPEED.y, stats.volley01()
 		)
+	if context.is_smash():
+		return lerpf(GameConstants.SMASH_SPEED.x, GameConstants.SMASH_SPEED.y, stats.volley01())
 	if context.is_volley():
 		return lerpf(
 			GameConstants.VOLLEY_PUNCH_SPEED.x, GameConstants.VOLLEY_PUNCH_SPEED.y, stats.volley01()
@@ -248,6 +276,7 @@ static func _shot_speed(context: AiPointContext, stroke_type: Stroke.StrokeType)
 	)
 	var shot_speed: float = lerpf(RALLY_SPEED.x, RALLY_SPEED.y, side_quality)
 	shot_speed += style_power * STYLE_RALLY_SPEED
+	shot_speed *= context.difficulty.pace_factor
 	if context.intent == AiPointContext.ShotIntent.SAFE:
 		shot_speed *= SAFE_SPEED_FACTOR
 	shot_speed *= lerpf(0.86, 1.0, context.player_stamina_ratio)
@@ -265,6 +294,12 @@ static func _attack_power(context: AiPointContext, stroke_type: Stroke.StrokeTyp
 	if _is_drop_volley(stroke_type):
 		return 0.0
 	var style_power: float = context.play_style.shot_power
+	if context.is_smash():
+		return lerpf(
+			GameConstants.SMASH_ATTACK.x,
+			GameConstants.SMASH_ATTACK.y,
+			context.player.stats.serve_power01()
+		)
 	# A high volley is put away; the contact height decides how much of it comes through.
 	if context.is_volley():
 		return GameConstants.VOLLEY_PUT_AWAY_PACE * lerpf(0.7, 1.0, style_power)
@@ -308,6 +343,8 @@ static func _shot_spin(
 		return Vector3(-0.22 * side_sign, -0.86, 0.0)
 	if _is_drop_volley(stroke_type):
 		return GameConstants.DROP_VOLLEY_SPIN
+	if context.is_smash():
+		return GameConstants.SMASH_SPIN
 	if context.is_volley():
 		return GameConstants.VOLLEY_SPIN
 
@@ -332,6 +369,7 @@ static func _shot_spin(
 static func _apply_consistency_error(intended_target: Vector3, context: AiPointContext) -> Vector3:
 	var stats: PlayerRuntimeStats = context.player.stats
 	var consistency: float = lerpf(1.2, 0.8, context.play_style.consistency)
+	consistency *= context.difficulty.error_factor
 	var offset: Vector2
 	if context.is_serve:
 		var spread_range: Vector2 = (
@@ -362,6 +400,8 @@ static func _apply_consistency_error(intended_target: Vector3, context: AiPointC
 ## ball comes quickly, how far a deep ball pushes it back and the ball's pace; the hardest of
 ## these counts.
 static func _difficulty(context: AiPointContext) -> float:
+	if context.is_smash():
+		return ContactQuality.deep_smash_share(context.ball_position.z)
 	var pace: float = clampf(
 		inverse_lerp(HARD_PACE.x, HARD_PACE.y, context.incoming_ball_speed), 0.0, 1.0
 	)

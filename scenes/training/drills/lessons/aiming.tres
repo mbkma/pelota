@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Drill" format=3 uid="uid://b7awvyq7m57ou"]
+
+[ext_resource type="Script" path="res://scenes/training/drills/drill.gd" id="1_drill"]
+
+[resource]
+script = ExtResource("1_drill")
+id = &"aiming"
+title = "Aiming"
+goal = "Play the balls onto the mat, left and right in turn."
+tip = "Aim while you hold the shot button. The circle on the other side shows where the ball can land: keep all of it on the mat."
+balls = 8
+bounces = PackedVector2Array(1.0, 8.5, -1.0, 8.5)
+scatter = 0.3
+speed = Vector2(21, 23)
+zones = Array[Rect2]([Rect2(-4.1, 4.5, 3.4, 7.3), Rect2(0.7, 4.5, 3.4, 7.3)])
+zones_in_turn = true
+medals = Vector3i(9, 16, 24)

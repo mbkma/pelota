@@ -4,6 +4,8 @@
 class_name StrokeStyle
 extends Resource
 
+## The style this one builds on, if any: its strokes are swung but for those `clips` replace.
+@export var base: StrokeStyle
 @export var clips: Array[StrokeClip] = []
 ## The gesture bouncing the ball before the serve. It stands on the spots the player's own serve
 ## starts on, so that no foot moves in between: a serve of its own needs a bounce of its own.
@@ -12,7 +14,8 @@ extends Resource
 
 ## `defaults` with the player's own clips in place of those they replace.
 func applied_to(defaults: Array[StrokeClip]) -> Array[StrokeClip]:
-	var result: Array[StrokeClip] = defaults.filter(
+	var based_on: Array[StrokeClip] = base.applied_to(defaults) if base else defaults
+	var result: Array[StrokeClip] = based_on.filter(
 		func(clip: StrokeClip) -> bool:
 			return not clips.any(func(own: StrokeClip) -> bool: return own.replaces(clip))
 	)

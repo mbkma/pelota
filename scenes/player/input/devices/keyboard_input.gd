@@ -5,9 +5,10 @@ extends InputDevice
 
 enum Layout {
 	## WASD always moves the player, the mouse aims; left click topspin, right click slice,
-	## Q or middle click drop shot.
+	## Q or middle click drop shot, F lob.
 	KEYBOARD_AND_MOUSE,
-	## WASD moves, and during a shot picks the aim zone; J topspin, K slice, L drop shot.
+	## WASD moves, and during a shot picks the aim zone; J topspin, K slice, L drop shot,
+	## I lob.
 	KEYBOARD_ONLY,
 }
 
@@ -31,6 +32,7 @@ const ACCEPT_KEYS: Array[Key] = [KEY_ENTER, KEY_KP_ENTER, KEY_SPACE]
 ## Stroke keys and mouse buttons per layout
 const MOUSE_LAYOUT_KEYS: Dictionary[Action, Key] = {
 	Action.DROP_SHOT: KEY_Q,
+	Action.LOB: KEY_F,
 }
 const MOUSE_LAYOUT_BUTTONS: Dictionary[Action, MouseButton] = {
 	Action.STRIKE: MOUSE_BUTTON_LEFT,
@@ -41,6 +43,7 @@ const KEYBOARD_LAYOUT_KEYS: Dictionary[Action, Key] = {
 	Action.STRIKE: KEY_J,
 	Action.SLICE: KEY_K,
 	Action.DROP_SHOT: KEY_L,
+	Action.LOB: KEY_I,
 }
 
 ## Mouse motion (px, y down) since the previous poll
@@ -92,7 +95,10 @@ func _is_action_held(action: Action) -> bool:
 		return Input.is_physical_key_pressed(KEYBOARD_LAYOUT_KEYS[action])
 	if action in MOUSE_LAYOUT_KEYS and Input.is_physical_key_pressed(MOUSE_LAYOUT_KEYS[action]):
 		return true
-	return Input.is_mouse_button_pressed(MOUSE_LAYOUT_BUTTONS[action])
+	return (
+		action in MOUSE_LAYOUT_BUTTONS
+		and Input.is_mouse_button_pressed(MOUSE_LAYOUT_BUTTONS[action])
+	)
 
 
 func _is_accept_held() -> bool:

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Drill" format=3 uid="uid://876dofj12sr"]
+
+[ext_resource type="Script" path="res://scenes/training/drills/drill.gd" id="1_drill"]
+
+[resource]
+script = ExtResource("1_drill")
+id = &"returns"
+title = "Returns"
+goal = "Return the serves deep onto the mat."
+tip = "There is little time: press the shot button as the serve comes, and block it back with a slice if it is too fast. The first half are slower second serves. A serve that misses the box is played again."
+kind = 2
+balls = 10
+zones = Array[Rect2]([Rect2(-4.1, 7.4, 8.2, 4.4)])
+medals = Vector3i(8, 15, 23)

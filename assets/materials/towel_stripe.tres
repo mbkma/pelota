@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://6wsvm7qo8a20"]
+
+[resource]
+resource_name = "towel_stripe"
+cull_mode = 2
+albedo_color = Color(0.24780053, 0.38109186, 0.6799757, 1)
+roughness = 0.95

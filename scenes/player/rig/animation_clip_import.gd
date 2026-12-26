@@ -8,6 +8,9 @@ extends Resource
 ## Name the animation is saved under, as the player's AnimationLibrary and AnimationTree use it
 @export var name: StringName
 @export var loop: bool = false
+## Seconds cut off the start of the imported animation (e.g. the toss of a serve that is played as a
+## smash); the markers count from there
+@export_range(0.0, 10.0, 0.001, "suffix:s") var start_time: float = 0.0
 ## Markers (s) the game times the clip by: `hit` (racket meets the ball), `toss` (serve toss
 ## released), `swing` (racket at its farthest back, the forward swing starts)
 @export var markers: Dictionary[StringName, float] = {}

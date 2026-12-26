@@ -10,6 +10,8 @@ const AIM_HEIGHT: float = 1.35
 const FRAME_HEIGHT: float = 1.2
 ## How quickly (1/s) the camera turns and zooms after the player
 const FOLLOW_RATE: float = 4.0
+## Distance (m) in front of and behind the player that stays sharp
+const FOCUS_DEPTH: float = 0.8
 
 var _player: Player
 
@@ -39,3 +41,4 @@ func _aim(weight: float) -> void:
 	global_basis = global_basis.slerp(Basis.looking_at(to_target), weight)
 	var framed_fov: float = rad_to_deg(2.0 * atan(FRAME_HEIGHT * 0.5 / to_target.length()))
 	fov = lerpf(fov, framed_fov, weight)
+	CameraFocus.focus(self, to_target.length(), FOCUS_DEPTH)

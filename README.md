@@ -37,9 +37,9 @@
 
 ## ◇ WHY YOU'LL LIKE IT ◇
 
-- **Easy to learn, hard to master.** Three shot buttons and a direction. Then it is all about timing.
+- **Easy to learn, hard to master.** Four shot buttons and a direction. Then it is all about timing.
 - **Matches that feel like a broadcast.** A packed stadium, a chair umpire calling the score, two commentators with stories to tell, TV graphics and camera cuts between points.
-- **Play your way.** Quick match, a full 128-player tournament draw, or practice against a ball machine.
+- **Play your way.** Quick match, a full 128-player tournament draw, or drills with medals to win.
 - **Play with friends.** Share a keyboard and a gamepad, or plug in several gamepads. Split screen included.
 - **Scales to your PC.** Graphics presets from low to ultra, and a crowd you can thin out with a slider.
 - **Yours to keep and change.** Open source: read the code, mod it, or help build it.
@@ -48,8 +48,8 @@
 
 ## ◇ TIME EVERY SHOT ◇
 
-Hold a shot button to build power, release it just before the racket meets the ball. Topspin, slice or a
-delicate drop shot: the better your timing, the smaller the circle where the ball can land, and a perfect
+Hold a shot button to build power, release it just before the racket meets the ball. Topspin, slice, a high
+lob or a delicate drop shot: the better your timing, the smaller the circle where the ball can land, and a perfect
 shot turns it gold, with extra pace and spin.
 
 <img src="media/orbit.gif" alt="A camera circles a player as they prepare a backhand" width="100%">
@@ -64,7 +64,7 @@ decide a point. Hit it flat for pace or send it high and deep to push your oppon
 ## ◇ SERVE, VOLLEY, OUTLAST ◇
 
 Serve flat, with slice or with kick. Close to the net, balls you take before the bounce are volleyed
-for you. But pressure is real: break points and set points make you nervous, and running tires you
+for you, and a high ball is smashed. Get lobbed, and you have to run. But pressure is real: break points and set points make you nervous, and running tires you
 out, costing speed and accuracy. Calmer players cope better, so pick yours wisely.
 
 <br>
@@ -92,19 +92,21 @@ With two people playing, press `X` on the keyboard during a match to switch betw
 
 - **Quick match:** pick any two players and play a best of three sets.
 - **Tournament:** a 128-player draw over seven rounds, with matches over three or five sets. Play your matches, or simulate them and watch the draw fill up. Your progress is saved.
-- **Training:** a ball machine feeds you a ball whenever you ask for the next one, so you can practice any shot in peace.
+- **Training:** lessons for the first strokes and drills for serve targets, returns, volleys, smashes, passing shots and changing direction. Score points, win bronze, silver and gold, and beat your best result. Or let the ball machine feed you and practice in peace.
+- **Difficulty:** four levels of CPU opponents, from beginner to hard. They learn where you like to serve and hit, and go after your weaker side. Extra help with timing and positioning is in the gameplay options.
 
 <br>
 
 ## ◇ CONTROLS ◇
 
-| | Keyboard | Gamepad |
-| --- | --- | --- |
-| Move | `W` `A` `S` `D` or arrow keys | Left stick or D-pad |
-| Topspin shot / flat serve | `Space` | `A` |
-| Slice shot / slice serve | `Shift` | `X` |
-| Drop shot / kick serve | `Ctrl` | `Y` |
-| Pause | `Esc` | `Start` |
+| | Keyboard and mouse | Keyboard only | Gamepad |
+| --- | --- | --- | --- |
+| Move | `W` `A` `S` `D` or arrow keys | `W` `A` `S` `D` or arrow keys | Left stick or D-pad |
+| Topspin shot / smash / flat serve | Left click | `J` | `A` |
+| Slice shot / slice serve | Right click | `K` | `X` |
+| Drop shot / kick serve | `Q` or middle click | `L` | `Y` |
+| Lob | `F` | `I` | `B` |
+| Pause | `Esc` | `Esc` | `Start` |
 
 The in-game **How to Play** page walks you through it, and the
 [documentation](https://mbkma.github.io/pelota-docs/docs/play/) has the details.

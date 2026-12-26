@@ -29,7 +29,7 @@ func spot_for(marker: Vector3, is_second_serve: bool) -> Vector3:
 	var depth: float = data.second_return_depth if is_second_serve else data.first_return_depth
 	var aside: float = absf(marker.x) + (depth - MARKED_DEPTH) * WIDENING
 	return Vector3(
-		aside * signf(marker.x),
+		aside * signf(marker.x) + _player.controller.get_return_lean(marker),
 		marker.y,
 		(GameConstants.COURT_LENGTH_HALF + depth) * signf(marker.z)
 	)

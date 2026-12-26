@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://bflvdevgxobnc" path="res://assets/textures/players/skin/olive_mature.png" id="6_t0b5e"]
 [ext_resource type="PackedScene" uid="uid://gx62enfvovh8" path="res://assets/models/players/generic_c/generic_c.glb" id="7_t0b5e"]
 [ext_resource type="Resource" path="res://scenes/player/resources/return_styles/sway.tres" id="return_style"]
+[ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/cobolli.tres" id="stroke_style"]
 
 [sub_resource type="Resource" id="Resource_6dt2w"]
 script = ExtResource("2_4b024")
@@ -79,6 +80,7 @@ play_style = SubResource("Resource_g266r")
 stats = SubResource("Resource_0ksqa")
 body = ExtResource("7_t0b5e")
 appearance = SubResource("Resource_ed424")
+stroke_style = ExtResource("stroke_style")
 return_style = ExtResource("return_style")
 first_return_depth = 2.8
 second_return_depth = 1.8

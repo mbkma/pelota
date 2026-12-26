@@ -13,6 +13,15 @@ enum StrokeType {
 	BACKHAND_VOLLEY,
 	FOREHAND_DROP_VOLLEY,
 	BACKHAND_DROP_VOLLEY,
+	FOREHAND_LOB,
+	BACKHAND_LOB,
+	SMASH,
+}
+
+## The strokes without a swing of their own, and those whose clips they are swung with
+const SWUNG_AS: Dictionary[StrokeType, StrokeType] = {
+	StrokeType.FOREHAND_LOB: StrokeType.FOREHAND,
+	StrokeType.BACKHAND_LOB: StrokeType.BACKHAND,
 }
 
 # Variables for stroke properties
@@ -30,6 +39,8 @@ var intended_stroke_target: Vector3
 var net_clearance: float = Player.STROKE_NET_CLEARANCE
 ## How far (m) below the net cord the shot hits the net, for a miss into the net; 0 clears it.
 var net_miss: float = 0.0
+## Height (m) a lob rises to, which its pace follows from; 0 for every other stroke.
+var apex_height: float = 0.0
 ## Seconds the opponent's AI reacts late to the shot (a disguised drop shot).
 var disguise_time: float = 0.0
 
@@ -53,6 +64,7 @@ func take_shot_from(other: Stroke) -> void:
 	stroke_spin = other.stroke_spin
 	net_clearance = other.net_clearance
 	net_miss = other.net_miss
+	apex_height = other.apex_height
 	disguise_time = other.disguise_time
 	stroke_intent = other.stroke_intent
 
@@ -66,6 +78,8 @@ func is_forehand() -> bool:
 			StrokeType.FOREHAND_DROP_SHOT,
 			StrokeType.FOREHAND_VOLLEY,
 			StrokeType.FOREHAND_DROP_VOLLEY,
+			StrokeType.FOREHAND_LOB,
+			StrokeType.SMASH,
 		]
 	)
 
@@ -79,6 +93,7 @@ func is_volley() -> bool:
 			StrokeType.BACKHAND_VOLLEY,
 			StrokeType.FOREHAND_DROP_VOLLEY,
 			StrokeType.BACKHAND_DROP_VOLLEY,
+			StrokeType.SMASH,
 		]
 	)
 
@@ -94,3 +109,16 @@ func is_drop() -> bool:
 			StrokeType.BACKHAND_DROP_VOLLEY,
 		]
 	)
+
+
+func is_lob() -> bool:
+	return stroke_type in [StrokeType.FOREHAND_LOB, StrokeType.BACKHAND_LOB]
+
+
+func is_smash() -> bool:
+	return stroke_type == StrokeType.SMASH
+
+
+## The stroke type whose clips the stroke is swung with (see SWUNG_AS).
+func swung_type() -> StrokeType:
+	return SWUNG_AS.get(stroke_type, stroke_type)

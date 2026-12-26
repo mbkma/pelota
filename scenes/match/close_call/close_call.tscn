@@ -1,0 +1,239 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/match/close_call/close_call.gd" id="1_script"]
+[ext_resource type="FontFile" uid="uid://cvdcijvox3kcx" path="res://assets/fonts/Lato-Black.ttf" id="2_black"]
+
+[sub_resource type="Environment" id="Environment_graphic"]
+background_mode = 1
+background_color = Color(0.03, 0.05, 0.14, 1)
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.75
+
+[sub_resource type="World3D" id="World3D_graphic"]
+environment = SubResource("Environment_graphic")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_unit"]
+size = Vector2(1, 1)
+
+[sub_resource type="StandardMaterial3D" id="Material_line"]
+shading_mode = 0
+albedo_color = Color(0.96, 0.97, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="Material_court"]
+shading_mode = 0
+albedo_color = Color(0.13, 0.3, 0.6, 1)
+
+[sub_resource type="StandardMaterial3D" id="Material_surround"]
+shading_mode = 0
+albedo_color = Color(0.2, 0.44, 0.33, 1)
+
+[sub_resource type="StandardMaterial3D" id="Material_ball"]
+albedo_color = Color(0.8, 0.9, 0.1, 1)
+roughness = 0.7
+
+[sub_resource type="SphereMesh" id="SphereMesh_ball"]
+material = SubResource("Material_ball")
+radius = 0.033
+height = 0.066
+
+[sub_resource type="StandardMaterial3D" id="Material_trail"]
+albedo_color = Color(0.95, 0.85, 0.2, 1)
+roughness = 0.6
+
+[sub_resource type="SphereMesh" id="SphereMesh_trail"]
+material = SubResource("Material_trail")
+radius = 0.026
+height = 0.052
+radial_segments = 16
+rings = 8
+
+[sub_resource type="MultiMesh" id="MultiMesh_trail"]
+transform_format = 1
+instance_count = 700
+mesh = SubResource("SphereMesh_trail")
+
+[sub_resource type="StandardMaterial3D" id="Material_mark"]
+shading_mode = 0
+albedo_color = Color(0.05, 0.06, 0.09, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_mark"]
+material = SubResource("Material_mark")
+top_radius = 1.0
+bottom_radius = 1.0
+height = 0.002
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_call"]
+resource_local_to_scene = true
+content_margin_left = 44.0
+content_margin_top = 10.0
+content_margin_right = 44.0
+content_margin_bottom = 14.0
+bg_color = Color(0.82, 0.12, 0.14, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_title"]
+content_margin_left = 22.0
+content_margin_top = 6.0
+content_margin_right = 22.0
+content_margin_bottom = 8.0
+bg_color = Color(0.06, 0.07, 0.22, 1)
+border_width_left = 8
+border_color = Color(0.97, 0.8, 0.24, 1)
+
+[node name="CloseCall" type="CanvasLayer"]
+layer = 0
+script = ExtResource("1_script")
+
+[node name="Container" type="SubViewportContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+stretch = true
+
+[node name="Viewport" type="SubViewport" parent="Container"]
+unique_name_in_owner = true
+own_world_3d = true
+world_3d = SubResource("World3D_graphic")
+handle_input_locally = false
+size = Vector2i(1280, 720)
+render_target_update_mode = 0
+
+[node name="Camera" type="Camera3D" parent="Container/Viewport"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 0.92, 0.39, 0, -0.39, 0.92, 0, 1.3, 15)
+current = true
+fov = 40.0
+near = 0.02
+
+[node name="Light" type="DirectionalLight3D" parent="Container/Viewport"]
+transform = Transform3D(0.8, 0.4, -0.45, 0, 0.75, 0.66, 0.6, -0.53, 0.6, 0, 5, 0)
+light_energy = 0.6
+
+[node name="Court" type="Node3D" parent="Container/Viewport"]
+
+[node name="Surround" type="MeshInstance3D" parent="Container/Viewport/Court"]
+transform = Transform3D(26, 0, 0, 0, 1, 0, 0, 0, 44, 0, -0.002, 0)
+mesh = SubResource("PlaneMesh_unit")
+surface_material_override/0 = SubResource("Material_surround")
+
+[node name="Surface" type="MeshInstance3D" parent="Container/Viewport/Court"]
+transform = Transform3D(10.97, 0, 0, 0, 1, 0, 0, 0, 23.77, 0, 0, 0)
+mesh = SubResource("PlaneMesh_unit")
+surface_material_override/0 = SubResource("Material_court")
+
+[node name="FrontBaseline" type="MeshInstance3D" parent="Container/Viewport/Court"]
+transform = Transform3D(10.97, 0, 0, 0, 1, 0, 0, 0, 0.1, 0, 0.0015, 11.834999999999999)
+mesh = SubResource("PlaneMesh_unit")
+surface_material_override/0 = SubResource("Material_line")
+
+[node name="FrontServiceLine" type="MeshInstance3D" parent="Container/Viewport/Court"]
+transform = Transform3D(8.23, 0, 0, 0, 1, 0, 0, 0, 0.05, 0, 0.0015, 6.375)
+mesh = SubResource("PlaneMesh_unit")
+surface_material_override/0 = SubResource("Material_line")
+
+[node name="FrontCenterMark" type="MeshInstance3D" parent="Container/Viewport/Court"]
+transform = Transform3D(0.05, 0, 0, 0, 1, 0, 0, 0, 0.1, 0, 0.0015, 11.735)
+mesh = SubResource("PlaneMesh_unit")
+surface_material_override/0 = SubResource("Material_line")
+
+[node name="BackBaseline" type="MeshInstance3D" parent="Container/Viewport/Court"]
+transform = Transform3D(10.97, 0, 0, 0, 1, 0, 0, 0, 0.1, 0, 0.0015, -11.834999999999999)
+mesh = SubResource("PlaneMesh_unit")
+surface_material_override/0 = SubResource("Material_line")
+
+[node name="BackServiceLine" type="MeshInstance3D" parent="Container/Viewport/Court"]
+transform = Transform3D(8.23, 0, 0, 0, 1, 0, 0, 0, 0.05, 0, 0.0015, -6.375)
+mesh = SubResource("PlaneMesh_unit")
+surface_material_override/0 = SubResource("Material_line")
+
+[node name="BackCenterMark" type="MeshInstance3D" parent="Container/Viewport/Court"]
+transform = Transform3D(0.05, 0, 0, 0, 1, 0, 0, 0, 0.1, 0, 0.0015, -11.735)
+mesh = SubResource("PlaneMesh_unit")
+surface_material_override/0 = SubResource("Material_line")
+
+[node name="RightSinglesLine" type="MeshInstance3D" parent="Container/Viewport/Court"]
+transform = Transform3D(0.05, 0, 0, 0, 1, 0, 0, 0, 23.77, 4.09, 0.0015, 0)
+mesh = SubResource("PlaneMesh_unit")
+surface_material_override/0 = SubResource("Material_line")
+
+[node name="RightDoublesLine" type="MeshInstance3D" parent="Container/Viewport/Court"]
+transform = Transform3D(0.05, 0, 0, 0, 1, 0, 0, 0, 23.77, 5.46, 0.0015, 0)
+mesh = SubResource("PlaneMesh_unit")
+surface_material_override/0 = SubResource("Material_line")
+
+[node name="LeftSinglesLine" type="MeshInstance3D" parent="Container/Viewport/Court"]
+transform = Transform3D(0.05, 0, 0, 0, 1, 0, 0, 0, 23.77, -4.09, 0.0015, 0)
+mesh = SubResource("PlaneMesh_unit")
+surface_material_override/0 = SubResource("Material_line")
+
+[node name="LeftDoublesLine" type="MeshInstance3D" parent="Container/Viewport/Court"]
+transform = Transform3D(0.05, 0, 0, 0, 1, 0, 0, 0, 23.77, -5.46, 0.0015, 0)
+mesh = SubResource("PlaneMesh_unit")
+surface_material_override/0 = SubResource("Material_line")
+
+[node name="CenterLine" type="MeshInstance3D" parent="Container/Viewport/Court"]
+transform = Transform3D(0.05, 0, 0, 0, 1, 0, 0, 0, 12.8, 0, 0.0015, 0)
+mesh = SubResource("PlaneMesh_unit")
+surface_material_override/0 = SubResource("Material_line")
+
+[node name="Mark" type="MeshInstance3D" parent="Container/Viewport"]
+unique_name_in_owner = true
+transform = Transform3D(0.026, 0, 0, 0, 1, 0, 0, 0, 0.05, 0, 0.003, 11.9)
+mesh = SubResource("CylinderMesh_mark")
+
+[node name="Trail" type="MultiMeshInstance3D" parent="Container/Viewport"]
+unique_name_in_owner = true
+cast_shadow = 0
+multimesh = SubResource("MultiMesh_trail")
+
+[node name="Ball" type="MeshInstance3D" parent="Container/Viewport"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.033, 11.9)
+mesh = SubResource("SphereMesh_ball")
+
+[node name="Title" type="Label" parent="."]
+offset_left = 48.0
+offset_top = 48.0
+offset_right = 480.0
+offset_bottom = 118.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_black")
+theme_override_font_sizes/font_size = 42
+theme_override_styles/normal = SubResource("StyleBoxFlat_title")
+text = "ELECTRONIC LINE CALL"
+
+[node name="Call" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_top = -240.0
+offset_bottom = -70.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_call")
+
+[node name="Row" type="HBoxContainer" parent="Call"]
+layout_mode = 2
+theme_override_constants/separation = 36
+
+[node name="CallLabel" type="Label" parent="Call/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_black")
+theme_override_font_sizes/font_size = 110
+text = "OUT"
+
+[node name="DistanceLabel" type="Label" parent="Call/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.92)
+theme_override_fonts/font = ExtResource("2_black")
+theme_override_font_sizes/font_size = 66
+text = "12 mm"

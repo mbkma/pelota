@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dxq6lo7clefm"]
+
+[resource]
+resource_name = "towel"
+cull_mode = 2
+albedo_color = Color(0.9685766, 0.9731482, 0.97769153, 1)
+roughness = 0.95

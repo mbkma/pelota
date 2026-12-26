@@ -8,6 +8,8 @@ extends Node
 ## The idle sounds crossfade into each other, and the applause plays over them while they are
 ## turned down (the applause has its own crowd noise), so no sound is heard starting or ending.
 ## During the changeover after a set the crowd sounds like a changeover instead.
+## In between it gasps, groans, goes quiet before a big serve and murmurs in a long rally; when it
+## does so is decided by the CrowdDirector of the match.
 ## Most spectators follow the ball with their heads (see the crowd shader); without a ball in play
 ## they look at the court.
 ## Each section of seats is split into small blocks (see CrowdBlock), so spectators far from the
@@ -32,7 +34,9 @@ const DETAIL_HEADS_FOLLOW: Array[bool] = [false, true, true, true]
 ## an extra pass over the crowd, a third of all draw calls at the lower details.
 const DETAIL_SMOOTH_HAIR: Array[bool] = [false, false, true, true]
 const SMOOTH_HAIR_SHADER: Shader = preload("res://scenes/environments/crowd/crowd.gdshader")
-const HARD_HAIR_SHADER: Shader = preload("res://scenes/environments/crowd/crowd_hard_edges.gdshader")
+const HARD_HAIR_SHADER: Shader = preload(
+	"res://scenes/environments/crowd/crowd_hard_edges.gdshader"
+)
 ## Size (m) of the squares (seen from above) the sections are split into blocks by
 const BLOCK_SIZE: float = 10.0
 
@@ -49,6 +53,15 @@ const AMBIENCE_CROSSFADE: float = 3.0
 const AMBIENCE_DUCK_DB: float = -6.0
 const DUCK_DOWN_TIME: float = 0.4
 const DUCK_UP_TIME: float = 2.0
+## Volume (dB) of the calmest reaction (see react); the strongest plays at full volume
+const REACTION_VOLUME_DB_CALM: float = -14.0
+## Volume (dB) of the idle sound while the crowd is hushed, and of the shushing
+const HUSH_DB: float = -13.0
+const SHUSH_VOLUME_DB: float = -9.0
+const HUSH_TIME: float = 1.2
+## How much louder (dB) the crowd murmurs at the greatest tension, and how long (s) it takes to
+const TENSION_DB: float = 5.0
+const TENSION_TIME: float = 1.5
 ## Seconds applause still playing fades out over when the next applause starts
 const CHEER_FADE_OUT: float = 2.0
 ## Volume (dB) a fade-out ends at, and silent
@@ -125,8 +138,11 @@ var _changeover: bool = false
 var _idle_count: int = 0
 ## How far (0 to 1) the crossfade has moved from the previous idle sound to the current one
 var _crossfade: float = 1.0
-## Volume factor of the idle sounds, below 1 under applause
+## Volume factor of the idle sounds, below 1 under applause, and the one it goes back to after
+## applause: below 1 hushed, above it in the tension of a rally
 var _duck: float = 1.0
+var _rest_level: float = 1.0
+var _applauding: bool = false
 var _crossfade_tween: Tween
 var _duck_tween: Tween
 ## Number of cheers so far; only the latest cheer turns the idle sound back up. The cheer players
@@ -135,6 +151,7 @@ var _cheer_count: int = 0
 
 @onready var _ambience_players: Array[AudioStreamPlayer] = [$AmbiencePlayer1, $AmbiencePlayer2]
 @onready var _cheer_players: Array[AudioStreamPlayer] = [$CheerPlayer1, $CheerPlayer2]
+@onready var _reaction_player: AudioStreamPlayer = $ReactionPlayer
 
 
 func _ready() -> void:
@@ -180,16 +197,68 @@ func cheer(excitement: float) -> void:
 	player.volume_db = lerpf(CHEER_VOLUME_DB_CALM, CHEER_VOLUME_DB_EXCITED, excitement)
 	player.play()
 	if play_ambience:
+		_applauding = true
 		_duck_ambience(db_to_linear(AMBIENCE_DUCK_DB), DUCK_DOWN_TIME)
 		var cheer_number: int = _cheer_count
 		get_tree().create_timer(maxf(sound.get_length() - DUCK_UP_TIME, 0.0), false).timeout.connect(
 			func() -> void:
 				if cheer_number == _cheer_count:
-					_duck_ambience(1.0, DUCK_UP_TIME)
+					_applauding = false
+					_duck_ambience(_rest_level, DUCK_UP_TIME)
 		)
 	var share: float = lerpf(CHEER_SHARE_CALM, CHEER_SHARE_EXCITED, excitement)
 	for block in _blocks:
 		block.cheer(share, _time)
+
+
+## Gasps at a surprise, as loud as `strength` (0 to 1).
+func gasp(strength: float) -> void:
+	_react(config.gasps, strength)
+
+
+## Marvels at a shot, as loud as `strength` (0 to 1).
+func marvel(strength: float) -> void:
+	_react(config.oohs, strength)
+
+
+## Groans at a mistake, as loud as `strength` (0 to 1).
+func groan(strength: float) -> void:
+	_react(config.groans, strength)
+
+
+## Goes quiet for a big serve, until calm_down() or build_tension(); with `shush` some spectators
+## ask the others for silence.
+func hush(shush: bool) -> void:
+	_rest_at(db_to_linear(HUSH_DB), HUSH_TIME)
+	if shush:
+		_reaction_player.stream = config.shushes.pick_random()
+		_reaction_player.volume_db = SHUSH_VOLUME_DB
+		_reaction_player.play()
+
+
+## Murmurs the louder the greater the `tension` (0 to 1) of a rally.
+func build_tension(tension: float) -> void:
+	_rest_at(db_to_linear(lerpf(0.0, TENSION_DB, tension)), TENSION_TIME)
+
+
+## Goes back to sounding as between the points.
+func calm_down() -> void:
+	_rest_at(1.0, DUCK_UP_TIME)
+
+
+func _react(sounds: Array[AudioStream], strength: float) -> void:
+	_reaction_player.stream = sounds.pick_random()
+	_reaction_player.volume_db = lerpf(REACTION_VOLUME_DB_CALM, 0.0, clampf(strength, 0.0, 1.0))
+	_reaction_player.play()
+
+
+## Plays the idle sounds at `level` (volume factor) unless there is applause, or after it.
+func _rest_at(level: float, duration: float) -> void:
+	if is_equal_approx(level, _rest_level):
+		return
+	_rest_level = level
+	if play_ambience and not _applauding:
+		_duck_ambience(level, duration)
 
 
 func _queue_seating() -> void:

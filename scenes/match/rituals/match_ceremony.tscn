@@ -1,0 +1,81 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/match/rituals/match_ceremony.gd" id="1_ceremony"]
+[ext_resource type="Script" path="res://scenes/match/rituals/ritual_camera.gd" id="2_camera"]
+[ext_resource type="PackedScene" path="res://assets/models/trophy/trophy.glb" id="3_trophy"]
+[ext_resource type="Resource" path="res://scenes/player/reactions/expressions/smile.tres" id="4_smile"]
+[ext_resource type="Resource" path="res://scenes/player/reactions/expressions/dejected.tres" id="5_dejected"]
+
+[sub_resource type="CameraAttributesPractical" id="Focus_ritual"]
+dof_blur_far_enabled = true
+dof_blur_far_distance = 6.0
+dof_blur_far_transition = 5.0
+dof_blur_near_enabled = true
+dof_blur_near_distance = 2.0
+dof_blur_near_transition = 1.5
+dof_blur_amount = 0.1
+
+[sub_resource type="Gradient" id="Gradient_confetti"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.25, 0.5, 0.75)
+colors = PackedColorArray(0.9, 0.72, 0.2, 1, 0.08, 0.2, 0.65, 1, 0.95, 0.95, 0.97, 1, 0.75, 0.12, 0.15, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture_confetti"]
+gradient = SubResource("Gradient_confetti")
+
+[sub_resource type="ParticleProcessMaterial" id="Process_confetti"]
+emission_shape = 3
+emission_box_extents = Vector3(5, 0.8, 4)
+angle_min = 0.0
+angle_max = 360.0
+direction = Vector3(0, -1, 0)
+spread = 40.0
+initial_velocity_min = 0.3
+initial_velocity_max = 1.2
+angular_velocity_min = -220.0
+angular_velocity_max = 220.0
+gravity = Vector3(0, -2.2, 0)
+damping_min = 0.8
+damping_max = 1.5
+scale_min = 0.7
+scale_max = 1.3
+color_initial_ramp = SubResource("GradientTexture_confetti")
+turbulence_enabled = true
+turbulence_noise_strength = 0.6
+turbulence_noise_scale = 3.0
+turbulence_influence_min = 0.02
+turbulence_influence_max = 0.06
+
+[sub_resource type="StandardMaterial3D" id="Material_confetti"]
+vertex_color_use_as_albedo = true
+roughness = 0.5
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="Mesh_confetti"]
+material = SubResource("Material_confetti")
+size = Vector2(0.045, 0.028)
+
+[node name="MatchCeremony" type="Node3D"]
+script = ExtResource("1_ceremony")
+winner_look = ExtResource("4_smile")
+loser_look = ExtResource("5_dejected")
+
+[node name="Camera" type="Camera3D" parent="."]
+attributes = SubResource("Focus_ritual")
+script = ExtResource("2_camera")
+
+[node name="Trophy" parent="." instance=ExtResource("3_trophy")]
+visible = false
+
+[node name="Confetti" type="GPUParticles3D" parent="."]
+emitting = false
+amount = 1600
+lifetime = 5.5
+preprocess = 1.2
+visibility_aabb = AABB(-9, -9, -8, 18, 12, 16)
+process_material = SubResource("Process_confetti")
+draw_pass_1 = SubResource("Mesh_confetti")

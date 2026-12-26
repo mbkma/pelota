@@ -1,0 +1,58 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/match/ball_kids/ball_kids.gd" id="1_kids"]
+[ext_resource type="PackedScene" path="res://scenes/match/ball_kids/ball_kid.tscn" id="2_kid"]
+[ext_resource type="PackedScene" path="res://assets/models/players/generic_c/generic_c.glb" id="body_c"]
+[ext_resource type="PackedScene" path="res://assets/models/players/generic_d/generic_d.glb" id="body_d"]
+[ext_resource type="PackedScene" path="res://assets/models/players/generic_f/generic_f.glb" id="body_f"]
+[ext_resource type="PackedScene" path="res://assets/models/players/generic_g/generic_g.glb" id="body_g"]
+[ext_resource type="PackedScene" path="res://assets/models/players/generic_i/generic_i.glb" id="body_i"]
+[ext_resource type="PackedScene" path="res://assets/models/players/generic_k/generic_k.glb" id="body_k"]
+[ext_resource type="Resource" path="res://scenes/match/ball_kids/ball_kid_1.tres" id="look_1"]
+[ext_resource type="Resource" path="res://scenes/match/ball_kids/ball_kid_2.tres" id="look_2"]
+[ext_resource type="Resource" path="res://scenes/match/ball_kids/ball_kid_3.tres" id="look_3"]
+
+[node name="BallKids" type="Node3D"]
+script = ExtResource("1_kids")
+
+[node name="NetLeft" parent="." instance=ExtResource("2_kid")]
+transform = Transform3D(0.0499376, 0, -0.998752, 0, 1, 0, 0.998752, 0, 0.0499376, -6.75, 0, 1)
+body = ExtResource("body_c")
+appearance = ExtResource("look_1")
+size = 0.9
+waiting_gesture = &"kneel"
+
+[node name="NetRight" parent="." instance=ExtResource("2_kid")]
+transform = Transform3D(-0.0499376, 0, 0.998752, 0, 1, 0, -0.998752, 0, -0.0499376, 6.75, 0, -1)
+body = ExtResource("body_d")
+appearance = ExtResource("look_2")
+size = 0.92
+waiting_gesture = &"kneel"
+
+[node name="FrontLeft" parent="." instance=ExtResource("2_kid")]
+transform = Transform3D(0.943858, 0, -0.33035, 0, 1, 0, 0.33035, 0, 0.943858, -7.6, 0, 19.4)
+body = ExtResource("body_f")
+appearance = ExtResource("look_3")
+size = 0.95
+waiting_gesture = &"stand_by"
+
+[node name="FrontRight" parent="." instance=ExtResource("2_kid")]
+transform = Transform3D(0.943858, 0, 0.33035, 0, 1, 0, -0.33035, 0, 0.943858, 7.6, 0, 19.4)
+body = ExtResource("body_g")
+appearance = ExtResource("look_1")
+size = 0.93
+waiting_gesture = &"stand_by"
+
+[node name="BackLeft" parent="." instance=ExtResource("2_kid")]
+transform = Transform3D(-0.943858, 0, -0.33035, 0, 1, 0, 0.33035, 0, -0.943858, -7.6, 0, -19.4)
+body = ExtResource("body_i")
+appearance = ExtResource("look_2")
+size = 0.94
+waiting_gesture = &"stand_by"
+
+[node name="BackRight" parent="." instance=ExtResource("2_kid")]
+transform = Transform3D(-0.943858, 0, 0.33035, 0, 1, 0, -0.33035, 0, -0.943858, 7.6, 0, -19.4)
+body = ExtResource("body_k")
+appearance = ExtResource("look_3")
+size = 0.96
+waiting_gesture = &"stand_by"

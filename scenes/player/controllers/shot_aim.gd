@@ -86,6 +86,17 @@ func rally_target(player: Player, is_drop: bool, is_volley: bool, contact_height
 	return _opponent_court_point(player, lateral, depth)
 
 
+## Target of a lob in the opponent's court of `player`: deep, a neutral aim a little crosscourt.
+func lob_target(player: Player) -> Vector3:
+	var side: float = _toward_neutral(value.x, _crosscourt_neutral(player))
+	var depth: float = _toward_neutral(value.y, NEUTRAL_DEPTH)
+	return _opponent_court_point(
+		player,
+		side * (GameConstants.COURT_WIDTH_HALF - LINE_MARGIN * 2.0),
+		lerpf(GameConstants.LOB_DEPTH.x, GameConstants.LOB_DEPTH.y, (depth + 1.0) * 0.5)
+	)
+
+
 ## Serve target of `player` in the diagonal service box, serving from the half of the baseline on
 ## the side `serve_side` (sign of x): aim x picks the side, aim y the depth.
 func serve_target(player: Player, serve_side: float) -> Vector3:

@@ -8,6 +8,7 @@
 [ext_resource type="Resource" uid="uid://b6gdxyikoqwjj" path="res://scenes/player/racket/designs/wilson_blade.tres" id="3_8b0w5"]
 [ext_resource type="PackedScene" uid="uid://j0qmqokqs4os" path="res://assets/models/players/tsitsipas/tsitsipas.glb" id="20_body"]
 [ext_resource type="Resource" path="res://scenes/player/resources/return_styles/sway.tres" id="return_style"]
+[ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/one_handed_all_court.tres" id="stroke_style"]
 
 [sub_resource type="Resource" id="Resource_tsitsipas_stats"]
 script = ExtResource("2")
@@ -44,6 +45,7 @@ play_style = ExtResource("3_07l03")
 stats = SubResource("Resource_tsitsipas_stats")
 body = ExtResource("20_body")
 appearance = ExtResource("1_2gm7t")
+stroke_style = ExtResource("stroke_style")
 return_style = ExtResource("return_style")
 first_return_depth = 2.2
 second_return_depth = 1.3

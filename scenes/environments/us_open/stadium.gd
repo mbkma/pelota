@@ -6,6 +6,7 @@
 ## The serve positions lie on the baseline's back edge; the server stands right behind it (see
 ## Player.place_to_serve). The receive positions give the side and width a returner stands at for an
 ## average depth; how deep it stands is its own (see ReturnPosition).
+## In a night session the floodlights on the roof light the court instead of the sun.
 class_name Stadium
 extends Node3D
 
@@ -22,6 +23,19 @@ enum StadiumPosition {
 
 ## Seconds the server has between points
 const SERVE_CLOCK_SECONDS: float = 25.0
+
+@export var day_environment: Environment
+@export var night_environment: Environment
+## The light bouncing around the stadium, baked for either session: open stadium.tscn in the editor,
+## show the session's lights and environment, select BakedLight with the session's data and bake.
+@export var day_light: LightmapGIData
+@export var night_light: LightmapGIData
+## Whether the floodlights are on and the sky is dark
+@export var night_session: bool = false:
+	set(value):
+		night_session = value
+		if is_node_ready():
+			_light_session()
 
 @onready var positions: Dictionary[StadiumPosition, Vector3] = {
 	StadiumPosition.SERVE_FRONT_RIGHT: $Positions/ServeFrontRight.position,
@@ -41,17 +55,33 @@ const SERVE_CLOCK_SECONDS: float = 25.0
 @onready var _front_player_camera: TargetTracker = $FrontPlayerCamera
 @onready var _back_player_camera: TargetTracker = $BackPlayerCamera
 @onready var _ball_camera: TargetTracker = $BallCamera
+@onready var _world_environment: WorldEnvironment = $WorldEnvironment
+@onready var _sun: DirectionalLight3D = $Sun
+@onready var _floodlights: Node3D = $Floodlights
+@onready var _baked_light: LightmapGI = $BakedLight
+@onready var _court_reflections: ReflectionProbe = $CourtReflections
 @onready var _benches: Array[Node3D] = [$Courtside/Player1Bench, $Courtside/Player2Bench]
 
 
 func _ready() -> void:
 	_serve_clock_timer.timeout.connect(stop_serve_clocks)
 	set_process(false)
+	_light_session()
 
 
 func _process(_delta: float) -> void:
 	for clock: ServeClock in _serve_clocks:
 		clock.show_seconds(int(_serve_clock_timer.time_left))
+
+
+func _light_session() -> void:
+	_world_environment.environment = night_environment if night_session else day_environment
+	GraphicsSettings.apply_to(_world_environment)
+	_sun.visible = not night_session
+	_floodlights.visible = night_session
+	_baked_light.light_data = night_light if night_session else day_light
+	# Being moved makes the probe, which is rendered once only, show the new light.
+	_court_reflections.position.y += 0.01
 
 
 func show_serve_speed(ball: Ball) -> void:

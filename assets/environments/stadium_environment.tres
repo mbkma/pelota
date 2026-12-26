@@ -8,6 +8,13 @@ panorama = ExtResource("1_sky")
 [sub_resource type="Sky" id="Sky_cux4k"]
 sky_material = SubResource("PanoramaSkyMaterial_sky")
 
+[sub_resource type="Gradient" id="Gradient_grade"]
+offsets = PackedFloat32Array(0, 0.25, 0.75, 1)
+colors = PackedColorArray(0, 0.004, 0.012, 1, 0.243, 0.248, 0.258, 1, 0.765, 0.752, 0.735, 1, 1, 0.995, 0.98, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_grade"]
+gradient = SubResource("Gradient_grade")
+
 [resource]
 background_mode = 2
 background_energy_multiplier = 0.75
@@ -30,3 +37,7 @@ glow_hdr_threshold = 1.2
 volumetric_fog_density = 0.005
 volumetric_fog_detail_spread = 1.6245052
 volumetric_fog_sky_affect = 0.0
+adjustment_enabled = true
+adjustment_contrast = 1.05
+adjustment_saturation = 1.06
+adjustment_color_correction = SubResource("GradientTexture1D_grade")

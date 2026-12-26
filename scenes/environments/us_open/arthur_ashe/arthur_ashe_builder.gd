@@ -20,6 +20,8 @@
 class_name ArthurAsheBuilder
 extends SceneTree
 
+## Size (m) of a texel of the baked light: the sharp shadows are not in it
+const LIGHTMAP_TEXEL_SIZE: float = 0.4
 const SCENE_PATH: String = "res://scenes/environments/us_open/arthur_ashe/arthur_ashe.tscn"
 const MESH_DIR: String = "res://scenes/environments/us_open/arthur_ashe/meshes/"
 const SEATING_PATH: String = "res://scenes/environments/us_open/arthur_ashe/seating.res"
@@ -801,7 +803,7 @@ func _build_logos() -> FlatGeometry:
 func _add_mesh(parent: Node3D, mesh_name: String, geometry: FlatGeometry) -> void:
 	var instance := MeshInstance3D.new()
 	instance.name = mesh_name
-	instance.mesh = geometry.to_mesh()
+	instance.mesh = geometry.to_mesh(LIGHTMAP_TEXEL_SIZE)
 	_save(instance.mesh, MESH_DIR + mesh_name.to_snake_case() + ".res")
 	_add(parent, instance)
 

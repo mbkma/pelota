@@ -8,6 +8,7 @@
 [ext_resource type="Resource" uid="uid://dgbtx8io0rl6n" path="res://scenes/player/resources/play_styles/ruud.tres" id="3_ojko4"]
 [ext_resource type="PackedScene" uid="uid://c0xcofwwp5cec" path="res://assets/models/players/ruud/ruud.glb" id="20_body"]
 [ext_resource type="Resource" path="res://scenes/player/resources/return_styles/sway.tres" id="return_style"]
+[ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/tiafoe.tres" id="stroke_style"]
 
 [sub_resource type="Resource" id="Resource_ruud_stats"]
 script = ExtResource("2")
@@ -44,6 +45,7 @@ play_style = ExtResource("3_ojko4")
 stats = SubResource("Resource_ruud_stats")
 body = ExtResource("20_body")
 appearance = ExtResource("1_0pjq8")
+stroke_style = ExtResource("stroke_style")
 return_style = ExtResource("return_style")
 first_return_depth = 4.2
 second_return_depth = 3.0

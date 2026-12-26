@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" path="res://assets/models/players/francisco-cerundolo/francisco-cerundolo.glb" id="7_0hbe3"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/faces/francisco-cerundolo.png" id="face"]
 [ext_resource type="Resource" path="res://scenes/player/resources/return_styles/sway.tres" id="return_style"]
+[ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/cobolli.tres" id="stroke_style"]
 
 [sub_resource type="Resource" id="Resource_n07gk"]
 script = ExtResource("2_frenh")
@@ -82,6 +83,7 @@ play_style = SubResource("Resource_kfpwb")
 stats = SubResource("Resource_lbfdp")
 body = ExtResource("7_0hbe3")
 appearance = SubResource("Resource_br760")
+stroke_style = ExtResource("stroke_style")
 return_style = ExtResource("return_style")
 first_return_depth = 3.2
 second_return_depth = 2.2

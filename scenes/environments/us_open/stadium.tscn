@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://d237t32p1sgei"]
 
 [ext_resource type="Environment" uid="uid://d3u2fkt5mn6ct" path="res://assets/environments/stadium_environment.tres" id="1_environment"]
+[ext_resource type="Environment" path="res://assets/environments/stadium_night_environment.tres" id="1_night"]
 [ext_resource type="PackedScene" uid="uid://dvxofbtaogam4" path="res://scenes/environments/us_open/arthur_ashe/arthur_ashe.tscn" id="2_hi2re"]
 [ext_resource type="PackedScene" path="res://scenes/player/racket/racket.tscn" id="2_racket"]
 [ext_resource type="Script" uid="uid://h38us3lvmlk7" path="res://scenes/environments/us_open/stadium.gd" id="3"]
@@ -30,6 +31,8 @@
 [ext_resource type="Script" uid="uid://g0qefmhonlf0" path="res://scenes/environments/us_open/props/prop_row.gd" id="p_row"]
 [ext_resource type="ArrayMesh" uid="uid://blpq8t4b66ijj" path="res://scenes/environments/us_open/props/meshes/operator_stool.res" id="p_stool_mesh"]
 [ext_resource type="PackedScene" path="res://scenes/environments/us_open/props/towel.tscn" id="p_towel"]
+[ext_resource type="LightmapGIData" path="res://scenes/environments/us_open/light/day.lmbake" id="light_day"]
+[ext_resource type="LightmapGIData" path="res://scenes/environments/us_open/light/night.lmbake" id="light_night"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tnopl"]
 resource_name = "bag_body"
@@ -84,8 +87,51 @@ size = Vector3(36, 12.7414, 2)
 [sub_resource type="BoxShape3D" id="3"]
 size = Vector3(2, 12.186, 38.508)
 
+[sub_resource type="CameraAttributesPractical" id="Focus_front_close_up"]
+dof_blur_far_enabled = true
+dof_blur_far_distance = 30.0
+dof_blur_far_transition = 9.0
+dof_blur_near_enabled = true
+dof_blur_near_distance = 5.0
+dof_blur_near_transition = 3.0
+dof_blur_amount = 0.09
+
+[sub_resource type="CameraAttributesPractical" id="Focus_back_close_up"]
+dof_blur_far_enabled = true
+dof_blur_far_distance = 30.0
+dof_blur_far_transition = 9.0
+dof_blur_near_enabled = true
+dof_blur_near_distance = 5.0
+dof_blur_near_transition = 3.0
+dof_blur_amount = 0.09
+
+[sub_resource type="CameraAttributesPractical" id="Focus_crowd"]
+dof_blur_far_enabled = true
+dof_blur_far_distance = 30.0
+dof_blur_far_transition = 7.0
+dof_blur_near_enabled = true
+dof_blur_near_distance = 5.0
+dof_blur_near_transition = 6.0
+dof_blur_amount = 0.05
+
+[sub_resource type="CameraAttributesPractical" id="Focus_courtside_front"]
+dof_blur_far_enabled = true
+dof_blur_far_distance = 30.0
+dof_blur_far_transition = 25.0
+dof_blur_amount = 0.035
+
+[sub_resource type="CameraAttributesPractical" id="Focus_courtside_back"]
+dof_blur_far_enabled = true
+dof_blur_far_distance = 30.0
+dof_blur_far_transition = 25.0
+dof_blur_amount = 0.035
+
 [node name="Stadium" type="Node3D" unique_id=1375206359]
 script = ExtResource("3")
+day_environment = ExtResource("1_environment")
+night_environment = ExtResource("1_night")
+day_light = ExtResource("light_day")
+night_light = ExtResource("light_night")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=168634856]
 environment = ExtResource("1_environment")
@@ -93,8 +139,176 @@ environment = ExtResource("1_environment")
 [node name="Sun" type="DirectionalLight3D" parent="." unique_id=1614528829]
 transform = Transform3D(-0.949723, -0.220835, 0.22194107, 0.057147432, 0.5746921, 0.816372, -0.3078311, 0.7880108, -0.53317815, 0, 12, 0)
 light_energy = 1.34
+light_indirect_energy = 1.4
 shadow_enabled = true
 directional_shadow_max_distance = 70.0
+
+[node name="Floodlights" type="Node3D" parent="."]
+visible = false
+
+[node name="FrontRight" type="SpotLight3D" parent="Floodlights"]
+transform = Transform3D(0.743294, -0.455342, 0.490079, 0, 0.732594, 0.680666, -0.668965, -0.505935, 0.544533, 27, 37.5, 33)
+light_color = Color(0.97, 0.985, 1, 1)
+light_energy = 1.1
+light_specular = 0.6
+shadow_enabled = true
+shadow_bias = 0.002
+shadow_normal_bias = 0.3
+shadow_blur = 1.2
+spot_range = 90.0
+spot_attenuation = 0.1
+spot_angle = 27.0
+spot_angle_attenuation = 0.5
+
+[node name="FrontLeft" type="SpotLight3D" parent="Floodlights"]
+transform = Transform3D(0.743294, 0.455342, -0.490079, 0, 0.732594, 0.680666, 0.668965, -0.505935, 0.544533, -27, 37.5, 33)
+light_color = Color(0.97, 0.985, 1, 1)
+light_energy = 1.1
+light_specular = 0.6
+shadow_enabled = true
+shadow_bias = 0.002
+shadow_normal_bias = 0.3
+shadow_blur = 1.2
+spot_range = 90.0
+spot_attenuation = 0.1
+spot_angle = 27.0
+spot_angle_attenuation = 0.5
+
+[node name="BackRight" type="SpotLight3D" parent="Floodlights"]
+transform = Transform3D(-0.743294, -0.455342, 0.490079, 0, 0.732594, 0.680666, -0.668965, 0.505935, -0.544533, 27, 37.5, -33)
+light_color = Color(0.97, 0.985, 1, 1)
+light_energy = 1.1
+light_specular = 0.6
+shadow_enabled = true
+shadow_bias = 0.002
+shadow_normal_bias = 0.3
+shadow_blur = 1.2
+spot_range = 90.0
+spot_attenuation = 0.1
+spot_angle = 27.0
+spot_angle_attenuation = 0.5
+
+[node name="BackLeft" type="SpotLight3D" parent="Floodlights"]
+transform = Transform3D(-0.743294, 0.455342, -0.490079, 0, 0.732594, 0.680666, 0.668965, 0.505935, -0.544533, -27, 37.5, -33)
+light_color = Color(0.97, 0.985, 1, 1)
+light_energy = 1.1
+light_specular = 0.6
+shadow_enabled = true
+shadow_bias = 0.002
+shadow_normal_bias = 0.3
+shadow_blur = 1.2
+spot_range = 90.0
+spot_attenuation = 0.1
+spot_angle = 27.0
+spot_angle_attenuation = 0.5
+
+[node name="CourtReflections" type="ReflectionProbe" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 18, 0)
+blend_distance = 3.0
+size = Vector3(60, 38, 90)
+origin_offset = Vector3(0, -14, 0)
+box_projection = true
+max_distance = 150.0
+
+[node name="BakedLight" type="LightmapGI" parent="."]
+quality = 1
+bounces = 3
+texel_scale = 0.5
+max_texture_size = 4096
+generate_probes_subdiv = 2
+light_data = ExtResource("light_day")
+
+[node name="LightProbes" type="Node3D" parent="."]
+
+[node name="Probe1" type="LightmapProbe" parent="LightProbes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.9, -17)
+
+[node name="Probe2" type="LightmapProbe" parent="LightProbes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, -17)
+
+[node name="Probe3" type="LightmapProbe" parent="LightProbes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0.9, -17)
+
+[node name="Probe4" type="LightmapProbe" parent="LightProbes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.9, -8.5)
+
+[node name="Probe5" type="LightmapProbe" parent="LightProbes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, -8.5)
+
+[node name="Probe6" type="LightmapProbe" parent="LightProbes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0.9, -8.5)
+
+[node name="Probe7" type="LightmapProbe" parent="LightProbes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.9, 0)
+
+[node name="Probe8" type="LightmapProbe" parent="LightProbes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+
+[node name="Probe9" type="LightmapProbe" parent="LightProbes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0.9, 0)
+
+[node name="Probe10" type="LightmapProbe" parent="LightProbes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.9, 8.5)
+
+[node name="Probe11" type="LightmapProbe" parent="LightProbes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 8.5)
+
+[node name="Probe12" type="LightmapProbe" parent="LightProbes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0.9, 8.5)
+
+[node name="Probe13" type="LightmapProbe" parent="LightProbes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.9, 17)
+
+[node name="Probe14" type="LightmapProbe" parent="LightProbes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 17)
+
+[node name="Probe15" type="LightmapProbe" parent="LightProbes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0.9, 17)
+
+[node name="Probe16" type="LightmapProbe" parent="LightProbes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 4, -17)
+
+[node name="Probe17" type="LightmapProbe" parent="LightProbes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -17)
+
+[node name="Probe18" type="LightmapProbe" parent="LightProbes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 4, -17)
+
+[node name="Probe19" type="LightmapProbe" parent="LightProbes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 4, -8.5)
+
+[node name="Probe20" type="LightmapProbe" parent="LightProbes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -8.5)
+
+[node name="Probe21" type="LightmapProbe" parent="LightProbes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 4, -8.5)
+
+[node name="Probe22" type="LightmapProbe" parent="LightProbes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 4, 0)
+
+[node name="Probe23" type="LightmapProbe" parent="LightProbes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
+
+[node name="Probe24" type="LightmapProbe" parent="LightProbes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 4, 0)
+
+[node name="Probe25" type="LightmapProbe" parent="LightProbes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 4, 8.5)
+
+[node name="Probe26" type="LightmapProbe" parent="LightProbes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 8.5)
+
+[node name="Probe27" type="LightmapProbe" parent="LightProbes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 4, 8.5)
+
+[node name="Probe28" type="LightmapProbe" parent="LightProbes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 4, 17)
+
+[node name="Probe29" type="LightmapProbe" parent="LightProbes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 17)
+
+[node name="Probe30" type="LightmapProbe" parent="LightProbes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 4, 17)
 
 [node name="Courtside" type="Node3D" parent="." unique_id=532835481]
 
@@ -139,6 +353,9 @@ transform = Transform3D(-0.450777, -0.876572, -0.168585, 0.874721, -0.471428, 0.
 [node name="Racket2" parent="Courtside/Player1Bench" unique_id=188034528 instance=ExtResource("2_racket")]
 transform = Transform3D(-0.450777, -0.876572, -0.168585, 0.874721, -0.471428, 0.11233, -0.177941, -0.0968293, 0.979266, -0.443614, 0.294125, 0.09452963)
 
+[node name="Seat" type="Marker3D" parent="Courtside/Player1Bench"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 1.05, 0, -0.3)
+
 [node name="Player2Bench" type="Node3D" parent="Courtside" unique_id=1279010953]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -8, 0, -3)
 
@@ -180,6 +397,9 @@ transform = Transform3D(-0.450777, -0.876572, -0.168585, 0.874721, -0.471428, 0.
 
 [node name="Racket2" parent="Courtside/Player2Bench" unique_id=1125385174 instance=ExtResource("2_racket")]
 transform = Transform3D(-0.9123723, -0.3732143, 0.16818997, 0.29873696, -0.32611698, 0.89688593, -0.2798814, 0.86853784, 0.40903264, 0.4228871, 0.570364, -0.29747486)
+
+[node name="Seat" type="Marker3D" parent="Courtside/Player2Bench"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -1.05, 0, -0.3)
 
 [node name="Photographers" type="Node3D" parent="Courtside" unique_id=792675761]
 script = ExtResource("p_row")
@@ -410,11 +630,13 @@ script = ExtResource("6_tvcam")
 
 [node name="CourtSideFront" type="Camera3D" parent="Cameras" unique_id=90699718]
 transform = Transform3D(1, 0, 0, 0, 0.984808, 0.173648, 0, -0.173648, 0.984808, 0, 3.2, 21.7)
+attributes = SubResource("Focus_courtside_front")
 fov = 28.0
 script = ExtResource("9_courtside")
 
 [node name="CourtSideBack" type="Camera3D" parent="Cameras" unique_id=1456183779]
 transform = Transform3D(-1, 0, 0, 0, 0.984808, 0.173648, 0, 0.173648, -0.984808, 0, 3.2, -21.7)
+attributes = SubResource("Focus_courtside_back")
 fov = 28.0
 script = ExtResource("9_courtside")
 
@@ -424,14 +646,17 @@ script = ExtResource("5_tvjv8")
 
 [node name="FrontCloseUp" type="Camera3D" parent="Cameras" unique_id=1820461733]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.05, 0.95, 1.5)
+attributes = SubResource("Focus_front_close_up")
 script = ExtResource("c_close_up")
 
 [node name="BackCloseUp" type="Camera3D" parent="Cameras" unique_id=1820461734]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.05, 0.95, -1.5)
+attributes = SubResource("Focus_back_close_up")
 script = ExtResource("c_close_up")
 
 [node name="CrowdShot" type="Camera3D" parent="Cameras" unique_id=1820461735]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.2, 1.7, -4.5)
+attributes = SubResource("Focus_crowd")
 script = ExtResource("c_crowd")
 seating = ExtResource("c_seating")
 

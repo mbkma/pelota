@@ -196,6 +196,12 @@ func cover_story(winner: Player, excitement: float, game_ended: bool) -> void:
 		await _wait(randf_range(CUTAWAY_LENGTH.x, CUTAWAY_LENGTH.y))
 
 
+## Shows the winner of the match celebrating, until end_cutaways().
+func show_celebration(winner: Player) -> void:
+	_break_count += 1
+	_cut_to_close_up(winner)
+
+
 ## Covers the warm-up before a match, until end_cutaways(): the stadium from above and the players
 ## up close, but mostly the picked camera, which shows them hitting.
 func cover_warm_up(player: Player) -> void:

@@ -5,7 +5,8 @@
 ##
 ## A player with a resource of their own (hand made: stats, play style and look tuned by hand)
 ## gets the ranking's facts (name, country, age, height, hand, backhand, rank, racket), and their
-## stats are shifted to the level of their rank, keeping their strengths and weaknesses. Any other
+## stats are shifted to the level of their rank, keeping their strengths and weaknesses. Who has no
+## captured strokes of their own swings those of a player of the same playing style. Any other
 ## player is generated: the stats from the rank (a better ranked player is better all round)
 ## and the playing style the ranking file gives, with a little variation per player; the play
 ## style from the playing style; the look (a generic body of about their height, skin, eyes,
@@ -106,6 +107,25 @@ const RETURN_VARIATION: float = 0.4
 const RETURN_STYLE_DIR: String = "res://scenes/player/resources/return_styles/"
 ## How the generated players wait for a serve; the more often listed, the more players do
 const RETURN_STYLES: Array[String] = ["sway", "sway", "hop", "wide", "sway", "hop", "tall"]
+const STROKE_STYLE_DIR: String = "res://scenes/player/resources/stroke_styles/"
+## Whose captured strokes the players without strokes of their own swing, by playing style (a
+## stroke style's file name; "" for the model's own strokes, which are MODEL_PLAYER's)
+const STROKE_STYLES: Dictionary[String, Array] = {
+	"big_server": ["fritz", "zverev", "shelton", "medvedev"],
+	"aggressive": ["fils", "sinner", "tiafoe", "alcaraz"],
+	"baseliner": ["cobolli", "jodar", "", "tiafoe"],
+	"counterpuncher": ["medvedev", "", "cobolli"],
+	"all_court": ["alcaraz", "", "sinner"],
+}
+## Those of the players with a one-handed backhand
+const ONE_HANDED_STROKE_STYLES: Dictionary[String, String] = {
+	"big_server": "one_handed_big_server",
+	"aggressive": "one_handed_aggressive",
+	"baseliner": "one_handed_baseliner",
+	"counterpuncher": "one_handed_baseliner",
+	"all_court": "one_handed_all_court",
+}
+const MODEL_PLAYER: String = "djokovic.tres"
 ## Serve power (stat points) per cm of height above or below AVERAGE_HEIGHT, and the speed lost
 ## per cm above it
 const AVERAGE_HEIGHT: float = 186.0
@@ -300,6 +320,7 @@ func _initialize() -> void:
 		else:
 			player = _generated(row)
 		_apply_facts(player, row)
+		_set_stroke_style(player, row, file_name)
 		player.name_call = load(NAME_CALL_DIR + file_name.get_basename() + ".ogg")
 		_save(player, path)
 	for file_name in ResourceLoader.list_directory(DATA_DIR):
@@ -368,6 +389,17 @@ static func _generated(row: Dictionary) -> PlayerData:
 	_set_look(player, int(row.height), rng)
 	_set_return(player, row.style, rng)
 	return player
+
+
+## Players with captured strokes of their own (a stroke style named like them) keep them.
+static func _set_stroke_style(player: PlayerData, row: Dictionary, file_name: String) -> void:
+	if file_name == MODEL_PLAYER or ResourceLoader.exists(STROKE_STYLE_DIR + file_name):
+		return
+	var styles: Array = STROKE_STYLES[row.style]
+	var style: String = styles[hash(row.last_name + row.first_name) % styles.size()]
+	if int(row.backhand) == 1:
+		style = ONE_HANDED_STROKE_STYLES[row.style]
+	player.stroke_style = load(STROKE_STYLE_DIR + style + ".tres") if style else null
 
 
 static func _set_return(player: PlayerData, style: String, rng: RandomNumberGenerator) -> void:

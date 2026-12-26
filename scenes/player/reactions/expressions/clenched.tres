@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FaceExpression" format=3]
+
+[ext_resource type="Script" path="res://scenes/player/reactions/face_expression.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+jaw = 0.0349066
+eyes_closed = 0.35
+moves = Dictionary[StringName, Vector3]({
+&"levator05.L": Vector3(3, 1, -2),
+&"risorius03.L": Vector3(3, 1.5, 0),
+&"oris03.L": Vector3(1, 1.5, 0),
+&"oris05": Vector3(0, 1.5, 0),
+&"oris07.L": Vector3(2, -1.5, 0),
+&"oris01": Vector3(0, -1.5, 0),
+&"oculi01.L": Vector3(-2.5, -3.5, 1),
+&"levator03.L": Vector3(0.5, 2, 1)
+})

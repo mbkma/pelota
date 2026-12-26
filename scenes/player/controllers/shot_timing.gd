@@ -12,6 +12,7 @@ static func quality(
 ) -> float:
 	var skill: float = player.stats.timing01(player.get_stamina_ratio())
 	var window: float = perfect_window * HumanController.SHOT_RISK.timing_window_curve.sample(skill)
+	window *= GameplaySettings.get_timing_window_scale()
 	var early_by: float = seconds_to_contact - window
 	return 1.0 - clampf(early_by / (earliest - window), 0.0, 1.0)
 

@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://c62f2lf7du1ci" path="res://assets/textures/players/skin/light.png" id="5_wrkga"]
 [ext_resource type="PackedScene" uid="uid://cr2r8u2arlmcg" path="res://assets/models/players/generic_j/generic_j.glb" id="6_7iwt0"]
 [ext_resource type="Resource" path="res://scenes/player/resources/return_styles/tall.tres" id="return_style"]
+[ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/jodar.tres" id="stroke_style"]
 
 [sub_resource type="Resource" id="Resource_cex7y"]
 script = ExtResource("2_lljt0")
@@ -79,6 +80,7 @@ play_style = SubResource("Resource_yrc3t")
 stats = SubResource("Resource_o8w0x")
 body = ExtResource("6_7iwt0")
 appearance = SubResource("Resource_77t1b")
+stroke_style = ExtResource("stroke_style")
 return_style = ExtResource("return_style")
 first_return_depth = 2.5
 second_return_depth = 1.6

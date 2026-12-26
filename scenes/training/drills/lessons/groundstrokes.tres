@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Drill" format=3 uid="uid://d2cuq0d4r71pm"]
+
+[ext_resource type="Script" path="res://scenes/training/drills/drill.gd" id="1_drill"]
+
+[resource]
+script = ExtResource("1_drill")
+id = &"groundstrokes"
+title = "Groundstrokes"
+goal = "Hit the balls back into the court."
+tip = "Run to the ring on your side early. Press a shot button as the ball comes, hold it, and release it just before the racket meets the ball. A perfectly timed shot brings two points more."
+balls = 8
+bounces = PackedVector2Array(1.2, 8.5, -1.2, 8.5)
+scatter = 0.3
+speed = Vector2(21, 23)
+perfect_points = 2
+medals = Vector3i(5, 9, 15)

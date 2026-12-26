@@ -8,6 +8,7 @@ const NET_CLEARANCE: float = 0.6
 ## Farthest (m) from the middle a groundstroke lands, and how deep (m from the net)
 const RALLY_WIDTH: float = 0.8
 const RALLY_DEPTH: float = 8.2
+const RALLY_TOPSPIN: float = 0.5
 
 
 func compute_stroke(step: TrajectoryStep) -> Stroke:
@@ -16,6 +17,10 @@ func compute_stroke(step: TrajectoryStep) -> Stroke:
 	stroke.net_miss = 0.0
 	stroke.attack_power = 0.0
 	var far_side: float = -signf(_player.global_position.z)
+	if stroke.is_lob():
+		stroke.stroke_type = stroke.swung_type()
+		stroke.apex_height = 0.0
+		stroke.stroke_spin.y = RALLY_TOPSPIN
 	if stroke.stroke_type == Stroke.StrokeType.BACKHAND_SLICE:
 		stroke.stroke_type = Stroke.StrokeType.BACKHAND
 		stroke.stroke_spin.y = absf(stroke.stroke_spin.y)

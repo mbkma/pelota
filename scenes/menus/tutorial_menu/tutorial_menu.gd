@@ -1,8 +1,11 @@
 ## How-to-play screen: one tutorial page at a time with an illustration, the explanation and
 ## the keyboard (in the layout picked in the input options) and gamepad controls it is about.
-## Left and right turn the pages.
+## Left and right turn the pages. A page with a drill can be tried out on court right away.
 class_name TutorialMenu
 extends Control
+
+## The player wants to try out a page
+signal drill_requested(drill: Drill)
 
 const DOT_ACTIVE_COLOR := Palette.AMBER
 const DOT_INACTIVE_COLOR := Color(Palette.CREAM, 0.3)
@@ -22,6 +25,7 @@ var _page_index: int = 0
 @onready var _dots: HBoxContainer = %Dots
 @onready var _previous_button: Button = %PreviousButton
 @onready var _next_button: Button = %NextButton
+@onready var _try_button: Button = %TryButton
 @onready var _back_button: Button = %BackButton
 
 
@@ -29,6 +33,9 @@ func _ready() -> void:
 	_previous_button.pressed.connect(_turn.bind(-1))
 	_next_button.pressed.connect(_on_next_pressed)
 	_back_button.pressed.connect(queue_free)
+	_try_button.pressed.connect(
+		func() -> void: drill_requested.emit(tutorial.pages[_page_index].drill)
+	)
 	for _page in tutorial.pages:
 		_dots.add_child(page_dot_scene.instantiate())
 	_show_page(0)
@@ -64,6 +71,11 @@ func _show_page(index: int) -> void:
 	_page_title.text = page.title
 	_page_text.text = page.text
 	_page_image.texture = page.image
+	_try_button.visible = page.drill != null
+	if page.drill:
+		_try_button.text = "Try It: %s" % page.drill.title
+	elif not _next_button.has_focus():
+		_next_button.grab_focus()
 
 	for child in _controls.get_children():
 		child.queue_free()

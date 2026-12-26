@@ -27,7 +27,7 @@ var _tree_was_paused: bool = false
 
 func _ready() -> void:
 	_players = [match_manager.player0, match_manager.player1]
-	match_manager.match_finished.connect(_stop_recording.unbind(1))
+	match_manager.match_decided.connect(_stop_recording.unbind(1))
 	_is_recording = true
 
 

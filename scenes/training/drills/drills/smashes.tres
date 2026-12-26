@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="Drill" format=3 uid="uid://clksr1msr4y4k"]
+
+[ext_resource type="Script" path="res://scenes/training/drills/drill.gd" id="1_drill"]
+
+[resource]
+script = ExtResource("1_drill")
+id = &"smashes"
+title = "Smashes"
+goal = "Smash the lobs into the corners."
+tip = "Get under the ball early and stand still before you release the topspin button. The farther from the net, the more margin the smash needs."
+shot = 2
+balls = 8
+start = Vector2(0, 5.0)
+bounces = PackedVector2Array(0.8, 8.6, -0.8, 8.2, 1.4, 9.2, -1.4, 8.8)
+scatter = 0.3
+speed = Vector2(18, 22)
+lob_height = 7.0
+spin = Vector3(0, 0.1, 0)
+zones = Array[Rect2]([Rect2(-4.1, 5.0, 2.3, 6.8), Rect2(1.8, 5.0, 2.3, 6.8)])
+medals = Vector3i(9, 16, 24)

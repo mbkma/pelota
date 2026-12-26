@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://bmwuuc1cqerot" path="res://scenes/menus/options_menu/video/video_options_menu_with_extras.tscn" id="5_kr6xa"]
 [ext_resource type="PackedScene" uid="uid://c4gr8phx0pt1o" path="res://scenes/menus/options_menu/graphics/graphics_options_menu.tscn" id="6_graphics"]
 [ext_resource type="PackedScene" path="res://scenes/menus/options_menu/interface/interface_options_menu.tscn" id="7_interface"]
+[ext_resource type="PackedScene" uid="uid://cylrg8tuyex0l" path="res://scenes/menus/options_menu/gameplay/gameplay_options_menu.tscn" id="8_gameplay"]
 
 [node name="MasterOptionsMenu" type="TabContainer" unique_id=1111795112]
 anchors_preset = 15
@@ -46,3 +47,8 @@ metadata/_tab_index = 4
 visible = false
 layout_mode = 2
 metadata/_tab_index = 5
+
+[node name="Gameplay" parent="." instance=ExtResource("8_gameplay")]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 6

@@ -107,7 +107,7 @@ func _on_continue_match_button_pressed() -> void:
 
 
 func _on_how_to_play_button_pressed() -> void:
-	_open_sub_menu(tutorial_packed_scene)
+	_open_sub_menu(tutorial_packed_scene).drill_requested.connect(_start_drill)
 
 
 func _on_modes_button_pressed() -> void:
@@ -139,6 +139,15 @@ func _start_training_select() -> void:
 	_open_sub_menu(training_select_packed_scene).selection_confirmed.connect(
 		_load_mode_scene.bind(training_scene_path)
 	)
+
+
+## Starts the training with `drill`, played with the best player and the gamepad if there is one.
+func _start_drill(drill: Drill) -> void:
+	GlobalGameData.set_training(GlobalGameData.get_ranked_players()[0], drill)
+	GlobalGameData.set_match_input_devices(
+		InputDevice.get_connected_device_ids().back(), InputDevice.NO_DEVICE_ID
+	)
+	SceneLoader.load_scene(training_scene_path)
 
 
 ## Starts the mode picked from the modes menu: the menu closing as the scene changes must not

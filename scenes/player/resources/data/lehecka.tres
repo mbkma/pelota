@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://cfa2w845fe1yq" path="res://assets/models/players/lehecka/lehecka.glb" id="6_b60sr"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/faces/lehecka.png" id="face"]
 [ext_resource type="Resource" path="res://scenes/player/resources/return_styles/sway.tres" id="return_style"]
+[ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/fils.tres" id="stroke_style"]
 
 [sub_resource type="Resource" id="Resource_qt3qu"]
 script = ExtResource("2_g0dfv")
@@ -86,6 +87,7 @@ play_style = SubResource("Resource_77ng8")
 stats = SubResource("Resource_qb6hn")
 body = ExtResource("6_b60sr")
 appearance = SubResource("Resource_66sag")
+stroke_style = ExtResource("stroke_style")
 return_style = ExtResource("return_style")
 first_return_depth = 1.7
 second_return_depth = 0.8

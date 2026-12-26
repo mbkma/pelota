@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/match/rituals/changeover.gd" id="1_changeover"]
+[ext_resource type="Script" path="res://scenes/match/rituals/ritual_camera.gd" id="2_camera"]
+[ext_resource type="PackedScene" path="res://scenes/match/rituals/hand_towel.tscn" id="3_towel"]
+
+[sub_resource type="CameraAttributesPractical" id="Focus_ritual"]
+dof_blur_far_enabled = true
+dof_blur_far_distance = 6.0
+dof_blur_far_transition = 5.0
+dof_blur_near_enabled = true
+dof_blur_near_distance = 2.0
+dof_blur_near_transition = 1.5
+dof_blur_amount = 0.1
+
+[node name="Changeover" type="Node3D"]
+script = ExtResource("1_changeover")
+towel = ExtResource("3_towel")
+
+[node name="Camera" type="Camera3D" parent="."]
+attributes = SubResource("Focus_ritual")
+script = ExtResource("2_camera")

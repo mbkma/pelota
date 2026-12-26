@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="AiDifficulty" format=3]
+
+[ext_resource type="Script" path="res://scenes/player/ai/ai_difficulty.gd" id="1_difficulty"]
+
+[resource]
+script = ExtResource("1_difficulty")
+reaction_delay = 0.0
+error_factor = 1.0
+attack_factor = 1.0
+pace_factor = 1.0
+adaptation = 0.7

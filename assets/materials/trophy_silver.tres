@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://b4nsa70jq75ww"]
+
+[resource]
+resource_name = "trophy_silver"
+cull_mode = 2
+albedo_color = Color(0.935741, 0.935741, 0.9452769, 1)
+metallic = 1.0
+roughness = 0.16

@@ -16,7 +16,8 @@
 ## On top of the tree, the skeleton modifiers turn the chest to where the stroke has it and plant
 ## the feet (see TorsoModifier and FootworkModifier).
 ## Gestures (the split step, bouncing the ball before the serve) play full body over locomotion and
-## under the strokes, on a clock of their own like a stroke's.
+## under the strokes, on a clock of their own like a stroke's. A gesture played `walking` (e.g. a
+## fist pump) leaves the legs to locomotion while the player moves.
 ## The tree is advanced here, right after the clock (callback mode manual), so a marker's pose is
 ## on the skeleton when it is reached.
 class_name PlayerAnimator
@@ -152,6 +153,8 @@ var _gesture_time: float = 0.0
 var _gesture_plays_left: int = 0
 ## Whether the gesture stays in its last pose
 var _gesture_holds: bool = false
+## Whether the legs walk on under the gesture
+var _gesture_walks: bool = false
 var _gesture_fade_in: float = 0.0
 var _gesture_weight: float = 0.0
 ## Share in [0, 1] of the ready stance over standing at ease
@@ -249,6 +252,8 @@ func _apply_locomotion(velocity: Vector2) -> void:
 func _update_running_legs(delta: float) -> void:
 	var speeds: Vector2 = RUNNING_LEGS_SPEED.lerp(STANCE_LEGS_SPEED, _stance_share())
 	var running: float = smoothstep(speeds.x, speeds.y, _locomotion_velocity.length())
+	if _gesture_walks and not _gesture.is_empty():
+		running = maxf(running, _stepping)
 	_running_legs = lerpf(_running_legs, running, 1.0 - exp(-delta / RUNNING_LEGS_TIME))
 	set(_RUNNING_LEGS, _running_legs)
 
@@ -300,14 +305,16 @@ func _stride(gaits: Array[Gait], speed: float) -> float:
 
 ## Plays the gesture `animation` `plays` times in a row, fading in over `fade_in_time` (s; by
 ## default gesture_fade_in_time; 0: at once). With `hold` it stays in its last pose then, until
-## finish_gesture.
+## finish_gesture. `walking` leaves the legs to locomotion while the player moves.
 func play_gesture(
 	animation: StringName,
 	plays: int = 1,
 	fade_in_time: float = gesture_fade_in_time,
-	hold: bool = false
+	hold: bool = false,
+	walking: bool = false
 ) -> void:
 	_gesture_holds = hold
+	_gesture_walks = walking
 	_gesture_fade_in = fade_in_time
 	_gesture = animation
 	_gesture_time = 0.0
@@ -332,6 +339,14 @@ func finish_gesture() -> void:
 func stop_gesture() -> void:
 	_gesture_holds = false
 	_gesture_plays_left = 0
+
+
+## Takes the gesture off at once, for a player put somewhere else.
+func cut_gesture() -> void:
+	stop_gesture()
+	_gesture = &""
+	_gesture_weight = 0.0
+	set(_GESTURE_BLEND, 0.0)
 
 
 ## Gesture playing, empty when none is (or it only fades out).
@@ -492,6 +507,11 @@ func seconds_until_marker(marker: StringName) -> float:
 	return (_key_time(marker) - _stroke_time) / _stroke_speed
 
 
+## Seconds since the racket met the ball in the playing stroke, negative before it; INF without one
+func get_seconds_from_contact() -> float:
+	return -seconds_until_marker(HIT_MARKER) if _stroke else INF
+
+
 ## Fade the current stroke out back into locomotion.
 func stop_stroke() -> void:
 	if not _stroke or _stroke_fading:
@@ -514,6 +534,7 @@ func get_snapshot() -> Dictionary:
 		"stroke": stroke_snapshot,
 		"gesture": get_gesture(),
 		"gesture_time": _gesture_time,
+		"gesture_walks": _gesture_walks,
 		"ready": ready_stance,
 		"waiting": waiting_animation,
 	}
@@ -633,7 +654,7 @@ func _apply_gesture_snapshot(snapshot: Dictionary) -> void:
 		return
 	if gesture != get_gesture():
 		# It ends when the recorded one does.
-		play_gesture(gesture, 1, gesture_fade_in_time, true)
+		play_gesture(gesture, 1, gesture_fade_in_time, true, snapshot.get("gesture_walks", false))
 	_gesture_time = snapshot["gesture_time"]
 
 

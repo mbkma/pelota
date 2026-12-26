@@ -29,6 +29,8 @@ func _post_import(scene: Node) -> Object:
 		animation.loop_mode = Animation.LOOP_LINEAR if clip.loop else Animation.LOOP_NONE
 		for marker in animation.get_marker_names():
 			animation.remove_marker(marker)
+		if clip.start_time > 0.0:
+			cut_start(animation, clip.start_time)
 		for marker in clip.markers:
 			var time: float = clip.markers[marker]
 			assert(time <= animation.length, "%s: %s after the end" % [clip.name, marker])
@@ -42,6 +44,30 @@ func _post_import(scene: Node) -> Object:
 		assert(error == OK, "Could not save %s: %s" % [path, error_string(error)])
 	scene.find_child(SKIN_PROXY, true, false).free()
 	return scene
+
+
+## Cuts the first `seconds` off `animation`.
+static func cut_start(animation: Animation, seconds: float) -> void:
+	for track in animation.get_track_count():
+		var type: Animation.TrackType = animation.track_get_type(track)
+		var first: Variant
+		match type:
+			Animation.TYPE_POSITION_3D:
+				first = animation.position_track_interpolate(track, seconds)
+			Animation.TYPE_ROTATION_3D:
+				first = animation.rotation_track_interpolate(track, seconds)
+			Animation.TYPE_SCALE_3D:
+				first = animation.scale_track_interpolate(track, seconds)
+		while animation.track_get_key_count(track) > 0:
+			if animation.track_get_key_time(track, 0) > seconds:
+				break
+			animation.track_remove_key(track, 0)
+		for key in animation.track_get_key_count(track):
+			animation.track_set_key_time(
+				track, key, animation.track_get_key_time(track, key) - seconds
+			)
+		animation.track_insert_key(track, 0.0, first)
+	animation.length -= seconds
 
 
 ## Every track has to drive a bone of the skeleton.

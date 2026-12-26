@@ -1,0 +1,13 @@
+[gd_resource type="AudioStreamRandomizer" format=3]
+
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/ball/net_cord_01.wav" id="1_ik0jy"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/ball/net_cord_02.wav" id="2_33f4y"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/ball/net_cord_03.wav" id="3_xsoa8"]
+
+[resource]
+random_pitch = 1.05
+random_volume_offset_db = 1.0
+streams_count = 3
+stream_0/stream = ExtResource("1_ik0jy")
+stream_1/stream = ExtResource("2_33f4y")
+stream_2/stream = ExtResource("3_xsoa8")

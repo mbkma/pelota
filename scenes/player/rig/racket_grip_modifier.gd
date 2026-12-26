@@ -1,7 +1,9 @@
 ## Hands on the racket on top of the played animation: the right hand's fingers close around the
 ## handle (the captured motions know no fingers), and a left hand the animation brings to the
 ## racket (a two-handed backhand, the ready stance) holds it: at the handle above the right hand,
-## or up to the throat. Comes before the MirrorModifier: the hands are those of the clips.
+## or up to the throat. The player can also carry the racket in the left hand alone, the right one
+## being free (see Model.racket_in_other_hand). Comes before the MirrorModifier: the hands are
+## those of the clips.
 class_name RacketGripModifier
 extends SkeletonModifier3D
 
@@ -25,6 +27,9 @@ extends SkeletonModifier3D
 
 func _process_modification_with_delta(_delta: float) -> void:
 	var skeleton: Skeleton3D = get_skeleton()
+	if model.racket_in_other_hand:
+		_carry_in_left_hand(skeleton)
+		return
 	_pose_fingers(skeleton, right_grip, 1.0)
 	_hold_with_left_hand(skeleton)
 
@@ -34,6 +39,27 @@ func _pose_fingers(skeleton: Skeleton3D, pose: HandPose, share: float) -> void:
 		var bone: int = skeleton.find_bone(bone_name)
 		var animated: Quaternion = skeleton.get_bone_pose_rotation(bone)
 		skeleton.set_bone_pose_rotation(bone, animated.slerp(pose.rotations[bone_name], share))
+
+
+## The racket in the left hand as the right one holds it, seen in a mirror.
+func _carry_in_left_hand(skeleton: Skeleton3D) -> void:
+	for bone_name in right_grip.rotations:
+		var bone: int = skeleton.find_bone(bone_name)
+		var left: int = MirrorModifier.other_bone(skeleton, bone)
+		skeleton.set_bone_pose_rotation(
+			left, MirrorModifier.mirrored_pose(skeleton, left, right_grip.rotations[bone_name])
+		)
+	var grip: int = skeleton.find_bone(Model.RACKET_GRIP_BONE)
+	var right_hand: int = skeleton.get_bone_parent(grip)
+	var in_rest: Transform3D = (
+		skeleton.get_bone_global_rest(right_hand) * skeleton.get_bone_pose(grip)
+	)
+	var left_hand: int = MirrorModifier.other_bone(skeleton, right_hand)
+	var in_hand: Transform3D = (
+		skeleton.get_bone_global_rest(left_hand).affine_inverse()
+		* MirrorModifier.mirrored_grip(model, in_rest)
+	)
+	skeleton.set_bone_global_pose(grip, skeleton.get_bone_global_pose(left_hand) * in_hand)
 
 
 func _hold_with_left_hand(skeleton: Skeleton3D) -> void:

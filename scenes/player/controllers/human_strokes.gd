@@ -21,6 +21,9 @@ const SPIN_SKILL_SHARE: Vector2 = Vector2(0.6, 1.1)
 @export_custom(PROPERTY_HINT_NONE, "suffix:m/s") var slice_speed := Vector2(22.0, 26.0)
 @export_custom(PROPERTY_HINT_NONE, "suffix:m/s") var drop_shot_speed := Vector2(9.0, 13.0)
 
+## Counts for the stamina a lob takes: how fast it flies follows from its height.
+@export_custom(PROPERTY_HINT_NONE, "suffix:m/s") var lob_speed: float = 16.0
+
 # Attack pace on top: a perfect forehand of the best player reaches 52 m/s (~187 km/h). Touch
 # shots have none.
 @export_group("Attack pace")
@@ -54,13 +57,17 @@ func create_rally_stroke(
 	var stroke := Stroke.new()
 	stroke.step = step
 	var is_drop: bool = action == InputDevice.Action.DROP_SHOT
-	if step.is_volley_contact():
+	if step.is_smash_contact():
+		_set_smash(stroke, player.stats)
+	elif step.is_volley_contact():
 		if is_drop:
 			_set_drop_volley(stroke, player.stats, is_forehand)
 		else:
 			_set_volley(stroke, player.stats, is_forehand)
 	elif is_drop:
 		_set_drop_shot(stroke, player, is_forehand)
+	elif action == InputDevice.Action.LOB:
+		_set_lob(stroke, is_forehand)
 	elif is_forehand:
 		_set_forehand(stroke, player.stats)
 	elif action == InputDevice.Action.SLICE:
@@ -102,6 +109,25 @@ func _set_volley(stroke: Stroke, stats: PlayerRuntimeStats, is_forehand: bool) -
 	stroke.stroke_power = _by_skill(GameConstants.VOLLEY_PUNCH_SPEED, stats.volley01())
 	stroke.attack_power = GameConstants.VOLLEY_PUT_AWAY_PACE
 	stroke.stroke_spin = GameConstants.VOLLEY_SPIN
+
+
+## A smash is hit like a serve; how well the ball is met decides what comes of its pace.
+func _set_smash(stroke: Stroke, stats: PlayerRuntimeStats) -> void:
+	stroke.stroke_type = Stroke.StrokeType.SMASH
+	stroke.stroke_power = _by_skill(GameConstants.SMASH_SPEED, stats.volley01())
+	stroke.attack_power = _by_skill(GameConstants.SMASH_ATTACK, stats.serve_power01())
+	stroke.stroke_spin = GameConstants.SMASH_SPIN
+
+
+## A lob starts as a high defensive one; charging it makes it lower, with topspin (see
+## HumanController).
+func _set_lob(stroke: Stroke, is_forehand: bool) -> void:
+	stroke.stroke_type = (
+		Stroke.StrokeType.FOREHAND_LOB if is_forehand else Stroke.StrokeType.BACKHAND_LOB
+	)
+	stroke.stroke_power = lob_speed
+	stroke.apex_height = GameConstants.LOB_APEX.x
+	stroke.stroke_spin = Vector3(0.0, GameConstants.LOB_SPIN.x, 0.0)
 
 
 func _set_drop_volley(stroke: Stroke, stats: PlayerRuntimeStats, is_forehand: bool) -> void:

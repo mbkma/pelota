@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://nskneqkrfngh" path="res://assets/textures/players/skin/light_2.png" id="6_ghkey"]
 [ext_resource type="PackedScene" uid="uid://ccwbnygmf5ial" path="res://assets/models/players/generic_i/generic_i.glb" id="7_a5r7l"]
 [ext_resource type="Resource" path="res://scenes/player/resources/return_styles/sway.tres" id="return_style"]
+[ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/tiafoe.tres" id="stroke_style"]
 
 [sub_resource type="Resource" id="Resource_wdsb6"]
 script = ExtResource("2_s65va")
@@ -81,6 +82,7 @@ play_style = SubResource("Resource_333q7")
 stats = SubResource("Resource_im8mh")
 body = ExtResource("7_a5r7l")
 appearance = SubResource("Resource_cec7i")
+stroke_style = ExtResource("stroke_style")
 return_style = ExtResource("return_style")
 first_return_depth = 3.0
 second_return_depth = 1.9

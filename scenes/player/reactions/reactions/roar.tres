@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="PlayerReaction" format=3]
+
+[ext_resource type="Script" path="res://scenes/player/reactions/player_reaction.gd" id="1_script"]
+[ext_resource type="Resource" path="res://scenes/player/reactions/expressions/roar.tres" id="2_expression"]
+
+[resource]
+script = ExtResource("1_script")
+mood = 0
+animation = &"roar"
+plays = 1
+fade_in = 0.25
+walking = true
+expression = ExtResource("2_expression")
+expression_time = 2.4
+weight = 1.0

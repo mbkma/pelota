@@ -27,6 +27,15 @@
 [ext_resource type="Texture2D" uid="uid://bij6au1txp4aw" path="res://assets/kenney_input-prompts/Keyboard & Mouse/Vector/mouse_left.svg" id="26_res"]
 [ext_resource type="Texture2D" uid="uid://bcd7s6ed7slbv" path="res://assets/kenney_input-prompts/Keyboard & Mouse/Vector/mouse_right.svg" id="27_res"]
 [ext_resource type="Texture2D" uid="uid://rxnmlsglu3rn" path="res://assets/kenney_input-prompts/Keyboard & Mouse/Vector/mouse_move.svg" id="28_res"]
+[ext_resource type="Resource" uid="uid://d2cuq0d4r71pm" path="res://scenes/training/drills/lessons/groundstrokes.tres" id="30_d"]
+[ext_resource type="Resource" uid="uid://b7awvyq7m57ou" path="res://scenes/training/drills/lessons/aiming.tres" id="31_d"]
+[ext_resource type="Resource" uid="uid://0qxrddswryts" path="res://scenes/training/drills/lessons/first_serves.tres" id="32_d"]
+[ext_resource type="Resource" uid="uid://de81vh4ik5sjm" path="res://scenes/training/drills/lessons/at_the_net.tres" id="33_d"]
+[ext_resource type="Resource" uid="uid://qklgjpo0ccl5" path="res://scenes/training/drills/lessons/lobs.tres" id="34_d"]
+[ext_resource type="Texture2D" uid="uid://o4wav2yh2d7h" path="res://assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_f.svg" id="35_res"]
+[ext_resource type="Texture2D" uid="uid://dylajvti3ymvs" path="res://assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_i.svg" id="36_res"]
+[ext_resource type="Texture2D" uid="uid://47rxhevlimfn" path="res://assets/kenney_input-prompts/Xbox Series/Vector/xbox_button_b.svg" id="37_res"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/tutorial/smash.png" id="38_res"]
 
 [sub_resource type="Resource" id="Control_0"]
 script = ExtResource("2_control")
@@ -52,11 +61,12 @@ controls = Array[ExtResource("2_control")]([SubResource("Control_0"), SubResourc
 [sub_resource type="Resource" id="Page_1"]
 script = ExtResource("1_page")
 title = "Movement & positioning"
-text = "Run with WASD or the left stick. When your opponent hits, a blue ring shows the ideal spot to meet the ball.
+text = "Run with WASD or the left stick. When your opponent hits, a ring shows the ideal spot to meet the ball. It turns green once you stand right.
 
 Get there early: once you press a shot button your player only shuffles slowly towards the ball on its own (with keyboard and mouse you keep running with WASD). Balls met off the racket's sweet spot lose pace and accuracy."
 image = ExtResource("21_res")
 controls = Array[ExtResource("2_control")]([SubResource("Control_0")])
+drill = ExtResource("30_d")
 
 [sub_resource type="Resource" id="Control_5"]
 script = ExtResource("2_control")
@@ -94,6 +104,7 @@ text = "Press a shot button when the ball comes towards you and aim: with the mo
 The circle on your opponent's side shows where the ball can land. The better your timing, the smaller it gets; it turns gold for a perfect shot with extra pace and spin. A rating above your player tells you how you did."
 image = ExtResource("22_res")
 controls = Array[ExtResource("2_control")]([SubResource("Control_5"), SubResource("Control_1"), SubResource("Control_2"), SubResource("Control_3")])
+drill = ExtResource("31_d")
 
 [sub_resource type="Resource" id="Page_3"]
 script = ExtResource("1_page")
@@ -103,6 +114,7 @@ text = "Slide along the baseline with left and right. Press and hold a serve but
 Release the button to toss the ball and press it again right before the racket meets the ball. The closer to contact, the faster and more precise the serve."
 image = ExtResource("23_res")
 controls = Array[ExtResource("2_control")]([SubResource("Control_5"), SubResource("Control_1"), SubResource("Control_2"), SubResource("Control_3")])
+drill = ExtResource("32_d")
 
 [sub_resource type="Resource" id="Page_4"]
 script = ExtResource("1_page")
@@ -112,6 +124,7 @@ text = "Close to the net, a ball you take before it bounces is volleyed automati
 Move forward after a strong shot to finish the point - but watch out for passing shots and lobs."
 image = ExtResource("24_res")
 controls = Array[ExtResource("2_control")]([SubResource("Control_3")])
+drill = ExtResource("33_d")
 
 [sub_resource type="Resource" id="Control_6"]
 script = ExtResource("2_control")
@@ -133,6 +146,30 @@ Long rallies make the crowd go wild. Good luck!"
 image = ExtResource("22_res")
 controls = Array[ExtResource("2_control")]([SubResource("Control_6"), SubResource("Control_7")])
 
+[sub_resource type="Resource" id="Control_8"]
+script = ExtResource("2_control")
+description = "Lob"
+keyboard_icons = Array[Texture2D]([ExtResource("36_res")])
+mouse_icons = Array[Texture2D]([ExtResource("35_res")])
+gamepad_icons = Array[Texture2D]([ExtResource("37_res")])
+
+[sub_resource type="Resource" id="Control_9"]
+script = ExtResource("2_control")
+description = "Smash a high ball"
+keyboard_icons = Array[Texture2D]([ExtResource("8_res")])
+mouse_icons = Array[Texture2D]([ExtResource("26_res")])
+gamepad_icons = Array[Texture2D]([ExtResource("9_res")])
+
+[sub_resource type="Resource" id="Page_6"]
+script = ExtResource("1_page")
+title = "Lobs & smashes"
+text = "The lob flies high over an opponent at the net, or wins you time when you are far out of position. The longer you hold the button, the lower and faster it gets.
+
+When a lob comes to you close to the net, use the topspin button and your player smashes it. Get under the ball early: a smash is very fast, but it goes wrong easily out of position, badly timed or from far back."
+image = ExtResource("38_res")
+controls = Array[ExtResource("2_control")]([SubResource("Control_8"), SubResource("Control_9")])
+drill = ExtResource("34_d")
+
 [resource]
 script = ExtResource("0_tutorial")
-pages = Array[ExtResource("1_page")]([SubResource("Page_0"), SubResource("Page_1"), SubResource("Page_2"), SubResource("Page_3"), SubResource("Page_4"), SubResource("Page_5")])
+pages = Array[ExtResource("1_page")]([SubResource("Page_0"), SubResource("Page_1"), SubResource("Page_2"), SubResource("Page_3"), SubResource("Page_4"), SubResource("Page_6"), SubResource("Page_5")])

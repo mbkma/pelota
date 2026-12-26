@@ -4,6 +4,8 @@
 [ext_resource type="Script" uid="uid://cr3maasnq1mt6" path="res://scenes/court/court.gd" id="5"]
 [ext_resource type="Script" uid="uid://cr1y11hhrkny8" path="res://scenes/court/net_led_bars.gd" id="6_led"]
 
+[ext_resource type="Material" path="res://scenes/court/materials/net.tres" id="7_net"]
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_led"]
 albedo_color = Color(0.03, 0.03, 0.04, 1)
 roughness = 0.4
@@ -20,6 +22,7 @@ size = Vector3(10, 1, 0.04)
 
 [node name="Court" type="Node3D" unique_id=1667997867]
 script = ExtResource("5")
+net_material = ExtResource("7_net")
 
 [node name="back_left_service_box" type="Marker3D" parent="." unique_id=1580952884]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1617117, 0, -6.4051905)

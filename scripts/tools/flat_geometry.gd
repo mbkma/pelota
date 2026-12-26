@@ -151,10 +151,14 @@ func is_empty() -> bool:
 	return _tools.is_empty()
 
 
-func to_mesh() -> ArrayMesh:
+## With a `lightmap_texel_size` (m) it is unwrapped for baked light (see LightmapGI).
+func to_mesh(lightmap_texel_size: float = 0.0) -> ArrayMesh:
 	var mesh := ArrayMesh.new()
 	for material: Material in _tools:
 		_tools[material].commit(mesh)
+	if lightmap_texel_size > 0.0:
+		var error: Error = mesh.lightmap_unwrap(Transform3D.IDENTITY, lightmap_texel_size)
+		assert(error == OK, "Could not unwrap a mesh: %s" % error_string(error))
 	return mesh
 
 

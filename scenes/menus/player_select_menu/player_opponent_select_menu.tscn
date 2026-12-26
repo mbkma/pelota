@@ -187,6 +187,30 @@ theme_override_styles/panel = SubResource("StyleBoxEmpty_canvas")
 unique_name_in_owner = true
 layout_mode = 2
 
+[node name="SettingsRow" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="DifficultyRow" type="HBoxContainer" parent="MarginContainer/VBoxContainer/SettingsRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="DifficultyLabel" type="Label" parent="MarginContainer/VBoxContainer/SettingsRow/DifficultyRow"]
+layout_mode = 2
+text = "Difficulty"
+
+[node name="DifficultyButton" type="OptionButton" parent="MarginContainer/VBoxContainer/SettingsRow/DifficultyRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+
+[node name="NightSessionButton" type="CheckButton" parent="MarginContainer/VBoxContainer/SettingsRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Night Session"
+
 [node name="StartButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1464888804]
 unique_name_in_owner = true
 layout_mode = 2

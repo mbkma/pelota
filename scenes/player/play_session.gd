@@ -24,5 +24,10 @@ func get_next_position(_player: Player) -> Variant:
 	return null
 
 
+## Whether the CPU plays as well as the difficulty in the options says, instead of always the same.
+func uses_difficulty() -> bool:
+	return true
+
+
 ## Where the opponent of `player` stands, the one its shots are played against.
 @abstract func get_opponent_position(player: Player) -> Vector3

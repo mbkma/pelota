@@ -37,18 +37,27 @@ func shoot_at(player: Player) -> Ball:
 		-lateral_limit,
 		lateral_limit
 	)
-	var target := Vector3(lateral, 0.0, depth * player_side)
-	look_at(Vector3(target.x, global_position.y, target.z))
+	return shoot(
+		Vector3(lateral, 0.0, depth * player_side),
+		randf_range(ball_speed.x, ball_speed.y),
+		ball_spin
+	)
 
+
+## Shoots a ball that bounces on `target` and returns it: `speed` (m/s) fast, or as a lob rising to
+## `lob_height` (m).
+func shoot(target: Vector3, speed: float, spin: Vector3, lob_height: float = 0.0) -> Ball:
+	look_at(Vector3(target.x, global_position.y, target.z))
 	var ball: Ball = ball_scene.instantiate()
 	ball.initial_position = _muzzle.global_position
-	ball.spin = ball_spin
-	ball.initial_velocity = ball.calculate_velocity(
-		ball.initial_position,
-		target,
-		player_side * randf_range(ball_speed.x, ball_speed.y),
-		ball_spin,
-		NET_CLEARANCE
-	)
+	ball.spin = spin
+	if lob_height > 0.0:
+		ball.initial_velocity = ball.calculate_lob_velocity(
+			ball.initial_position, target, lob_height, spin
+		)
+	else:
+		ball.initial_velocity = ball.calculate_velocity(
+			ball.initial_position, target, signf(target.z) * speed, spin, NET_CLEARANCE
+		)
 	get_parent().add_child(ball)
 	return ball

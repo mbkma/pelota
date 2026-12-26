@@ -49,6 +49,8 @@ func _init(
 		multimesh.buffer = buffer
 		var instances := MultiMeshInstance3D.new()
 		instances.multimesh = multimesh
+		# Lit by the probes of the baked light (see Stadium)
+		instances.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
 		instances.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(instances)
 		_multimeshes.append(multimesh)

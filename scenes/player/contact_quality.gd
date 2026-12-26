@@ -52,6 +52,12 @@ const LATE_ATTACK_SHARE: float = 0.5
 ## its return skill). A big serve gets a weak return back: short, slower and scattered.
 const FAST_BALL_SPEED: Vector2 = Vector2(13.0, 20.0)
 const FAST_BALL_CONTROL_LOSS: Vector2 = Vector2(0.7, 0.35)
+## Share of the control a deep, fast or early taken ball takes away that a lob gets back
+const LOB_RELIEF: float = 0.6
+## Above 1 the control of a smash falls faster than its positioning
+const SMASH_CONTROL_EXPONENT: float = 1.5
+## Share of its pace a smash from deep in the court keeps
+const DEEP_SMASH_PACE: float = 0.9
 
 
 ## Applies how well `player` meets the ball with the rally stroke `stroke`: `positioning_quality`
@@ -61,6 +67,12 @@ static func apply(
 	stroke: Stroke, player: Player, positioning_quality: float, readiness: float
 ) -> void:
 	var ball: Ball = player.ball
+	if stroke.is_smash():
+		# A smash forgives nothing: out of position it loses its pace and its direction.
+		var smash_control: float = pow(positioning_quality, SMASH_CONTROL_EXPONENT)
+		stroke.stroke_power *= lerpf(1.0, DEEP_SMASH_PACE, deep_smash_share(ball.global_position.z))
+		_apply_control(stroke, ball, smash_control, 1.0 - deep_smash_share(ball.global_position.z))
+		return
 	if stroke.is_volley():
 		var put_away_share: float = volley_put_away_share(ball.global_position.y)
 		_apply_volley_contact(stroke, ball)
@@ -77,6 +89,9 @@ static func apply(
 	control *= 1.0 - pressure * control_loss
 	control *= 1.0 - _fast_ball_control_loss(player)
 	control *= 1.0 - EARLY_CONTROL_RISK * early * lerpf(1.0, 0.5, player.stats.timing01(stamina))
+	if stroke.is_lob():
+		# Lobbing is the way out of a hard ball: there is time and height to lift it.
+		control = lerpf(control, positioning_quality, LOB_RELIEF)
 	var attack_share: float = readiness * (1.0 - pressure)
 	attack_share *= lerpf(1.0, LATE_ATTACK_SHARE, ContactWindow.late_share(stroke.earliness))
 	stroke.stroke_power += ball.velocity.length() * EARLY_PACE_TRANSFER * early * control
@@ -100,6 +115,13 @@ static func depth_pressure(bounce_z: float, is_return: bool) -> float:
 	)
 	var end: float = GameConstants.SERVICE_LINE if is_return else GameConstants.COURT_LENGTH_HALF
 	return clampf(inverse_lerp(start, end, absf(bounce_z)), 0.0, 1.0)
+
+
+## How deep in the court, in [0, 1], a ball smashed `depth` (m) from the net is met.
+static func deep_smash_share(depth: float) -> float:
+	return clampf(
+		inverse_lerp(GameConstants.SMASH_DEEP.x, GameConstants.SMASH_DEEP.y, absf(depth)), 0.0, 1.0
+	)
 
 
 ## Share in [0, 1] of a volley's put-away pace: only a ball above the net cord can be hit down.

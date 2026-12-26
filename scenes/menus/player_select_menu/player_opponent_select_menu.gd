@@ -40,6 +40,9 @@ var _players: Array[PlayerData] = []
 @onready var opponent_preview: PlayerPreview = %OpponentPreview
 @onready var stats_chart: Chart = %StatsChart
 @onready var start_button: Button = %StartButton
+@onready var night_session_button: CheckButton = %NightSessionButton
+@onready var difficulty_row: Control = %DifficultyRow
+@onready var difficulty_button: OptionButton = %DifficultyButton
 @onready var title_label: Label = %TitleLabel
 @onready var devices_hint_label: Label = %DevicesHintLabel
 @onready var opponent_select_column: Control = %OpponentSelectColumn
@@ -48,8 +51,12 @@ var _players: Array[PlayerData] = []
 func _ready() -> void:
 	if _picks_one_player():
 		_apply_one_player_layout()
+	# A tournament plays its rounds by day and by night in turn.
+	night_session_button.visible = mode == Mode.MATCH
+	night_session_button.button_pressed = GlobalGameData.night_session
 	_players = GlobalGameData.get_players()
 	_populate_option_buttons()
+	_populate_difficulties()
 	device_lanes.changed.connect(_refresh_control_labels)
 	device_lanes.character_step_requested.connect(_cycle_character)
 	player_option_button.item_selected.connect(_on_player_selected)
@@ -81,6 +88,18 @@ func _populate_option_buttons() -> void:
 	opponent_option_button.select(1)
 
 
+## How good the CPU is, for a match against it. The setting is the one in the options.
+func _populate_difficulties() -> void:
+	difficulty_button.clear()
+	for difficulty in GameplaySettings.DIFFICULTY_NAMES:
+		difficulty_button.add_item(GameplaySettings.DIFFICULTY_NAMES[difficulty], difficulty)
+	difficulty_button.select(difficulty_button.get_item_index(GameplaySettings.get_difficulty()))
+	difficulty_button.item_selected.connect(
+		func(index: int) -> void:
+			GameplaySettings.set_difficulty(difficulty_button.get_item_id(index))
+	)
+
+
 func _picks_one_player() -> bool:
 	return mode != Mode.MATCH
 
@@ -107,7 +126,18 @@ func _apply_one_player_layout() -> void:
 func _refresh_control_labels() -> void:
 	_refresh_control_label(player1_control_label, DeviceLanes.Lane.PLAYER1)
 	_refresh_control_label(player2_control_label, DeviceLanes.Lane.PLAYER2)
+	difficulty_row.visible = _plays_against_cpu()
 	_update_start_focus()
+
+
+## Whether a human player plays against the CPU: only then the difficulty counts.
+func _plays_against_cpu() -> bool:
+	if mode != Mode.MATCH:
+		return mode == Mode.TOURNAMENT
+	return (
+		(device_lanes.get_lane_device_id(DeviceLanes.Lane.PLAYER1) == InputDevice.NO_DEVICE_ID)
+		!= (device_lanes.get_lane_device_id(DeviceLanes.Lane.PLAYER2) == InputDevice.NO_DEVICE_ID)
+	)
 
 
 func _refresh_control_label(label: Label, lane: DeviceLanes.Lane) -> void:
@@ -290,8 +320,9 @@ func _on_start_button_pressed() -> void:
 	match mode:
 		Mode.MATCH:
 			GlobalGameData.set_match_players(player, _players[opponent_option_button.selected])
+			GlobalGameData.night_session = night_session_button.button_pressed
 		Mode.TRAINING:
-			GlobalGameData.set_training_player(player)
+			GlobalGameData.set_training(player)
 		Mode.TOURNAMENT:
 			GlobalGameData.start_tournament(player)
 	GlobalGameData.set_match_input_devices(

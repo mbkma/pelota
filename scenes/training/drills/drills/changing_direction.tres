@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="Drill" format=3 uid="uid://bvctuv8r2xs7i"]
+
+[ext_resource type="Script" path="res://scenes/training/drills/drill.gd" id="1_drill"]
+
+[resource]
+script = ExtResource("1_drill")
+id = &"changing_direction"
+title = "Changing Direction"
+goal = "The balls come cross court. Play them back cross court and down the line in turn."
+tip = "Back cross court the net is lower and the court is longer. Down the line you change the direction of the ball, which takes better timing: do not aim too close to the lines."
+balls = 12
+start = Vector2(1.0, 12.5)
+machine = Vector2(-3.4, 13.5)
+bounces = PackedVector2Array(2.6, 8.6)
+scatter = 0.5
+speed = Vector2(24, 28)
+zones = Array[Rect2]([Rect2(-4.1, 6.0, 2.4, 5.8), Rect2(1.7, 6.0, 2.4, 5.8)])
+zones_in_turn = true
+medals = Vector3i(13, 22, 35)

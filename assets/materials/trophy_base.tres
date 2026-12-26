@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://byxy1nvsv4ata"]
+
+[resource]
+resource_name = "trophy_base"
+cull_mode = 2
+albedo_color = Color(0.15170372, 0.1428257, 0.16007765, 1)
+roughness = 0.22

@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://c62f2lf7du1ci" path="res://assets/textures/players/skin/light.png" id="6_esd00"]
 [ext_resource type="PackedScene" uid="uid://dlowdt7krlup2" path="res://assets/models/players/norrie/norrie.glb" id="7_tvr1t"]
 [ext_resource type="Resource" path="res://scenes/player/resources/return_styles/sway.tres" id="return_style"]
+[ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/jodar.tres" id="stroke_style"]
 
 [sub_resource type="Resource" id="Resource_ykrrm"]
 script = ExtResource("2_p7h5r")
@@ -81,6 +82,7 @@ play_style = SubResource("Resource_80qbk")
 stats = SubResource("Resource_cf627")
 body = ExtResource("7_tvr1t")
 appearance = SubResource("Resource_kjo4n")
+stroke_style = ExtResource("stroke_style")
 return_style = ExtResource("return_style")
 first_return_depth = 1.9
 second_return_depth = 1.0

@@ -9,6 +9,7 @@ enum Action {
 	STRIKE,
 	SLICE,
 	DROP_SHOT,
+	LOB,
 }
 
 ## How the device aims a shot or serve (see HumanController).

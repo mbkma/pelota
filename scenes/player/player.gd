@@ -12,6 +12,8 @@ signal stroke_finished
 signal ball_spawned(ball: Ball)
 ## Emitted when another controller took over the player (another device or the AI)
 signal controller_changed
+## Emitted with the rating of the ball just hit and its quality in [0, 1] (see ShotFeedback)
+signal shot_rated(rating: String, quality: float)
 
 const DISTANCE_THRESHOLD: float = 0.01
 ## The ball is only hit if it passes the racket's strings: within this distance (m) of the sweet
@@ -33,6 +35,9 @@ const RELAXED_FLIGHT_TIME: float = 1.35
 ## the Australian Open 2019 final the players are back within ~1.3 m of the middle of the court
 ## by the time the opponent hits.
 const RECOVERY_DELAY: float = 0.4
+## The swing is only timed once the player is less than this far (m) in front of where it meets
+## the ball: before that a lob would still pass over it.
+const RUN_BACK_DISTANCE: float = 1.5
 ## Height (m) by which strokes (by default, see Stroke.net_clearance) and serves pass the net cord
 const STROKE_NET_CLEARANCE: float = 0.15
 const SERVE_NET_CLEARANCE: float = 0.03
@@ -42,12 +47,19 @@ const SERVE_LINE_GAP: float = 0.02
 const STROLL_ACCELERATION: float = 2.2
 ## A strolling player looks at the ground this far (m) ahead.
 const STROLL_GAZE: float = 3.5
+const EYE_HEIGHT: float = 1.65
 ## A server put to serve at most this far (m) from where it stands steps there
 const SERVE_STEP_DISTANCE: float = 0.5
 ## Phases in which another controller takes over only once the point is over
 const CONTROLLER_CHANGE_DEFERRED_PHASES: Array[MatchLifecycleBus.Phase] = [
 	MatchLifecycleBus.Phase.SERVING, MatchLifecycleBus.Phase.RALLY
 ]
+## Stamina (share) below which the player starts to breathe heavily, and at which most
+const EXHAUSTED: Vector2 = Vector2(0.6, 0.2)
+## Seconds before contact in which the body stretches out for a ball the swing would miss, and
+## those it takes to come back after it
+const REACH_OUT_TIME: float = 0.32
+const REACH_BACK_TIME: float = 0.35
 
 ## Static player identity/config data (name, handedness, sounds, stats).
 @export var player_data: PlayerData
@@ -82,6 +94,8 @@ var queued_stroke: Stroke = null
 ## Where it waits for the opponent's serve
 var return_position := ReturnPosition.new(self)
 var controller: Controller
+## Whom the player looks at between the points (e.g. the opponent at the handshake), null for nobody
+var looks_at: Player = null
 ## Match or training this player plays in; set by the session.
 var session: PlaySession
 ## Positioning quality in [0, 1] of the last ball hit (1 for serves)
@@ -99,6 +113,9 @@ var _swing_timer: SwingTimer
 ## Seconds until the racket is expected to meet the ball; INF while no contact is predicted.
 var _seconds_to_contact: float = INF
 var _reach: Vector3 = Vector3.ZERO
+## The same as the body shows it, also before the swing starts and after the hit (see
+## _stretch_for_ball)
+var _shown_reach: Vector3 = Vector3.ZERO
 ## Seconds the player has been set (moving slower than SET_SPEED).
 var _set_time: float = 0.0
 ## Seconds the active ball has been flying toward this player.
@@ -111,6 +128,8 @@ var _leg_turn := LegTurn.new()
 var _is_replay_mode: bool = false
 ## Whether the player plays out a stroke after the point ended (see end_point)
 var _playing_out: bool = false
+## Whether the player sits on its bench (see sit_on)
+var _is_seated: bool = false
 ## Device the controller plays with; InputDevice.NO_DEVICE_ID for the AI
 var _controller_device_id: int = InputDevice.NO_DEVICE_ID
 ## Whether the player warms up for a match (see WarmUp)
@@ -122,6 +141,7 @@ var _controller_change_pending: bool = false
 @onready var first_person_camera: Camera3D = $FirstPersonCamera
 @onready var label_3d: Label3D = $Label3D
 @onready var shot_rating_label: ShotRatingLabel = $ShotRatingLabel
+@onready var reactions: PlayerReactions = $PlayerReactions
 @onready var _stroke_sounds: StrokeSounds = $StrokeSounds
 @onready var _gestures: PlayerGestures = $PlayerGestures
 @onready var _controller_markers: ControllerMarkers = $ControllerMarkers
@@ -225,6 +245,7 @@ func _physics_process(delta: float) -> void:
 	apply_movement(controller.get_move_direction(), delta)
 	_update_readiness(delta)
 	_update_stroke_timing()
+	_stretch_for_ball()
 
 
 ## Request the input handler to initiate a serve
@@ -266,11 +287,28 @@ func is_playing_out() -> bool:
 
 ## Puts the player at a court position facing the net, without any leftover movement.
 func place_at(target_position: Vector3) -> void:
+	reactions.stop()
+	if _is_seated:
+		_is_seated = false
+		set_physics_process(true)
+		model.animator.cut_gesture()
 	_halt()
 	_leg_turn.running_backward = false
 	model.face_net()
 	global_position = target_position
 	rotation.y = PI if target_position.z < 0.0 else 0.0
+
+
+## Sits the player down on `seat` (its -z looks where the player does) with the gesture `animation`,
+## until it is placed elsewhere.
+func sit_on(seat: Transform3D, animation: StringName) -> void:
+	place_at(seat.origin)
+	global_basis = seat.basis.orthonormalized()
+	model.animator.play_gesture(animation, 1000, 0.0)
+	model.animator.set_locomotion(Vector2.ZERO, 1.0)
+	# It stays there, whatever its controller wants or stands in the way.
+	_is_seated = true
+	set_physics_process(false)
 
 
 ## Puts the player in the stance of its serve, the front foot right behind the baseline, whose back
@@ -328,6 +366,7 @@ func apply_movement(direction: Vector3, delta: float) -> void:
 	model.turn_body_toward(leg_yaw, delta)
 	model.animator.set_locomotion(_locomotion_velocity(velocity, model.body_yaw), delta)
 	model.shed_sweat(Vector2(velocity.x, velocity.z).length(), get_stamina_ratio(), delta)
+	model.exhaustion = clampf(inverse_lerp(EXHAUSTED.x, EXHAUSTED.y, get_stamina_ratio()), 0.0, 1.0)
 	if not _state_machine.is_stroke_in_progress():
 		if direction.length() > 0:
 			_set_state(PlayerStateMachine.State.MOVING)
@@ -350,6 +389,8 @@ func _movement_purpose() -> LegTurn.Purpose:
 
 ## What the player looks at: the ball in play, the server, or strolling the ground ahead.
 func _watched_point() -> Variant:
+	if looks_at:
+		return looks_at.global_position + Vector3.UP * EYE_HEIGHT
 	if controller.is_strolling():
 		if velocity.length() < 0.5:
 			return null
@@ -463,6 +504,9 @@ func _update_stroke_timing() -> void:
 
 	var swing: StrokeBlend = model.get_stroke_blend(queued_stroke)
 	var contact_point: Vector3 = model.get_contact_point(swing)
+	if _is_running_back(contact_point):
+		_seconds_to_contact = INF
+		return
 	if ball.is_moving_away_from(contact_point):
 		# Ball already passed the contact point: the stroke is too late.
 		cancel_stroke()
@@ -480,6 +524,14 @@ func _update_stroke_timing() -> void:
 		_on_swing_released()
 
 
+## Whether the player still runs back to where it meets a ball that flies over it (a lob).
+func _is_running_back(contact_point: Vector3) -> bool:
+	if not queued_stroke.step or _swing_timer.is_swinging():
+		return false
+	var way: float = (queued_stroke.step.point.z - contact_point.z) * signf(contact_point.z)
+	return way > RUN_BACK_DISTANCE
+
+
 func _on_swing_released() -> void:
 	_reach = Vector3.ZERO
 	var speed: float = Vector2(velocity.x, velocity.z).length()
@@ -492,9 +544,35 @@ func _on_swing_released() -> void:
 func _reach_for_ball() -> void:
 	if not is_instance_valid(ball) or not queued_stroke or _seconds_to_contact <= 0.0:
 		return
-	var contact: Vector3 = model.get_contact_point(_swing_timer.swing)
-	contact += _body_travel(_seconds_to_contact)
-	_reach = (ball.position_in(_seconds_to_contact) - contact).limit_length(MAX_REACH)
+	_reach = _missed_by(_swing_timer.swing)
+
+
+## From where the racket of `swing` will be at contact to where the ball is then, at most MAX_REACH.
+func _missed_by(swing: StrokeBlend) -> Vector3:
+	var contact: Vector3 = model.get_contact_point(swing) + _body_travel(_seconds_to_contact)
+	return (ball.position_in(_seconds_to_contact) - contact).limit_length(MAX_REACH)
+
+
+## Shows the reach for the ball: the body stretches out for it before contact and comes back after
+## it.
+func _stretch_for_ball() -> void:
+	var share: float = 0.0
+	if queued_stroke and queued_stroke.stroke_type != Stroke.StrokeType.SERVE:
+		if is_instance_valid(ball) and _seconds_to_contact < REACH_OUT_TIME:
+			if _seconds_to_contact > 0.0:
+				var swing: StrokeBlend = _swing_timer.swing
+				var missed: Vector3 = _missed_by(
+					swing if swing else model.get_stroke_blend(queued_stroke)
+				)
+				# Along its way the ball comes to the racket by itself.
+				_shown_reach = missed.slide(ball.velocity.normalized())
+			share = 1.0 - smoothstep(0.0, REACH_OUT_TIME, _seconds_to_contact)
+	elif not queued_stroke:
+		share = 1.0 - smoothstep(0.0, REACH_BACK_TIME, model.animator.get_seconds_from_contact())
+		if share >= 1.0:
+			# The stroke was called off before contact.
+			share = 0.0
+	model.reach_for(_shown_reach, share)
 
 
 ## Seconds until the ball crosses the depth (z) of the contact point before its second bounce,
@@ -598,13 +676,20 @@ func _hit_ball(stroke: Stroke) -> void:
 	var is_serve: bool = stroke.stroke_type == Stroke.StrokeType.SERVE
 	# Spin is defined in [-1, 1]; skill and timing bonuses cannot push it further.
 	var spin: Vector3 = stroke.stroke_spin.clamp(-Vector3.ONE, Vector3.ONE)
-	var stroke_velocity: Vector3 = ball.calculate_velocity(
-		ball.position,
-		MissMargin.tightened(stroke.stroke_target, position, is_serve),
-		-sign(position.z) * stroke.stroke_power,
-		spin,
-		SERVE_NET_CLEARANCE if is_serve else stroke.net_clearance
-	)
+	var target: Vector3 = MissMargin.tightened(stroke.stroke_target, position, is_serve)
+	var stroke_velocity: Vector3
+	if stroke.is_lob():
+		stroke_velocity = ball.calculate_lob_velocity(
+			ball.position, target, stroke.apex_height, spin
+		)
+	else:
+		stroke_velocity = ball.calculate_velocity(
+			ball.position,
+			target,
+			-sign(position.z) * stroke.stroke_power,
+			spin,
+			SERVE_NET_CLEARANCE if is_serve else stroke.net_clearance
+		)
 	if stroke.net_miss > 0.0:
 		stroke_velocity = ball.lowered_into_net(stroke_velocity, spin, stroke.net_miss)
 
@@ -678,6 +763,7 @@ func apply_replay_frame(
 
 func set_replay_mode(enabled: bool) -> void:
 	_is_replay_mode = enabled
+	model.reach_for(Vector3.ZERO, 0.0)
 
 
 func set_replay_animation_paused(paused: bool) -> void:

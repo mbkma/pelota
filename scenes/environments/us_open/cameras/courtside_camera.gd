@@ -11,6 +11,10 @@ const TILT_DEGREES: float = -10.0
 const PAN_SHARE: float = 0.55
 ## How quickly (1/s) the camera turns after the player
 const PAN_RATE: float = 3.0
+## The court (length in m) stays sharp up to the far baseline, the stands behind it do not.
+const COURT_LENGTH: float = 23.77
+## Distance (m) behind the far baseline a player still stands sharp at
+const FAR_MARGIN: float = 6.0
 
 ## Player on this camera's end
 var _player: Player
@@ -28,6 +32,8 @@ func _process(delta: float) -> void:
 func follow(player: Player) -> void:
 	_player = player
 	rotation = Vector3(deg_to_rad(TILT_DEGREES), _pan(), 0.0)
+	var far_end: float = absf(global_position.z) + COURT_LENGTH * 0.5 + FAR_MARGIN
+	CameraFocus.focus(self, far_end * 0.5, far_end * 0.5)
 	set_process(true)
 
 

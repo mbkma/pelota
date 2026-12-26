@@ -13,6 +13,9 @@ extends RefCounted
 const EARLY_HEIGHT: float = 0.8
 const STANDARD_HEIGHT: float = 1.1
 const LATE_HEIGHT: float = 0.5
+## A ball bouncing higher than this (m) that does not drop to STANDARD_HEIGHT within the window is
+## met at its end instead of at the apex.
+const HIGH_APEX: float = 1.6
 ## Earliness of the standard contact
 const STANDARD: float = 0.5
 
@@ -23,23 +26,25 @@ var late_depth: float
 var _side: float
 
 
-## Window of `trajectory` on the court side `side` (sign of z), ending before the first step
-## for which `within_retreat` (TrajectoryStep -> bool) is false; null if the ball does not bounce
-## on that side.
+## Window of `trajectory` on the court side `side` (sign of z), ending with the last step for which
+## `within_retreat` (TrajectoryStep -> bool) is true: a player running back for a lob gets to the
+## ball only some time after it bounced. Null if the ball does not bounce on that side.
 static func create(
 	trajectory: Array[TrajectoryStep], side: float, within_retreat: Callable
 ) -> ContactWindow:
 	var bounced: Array[TrajectoryStep] = []
+	var within: int = 1
 	for step in trajectory:
 		if step.bounces > 1:
 			break
 		if step.bounces != 1 or signf(step.point.z) != side:
 			continue
-		if not bounced.is_empty() and not within_retreat.call(step):
-			break
 		bounced.append(step)
+		if within_retreat.call(step):
+			within = bounced.size()
 	if bounced.is_empty():
 		return null
+	bounced.resize(within)
 
 	var apex: int = 0
 	for i in bounced.size():
@@ -55,7 +60,10 @@ static func create(
 		if bounced[i].point.y <= STANDARD_HEIGHT:
 			standard = i
 			break
-	var late: int = bounced.size() - 1
+	var last: int = bounced.size() - 1
+	if standard == apex and bounced[apex].point.y > HIGH_APEX:
+		standard = last
+	var late: int = last
 	for i in range(standard, bounced.size()):
 		if bounced[i].point.y <= LATE_HEIGHT:
 			late = i

@@ -1,0 +1,114 @@
+## A training drill: which balls the player gets, what to do with them and the points it takes for
+## each medal. Edit the drills in the inspector (scenes/training/drills); DrillRunner plays them.
+## Places on the court are given as seen by the player: x to the right of the middle, y the distance
+## from the net.
+class_name Drill
+extends Resource
+
+enum Kind {
+	## The ball machine feeds balls
+	MACHINE,
+	## The player serves, from both sides in turn
+	SERVE,
+	## A partner serves, from both sides in turn
+	RETURN,
+	## The ball machine feeds balls and a partner at the net cuts off what it reaches
+	PASSING,
+}
+
+## The stroke that counts
+enum Shot {
+	ANY,
+	VOLLEY,
+	SMASH,
+	LOB,
+}
+
+enum Medal { NONE, BRONZE, SILVER, GOLD }
+
+## Name the best result is saved under; keep it when the drill is renamed
+@export var id: StringName
+@export var title: String
+## What to do
+@export_multiline var goal: String
+## How to do it best
+@export_multiline var tip: String
+@export var kind: Kind = Kind.MACHINE
+@export var shot: Shot = Shot.ANY
+@export_range(1, 30) var balls: int = 10
+
+@export_group("Feed")
+## Where the player starts
+@export var start: Vector2 = Vector2(0.0, 12.5)
+## Where the machine stands on the other side
+@export var machine: Vector2 = Vector2(0.0, 13.5)
+## Where the machine's balls bounce, in turn
+@export var bounces: PackedVector2Array = PackedVector2Array([Vector2(0.0, 8.0)])
+## How far (m) around that they scatter
+@export_range(0.0, 3.0, 0.05, "suffix:m") var scatter: float = 0.4
+## Speed the balls leave the machine with, at least and at most
+@export_custom(PROPERTY_HINT_NONE, "suffix:m/s") var speed := Vector2(18.0, 22.0)
+## Spin of the balls (x: sidespin, y: topspin (+) / backspin (-)), each in [-1, 1]
+@export var spin: Vector3 = Vector3(0.0, 0.5, 0.0)
+## Height the balls rise to; 0 for flat balls
+@export_range(0.0, 12.0, 0.1, "suffix:m") var lob_height: float = 0.0
+
+@export_group("Zones")
+## The mats to hit on the other side, from the corner that is nearest to the net and farthest left.
+## Those of a serve or return drill are for the balls from the right side; from the left side they
+## lie mirrored.
+@export var zones: Array[Rect2] = []
+## Whether one zone counts after the other instead of all of them
+@export var zones_in_turn: bool = false
+
+@export_group("Points")
+@export var in_points: int = 1
+@export var zone_points: int = 3
+## Points on top for a perfectly timed ball that counts
+@export var perfect_points: int = 1
+## Points for bronze, silver and gold
+@export var medals: Vector3i = Vector3i(10, 18, 26)
+
+
+## The medal for `points`
+func medal_for(points: int) -> Medal:
+	if points >= medals.z:
+		return Medal.GOLD
+	if points >= medals.y:
+		return Medal.SILVER
+	if points >= medals.x:
+		return Medal.BRONZE
+	return Medal.NONE
+
+
+## Points `medal` takes
+func points_for(medal: Medal) -> int:
+	return 0 if medal == Medal.NONE else medals[medal - 1]
+
+
+## `points` as text
+static func points_text(points: int) -> String:
+	return "1 point" if points == 1 else "%d points" % points
+
+
+func max_points() -> int:
+	return balls * ((zone_points if zones else in_points) + perfect_points)
+
+
+## Whether ball `index` is played from the right side
+func is_from_right(index: int) -> bool:
+	return index % 2 == 0
+
+
+## The zones that count for ball `index`, mirrored for a serve or return from the left side
+func active_zones(index: int) -> Array[Rect2]:
+	var active: Array[Rect2] = zones.duplicate()
+	var has_sides: bool = kind == Kind.SERVE or kind == Kind.RETURN
+	if zones_in_turn and not zones.is_empty():
+		# Every zone is played from both sides before the next one.
+		var turn: int = floori(index / 2.0) if has_sides else index
+		active = [zones[turn % zones.size()]]
+	if has_sides and not is_from_right(index):
+		for i in active.size():
+			active[i].position.x = -active[i].end.x
+	return active

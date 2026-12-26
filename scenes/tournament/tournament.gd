@@ -72,6 +72,11 @@ func round_count() -> int:
 	return ROUND_NAMES.size()
 
 
+## Whether the player's match is played at night: every other round, and the final in the afternoon.
+func is_night_session() -> bool:
+	return current_round % 2 == 1
+
+
 func round_name(round_index: int) -> String:
 	return ROUND_NAMES[round_index]
 

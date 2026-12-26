@@ -1,8 +1,8 @@
-## Sounds of a player's strokes: a slice sound, a grunt or a flat hit at contact. A groundstroke hit
-## on the run has its own sound (a shoe squeak and then the hit), started early enough for its hit
-## to land on the contact.
+## Sounds of a player's strokes, heard from where it plays them: a slice sound, a grunt or a flat
+## hit at contact. A groundstroke hit on the run has its own sound (a shoe squeak and then the hit),
+## started early enough for its hit to land on the contact.
 class_name StrokeSounds
-extends AudioStreamPlayer
+extends AudioStreamPlayer3D
 
 ## Seconds into a sound of `running` its racket hit is
 const RUNNING_HIT_TIME: float = 0.5

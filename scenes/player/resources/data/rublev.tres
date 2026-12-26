@@ -8,6 +8,7 @@
 [ext_resource type="Resource" uid="uid://b5q65y0421jdl" path="res://scenes/player/resources/play_styles/rublev.tres" id="3_t55ec"]
 [ext_resource type="PackedScene" uid="uid://cmqafhyy1gi46" path="res://assets/models/players/rublev/rublev.glb" id="20_body"]
 [ext_resource type="Resource" path="res://scenes/player/resources/return_styles/hop.tres" id="return_style"]
+[ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/fils.tres" id="stroke_style"]
 
 [sub_resource type="Resource" id="Resource_rublev_stats"]
 script = ExtResource("2")
@@ -44,6 +45,7 @@ play_style = ExtResource("3_t55ec")
 stats = SubResource("Resource_rublev_stats")
 body = ExtResource("20_body")
 appearance = ExtResource("1_lksp7")
+stroke_style = ExtResource("stroke_style")
 return_style = ExtResource("return_style")
 first_return_depth = 1.8
 second_return_depth = 0.8

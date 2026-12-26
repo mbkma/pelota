@@ -1,0 +1,19 @@
+[gd_resource type="AudioStreamRandomizer" format=3]
+
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/ball/net_01.wav" id="1_k6t54"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/ball/net_02.wav" id="2_n54fj"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/ball/net_03.wav" id="3_8ym0w"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/ball/net_04.wav" id="4_racur"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/ball/net_05.wav" id="5_fwv6a"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/ball/net_06.wav" id="6_k8pfo"]
+
+[resource]
+random_pitch = 1.05
+random_volume_offset_db = 2.0
+streams_count = 6
+stream_0/stream = ExtResource("1_k6t54")
+stream_1/stream = ExtResource("2_n54fj")
+stream_2/stream = ExtResource("3_8ym0w")
+stream_3/stream = ExtResource("4_racur")
+stream_4/stream = ExtResource("5_fwv6a")
+stream_5/stream = ExtResource("6_k8pfo")

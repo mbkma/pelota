@@ -43,7 +43,20 @@ const REACH: float = 0.8
 ## cannot be attacked (e.g. a drop shot); fully from ATTACK_HEIGHT.y on, about the net cord.
 const ATTACK_HEIGHT: Vector2 = Vector2(0.5, 0.9)
 
+## Longest time (s) an opponent on its way to the net is expected to keep running
+const RUN_IN_TIME: float = 1.2
+## Depth (m from the net) from which on the opponent is at the net, and up to which not at all
+const AT_NET_DEPTH: Vector2 = Vector2(4.5, 7.5)
+
 var player: Player
+## How good the CPU is
+var difficulty: AiDifficulty
+## What it knows about the opponent
+var memory: OpponentMemory
+## How much it risks, in [-1, 1] (see PlayerMentalState.boldness)
+var boldness: float = 0.0
+## Side (sign of x) of the opponent's court the last shot was meant to open for this one; 0: none
+var planned_side: float = 0.0
 var play_style: AiPlayStyle
 ## Step the ball is met at; null for a serve.
 var closest_step: TrajectoryStep
@@ -63,6 +76,9 @@ var opponent_position: Vector3
 ## (sign of x) of the open court away from it; 0 while it is in position.
 var opponent_out_of_position: float = 0.0
 var open_side: float = 0.0
+## How close to the net the opponent is when the ball is met, in [0, 1] (see AT_NET_DEPTH): one
+## running in counts for where it gets to.
+var opponent_at_net: float = 0.0
 
 var ball_side: BallSide = BallSide.FOREHAND
 ## How much of a chance the incoming ball gives, in [0, 1]: a short ball can be attacked or
@@ -78,11 +94,18 @@ var intent: ShotIntent = ShotIntent.NEUTRAL
 var target_lane: TargetLane = TargetLane.CROSS
 ## Whether the shot is a short angle cross court that pulls the opponent out wide
 var is_angle: bool = false
+## Whether the shot is a lob
+var is_lob: bool = false
+## Where a serve goes
+var serve_spot: OpponentMemory.ServeSpot = OpponentMemory.ServeSpot.T
 
 
 ## Context for meeting the ball at `step`, or for a serve when `step` is null.
-func _init(target_player: Player, step: TrajectoryStep) -> void:
+func _init(target_player: Player, step: TrajectoryStep, opponent_memory: OpponentMemory) -> void:
 	player = target_player
+	memory = opponent_memory
+	difficulty = GameplaySettings.get_ai_difficulty(target_player)
+	boldness = target_player.mental_state.boldness * difficulty.adaptation
 	play_style = target_player.player_data.play_style
 	closest_step = step
 	is_serve = step == null
@@ -134,6 +157,12 @@ func observe_opponent() -> void:
 		inverse_lerp(OUT_OF_POSITION_START, OUT_OF_POSITION_FULL, absf(off_cover)), 0.0, 1.0
 	)
 	open_side = -signf(off_cover) if opponent_out_of_position > 0.0 else 0.0
+	var time_left: float = player.get_seconds_to_contact()
+	if closest_step and not is_finite(time_left):
+		time_left = closest_step.time
+	var run_in: float = -player.opponent.velocity.z * signf(opponent_position.z)
+	var depth: float = absf(opponent_position.z) - maxf(run_in, 0.0) * minf(time_left, RUN_IN_TIME)
+	opponent_at_net = clampf(inverse_lerp(AT_NET_DEPTH.y, AT_NET_DEPTH.x, depth), 0.0, 1.0)
 
 
 ## Where the incoming ball bounces on this side
@@ -159,3 +188,23 @@ func lane_side(lane: TargetLane) -> float:
 ## Whether the stroke is a volley: the ball is taken before it bounces.
 func is_volley() -> bool:
 	return closest_step != null and closest_step.is_volley_contact()
+
+
+func is_smash() -> bool:
+	return closest_step != null and closest_step.is_smash_contact()
+
+
+## Side of the opponent a ball to `side` (sign of x) of its court comes to
+func opponent_side(side: float) -> BallSide:
+	var forehand: float = player.opponent.model.forehand_direction().x
+	return BallSide.FOREHAND if side * forehand > 0.0 else BallSide.BACKHAND
+
+
+## Name of the shot into `lane` in the CPU's memory (see OpponentMemory.pattern_factor)
+func lane_pattern(lane: TargetLane) -> StringName:
+	return StringName("%s %s" % [BallSide.keys()[ball_side], TargetLane.keys()[lane]])
+
+
+## Name of a serve to `spot` from the side the player serves from
+func serve_pattern(spot: OpponentMemory.ServeSpot) -> StringName:
+	return StringName("SERVE %d %d" % [signi(int(signf(player_position.x))), spot])

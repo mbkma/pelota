@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://nskneqkrfngh" path="res://assets/textures/players/skin/light_2.png" id="6_8v7lm"]
 [ext_resource type="PackedScene" uid="uid://bsgknp5b7w8gh" path="res://assets/models/players/generic_k/generic_k.glb" id="7_g3esq"]
 [ext_resource type="Resource" path="res://scenes/player/resources/return_styles/sway.tres" id="return_style"]
+[ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/sinner.tres" id="stroke_style"]
 
 [sub_resource type="Resource" id="Resource_jtvso"]
 script = ExtResource("2_dj0bn")
@@ -82,6 +83,7 @@ play_style = SubResource("Resource_p1tvc")
 stats = SubResource("Resource_blq4d")
 body = ExtResource("7_g3esq")
 appearance = SubResource("Resource_rktjb")
+stroke_style = ExtResource("stroke_style")
 return_style = ExtResource("return_style")
 first_return_depth = 1.9
 second_return_depth = 0.9

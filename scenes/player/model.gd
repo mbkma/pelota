@@ -82,15 +82,20 @@ const BOUNCE_STEADY_SHARE: float = 0.55
 @export var racket: Racket
 ## Sweat drops flying off the head: moved onto the body's HeadAttachment
 @export var sweat_drops: GPUParticles3D
+@export var cloth_motion: ClothMotion
 ## The stroke animations a player swings, unless it has its own (see load_stroke_style)
 @export var stroke_clips: Array[StrokeClip] = []
 ## Ball held in the tossing hand before the serve: moved onto the body's TossAttachment
 @export var held_ball: Node3D
+## Sound of that ball meeting the ground, bounced before the serve
+@export var held_ball_bounce: AudioStreamPlayer3D
 ## Skeleton modifiers moving the body on top of the animation (see TorsoModifier and
 ## FootworkModifier): moved onto the body's skeleton
 @export var modifiers: Array[SkeletonModifier3D] = []
 ## The one of them that makes a left-handed player of the animations
 @export var mirror_modifier: MirrorModifier
+## The last of them, which knows the final pose (see current_pose)
+@export var pose_recorder: PoseRecorder
 ## How far (m) the serve toss falls from its highest point before the racket meets it
 @export_range(0.0, 1.0, 0.01, "suffix:m") var toss_drop: float = 0.6
 
@@ -106,14 +111,37 @@ var stance: StrokeClip.Stance = StrokeClip.Stance.CLOSED
 var appearance: PlayerAppearance
 ## How much the player sweats, in [0, 1]
 var sweat: float = 0.0
+## How exhausted the player is, in [0, 1]: it breathes through the mouth (see FaceModifier)
+var exhaustion: float = 0.0
+## How far (m, in the world) the hips lunge toward a ball out of the swing's reach (see
+## FootworkModifier)
+var lunge_shift: Vector3 = Vector3.ZERO
+
+## Look on the player's face, null for none (see PlayerReactions)
+var expression: FaceExpression = null
+## Whether the player carries the racket in the other hand, e.g. to shake hands with the racket hand
+## (see RacketGripModifier)
+var racket_in_other_hand: bool = false
 
 ## Velocity (m/s) the player moves with
 var velocity: Vector3 = Vector3.ZERO
 ## Point the player looks at (usually the ball), null when it looks ahead
 var watched_point: Variant = null
 
+## The body as it is seen now
+var current_pose: Pose:
+	get = _get_current_pose
+## Whether the body stops moving by itself and shows the poses of play_pose instead. Only the
+## skeleton and the cloth go on, whatever the player does.
+var is_in_playback: bool = false:
+	set = _set_in_playback
+
 ## Yaw (rad) of the body relative to the player's facing, in [-PI, PI]
 var body_yaw: float = 0.0
+## How far (m, in the world) the ball passes off the swing's contact point, and the share of it the
+## racket reaches out by now (see reach_for)
+var _reach: Vector3 = Vector3.ZERO
+var _reach_share: float = 0.0
 ## Whether the stance is chosen for the ball coming in
 var _stance_chosen: bool = false
 ## How fast (rad/s) the body turns now
@@ -133,6 +161,8 @@ var _body_base_transform: Transform3D
 ## Where the held ball lies in the tossing hand of the clips, and in that of the player
 var _clip_ball_grip: Transform3D
 var _held_ball_grip: Transform3D
+## Whether the bounced ball is on its way back up
+var _held_ball_rises: bool = false
 
 ## Seconds left of the current burst of sweat drops
 var _drop_burst_left: float = 0.0
@@ -140,8 +170,34 @@ var _drop_burst_left: float = 0.0
 var _skin_material: ShaderMaterial
 var _sweat_patches: ShaderMaterial
 
+## The modifiers that were active before a replay
+var _live_modifiers: Array[SkeletonModifier3D] = []
+## The live pose, taken up again after a replay
+var _live_pose: Pose
+
 @onready var _body: Node3D = $Body
 @onready var _skeleton: Skeleton3D = _body.get_node("%GeneralSkeleton")
+
+
+## How the body was seen in a frame: where it was (in the world), the pose of its bones relative to
+## their parents, and whether it held a ball
+class Pose:
+	var body: Transform3D
+	var rotations: Array[Quaternion]
+	var positions: PackedVector3Array
+	var held_ball: Variant = null
+
+	## The pose `share` of the way to `next`.
+	func interpolated(next: Pose, share: float) -> Pose:
+		var pose := Pose.new()
+		pose.body = body.interpolate_with(next.body, share)
+		pose.held_ball = held_ball
+		pose.rotations.resize(rotations.size())
+		pose.positions.resize(rotations.size())
+		for bone in mini(rotations.size(), next.rotations.size()):
+			pose.rotations[bone] = rotations[bone].slerp(next.rotations[bone], share)
+			pose.positions[bone] = positions[bone].lerp(next.positions[bone], share)
+		return pose
 
 
 func _ready() -> void:
@@ -239,6 +295,9 @@ func _choose_stance(ball: Ball) -> void:
 ## Moves the racket, the sweat drops and the held ball onto the attachments of `body`, and the
 ## modifiers onto its skeleton.
 func _attach_to(body: Node3D) -> void:
+	# Moving, it is lit by the probes of the stadium's baked light.
+	for mesh: GeometryInstance3D in body.find_children("*", "GeometryInstance3D"):
+		mesh.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
 	racket.reparent(body.get_node("%RacketAttachment"), false)
 	sweat_drops.reparent(body.get_node("%HeadAttachment"), false)
 	held_ball.reparent(body.get_node("%TossAttachment"), false)
@@ -265,6 +324,27 @@ func _choose_toss_hand() -> void:
 			)
 		)
 	held_ball.transform = _held_ball_grip
+
+
+## Reaches out for a ball passing `offset` (m, in the world) off the swing's contact point, `share`
+## of the way.
+func reach_for(offset: Vector3, share: float) -> void:
+	_reach = offset
+	_reach_share = share
+
+
+## How far (m, in the world) the racket is reached out from the swing now
+func get_reach() -> Vector3:
+	return _reach * _reach_share
+
+
+func get_skeleton() -> Skeleton3D:
+	return _skeleton
+
+
+## Mesh of the body in `slot`, null if it has none.
+func get_slot_mesh(slot: StringName) -> MeshInstance3D:
+	return _body.find_child(slot, true, false)
 
 
 ## Turns the body smoothly toward `yaw` (rad, relative to the player's facing), always over its
@@ -334,7 +414,7 @@ func _on_racket_side(point: Vector3) -> Vector3:
 ## the lowest or highest clip for a ball below or above all of them.
 func get_stroke_blend(stroke: Stroke) -> StrokeBlend:
 	var clips: Array[StrokeClip] = _swung_clips.filter(
-		func(clip: StrokeClip) -> bool: return clip.supports(stroke.stroke_type)
+		func(clip: StrokeClip) -> bool: return clip.supports(stroke.swung_type())
 	)
 	if returning_serve:
 		var returns: Array[StrokeClip] = clips.filter(
@@ -397,6 +477,13 @@ func get_racket_pose(skeleton: Skeleton3D) -> Transform3D:
 	return skeleton.get_bone_global_pose(grip) * racket.transform
 
 
+## Height (m) the racket meets a smashed ball at.
+func get_smash_height() -> float:
+	var smash := Stroke.new()
+	smash.stroke_type = Stroke.StrokeType.SMASH
+	return get_contact_point(get_stroke_blend(smash)).y
+
+
 ## How far (m) the tips of the feet reach in front of the player standing ready to serve.
 func get_serve_reach() -> float:
 	var bounce: Animation = animator.get_animation(serve_bounce)
@@ -415,6 +502,16 @@ func hold_ball(holding: bool) -> void:
 	held_ball.visible = holding
 
 
+## Gives the player `prop` (e.g. a towel) into the other hand than the racket's, or into the racket
+## hand (`in_racket_hand`), at its own transform relative to the hand. Whoever gives it takes it
+## away.
+func hold_prop(prop: Node3D, in_racket_hand: bool = false) -> void:
+	var hand: Node3D = held_ball.get_parent()
+	if in_racket_hand:
+		hand = racket.get_parent()
+	hand.add_child(prop)
+
+
 ## Puts the held ball into the tossing hand, or on its way to the ground and back during a bounce.
 func _place_held_ball() -> void:
 	held_ball.transform = _held_ball_grip
@@ -428,6 +525,10 @@ func _place_held_ball() -> void:
 		bounce.get_marker_time(BOUNCE_CATCH_MARKER),
 		animator.get_gesture_time()
 	)
+	var rises: bool = flight >= BOUNCE_DOWN_SHARE and flight < 1.0
+	if rises and not _held_ball_rises:
+		held_ball_bounce.play()
+	_held_ball_rises = rises
 	if flight <= 0.0 or flight >= 1.0:
 		return
 	# Seen from the ground, the way up is the way down played backward.
@@ -474,6 +575,47 @@ func get_serve_seconds_to_contact() -> float:
 		animator.seconds_until_marker(PlayerAnimator.TOSS_MARKER)
 		+ _toss_flight_time(release, get_contact_point(serve))
 	)
+
+
+func _get_current_pose() -> Pose:
+	var pose := Pose.new()
+	pose.body = _body.global_transform
+	pose.rotations = pose_recorder.rotations
+	pose.positions = pose_recorder.positions
+	if held_ball.visible:
+		pose.held_ball = held_ball.transform
+	return pose
+
+
+func _set_in_playback(value: bool) -> void:
+	if value == is_in_playback:
+		return
+	is_in_playback = value
+	if value:
+		_live_pose = current_pose
+		_live_modifiers.clear()
+		for modifier in modifiers:
+			if modifier.active and modifier != pose_recorder:
+				_live_modifiers.append(modifier)
+				modifier.active = false
+	else:
+		play_pose(_live_pose)
+		pose_recorder.shown_rotations = []
+		for modifier in _live_modifiers:
+			modifier.active = true
+	var mode: ProcessMode = Node.PROCESS_MODE_ALWAYS if value else Node.PROCESS_MODE_INHERIT
+	_skeleton.process_mode = mode
+	cloth_motion.process_mode = mode
+
+
+## Shows `pose` while in playback.
+func play_pose(pose: Pose) -> void:
+	_body.global_transform = pose.body
+	pose_recorder.shown_rotations = pose.rotations
+	pose_recorder.shown_positions = pose.positions
+	held_ball.visible = pose.held_ball != null
+	if held_ball.visible:
+		held_ball.transform = pose.held_ball
 
 
 ## Pose of the model for a replay: the animation and the body's yaw.
@@ -591,6 +733,9 @@ func load_appearance(player_appearance: PlayerAppearance) -> void:
 	_slot_mesh(&"WristbandRight").visible = kit.wristbands
 	_sweat_patches = ShaderMaterial.new()
 	_sweat_patches.shader = SWEAT_PATCHES_SHADER
+	_sweat_patches.set_shader_parameter(
+		"loose_heights", shirt.get_shader_parameter("loose_heights")
+	)
 	shirt.next_pass = _sweat_patches
 	set_sweat(sweat)
 
@@ -631,12 +776,12 @@ static func collar_color(kit: KitDesign) -> Color:
 ## Whether the body has a mesh in `slot`: not every one has eyebrows (a face
 ## painted from photos has its own), a beard, a cap, a collar or a necklace.
 func _has_slot(slot: StringName) -> bool:
-	return _body.find_child(slot, true, false) != null
+	return get_slot_mesh(slot) != null
 
 
 ## Mesh of the body in `slot`.
 func _slot_mesh(slot: StringName) -> MeshInstance3D:
-	var mesh: MeshInstance3D = _body.find_child(slot, true, false)
+	var mesh: MeshInstance3D = get_slot_mesh(slot)
 	assert(mesh != null, "The body %s has no %s mesh" % [_body.scene_file_path, slot])
 	return mesh
 

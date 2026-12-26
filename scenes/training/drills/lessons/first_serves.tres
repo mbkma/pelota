@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Drill" format=3 uid="uid://0qxrddswryts"]
+
+[ext_resource type="Script" path="res://scenes/training/drills/drill.gd" id="1_drill"]
+
+[resource]
+script = ExtResource("1_drill")
+id = &"first_serves"
+title = "First Serves"
+goal = "Serve into the service box diagonally opposite."
+tip = "Hold a serve button and aim, release it to toss the ball, and press it again right before the racket meets the ball. A perfectly timed serve brings two points more."
+kind = 1
+balls = 8
+perfect_points = 2
+medals = Vector3i(4, 8, 14)

@@ -14,6 +14,7 @@
 [ext_resource type="Script" path="res://scenes/player/kit/kit_logo.gd" id="logo_script"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/kit/logos/cloud.png" id="logo_cloud"]
 [ext_resource type="Resource" path="res://scenes/player/resources/return_styles/hop.tres" id="return_style"]
+[ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/sinner.tres" id="stroke_style"]
 
 [sub_resource type="Resource" id="KitLogo_chest_left"]
 script = ExtResource("logo_script")
@@ -104,6 +105,7 @@ play_style = SubResource("Resource_p4wvq")
 stats = SubResource("Resource_v4u2k")
 body = ExtResource("6_2alxu")
 appearance = SubResource("Resource_ma4ac")
+stroke_style = ExtResource("stroke_style")
 return_style = ExtResource("return_style")
 first_return_depth = 2.0
 second_return_depth = 0.9

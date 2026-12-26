@@ -30,8 +30,12 @@ const POST: Vector2 = Vector2(Ball.NET_HALF_WIDTH, Ball.NET_POST_HEIGHT)
 ## Height of the white tape over the cord, and the net's thickness
 const TAPE_HEIGHT: float = 0.065
 const NET_HALF_THICKNESS: float = 0.012
-## Segments the net's sagging top is made of
-const NET_SEGMENTS: int = 48
+## Segments the net's sagging top is made of, and rows of the mesh, which gives when a ball strikes
+## it (see net.gdshader)
+const NET_SEGMENTS: int = 96
+const NET_ROWS: int = 8
+## Size (m) of a texel of the baked light: the sharp shadows are not in it
+const LIGHTMAP_TEXEL_SIZE: float = 0.25
 
 var _materials: Dictionary[String, Material] = {}
 
@@ -49,7 +53,7 @@ func _build() -> void:
 	_build_surface(geometry)
 	_build_net(geometry)
 
-	var mesh: ArrayMesh = geometry.to_mesh()
+	var mesh: ArrayMesh = geometry.to_mesh(LIGHTMAP_TEXEL_SIZE)
 	ResourceSaver.save(mesh, MESH_PATH, ResourceSaver.FLAG_COMPRESS)
 	mesh.take_over_path(MESH_PATH)
 	var model := MeshInstance3D.new()
@@ -168,23 +172,27 @@ func _build_net(geometry: FlatGeometry) -> void:
 		var top0: float = _cord(x0)
 		var top1: float = _cord(x1)
 		# Mesh, both sides showing (the shader draws both faces)
-		geometry.quad(
-			_materials["net"],
-			Vector3(x0, 0.0, 0.0),
-			Vector3(x1, 0.0, 0.0),
-			Vector3(x1, top1 - TAPE_HEIGHT, 0.0),
-			Vector3(x0, top0 - TAPE_HEIGHT, 0.0),
-			Vector3.BACK,
-			Color.WHITE,
-			PackedVector2Array(
+		for row in NET_ROWS:
+			var low: float = float(row) / NET_ROWS
+			var high: float = float(row + 1) / NET_ROWS
+			var corners := PackedVector2Array(
 				[
-					Vector2(x0, 0.0),
-					Vector2(x1, 0.0),
-					Vector2(x1, top1 - TAPE_HEIGHT),
-					Vector2(x0, top0 - TAPE_HEIGHT)
+					Vector2(x0, (top0 - TAPE_HEIGHT) * low),
+					Vector2(x1, (top1 - TAPE_HEIGHT) * low),
+					Vector2(x1, (top1 - TAPE_HEIGHT) * high),
+					Vector2(x0, (top0 - TAPE_HEIGHT) * high),
 				]
 			)
-		)
+			geometry.quad(
+				_materials["net"],
+				Vector3(corners[0].x, corners[0].y, 0.0),
+				Vector3(corners[1].x, corners[1].y, 0.0),
+				Vector3(corners[2].x, corners[2].y, 0.0),
+				Vector3(corners[3].x, corners[3].y, 0.0),
+				Vector3.BACK,
+				Color.WHITE,
+				corners
+			)
 		# Tape over the cord, and a band along the net's foot
 		for face: float in [-1.0, 1.0]:
 			geometry.quad(

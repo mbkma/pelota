@@ -130,6 +130,12 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 8
 
+[node name="TryButton" type="Button" parent="Center/Panel/VBox/Content/Text"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 10
+text = "Try It"
+
 [node name="Footer" type="HBoxContainer" parent="Center/Panel/VBox" unique_id=1262396506]
 layout_mode = 2
 theme_override_constants/separation = 12

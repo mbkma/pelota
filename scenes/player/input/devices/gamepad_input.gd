@@ -1,4 +1,4 @@
-## One gamepad: left stick or d-pad for direction, A topspin, X slice, Y drop shot.
+## One gamepad: left stick or d-pad for direction, A topspin, X slice, Y drop shot, B lob.
 ## Only reads its own joypad, so several gamepads can control different players.
 class_name GamepadInput
 extends InputDevice
@@ -7,6 +7,7 @@ const ACTION_BUTTONS: Dictionary[Action, JoyButton] = {
 	Action.STRIKE: JOY_BUTTON_A,
 	Action.SLICE: JOY_BUTTON_X,
 	Action.DROP_SHOT: JOY_BUTTON_Y,
+	Action.LOB: JOY_BUTTON_B,
 }
 
 ## Setting of the input options: whether the gamepads vibrate

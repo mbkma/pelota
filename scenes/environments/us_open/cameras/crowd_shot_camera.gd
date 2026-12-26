@@ -15,6 +15,8 @@ const HEAD_HEIGHT: float = 1.1
 const FRAME_HEIGHT: float = 4.0
 ## How fast (degrees/s) the camera pans along the crowd
 const PAN_SPEED: float = 0.8
+## Distance (m) in front of and behind the picked spectator that stays sharp: about a row
+const FOCUS_DEPTH: float = 1.5
 
 ## Seats of the stadium the crowd sits on
 @export var seating: StadiumSeating
@@ -42,7 +44,9 @@ func frame_spectators() -> void:
 		_heads = _heads_in_view()
 	var head: Vector3 = _heads[randi() % _heads.size()]
 	look_at(head, Vector3.UP)
-	fov = rad_to_deg(2.0 * atan(FRAME_HEIGHT * 0.5 / global_position.distance_to(head)))
+	var distance: float = global_position.distance_to(head)
+	fov = rad_to_deg(2.0 * atan(FRAME_HEIGHT * 0.5 / distance))
+	CameraFocus.focus(self, distance, FOCUS_DEPTH)
 	_pan = PAN_SPEED * (1.0 if randf() < 0.5 else -1.0)
 	set_process(true)
 

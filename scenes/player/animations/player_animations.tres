@@ -255,6 +255,26 @@
 [ext_resource type="Animation" path="res://scenes/player/animations/return_tall.tres" id="w_return_tall"]
 [ext_resource type="Animation" path="res://scenes/player/animations/return_hop.tres" id="w_return_hop"]
 [ext_resource type="Animation" path="res://scenes/player/animations/rally_hop.tres" id="w_rally_hop"]
+[ext_resource type="Animation" path="res://scenes/player/animations/dimitrov_backhand_one_handed.tres" id="m_dimitrov_backhand_one_handed"]
+[ext_resource type="Animation" path="res://scenes/player/animations/dimitrov_backhand_one_handed_down.tres" id="m_dimitrov_backhand_one_handed_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/dimitrov_backhand_one_handed_up.tres" id="m_dimitrov_backhand_one_handed_up"]
+[ext_resource type="Animation" path="res://scenes/player/animations/dimitrov_backhand_one_handed_return.tres" id="m_dimitrov_backhand_one_handed_return"]
+[ext_resource type="Animation" path="res://scenes/player/animations/dimitrov_backhand_one_handed_return_down.tres" id="m_dimitrov_backhand_one_handed_return_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/dimitrov_backhand_one_handed_return_up.tres" id="m_dimitrov_backhand_one_handed_return_up"]
+[ext_resource type="Animation" path="res://scenes/player/animations/fist_pump.tres" id="b_fist_pump"]
+[ext_resource type="Animation" path="res://scenes/player/animations/roar.tres" id="b_roar"]
+[ext_resource type="Animation" path="res://scenes/player/animations/check_strings.tres" id="b_check_strings"]
+[ext_resource type="Animation" path="res://scenes/player/animations/hang_head.tres" id="b_hang_head"]
+[ext_resource type="Animation" path="res://scenes/player/animations/handshake.tres" id="b_handshake"]
+[ext_resource type="Animation" path="res://scenes/player/animations/handshake_left.tres" id="b_handshake_left"]
+[ext_resource type="Animation" path="res://scenes/player/animations/wave.tres" id="b_wave"]
+[ext_resource type="Animation" path="res://scenes/player/animations/lift_trophy.tres" id="b_lift_trophy"]
+[ext_resource type="Animation" path="res://scenes/player/animations/sit.tres" id="b_sit"]
+[ext_resource type="Animation" path="res://scenes/player/animations/sit_towel.tres" id="b_sit_towel"]
+[ext_resource type="Animation" path="res://scenes/player/animations/kneel.tres" id="b_kneel"]
+[ext_resource type="Animation" path="res://scenes/player/animations/stand_by.tres" id="b_stand_by"]
+[ext_resource type="Animation" path="res://scenes/player/animations/pick_up.tres" id="b_pick_up"]
+[ext_resource type="Animation" path="res://scenes/player/animations/smash.tres" id="g_smash"]
 
 [resource]
 _data = {
@@ -512,5 +532,25 @@ _data = {
 &"cobolli_serve_bounce": ExtResource("m_cobolli_serve_bounce"),
 &"tiafoe_serve_bounce": ExtResource("m_tiafoe_serve_bounce"),
 &"fritz_serve_bounce": ExtResource("m_fritz_serve_bounce"),
-&"jodar_serve_bounce": ExtResource("m_jodar_serve_bounce")
+&"jodar_serve_bounce": ExtResource("m_jodar_serve_bounce"),
+&"dimitrov_backhand_one_handed": ExtResource("m_dimitrov_backhand_one_handed"),
+&"dimitrov_backhand_one_handed_down": ExtResource("m_dimitrov_backhand_one_handed_down"),
+&"dimitrov_backhand_one_handed_up": ExtResource("m_dimitrov_backhand_one_handed_up"),
+&"dimitrov_backhand_one_handed_return": ExtResource("m_dimitrov_backhand_one_handed_return"),
+&"dimitrov_backhand_one_handed_return_down": ExtResource("m_dimitrov_backhand_one_handed_return_down"),
+&"dimitrov_backhand_one_handed_return_up": ExtResource("m_dimitrov_backhand_one_handed_return_up"),
+&"fist_pump": ExtResource("b_fist_pump"),
+&"roar": ExtResource("b_roar"),
+&"check_strings": ExtResource("b_check_strings"),
+&"hang_head": ExtResource("b_hang_head"),
+&"handshake": ExtResource("b_handshake"),
+&"handshake_left": ExtResource("b_handshake_left"),
+&"wave": ExtResource("b_wave"),
+&"lift_trophy": ExtResource("b_lift_trophy"),
+&"sit": ExtResource("b_sit"),
+&"sit_towel": ExtResource("b_sit_towel"),
+&"kneel": ExtResource("b_kneel"),
+&"stand_by": ExtResource("b_stand_by"),
+&"pick_up": ExtResource("b_pick_up"),
+&"smash": ExtResource("g_smash")
 }

@@ -1,0 +1,63 @@
+[gd_resource type="Resource" script_class="AnimationSetImport" format=3]
+
+[ext_resource type="Script" uid="uid://b8hbrkn7o3y3c" path="res://scenes/player/rig/animation_set_import.gd" id="1_set"]
+[ext_resource type="Script" uid="uid://l46m2y770xo0" path="res://scenes/player/rig/animation_clip_import.gd" id="2_clip"]
+
+[sub_resource type="Resource" id="dimitrov_backhand_one_handed"]
+script = ExtResource("2_clip")
+source = &"dimitrov_backhand_one_handed_built"
+name = &"dimitrov_backhand_one_handed"
+markers = Dictionary[StringName, float]({
+&"hit": 0.839,
+&"swing": 0.65
+})
+
+[sub_resource type="Resource" id="dimitrov_backhand_one_handed_down"]
+script = ExtResource("2_clip")
+source = &"dimitrov_backhand_one_handed_down_built"
+name = &"dimitrov_backhand_one_handed_down"
+markers = Dictionary[StringName, float]({
+&"hit": 0.839,
+&"swing": 0.65
+})
+
+[sub_resource type="Resource" id="dimitrov_backhand_one_handed_up"]
+script = ExtResource("2_clip")
+source = &"dimitrov_backhand_one_handed_up_built"
+name = &"dimitrov_backhand_one_handed_up"
+markers = Dictionary[StringName, float]({
+&"hit": 0.839,
+&"swing": 0.65
+})
+
+[sub_resource type="Resource" id="dimitrov_backhand_one_handed_return"]
+script = ExtResource("2_clip")
+source = &"dimitrov_backhand_one_handed_return_built"
+name = &"dimitrov_backhand_one_handed_return"
+markers = Dictionary[StringName, float]({
+&"hit": 0.609,
+&"swing": 0.42
+})
+
+[sub_resource type="Resource" id="dimitrov_backhand_one_handed_return_down"]
+script = ExtResource("2_clip")
+source = &"dimitrov_backhand_one_handed_return_down_built"
+name = &"dimitrov_backhand_one_handed_return_down"
+markers = Dictionary[StringName, float]({
+&"hit": 0.609,
+&"swing": 0.42
+})
+
+[sub_resource type="Resource" id="dimitrov_backhand_one_handed_return_up"]
+script = ExtResource("2_clip")
+source = &"dimitrov_backhand_one_handed_return_up_built"
+name = &"dimitrov_backhand_one_handed_return_up"
+markers = Dictionary[StringName, float]({
+&"hit": 0.609,
+&"swing": 0.42
+})
+
+[resource]
+script = ExtResource("1_set")
+output_dir = "res://scenes/player/animations"
+clips = Array[ExtResource("2_clip")]([SubResource("dimitrov_backhand_one_handed"), SubResource("dimitrov_backhand_one_handed_down"), SubResource("dimitrov_backhand_one_handed_up"), SubResource("dimitrov_backhand_one_handed_return"), SubResource("dimitrov_backhand_one_handed_return_down"), SubResource("dimitrov_backhand_one_handed_return_up")])

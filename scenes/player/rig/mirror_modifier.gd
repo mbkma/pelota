@@ -25,7 +25,9 @@ func _process_modification_with_delta(_delta: float) -> void:
 	var skeleton: Skeleton3D = get_skeleton()
 	if skeleton != _skeleton:
 		_pair_bones(skeleton)
-	var racket: Transform3D = model.get_racket_pose(skeleton)
+	var grip: Transform3D = skeleton.get_bone_global_pose(
+		skeleton.find_bone(Model.RACKET_GRIP_BONE)
+	)
 	var rotations: Array[Quaternion] = []
 	for bone in skeleton.get_bone_count():
 		rotations.append(skeleton.get_bone_pose_rotation(bone))
@@ -35,13 +37,8 @@ func _process_modification_with_delta(_delta: float) -> void:
 		)
 	var hips: int = skeleton.find_bone(HIPS_BONE)
 	skeleton.set_bone_pose_position(hips, MIRROR * skeleton.get_bone_pose_position(hips))
-	# The racket is the same on both sides of its shaft, so mirrored it is only turned.
-	var face: Transform3D = model.racket.sweet_spot.transform.orthonormalized()
-	var mirror := Transform3D(MIRROR)
-	var mirrored: Transform3D = mirror * racket * face * mirror * face.affine_inverse()
 	skeleton.set_bone_global_pose(
-		skeleton.find_bone(Model.RACKET_GRIP_BONE),
-		mirrored * model.racket.transform.affine_inverse()
+		skeleton.find_bone(Model.RACKET_GRIP_BONE), mirrored_grip(model, grip)
 	)
 
 
@@ -58,6 +55,25 @@ func _pair_bones(skeleton: Skeleton3D) -> void:
 		_before.append(
 			_turn(skeleton, parent).inverse() if parent != -1 else Quaternion(REVERSED_MIRROR)
 		)
+
+
+## The pose of the racket's grip bone seen in a mirror, `grip` being its pose (both in the
+## skeleton's space). The racket is the same on both sides of its shaft, so mirrored it is only
+## turned.
+static func mirrored_grip(model: Model, grip: Transform3D) -> Transform3D:
+	var racket: Transform3D = model.racket.transform
+	var face: Transform3D = model.racket.sweet_spot.transform.orthonormalized()
+	var mirror := Transform3D(MIRROR)
+	return mirror * grip * racket * face * mirror * face.affine_inverse() * racket.affine_inverse()
+
+
+## Pose rotation of `bone` that mirrors the pose rotation `other_rotation` of the bone on the other
+## side.
+static func mirrored_pose(
+	skeleton: Skeleton3D, bone: int, other_rotation: Quaternion
+) -> Quaternion:
+	var parent: int = skeleton.get_bone_parent(bone)
+	return _turn(skeleton, parent).inverse() * other_rotation * _turn(skeleton, bone)
 
 
 ## The bone on the other side of `bone`, itself for one in the middle.
@@ -79,9 +95,7 @@ static func other_bone(skeleton: Skeleton3D, bone: int) -> int:
 
 ## `rotation` (in the skeleton's space) of the bone on the other side of `bone`, mirrored to that
 ## of `bone`.
-static func mirrored_rotation(
-	skeleton: Skeleton3D, bone: int, rotation: Quaternion
-) -> Quaternion:
+static func mirrored_rotation(skeleton: Skeleton3D, bone: int, rotation: Quaternion) -> Quaternion:
 	return Quaternion(REVERSED_MIRROR) * rotation * _turn(skeleton, bone)
 
 

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="Drill" format=3 uid="uid://de81vh4ik5sjm"]
+
+[ext_resource type="Script" path="res://scenes/training/drills/drill.gd" id="1_drill"]
+
+[resource]
+script = ExtResource("1_drill")
+id = &"at_the_net"
+title = "At the Net"
+goal = "Volley the balls into the court before they bounce."
+tip = "Stay close to the net: there a shot button plays a volley. The drop shot button lets it die right behind the net."
+shot = 1
+balls = 8
+start = Vector2(0, 3.4)
+bounces = PackedVector2Array(1.0, 9.0, -1.0, 9.0)
+scatter = 0.3
+speed = Vector2(20, 22)
+spin = Vector3(0, 0, 0)
+machine = Vector2(0, 9.5)
+perfect_points = 2
+medals = Vector3i(5, 9, 15)

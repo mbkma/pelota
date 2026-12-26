@@ -14,6 +14,7 @@
 [ext_resource type="Script" path="res://scenes/player/kit/kit_logo.gd" id="logo_script"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/kit/logos/crocodile.png" id="logo_crocodile"]
 [ext_resource type="Resource" path="res://scenes/player/resources/return_styles/twirl.tres" id="return_style"]
+[ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/one_handed_all_court.tres" id="stroke_style"]
 
 [sub_resource type="Resource" id="KitLogo_chest_left"]
 script = ExtResource("logo_script")
@@ -99,6 +100,7 @@ play_style = SubResource("Resource_gh5tl")
 stats = SubResource("Resource_b8k06")
 body = ExtResource("8_olx18")
 appearance = SubResource("Resource_116s8")
+stroke_style = ExtResource("stroke_style")
 return_style = ExtResource("return_style")
 first_return_depth = 1.6
 second_return_depth = 0.6

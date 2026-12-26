@@ -117,6 +117,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Felt" type="MeshInstance3D" parent="." unique_id=1479441871]
+gi_mode = 2
 mesh = SubResource("SphereMesh_ball")
 surface_material_override/0 = SubResource("ShaderMaterial_felt")
 

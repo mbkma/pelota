@@ -17,5 +17,7 @@ func _ready() -> void:
 			multimesh.set_instance_transform(i, StadiumSeating.seat_transform(section[i]))
 		var seats := MultiMeshInstance3D.new()
 		seats.multimesh = multimesh
+		# Lit by the probes of the baked light (see Stadium)
+		seats.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
 		seats.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(seats)

@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="DrillCatalog" format=3 uid="uid://cnh4npuiukmij"]
+
+[ext_resource type="Script" path="res://scenes/training/drills/drill_catalog.gd" id="1_catalog"]
+[ext_resource type="Script" path="res://scenes/training/drills/drill_set.gd" id="2_set"]
+[ext_resource type="Script" path="res://scenes/training/drills/drill.gd" id="3_drill"]
+[ext_resource type="Resource" uid="uid://d2cuq0d4r71pm" path="res://scenes/training/drills/lessons/groundstrokes.tres" id="groundstrokes"]
+[ext_resource type="Resource" uid="uid://b7awvyq7m57ou" path="res://scenes/training/drills/lessons/aiming.tres" id="aiming"]
+[ext_resource type="Resource" uid="uid://0qxrddswryts" path="res://scenes/training/drills/lessons/first_serves.tres" id="first_serves"]
+[ext_resource type="Resource" uid="uid://de81vh4ik5sjm" path="res://scenes/training/drills/lessons/at_the_net.tres" id="at_the_net"]
+[ext_resource type="Resource" uid="uid://qklgjpo0ccl5" path="res://scenes/training/drills/lessons/lobs.tres" id="lobs"]
+[ext_resource type="Resource" uid="uid://buhl2614pxm2h" path="res://scenes/training/drills/drills/serve_targets.tres" id="serve_targets"]
+[ext_resource type="Resource" uid="uid://876dofj12sr" path="res://scenes/training/drills/drills/returns.tres" id="returns"]
+[ext_resource type="Resource" uid="uid://bs65pkyfsgayj" path="res://scenes/training/drills/drills/volleys.tres" id="volleys"]
+[ext_resource type="Resource" uid="uid://clksr1msr4y4k" path="res://scenes/training/drills/drills/smashes.tres" id="smashes"]
+[ext_resource type="Resource" uid="uid://cyemb4ehdvhoh" path="res://scenes/training/drills/drills/passing_shots.tres" id="passing_shots"]
+[ext_resource type="Resource" uid="uid://bvctuv8r2xs7i" path="res://scenes/training/drills/drills/changing_direction.tres" id="changing_direction"]
+
+[sub_resource type="Resource" id="lessons"]
+script = ExtResource("2_set")
+title = "First Lessons"
+drills = Array[ExtResource("3_drill")]([ExtResource("groundstrokes"), ExtResource("aiming"), ExtResource("first_serves"), ExtResource("at_the_net"), ExtResource("lobs")])
+
+[sub_resource type="Resource" id="drills"]
+script = ExtResource("2_set")
+title = "Drills"
+drills = Array[ExtResource("3_drill")]([ExtResource("serve_targets"), ExtResource("returns"), ExtResource("volleys"), ExtResource("smashes"), ExtResource("passing_shots"), ExtResource("changing_direction")])
+
+[resource]
+script = ExtResource("1_catalog")
+sets = Array[ExtResource("2_set")]([SubResource("lessons"), SubResource("drills")])

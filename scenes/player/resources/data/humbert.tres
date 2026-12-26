@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://c62f2lf7du1ci" path="res://assets/textures/players/skin/light.png" id="6_2wu28"]
 [ext_resource type="PackedScene" uid="uid://c855bp2eod7y5" path="res://assets/models/players/humbert/humbert.glb" id="7_2wu28"]
 [ext_resource type="Resource" path="res://scenes/player/resources/return_styles/sway.tres" id="return_style"]
+[ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/alcaraz.tres" id="stroke_style"]
 
 [sub_resource type="Resource" id="Resource_kl5xn"]
 script = ExtResource("2_u1v6b")
@@ -81,6 +82,7 @@ play_style = SubResource("Resource_vyjrm")
 stats = SubResource("Resource_48h4y")
 body = ExtResource("7_2wu28")
 appearance = SubResource("Resource_fum3d")
+stroke_style = ExtResource("stroke_style")
 return_style = ExtResource("return_style")
 first_return_depth = 1.3
 second_return_depth = 0.4

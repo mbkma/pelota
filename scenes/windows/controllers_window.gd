@@ -20,12 +20,15 @@ func _ready() -> void:
 	super._ready()
 	if Engine.is_editor_hint():
 		return
-	opened.connect(_on_opened)
+	# Not `opened`: showing a window from elsewhere does not emit it.
+	visibility_changed.connect(_on_visibility_toggled)
 	closed.connect(_on_closed)
 	_device_lanes.changed.connect(_refresh_close_button)
 
 
-func _on_opened() -> void:
+func _on_visibility_toggled() -> void:
+	if not visible:
+		return
 	_device_lanes.one_player = one_player
 	description_label.text = one_player_text if one_player else two_players_text
 	_device_lanes.assign(

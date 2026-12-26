@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://cdw6288ihog8"]
+
+[ext_resource type="Script" path="res://scenes/training/drills/medal_goal.gd" id="1_goal"]
+[ext_resource type="PackedScene" uid="uid://3vlopsvml7l4" path="res://scenes/training/drills/medal_icon.tscn" id="2_medal"]
+
+[node name="MedalGoal" type="VBoxContainer"]
+script = ExtResource("1_goal")
+
+[node name="MedalIcon" parent="." instance=ExtResource("2_medal")]
+custom_minimum_size = Vector2(72, 72)
+layout_mode = 2
+
+[node name="PointsLabel" type="Label" parent="."]
+layout_mode = 2
+theme_type_variation = &"BoldLabel"
+theme_override_font_sizes/font_size = 22
+text = "10"
+horizontal_alignment = 1

@@ -36,7 +36,7 @@ Author: Greg Zaal
 Source: [Poly Haven](https://polyhaven.com/a/kloofendal_43d_clear_puresky)  
 License: [CC0 1.0](https://polyhaven.com/license)
 
-#### Player Bodies, Skin, Eyes, Hair, Shirt and Shoes
+#### Player Bodies, Skin, Eyes, Teeth, Hair, Shirt and Shoes
 Author: [The MakeHuman team](http://www.makehumancommunity.org) and contributors of the MakeHuman asset packs  
 Source: [MakeHuman system assets and hair01 pack](https://static.makehumancommunity.org/assets/assetpacks.html), made into players with [MPFB](https://static.makehumancommunity.org/mpfb.html)  
 License: [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
@@ -60,6 +60,14 @@ are under the license of their photo.
 Author: Mindfront (Sweden)  
 Source: [MakeHuman asset pack pants03](https://static.makehumancommunity.org/assets/assetpacks.html), reworked for the kit (see `pelota-files/tools/blender/make_player_kit.py`)  
 License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+#### Court and Crowd Sounds (bounces, net, steps, squeaks, gasps, groans, shushes)
+Source: recordings on [freesound.org](https://freesound.org) (numbers 68247, 88502, 170501, 394355, 505296, 533410, 635110, 675056, 760256, 763876, 763880, 763884, 788264, 788265, 870631, 870651; `https://freesound.org/s/<number>/`), cut and layered with `pelota-files/sounds/freesound/make_sounds.py`  
+License: [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+#### Handshake Animation
+Source: [CMU Graphics Lab Motion Capture Database](http://mocap.cs.cmu.edu) (subject 18, trial 1). The database was created with funding from NSF EIA-0196217.  
+License: free for all uses, see the database's terms
 
 #### Godot Engine Logo
 Author: Andrea Calabró  

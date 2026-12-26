@@ -14,8 +14,12 @@ var selected_match_player: PlayerData
 var selected_match_opponent: PlayerData
 ## Player of the next training; null until picked in the training select menu
 var selected_training_player: PlayerData
+## Drill the training begins with (see DrillRunner); null to pick one there
+var training_drill: Drill
 ## Sets of the next match
 var best_of_sets: int = DEFAULT_BEST_OF_SETS
+## Whether the next match is played at night, under the floodlights
+var night_session: bool = false
 ## The tournament being played; null outside a tournament
 var tournament: Tournament
 ## The saved match the next match continues; null for a new match
@@ -73,6 +77,7 @@ func continue_match(saved: SavedMatch) -> void:
 	selected_match_player = saved.players[0]
 	selected_match_opponent = saved.players[1]
 	best_of_sets = saved.match_data.score.best_of_sets
+	night_session = saved.night_session
 	var connected: Array[int] = InputDevice.get_connected_device_ids()
 	var player1_device: int = saved.input_devices[0]
 	if player1_device != InputDevice.NO_DEVICE_ID and player1_device not in connected:
@@ -95,6 +100,7 @@ func prepare_tournament_match() -> void:
 	selected_match_player = tournament.player
 	selected_match_opponent = tournament.player_match().opponent_of(tournament.player)
 	resumed_match = saved_tournament_match()
+	night_session = tournament.is_night_session()
 	best_of_sets = (
 		resumed_match.match_data.score.best_of_sets if resumed_match else tournament.best_of_sets
 	)
@@ -111,8 +117,10 @@ func saved_tournament_match() -> SavedMatch:
 	return saved
 
 
-func set_training_player(player: PlayerData) -> void:
+## Sets up a training of `player`, beginning with `drill` if there is one.
+func set_training(player: PlayerData, drill: Drill = null) -> void:
 	selected_training_player = player
+	training_drill = drill
 
 
 func set_match_input_devices(player1_device_id: int, player2_device_id: int) -> void:

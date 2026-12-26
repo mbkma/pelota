@@ -26,7 +26,7 @@ const DROP_VOLLEY_SPEED: Vector2 = Vector2(5.0, 8.0)
 const VOLLEY_PUT_AWAY_PACE: float = 6.0
 
 ## Default number of steps and time step (s) of a ball trajectory prediction
-const TRAJECTORY_PREDICTION_STEPS: int = 200
+const TRAJECTORY_PREDICTION_STEPS: int = 280
 const TRAJECTORY_TIME_STEP: float = 0.016
 ## Ball speed (m/s) below which a trajectory prediction stops
 const TRAJECTORY_STOP_VELOCITY_THRESHOLD: float = 0.01
@@ -44,6 +44,25 @@ const VOLLEY_DEPTH_MIN: float = 4.5
 const VOLLEY_DEPTH_LOW_BALL: float = 8.5
 const VOLLEY_DEPTH_MAX: float = 11.0
 const VOLLEY_OPEN_COURT_AIM: float = 0.6
+
+## A ball in the air at least this high (m) is smashed rather than volleyed
+const SMASH_MIN_HEIGHT: float = 2.2
+## Farthest from the net (m) players smash; a lob landing deeper is let bounce
+const SMASH_MAX_NET_DISTANCE: float = 8.5
+## A smash hit from this far (m) from the net loses pace and gets harder, fully from the second
+const SMASH_DEEP: Vector2 = Vector2(4.0, 8.5)
+## Pace (m/s) of a smash from the weakest to the best net player, and the extra pace of one hit in
+## position and on time: a pro's smash leaves the racket at ~150-175 km/h.
+const SMASH_SPEED: Vector2 = Vector2(30.0, 35.0)
+const SMASH_ATTACK: Vector2 = Vector2(9.0, 13.0)
+const SMASH_SPIN: Vector3 = Vector3(0.0, 0.2, 0.0)
+
+## Lobs: height (m) of a high defensive lob, giving time to recover, and of a low attacking one,
+## just over the reach of a player at the net; the attacking one has topspin
+const LOB_APEX: Vector2 = Vector2(7.5, 4.8)
+const LOB_SPIN: Vector2 = Vector2(-0.15, 0.6)
+## Landing depth range (m from the net) lobs are aimed at
+const LOB_DEPTH: Vector2 = Vector2(8.0, 11.2)
 
 ## Half width of the singles court (m)
 const COURT_WIDTH_HALF: float = 4.115

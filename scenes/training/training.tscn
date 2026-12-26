@@ -6,8 +6,13 @@
 [ext_resource type="PackedScene" uid="uid://dsjpud6vxx6l8" path="res://scenes/training/ball_machine.tscn" id="4_machine"]
 [ext_resource type="PackedScene" uid="uid://fnykupeneorb" path="res://scenes/windows/pause_menu.tscn" id="5_pause"]
 [ext_resource type="PackedScene" uid="uid://daep44axg5840" path="res://scenes/ui/hud/player_status_panel.tscn" id="6_status"]
+[ext_resource type="Script" path="res://scenes/training/drills/drill_runner.gd" id="7_runner"]
+[ext_resource type="PackedScene" uid="uid://bubqqh738tdao" path="res://scenes/training/drills/drill_zone.tscn" id="8_zone"]
+[ext_resource type="PackedScene" uid="uid://cxta8gtni7pqq" path="res://scenes/training/drills/drill_hud.tscn" id="9_hud"]
+[ext_resource type="PackedScene" uid="uid://hqaeaba20smm" path="res://scenes/training/drills/drill_menu.tscn" id="10_menu"]
+[ext_resource type="PackedScene" uid="uid://dstspmxulefqr" path="res://scenes/training/drills/drill_result_window.tscn" id="11_result"]
 
-[node name="TennisTraining" type="Node" unique_id=1108004642 node_paths=PackedStringArray("player", "ball_machine", "stadium", "court", "cameras", "shot_result_label")]
+[node name="TennisTraining" type="Node" unique_id=1108004642 node_paths=PackedStringArray("player", "ball_machine", "stadium", "court", "cameras", "shot_result_label", "controls_label", "drill_runner", "drill_menu", "drill_result_window")]
 process_mode = 1
 script = ExtResource("1_session")
 player = NodePath("Player")
@@ -16,6 +21,10 @@ stadium = NodePath("Stadium")
 court = NodePath("Stadium/Court")
 cameras = NodePath("Stadium/Cameras")
 shot_result_label = NodePath("Hud/ShotResultLabel")
+controls_label = NodePath("Hud/ControlsLabel")
+drill_runner = NodePath("DrillRunner")
+drill_menu = NodePath("DrillMenu")
+drill_result_window = NodePath("DrillResultWindow")
 
 [node name="Player" parent="." unique_id=1298395186 instance=ExtResource("2_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 12)
@@ -24,6 +33,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 12)
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, -13.5)
 
 [node name="Stadium" parent="." unique_id=1264282531 instance=ExtResource("3_stadium")]
+
+[node name="DrillRunner" type="Node" parent="." node_paths=PackedStringArray("session")]
+script = ExtResource("7_runner")
+session = NodePath("..")
+zone_scene = ExtResource("8_zone")
+
+[node name="Delay" type="Timer" parent="DrillRunner"]
+one_shot = true
 
 [node name="Hud" type="Control" parent="." unique_id=565695165]
 layout_mode = 3
@@ -55,7 +72,7 @@ offset_bottom = -16.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_font_sizes/font_size = 22
-text = "E / RT  request a ball      Esc / Start  menu"
+text = "E / RT  request a ball      T / View  drills      Esc / Start  menu"
 horizontal_alignment = 1
 
 [node name="ShotResultLabel" type="Label" parent="Hud" unique_id=1132056443]
@@ -71,7 +88,17 @@ grow_horizontal = 2
 theme_override_font_sizes/font_size = 40
 horizontal_alignment = 1
 
+[node name="DrillHud" parent="Hud" node_paths=PackedStringArray("runner") instance=ExtResource("9_hud")]
+layout_mode = 1
+runner = NodePath("../../DrillRunner")
+
 [node name="PauseMenu" parent="." unique_id=1285825272 instance=ExtResource("5_pause")]
 visible = false
 match_stats_panel_path = NodePath("")
 opponent_controllable = false
+
+[node name="DrillMenu" parent="." instance=ExtResource("10_menu")]
+visible = false
+
+[node name="DrillResultWindow" parent="." instance=ExtResource("11_result")]
+visible = false

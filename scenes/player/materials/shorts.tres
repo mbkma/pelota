@@ -20,3 +20,4 @@ shader_parameter/knit_scale = 60.0
 shader_parameter/knit_strength = 0.2
 shader_parameter/roughness = 0.75
 shader_parameter/sheen = 0.06
+shader_parameter/loose_heights = Vector2(0.96, 0.71)

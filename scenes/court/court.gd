@@ -11,6 +11,17 @@ enum CourtRegion {
 	FRONT_SINGLES_BOX,
 }
 
+## Seconds after which a net struck by a ball hangs still again
+const NET_REST_TIME: float = 2.0
+
+## Material of the net (see net.gdshader)
+@export var net_material: ShaderMaterial
+## How far (m) the net gives for each m/s of the ball that strikes it, at most
+@export_range(0.0, 0.05, 0.001) var net_give: float = 0.011
+@export_range(0.0, 1.0, 0.01, "suffix:m") var max_net_give: float = 0.3
+
+## Seconds since a ball struck the net
+var _strike_age: float = 0.0
 ## Court regions as rectangles on the ground (x, z)
 var _court_regions: Dictionary[CourtRegion, Rect2] = {}
 
@@ -18,6 +29,7 @@ var _court_regions: Dictionary[CourtRegion, Rect2] = {}
 
 
 func _ready() -> void:
+	_strike_age = NET_REST_TIME
 	var front_left_box: Vector3 = $front_left_service_box.position
 	var front_right_box: Vector3 = $front_right_service_box.position
 	var back_left_box: Vector3 = $back_left_service_box.position
@@ -37,6 +49,24 @@ func _ready() -> void:
 	}
 
 
+func _process(delta: float) -> void:
+	_strike_age += delta
+	net_material.set_shader_parameter(&"strike_age", _strike_age)
+	if _strike_age > NET_REST_TIME:
+		set_process(false)
+
+
+## Lets the net give where a ball struck it at `point` with the velocity `impact`.
+func shake_net(point: Vector3, impact: Vector3) -> void:
+	var at: Vector3 = to_local(point)
+	net_material.set_shader_parameter(&"strike_point", Vector2(at.x, at.y))
+	net_material.set_shader_parameter(
+		&"strike_push", clampf(impact.z * net_give, -max_net_give, max_net_give)
+	)
+	_strike_age = 0.0
+	set_process(true)
+
+
 ## Lights the light bars at the net's ends red: a ball was called out.
 func signal_fault() -> void:
 	_net_led_bars.flash_fault()
@@ -49,6 +79,12 @@ func clear_fault() -> void:
 
 func is_ball_in_court_region(ball_position: Vector3, court_region: CourtRegion) -> bool:
 	return _court_regions[court_region].has_point(_ground(ball_position))
+
+
+## How far (m) the mark of a ball that lands on `ball_position` with the velocity `impact` reaches
+## into the region, over the nearest line; negative by how far it is out.
+func line_margin(ball_position: Vector3, impact: Vector3, court_region: CourtRegion) -> float:
+	return BounceMark.new(ball_position, impact).margin(_court_regions[court_region])
 
 
 func _ground(point: Vector3) -> Vector2:

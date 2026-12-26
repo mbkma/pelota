@@ -1,0 +1,105 @@
+[gd_scene format=3 uid="uid://cxta8gtni7pqq"]
+
+[ext_resource type="Script" path="res://scenes/training/drills/drill_hud.gd" id="1_hud"]
+[ext_resource type="PackedScene" uid="uid://3vlopsvml7l4" path="res://scenes/training/drills/medal_icon.tscn" id="2_medal"]
+
+[node name="DrillHud" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_hud")
+
+[node name="Card" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -436.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = 176.0
+grow_horizontal = 0
+theme_type_variation = &"SideCard"
+
+[node name="Lines" type="VBoxContainer" parent="Card"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="HudTitle" type="Label" parent="Card/Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"CardTitleLabel"
+text = "Drill"
+
+[node name="HudGoal" type="Label" parent="Card/Lines"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(388, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Goal"
+autowrap_mode = 3
+
+[node name="Score" type="HBoxContainer" parent="Card/Lines"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="HudMedal" parent="Card/Lines/Score" instance=ExtResource("2_medal")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Points" type="VBoxContainer" parent="Card/Lines/Score"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="HudPoints" type="Label" parent="Card/Lines/Score/Points"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"BoldLabel"
+theme_override_font_sizes/font_size = 24
+text = "0 points"
+
+[node name="HudNextMedal" type="Label" parent="Card/Lines/Score/Points"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "Bronze at 10"
+
+[node name="HudBalls" type="Label" parent="Card/Lines/Score"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"BoldLabel"
+theme_override_font_sizes/font_size = 20
+text = "Ball 1 / 10"
+
+[node name="HudResult" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -400.0
+offset_top = 24.0
+offset_right = 400.0
+offset_bottom = 120.0
+grow_horizontal = 2
+theme_override_constants/separation = 0
+
+[node name="HudHeadline" type="Label" parent="HudResult"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"BoldLabel"
+theme_override_font_sizes/font_size = 44
+text = "+3  TARGET"
+horizontal_alignment = 1
+
+[node name="HudDetail" type="Label" parent="HudResult"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "PERFECT!"
+horizontal_alignment = 1

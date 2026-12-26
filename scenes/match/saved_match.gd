@@ -16,16 +16,23 @@ const TOURNAMENT_SAVE_PATH: String = "user://us_open_match.tres"
 @export var input_devices: Array[int] = []
 ## Whether the match is the player's match of the saved tournament
 @export var in_tournament: bool = false
+## Whether the match is played at night
+@export var night_session: bool = false
 @export var match_data: MatchData
 
 
 static func create(
-	match_players: Array[PlayerData], devices: Array[int], tournament_match: bool, data: MatchData
+	match_players: Array[PlayerData],
+	devices: Array[int],
+	tournament_match: bool,
+	at_night: bool,
+	data: MatchData
 ) -> SavedMatch:
 	var saved := SavedMatch.new()
 	saved.players = match_players
 	saved.input_devices = devices
 	saved.in_tournament = tournament_match
+	saved.night_session = at_night
 	saved.match_data = data
 	return saved
 

@@ -21,6 +21,13 @@
 [ext_resource type="Script" path="res://scenes/match/warm_up.gd" id="26_warm_up"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud/player_graphics/tv_head_to_head_card.tscn" id="27_head_to_head"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud/player_graphics/player_facts_card.tscn" id="28_player_facts"]
+[ext_resource type="Script" path="res://scenes/match/crowd_director.gd" id="29_crowd_director"]
+[ext_resource type="Script" path="res://scenes/match/replay/point_recorder.gd" id="30_recorder"]
+[ext_resource type="PackedScene" path="res://scenes/match/replay/tv_replay.tscn" id="31_tv_replay"]
+[ext_resource type="PackedScene" path="res://scenes/match/close_call/close_call.tscn" id="32_close_call"]
+[ext_resource type="PackedScene" path="res://scenes/match/rituals/changeover.tscn" id="33_changeover"]
+[ext_resource type="PackedScene" path="res://scenes/match/rituals/match_ceremony.tscn" id="34_ceremony"]
+[ext_resource type="PackedScene" path="res://scenes/match/ball_kids/ball_kids.tscn" id="35_ball_kids"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4veo4"]
 resource_name = "bag_body"
@@ -161,7 +168,7 @@ player_facts = NodePath("../PlayerFactsCard")
 
 [node name="SkipPrompt" parent="." instance=ExtResource("25_skip_prompt")]
 
-[node name="MatchManager" parent="." unique_id=1993417814 node_paths=PackedStringArray("court", "stadium", "television_hud", "umpire", "crowd", "cameras", "commentary", "skip_prompt", "warm_up") instance=ExtResource("8_2s2ac")]
+[node name="MatchManager" parent="." unique_id=1993417814 node_paths=PackedStringArray("court", "stadium", "television_hud", "umpire", "crowd", "cameras", "commentary", "skip_prompt", "warm_up", "tv_replay", "close_call", "changeover", "ceremony") instance=ExtResource("8_2s2ac")]
 court = NodePath("../Stadium/Court")
 stadium = NodePath("../Stadium")
 television_hud = NodePath("../TelevisionHUD")
@@ -171,6 +178,10 @@ cameras = NodePath("../Stadium/Cameras")
 commentary = NodePath("../Commentary")
 skip_prompt = NodePath("../SkipPrompt")
 warm_up = NodePath("../WarmUp")
+tv_replay = NodePath("../TvReplay")
+close_call = NodePath("../CloseCall")
+changeover = NodePath("../Changeover")
+ceremony = NodePath("../MatchCeremony")
 
 [node name="MatchReplay" type="Node" parent="." unique_id=1093746211 node_paths=PackedStringArray("match_manager")]
 process_mode = 3
@@ -197,6 +208,35 @@ one_player = false
 
 [node name="Crowd" parent="." unique_id=1204219689 node_paths=PackedStringArray("crew") instance=ExtResource("16_4veo4")]
 crew = [NodePath("../Stadium/Courtside/Photographers"), NodePath("../Stadium/Courtside/CameraOperators")]
+
+[node name="CrowdDirector" type="Node" parent="." node_paths=PackedStringArray("match_manager", "crowd")]
+script = ExtResource("29_crowd_director")
+match_manager = NodePath("../MatchManager")
+crowd = NodePath("../Crowd")
+
+[node name="PointRecorder" type="Node" parent="." node_paths=PackedStringArray("match_manager")]
+script = ExtResource("30_recorder")
+match_manager = NodePath("../MatchManager")
+
+[node name="TvReplay" parent="." node_paths=PackedStringArray("match_manager", "cameras", "recorder") instance=ExtResource("31_tv_replay")]
+match_manager = NodePath("../MatchManager")
+cameras = NodePath("../Stadium/Cameras")
+recorder = NodePath("../PointRecorder")
+
+[node name="CloseCall" parent="." node_paths=PackedStringArray("recorder") instance=ExtResource("32_close_call")]
+recorder = NodePath("../PointRecorder")
+
+[node name="Changeover" parent="." node_paths=PackedStringArray("match_manager", "cameras", "seats") instance=ExtResource("33_changeover")]
+match_manager = NodePath("../MatchManager")
+cameras = NodePath("../Stadium/Cameras")
+seats = [NodePath("../Stadium/Courtside/Player1Bench/Seat"), NodePath("../Stadium/Courtside/Player2Bench/Seat")]
+
+[node name="MatchCeremony" parent="." node_paths=PackedStringArray("cameras", "crowd") instance=ExtResource("34_ceremony")]
+cameras = NodePath("../Stadium/Cameras")
+crowd = NodePath("../Crowd")
+
+[node name="BallKids" parent="." node_paths=PackedStringArray("match_manager") instance=ExtResource("35_ball_kids")]
+match_manager = NodePath("../MatchManager")
 
 [editable path="TelevisionHUD"]
 [editable path="Stadium"]

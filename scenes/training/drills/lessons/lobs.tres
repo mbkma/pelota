@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Drill" format=3 uid="uid://qklgjpo0ccl5"]
+
+[ext_resource type="Script" path="res://scenes/training/drills/drill.gd" id="1_drill"]
+
+[resource]
+script = ExtResource("1_drill")
+id = &"lobs"
+title = "Lobs"
+goal = "Lob the balls deep onto the mat, over an opponent at the net."
+tip = "Play the ball with the lob button: F, I with the keyboard alone, or B. The longer you hold it, the lower and faster the lob gets."
+shot = 3
+balls = 8
+bounces = PackedVector2Array(1.2, 8.5, -1.2, 8.5)
+scatter = 0.4
+speed = Vector2(22, 24)
+zones = Array[Rect2]([Rect2(-4.1, 7.6, 8.2, 4.2)])
+medals = Vector3i(9, 16, 24)

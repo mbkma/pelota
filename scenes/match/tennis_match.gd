@@ -40,7 +40,7 @@ func _enter_tree() -> void:
 
 func _ready() -> void:
 	if GlobalGameData.tournament:
-		match_manager.match_finished.connect(_record_tournament_match.unbind(1))
+		match_manager.match_decided.connect(_record_tournament_match.unbind(1))
 
 
 ## Adds the player of team `team_index`, with the player picked in the menu if there is one.

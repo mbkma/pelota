@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/props/hand_towel.glb" id="1_towel"]
+[ext_resource type="Script" path="res://scenes/match/rituals/hanging_prop.gd" id="2_hanging"]
+
+[node name="HandTowel" type="Node3D"]
+script = ExtResource("2_hanging")
+
+[node name="Mesh" parent="." instance=ExtResource("1_towel")]

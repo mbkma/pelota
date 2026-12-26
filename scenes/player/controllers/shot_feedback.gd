@@ -42,24 +42,37 @@ static func show(player: Player, kind: Kind, timing: Variant, spread: ShotRisk.S
 	var quality: float = minf(timing_quality, positioning)
 	player.mental_state.on_stroke(quality)
 	var miss: String = "" if kind == Kind.SERVE else predicted_miss(player)
+	var rating: String = "PERFECT!"
+	var color: Color = RATING_COLOR_PERFECT
 	if not miss.is_empty():
-		var cause: String = _miss_cause(miss, kind, timed, positioning, spread)
-		player.shot_rating_label.show_rating("%s\n%s" % [miss, cause], RATING_COLOR_BAD)
+		rating = "%s\n%s" % [miss, _miss_cause(miss, kind, timed, positioning, spread)]
+		color = RATING_COLOR_BAD
+		quality = 0.0
 	elif kind == Kind.REFLEX:
-		player.shot_rating_label.show_rating("REFLEX", RATING_COLOR_BAD)
+		rating = "REFLEX"
+		color = RATING_COLOR_BAD
 	elif quality >= RATING_PERFECT:
-		player.shot_rating_label.show_rating("PERFECT!", RATING_COLOR_PERFECT)
+		pass
 	elif quality >= RATING_GREAT:
-		player.shot_rating_label.show_rating("GREAT", RATING_COLOR_GREAT)
+		rating = "GREAT"
+		color = RATING_COLOR_GREAT
 	elif quality >= RATING_GOOD:
-		player.shot_rating_label.show_rating("GOOD", RATING_COLOR_GOOD)
-	elif positioning < timing_quality:
-		player.shot_rating_label.show_rating("OUT OF POSITION", RATING_COLOR_BAD)
-	elif not timed:
-		var miss_text: String = "MISTIMED" if kind == Kind.SERVE else "LATE"
-		player.shot_rating_label.show_rating(miss_text, RATING_COLOR_BAD)
+		rating = "GOOD"
+		color = RATING_COLOR_GOOD
 	else:
-		player.shot_rating_label.show_rating("EARLY", RATING_COLOR_BAD)
+		rating = _weakness(kind, timed, timing_quality, positioning)
+		color = RATING_COLOR_BAD
+	player.shot_rating_label.show_rating(rating, color)
+	player.shot_rated.emit(rating, quality)
+
+
+## What went wrong with a shot rated less than good
+static func _weakness(kind: Kind, timed: bool, timing_quality: float, positioning: float) -> String:
+	if positioning < timing_quality:
+		return "OUT OF POSITION"
+	if timed:
+		return "EARLY"
+	return "MISTIMED" if kind == Kind.SERVE else "LATE"
 
 
 ## How the ball `player` just hit misses the opponent's court ("NET", "WIDE" or "LONG") by its

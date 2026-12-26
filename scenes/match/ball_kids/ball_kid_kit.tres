@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="KitDesign" format=3]
+
+[ext_resource type="Script" uid="uid://cd0bttd1hdx0f" path="res://scenes/player/kit/kit_design.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/textures/players/kit/shirt_shoulders.png" id="2_shirt"]
+
+[resource]
+script = ExtResource("1_script")
+shirt_pattern = ExtResource("2_shirt")
+shirt_color = Color(0.93, 0.94, 0.96, 1)
+shirt_second_color = Color(0.05, 0.09, 0.28, 1)
+shirt_trim_color = Color(0.86, 0.72, 0.16, 1)
+shorts_color = Color(0.05, 0.09, 0.28, 1)
+shorts_second_color = Color(0.05, 0.09, 0.28, 1)
+shorts_trim_color = Color(0.86, 0.72, 0.16, 1)
+socks_color = Color(0.95, 0.95, 0.95, 1)

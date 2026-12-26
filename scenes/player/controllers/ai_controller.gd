@@ -69,8 +69,14 @@ const EARLINESS_VARIATION: float = 0.15
 ## closer, fully from SHORT_BALL_DEPTH.y.
 const SHORT_BALL_EARLINESS: float = 0.9
 const SHORT_BALL_DEPTH: Vector2 = Vector2(10.0, 7.5)
-## Highest ball (m) the AI volleys; a higher ball is let bounce.
-const VOLLEY_MAX_HEIGHT: float = 2.3
+## How far (m) to the side the AI waits for a serve, and moves back to after its own shot, for an
+## opponent that always serves or hits there (see OpponentMemory)
+const SERVE_LEAN: float = 0.6
+const RALLY_LEAN: float = 0.6
+## Seconds the AI reacts earlier to a serve going where the opponent always serves, and later to one
+## that does not
+const EXPECTED_SERVE_TIME: float = 0.07
+const SURPRISING_SERVE_TIME: float = 0.05
 ## Share of the top speed the AI recovers at: it jogs back into position rather than sprinting,
 ## so like a tracked pro it is often still on its way when the opponent hits.
 const RECOVERY_SPEED_FACTOR: float = 0.7
@@ -79,7 +85,12 @@ const RECOVERY_SPEED_FACTOR: float = 0.7
 const APPROACH_SPEED_FACTORS: Array[float] = [0.45, 0.55, 0.65, 0.75, 0.85]
 const APPROACH_SET_TIME: float = 0.75
 
+## A shot within this distance (m) of the middle goes neither cross court nor down the line
+const MIDDLE_WIDTH: float = 0.8
+
 var _strategy: PointStrategy
+## Seconds the serve coming in is reacted to later than usual (see _surprise_of)
+var _serve_surprise: float = 0.0
 ## Stroke handed to the player (queued by the controller, executed by the player)
 var _pending_stroke: Stroke = null
 var _current_phase: Phase = Phase.ANTICIPATION
@@ -116,7 +127,7 @@ func update(delta: float) -> void:
 	match _current_phase:
 		Phase.ANTICIPATION:
 			_incoming_time = _incoming_time + delta if _is_ball_incoming() else 0.0
-			if _incoming_time >= REACTION_TIME + player.ball.reaction_delay:
+			if _incoming_time >= _reaction_time():
 				_current_phase = Phase.LOCK_IN
 		Phase.LOCK_IN:
 			_lock_in()
@@ -136,6 +147,11 @@ func get_aim_marker_position() -> Variant:
 	if _pending_stroke:
 		return _pending_stroke.stroke_target
 	return null
+
+
+## Plays at the net from now on.
+func take_net() -> void:
+	_plays_at_net = true
 
 
 func get_current_phase() -> Phase:
@@ -166,12 +182,98 @@ func _reset_to_anticipation() -> void:
 	_approach_speed = 1.0
 
 
+## Notes where the opponent serves and hits to.
+func watch_shot(is_serve: bool) -> void:
+	_serve_surprise = 0.0
+	var opponent: Player = player.opponent
+	var landing: Variant = null
+	for step in player.ball.predict_trajectory():
+		if step.bounces > 0:
+			landing = step.point
+			break
+	if landing == null or signf(landing.z) != signf(player.global_position.z):
+		return
+	if is_serve:
+		var from_side: int = int(signf(opponent.global_position.x))
+		var spot: OpponentMemory.ServeSpot = OpponentMemory.serve_spot_at(landing.x)
+		_serve_surprise = _surprise_of(from_side, spot)
+		_strategy.memory.see_serve(from_side, spot)
+		return
+	var stroke: Stroke = opponent.queued_stroke
+	if stroke.is_volley() or stroke.is_lob():
+		return
+	var ball_side: AiPointContext.BallSide = (
+		AiPointContext.BallSide.FOREHAND
+		if stroke.is_forehand()
+		else AiPointContext.BallSide.BACKHAND
+	)
+	if absf(landing.x) > MIDDLE_WIDTH:
+		_strategy.memory.see_shot(
+			ball_side, signf(landing.x) != signf(player.ball.global_position.x)
+		)
+
+
+func point_played(won: bool) -> void:
+	_strategy.point_played(won)
+
+
+## Leans toward where the opponent likes to serve.
+func get_return_lean(marker: Vector3) -> float:
+	var from_side: int = -int(signf(marker.x))
+	var wide: float = _strategy.memory.serve_habit(from_side, OpponentMemory.ServeSpot.WIDE)
+	var to_t: float = _strategy.memory.serve_habit(from_side, OpponentMemory.ServeSpot.T)
+	return (wide - to_t) * SERVE_LEAN * signf(marker.x) * _adaptation()
+
+
+## Seconds the AI takes to react to the shot coming in.
+func _reaction_time() -> float:
+	return (
+		REACTION_TIME
+		+ player.ball.reaction_delay
+		+ GameplaySettings.get_ai_difficulty(player).reaction_delay
+		+ _serve_surprise
+	)
+
+
+## Seconds a serve from `from_side` to `spot` is reacted to later, negative if it was expected.
+func _surprise_of(from_side: int, spot: OpponentMemory.ServeSpot) -> float:
+	var expected: float = _strategy.memory.serve_habit(from_side, spot)
+	if expected > 0.0:
+		return -EXPECTED_SERVE_TIME * expected * _adaptation()
+	var other: float = 0.0
+	for other_spot: OpponentMemory.ServeSpot in OpponentMemory.ServeSpot.values():
+		other = maxf(other, _strategy.memory.serve_habit(from_side, other_spot))
+	return SURPRISING_SERVE_TIME * other * _adaptation()
+
+
+## How far (m, along x) to the side the AI recovers to after a shot to `target`: toward where the
+## opponent likes to hit from there.
+func _recovery_lean(target: Vector3) -> float:
+	if absf(target.x) < MIDDLE_WIDTH:
+		return 0.0
+	var forehand: float = player.opponent.model.forehand_direction().x
+	var ball_side: AiPointContext.BallSide = (
+		AiPointContext.BallSide.FOREHAND
+		if target.x * forehand > 0.0
+		else AiPointContext.BallSide.BACKHAND
+	)
+	var cross: float = _strategy.memory.cross_habit(ball_side)
+	return -signf(target.x) * cross * RALLY_LEAN * _adaptation()
+
+
+func _adaptation() -> float:
+	return GameplaySettings.get_ai_difficulty(player).adaptation
+
+
 ## Whether the ball flies toward the player fast enough to prepare a stroke.
 func _is_ball_incoming() -> bool:
 	var ball_velocity: Vector3 = player.ball.velocity
 	if ball_velocity.length() <= INCOMING_MIN_SPEED:
 		return false
 	var to_player: Vector3 = player.global_position - player.ball.global_position
+	# On the ground: a lob climbs steeply.
+	to_player.y = 0.0
+	ball_velocity.y = 0.0
 	return to_player.angle_to(ball_velocity) < INCOMING_ANGLE
 
 
@@ -234,16 +336,16 @@ func _choose_earliness(window: ContactWindow) -> float:
 
 ## Where the AI volleys the ball: at the net, or when the ball comes into the net zone out of
 ## the air, it steps in and takes it before the bounce if it gets there in time and the ball is
-## not too high. Null if the ball is let bounce.
+## not too high. A ball dropping from high up is smashed. Null if the ball is let bounce.
 func _volley_step(trajectory: Array[TrajectoryStep]) -> TrajectoryStep:
 	var step: TrajectoryStep = _closest_playable_step(trajectory)
+	var overhead: TrajectoryStep = _smash_step(trajectory, 1.0)
+	if overhead:
+		return overhead
 	var volley_chance: bool = step != null and step.is_volley_contact() and step.is_in_net_zone()
 	if not (_plays_at_net or volley_chance):
 		return null
-	var intercept: TrajectoryStep = _volley_intercept_step(trajectory, 1.0)
-	if intercept and intercept.point.y <= VOLLEY_MAX_HEIGHT:
-		return intercept
-	return null
+	return _volley_intercept_step(trajectory, 1.0)
 
 
 ## After hitting, maybe follows a good offensive shot to the net, then covers the angles of the
@@ -267,11 +369,13 @@ func _on_player_ball_hit() -> void:
 			DebugLogger.log(self, "Following the attack to the net")
 	var depth: float = NET_POSITION_DEPTH if _plays_at_net else _recovery_depth(hit_stroke, landing)
 	var recovery: Vector3 = _calculate_angle_bisector_position(hit_stroke.stroke_target, depth)
+	recovery.x += _recovery_lean(hit_stroke.stroke_target)
 	_recovering = not approaches
 	if approaches:
 		player.request_move_to(recovery)
 	else:
 		player.move_to_defensive_position(recovery)
+	_strategy.stroke_hit(hit_stroke.stroke_target)
 	_reset_to_anticipation()
 
 

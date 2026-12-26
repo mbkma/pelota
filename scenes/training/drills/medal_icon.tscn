@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://3vlopsvml7l4"]
+
+[ext_resource type="Script" path="res://scenes/training/drills/medal_icon.gd" id="1_medal"]
+
+[node name="MedalIcon" type="Control"]
+custom_minimum_size = Vector2(48, 48)
+mouse_filter = 2
+script = ExtResource("1_medal")

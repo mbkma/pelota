@@ -42,9 +42,9 @@
 ## The aim marker shows the landing area: every shot draws one random direction inside it,
 ## and the ball lands at the aim plus that direction times the current radius.
 ## Positioning: after the stroke button is pressed the player only shuffles toward the ball at
-## SHOT_ADJUST_SPEED (a direction held toward it runs at full speed and brakes at the ball), so
-## getting into position beforehand matters; a ball met off the racket's
-## sweet spot loses pace and accuracy (see ContactQuality). The player decides how early to take a
+## GameplaySettings.POSITIONING_SPEED (a direction held toward it runs at full speed and brakes at
+## the ball), so getting into position beforehand matters; a ball met off the racket's sweet spot
+## loses pace and accuracy (see ContactQuality). The player decides how early to take a
 ## groundstroke (see ContactWindow) by where it stands: it meets the ball at the point of the
 ## contact window closest to it, so stepping in takes the ball early on the rise (more pace but
 ## harder to time) and staying back takes it late (safer but weaker). A marker shows the standard
@@ -56,6 +56,9 @@
 ## before the bounce. A volley is a short punch: holding the button charges nothing, its pace
 ## is mostly the incoming pace sent back, and only a ball above the net can be put away (see
 ## ContactQuality). The drop shot button plays a drop volley.
+## A lob goes high over a player at the net: a tapped one very high, to win time, a held one low and
+## with topspin, to win the point. The topspin button smashes a ball dropping from high up that the
+## player gets under in time; out of position or badly timed a smash goes wrong.
 ## Player stats shape all of it: shot side and volley skill set the stroke speed, spin skills
 ## the spin, timing widens the perfect windows, precision (shot control, return skill, net game,
 ## serve accuracy, all reduced by pressure) shrinks the landing area and touch that of drop
@@ -90,9 +93,6 @@ const FULL_CHARGE_TIME: float = 0.8
 const SERVE_SLIDE_LOOKAHEAD: float = 1.1
 ## Closest the server may stand to the center mark (m).
 const SERVE_CENTER_MARGIN: float = 0.3
-## Speed factor of the automatic adjustment toward the ball once a stroke button is pressed;
-## the player has to get into position on their own to arrive in time and set.
-const SHOT_ADJUST_SPEED: float = 0.75
 ## A shot keeps its side (forehand or backhand) until the ball passes this far (m) on the other
 ## side of the player: switching sides starts the swing anew.
 const SIDE_SWITCH_MARGIN: float = 0.3
@@ -257,6 +257,8 @@ func on_lifecycle_phase_changed(current_phase: MatchLifecycleBus.Phase) -> void:
 		MatchLifecycleBus.Phase.RALLY:
 			if _mode == Mode.SERVE_SWING:
 				_enter_free_mode()
+			# A serve comes in from now on: until it was hit, there was only its toss to go by.
+			_meeting.clear()
 		MatchLifecycleBus.Phase.POINT_ENDED, MatchLifecycleBus.Phase.IDLE:
 			_enter_free_mode()
 			_aim.reset()
@@ -266,14 +268,30 @@ func on_lifecycle_phase_changed(current_phase: MatchLifecycleBus.Phase) -> void:
 func get_move_direction() -> Vector3:
 	match _mode:
 		Mode.FREE, Mode.REFLEX:
-			return _guided_direction(_to_world(_get_direction()), _is_ball_incoming())
+			var given: Vector3 = _to_world(_get_direction())
+			if given == Vector3.ZERO and _runs_to_ball():
+				player.request_move_to(_meeting.position)
+				return player.compute_move_dir()
+			return _guided_direction(given, _is_ball_incoming())
 		Mode.SHOT:
 			if _moves_freely():
 				return _direction_to_spot(_to_world(_get_direction()))
-			return player.compute_move_dir(SHOT_ADJUST_SPEED)
+			return player.compute_move_dir(GameplaySettings.get_positioning_speed())
 		Mode.SERVE_READY:
 			return _serve_slide_direction()
 	return Vector3.ZERO
+
+
+## Whether the player gets into position by itself (see GameplaySettings.runs_to_ball).
+func _runs_to_ball() -> bool:
+	return (
+		GameplaySettings.runs_to_ball()
+		and _mode == Mode.FREE
+		and not is_strolling()
+		and errand == null
+		and _is_ball_incoming()
+		and _meeting.position != null
+	)
 
 
 func get_stroke() -> Stroke:
@@ -473,15 +491,24 @@ func _moves_freely() -> bool:
 ## player.
 func _shot_contact_step() -> TrajectoryStep:
 	var trajectory: Array[TrajectoryStep] = player.ball.predict_trajectory()
+	var adjust_speed: float = GameplaySettings.get_positioning_speed()
+	if _stroke_action == InputDevice.Action.STRIKE and _mode == Mode.SHOT:
+		var overhead: TrajectoryStep = _smash_step(
+			trajectory, adjust_speed, _pending_stroke != null and _pending_stroke.is_smash()
+		)
+		if overhead:
+			return overhead
 	var step: TrajectoryStep = _closest_playable_step(trajectory)
-	if step and step.is_in_net_zone() and step.is_volley_contact():
-		var intercept: TrajectoryStep = _volley_intercept_step(trajectory, SHOT_ADJUST_SPEED)
+	if step and step.is_in_net_zone() and step.is_volley_contact() and not step.is_smash_contact():
+		var intercept: TrajectoryStep = _volley_intercept_step(trajectory, adjust_speed)
 		return intercept if intercept else step
 	if not _meeting.window:
 		return step
 	var closest_contact: TrajectoryStep = null
 	var closest_distance: float = INF
 	for candidate in _meeting.window.steps_in(trajectory):
+		if candidate.point.y > MAX_GROUNDSTROKE_HEIGHT:
+			continue
 		var distance: float = absf(ideal_position_for_step(candidate).z - player.global_position.z)
 		if distance < closest_distance:
 			closest_contact = candidate
@@ -619,6 +646,11 @@ func _build_rally_stroke(step: TrajectoryStep) -> Stroke:
 	# A volley has no backswing to charge.
 	if not _is_volley_shot:
 		stroke.attack_power *= _charge01()
+	if stroke.is_lob():
+		stroke.apex_height = lerpf(GameConstants.LOB_APEX.x, GameConstants.LOB_APEX.y, _charge01())
+		stroke.stroke_spin.y = lerpf(
+			GameConstants.LOB_SPIN.x, GameConstants.LOB_SPIN.y, _charge01()
+		)
 	stroke.intended_stroke_power = stroke.stroke_power
 	_base_stroke_power = stroke.stroke_power
 	_base_attack_power = stroke.attack_power
@@ -733,7 +765,17 @@ func _is_ball_incoming() -> bool:
 		return false
 	var own_side: float = signf(player.global_position.z)
 	var ball_in_front: bool = (ball.global_position.z - player.global_position.z) * own_side < 0.0
-	return ball.velocity.z * own_side > 0.0 and ball_in_front
+	return ball.velocity.z * own_side > 0.0 and (ball_in_front or _flies_overhead(ball))
+
+
+## Whether a ball behind the player can still be played farther back (a lob it runs after).
+func _flies_overhead(ball: Ball) -> bool:
+	return (
+		_meeting.window != null
+		and _meeting.lands_behind
+		and ball.bounces_since_stroke <= 1
+		and absf(ball.global_position.z) < _meeting.window.late_depth
+	)
 
 
 ## Whether the ball is between the player and its own baseline: it got past the player.
@@ -742,7 +784,8 @@ func _has_ball_passed() -> bool:
 	if not is_instance_valid(ball):
 		return true
 	var own_side: float = signf(player.global_position.z)
-	return (ball.global_position.z - player.global_position.z) * own_side > 0.0
+	var is_behind: bool = (ball.global_position.z - player.global_position.z) * own_side > 0.0
+	return is_behind and not _flies_overhead(ball)
 
 
 ## Device direction relative to this player (x = right, y = forward).
@@ -795,6 +838,8 @@ func _serve_slide_direction() -> Vector3:
 func _rally_aim_target() -> Vector3:
 	var contact_height: float = _pending_stroke.step.point.y if _pending_stroke else 0.0
 	var is_drop: bool = _stroke_action == InputDevice.Action.DROP_SHOT
+	if _stroke_action == InputDevice.Action.LOB and not _is_volley_shot:
+		return _aim.lob_target(player)
 	return _aim.rally_target(player, is_drop, _is_volley_shot, contact_height)
 
 

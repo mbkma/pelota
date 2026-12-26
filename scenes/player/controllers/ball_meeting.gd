@@ -10,6 +10,8 @@ var window: ContactWindow = null
 var position: Variant = null
 ## Positions of the earliest and the latest groundstroke contact; empty for a volley
 var position_range := PackedVector3Array()
+## Whether the ball lands behind the player: a lob it has to run after
+var lands_behind: bool = false
 var _placed: bool = false
 
 
@@ -21,6 +23,10 @@ func place(controller: Controller) -> void:
 	_placed = true
 	var trajectory: Array[TrajectoryStep] = controller.player.ball.predict_trajectory()
 	window = controller.contact_window(trajectory)
+	for landing in trajectory:
+		if landing.bounces == 1:
+			lands_behind = absf(landing.point.z) > absf(controller.player.global_position.z)
+			break
 	var step: TrajectoryStep = controller.get_ideal_contact_step(trajectory, window)
 	if not step:
 		return
@@ -35,4 +41,5 @@ func clear() -> void:
 	window = null
 	position = null
 	position_range = PackedVector3Array()
+	lands_behind = false
 	_placed = false

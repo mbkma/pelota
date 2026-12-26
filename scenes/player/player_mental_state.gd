@@ -5,6 +5,8 @@
 ##   or match point and a tiebreak add a little.
 ## - Confidence comes mostly from the score standing and the games won lately, and a little from
 ##   well-hit strokes.
+## - Boldness is how much the player dares: it plays safe defending a break, set or match point,
+##   and goes for its shots with a clear lead in the game.
 ## Composure and clutch are the player's traits: they absorb part of the pressure (see
 ## pressure_modifier).
 class_name PlayerMentalState
@@ -37,10 +39,19 @@ const CONFIDENCE_FROM_FORM: float = 0.08
 const MOMENTUM_ADAPTATION: float = 0.35
 const FORM_ADAPTATION: float = 0.12
 
+## Boldness lost defending a big point (by its DEFENDING_PRESSURE), and by the player's clutch how
+## much of that shows; gained with a break, set or match point of its own, and per point ahead
+const DEFENDING_CAUTION: float = 1.0
+const CLUTCH_CAUTION: Vector2 = Vector2(1.0, 0.5)
+const CLOSING_BOLDNESS: float = 0.1
+const LEAD_BOLDNESS: float = 0.22
+
 var composure: float
 var clutch: float
 var confidence: float = 0.5
 var pressure: float = 0.0
+## How much the player risks on the next point, in [-1, 1] (0: as always)
+var boldness: float = 0.0
 ## Games won (1) or lost (-1) lately, recent ones weighing most
 var _momentum: float = 0.0
 ## How well the player has hit the ball lately, in [-1, 1]
@@ -66,6 +77,7 @@ func before_point(score: Score, player_index: int) -> void:
 		0.0,
 		1.0
 	)
+	boldness = _situation_boldness(score, player_index)
 	confidence = lerpf(confidence, situation_confidence, CONFIDENCE_ADAPTATION)
 
 
@@ -95,3 +107,14 @@ func _situation_pressure(score: Score, player_index: int) -> float:
 	var deficit: float = maxf(-score.standing(player_index), 0.0)
 	var trailing: float = TRAILING_PRESSURE * 4.0 * deficit * (1.0 - deficit)
 	return clampf(big_point + trailing, 0.0, 1.0)
+
+
+func _situation_boldness(score: Score, player_index: int) -> float:
+	var defending: float = DEFENDING_PRESSURE.get(score.point_importance(1 - player_index), 0.0)
+	if defending > 0.0:
+		return -DEFENDING_CAUTION * defending * lerpf(CLUTCH_CAUTION.x, CLUTCH_CAUTION.y, clutch)
+	var points: Array[int] = score.tiebreak_points if score.is_tiebreak else score.points
+	var value: float = LEAD_BOLDNESS * (points[player_index] - points[1 - player_index])
+	if score.point_importance(player_index) >= Score.PointImportance.BREAK:
+		value += CLOSING_BOLDNESS
+	return clampf(value, -1.0, 1.0)

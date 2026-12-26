@@ -1,0 +1,89 @@
+[gd_resource type="Resource" script_class="AnimationSetImport" format=3]
+
+[ext_resource type="Script" uid="uid://b8hbrkn7o3y3c" path="res://scenes/player/rig/animation_set_import.gd" id="1_set"]
+[ext_resource type="Script" uid="uid://l46m2y770xo0" path="res://scenes/player/rig/animation_clip_import.gd" id="2_clip"]
+
+[sub_resource type="Resource" id="walk"]
+script = ExtResource("2_clip")
+source = &"walk_built"
+name = &"walk"
+loop = true
+cycle_time = 1.117
+travel_speed = 1.15
+
+[sub_resource type="Resource" id="fist_pump"]
+script = ExtResource("2_clip")
+source = &"fist_pump_built"
+name = &"fist_pump"
+
+[sub_resource type="Resource" id="roar"]
+script = ExtResource("2_clip")
+source = &"roar_built"
+name = &"roar"
+
+[sub_resource type="Resource" id="check_strings"]
+script = ExtResource("2_clip")
+source = &"check_strings_built"
+name = &"check_strings"
+
+[sub_resource type="Resource" id="hang_head"]
+script = ExtResource("2_clip")
+source = &"hang_head_built"
+name = &"hang_head"
+
+[sub_resource type="Resource" id="handshake"]
+script = ExtResource("2_clip")
+source = &"handshake_built"
+name = &"handshake"
+
+[sub_resource type="Resource" id="handshake_left"]
+script = ExtResource("2_clip")
+source = &"handshake_left_built"
+name = &"handshake_left"
+
+[sub_resource type="Resource" id="wave"]
+script = ExtResource("2_clip")
+source = &"wave_built"
+name = &"wave"
+
+[sub_resource type="Resource" id="lift_trophy"]
+script = ExtResource("2_clip")
+source = &"lift_trophy_built"
+name = &"lift_trophy"
+
+[sub_resource type="Resource" id="sit"]
+script = ExtResource("2_clip")
+source = &"sit_built"
+name = &"sit"
+loop = true
+
+[sub_resource type="Resource" id="sit_towel"]
+script = ExtResource("2_clip")
+source = &"sit_towel_built"
+name = &"sit_towel"
+loop = true
+
+[sub_resource type="Resource" id="kneel"]
+script = ExtResource("2_clip")
+source = &"kneel_built"
+name = &"kneel"
+loop = true
+
+[sub_resource type="Resource" id="stand_by"]
+script = ExtResource("2_clip")
+source = &"stand_by_built"
+name = &"stand_by"
+loop = true
+
+[sub_resource type="Resource" id="pick_up"]
+script = ExtResource("2_clip")
+source = &"pick_up_built"
+name = &"pick_up"
+markers = Dictionary[StringName, float]({
+&"grab": 0.42
+})
+
+[resource]
+script = ExtResource("1_set")
+output_dir = "res://scenes/player/animations"
+clips = Array[ExtResource("2_clip")]([SubResource("walk"), SubResource("fist_pump"), SubResource("roar"), SubResource("check_strings"), SubResource("hang_head"), SubResource("handshake"), SubResource("handshake_left"), SubResource("wave"), SubResource("lift_trophy"), SubResource("sit"), SubResource("sit_towel"), SubResource("kneel"), SubResource("stand_by"), SubResource("pick_up")])

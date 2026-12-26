@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="Drill" format=3 uid="uid://bs65pkyfsgayj"]
+
+[ext_resource type="Script" path="res://scenes/training/drills/drill.gd" id="1_drill"]
+
+[resource]
+script = ExtResource("1_drill")
+id = &"volleys"
+title = "Volleys"
+goal = "Put the volleys away into the corners."
+tip = "Step in and take the ball in front of you. Low balls have to be lifted: aim them deep instead of close to the lines."
+shot = 1
+balls = 12
+start = Vector2(0, 3.4)
+bounces = PackedVector2Array(1.8, 9.5, -1.8, 9.5, 0.8, 9.0, -0.8, 9.0)
+scatter = 0.4
+speed = Vector2(20, 23)
+spin = Vector3(0, 0, 0)
+machine = Vector2(0, 9.5)
+zones = Array[Rect2]([Rect2(-4.1, 6.0, 2.3, 5.8), Rect2(1.8, 6.0, 2.3, 5.8)])
+medals = Vector3i(14, 22, 32)
