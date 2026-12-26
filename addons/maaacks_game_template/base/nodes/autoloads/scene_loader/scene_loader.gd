@@ -57,16 +57,23 @@ func get_resource() -> Resource:
 func change_scene_to_resource() -> void:
 	if debug_enabled:
 		return
-	var err = get_tree().change_scene_to_packed(get_resource())
-	if err:
-		push_error("failed to change scenes: %d" % err)
-		get_tree().quit()
+	_change_scene(get_tree().change_scene_to_packed.bind(get_resource()))
 
 func change_scene_to_loading_screen() -> void:
 	_background_loading = false
-	var err = get_tree().change_scene_to_packed(_loading_screen)
+	_change_scene(get_tree().change_scene_to_packed.bind(_loading_screen))
+
+## Calls `change` right after everything waiting for the next process frame has run. The old scene
+## leaves the tree at once but is only freed later in the frame: changed at any other time, its
+## coroutines would go on in between without a tree.
+func _change_scene(change : Callable) -> void:
+	await get_tree().process_frame
+	_apply_scene_change.call_deferred(change)
+
+func _apply_scene_change(change : Callable) -> void:
+	var err = change.call()
 	if err:
-		push_error("failed to change scenes to loading screen: %d" % err)
+		push_error("failed to change scenes: %d" % err)
 		get_tree().quit()
 
 func set_loading_screen(value : String) -> void:
@@ -89,7 +96,7 @@ func _check_loading_screen() -> bool:
 	return true
 
 func reload_current_scene() -> void:
-	get_tree().reload_current_scene()
+	_change_scene(get_tree().reload_current_scene)
 
 func load_scene(scene_path : String, in_background : bool = false) -> void:
 	if scene_path == null or scene_path.is_empty():
