@@ -66,6 +66,7 @@ shot_power = 0.78
 topspin = 0.66
 court_position = -0.35
 consistency = 0.84
+drop_shots = 0.6
 
 [sub_resource type="Resource" id="Resource_b8k06"]
 script = ExtResource("4_txhwo")

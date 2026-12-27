@@ -12,7 +12,9 @@ const MIN_CONTACT_HEIGHT: float = 0.2
 ## Farthest (m) a volleying player steps in toward the net to cut the ball off
 const VOLLEY_STEP_IN: float = 1.5
 ## Time (s) a volleying player wants to be in place before contact, to set for the punch
-const VOLLEY_SETUP_TIME: float = 0.2
+const VOLLEY_SETUP_TIME: float = 0.1
+## Latest (s) a player gets to a volley it still goes for: it plays it reaching out on the run
+const VOLLEY_LUNGE_TIME: float = 0.25
 ## Time (s) a player wants to be under the ball before it smashes it
 const SMASH_SETUP_TIME: float = 0.25
 ## A player backs off farther than MAX_RETREAT from a ball that bounces up higher than this (m), as
@@ -21,10 +23,11 @@ const HIGH_BOUNCE: float = 1.6
 ## Highest ball (m) a groundstroke reaches
 const MAX_GROUNDSTROKE_HEIGHT: float = 1.85
 ## Covering the court on its own: share of the top speed, distance (m) behind the baseline, and the
-## distance (m) from the net a player closer to it stays at instead.
+## distance (m) from the net from which on a player closes in to volley instead: from around the
+## service line it is nearer to the net than to the baseline.
 const COVER_SPEED_FACTOR: float = 0.55
 const COVER_BEHIND_BASELINE: float = 0.9
-const COVER_NET_DEPTH: float = 7.0
+const COVER_NET_DEPTH: float = 8.5
 ## After a point the player watches the ball for STROLL_DELAY seconds, then walks back behind the
 ## baseline at STROLL_SPEED_FACTOR of its top speed, unless it is within STROLL_MIN_DISTANCE (m):
 ## to where it plays the next point from.
@@ -306,8 +309,9 @@ func ideal_position_for_step(step: TrajectoryStep) -> Vector3:
 
 ## Where a player in the net zone volleys the ball flying along `trajectory`, running at
 ## `speed_factor` of its top speed: like a net player cutting the ball off, it steps in and meets
-## the ball as early as it can be there and set, at most VOLLEY_STEP_IN closer to the net. Null if
-## the ball cannot be volleyed in time.
+## the ball as early as it can be there and set, at most VOLLEY_STEP_IN closer to the net. A ball it
+## cannot be set for is met where it is least late, reaching out. Null if the ball cannot be
+## volleyed in time.
 func _volley_intercept_step(
 	trajectory: Array[TrajectoryStep], speed_factor: float
 ) -> TrajectoryStep:
@@ -315,6 +319,8 @@ func _volley_intercept_step(
 	var closest_depth: float = maxf(
 		absf(player.global_position.z) - VOLLEY_STEP_IN, GameConstants.VOLLEY_MIN_NET_DISTANCE
 	)
+	var least_late: TrajectoryStep = null
+	var least_lateness: float = VOLLEY_LUNGE_TIME
 	for step in trajectory:
 		if not step.is_volley_contact():
 			break
@@ -325,9 +331,13 @@ func _volley_intercept_step(
 		var body_position: Vector3 = ideal_position_for_step(step)
 		if absf(body_position.z) < closest_depth:
 			continue
-		if player.time_to_reach(body_position, speed_factor) <= step.time - VOLLEY_SETUP_TIME:
+		var lateness: float = player.time_to_reach(body_position, speed_factor) - step.time
+		if lateness <= -VOLLEY_SETUP_TIME:
 			return step
-	return null
+		if lateness < least_lateness:
+			least_late = step
+			least_lateness = lateness
+	return least_late
 
 
 ## Where a player smashes the ball flying along `trajectory`, running at `speed_factor` of its top
@@ -411,6 +421,8 @@ func _cover_court(target: Vector3) -> void:
 	var depth: float = absf(player.global_position.z)
 	if depth > COVER_NET_DEPTH:
 		depth = GameConstants.COURT_LENGTH_HALF + COVER_BEHIND_BASELINE
+	else:
+		depth = minf(depth, GameConstants.NET_POSITION_DEPTH)
 	player.move_to_defensive_position(_calculate_angle_bisector_position(target, depth))
 
 

@@ -71,14 +71,16 @@ func _reset_momentum() -> void:
 
 
 ## Direction toward the current movement target, its length the share of the top speed toward
-## the target that still allows stopping there, at most `speed_factor`.
+## the target that still allows stopping there, at most `speed_factor`. A player late for a ball it
+## has to meet in `seconds_left` does not brake: it runs through it.
 func compute_direction(
 	body_position: Vector3,
 	facing: Vector3,
 	stats: PlayerRuntimeStats,
 	stamina01: float,
 	move_speed: float,
-	speed_factor: float = 1.0
+	speed_factor: float = 1.0,
+	seconds_left: float = INF
 ) -> Vector3:
 	if _target == null:
 		return Vector3.ZERO
@@ -91,9 +93,20 @@ func compute_direction(
 
 	var direction: Vector3 = offset / distance
 	var max_speed: float = top_speed(direction, facing, stats, stamina01, move_speed)
+	if _braked_run_time(distance, max_speed * speed_factor) > seconds_left:
+		return direction
 	var stopping_speed: float = sqrt(2.0 * arrival_deceleration() * distance)
 	var input_strength: float = clampf(stopping_speed / maxf(max_speed, 0.001), 0.0, speed_factor)
 	return direction * input_strength
+
+
+## Seconds a player running at `speed` takes for the last `distance` (m) to its target if it brakes
+## to stop there.
+static func _braked_run_time(distance: float, speed: float) -> float:
+	var braking_distance: float = speed * speed / (2.0 * arrival_deceleration())
+	if distance <= braking_distance:
+		return sqrt(2.0 * distance / arrival_deceleration())
+	return distance / maxf(speed, 0.001) + speed / (2.0 * arrival_deceleration())
 
 
 ## Top speed (m/s) running in `move_direction`: the base speed scaled by the player's stats,

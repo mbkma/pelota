@@ -2,9 +2,11 @@
 ## AI watches the opponent: it plays into the open court the farther the opponent is out of
 ## position, and it uses a short ball: it attacks it, and with the opponent in position it plays
 ## a short angle cross court to pull the opponent out wide for the next shot. It lobs an opponent at
-## the net, and when it is stretched itself. It plays more to the opponent's weaker side, repeats
-## the shots that have won points (see OpponentMemory), follows a shot out wide with one into the
-## court it opened, and risks less or more by the score (see PlayerMentalState.boldness).
+## the net, and in despair when it only just gets to a ball wide of the court. It plays drop shots
+## when the opponent stands deep, the more the farther it is inside the court itself. It plays more
+## to the opponent's weaker side, repeats the shots that have won points (see OpponentMemory),
+## follows a shot out wide with one into the court it opened, and risks less or more by the score
+## (see PlayerMentalState.boldness).
 class_name ShotPlanner
 extends RefCounted
 
@@ -31,8 +33,23 @@ const ANGLE_MIN_OPPORTUNITY: float = 0.5
 ## Chance of a lob over an opponent at the net with a ball the player is in position for, and with
 ## one it is stretched for
 const LOB_CHANCE: Vector2 = Vector2(0.2, 0.55)
-## Chance of a high lob to win time for a stretched player with the opponent at the baseline
-const DEFENSIVE_LOB_CHANCE: float = 0.18
+## Chance of a high lob to win time, with the opponent at the baseline, for a player that stretches
+## (see AiPointContext.stretch) DESPERATE or more for a ball at least DESPERATE_WIDTH (m) from the
+## middle. Any other ball is played back normally.
+const DEFENSIVE_LOB_CHANCE: float = 0.12
+const DESPERATE: float = 1.6
+const DESPERATE_WIDTH: float = 4.0
+## Chance of a drop shot of a player who loves them (see AiPlayStyle.drop_shots) with the opponent
+## fully back, on the baseline and from DROP_DEPTH.y (m from the net) on
+const DROP_CHANCE: Vector2 = Vector2(0.06, 0.45)
+const DROP_DEPTH: Vector2 = Vector2(13.0, 8.0)
+## Depth (m from the net) of the opponent from which a drop shot makes sense, and from which fully
+const DROP_OPPONENT_DEPTH: Vector2 = Vector2(11.0, 13.5)
+## A drop shot takes time and touch: the most a player stretches for the ball, the fastest it comes
+## (m/s off the opponent's racket) and the lowest and highest it is met (m)
+const DROP_MAX_STRETCH: float = 1.0
+const DROP_MAX_PACE: float = 38.0
+const DROP_HEIGHT: Vector2 = Vector2(0.45, 1.5)
 ## Attack chance added with full boldness (taken away with none)
 const BOLD_ATTACK_CHANCE: float = 0.18
 const BOLD_LINE_WEIGHT: float = 0.2
@@ -55,6 +72,9 @@ static func plan(context: AiPointContext) -> void:
 		context.serve_spot = _choose_serve_spot(context)
 		return
 	context.is_lob = _plays_lob(context)
+	context.is_drop = _plays_drop(context)
+	if context.is_drop:
+		context.intent = AiPointContext.ShotIntent.NEUTRAL
 	aim(context)
 
 
@@ -202,15 +222,42 @@ static func _plays_lob(context: AiPointContext) -> bool:
 		* context.opponent_at_net
 		* (1.0 - context.opportunity * 0.6)
 	)
-	if context.stretch > STRETCHED:
+	if context.stretch > DESPERATE and absf(context.ball_position.x) > DESPERATE_WIDTH:
 		chance = maxf(chance, DEFENSIVE_LOB_CHANCE)
+	return randf() < chance
+
+
+## Whether the ball is played as a drop shot, short behind the net.
+static func _plays_drop(context: AiPointContext) -> bool:
+	if context.is_lob or context.is_volley() or context.player.is_returning_serve():
+		return false
+	var height: float = context.ball_position.y
+	if (
+		context.stretch > DROP_MAX_STRETCH
+		or context.incoming_ball_speed > DROP_MAX_PACE
+		or height < DROP_HEIGHT.x
+		or height > DROP_HEIGHT.y
+	):
+		return false
+	var closeness: float = clampf(
+		inverse_lerp(DROP_DEPTH.x, DROP_DEPTH.y, absf(context.ball_position.z)), 0.0, 1.0
+	)
+	var opponent_back: float = clampf(
+		inverse_lerp(
+			DROP_OPPONENT_DEPTH.x, DROP_OPPONENT_DEPTH.y, absf(context.opponent_position.z)
+		),
+		0.0,
+		1.0
+	)
+	var chance: float = lerpf(DROP_CHANCE.x, DROP_CHANCE.y, closeness)
+	chance *= context.play_style.drop_shots * opponent_back * (1.0 - context.depth_pressure)
 	return randf() < chance
 
 
 ## Whether an attacked short ball is played as a short angle: with the opponent in position, it
 ## is pulled out wide so the next ball can go into the open court.
 static func _plays_angle(context: AiPointContext) -> bool:
-	if context.is_lob:
+	if context.is_lob or context.is_drop:
 		return false
 	if context.intent != AiPointContext.ShotIntent.ATTACK or context.is_volley():
 		return false

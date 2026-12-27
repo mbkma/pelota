@@ -17,5 +17,8 @@ enum PreferredPattern {
 @export_range(-1.0, 1.0, 0.01) var court_position: float = 0.0
 ## Tendency to repeat high-percentage patterns and avoid volatility.
 @export_range(0.0, 1.0, 0.01) var consistency: float = 0.5
+## How often it plays drop shots when the opponent stands deep: hardly ever at 0, whenever there is
+## a good chance for one at 1.
+@export_range(0.0, 1.0, 0.01) var drop_shots: float = 0.3
 ## Hidden tactical pattern preference to make players recognizable.
 @export_storage var preferred_pattern: PreferredPattern = PreferredPattern.RANDOM

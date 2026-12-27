@@ -32,8 +32,10 @@ const TRAJECTORY_TIME_STEP: float = 0.016
 const TRAJECTORY_STOP_VELOCITY_THRESHOLD: float = 0.01
 
 ## Within this distance of the net (m) players take the ball out of the air instead of letting
-## it bounce
-const NET_ZONE_DEPTH: float = 6.0
+## it bounce: up to a step behind the service line
+const NET_ZONE_DEPTH: float = 7.5
+## Distance from the net (m) players take up to volley
+const NET_POSITION_DEPTH: float = 3.5
 ## Players volley from at least this far from the net (m) so the racket stays clear of it
 const VOLLEY_MIN_NET_DISTANCE: float = 1.2
 ## Volley landing depth range (m from the net). A ball at or below the net has to rise over the

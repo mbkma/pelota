@@ -9,4 +9,5 @@ shot_power = 0.86
 topspin = 0.52
 court_position = 0.1
 consistency = 0.75
+drop_shots = 0.12
 preferred_pattern = 2

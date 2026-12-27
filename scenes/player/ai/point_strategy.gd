@@ -60,6 +60,14 @@ func point_played(won: bool) -> void:
 	_planned_side = 0.0
 
 
+func _shot_label(context: AiPointContext) -> String:
+	if context.is_drop:
+		return " (drop shot)"
+	if context.is_lob:
+		return " (lob)"
+	return " (angle)" if context.is_angle else ""
+
+
 func _log(label: String, context: AiPointContext) -> void:
 	var message: String = (
 		(
@@ -68,7 +76,7 @@ func _log(label: String, context: AiPointContext) -> void:
 				label,
 				AiPointContext.ShotIntent.keys()[context.intent],
 				AiPointContext.TargetLane.keys()[context.target_lane],
-				" (lob)" if context.is_lob else " (angle)" if context.is_angle else "",
+				_shot_label(context),
 				context.player_stamina_ratio,
 				context.incoming_ball_speed,
 				context.ball_position.y,

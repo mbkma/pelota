@@ -79,13 +79,14 @@ const STYLE_STATS: Dictionary[String, Dictionary] = {
 		"consistency": -1.0,
 	},
 }
-## Play style by playing style: aggression, shot power, topspin, court position, consistency
+## Play style by playing style: aggression, shot power, topspin, court position, consistency,
+## drop shots
 const STYLE_PLAY: Dictionary[String, Array] = {
-	"big_server": [0.75, 0.85, 0.45, -0.1, 0.55],
-	"aggressive": [0.8, 0.85, 0.65, -0.2, 0.6],
-	"baseliner": [0.5, 0.65, 0.75, 0.4, 0.82],
-	"counterpuncher": [0.35, 0.55, 0.6, 0.85, 0.9],
-	"all_court": [0.65, 0.7, 0.55, -0.3, 0.65],
+	"big_server": [0.75, 0.85, 0.45, -0.1, 0.55, 0.2],
+	"aggressive": [0.8, 0.85, 0.65, -0.2, 0.6, 0.3],
+	"baseliner": [0.5, 0.65, 0.75, 0.4, 0.82, 0.25],
+	"counterpuncher": [0.35, 0.55, 0.6, 0.85, 0.9, 0.3],
+	"all_court": [0.65, 0.7, 0.55, -0.3, 0.65, 0.5],
 }
 const STYLE_PATTERN: Dictionary[String, AiPlayStyle.PreferredPattern] = {
 	"big_server": AiPlayStyle.PreferredPattern.FOREHAND_INSIDE_OUT,
@@ -464,6 +465,7 @@ static func _play_style(style: String) -> AiPlayStyle:
 	play_style.topspin = values[2]
 	play_style.court_position = values[3]
 	play_style.consistency = values[4]
+	play_style.drop_shots = values[5]
 	play_style.preferred_pattern = STYLE_PATTERN[style]
 	return play_style
 

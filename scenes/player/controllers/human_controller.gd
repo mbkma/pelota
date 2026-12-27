@@ -55,15 +55,17 @@
 ## A ball taken out of the air is volleyed; in the net zone the player steps in to cut it off
 ## before the bounce. A volley is a short punch: holding the button charges nothing, its pace
 ## is mostly the incoming pace sent back, and only a ball above the net can be put away (see
-## ContactQuality). The drop shot button plays a drop volley.
-## A lob goes high over a player at the net: a tapped one very high, to win time, a held one low and
-## with topspin, to win the point. The topspin button smashes a ball dropping from high up that the
-## player gets under in time; out of position or badly timed a smash goes wrong.
-## Player stats shape all of it: shot side and volley skill set the stroke speed, spin skills
-## the spin, timing widens the perfect windows, precision (shot control, return skill, net game,
-## serve accuracy, all reduced by pressure) shrinks the landing area and touch that of drop
-## shots. Their curves (see ShotRisk) make a top player's edge clearly felt.
-## A neutral aim goes deep crosscourt with room to the lines, the safest rally ball.
+## ContactQuality). There is hardly time for it either: the player goes for the ball at full speed,
+## and a volley that is not timed, or with the button still held, is a sound one all the same.
+## Without a direction a player around the service line closes in to the net after its shot. The
+## drop shot button plays a drop volley. A lob goes high over a player at the net: a tapped one very
+## high, to win time, a held one low and with topspin, to win the point. The topspin button smashes
+## a ball dropping from high up that the player gets under in time; out of position or badly timed a
+## smash goes wrong. Player stats shape all of it: shot side and volley skill set the stroke speed,
+## spin skills the spin, timing widens the perfect windows, precision (shot control, return skill,
+## net game, serve accuracy, all reduced by pressure) shrinks the landing area and touch that of
+## drop shots. Their curves (see ShotRisk) make a top player's edge clearly felt. A neutral aim goes
+## deep crosscourt with room to the lines, the safest rally ball.
 class_name HumanController
 extends Controller
 
@@ -112,6 +114,8 @@ const EARLY_CONTACT_TIMING_WINDOW: float = 0.6
 const LATE_CONTACT_TIMING_WINDOW: float = 1.25
 ## Releasing this many seconds or more before contact is the worst timing.
 const EARLIEST_TIMING: float = 0.8
+## Timing quality a volley gets at least, whenever the button is released
+const VOLLEY_MIN_TIMING: float = 0.7
 ## Effects of the timing below perfect, from the worst timing to just outside the perfect
 ## window, and of perfect timing: a perfect shot gets its full rally speed and attack pace and
 ## clearly more spin (well-timed topspin dips and kicks more, slices skid lower and drop shots
@@ -276,7 +280,7 @@ func get_move_direction() -> Vector3:
 		Mode.SHOT:
 			if _moves_freely():
 				return _direction_to_spot(_to_world(_get_direction()))
-			return player.compute_move_dir(GameplaySettings.get_positioning_speed())
+			return player.compute_move_dir(_positioning_speed())
 		Mode.SERVE_READY:
 			return _serve_slide_direction()
 	return Vector3.ZERO
@@ -475,6 +479,14 @@ func _update_shot(delta: float) -> void:
 	move_to_contact(step, _pending_stroke)
 
 
+## Share of its top speed the player runs to the ball at on its own during a shot: at the net it
+## throws itself at it.
+func _positioning_speed() -> float:
+	if absf(player.global_position.z) < GameConstants.NET_ZONE_DEPTH:
+		return 1.0
+	return GameplaySettings.get_positioning_speed()
+
+
 ## Whether the direction guides the player to the ball (aiming with a pointer, until the swing;
 ## see _direction_to_spot): otherwise the player runs there on its own.
 func _moves_freely() -> bool:
@@ -491,7 +503,7 @@ func _moves_freely() -> bool:
 ## player.
 func _shot_contact_step() -> TrajectoryStep:
 	var trajectory: Array[TrajectoryStep] = player.ball.predict_trajectory()
-	var adjust_speed: float = GameplaySettings.get_positioning_speed()
+	var adjust_speed: float = _positioning_speed()
 	if _stroke_action == InputDevice.Action.STRIKE and _mode == Mode.SHOT:
 		var overhead: TrajectoryStep = _smash_step(
 			trajectory, adjust_speed, _pending_stroke != null and _pending_stroke.is_smash()
@@ -535,15 +547,27 @@ func _shot_timing_quality(seconds_to_contact: float) -> float:
 
 ## Timing quality the shot gets at contact: the release timing, or the worst while held.
 func _effective_shot_quality() -> float:
-	return _timing_quality if _timed else 0.0
+	var quality: float = _timing_quality if _timed else 0.0
+	return maxf(quality, VOLLEY_MIN_TIMING) if _is_punched() else quality
+
+
+## Whether the shot is a volley the player pressed a button for, and no smash.
+func _is_punched() -> bool:
+	return (
+		_mode == Mode.SHOT
+		and _is_volley_shot
+		and _pending_stroke != null
+		and not _pending_stroke.is_smash()
+	)
 
 
 ## Timing quality shown by the aim marker: the release timing, or while the button is held
 ## the timing a release right now would give.
 func _displayed_shot_quality() -> float:
 	if _timed:
-		return _timing_quality
-	return _shot_timing_quality(player.get_seconds_to_contact())
+		return _effective_shot_quality()
+	var quality: float = _shot_timing_quality(player.get_seconds_to_contact())
+	return maxf(quality, VOLLEY_MIN_TIMING) if _is_punched() else quality
 
 
 ## Landing spread of the current rally shot timed `quality` (see ShotRisk): where it is met (the
@@ -579,7 +603,7 @@ func _apply_shot_timing(stroke: Stroke) -> void:
 	stroke.stroke_spin = (
 		_base_stroke_spin * ShotTiming.effect(quality, TIMING_SPIN, TIMING_SPIN_PERFECT)
 	)
-	if not _timed:
+	if not _timed and not _is_punched():
 		_apply_late_shot(stroke)
 		return
 
@@ -864,4 +888,7 @@ func _show_shot_rating() -> void:
 		kind = ShotFeedback.Kind.SERVE
 	elif _mode == Mode.REFLEX:
 		kind = ShotFeedback.Kind.REFLEX
-	ShotFeedback.show(player, kind, _timing_quality if _timed else null, _spread)
+	var quality: Variant = _timing_quality if _timed else null
+	if _is_punched():
+		quality = _effective_shot_quality()
+	ShotFeedback.show(player, kind, quality, _spread)

@@ -21,7 +21,10 @@ const DISTANCE_THRESHOLD: float = 0.01
 ## The ball is only hit if it passes the racket's strings: within this distance (m) of the sweet
 ## spot where the racket meets it, reached out toward the ball by at most MAX_REACH (m) (_reach).
 const RACKET_HEAD_RADIUS: float = 0.15
-const MAX_REACH: float = 0.45
+const MAX_REACH: float = 0.7
+## A ball the player cannot get the racket to is not swung at: a swing being prepared is called off
+## once the ball is this much (m) farther away than the player reaches.
+const GIVE_UP_MARGIN: float = 0.02
 ## Readiness: a player moving slower than SET_SPEED (m/s) is set for the shot; being set for
 ## FULL_READINESS_SET_TIME seconds before contact is full readiness.
 const SET_SPEED: float = 1.0
@@ -430,7 +433,13 @@ func _locomotion_velocity(world_velocity: Vector3, body_yaw: float) -> Vector2:
 func compute_move_dir(speed_factor: float = 1.0) -> Vector3:
 	_movement.check_and_consume_reached(position, DISTANCE_THRESHOLD)
 	return _movement.compute_direction(
-		position, _running_facing(), stats, get_stamina_ratio(), move_speed, speed_factor
+		position,
+		_running_facing(),
+		stats,
+		get_stamina_ratio(),
+		move_speed,
+		speed_factor,
+		_seconds_to_contact if queued_stroke else INF
 	)
 
 
@@ -536,9 +545,29 @@ func _update_stroke_timing() -> void:
 	# The stroke clock runs on in the next animation frame.
 	time_to_contact -= get_process_delta_time()
 	_seconds_to_contact = time_to_contact
-	_swing_timer.update(swing, time_to_contact)
+	if _can_reach(contact_point, time_to_contact):
+		_swing_timer.update(swing, time_to_contact)
+	else:
+		_swing_timer.cancel()
 	if _swing_timer.is_released():
 		_on_swing_released()
+
+
+## Whether the player can still get its racket to the ball in `seconds`, running for it as fast as
+## it can: from the swing's contact point `contact_point` it reaches out by at most MAX_REACH.
+func _can_reach(contact_point: Vector3, seconds: float) -> bool:
+	var way: Vector3 = ball.position_in(seconds) - contact_point
+	var sideways := Vector3(way.x, 0.0, way.z)
+	var direction: Vector3 = sideways.normalized()
+	var top_speed: float = _movement.top_speed(
+		direction, _running_facing(), stats, get_stamina_ratio(), move_speed
+	)
+	var speed: float = minf(velocity.dot(direction) + acceleration * seconds, top_speed)
+	var left: float = maxf(sideways.length() - maxf(speed, 0.0) * seconds, 0.0)
+	var reach: float = MAX_REACH + RACKET_HEAD_RADIUS
+	if _swing_timer.is_swinging():
+		reach += GIVE_UP_MARGIN
+	return Vector2(left, way.y).length() <= reach
 
 
 ## Whether the player still runs back to where it meets a ball that flies over it (a lob).

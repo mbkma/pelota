@@ -11,8 +11,22 @@ const DROP_VOLLEY_DEPTH: float = 0.2
 ## attacking volley into a sharp angle), a low one goes deep (see GameConstants).
 const VOLLEY_WIDTH: float = 0.8
 const VOLLEY_DEPTH_NEUTRAL_HIGH_BALL: float = 7.0
-## Chance that a safe backhand is played as a slice.
+## Chance that a safe backhand is played as a slice, and the highest ball (m) that is sliced.
 const SAFE_SLICE_CHANCE: float = 0.45
+const SLICE_MAX_HEIGHT: float = 1.3
+## Drop shots: the target (normalized: width, depth), away from the opponent; the pace (m/s) of the
+## least and of the finest touch; the spread (standard deviation, m) of where they land and the
+## chance they end in the net. From the baseline the net takes DROP_NET_FROM_DEEP times as many as
+## from the service line. The opponent sees a drop shot of a player with fine touch late (see
+## ShotRisk).
+const DROP_TARGET: Vector2 = Vector2(0.62, 0.22)
+const DROP_SPEED: Vector2 = Vector2(9.0, 13.0)
+const DROP_ERROR_SPREAD_WIDTH: Vector2 = Vector2(1.0, 0.35)
+const DROP_ERROR_SPREAD_DEPTH: Vector2 = Vector2(1.6, 0.5)
+const DROP_NET_CHANCE: Vector2 = Vector2(0.3, 0.02)
+const DROP_NET_FROM_DEEP: float = 1.4
+const DROP_MIN_DEPTH: float = 1.2
+const SHOT_RISK: ShotRisk = preload("res://scenes/player/controllers/shot_risk.tres")
 
 ## Spread (standard deviation, m) of the landing point of a rally shot from no to full
 ## precision, across and along the court. The pros miss ~15% of their rally shots (Hawk-Eye tracking
@@ -131,8 +145,46 @@ static func build_stroke(context: AiPointContext, stroke_type: Stroke.StrokeType
 			0.0, lerpf(GameConstants.LOB_SPIN.y, GameConstants.LOB_SPIN.x, defensive), 0.0
 		)
 		stroke.attack_power = 0.0
+	if context.is_drop:
+		_finish_drop_shot(stroke, context)
 	stroke.step = context.closest_step
 	return stroke
+
+
+## Where the drop shot `stroke` really lands by the player's touch, whether it ends in the net and
+## how late the opponent sees it.
+static func _finish_drop_shot(stroke: Stroke, context: AiPointContext) -> void:
+	var touch: float = _touch(stroke.stroke_type, context)
+	var offset := Vector2(
+		randfn(0.0, lerpf(DROP_ERROR_SPREAD_WIDTH.x, DROP_ERROR_SPREAD_WIDTH.y, touch)),
+		randfn(0.0, lerpf(DROP_ERROR_SPREAD_DEPTH.x, DROP_ERROR_SPREAD_DEPTH.y, touch))
+	)
+	offset *= context.difficulty.error_factor
+	var target: Vector3 = stroke.intended_stroke_target
+	var far_side: float = signf(target.z)
+	target.x += offset.x
+	target.z = maxf(absf(target.z) + offset.y, DROP_MIN_DEPTH) * far_side
+	stroke.stroke_target = target
+	var from_deep: float = clampf(
+		inverse_lerp(
+			GameConstants.SERVICE_LINE,
+			GameConstants.COURT_LENGTH_HALF,
+			absf(context.ball_position.z)
+		),
+		0.0,
+		1.0
+	)
+	var net_chance: float = lerpf(DROP_NET_CHANCE.x, DROP_NET_CHANCE.y, touch)
+	net_chance *= lerpf(1.0, DROP_NET_FROM_DEEP, from_deep) * context.difficulty.error_factor
+	stroke.net_miss = 0.0
+	if randf() < net_chance:
+		stroke.net_miss = randf_range(NET_MISS_DEPTH.x, NET_MISS_DEPTH.y)
+	stroke.disguise_time = SHOT_RISK.disguise_time(touch, 1.0)
+
+
+## Feel for touch shots in [0, 1]
+static func _touch(stroke_type: Stroke.StrokeType, context: AiPointContext) -> float:
+	return context.player.stats.spin_control01(stroke_type, context.player_stamina_ratio)
 
 
 ## Target in the opponent's court: x in [-1, 1] across the court, y in [0, 1] from the net to
@@ -149,6 +201,9 @@ static func _normalized_target(context: AiPointContext) -> Vector2:
 		return _volley_target(context)
 	if context.is_lob:
 		return Vector2(context.lane_side(context.target_lane) * LOB_TARGET.x, LOB_TARGET.y)
+
+	if context.is_drop:
+		return Vector2(_side_away_from_opponent(context) * DROP_TARGET.x, DROP_TARGET.y)
 
 	var lane_sign: float = context.lane_side(context.target_lane)
 	if context.is_angle:
@@ -187,8 +242,7 @@ static func _serve_target(context: AiPointContext) -> Vector2:
 
 ## Volleys are angled away from the opponent into the open court.
 static func _volley_target(context: AiPointContext) -> Vector2:
-	var opponent_x: float = context.player.opponent.global_position.x
-	var open_side: float = -signf(opponent_x) if absf(opponent_x) > 0.3 else signf(randf() - 0.5)
+	var open_side: float = _side_away_from_opponent(context)
 	var high_ball_depth: float = (
 		GameConstants.VOLLEY_DEPTH_MIN
 		if context.intent == AiPointContext.ShotIntent.ATTACK
@@ -197,6 +251,12 @@ static func _volley_target(context: AiPointContext) -> Vector2:
 	var put_away: float = ContactQuality.volley_put_away_share(context.ball_position.y)
 	var depth: float = lerpf(GameConstants.VOLLEY_DEPTH_LOW_BALL, high_ball_depth, put_away)
 	return Vector2(open_side * VOLLEY_WIDTH, depth / GameConstants.COURT_LENGTH_HALF)
+
+
+## Side (sign of x) of the court the opponent is farther from
+static func _side_away_from_opponent(context: AiPointContext) -> float:
+	var opponent_x: float = context.opponent_position.x
+	return -signf(opponent_x) if absf(opponent_x) > 0.3 else signf(randf() - 0.5)
 
 
 static func _to_world_target(normalized_target: Vector2, context: AiPointContext) -> Vector3:
@@ -235,9 +295,19 @@ static func choose_stroke_type(context: AiPointContext) -> Stroke.StrokeType:
 
 	if context.is_lob:
 		return Stroke.StrokeType.FOREHAND_LOB if is_forehand else Stroke.StrokeType.BACKHAND_LOB
+	if context.is_drop:
+		return (
+			Stroke.StrokeType.FOREHAND_DROP_SHOT
+			if is_forehand
+			else Stroke.StrokeType.BACKHAND_DROP_SHOT
+		)
 	if is_forehand:
 		return Stroke.StrokeType.FOREHAND
-	if context.intent == AiPointContext.ShotIntent.SAFE and randf() < SAFE_SLICE_CHANCE:
+	var can_slice: bool = (
+		context.intent == AiPointContext.ShotIntent.SAFE
+		and context.ball_position.y <= SLICE_MAX_HEIGHT
+	)
+	if can_slice and randf() < SAFE_SLICE_CHANCE:
 		return Stroke.StrokeType.BACKHAND_SLICE
 	return Stroke.StrokeType.BACKHAND
 
@@ -271,6 +341,9 @@ static func _shot_speed(context: AiPointContext, stroke_type: Stroke.StrokeType)
 			GameConstants.VOLLEY_PUNCH_SPEED.x, GameConstants.VOLLEY_PUNCH_SPEED.y, stats.volley01()
 		)
 
+	if context.is_drop:
+		return lerpf(DROP_SPEED.x, DROP_SPEED.y, _touch(stroke_type, context))
+
 	var side_quality: float = stats.shot_side_skill01(
 		context.ball_side == AiPointContext.BallSide.BACKHAND
 	)
@@ -291,7 +364,7 @@ static func _shot_speed(context: AiPointContext, stroke_type: Stroke.StrokeType)
 static func _attack_power(context: AiPointContext, stroke_type: Stroke.StrokeType) -> float:
 	if context.is_serve or context.intent == AiPointContext.ShotIntent.SAFE:
 		return 0.0
-	if _is_drop_volley(stroke_type):
+	if _is_drop_volley(stroke_type) or context.is_drop:
 		return 0.0
 	var style_power: float = context.play_style.shot_power
 	if context.is_smash():
@@ -343,6 +416,8 @@ static func _shot_spin(
 		return Vector3(-0.22 * side_sign, -0.86, 0.0)
 	if _is_drop_volley(stroke_type):
 		return GameConstants.DROP_VOLLEY_SPIN
+	if context.is_drop:
+		return GameConstants.DROP_SHOT_SPIN
 	if context.is_smash():
 		return GameConstants.SMASH_SPIN
 	if context.is_volley():

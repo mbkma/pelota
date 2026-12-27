@@ -1,11 +1,14 @@
 ## A ball kid beside the court: waits in its place, runs for the ball after a point, picks it up and
-## carries it back. It moves on the same animations as the players (see Model).
+## carries it back. While it waits it follows the ball in play with its head and eyes. It moves on
+## the same animations as the players (see Model).
 class_name BallKid
 extends Node3D
 
 enum State { WAITING, FETCHING, PICKING_UP, RETURNING }
 
 const PICK_UP_MARKER: StringName = &"grab"
+## Where it looks without a ball in play: the middle of the court
+const COURT_LOOK_TARGET: Vector3 = Vector3(0.0, 1.0, 0.0)
 
 @export var body: PackedScene
 @export var appearance: PlayerAppearance
@@ -22,6 +25,8 @@ const PICK_UP_MARKER: StringName = &"grab"
 
 var _state: State = State.WAITING
 var _ball: Ball
+## Ball in play it follows with its head, null while there is none
+var _watched_ball: Ball
 var _velocity: Vector3 = Vector3.ZERO
 var _home: Transform3D
 var _pick_up_left: float = 0.0
@@ -41,14 +46,26 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	match _state:
+		State.WAITING:
+			_model.watched_point = (
+				_watched_ball.global_position
+				if is_instance_valid(_watched_ball)
+				else COURT_LOOK_TARGET
+			)
 		State.FETCHING:
 			_fetch(delta)
 		State.PICKING_UP:
 			_pick_up(delta)
 		State.RETURNING:
+			_model.watched_point = null
 			_run_to(_home.origin, delta)
 			if global_position.distance_to(_home.origin) < 0.12:
 				_wait_in_place()
+
+
+## Follows `ball` with its head while it waits; null when no ball is in play.
+func follow_ball(ball: Ball) -> void:
+	_watched_ball = ball
 
 
 func is_waiting() -> bool:
@@ -129,7 +146,6 @@ func _wait_in_place() -> void:
 	_velocity = Vector3.ZERO
 	global_position = _home.origin
 	_model.velocity = Vector3.ZERO
-	_model.watched_point = null
 	_model.hold_ball(false)
 	_model.face_net()
 	_model.animator.set_locomotion(Vector2.ZERO, 1.0)

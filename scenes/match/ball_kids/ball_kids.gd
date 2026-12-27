@@ -1,5 +1,6 @@
 ## The ball kids of a match: once a point is over, the nearest one on the ball's side of the net
-## brings it off the court, if there is time for it before the next serve.
+## brings it off the court, if there is time for it before the next serve. In play they all watch
+## the ball.
 class_name BallKids
 extends Node3D
 
@@ -12,6 +13,7 @@ extends Node3D
 
 
 func _ready() -> void:
+	match_manager.active_ball_changed.connect(_follow_ball)
 	match_manager.point_played.connect(func(_report: PointReport) -> void: _clear_court(reach))
 	match_manager.serve_missed.connect(_clear_court.bind(reach_between_serves))
 	for player: Player in [match_manager.player0, match_manager.player1]:
@@ -41,6 +43,11 @@ func _clear_court(farthest: float) -> void:
 			nearest = kid
 	if nearest:
 		nearest.fetch(ball)
+
+
+func _follow_ball(ball: Ball) -> void:
+	for kid: BallKid in find_children("*", "BallKid", false):
+		kid.follow_ball(ball)
 
 
 func _send_home() -> void:

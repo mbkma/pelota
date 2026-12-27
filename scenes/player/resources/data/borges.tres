@@ -45,6 +45,7 @@ shot_power = 0.65
 topspin = 0.75
 court_position = 0.4
 consistency = 0.82
+drop_shots = 0.25
 preferred_pattern = 1
 
 [sub_resource type="Resource" id="Resource_im8mh"]

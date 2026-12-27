@@ -21,13 +21,13 @@ enum Detail { LOW, MEDIUM, HIGH, ULTRA }
 
 ## Per Detail: the most triangles a spectator's mesh keeps (0: all, see CrowdCharacter.get_mesh),
 ## how soon the spectators switch to less detailed levels (see CrowdBlock.set_detail), up to which
-## distance (m) from the camera they are animated in full detail (see crowd.gdshader) and whether
-## they follow the ball with their heads.
+## distance (m) from the camera they are animated in full detail (see crowd.gdshader) and up to
+## which they follow the ball with their heads: from the TV cameras most stands are 30-100 m away.
 ## The levels are made for the crowd (see CrowdRefiner): people keep their shape down to the lowest.
 const DETAIL_MAX_TRIANGLES: Array[int] = [3200, 6300, 0, 0]
 const DETAIL_LOD_BIAS: Array[float] = [1.0, 1.0, 1.0, 1.0]
 const DETAIL_FULL_DISTANCE: Array[float] = [15.0, 25.0, 40.0, 80.0]
-const DETAIL_HEADS_FOLLOW: Array[bool] = [false, true, true, true]
+const DETAIL_FOLLOW_DISTANCE: Array[float] = [60.0, 100.0, 200.0, 200.0]
 ## Whether the hair and lashes are smoothed per Detail (see crowd.gdshader): smoothing them costs
 ## an extra pass over the crowd, a third of all draw calls at the lower details.
 const DETAIL_SMOOTH_HAIR: Array[bool] = [false, false, true, true]
@@ -308,7 +308,7 @@ func _apply_detail() -> void:
 	for material in _materials:
 		if material.shader != shader:
 			material.shader = shader
-		material.set_shader_parameter(&"heads_follow", DETAIL_HEADS_FOLLOW[detail])
+		material.set_shader_parameter(&"follow_distance", DETAIL_FOLLOW_DISTANCE[detail])
 		material.set_shader_parameter(&"full_detail_distance", DETAIL_FULL_DISTANCE[detail])
 
 

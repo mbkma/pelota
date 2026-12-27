@@ -9,3 +9,4 @@ shot_power = 0.86
 topspin = 0.7
 court_position = 0.1
 consistency = 0.87
+drop_shots = 0.35

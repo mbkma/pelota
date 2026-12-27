@@ -43,6 +43,7 @@ shot_power = 0.7
 topspin = 0.55
 court_position = -0.3
 consistency = 0.65
+drop_shots = 1.0
 
 [sub_resource type="Resource" id="Resource_lb2cn"]
 script = ExtResource("4_yabb7")

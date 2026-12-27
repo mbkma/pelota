@@ -44,6 +44,7 @@ shot_power = 0.55
 topspin = 0.6
 court_position = 0.85
 consistency = 0.9
+drop_shots = 0.3
 preferred_pattern = 1
 
 [sub_resource type="Resource" id="Resource_hktvw"]

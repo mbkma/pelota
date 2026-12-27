@@ -6,6 +6,8 @@ extends RefCounted
 
 ## Ball within this distance (m) of the swing's contact point at contact: perfect positioning.
 const PERFECT_CONTACT_DISTANCE: float = 0.15
+## Ball this far (m) off it or farther: the worst positioning, a ball just reached with a lunge
+const WORST_CONTACT_DISTANCE: float = 0.63
 ## At the worst control: extra landing error (m) and share of the target's width (from the middle)
 const POOR_POSITION_ERROR_RADIUS: float = 1.2
 const POOR_POSITION_LATERAL_FACTOR: float = 0.75
@@ -99,11 +101,10 @@ static func apply(
 
 
 ## Positioning quality in [0, 1] for a ball passing `contact_distance` meters off the swing's
-## contact point: 1 within PERFECT_CONTACT_DISTANCE, 0 as far as the racket reaches.
+## contact point: 1 within PERFECT_CONTACT_DISTANCE, 0 from WORST_CONTACT_DISTANCE on.
 static func positioning(contact_distance: float) -> float:
 	var off_by: float = contact_distance - PERFECT_CONTACT_DISTANCE
-	var reach: float = Player.MAX_REACH + Player.RACKET_HEAD_RADIUS + Ball.RADIUS
-	var tolerance: float = reach - PERFECT_CONTACT_DISTANCE
+	var tolerance: float = WORST_CONTACT_DISTANCE - PERFECT_CONTACT_DISTANCE
 	return 1.0 - clampf(off_by / tolerance, 0.0, 1.0)
 
 

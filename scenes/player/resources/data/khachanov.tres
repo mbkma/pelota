@@ -70,6 +70,7 @@ shot_power = 0.85
 topspin = 0.45
 court_position = -0.1
 consistency = 0.55
+drop_shots = 0.15
 preferred_pattern = 2
 
 [sub_resource type="Resource" id="Resource_pjqst"]

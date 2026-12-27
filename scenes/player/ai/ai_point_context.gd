@@ -96,6 +96,8 @@ var target_lane: TargetLane = TargetLane.CROSS
 var is_angle: bool = false
 ## Whether the shot is a lob
 var is_lob: bool = false
+## Whether the shot is a drop shot
+var is_drop: bool = false
 ## Where a serve goes
 var serve_spot: OpponentMemory.ServeSpot = OpponentMemory.ServeSpot.T
 

@@ -25,9 +25,22 @@ const INCOMING_MIN_SPEED: float = 3.0
 ## Seconds before contact the AI commits to where its shot goes: it aims it then, from where the
 ## opponent stands at that moment.
 const COMMIT_TIME: float = 0.35
-## Chance range to follow a good offensive shot to the net, by net play skill.
-const NET_APPROACH_CHANCE_MIN: float = 0.15
-const NET_APPROACH_CHANCE_MAX: float = 0.55
+## Seconds the AI needs to react at the net (see REACTION_TIME), waiting on its toes for a ball that
+## is there twice as fast.
+const NET_REACTION_TIME: float = 0.16
+## Net play skill of a player who avoids the net, and of one who loves to be there: the stats of the
+## professionals all lie in between.
+const NET_PLAY_RANGE: Vector2 = Vector2(0.62, 0.9)
+## Chance to follow a good offensive shot to the net, for NET_PLAY_RANGE
+const NET_APPROACH_CHANCE: Vector2 = Vector2(0.25, 0.85)
+## A ball played from around the service line leaves the player nearer to the net than to the
+## baseline: it goes on to the net, always from NET_FOLLOW_DEPTH.x (m from the net) on, and hardly
+## from NET_FOLLOW_DEPTH.y on, unless the shot is a good approach (see below).
+const NET_FOLLOW_DEPTH: Vector2 = Vector2(8.2, 10.2)
+## Chance to follow a first serve in to the net, for NET_PLAY_RANGE
+const SERVE_AND_VOLLEY_CHANCE: Vector2 = Vector2(0.0, 0.14)
+## Depth (m from the net) a player waits at after a drop shot from deep in the court
+const DROP_SHOT_RECOVERY_DEPTH: float = 10.5
 ## A good offensive shot to approach behind: an attack met in position (positioning quality),
 ## landing deep or wide (share of the half length or width), and fast (m/s) or with the
 ## opponent stretched (m from the landing point).
@@ -36,8 +49,6 @@ const APPROACH_DEEP: float = 0.77
 const APPROACH_WIDE: float = 0.65
 const APPROACH_MIN_SPEED: float = 28.0
 const APPROACH_STRETCH_DISTANCE: float = 3.0
-## Distance from the net (m) the AI takes up when playing at the net.
-const NET_POSITION_DEPTH: float = 3.5
 ## The AI only follows an attack to the net when it hits from at least this far inside the
 ## baseline (m), i.e. after attacking a short ball, and when it gets to SPLIT_STEP_DEPTH (m from
 ## the net) before the opponent meets the ball (REPLY_DELAY s after the bounce at the earliest,
@@ -136,7 +147,9 @@ func update(delta: float) -> void:
 
 
 func get_move_direction() -> Vector3:
-	return _own_move_direction(RECOVERY_SPEED_FACTOR if _recovering else _approach_speed)
+	return _own_move_direction(
+		RECOVERY_SPEED_FACTOR if _recovering and not _plays_at_net else _approach_speed
+	)
 
 
 func get_stroke() -> Stroke:
@@ -230,10 +243,24 @@ func get_return_lean(marker: Vector3) -> float:
 ## Seconds the AI takes to react to the shot coming in.
 func _reaction_time() -> float:
 	return (
-		REACTION_TIME
+		(NET_REACTION_TIME if _is_at_net() else REACTION_TIME)
 		+ player.ball.reaction_delay
 		+ GameplaySettings.get_ai_difficulty(player).reaction_delay
 		+ _serve_surprise
+	)
+
+
+## Whether the AI is where it volleys.
+func _is_at_net() -> bool:
+	return absf(player.global_position.z) < GameConstants.NET_ZONE_DEPTH
+
+
+## How much the AI likes the net, in [0, 1] (see NET_PLAY_RANGE)
+func _net_affinity() -> float:
+	return clampf(
+		inverse_lerp(NET_PLAY_RANGE.x, NET_PLAY_RANGE.y, player.stats.tactical_net_play01()),
+		0.0,
+		1.0
 	)
 
 
@@ -361,16 +388,13 @@ func _on_player_ball_hit() -> void:
 		player.mental_state.on_stroke(player.last_positioning_quality)
 	if not hit_stroke.is_volley():
 		_plays_at_net = false
-	var approaches: bool = false
-	if not _plays_at_net and _is_approach_shot(hit_stroke, landing):
-		var approach_chance: float = lerpf(
-			NET_APPROACH_CHANCE_MIN, NET_APPROACH_CHANCE_MAX, player.stats.tactical_net_play01()
-		)
-		approaches = randf() < approach_chance
-		_plays_at_net = approaches
-		if approaches:
-			DebugLogger.log(self, "Following the attack to the net")
-	var depth: float = NET_POSITION_DEPTH if _plays_at_net else _recovery_depth(hit_stroke, landing)
+	var approaches: bool = not _plays_at_net and randf() < _approach_chance(hit_stroke, landing)
+	if approaches:
+		_plays_at_net = true
+		DebugLogger.log(self, "Following the shot to the net")
+	var depth: float = (
+		GameConstants.NET_POSITION_DEPTH if _plays_at_net else _recovery_depth(hit_stroke, landing)
+	)
 	var recovery: Vector3 = _calculate_angle_bisector_position(hit_stroke.stroke_target, depth)
 	recovery.x += _recovery_lean(hit_stroke.stroke_target)
 	_recovering = not approaches
@@ -380,6 +404,19 @@ func _on_player_ball_hit() -> void:
 		player.move_to_defensive_position(recovery)
 	_strategy.stroke_hit(hit_stroke.stroke_target)
 	_reset_to_anticipation()
+
+
+## Chance that the AI follows the ball just hit to the net.
+func _approach_chance(hit_stroke: Stroke, landing: TrajectoryStep) -> float:
+	if hit_stroke.stroke_type == Stroke.StrokeType.SERVE:
+		if not _is_serve_in(landing) or player.session.is_second_serve():
+			return 0.0
+		return lerpf(SERVE_AND_VOLLEY_CHANCE.x, SERVE_AND_VOLLEY_CHANCE.y, _net_affinity())
+	var chance: float = 0.0
+	if _is_approach_shot(hit_stroke, landing):
+		chance = lerpf(NET_APPROACH_CHANCE.x, NET_APPROACH_CHANCE.y, _net_affinity())
+	var depth: float = absf(player.global_position.z)
+	return maxf(chance, 1.0 - smoothstep(NET_FOLLOW_DEPTH.x, NET_FOLLOW_DEPTH.y, depth))
 
 
 ## Whether the ball just hit is a good offensive shot to follow to the net: an attack from
@@ -446,6 +483,8 @@ func _baseline_recovery_depth() -> float:
 ## Depth (m from the net) the AI recovers to after `hit_stroke`: deeper after a weak shot the
 ## opponent can attack, closer in after a good attack.
 func _recovery_depth(hit_stroke: Stroke, landing: TrajectoryStep) -> float:
+	if hit_stroke.is_drop():
+		return DROP_SHOT_RECOVERY_DEPTH
 	var depth: float = _baseline_recovery_depth()
 	var weak: bool = (
 		player.last_positioning_quality < WEAK_SHOT_POSITIONING

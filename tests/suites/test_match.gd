@@ -8,12 +8,25 @@ const PLAYER_DIR: String = "res://scenes/player/resources/data/"
 ## Seconds of match time without a point after which a match counts as stopped: a long rally and the
 ## walk back take less.
 const STALLED_SECONDS: float = 90.0
+## Points of the match the net play is watched in
+const NET_PLAY_POINTS: int = 16
+## Closer to the net than this (m) a player goes on to the net after a groundstroke
+const CLOSE_TO_NET: float = 8.0
+## Most swings that may miss the ball, as a share
+const MOST_MISSED_SWINGS: float = 0.06
 
 var _match: TennisMatch
 var _manager: MatchManager
 var _points: Array[PointReport] = []
 var _frames_since_point: int = 0
 var _is_finished: bool = false
+var _swings: int = 0
+var _missed_swings: int = 0
+var _volleys: int = 0
+var _needless_lobs: int = 0
+var _approaches: int = 0
+var _retreats: int = 0
+var _is_swinging: Dictionary[Player, bool] = {}
 
 
 func after_each() -> void:
@@ -51,6 +64,27 @@ func test_match_on_clay() -> void:
 func test_match_on_grass() -> void:
 	CourtSurface.current = CourtSurface.of_type(CourtSurface.Type.GRASS)
 	await _play(3, "alcaraz", "shelton", 6)
+
+
+## Players who like the net and drop shots close in after a ball from around the service line and
+## volley there, hardly ever swing at a ball they do not hit, and only lob an opponent at the
+## baseline in despair.
+func test_net_play() -> void:
+	get_tree().physics_frame.connect(_watch_swings)
+	get_tree().node_added.connect(_watch_player)
+	await _play(8, "alcaraz", "federer", NET_PLAY_POINTS)
+	get_tree().physics_frame.disconnect(_watch_swings)
+	get_tree().node_added.disconnect(_watch_player)
+	print(
+		(
+			"      %d swings, %d missed, %d volleys, %d approaches, %d retreats"
+			% [_swings, _missed_swings, _volleys, _approaches, _retreats]
+		)
+	)
+	check(_volleys >= 2, "the players volley")
+	check(_approaches > _retreats, "short balls take the players to the net")
+	check(_missed_swings <= _swings * MOST_MISSED_SWINGS, "the players hit what they swing at")
+	check_equal(_needless_lobs, 0, "lobs without need over an opponent at the baseline")
 
 
 ## The player's match of a season's tournament, continued at 5-0 40-0: once it is over the
@@ -179,3 +213,50 @@ func _state() -> String:
 	if is_instance_valid(_manager.ball):
 		parts.append("ball at %s" % _manager.ball.global_position.snappedf(0.1))
 	return "; ".join(parts)
+
+
+func _watch_player(node: Node) -> void:
+	var player := node as Player
+	if player:
+		_is_swinging[player] = false
+		player.ball_hit.connect(_on_ball_hit.bind(player))
+
+
+func _on_ball_hit(player: Player) -> void:
+	_is_swinging[player] = false
+	var stroke: Stroke = player.queued_stroke
+	if stroke.stroke_type == Stroke.StrokeType.SERVE or not _manager.is_ball_in_play():
+		return
+	if stroke.is_volley():
+		_volleys += 1
+		return
+	var opponent_depth: float = absf(player.opponent.global_position.z)
+	if stroke.is_lob() and opponent_depth > GameConstants.COURT_LENGTH_HALF:
+		if absf(stroke.step.point.x) < ShotPlanner.DESPERATE_WIDTH:
+			_needless_lobs += 1
+	if absf(player.global_position.z) < CLOSE_TO_NET:
+		_note_way_after.call_deferred(player)
+
+
+func _note_way_after(player: Player) -> void:
+	var target: Variant = player.get_movement_target()
+	if target != null and absf(target.z) < absf(player.global_position.z):
+		_approaches += 1
+	else:
+		_retreats += 1
+
+
+func _watch_swings() -> void:
+	for player: Player in _is_swinging:
+		if not is_instance_valid(player):
+			continue
+		var stroke: Stroke = player.queued_stroke
+		var is_rally_stroke: bool = stroke != null and stroke.stroke_type != Stroke.StrokeType.SERVE
+		var swings: bool = (
+			is_rally_stroke and player.get_current_state() == PlayerStateMachine.State.STROKING
+		)
+		if swings and not _is_swinging[player]:
+			_swings += 1
+		elif not swings and _is_swinging[player] and _manager.is_ball_in_play():
+			_missed_swings += 1
+		_is_swinging[player] = swings

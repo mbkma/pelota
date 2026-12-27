@@ -7,6 +7,13 @@
 - **Season.** Twelve tournaments in a year, with ranking points to defend, form and a rival.
 - **Roger Federer.** With his own face, one-handed backhand, forehand, slice and serve. He and Rafael
   Nadal are listed as retired players at the end of the player selection.
+- **Net play.** CPU players follow short balls to the net and volley there, and some serve and
+  volley. Your own volleys reach farther and forgive the timing.
+- **Drop shots by the CPU.** Alcaraz, Bublik, Moutet, Musetti and others play them often, each as much
+  as they like them (see the play style of a player).
+- **No more swings at nothing.** Players run through a ball they are late for and stretch for it, and
+  do not swing at one they cannot reach. They no longer lob without need.
+- **Eyes on the ball.** The ball kids and the whole stand follow the ball with their heads.
 - **Full strokes.** Every stroke now has its whole follow-through: the racket swings out, the weight
   goes over onto the front foot and the player recovers. The rackets of the backhands follow the
   path seen in slow-motion videos.

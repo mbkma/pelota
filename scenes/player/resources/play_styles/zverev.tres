@@ -8,3 +8,4 @@ aggression = 0.74
 shot_power = 0.88
 court_position = 0.2
 consistency = 0.84
+drop_shots = 0.12

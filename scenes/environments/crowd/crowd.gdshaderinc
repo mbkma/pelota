@@ -14,8 +14,9 @@
 // Skinning matrices are kept as their three rows (the first three columns of a mat4, the fourth
 // unused), so a point is skinned with dot products: (vec4(point, 1.0) * rows).xyz.
 // Spectators farther from the camera than full_detail_distance are a few pixels tall: they step
-// from frame to frame of their clips instead of blending the two nearest, and do not turn their
-// heads, which halves the bone texture reads of their vertices.
+// from frame to frame of their clips instead of blending the two nearest, which halves the bone
+// texture reads of their vertices. Their heads still follow the ball up to follow_distance: a whole
+// stand turning its heads is seen from far away, and it only costs the vertices of the heads.
 // Clips: first frame in the bone texture, number of frames (FRAME_RATE per second, both ends
 // included) and length (s)
 const float FRAME_RATE = 30.0;
@@ -38,8 +39,8 @@ const float CHEER_TEMPO_MAX = 1.15;
 uniform vec3 look_target = vec3(0.0, 1.0, 0.0);
 uniform int head_bone = 0;
 uniform vec3 head_pivot = vec3(0.0, 1.6, 0.0);
-// Whether the spectators follow the ball with their heads (off at low crowd detail)
-uniform bool heads_follow = true;
+// Distance (m) from the camera up to which the spectators follow the ball with their heads
+uniform float follow_distance = 150.0;
 // Distance (m) from the camera up to which the spectators are animated in full detail
 uniform float full_detail_distance = 40.0;
 // Share of the spectators that follow the ball, and how far a head turns (rad) sideways and up
@@ -186,16 +187,18 @@ void vertex() {
 		VERTEX = cap_middle + out_of_cap * min(1.0, 0.93 / length(out_of_cap)) * cap_size;
 	}
 	float cheer = cheer_blend(INSTANCE_CUSTOM);
-	bool full_detail = distance(MODEL_MATRIX[3].xyz, CAMERA_POSITION_WORLD) < full_detail_distance;
+	float camera_distance = distance(MODEL_MATRIX[3].xyz, CAMERA_POSITION_WORLD);
+	bool full_detail = camera_distance < full_detail_distance;
+	bool follows = camera_distance < follow_distance && hash(look + 0.7) < FOLLOW_CHANCE;
 	mat4 skinning = animated(ivec4(CUSTOM0 + 0.5), CUSTOM1, INSTANCE_CUSTOM, cheer, full_detail);
 	VERTEX = (vec4(VERTEX, 1.0) * skinning).xyz;
 	NORMAL = normalize((vec4(NORMAL, 0.0) * skinning).xyz);
 
 	float head_share = UV2.y * (1.0 - cheer);
-	if (full_detail && heads_follow && head_share > 0.0 && hash(look + 0.7) < FOLLOW_CHANCE) {
+	if (follows && head_share > 0.0) {
 		// The head joint and the way the face points, as animated
 		mat4 head_skinning = animated(
-			ivec4(head_bone, 0, 0, 0), vec4(1.0, 0.0, 0.0, 0.0), INSTANCE_CUSTOM, cheer, true
+			ivec4(head_bone, 0, 0, 0), vec4(1.0, 0.0, 0.0, 0.0), INSTANCE_CUSTOM, cheer, full_detail
 		);
 		vec3 pivot = (vec4(head_pivot, 1.0) * head_skinning).xyz;
 		vec3 face = normalize((vec4(0.0, 0.0, 1.0, 0.0) * head_skinning).xyz);
