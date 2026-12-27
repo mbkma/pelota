@@ -53,12 +53,16 @@ var _tween: Tween
 @onready var _rows: Array[ScoreRow] = [%Player1Row, %Player2Row]
 @onready var _tab: Control = %Tab
 @onready var _tab_logo: Control = %TabLogo
+@onready var _sponsor_logo: TextureRect = %TabLogo/Ibm
 @onready var _tab_label: Label = %TabLabel
 ## Hides the shown caption or statistic
 @onready var _graphic_timer: Timer = %GraphicTimer
 
 
 func _ready() -> void:
+	(_sponsor_logo.texture as AtlasTexture).atlas = UsOpenLogos.atlas(
+		GlobalGameData.is_at_us_open()
+	)
 	get_viewport().size_changed.connect(_fit_to_screen)
 	_fit_to_screen()
 	_measure()

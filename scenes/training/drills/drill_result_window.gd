@@ -37,24 +37,24 @@ func show_result(drill: Drill, points: int, is_record: bool, next_drill: Drill) 
 	_medal_icon.medal = medal
 	_points_label.text = Drill.points_text(points)
 	_record_label.text = (
-		"New best result!"
+		tr("New best result!")
 		if is_record
-		else "Best result: %s" % Drill.points_text(DrillRecords.best(drill))
+		else tr("Best result: %s") % Drill.points_text(DrillRecords.best(drill))
 	)
 	if medal == Drill.Medal.GOLD:
-		_goal_label.text = "Gold medal!"
+		_goal_label.text = tr("Gold medal!")
 	else:
 		var next_medal: Drill.Medal = (medal + 1) as Drill.Medal
 		_goal_label.text = (
-			"%s to %s"
+			tr("%s to %s")
 			% [
 				Drill.points_text(drill.points_for(next_medal) - points),
-				(Drill.Medal.keys()[next_medal] as String).to_lower(),
+				tr((Drill.Medal.keys()[next_medal] as String).capitalize()),
 			]
 		)
 	_next_button.visible = next_drill != null
 	if next_drill:
-		_next_button.text = "Next: %s" % next_drill.title
+		_next_button.text = tr("Next: %s") % tr(next_drill.title)
 	show()
 	# After the window has taken the focus from what is behind it
 	await get_tree().process_frame

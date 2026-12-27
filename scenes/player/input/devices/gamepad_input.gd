@@ -29,7 +29,7 @@ func get_device_id() -> int:
 func get_display_name() -> String:
 	var joy_name: String = Input.get_joy_name(_joypad_id)
 	if joy_name.is_empty():
-		return "Gamepad %d" % (_joypad_id + 1)
+		return tr("Gamepad %d") % (_joypad_id + 1)
 	return joy_name
 
 

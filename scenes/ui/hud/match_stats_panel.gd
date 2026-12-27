@@ -64,7 +64,7 @@ func _process(_delta: float) -> void:
 		var statistic: String = player1_texts.keys()[i]
 		var row: MatchStatsRow = _rows.get_child(i)
 		row.show_values(statistic, player1_texts[statistic], player2_texts[statistic])
-	_footer_label.text = "Longest rally: %d shots" % match_manager.match_data.longest_rally
+	_footer_label.text = tr("Longest rally: %d shots") % match_manager.match_data.longest_rally
 
 
 func _on_set_break_started(set_number: int) -> void:
@@ -73,7 +73,7 @@ func _on_set_break_started(set_number: int) -> void:
 	var winner_games: int = maxi(games.x, games.y)
 	var loser_games: int = mini(games.x, games.y)
 	_title_label.text = (
-		"%s wins set %d  ·  %d-%d"
+		tr("%s wins set %d  ·  %d-%d")
 		% [set_winner.player_data.last_name, set_number, winner_games, loser_games]
 	)
 	_hint_label.visible = false
@@ -88,7 +88,7 @@ func _on_continue_pressed() -> void:
 		SceneLoader.load_scene(tournament_scene_path)
 		return
 	_continue_button.visible = false
-	_title_label.text = "Match Statistics"
+	_title_label.text = tr("Match Statistics")
 	visible = false
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	match_manager.continue_after_set_break()
@@ -96,34 +96,34 @@ func _on_continue_pressed() -> void:
 
 func _on_match_finished(winner_index: int) -> void:
 	var winner: Player = match_manager.player0 if winner_index == 0 else match_manager.player1
-	_title_label.text = "%s wins the match" % winner.player_data.last_name
+	_title_label.text = tr("%s wins the match") % winner.player_data.last_name
 	visible = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	if GlobalGameData.tournament:
 		_hint_label.visible = false
-		_continue_button.text = "Back to the Draw"
+		_continue_button.text = tr("Back to the Draw")
 		_continue_button.visible = true
 		_continue_button.grab_focus()
 
 
 ## Texts of one player's statistics by their names, in the order they are shown.
-static func _stat_texts(s: MatchStatistics) -> Dictionary[String, String]:
+func _stat_texts(s: MatchStatistics) -> Dictionary[String, String]:
 	return {
-		"Aces": str(s.aces),
-		"Double faults": str(s.double_faults),
-		"1st serve in": _ratio(s.first_serves_in, s.first_serves_total),
-		"1st serve points won": _ratio(s.first_serve_points_won, s.first_serve_points_played),
-		"2nd serve points won": _ratio(s.second_serve_points_won, s.second_serve_points_played),
-		"Fastest serve": "%d km/h" % roundi(s.fastest_serve_kmh),
-		"Avg. 1st serve speed": "%d km/h" % roundi(s.average_first_serve_kmh()),
-		"Break points won": _ratio(s.break_points_won, s.break_points_played),
-		"Break points saved": _ratio(s.break_points_saved, s.break_points_faced),
-		"Winners": str(s.winners),
-		"Errors": str(s.errors),
-		"Unforced errors": str(s.unforced_errors),
-		"Net points won": _ratio(s.net_points_won, s.net_points_played),
-		"Total points won": str(s.total_points_won),
-		"Distance covered": "%d m" % roundi(s.distance_covered),
+		tr("Aces"): str(s.aces),
+		tr("Double faults"): str(s.double_faults),
+		tr("1st serve in"): _ratio(s.first_serves_in, s.first_serves_total),
+		tr("1st serve points won"): _ratio(s.first_serve_points_won, s.first_serve_points_played),
+		tr("2nd serve points won"): _ratio(s.second_serve_points_won, s.second_serve_points_played),
+		tr("Fastest serve"): "%d km/h" % roundi(s.fastest_serve_kmh),
+		tr("Avg. 1st serve speed"): "%d km/h" % roundi(s.average_first_serve_kmh()),
+		tr("Break points won"): _ratio(s.break_points_won, s.break_points_played),
+		tr("Break points saved"): _ratio(s.break_points_saved, s.break_points_faced),
+		tr("Winners"): str(s.winners),
+		tr("Errors"): str(s.errors),
+		tr("Unforced errors"): str(s.unforced_errors),
+		tr("Net points won"): _ratio(s.net_points_won, s.net_points_played),
+		tr("Total points won"): str(s.total_points_won),
+		tr("Distance covered"): "%d m" % roundi(s.distance_covered),
 	}
 
 

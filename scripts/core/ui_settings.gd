@@ -1,8 +1,8 @@
-## The UI settings: which of the match's UI elements are shown, and the camera view the match is
-## watched from. By default all elements are shown, except the aim marker and the status panel of
-## the AI players, which are turned on in the options. The camera view is set in the options and
-## in the pause menu. The settings are kept in the player config (see PlayerConfig) and apply at
-## once when one changes (see changed).
+## The UI settings: the language, which of the match's UI elements are shown, and the camera view
+## the match is watched from. By default all elements are shown, except the aim marker and the
+## status panel of the AI players, which are turned on in the options. The camera view is set in
+## the options and in the pause menu. The settings are kept in the player config (see PlayerConfig)
+## and apply at once when one changes (see changed).
 extends Node
 
 signal changed
@@ -45,6 +45,11 @@ enum CameraView {
 
 const SECTION: StringName = AppSettings.GAME_SECTION
 const CAMERA_VIEW_KEY: StringName = &"CameraView"
+const LANGUAGE_KEY: StringName = &"Language"
+## The language of the system, if the game has it
+const SYSTEM_LANGUAGE: String = "auto"
+## Languages of the game: English, and one per file in res://translations
+const LANGUAGES: Array[String] = ["en", "de", "es", "fr"]
 ## Config key of each element
 const KEYS: Dictionary[Element, StringName] = {
 	Element.STROKE_INDICATOR: &"ShowStrokeIndicator",
@@ -57,6 +62,10 @@ const KEYS: Dictionary[Element, StringName] = {
 	Element.AI_PLAYER_STATUS: &"ShowAiPlayerStatus",
 }
 const HIDDEN_BY_DEFAULT: Array[Element] = [Element.AI_AIM_MARKER, Element.AI_PLAYER_STATUS]
+
+
+func _ready() -> void:
+	_apply_language()
 
 
 func is_shown(element: Element) -> bool:
@@ -79,3 +88,21 @@ func get_camera_view() -> CameraView:
 func set_camera_view(view: CameraView) -> void:
 	PlayerConfig.set_config(SECTION, CAMERA_VIEW_KEY, view)
 	changed.emit()
+
+
+## One of LANGUAGES or SYSTEM_LANGUAGE
+func get_language() -> String:
+	return PlayerConfig.get_config(SECTION, LANGUAGE_KEY, SYSTEM_LANGUAGE)
+
+
+func set_language(language: String) -> void:
+	PlayerConfig.set_config(SECTION, LANGUAGE_KEY, language)
+	_apply_language()
+	changed.emit()
+
+
+func _apply_language() -> void:
+	var language: String = get_language()
+	if language not in LANGUAGES:
+		language = OS.get_locale_language()
+	TranslationServer.set_locale(language if language in LANGUAGES else "en")

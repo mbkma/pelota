@@ -67,60 +67,6 @@ markers = Dictionary[StringName, float]({
 &"toss": 0.2
 })
 
-[sub_resource type="Resource" id="tiafoe_forehand_return"]
-script = ExtResource("2_clip")
-source = &"tiafoe_forehand_return_built"
-name = &"tiafoe_forehand_return"
-markers = Dictionary[StringName, float]({
-&"hit": 0.562,
-&"swing": 0.42
-})
-
-[sub_resource type="Resource" id="tiafoe_forehand_return_down"]
-script = ExtResource("2_clip")
-source = &"tiafoe_forehand_return_down_built"
-name = &"tiafoe_forehand_return_down"
-markers = Dictionary[StringName, float]({
-&"hit": 0.562,
-&"swing": 0.42
-})
-
-[sub_resource type="Resource" id="tiafoe_forehand_return_up"]
-script = ExtResource("2_clip")
-source = &"tiafoe_forehand_return_up_built"
-name = &"tiafoe_forehand_return_up"
-markers = Dictionary[StringName, float]({
-&"hit": 0.562,
-&"swing": 0.42
-})
-
-[sub_resource type="Resource" id="tiafoe_backhand_return"]
-script = ExtResource("2_clip")
-source = &"tiafoe_backhand_return_built"
-name = &"tiafoe_backhand_return"
-markers = Dictionary[StringName, float]({
-&"hit": 0.537,
-&"swing": 0.42
-})
-
-[sub_resource type="Resource" id="tiafoe_backhand_return_down"]
-script = ExtResource("2_clip")
-source = &"tiafoe_backhand_return_down_built"
-name = &"tiafoe_backhand_return_down"
-markers = Dictionary[StringName, float]({
-&"hit": 0.537,
-&"swing": 0.42
-})
-
-[sub_resource type="Resource" id="tiafoe_backhand_return_up"]
-script = ExtResource("2_clip")
-source = &"tiafoe_backhand_return_up_built"
-name = &"tiafoe_backhand_return_up"
-markers = Dictionary[StringName, float]({
-&"hit": 0.537,
-&"swing": 0.42
-})
-
 [sub_resource type="Resource" id="tiafoe_serve_bounce"]
 script = ExtResource("2_clip")
 source = &"tiafoe_serve_bounce_built"
@@ -134,4 +80,4 @@ markers = Dictionary[StringName, float]({
 [resource]
 script = ExtResource("1_set")
 output_dir = "res://scenes/player/animations"
-clips = Array[ExtResource("2_clip")]([SubResource("tiafoe_forehand"), SubResource("tiafoe_forehand_down"), SubResource("tiafoe_forehand_up"), SubResource("tiafoe_backhand"), SubResource("tiafoe_backhand_down"), SubResource("tiafoe_backhand_up"), SubResource("tiafoe_serve"), SubResource("tiafoe_serve_bounce"), SubResource("tiafoe_forehand_return"), SubResource("tiafoe_forehand_return_down"), SubResource("tiafoe_forehand_return_up"), SubResource("tiafoe_backhand_return"), SubResource("tiafoe_backhand_return_down"), SubResource("tiafoe_backhand_return_up")])
+clips = Array[ExtResource("2_clip")]([SubResource("tiafoe_forehand"), SubResource("tiafoe_forehand_down"), SubResource("tiafoe_forehand_up"), SubResource("tiafoe_backhand"), SubResource("tiafoe_backhand_down"), SubResource("tiafoe_backhand_up"), SubResource("tiafoe_serve"), SubResource("tiafoe_serve_bounce")])

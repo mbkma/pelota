@@ -59,7 +59,7 @@ func show_round(tournament: Tournament, round_index: int) -> void:
 			var champion: ChampionCard = champion_card_scene.instantiate()
 			add_child(champion)
 			_place(champion, column, centers[0])
-			champion.show_champion(tournament.champion())
+			champion.show_champion(tournament)
 			cards.append(champion)
 		if cards.is_empty():
 			break
@@ -152,7 +152,7 @@ func _color(card: MatchCard, outgoing: bool) -> Color:
 func _round_or_tbd(round_index: int) -> Array:
 	var round_matches: Array = _tournament.round_matches(round_index)
 	if round_matches.is_empty():
-		round_matches.resize(Tournament.DRAW_SIZE >> (round_index + 1))
+		round_matches.resize(_tournament.info.category.draw_size >> (round_index + 1))
 	return round_matches
 
 

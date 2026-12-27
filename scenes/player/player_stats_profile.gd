@@ -45,6 +45,17 @@ const TOUCH_STROKES: Array[Stroke.StrokeType] = [
 @export_range(1.0, 100.0, 1.0) var net_play: float = 60.0
 
 
+## The average of all ratings
+func average() -> float:
+	var sum: float = 0.0
+	var count: int = 0
+	for property in get_script().get_script_property_list():
+		if property["type"] == TYPE_FLOAT:
+			sum += get(property["name"])
+			count += 1
+	return sum / count
+
+
 func value01(value: float) -> float:
 	return clampf(value / 100.0, 0.0, 1.0)
 

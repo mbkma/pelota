@@ -21,6 +21,18 @@ alignment = 1
 script = ExtResource("2_focus")
 search_depth = 2
 
+[node name="LanguageControl" parent="VBoxContainer" instance=ExtResource("4_list")]
+unique_name_in_owner = true
+layout_mode = 2
+lock_titles = true
+option_values = ["auto", "en", "de", "es", "fr"]
+option_titles = Array[String](["System Language", "English", "Deutsch", "Español", "Français"])
+option_name = "Language"
+option_section = 4
+key = "Language"
+section = "GameSettings"
+property_type = 4
+
 [node name="CameraViewControl" parent="VBoxContainer" unique_id=593168159 instance=ExtResource("4_list")]
 unique_name_in_owner = true
 layout_mode = 2

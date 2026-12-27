@@ -88,7 +88,11 @@ func points_for(medal: Medal) -> int:
 
 ## `points` as text
 static func points_text(points: int) -> String:
-	return "1 point" if points == 1 else "%d points" % points
+	return (
+		TranslationServer.translate("1 point")
+		if points == 1
+		else TranslationServer.translate("%d points") % points
+	)
 
 
 func max_points() -> int:

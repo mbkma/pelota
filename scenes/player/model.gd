@@ -103,8 +103,6 @@ const BOUNCE_STEADY_SHARE: float = 0.55
 var left_handed: bool = false
 ## The gesture bouncing the ball before the player's serve (see StrokeStyle.serve_bounce)
 var serve_bounce: StringName = DEFAULT_SERVE_BOUNCE
-## Whether the player returns a serve next: it swings the return clips then
-var returning_serve: bool = false
 ## Stance the player hits its groundstrokes in, where there are clips for both
 var stance: StrokeClip.Stance = StrokeClip.Stance.CLOSED
 ## The player's appearance merged onto the base appearance (see load_appearance)
@@ -437,17 +435,7 @@ func get_stroke_blend(stroke: Stroke) -> StrokeBlend:
 	var clips: Array[StrokeClip] = _swung_clips.filter(
 		func(clip: StrokeClip) -> bool: return clip.supports(stroke.swung_type())
 	)
-	if returning_serve:
-		var returns: Array[StrokeClip] = clips.filter(
-			func(clip: StrokeClip) -> bool: return clip.returns_serve
-		)
-		if not returns.is_empty():
-			clips = returns
-	else:
-		clips = clips.filter(
-			func(clip: StrokeClip) -> bool:
-				return not clip.returns_serve and clip.has_stance(stance)
-		)
+	clips = clips.filter(func(clip: StrokeClip) -> bool: return clip.has_stance(stance))
 	assert(not clips.is_empty(), "Model: no StrokeClip for stroke type %d" % stroke.stroke_type)
 	clips = _of_one_version(clips, stroke)
 	if not stroke.step:
@@ -693,6 +681,7 @@ func load_appearance(player_appearance: PlayerAppearance) -> void:
 			"skin_texture": appearance.skin_texture,
 			"tint": appearance.skin_tint,
 			"beard_color": beard_color,
+			"hair_color": appearance.hair_color,
 			"face_texture": appearance.face_texture,
 		}
 	)

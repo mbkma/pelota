@@ -1,0 +1,2821 @@
+msgid ""
+msgstr ""
+"Language: de\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Clay"
+msgstr "Sand"
+
+msgid "Grass"
+msgstr "Rasen"
+
+msgid "Hard Court"
+msgstr "Hartplatz"
+
+msgid "Did you know?"
+msgstr "Wusstest du schon?"
+
+msgid "Watch the match from the broadcast, elevated, courtside or overhead camera, or through your player's eyes: set the camera view in the pause menu or in the interface options."
+msgstr "Sieh dir das Match mit der TV-Kamera, von erhöht, vom Spielfeldrand, von oben oder mit den Augen deines Spielers an: Die Kameraansicht stellst du im Pausenmenü oder in den Optionen unter Oberfläche ein."
+
+msgid "Hold a shot button to build power, and release it just before the racket meets the ball."
+msgstr "Halte eine Schlagtaste, um Kraft aufzubauen, und lass sie los, kurz bevor der Schläger den Ball trifft."
+
+msgid "The circle on your opponent's side shows where the ball can land: the better your timing, the smaller it gets."
+msgstr "Der Kreis auf der anderen Seite zeigt, wo der Ball landen kann: Je besser dein Timing, desto kleiner wird er."
+
+msgid "A gold landing circle means a perfect shot, with extra pace and spin."
+msgstr "Ein goldener Landekreis bedeutet einen perfekten Schlag mit mehr Tempo und Spin."
+
+msgid "Aim with the mouse, with WASD on the keyboard alone or with the left stick, where the aim stays where you leave it."
+msgstr "Ziele mit der Maus, nur mit der Tastatur mit WASD oder mit dem linken Stick. Mit dem Stick bleibt das Ziel, wo du es loslässt."
+
+msgid "Playing with keyboard and mouse, WASD keeps moving your player while you aim a shot with the mouse."
+msgstr "Mit Tastatur und Maus läuft dein Spieler mit WASD weiter, während du mit der Maus zielst."
+
+msgid "Keyboard only? WASD picks one of nine aiming zones; the keys you hold when you release the shot button count."
+msgstr "Nur Tastatur? WASD wählt eine von neun Zielzonen. Es zählen die Tasten, die du beim Loslassen der Schlagtaste hältst."
+
+msgid "Switch between keyboard and mouse and keyboard only in the input options."
+msgstr "Zwischen Tastatur und Maus oder nur Tastatur wechselst du in den Eingabeoptionen."
+
+msgid "Get to the ring on your side early, it turns green once you stand right: once you press a shot button, your player only shuffles slowly towards the ball on its own."
+msgstr "Sei früh am Ring auf deiner Seite, er wird grün, sobald du richtig stehst: Nach dem Druck auf eine Schlagtaste rückt dein Spieler nur noch langsam von selbst zum Ball."
+
+msgid "Balls met off the racket's sweet spot lose pace and accuracy."
+msgstr "Bälle neben dem Sweetspot des Schlägers verlieren Tempo und Genauigkeit."
+
+msgid "Four shots: topspin with left click / J / A, slice with right click / K / X, the drop shot with Q / L / Y and the lob with F / I / B."
+msgstr "Vier Schläge: Topspin mit Linksklick / J / A, Slice mit Rechtsklick / K / X, Stopp mit Q / L / Y und Lob mit F / I / B."
+
+msgid "Opponent at the net? Lob the ball over them with F / I / B: the longer you hold the button, the lower and faster it flies."
+msgstr "Der Gegner steht am Netz? Überspiele ihn mit einem Lob (F / I / B): Je länger du die Taste hältst, desto flacher und schneller fliegt er."
+
+msgid "Smash a high ball close to the net with the topspin button. Get under it early: out of position a smash goes wrong easily."
+msgstr "Schmettere einen hohen Ball nahe am Netz mit der Topspin-Taste. Sei früh unter dem Ball: Aus schlechter Position geht ein Schmetterball leicht daneben."
+
+msgid "CPU too strong or too easy? Change the difficulty in the player selection or in the gameplay options."
+msgstr "CPU zu stark oder zu schwach? Ändere die Schwierigkeit in der Spielerauswahl oder in den Gameplay-Optionen."
+
+msgid "The gameplay options give you more time for perfect shots and let your player run to the ball on its own."
+msgstr "Die Gameplay-Optionen geben dir mehr Zeit für perfekte Schläge und lassen deinen Spieler von selbst zum Ball laufen."
+
+msgid "The CPU remembers where you serve and hit. Do not always play the same shot."
+msgstr "Die CPU merkt sich, wohin du aufschlägst und spielst. Spiel nicht immer den gleichen Schlag."
+
+msgid "Serve flat (left click / J / A) for pace, slice (right click / K / X) for a curving serve or kick (Q / L / Y) for a safe, high-bouncing serve."
+msgstr "Schlag flach auf (Linksklick / J / A) für Tempo, mit Slice (Rechtsklick / K / X) für einen Bogen oder mit Kick (Q / L / Y) für einen sicheren, hoch abspringenden Aufschlag."
+
+msgid "To serve, release the button to toss the ball and press it again right before contact: the closer to contact, the faster and more precise the serve."
+msgstr "Aufschlag: Lass die Taste los, um den Ball hochzuwerfen, und drück sie kurz vor dem Treffpunkt noch einmal. Je näher am Treffpunkt, desto schneller und genauer."
+
+msgid "Before serving, slide along the baseline with left and right to change your angle."
+msgstr "Bewege dich vor dem Aufschlag an der Grundlinie nach links oder rechts, um den Winkel zu ändern."
+
+msgid "Close to the net, a ball you take before it bounces is volleyed automatically."
+msgstr "Nahe am Netz wird ein Ball, den du vor dem Aufspringen nimmst, automatisch als Volley gespielt."
+
+msgid "At the net, the drop shot button (Q / L / Y) plays a drop volley that dies right behind the net."
+msgstr "Am Netz spielt die Stopp-Taste (Q / L / Y) einen Stoppvolley, der direkt hinter dem Netz stirbt."
+
+msgid "Move forward after a strong shot to finish the point - but watch out for passing shots and lobs."
+msgstr "Rück nach einem starken Schlag vor, um den Punkt zu beenden. Aber pass auf Passierbälle und Lobs auf."
+
+msgid "Break points and set points add pressure, which lowers precision. Calmer players cope better."
+msgstr "Breakbälle und Satzbälle erhöhen den Druck, und der kostet Genauigkeit. Ruhige Spieler kommen besser damit klar."
+
+msgid "Running drains stamina, which costs speed and accuracy. Keep an eye on the panels in the corners."
+msgstr "Laufen kostet Ausdauer, und das wiederum Tempo und Genauigkeit. Behalte die Anzeigen in den Ecken im Auge."
+
+msgid "Long rallies make the crowd go wild."
+msgstr "Lange Ballwechsel bringen das Publikum zum Toben."
+
+msgid "The match statistics are in the pause menu (Esc / Start)."
+msgstr "Die Match-Statistik findest du im Pausenmenü (Esc / Start)."
+
+msgid "Playing with a friend? Press X during the match to switch between one view, side by side and top and bottom split screen."
+msgstr "Spielst du mit einem Freund? Drück im Match X, um zwischen einem Bild, nebeneinander und übereinander geteiltem Bildschirm zu wechseln."
+
+msgid "In the player selection, move your keyboard or controller left or right to take a player. A player without one is played by the CPU."
+msgstr "Bewege in der Spielerauswahl Tastatur oder Controller nach links oder rechts, um einen Spieler zu übernehmen. Einen Spieler ohne Gerät spielt die CPU."
+
+msgid "Win medals in the drills of the training, or practice freely: E or the right trigger brings the next ball."
+msgstr "Gewinne Medaillen in den Übungen des Trainings oder übe frei: E oder der rechte Trigger bringt den nächsten Ball."
+
+msgid "On the tournament draw, the shoulder buttons (Page Up / Page Down) switch between the rounds of the draw."
+msgstr "Im Turnierbaum wechseln die Schultertasten (Bild auf / Bild ab) zwischen den Runden."
+
+msgid "Choose best of 3 or best of 5 sets for your tournament matches on the draw."
+msgstr "Wähle im Turnierbaum zwei oder drei Gewinnsätze für deine Turniermatches."
+
+msgid "In the options, the shoulder buttons (Page Up / Page Down) switch between the tabs."
+msgstr "In den Optionen wechseln die Schultertasten (Bild auf / Bild ab) zwischen den Reitern."
+
+msgid "Game running slowly? Lower the Crowd Count or the Crowd Detail in the graphics options."
+msgstr "Das Spiel läuft langsam? Verringere in den Grafikoptionen die Anzahl oder die Details der Zuschauer."
+
+msgid "Gamepad vibration can be turned off in the input options."
+msgstr "Die Gamepad-Vibration lässt sich in den Eingabeoptionen ausschalten."
+
+msgid "On clay the ball jumps high and slow and rallies get longer; on grass it stays low and fast. Pick the surface in the player selection."
+msgstr "Auf Sand springt der Ball hoch und langsam ab und die Ballwechsel werden länger, auf Rasen bleibt er flach und schnell. Den Belag wählst du in der Spielerauswahl."
+
+msgid "In a season, ranking points count for a year: at each tournament you defend what you won there last season."
+msgstr "In einer Saison zählen Ranglistenpunkte ein Jahr lang: Bei jedem Turnier verteidigst du, was du dort in der letzten Saison geholt hast."
+
+msgid "Exit to the main menu?\nThe match is saved and can be continued from this point."
+msgstr "Zurück zum Hauptmenü?\nDas Match ist gespeichert und kann hier fortgesetzt werden."
+
+msgid "IN"
+msgstr "IN"
+
+msgid "OUT"
+msgstr "AUS"
+
+msgid "ELECTRONIC LINE CALL"
+msgstr "ELEKTRONISCHE LINIENENTSCHEIDUNG"
+
+msgid "Hello everybody, and welcome to Arthur Ashe Stadium, the biggest stage in tennis."
+msgstr "Hallo zusammen und willkommen im Arthur Ashe Stadium, der größten Bühne im Tennis."
+
+msgid "against"
+msgstr "gegen"
+
+msgid "I've been looking forward to this one all week."
+msgstr "Auf dieses Match freue ich mich schon die ganze Woche."
+
+msgid "It is a beautiful day here in New York, and we've got a good one for you."
+msgstr "Es ist ein wunderschöner Tag hier in New York, und wir haben ein gutes Match für euch."
+
+msgid "and"
+msgstr "und"
+
+msgid "Flushing Meadows, New York. There is nothing quite like it."
+msgstr "Flushing Meadows, New York. Es gibt nichts Vergleichbares."
+
+msgid "You can feel the buzz in the building already."
+msgstr "Man spürt schon jetzt, wie es hier knistert."
+
+msgid "takes on"
+msgstr "trifft auf"
+
+msgid "The warm-up is over. We are ready to play."
+msgstr "Das Einschlagen ist vorbei. Es kann losgehen."
+
+msgid "Ace!"
+msgstr "Ass!"
+
+msgid "Ace! Right down the middle."
+msgstr "Ass! Genau durch die Mitte."
+
+msgid "Another free point on the serve."
+msgstr "Wieder ein geschenkter Punkt mit dem Aufschlag."
+
+msgid "Too good. No chance on that one."
+msgstr "Zu gut. Da war nichts zu machen."
+
+msgid "You just tip your cap and walk to the other side."
+msgstr "Da ziehst du den Hut und gehst auf die andere Seite."
+
+msgid "That is a big-time serve."
+msgstr "Das ist mal ein Aufschlag."
+
+msgid "He didn't even move. What are you going to do?"
+msgstr "Er hat sich nicht mal bewegt. Was willst du da machen?"
+
+msgid "Double fault."
+msgstr "Doppelfehler."
+
+msgid "Oh, a double fault."
+msgstr "Oh, ein Doppelfehler."
+
+msgid "That one's going to sting."
+msgstr "Der wird wehtun."
+
+msgid "You just can't give those away."
+msgstr "So etwas darfst du nicht verschenken."
+
+msgid "Double fault. Not what he needed."
+msgstr "Doppelfehler. Das konnte er jetzt nicht gebrauchen."
+
+msgid "What a shot!"
+msgstr "Was für ein Schlag!"
+
+msgid "Oh, that is brilliant!"
+msgstr "Oh, das ist brillant!"
+
+msgid "Clean winner."
+msgstr "Ein klarer Winner."
+
+msgid "Too good."
+msgstr "Zu gut."
+
+msgid "You cannot hit the ball any better than that."
+msgstr "Besser kann man den Ball nicht treffen."
+
+msgid "Are you kidding me?"
+msgstr "Ist das zu fassen?"
+
+msgid "Finds the open court."
+msgstr "Er findet die offene Ecke."
+
+msgid "Great shot. He saw it early, and he went for it."
+msgstr "Toller Schlag. Er hat es früh gesehen und es riskiert."
+
+msgid "And that one is by him."
+msgstr "Und der ist an ihm vorbei."
+
+msgid "That's what I like to see. Take your chances."
+msgstr "So will ich das sehen. Nutz deine Chancen."
+
+msgid "He finishes it off at the net."
+msgstr "Er macht den Punkt am Netz."
+
+msgid "Lovely touch at the net!"
+msgstr "Herrlich gefühlvoll am Netz!"
+
+msgid "More of that, please. I love to see guys come forward."
+msgstr "Mehr davon, bitte. Ich liebe es, wenn einer nach vorne kommt."
+
+msgid "Great hands. You can't teach that."
+msgstr "Tolle Hände. Das kann man nicht lernen."
+
+msgid "That one gets away."
+msgstr "Der rutscht ihm weg."
+
+msgid "Just missed it."
+msgstr "Knapp daneben."
+
+msgid "He'd like to have that one back."
+msgstr "Den hätte er gerne noch einmal."
+
+msgid "can't find the court."
+msgstr "trifft das Feld nicht."
+
+msgid "He went for a little too much there."
+msgstr "Da wollte er ein bisschen zu viel."
+
+msgid "Off the mark."
+msgstr "Daneben."
+
+msgid "That's just a lapse in concentration."
+msgstr "Da hat er nur kurz die Konzentration verloren."
+
+msgid "Into the net."
+msgstr "Ins Netz."
+
+msgid "finds the net."
+msgstr "trifft nur das Netz."
+
+msgid "Didn't get his legs into that one."
+msgstr "Da war er mit den Beinen nicht richtig hinter dem Ball."
+
+msgid "He got a little tight on that shot, I think."
+msgstr "Da ist ihm der Arm ein bisschen fest geworden, glaube ich."
+
+msgid "What a rally! Listen to this crowd!"
+msgstr "Was für ein Ballwechsel! Hört euch das Publikum an!"
+
+msgid "wins an unbelievable point!"
+msgstr "gewinnt einen unglaublichen Punkt!"
+
+msgid "Oh, come on! How good was that?"
+msgstr "Ach, komm schon! Wie gut war das denn?"
+
+msgid "They are on their feet here in New York!"
+msgstr "Hier in New York hält es keinen mehr auf den Sitzen!"
+
+msgid "That is why you buy the ticket."
+msgstr "Genau dafür kauft man sich die Karte."
+
+msgid "I'm tired just watching that one."
+msgstr "Ich bin schon vom Zusehen müde."
+
+msgid "holds serve."
+msgstr "bringt seinen Aufschlag durch."
+
+msgid "A comfortable hold."
+msgstr "Ein souveränes Aufschlagspiel."
+
+msgid "That's a solid service game."
+msgstr "Das ist ein solides Aufschlagspiel."
+
+msgid "A love game. That didn't take long."
+msgstr "Ein Spiel zu null. Das ging schnell."
+
+msgid "holds at love."
+msgstr "bringt seinen Aufschlag zu null durch."
+
+msgid "You blink, and you miss it."
+msgstr "Einmal geblinzelt, schon verpasst."
+
+msgid "breaks!"
+msgstr "schafft das Break!"
+
+msgid "And there is the break of serve!"
+msgstr "Und da ist das Break!"
+
+msgid "That could be a big moment in this set."
+msgstr "Das könnte ein großer Moment in diesem Satz sein."
+
+msgid "He's got the break!"
+msgstr "Er hat das Break!"
+
+msgid "There it is. He's been knocking on the door, and he finally kicked it in."
+msgstr "Da ist es. Er hat immer wieder angeklopft, und jetzt hat er die Tür eingetreten."
+
+msgid "Break point saved."
+msgstr "Breakball abgewehrt."
+
+msgid "fights it off."
+msgstr "wehrt ihn ab."
+
+msgid "That is guts. That's exactly when you want to play your best tennis."
+msgstr "Das ist Mut. Genau dann willst du dein bestes Tennis spielen."
+
+msgid "He'll be kicking himself over that. You don't get many chances."
+msgstr "Darüber wird er sich ärgern. Viele Chancen bekommst du nicht."
+
+msgid "takes the set!"
+msgstr "holt sich den Satz!"
+
+msgid "And that is the set!"
+msgstr "Und das ist der Satz!"
+
+msgid "He played the big points better. It's as simple as that."
+msgstr "Er hat die wichtigen Punkte besser gespielt. So einfach ist das."
+
+msgid "wins it! Game, set, match!"
+msgstr "gewinnt! Spiel, Satz und Sieg!"
+
+msgid "What a performance. He earned every bit of that."
+msgstr "Was für eine Leistung. Das hat er sich alles verdient."
+
+msgid "It's over! What a finish here in New York!"
+msgstr "Es ist vorbei! Was für ein Finish hier in New York!"
+
+msgid "That was a lot of fun. That is as good as this sport gets."
+msgstr "Das hat richtig Spaß gemacht. Besser wird dieser Sport nicht."
+
+msgid "Break point."
+msgstr "Breakball."
+
+msgid "Big point coming up. Break point."
+msgstr "Jetzt kommt ein wichtiger Punkt. Breakball."
+
+msgid "This is where you find out about somebody."
+msgstr "Hier erfährst du, was in einem steckt."
+
+msgid "has a look at a break here."
+msgstr "hat hier die Chance zum Break."
+
+msgid "I'd be looking for the serve out wide."
+msgstr "Ich würde mit dem Aufschlag nach außen rechnen."
+
+msgid "Set point."
+msgstr "Satzball."
+
+msgid "One point away from the set."
+msgstr "Noch ein Punkt bis zum Satz."
+
+msgid "He'll be feeling this one. Just get the first serve in."
+msgstr "Den wird er spüren. Einfach den ersten Aufschlag ins Feld bringen."
+
+msgid "Match point."
+msgstr "Matchball."
+
+msgid "This is it. Match point."
+msgstr "Das ist er. Matchball."
+
+msgid "One point from victory. You could hear a pin drop."
+msgstr "Noch ein Punkt bis zum Sieg. Man könnte eine Stecknadel fallen hören."
+
+msgid "Back to deuce."
+msgstr "Wieder Einstand."
+
+msgid "Deuce. This has been a long game."
+msgstr "Einstand. Das ist ein langes Spiel."
+
+msgid "These are the games that turn matches around."
+msgstr "Das sind die Spiele, die ein Match drehen."
+
+msgid "Six games all. This set will be decided in a tiebreak."
+msgstr "Sechs beide. Dieser Satz wird im Tiebreak entschieden."
+
+msgid "Nowhere to hide now."
+msgstr "Jetzt kann sich keiner mehr verstecken."
+
+msgid "Tiebreak time."
+msgstr "Zeit für den Tiebreak."
+
+msgid "My palms used to sweat for these. They still do."
+msgstr "Da hatte ich früher feuchte Hände. Habe ich immer noch."
+
+msgid "Second serve."
+msgstr "Zweiter Aufschlag."
+
+msgid "Watch him step in on this one."
+msgstr "Pass auf, wie er da ins Feld rückt."
+
+msgid "You've got to go after a second serve here."
+msgstr "So einen zweiten Aufschlag musst du angreifen."
+
+msgid "Anyway."
+msgstr "Jedenfalls."
+
+msgid "So, as I was saying."
+msgstr "Also, wie ich gerade sagte."
+
+msgid "We'll catch our breath along with the players."
+msgstr "Wir holen kurz Luft, genau wie die Spieler."
+
+msgid "If you're ahead, you don't want to sit down. If you're behind, you want to stay there for an hour."
+msgstr "Wenn du führst, willst du dich gar nicht hinsetzen. Wenn du hinten liegst, willst du eine Stunde sitzen bleiben."
+
+msgid "A quick break here at Arthur Ashe Stadium."
+msgstr "Eine kurze Pause hier im Arthur Ashe Stadium."
+
+msgid "This is when a good coach earns his money. Keep it simple. One thing, maybe two."
+msgstr "Jetzt verdient ein guter Trainer sein Geld. Halte es einfach. Eine Sache, vielleicht zwei."
+
+msgid "So, what do you do now, if you've just dropped that set?"
+msgstr "Also, was machst du, wenn du gerade den Satz verloren hast?"
+
+msgid "You change something. Anything. Slow it down, change the pace, make the other guy think."
+msgstr "Du änderst etwas. Irgendetwas. Nimm Tempo raus, variiere, bring den anderen zum Nachdenken."
+
+msgid "You know, the man this stadium is named after, Arthur Ashe, won the very first US Open, in 1968."
+msgstr "Wisst ihr, der Mann, nach dem dieses Stadion benannt ist, Arthur Ashe, gewann 1968 die allerersten US Open."
+
+msgid "He was an amateur, and a lieutenant in the army. So he wasn't allowed to take the fourteen thousand dollar prize."
+msgstr "Er war Amateur und Leutnant in der Armee. Deshalb durfte er das Preisgeld von vierzehntausend Dollar nicht annehmen."
+
+msgid "They gave him expenses. Twenty dollars a day."
+msgstr "Er bekam Spesen. Zwanzig Dollar am Tag."
+
+msgid "Twenty dollars a day, for winning the US Open."
+msgstr "Zwanzig Dollar am Tag, für den Sieg bei den US Open."
+
+msgid "The tiebreak came to this tournament in 1970, before any of the other majors."
+msgstr "Den Tiebreak gab es bei diesem Turnier ab 1970, vor allen anderen Majors."
+
+msgid "And the players hated it. It was sudden death. First to five points, and at four all, the next point won it for both of them."
+msgstr "Und die Spieler hassten ihn. Es war Sudden Death: wer zuerst fünf Punkte hat, und bei vier beide entschied der nächste Punkt für beide."
+
+msgid "Set point for both players, at the same time."
+msgstr "Satzball für beide Spieler, zur gleichen Zeit."
+
+msgid "I don't think my heart could have taken it."
+msgstr "Ich glaube, das hätte mein Herz nicht mitgemacht."
+
+msgid "This tournament has been played on three different surfaces. Grass, then clay, then these hard courts."
+msgstr "Dieses Turnier wurde schon auf drei verschiedenen Belägen gespielt. Rasen, dann Sand, dann diese Hartplätze."
+
+msgid "And Jimmy Connors won it on all three. Nobody else will ever do that."
+msgstr "Und Jimmy Connors gewann es auf allen dreien. Das wird keiner je wieder schaffen."
+
+msgid "In 1991, Jimmy Connors turned thirty-nine during this tournament."
+msgstr "1991 wurde Jimmy Connors während dieses Turniers neununddreißig."
+
+msgid "And on his birthday, he came back to beat Aaron Krickstein, in a fifth set tiebreak."
+msgstr "Und an seinem Geburtstag kam er zurück und schlug Aaron Krickstein im Tiebreak des fünften Satzes."
+
+msgid "He went all the way to the semifinals. This whole city stopped to watch."
+msgstr "Er kam bis ins Halbfinale. Die ganze Stadt blieb stehen und schaute zu."
+
+msgid "Do you remember when you could hear the planes over this place?"
+msgstr "Weißt du noch, wie man hier die Flugzeuge gehört hat?"
+
+msgid "Taking off from LaGuardia, right over the court. You couldn't hear yourself think."
+msgstr "Sie starteten von LaGuardia, direkt über den Platz. Man hörte sein eigenes Wort nicht."
+
+msgid "Then Mayor Dinkins had the flights moved during the tournament. He was a real tennis nut."
+msgstr "Dann ließ Bürgermeister Dinkins die Flüge während des Turniers verlegen. Er war verrückt nach Tennis."
+
+msgid "Players everywhere should thank him."
+msgstr "Alle Spieler sollten ihm dankbar sein."
+
+msgid "Do you know why the courts here are blue?"
+msgstr "Wisst ihr, warum die Plätze hier blau sind?"
+
+msgid "They changed them from green in 2005. It makes the yellow ball easier to see, especially on television."
+msgstr "2005 wurden aus grünen blaue. So sieht man den gelben Ball besser, vor allem im Fernsehen."
+
+msgid "I'd like to say it helped my eyesight. It did not."
+msgstr "Ich würde gerne sagen, es hat meinen Augen geholfen. Hat es nicht."
+
+msgid "For most of tennis history, the ball was white."
+msgstr "Die meiste Zeit in der Geschichte des Tennis war der Ball weiß."
+
+msgid "They made it yellow in the seventies, because viewers couldn't follow it on television."
+msgstr "Gelb wurde er in den Siebzigern, weil die Zuschauer ihm im Fernsehen nicht folgen konnten."
+
+msgid "Wimbledon stayed with the white ones until 1986. They like to take their time over there."
+msgstr "Wimbledon blieb bis 1986 bei den weißen. Dort lässt man sich gerne Zeit."
+
+msgid "The longest match ever played was at Wimbledon, in 2010. John Isner and Nicolas Mahut."
+msgstr "Das längste Match aller Zeiten gab es 2010 in Wimbledon. John Isner gegen Nicolas Mahut."
+
+msgid "Eleven hours and five minutes, over three days. Seventy to sixty-eight, in the fifth set."
+msgstr "Elf Stunden und fünf Minuten, über drei Tage. Siebzig zu achtundsechzig im fünften Satz."
+
+msgid "The scoreboard gave up before they did. It stopped working at forty-seven all."
+msgstr "Die Anzeigetafel gab vor ihnen auf. Bei siebenundvierzig beide ging sie nicht mehr weiter."
+
+msgid "That is a true story."
+msgstr "Das ist eine wahre Geschichte."
+
+msgid "I always think about Pete Sampras here, in 1996, against Alex Corretja."
+msgstr "Ich denke immer an Pete Sampras hier, 1996, gegen Alex Corretja."
+
+msgid "He was so exhausted that he got sick on the court, in the fifth set tiebreak."
+msgstr "Er war so erschöpft, dass er sich auf dem Platz übergeben musste, im Tiebreak des fünften Satzes."
+
+msgid "And he saved a match point, and won it."
+msgstr "Und er wehrte einen Matchball ab und gewann."
+
+msgid "And then he won the whole tournament. That's a champion."
+msgstr "Und dann gewann er das ganze Turnier. Das ist ein Champion."
+
+msgid "Juan Martin del Potro. Twenty years old, in 2009."
+msgstr "Juan Martin del Potro. Zwanzig Jahre alt, im Jahr 2009."
+
+msgid "Roger Federer had won five of these in a row, and forty matches in a row here."
+msgstr "Roger Federer hatte hier fünfmal in Folge gewonnen und vierzig Matches nacheinander."
+
+msgid "And that forehand. I've never heard a ball hit like that, before or since."
+msgstr "Und diese Vorhand. So einen Knall habe ich weder davor noch danach gehört."
+
+msgid "In 1973, this became the first of the majors to pay the women the same prize money as the men."
+msgstr "1973 wurde dies das erste der Majors, das den Frauen das gleiche Preisgeld zahlte wie den Männern."
+
+msgid "That was Billie Jean King. She told them she wouldn't come back unless they did."
+msgstr "Das war Billie Jean King. Sie sagte, sonst würde sie nicht wiederkommen."
+
+msgid "And she got it done."
+msgstr "Und sie hat es geschafft."
+
+msgid "You know what everybody is drinking out there today?"
+msgstr "Wisst ihr, was da draußen heute alle trinken?"
+
+msgid "The Honey Deuce. With the little melon balls, that look like tennis balls."
+msgstr "Den Honey Deuce. Mit den kleinen Melonenkugeln, die wie Tennisbälle aussehen."
+
+msgid "I had one once. I called the second set wrong all night."
+msgstr "Ich hatte mal einen. Den zweiten Satz habe ich komplett falsch kommentiert."
+
+msgid "The balls are changed after the first seven games, and then after every nine."
+msgstr "Die Bälle werden nach den ersten sieben Spielen gewechselt, und dann nach jeweils neun."
+
+msgid "You can feel it right away. The new ones jump off the strings."
+msgstr "Das spürst du sofort. Die neuen springen richtig von den Saiten."
+
+msgid "That's why the server holds one up, to show the other player."
+msgstr "Deshalb hält der Aufschläger einen hoch, um ihn dem anderen zu zeigen."
+
+msgid "Andre Agassi told a great story about his first French Open final."
+msgstr "Andre Agassi hat eine tolle Geschichte über sein erstes Finale bei den French Open erzählt."
+
+msgid "He was wearing a hairpiece, and it fell apart the night before the match."
+msgstr "Er trug ein Haarteil, und das ging am Abend vor dem Match kaputt."
+
+msgid "So he held it together with hairpins."
+msgstr "Also hielt er es mit Haarklammern zusammen."
+
+msgid "And he prayed. Not to win. He prayed that his hair wouldn't fall off."
+msgstr "Und er betete. Nicht um den Sieg. Er betete, dass seine Haare nicht herunterfallen."
+
+msgid "Nobody really knows why we count fifteen, thirty, forty."
+msgstr "Niemand weiß so recht, warum wir fünfzehn, dreißig, vierzig zählen."
+
+msgid "One theory says that they used the face of a clock, in France, hundreds of years ago."
+msgstr "Eine Theorie sagt, dass man in Frankreich vor Hunderten von Jahren das Zifferblatt einer Uhr benutzte."
+
+msgid "Then somebody got lazy, and forty-five became forty. I can relate to that."
+msgstr "Dann wurde jemand faul, und aus fünfundvierzig wurde vierzig. Das kann ich verstehen."
+
+msgid "The first night matches at this tournament were played in 1975, over at Forest Hills."
+msgstr "Die ersten Nachtmatches bei diesem Turnier gab es 1975, drüben in Forest Hills."
+
+msgid "And nobody has slept properly since."
+msgstr "Und seitdem hat niemand mehr richtig geschlafen."
+
+msgid "New York at night. It's a different sport, isn't it?"
+msgstr "New York bei Nacht. Das ist ein anderer Sport, oder?"
+
+msgid "Completely different. The ball flies differently, the crowd's had dinner, anything can happen."
+msgstr "Völlig anders. Der Ball fliegt anders, das Publikum hat zu Abend gegessen, alles ist möglich."
+
+msgid "They hold tryouts for the ball crew here every summer."
+msgstr "Hier gibt es jeden Sommer ein Casting für die Balljungen und Ballmädchen."
+
+msgid "Hundreds of people show up. And you don't have to be a kid, there are some grown-ups out there."
+msgstr "Hunderte kommen. Und man muss kein Kind sein, da draußen sind auch ein paar Erwachsene."
+
+msgid "I'd never make the team. Did you see how fast they are?"
+msgstr "Ich würde es nie ins Team schaffen. Hast du gesehen, wie schnell die sind?"
+
+msgid "People ask me what the best seat in the house is."
+msgstr "Die Leute fragen mich, was der beste Platz im Haus ist."
+
+msgid "And what do you tell them?"
+msgstr "Und was sagst du ihnen?"
+
+msgid "Way up at the top, for one game. You see the whole city. Then come down, and see how fast they really hit it."
+msgstr "Ganz oben, für ein Spiel. Du siehst die ganze Stadt. Dann komm runter und schau, wie hart sie wirklich schlagen."
+
+msgid "Jannik Sinner could easily have been a ski racer. As a boy, he was one of the best in Italy."
+msgstr "Jannik Sinner hätte leicht Skirennfahrer werden können. Als Junge war er einer der besten in Italien."
+
+msgid "He said that in skiing, you make one mistake, and it's over. In tennis, you can miss, and still win."
+msgstr "Er sagte, beim Skifahren machst du einen Fehler, und es ist vorbei. Im Tennis kannst du danebenschlagen und trotzdem gewinnen."
+
+msgid "So at thirteen, he left home, and moved to the coast to play tennis."
+msgstr "Also ging er mit dreizehn von zu Hause weg und zog an die Küste, um Tennis zu spielen."
+
+msgid "You see it in the way he moves. He slides on a hard court like he's still on the mountain."
+msgstr "Man sieht es daran, wie er sich bewegt. Er rutscht auf dem Hartplatz, als wäre er noch auf dem Berg."
+
+msgid "Sinner's parents worked at a ski lodge in the mountains. His father was a chef there."
+msgstr "Sinners Eltern arbeiteten in einer Skihütte in den Bergen. Sein Vater war dort Koch."
+
+msgid "In 2024, he became the first Italian man to win this title."
+msgstr "2024 gewann er als erster Italiener diesen Titel."
+
+msgid "Carlos Alcaraz won his first major right here, in 2022. He was nineteen years old."
+msgstr "Carlos Alcaraz gewann genau hier sein erstes Major, 2022. Er war neunzehn Jahre alt."
+
+msgid "It made him the youngest number one in the history of the men's rankings."
+msgstr "Damit wurde er die jüngste Nummer eins in der Geschichte der Weltrangliste der Männer."
+
+msgid "And he was smiling the whole time. That's what I remember."
+msgstr "Und er hat die ganze Zeit gelächelt. Daran erinnere ich mich."
+
+msgid "There was a night here in 2022, when Alcaraz and Sinner finished at ten minutes to three in the morning."
+msgstr "Es gab hier 2022 eine Nacht, in der Alcaraz und Sinner um zehn vor drei morgens fertig wurden."
+
+msgid "Five hours and fifteen minutes. And I'd have watched another set."
+msgstr "Fünf Stunden und fünfzehn Minuten. Und ich hätte noch einen Satz angeschaut."
+
+msgid "Alcaraz saved a match point that night, and went on to win the tournament."
+msgstr "Alcaraz wehrte in dieser Nacht einen Matchball ab und gewann danach das Turnier."
+
+msgid "Juan Carlos Ferrero, who coached Alcaraz from the age of fifteen, played the final here himself, in 2003."
+msgstr "Juan Carlos Ferrero, der Alcaraz trainierte, seit er fünfzehn war, stand hier 2003 selbst im Finale."
+
+msgid "Lost to Andy Roddick. So he knew exactly what this court feels like."
+msgstr "Er verlor gegen Andy Roddick. Er wusste also genau, wie sich dieser Platz anfühlt."
+
+msgid "Alexander Zverev was two sets up in the final here in 2020, and he was two points from the title."
+msgstr "Alexander Zverev führte hier 2020 im Finale mit zwei Sätzen, und er war zwei Punkte vom Titel entfernt."
+
+msgid "And he lost it in a fifth set tiebreak. There was nobody in the stadium that year. Not a sound."
+msgstr "Und er verlor im Tiebreak des fünften Satzes. In dem Jahr war niemand im Stadion. Kein Laut."
+
+msgid "And six years later, in 2026, he came back and won it."
+msgstr "Und sechs Jahre später, 2026, kam er zurück und gewann."
+
+msgid "That's a long time to carry something around with you. Good for him."
+msgstr "Das ist eine lange Zeit, um so etwas mit sich herumzutragen. Schön für ihn."
+
+msgid "Zverev was four years old when he was diagnosed with type one diabetes."
+msgstr "Zverev war vier Jahre alt, als bei ihm Diabetes Typ 1 festgestellt wurde."
+
+msgid "He now has a foundation, that helps children who live with it."
+msgstr "Heute hat er eine Stiftung, die Kindern hilft, die damit leben."
+
+msgid "I think that's the best thing he's ever done."
+msgstr "Ich glaube, das ist das Beste, was er je gemacht hat."
+
+msgid "When Novak Djokovic was a boy, he practiced in an empty swimming pool in Belgrade."
+msgstr "Als Novak Djokovic ein Junge war, trainierte er in Belgrad in einem leeren Schwimmbecken."
+
+msgid "They'd drained it and put down a court. It was the only place to play in the winter."
+msgstr "Sie hatten das Wasser abgelassen und einen Platz hineingelegt. Nur dort konnte man im Winter spielen."
+
+msgid "When people ask me where that fight comes from, that's what I tell them."
+msgstr "Wenn mich jemand fragt, woher dieser Kampfgeist kommt, erzähle ich das."
+
+msgid "A coach called Jelena Gencic spotted him, when he was six years old."
+msgstr "Eine Trainerin namens Jelena Gencic entdeckte ihn, als er sechs Jahre alt war."
+
+msgid "She was running a tennis camp, across from his parents' restaurant in the mountains."
+msgstr "Sie leitete ein Tenniscamp gegenüber vom Restaurant seiner Eltern in den Bergen."
+
+msgid "He showed up with his bag packed like a professional. A towel, a banana, wristbands. At six!"
+msgstr "Er kam mit einer Tasche, gepackt wie ein Profi. Ein Handtuch, eine Banane, Schweißbänder. Mit sechs!"
+
+msgid "Remember Daniil Medvedev here in 2019? The crowd booed him, night after night."
+msgstr "Erinnerst du dich an Daniil Medvedev hier 2019? Das Publikum buhte ihn aus, Abend für Abend."
+
+msgid "And he stood on the court and thanked them. He told them their energy was why he won."
+msgstr "Und er stand auf dem Platz und bedankte sich. Er sagte, wegen ihrer Energie habe er gewonnen."
+
+msgid "And by the final, they were cheering for him. Only in New York."
+msgstr "Und beim Finale jubelten sie ihm zu. Das gibt es nur in New York."
+
+msgid "When Medvedev won this title in 2021, he fell on his side, with his tongue out."
+msgstr "Als Medvedev 2021 diesen Titel gewann, ließ er sich auf die Seite fallen und streckte die Zunge heraus."
+
+msgid "It's a celebration from a soccer video game. They call it the dead fish."
+msgstr "Das ist ein Torjubel aus einem Fußball-Videospiel. Er heißt der tote Fisch."
+
+msgid "On a hard court! He said afterwards that it hurt."
+msgstr "Auf einem Hartplatz! Danach sagte er, dass es wehgetan hat."
+
+msgid "Ben Shelton's father, Bryan, played on this tour. And then he coached Ben at the University of Florida."
+msgstr "Ben Sheltons Vater Bryan spielte auf dieser Tour. Und dann trainierte er Ben an der University of Florida."
+
+msgid "In 2021, they won the national title together. And it was Ben who won the deciding match."
+msgstr "2021 gewannen sie zusammen die US-Meisterschaft. Und Ben gewann das entscheidende Match."
+
+msgid "Imagine being the dad, on that bench."
+msgstr "Stell dir vor, du bist der Vater auf der Bank."
+
+msgid "As a kid, Ben Shelton wanted to be a quarterback."
+msgstr "Als Kind wollte Ben Shelton Quarterback werden."
+
+msgid "When you see that serve, it makes sense."
+msgstr "Wenn man diesen Aufschlag sieht, versteht man das."
+
+msgid "It's the same motion. He's just throwing it at nearly a hundred and fifty miles an hour."
+msgstr "Es ist die gleiche Bewegung. Er wirft eben mit fast zweihundertvierzig Stundenkilometern."
+
+msgid "Frances Tiafoe's father helped to build a tennis center in Maryland, and then he became its janitor."
+msgstr "Der Vater von Frances Tiafoe half beim Bau eines Tenniszentrums in Maryland, und dann wurde er dort Hausmeister."
+
+msgid "Frances and his twin brother used to sleep there, in a spare room, while their dad worked."
+msgstr "Frances und sein Zwillingsbruder schliefen dort in einem freien Zimmer, während ihr Vater arbeitete."
+
+msgid "And he picked up a racket. You couldn't make that up."
+msgstr "Und er nahm einen Schläger in die Hand. So etwas kann man sich nicht ausdenken."
+
+msgid "I was thinking about the day Tiafoe beat Rafael Nadal here, in 2022."
+msgstr "Ich musste an den Tag denken, als Tiafoe hier 2022 Rafael Nadal schlug."
+
+msgid "He put his head in the towel and cried."
+msgstr "Er vergrub den Kopf im Handtuch und weinte."
+
+msgid "I think half the stadium did, too."
+msgstr "Ich glaube, das halbe Stadion auch."
+
+msgid "Taylor Fritz has tennis on both sides of the family. His mother, Kathy May, was in the top ten."
+msgstr "Taylor Fritz hat Tennis auf beiden Seiten der Familie. Seine Mutter, Kathy May, war in den Top Ten."
+
+msgid "He's got her timing. That's a gift."
+msgstr "Er hat ihr Timing. Das ist ein Geschenk."
+
+msgid "In 2024, Fritz made the final here. The first American man in a major final for fifteen years."
+msgstr "2024 stand Fritz hier im Finale. Der erste Amerikaner in einem Major-Finale seit fünfzehn Jahren."
+
+msgid "You should have heard this place."
+msgstr "Da hättet ihr dieses Stadion hören sollen."
+
+msgid "Tommy Paul grew up in North Carolina, and his family has a farm there."
+msgstr "Tommy Paul wuchs in North Carolina auf, und seine Familie hat dort eine Farm."
+
+msgid "Chickens and everything. That'll keep your feet on the ground."
+msgstr "Mit Hühnern und allem. Da bleibst du auf dem Boden."
+
+msgid "He won the junior title at the French Open in 2015. An American, on clay."
+msgstr "2015 gewann er den Juniorentitel bei den French Open. Ein Amerikaner, auf Sand."
+
+msgid "Felix Auger-Aliassime was born on the eighth of August. The same birthday as Roger Federer."
+msgstr "Felix Auger-Aliassime wurde am achten August geboren. Am gleichen Tag wie Roger Federer."
+
+msgid "Not bad company. His father was a tennis coach, who came to Canada from Togo."
+msgstr "Nicht die schlechteste Gesellschaft. Sein Vater war Tennistrainer und kam aus Togo nach Kanada."
+
+msgid "They call Alex de Minaur the Demon."
+msgstr "Alex de Minaur nennen sie den Dämon."
+
+msgid "He was born in Sydney, to a father from Uruguay and a mother from Spain."
+msgstr "Er wurde in Sydney geboren, sein Vater kommt aus Uruguay, seine Mutter aus Spanien."
+
+msgid "He might be the fastest man out here. You think you've hit a winner, and there he is."
+msgstr "Er ist vielleicht der Schnellste hier draußen. Du denkst, das war ein Winner, und da ist er."
+
+msgid "I could watch Lorenzo Musetti's one-handed backhand all night."
+msgstr "Lorenzo Musettis einhändiger Rückhand könnte ich die ganze Nacht zuschauen."
+
+msgid "It won him a bronze medal at the Paris Olympics, in 2024."
+msgstr "Sie brachte ihm 2024 eine Bronzemedaille bei den Olympischen Spielen in Paris."
+
+msgid "There aren't many of those left. We should enjoy them."
+msgstr "Davon gibt es nicht mehr viele. Wir sollten sie genießen."
+
+msgid "Andrey Rublev's mother is a tennis coach. She put a racket in his hand when he was tiny."
+msgstr "Andrey Rublevs Mutter ist Tennistrainerin. Sie gab ihm einen Schläger, als er noch ganz klein war."
+
+msgid "And he's been hitting that forehand as hard as he can ever since."
+msgstr "Und seitdem haut er diese Vorhand, so hart er kann."
+
+msgid "Casper Ruud's father, Christian, was a top forty player himself."
+msgstr "Casper Ruuds Vater Christian war selbst ein Top-40-Spieler."
+
+msgid "In 2022, Casper played the final here, with the number one ranking on the line as well."
+msgstr "2022 spielte Casper hier das Finale, und es ging auch um die Nummer eins der Welt."
+
+msgid "Two dreams in one match. That is a lot to think about when you toss the ball up."
+msgstr "Zwei Träume in einem Match. Da geht dir viel durch den Kopf, wenn du den Ball hochwirfst."
+
+msgid "Karen Khachanov has a silver medal from the Tokyo Olympics."
+msgstr "Karen Khachanov hat eine Silbermedaille von den Olympischen Spielen in Tokio."
+
+msgid "He's always dangerous here. He made the semifinals in 2022."
+msgstr "Hier ist er immer gefährlich. 2022 kam er ins Halbfinale."
+
+msgid "When Grigor Dimitrov came up, everybody called him Baby Federer."
+msgstr "Als Grigor Dimitrov nach oben kam, nannten ihn alle Baby Federer."
+
+msgid "And then he beat the real one, right here, in 2019. In five sets."
+msgstr "Und dann schlug er den echten, genau hier, 2019. In fünf Sätzen."
+
+msgid "He still has one of the prettiest backhands I've ever seen."
+msgstr "Er hat immer noch eine der schönsten Rückhände, die ich je gesehen habe."
+
+msgid "Marin Cilic won this title in 2014."
+msgstr "Marin Cilic gewann diesen Titel 2014."
+
+msgid "He beat Roger Federer in the semifinal, and didn't lose a set. And he won the final in straight sets, too."
+msgstr "Er schlug Roger Federer im Halbfinale, ohne einen Satz abzugeben. Und auch das Finale gewann er glatt."
+
+msgid "For one week, nobody on earth could touch that serve."
+msgstr "Eine Woche lang war niemand auf der Welt diesem Aufschlag gewachsen."
+
+msgid "Here's something people forget. Rafael Nadal is right-handed."
+msgstr "Eins vergessen die Leute gern. Rafael Nadal ist Rechtshänder."
+
+msgid "He writes with his right hand. He just plays tennis with his left. It's not fair, really."
+msgstr "Er schreibt mit rechts. Tennis spielt er eben mit links. Das ist eigentlich unfair."
+
+msgid "Nadal won this tournament four times. The 2019 final took nearly five hours."
+msgstr "Nadal gewann dieses Turnier viermal. Das Finale 2019 dauerte fast fünf Stunden."
+
+msgid "And did you notice the water bottles? The labels always face the court. Always."
+msgstr "Und sind dir die Wasserflaschen aufgefallen? Die Etiketten zeigen immer zum Platz. Immer."
+
+msgid "As a boy, Roger Federer was a ball boy at the tournament in Basel. Later he won it ten times."
+msgstr "Als Kind war Roger Federer Balljunge beim Turnier in Basel. Später gewann er es zehnmal."
+
+msgid "And he still bought the ball kids pizza after the final. He never forgot."
+msgstr "Und nach dem Finale spendierte er den Ballkindern noch immer Pizza. Er hat es nie vergessen."
+
+msgid "For his last match, in 2022, Federer played doubles with Rafael Nadal. His greatest rival."
+msgstr "Sein letztes Match, 2022, spielte Federer im Doppel mit Rafael Nadal. Seinem größten Rivalen."
+
+msgid "They sat on the bench holding hands, and both of them cried. So did I."
+msgstr "Sie saßen Hand in Hand auf der Bank, und beide weinten. Ich auch."
+
+msgid "Roger Federer won this tournament five years in a row, from 2004 to 2008."
+msgstr "Roger Federer gewann dieses Turnier fünfmal in Folge, von 2004 bis 2008."
+
+msgid "He made it look easy. Believe me, it isn't."
+msgstr "Bei ihm sah es leicht aus. Glaubt mir, das ist es nicht."
+
+msgid "Stefanos Tsitsipas once got into trouble swimming off the coast of Crete, and his father jumped in and saved him."
+msgstr "Stefanos Tsitsipas geriet einmal beim Schwimmen vor Kreta in Not, und sein Vater sprang hinein und rettete ihn."
+
+msgid "He says that day changed how he looks at life. He stopped being afraid on a tennis court."
+msgstr "Er sagt, dieser Tag hat seinen Blick aufs Leben verändert. Auf dem Tennisplatz hat er keine Angst mehr."
+
+msgid "It puts a break point into perspective, doesn't it?"
+msgstr "Das rückt einen Breakball ins rechte Licht, oder?"
+
+msgid "Denis Shapovalov was eighteen, when he beat Rafael Nadal in Montreal."
+msgstr "Denis Shapovalov war achtzehn, als er in Montreal Rafael Nadal schlug."
+
+msgid "With that one-hander, jumping off the ground. The whole of Canada fell in love that night."
+msgstr "Mit dieser einhändigen Rückhand, im Sprung. Ganz Kanada hat sich an dem Abend verliebt."
+
+msgid "His mother taught him the game. She opened her own tennis club to do it."
+msgstr "Das Tennisspielen brachte ihm seine Mutter bei. Dafür eröffnete sie ihren eigenen Tennisclub."
+
+msgid "Matteo Berrettini made his big breakthrough here, with a semifinal in 2019."
+msgstr "Matteo Berrettini schaffte hier den großen Durchbruch, mit dem Halbfinale 2019."
+
+msgid "And two years later, he was the first Italian to play a singles final at Wimbledon."
+msgstr "Und zwei Jahre später stand er als erster Italiener in Wimbledon in einem Einzelfinale."
+
+msgid "They call that forehand the hammer. I wouldn't want to stand in front of it."
+msgstr "Diese Vorhand nennen sie den Hammer. Ich möchte nicht davorstehen."
+
+msgid "Hubert Hurkacz was the last man to play Roger Federer at Wimbledon, in 2021."
+msgstr "Hubert Hurkacz war der Letzte, der in Wimbledon gegen Roger Federer spielte, 2021."
+
+msgid "And he won the last set, six love. Federer was his idol."
+msgstr "Und er gewann den letzten Satz sechs zu null. Federer war sein Idol."
+
+msgid "He almost looked sorry about it."
+msgstr "Es sah fast so aus, als täte es ihm leid."
+
+msgid "You never know what you'll get with Alexander Bublik."
+msgstr "Bei Alexander Bublik weißt du nie, was du bekommst."
+
+msgid "Underarm serves. Drop shots from anywhere. He's even hit the ball with the handle of the racket."
+msgstr "Aufschläge von unten. Stopps von überall. Er hat den Ball sogar schon mit dem Griff gespielt."
+
+msgid "On purpose! And it works! It drives people crazy."
+msgstr "Mit Absicht! Und es klappt! Das macht die Leute wahnsinnig."
+
+msgid "Joao Fonseca comes from Rio de Janeiro. He won the junior title here, in 2023."
+msgstr "Joao Fonseca kommt aus Rio de Janeiro. 2023 gewann er hier den Juniorentitel."
+
+msgid "And he brings the crowd with him. When he plays, it sounds like a football match."
+msgstr "Und er bringt sein Publikum mit. Wenn er spielt, klingt es wie beim Fußball."
+
+msgid "In 2025, Jakub Mensik nearly pulled out of Miami, before his first match. His knee was hurting too much."
+msgstr "2025 hätte Jakub Mensik in Miami vor seinem ersten Match fast zurückgezogen. Sein Knie tat zu weh."
+
+msgid "He played anyway. And he won the whole tournament, beating Novak Djokovic in the final."
+msgstr "Er spielte trotzdem. Und er gewann das ganze Turnier, im Finale gegen Novak Djokovic."
+
+msgid "His childhood hero, too. That's why you never fill out the form too early."
+msgstr "Noch dazu den Helden seiner Kindheit. Deshalb füllt man das Formular nie zu früh aus."
+
+msgid "That's a great name, isn't it? Learner Tien."
+msgstr "Das ist ein toller Name, oder? Learner Tien, der Lernende."
+
+msgid "His mother was a teacher. And his sister's name is Justice, because their father is a lawyer."
+msgstr "Seine Mutter war Lehrerin. Und seine Schwester heißt Justice, weil ihr Vater Anwalt ist."
+
+msgid "I'm glad my parents didn't do it that way."
+msgstr "Ich bin froh, dass meine Eltern das nicht so gemacht haben."
+
+msgid "Sebastian Korda's father, Petr, won the Australian Open in 1998."
+msgstr "Sebastian Kordas Vater Petr gewann 1998 die Australian Open."
+
+msgid "And his sisters, Jessica and Nelly, are both professional golfers."
+msgstr "Und seine Schwestern Jessica und Nelly sind beide Profigolferinnen."
+
+msgid "I'd hate to play mini golf against that family."
+msgstr "Gegen diese Familie möchte ich nicht Minigolf spielen."
+
+msgid "Cameron Norrie was born in South Africa, grew up in New Zealand, went to college in Texas, and plays for Great Britain."
+msgstr "Cameron Norrie wurde in Südafrika geboren, wuchs in Neuseeland auf, ging in Texas aufs College und spielt für Großbritannien."
+
+msgid "That's a lot of stamps in the passport."
+msgstr "Das sind viele Stempel im Pass."
+
+msgid "In 2025, Valentin Vacherot won the Masters in Shanghai. He was ranked two hundred and four in the world."
+msgstr "2025 gewann Valentin Vacherot das Masters in Shanghai. Er war die Nummer zweihundertvier der Welt."
+
+msgid "And he beat his own cousin in the final. Arthur Rinderknech."
+msgstr "Und im Finale schlug er seinen eigenen Cousin. Arthur Rinderknech."
+
+msgid "Two cousins, in a Masters final. I'd love to have been at that family dinner."
+msgstr "Zwei Cousins in einem Masters-Finale. Bei dem Familienessen wäre ich gerne dabei gewesen."
+
+msgid "Arthur Rinderknech played college tennis at Texas A and M."
+msgstr "Arthur Rinderknech spielte College-Tennis an der Texas A&M."
+
+msgid "And in 2025, his cousin played there too. Except they met in the final in Shanghai, Rinderknech against Vacherot."
+msgstr "Und sein Cousin spielte dort auch. Getroffen haben sie sich 2025 im Finale von Shanghai, Rinderknech gegen Vacherot."
+
+msgid "And the cousin won. You never hear the end of that."
+msgstr "Und der Cousin gewann. Das bekommst du ewig zu hören."
+
+msgid "Flavio Cobolli had to choose between two sports. He played soccer in the youth teams at Roma."
+msgstr "Flavio Cobolli musste sich zwischen zwei Sportarten entscheiden. Er spielte Fußball in der Jugend der Roma."
+
+msgid "I think he made the right decision. You can see the footwork, though."
+msgstr "Ich glaube, er hat sich richtig entschieden. Die Beinarbeit sieht man aber noch."
+
+msgid "Francisco Cerundolo has a brother on the tour, Juan Manuel. And their father was a professional, too."
+msgstr "Francisco Cerundolo hat einen Bruder auf der Tour, Juan Manuel. Und auch ihr Vater war Profi."
+
+msgid "Imagine the arguments over who gets the court."
+msgstr "Stell dir den Streit vor, wer auf den Platz darf."
+
+msgid "Juan Manuel Cerundolo is the younger brother of Francisco. And he won a tour title before his big brother did."
+msgstr "Juan Manuel Cerundolo ist der jüngere Bruder von Francisco. Und er gewann vor seinem großen Bruder einen Titel auf der Tour."
+
+msgid "In his very first tournament on the tour. I bet he mentions it."
+msgstr "Bei seinem allerersten Turnier auf der Tour. Ich wette, er erwähnt das gern."
+
+msgid "Pablo Carreno Busta has been to the semifinals here twice."
+msgstr "Pablo Carreno Busta stand hier zweimal im Halbfinale."
+
+msgid "And he has a bronze medal from Tokyo. He beat Novak Djokovic to get it."
+msgstr "Und er hat eine Bronzemedaille aus Tokio. Dafür schlug er Novak Djokovic."
+
+msgid "One of the most underrated players of his generation, if you ask me."
+msgstr "Einer der am meisten unterschätzten Spieler seiner Generation, wenn ihr mich fragt."
+
+msgid "It was right here in 2024, that Botic van de Zandschulp beat Carlos Alcaraz. In straight sets."
+msgstr "Genau hier schlug Botic van de Zandschulp 2024 Carlos Alcaraz. In drei Sätzen."
+
+msgid "And a few months before, he was thinking about retiring. This sport is crazy."
+msgstr "Und ein paar Monate vorher dachte er ans Aufhören. Dieser Sport ist verrückt."
+
+msgid "Lloyd Harris had a wonderful run here in 2021. He beat Rafael Nadal that summer, and then made the quarterfinals here."
+msgstr "Lloyd Harris hatte hier 2021 einen wunderbaren Lauf. In jenem Sommer schlug er Rafael Nadal, und dann kam er hier ins Viertelfinale."
+
+msgid "Adrian Mannarino has some of the loosest strings on the tour."
+msgstr "Adrian Mannarino hat mit die lockersten Saiten auf der Tour."
+
+msgid "It's like playing with a butterfly net. And nobody has any idea where the ball is going, except him."
+msgstr "Das ist wie mit einem Schmetterlingsnetz. Und niemand hat eine Ahnung, wo der Ball hingeht, außer ihm."
+
+msgid "I love this story. In 2018, Marco Trungelliti lost in qualifying at the French Open, and went home to Barcelona."
+msgstr "Ich liebe diese Geschichte. 2018 verlor Marco Trungelliti in der Qualifikation der French Open und fuhr heim nach Barcelona."
+
+msgid "Then he heard that a place had opened up. So he got in the car with his mother, his brother, and his grandmother."
+msgstr "Dann hörte er, dass ein Platz frei geworden war. Also stieg er mit seiner Mutter, seinem Bruder und seiner Großmutter ins Auto."
+
+msgid "They drove a thousand kilometers to Paris that same day. And the next day, he won his match."
+msgstr "Noch am selben Tag fuhren sie tausend Kilometer nach Paris. Und am nächsten Tag gewann er sein Match."
+
+msgid "With grandma! That's the best tennis story there is."
+msgstr "Mit Oma! Das ist die beste Tennisgeschichte, die es gibt."
+
+msgid "In 2025, on these courts, Coleman Wong became the first man from Hong Kong to win a Grand Slam singles match in the Open era."
+msgstr "2025 gewann Coleman Wong auf diesen Plätzen als erster Mann aus Hongkong ein Einzel bei einem Grand Slam in der Open Era."
+
+msgid "Somebody always has to be the first."
+msgstr "Irgendjemand muss immer der Erste sein."
+
+msgid "Yibing Wu won the junior title here, in 2017."
+msgstr "Yibing Wu gewann hier 2017 den Juniorentitel."
+
+msgid "And in 2023, in Dallas, he became the first man from China to win a title on the main tour."
+msgstr "Und 2023 gewann er in Dallas als erster Mann aus China einen Titel auf der großen Tour."
+
+msgid "He saved match points in that final, too."
+msgstr "Auch in dem Finale wehrte er Matchbälle ab."
+
+msgid "Ethan Quinn was the college champion in 2023, for the University of Georgia."
+msgstr "Ethan Quinn war 2023 College-Meister, für die University of Georgia."
+
+msgid "He was match point down in that final, four times. And he still won it."
+msgstr "In dem Finale hatte er viermal Matchball gegen sich. Und er gewann trotzdem."
+
+msgid "Michael Zheng was the national college champion. Twice in a row, for Columbia."
+msgstr "Michael Zheng war US-College-Meister. Zweimal in Folge, für Columbia."
+
+msgid "That's right here in New York. He could take the subway to work."
+msgstr "Das ist gleich hier in New York. Er könnte mit der U-Bahn zur Arbeit fahren."
+
+msgid "Shintaro Mochizuki won the junior title at Wimbledon, in 2019. The first Japanese boy to do it."
+msgstr "Shintaro Mochizuki gewann 2019 den Juniorentitel in Wimbledon. Als erster Junge aus Japan."
+
+msgid "And he loves to come to the net. You don't see that every day."
+msgstr "Und er geht gerne ans Netz. Das sieht man nicht jeden Tag."
+
+msgid "Marcos Giron won the college title in 2014, for U C L A."
+msgstr "Marcos Giron gewann 2014 den College-Titel, für die UCLA."
+
+msgid "And then came two hip surgeries. A lot of people would have stopped. He didn't."
+msgstr "Und dann kamen zwei Hüftoperationen. Viele hätten aufgehört. Er nicht."
+
+msgid "If the name sounds familiar, Martin Damm's father, also called Martin, won the doubles here, in 2006."
+msgstr "Falls euch der Name bekannt vorkommt: Martin Damms Vater, der auch Martin heißt, gewann hier 2006 das Doppel."
+
+msgid "Six foot eight, and left-handed. Good luck returning that."
+msgstr "Zwei Meter drei und Linkshänder. Viel Glück beim Return."
+
+msgid "When he was injured, Christopher O'Connell cleaned boats in Sydney, to earn some money."
+msgstr "Als er verletzt war, putzte Christopher O'Connell in Sydney Boote, um etwas Geld zu verdienen."
+
+msgid "And he came back, and made the top hundred. You have to love that."
+msgstr "Und er kam zurück und schaffte es in die Top 100. Das muss man lieben."
+
+msgid "Giovanni Mpetshi Perricard is six foot eight, and he hits his second serve as hard as his first."
+msgstr "Giovanni Mpetshi Perricard ist zwei Meter drei groß, und er schlägt den zweiten Aufschlag so hart wie den ersten."
+
+msgid "And a one-handed backhand, too."
+msgstr "Und dazu eine einhändige Rückhand."
+
+msgid "I would stand somewhere up in the seats."
+msgstr "Ich würde mich irgendwo oben auf die Tribüne stellen."
+
+msgid "REPLAY"
+msgstr "WIEDERHOLUNG"
+
+msgid "Continue Match (%s)"
+msgstr "Match fortsetzen (%s)"
+
+msgid "Tennis"
+msgstr "Tennis"
+
+msgid "Continue Match"
+msgstr "Match fortsetzen"
+
+msgid "Modes"
+msgstr "Spielmodi"
+
+msgid "How to Play"
+msgstr "So wird gespielt"
+
+msgid "Continue %s"
+msgstr "%s fortsetzen"
+
+msgid "Continue Season"
+msgstr "Saison fortsetzen"
+
+msgid "New Season"
+msgstr "Neue Saison"
+
+msgid "Training"
+msgstr "Training"
+
+msgid "Back"
+msgstr "Zurück"
+
+msgid "Start New Season"
+msgstr "Neue Saison beginnen"
+
+msgid "Your saved season will be lost."
+msgstr "Deine gespeicherte Saison geht verloren."
+
+msgid "Input Device :"
+msgstr "Eingabegerät:"
+
+msgid "How fast a CPU opponent reacts, how precisely it plays, how well it uses its chances and how much it learns about your game."
+msgstr "Wie schnell ein CPU-Gegner reagiert, wie genau er spielt, wie gut er seine Chancen nutzt und wie viel er über dein Spiel lernt."
+
+msgid "Leaves you more time to release a stroke or serve perfectly."
+msgstr "Gibt dir mehr Zeit, einen Schlag oder Aufschlag perfekt auszulösen."
+
+msgid "Your player runs faster to the ball on its own while you play a stroke. With full help it runs there without a stroke button too."
+msgstr "Dein Spieler läuft von selbst schneller zum Ball, während du einen Schlag spielst. Mit voller Hilfe läuft er auch ohne Schlagtaste hin."
+
+msgid "Difficulty :"
+msgstr "Schwierigkeit:"
+
+msgid "Timing Help :"
+msgstr "Timing-Hilfe:"
+
+msgid "Positioning Help :"
+msgstr "Laufhilfe:"
+
+msgid "Beginner"
+msgstr "Anfänger"
+
+msgid "Easy"
+msgstr "Leicht"
+
+msgid "Normal"
+msgstr "Normal"
+
+msgid "Hard"
+msgstr "Schwer"
+
+msgid "Off"
+msgstr "Aus"
+
+msgid "Some"
+msgstr "Etwas"
+
+msgid "Full"
+msgstr "Voll"
+
+msgid "Quality Preset :"
+msgstr "Qualitätsstufe:"
+
+msgid "Render Scale :"
+msgstr "Render-Auflösung:"
+
+msgid "Anti-Aliasing (MSAA) :"
+msgstr "Kantenglättung (MSAA):"
+
+msgid "Edge Smoothing :"
+msgstr "Kantenfilter:"
+
+msgid "Shadows :"
+msgstr "Schatten:"
+
+msgid "Ambient Occlusion :"
+msgstr "Umgebungsverdeckung:"
+
+msgid "Glow :"
+msgstr "Leuchten:"
+
+msgid "Net Lights :"
+msgstr "Netzlichter:"
+
+msgid "Depth Of Field :"
+msgstr "Tiefenschärfe:"
+
+msgid "Motion Blur :"
+msgstr "Bewegungsunschärfe:"
+
+msgid "Color Grading :"
+msgstr "Farbkorrektur:"
+
+msgid "Reflections :"
+msgstr "Spiegelungen:"
+
+msgid "Mesh Detail :"
+msgstr "Modelldetails:"
+
+msgid "Texture Filtering :"
+msgstr "Texturfilter:"
+
+msgid "Crowd Detail :"
+msgstr "Publikumsdetails:"
+
+msgid "Crowd Count :"
+msgstr "Zuschaueranzahl:"
+
+msgid "Max FPS :"
+msgstr "Max. FPS:"
+
+msgid "Low"
+msgstr "Niedrig"
+
+msgid "Medium"
+msgstr "Mittel"
+
+msgid "High"
+msgstr "Hoch"
+
+msgid "Ultra"
+msgstr "Ultra"
+
+msgid "Custom"
+msgstr "Eigene"
+
+msgid "Bilinear"
+msgstr "Bilinear"
+
+msgid "2x Anisotropic"
+msgstr "2x anisotrop"
+
+msgid "4x Anisotropic"
+msgstr "4x anisotrop"
+
+msgid "8x Anisotropic"
+msgstr "8x anisotrop"
+
+msgid "16x Anisotropic"
+msgstr "16x anisotrop"
+
+msgid "Unlimited"
+msgstr "Unbegrenzt"
+
+msgid "Mouse Sensitivity :"
+msgstr "Mausempfindlichkeit:"
+
+msgid "Joypad Sensitivity :"
+msgstr "Joypad-Empfindlichkeit:"
+
+msgid "Keyboard Layout :"
+msgstr "Tastaturbelegung:"
+
+msgid "Gamepad Vibration :"
+msgstr "Gamepad-Vibration:"
+
+msgid "Keyboard & Mouse"
+msgstr "Tastatur & Maus"
+
+msgid "Keyboard Only"
+msgstr "Nur Tastatur"
+
+msgid "Language :"
+msgstr "Sprache:"
+
+msgid "Camera View :"
+msgstr "Kameraansicht:"
+
+msgid "Stroke Indicator :"
+msgstr "Schlaganzeige:"
+
+msgid "Aim Marker :"
+msgstr "Zielmarkierung:"
+
+msgid "AI Aim Marker :"
+msgstr "Zielmarkierung der CPU:"
+
+msgid "Position Marker :"
+msgstr "Laufmarkierung:"
+
+msgid "Shot Rating :"
+msgstr "Schlagbewertung:"
+
+msgid "Score Panel :"
+msgstr "Spielstand:"
+
+msgid "Player Status :"
+msgstr "Spielerstatus:"
+
+msgid "AI Player Status :"
+msgstr "Status der CPU-Spieler:"
+
+msgid "System Language"
+msgstr "Systemsprache"
+
+msgid "Broadcast"
+msgstr "TV-Kamera"
+
+msgid "Elevated"
+msgstr "Erhöht"
+
+msgid "Courtside"
+msgstr "Spielfeldrand"
+
+msgid "Court Level Rail"
+msgstr "Kameraschiene"
+
+msgid "Overhead"
+msgstr "Von oben"
+
+msgid "Player View"
+msgstr "Spielersicht"
+
+msgid "Camera Shake :"
+msgstr "Kamerawackeln:"
+
+msgid "Reduced"
+msgstr "Reduziert"
+
+msgid "Minimal"
+msgstr "Minimal"
+
+msgid "None"
+msgstr "Keine"
+
+msgid "Retired"
+msgstr "Zurückgetreten"
+
+msgid "Start Training"
+msgstr "Training starten"
+
+msgid "Start %s"
+msgstr "%s starten"
+
+msgid "Season"
+msgstr "Saison"
+
+msgid "Start Season"
+msgstr "Saison starten"
+
+msgid "Move a controller left to play with it, then confirm with A / Enter"
+msgstr "Bewege einen Controller nach links, um damit zu spielen, und bestätige mit A / Enter"
+
+msgid "CPU"
+msgstr "CPU"
+
+msgid "%s - READY"
+msgstr "%s - BEREIT"
+
+msgid "%s - press A / Enter to confirm"
+msgstr "%s - A / Enter zum Bestätigen"
+
+msgid "Left-handed"
+msgstr "Linkshänder"
+
+msgid "Right-handed"
+msgstr "Rechtshänder"
+
+msgid "Serve"
+msgstr "Aufschlag"
+
+msgid "Serve Acc"
+msgstr "Aufschlaggen."
+
+msgid "Forehand"
+msgstr "Vorhand"
+
+msgid "Backhand"
+msgstr "Rückhand"
+
+msgid "Speed"
+msgstr "Tempo"
+
+msgid "Agility"
+msgstr "Wendigkeit"
+
+msgid "Stamina"
+msgstr "Ausdauer"
+
+msgid "Focus"
+msgstr "Fokus"
+
+msgid "Player Selection"
+msgstr "Spielerauswahl"
+
+msgid "Player 1"
+msgstr "Spieler 1"
+
+msgid "Move a controller left or right to pick a side, then confirm with A / Enter"
+msgstr "Bewege einen Controller nach links oder rechts, um eine Seite zu wählen, und bestätige mit A / Enter"
+
+msgid "Player 2"
+msgstr "Spieler 2"
+
+msgid "Difficulty"
+msgstr "Schwierigkeit"
+
+msgid "Surface"
+msgstr "Belag"
+
+msgid "Night Session"
+msgstr "Night Session"
+
+msgid "Start Match"
+msgstr "Match starten"
+
+msgid "Try It: %s"
+msgstr "Ausprobieren: %s"
+
+msgid "Finish"
+msgstr "Fertig"
+
+msgid "Next"
+msgstr "Weiter"
+
+msgid "Try It"
+msgstr "Ausprobieren"
+
+msgid "Previous"
+msgstr "Zurück"
+
+msgid "Move"
+msgstr "Laufen"
+
+msgid "Confirm in menus"
+msgstr "In Menüs bestätigen"
+
+msgid "Welcome to Pelota"
+msgstr "Willkommen bei Pelota"
+
+msgid "Win points by hitting the ball into your opponent's court so that they cannot return it. Play against the CPU or against a friend.\n\nIn the player selection, move your keyboard or controller to the left or right to take that player, pick your character with up and down and confirm. A player without a device is played by the CPU."
+msgstr "Punkte gewinnst du, wenn du den Ball so ins gegnerische Feld spielst, dass er nicht zurückkommt. Spiel gegen die CPU oder gegen einen Freund.\n\nBewege in der Spielerauswahl deine Tastatur oder deinen Controller nach links oder rechts, um diesen Spieler zu übernehmen, wähle mit hoch und runter deine Figur und bestätige. Einen Spieler ohne Gerät spielt die CPU."
+
+msgid "Movement & positioning"
+msgstr "Laufen & Stellung"
+
+msgid "Run with WASD or the left stick. When your opponent hits, a ring shows the ideal spot to meet the ball. It turns green once you stand right.\n\nGet there early: once you press a shot button your player only shuffles slowly towards the ball on its own (with keyboard and mouse you keep running with WASD). Balls met off the racket's sweet spot lose pace and accuracy."
+msgstr "Lauf mit WASD oder dem linken Stick. Wenn dein Gegner schlägt, zeigt ein Ring die beste Stelle, um den Ball zu treffen. Er wird grün, sobald du richtig stehst.\n\nSei früh dort: Nach dem Druck auf eine Schlagtaste rückt dein Spieler nur noch langsam von selbst zum Ball (mit Tastatur und Maus läufst du mit WASD weiter). Bälle neben dem Sweetspot des Schlägers verlieren Tempo und Genauigkeit."
+
+msgid "Aim"
+msgstr "Zielen"
+
+msgid "Topspin shot / flat serve"
+msgstr "Topspin / flacher Aufschlag"
+
+msgid "Slice shot / slice serve"
+msgstr "Slice / Slice-Aufschlag"
+
+msgid "Drop shot / kick serve"
+msgstr "Stopp / Kick-Aufschlag"
+
+msgid "Groundstrokes"
+msgstr "Grundschläge"
+
+msgid "Press a shot button when the ball comes towards you and aim: with the mouse, with WASD on the keyboard alone (no key aims at the middle; the keys held when you release the button count) or with the left stick (the aim stays where you leave it). Hold the button to build power and release it just before the racket meets the ball.\n\nThe circle on your opponent's side shows where the ball can land. The better your timing, the smaller it gets; it turns gold for a perfect shot with extra pace and spin. A rating above your player tells you how you did."
+msgstr "Drück eine Schlagtaste, wenn der Ball auf dich zukommt, und ziele: mit der Maus, nur mit der Tastatur mit WASD (ohne Taste zielst du in die Mitte; es zählen die Tasten, die du beim Loslassen hältst) oder mit dem linken Stick (das Ziel bleibt, wo du es loslässt). Halte die Taste, um Kraft aufzubauen, und lass sie los, kurz bevor der Schläger den Ball trifft.\n\nDer Kreis auf der anderen Seite zeigt, wo der Ball landen kann. Je besser dein Timing, desto kleiner wird er. Bei einem perfekten Schlag mit mehr Tempo und Spin wird er golden. Eine Bewertung über deinem Spieler sagt dir, wie gut es war."
+
+msgid "Slide along the baseline with left and right. Press and hold a serve button and aim inside the service box, as for a shot: flat for pace, slice for a curving serve, kick for a safe, high-bouncing serve.\n\nRelease the button to toss the ball and press it again right before the racket meets the ball. The closer to contact, the faster and more precise the serve."
+msgstr "Bewege dich an der Grundlinie nach links und rechts. Halte eine Aufschlagtaste und ziele wie bei einem Schlag ins Aufschlagfeld: flach für Tempo, Slice für einen Bogen, Kick für einen sicheren, hoch abspringenden Aufschlag.\n\nLass die Taste los, um den Ball hochzuwerfen, und drück sie noch einmal, kurz bevor der Schläger den Ball trifft. Je näher am Treffpunkt, desto schneller und genauer."
+
+msgid "At the net"
+msgstr "Am Netz"
+
+msgid "Close to the net, a ball you take before it bounces is volleyed automatically. The drop shot button plays a delicate drop volley that dies right behind the net.\n\nMove forward after a strong shot to finish the point - but watch out for passing shots and lobs."
+msgstr "Nahe am Netz wird ein Ball, den du vor dem Aufspringen nimmst, automatisch als Volley gespielt. Die Stopp-Taste spielt einen gefühlvollen Stoppvolley, der direkt hinter dem Netz stirbt.\n\nRück nach einem starken Schlag vor, um den Punkt zu beenden. Aber pass auf Passierbälle und Lobs auf."
+
+msgid "Pause"
+msgstr "Pause"
+
+msgid "Change split-screen layout"
+msgstr "Bildschirmteilung wechseln"
+
+msgid "During the match"
+msgstr "Im Match"
+
+msgid "Big points like break points and set points add pressure - it lowers your precision, the calmer players cope better. Running drains stamina, which costs speed and accuracy. Keep an eye on the panels in the corners; the match statistics are in the pause menu.\n\nLong rallies make the crowd go wild. Good luck!"
+msgstr "Wichtige Punkte wie Breakbälle und Satzbälle erhöhen den Druck, und der kostet Genauigkeit. Ruhige Spieler kommen besser damit klar. Laufen kostet Ausdauer, und das wiederum Tempo und Genauigkeit. Behalte die Anzeigen in den Ecken im Auge. Die Match-Statistik findest du im Pausenmenü.\n\nLange Ballwechsel bringen das Publikum zum Toben. Viel Glück!"
+
+msgid "Lob"
+msgstr "Lob"
+
+msgid "Smash a high ball"
+msgstr "Hohen Ball schmettern"
+
+msgid "Lobs & smashes"
+msgstr "Lobs & Schmetterbälle"
+
+msgid "The lob flies high over an opponent at the net, or wins you time when you are far out of position. The longer you hold the button, the lower and faster it gets.\n\nWhen a lob comes to you close to the net, use the topspin button and your player smashes it. Get under the ball early: a smash is very fast, but it goes wrong easily out of position, badly timed or from far back."
+msgstr "Der Lob fliegt hoch über einen Gegner am Netz oder verschafft dir Zeit, wenn du weit aus der Position bist. Je länger du die Taste hältst, desto flacher und schneller wird er.\n\nKommt ein Lob nahe am Netz auf dich zu, drück die Topspin-Taste, und dein Spieler schmettert ihn. Sei früh unter dem Ball: Ein Schmetterball ist sehr schnell, geht aber aus schlechter Position, mit schlechtem Timing oder von weit hinten leicht daneben."
+
+msgid "PERFECT!"
+msgstr "PERFEKT!"
+
+msgid "REFLEX"
+msgstr "REFLEX"
+
+msgid "GREAT"
+msgstr "SUPER"
+
+msgid "GOOD"
+msgstr "GUT"
+
+msgid "OUT OF POSITION"
+msgstr "SCHLECHT GESTANDEN"
+
+msgid "EARLY"
+msgstr "ZU FRÜH"
+
+msgid "MISTIMED"
+msgstr "SCHLECHTES TIMING"
+
+msgid "LATE"
+msgstr "ZU SPÄT"
+
+msgid "TOO LOW"
+msgstr "ZU FLACH"
+
+msgid "TOO CLOSE TO THE LINE"
+msgstr "ZU NAH AN DER LINIE"
+
+msgid "Gamepad %d"
+msgstr "Gamepad %d"
+
+msgid "Keyboard"
+msgstr "Tastatur"
+
+msgid "Spain"
+msgstr "Spanien"
+
+msgid "His US Open title in 2022, at 19, made him the youngest number one in the history of the men's rankings."
+msgstr "Mit seinem Titel bei den US Open 2022 wurde er mit 19 die jüngste Nummer eins in der Geschichte der Weltrangliste der Männer."
+
+msgid "Germany"
+msgstr "Deutschland"
+
+msgid "Italy"
+msgstr "Italien"
+
+msgid "France"
+msgstr "Frankreich"
+
+msgid "Canada"
+msgstr "Kanada"
+
+msgid "He was born on August 8, the same birthday as Roger Federer."
+msgstr "Er wurde am 8. August geboren, am gleichen Tag wie Roger Federer."
+
+msgid "Argentina"
+msgstr "Argentinien"
+
+msgid "Georgia"
+msgstr "Georgien"
+
+msgid "Belgium"
+msgstr "Belgien"
+
+msgid "In 2021 he became the first Italian to play a singles final at Wimbledon."
+msgstr "2021 stand er als erster Italiener in Wimbledon in einem Einzelfinale."
+
+msgid "Portugal"
+msgstr "Portugal"
+
+msgid "USA"
+msgstr "USA"
+
+msgid "China"
+msgstr "China"
+
+msgid "Kazakhstan"
+msgstr "Kasachstan"
+
+msgid "Known for underarm serves, drop shots and even hitting the ball with the handle of his racket."
+msgstr "Bekannt für Aufschläge von unten, Stopps und sogar Schläge mit dem Griff seines Schlägers."
+
+msgid "Peru"
+msgstr "Peru"
+
+msgid "He beat Novak Djokovic to win the bronze medal at the Tokyo Olympics."
+msgstr "Er schlug Novak Djokovic im Spiel um Bronze bei den Olympischen Spielen in Tokio."
+
+msgid "Great Britain"
+msgstr "Großbritannien"
+
+msgid "Croatia"
+msgstr "Kroatien"
+
+msgid "He won the US Open in 2014 without losing a set in the semifinal and the final."
+msgstr "Er gewann 2014 die US Open, ohne im Halbfinale und im Finale einen Satz abzugeben."
+
+msgid "He played soccer in the youth teams of Roma before he chose tennis."
+msgstr "Er spielte Fußball in der Jugend der Roma, bevor er sich für Tennis entschied."
+
+msgid "His father, also called Martin, won the US Open men's doubles in 2006."
+msgstr "Sein Vater, der auch Martin heißt, gewann 2006 das Herrendoppel der US Open."
+
+msgid "Netherlands"
+msgstr "Niederlande"
+
+msgid "Australia"
+msgstr "Australien"
+
+msgid "His nickname is \"Demon\". He was born in Sydney to a Uruguayan father and a Spanish mother."
+msgstr "Sein Spitzname ist „Demon“. Er wurde in Sydney geboren, sein Vater ist Uruguayer, seine Mutter Spanierin."
+
+msgid "Bolivia"
+msgstr "Bolivien"
+
+msgid "Bulgaria"
+msgstr "Bulgarien"
+
+msgid "He beat Roger Federer in five sets at the 2019 US Open to reach the semifinals."
+msgstr "Er schlug Roger Federer bei den US Open 2019 in fünf Sätzen und kam ins Halbfinale."
+
+msgid "Serbia"
+msgstr "Serbien"
+
+msgid "As a boy he practiced in an empty swimming pool in Belgrade in the winter."
+msgstr "Als Junge trainierte er im Winter in einem leeren Schwimmbecken in Belgrad."
+
+msgid "Bosnia and Herzegovina"
+msgstr "Bosnien und Herzegowina"
+
+msgid "Switzerland"
+msgstr "Schweiz"
+
+msgid "As a boy he was a ball boy at the tournament in Basel. Later he won it ten times."
+msgstr "Als Kind war er Balljunge beim Turnier in Basel. Später gewann er es zehnmal."
+
+msgid "Brazil"
+msgstr "Brasilien"
+
+msgid "He comes from Rio de Janeiro and won the junior US Open in 2023."
+msgstr "Er kommt aus Rio de Janeiro und gewann 2023 die US Open der Junioren."
+
+msgid "His brother Juan Manuel is on the tour too, and their father was a professional."
+msgstr "Sein Bruder Juan Manuel spielt auch auf der Tour, und ihr Vater war Profi."
+
+msgid "His mother, Kathy May, was a top ten player herself."
+msgstr "Seine Mutter, Kathy May, stand selbst in den Top Ten."
+
+msgid "He won the US college title for UCLA in 2014 and came back from two hip surgeries."
+msgstr "Er gewann 2014 den US-College-Titel für die UCLA und kam nach zwei Hüftoperationen zurück."
+
+msgid "South Africa"
+msgstr "Südafrika"
+
+msgid "He reached the US Open quarterfinals in 2021."
+msgstr "2021 kam er bei den US Open ins Viertelfinale."
+
+msgid "Poland"
+msgstr "Polen"
+
+msgid "He was the last man to play Roger Federer at Wimbledon, in 2021."
+msgstr "Er war der Letzte, der in Wimbledon gegen Roger Federer spielte, 2021."
+
+msgid "He won the very first tour tournament he played in."
+msgstr "Er gewann gleich sein allererstes Turnier auf der Tour."
+
+msgid "Russia"
+msgstr "Russland"
+
+msgid "He won the silver medal at the Tokyo Olympics."
+msgstr "Er gewann die Silbermedaille bei den Olympischen Spielen in Tokio."
+
+msgid "Czechia"
+msgstr "Tschechien"
+
+msgid "His father Petr won the Australian Open in 1998. His sisters Jessica and Nelly are pro golfers."
+msgstr "Sein Vater Petr gewann 1998 die Australian Open. Seine Schwestern Jessica und Nelly sind Golfprofis."
+
+msgid "He plays with some of the loosest strings on the tour."
+msgstr "Er spielt mit einer der lockersten Bespannungen auf der Tour."
+
+msgid "Hungary"
+msgstr "Ungarn"
+
+msgid "He celebrated his 2021 US Open title with the \"dead fish\", a move from a soccer video game."
+msgstr "Seinen Titel bei den US Open 2021 feierte er mit dem „toten Fisch“, einem Jubel aus einem Fußball-Videospiel."
+
+msgid "Colombia"
+msgstr "Kolumbien"
+
+msgid "He nearly withdrew from Miami in 2025 with a sore knee, then won it, beating Djokovic in the final."
+msgstr "2025 hätte er in Miami wegen seines Knies fast zurückgezogen. Dann gewann er, im Finale gegen Djokovic."
+
+msgid "Japan"
+msgstr "Japan"
+
+msgid "In 2019 he became the first Japanese boy to win the junior title at Wimbledon."
+msgstr "2019 gewann er als erster Junge aus Japan den Juniorentitel in Wimbledon."
+
+msgid "Slovakia"
+msgstr "Slowakei"
+
+msgid "He hits his second serve almost as hard as his first."
+msgstr "Sein zweiter Aufschlag ist fast so hart wie sein erster."
+
+msgid "He won the bronze medal at the Paris Olympics in 2024."
+msgstr "Er gewann 2024 die Bronzemedaille bei den Olympischen Spielen in Paris."
+
+msgid "He writes with his right hand and plays tennis with his left. He won the US Open four times."
+msgstr "Er schreibt mit rechts und spielt Tennis mit links. Die US Open gewann er viermal."
+
+msgid "Born in South Africa, he grew up in New Zealand, went to college in Texas and plays for Great Britain."
+msgstr "In Südafrika geboren, wuchs er in Neuseeland auf, ging in Texas aufs College und spielt für Großbritannien."
+
+msgid "He cleaned boats in Sydney to earn money while he was injured."
+msgstr "Als er verletzt war, putzte er in Sydney Boote, um Geld zu verdienen."
+
+msgid "Austria"
+msgstr "Österreich"
+
+msgid "He won the junior title at the French Open in 2015, an American on clay."
+msgstr "2015 gewann er den Juniorentitel bei den French Open, ein Amerikaner auf Sand."
+
+msgid "He was the US college champion in 2023, for the University of Georgia."
+msgstr "Er war 2023 US-College-Meister, für die University of Georgia."
+
+msgid "He played college tennis at Texas A&M and lost the 2025 Shanghai final to his cousin."
+msgstr "Er spielte College-Tennis an der Texas A&M und verlor 2025 das Finale von Shanghai gegen seinen Cousin."
+
+msgid "His mother is a tennis coach and taught him to play."
+msgstr "Seine Mutter ist Tennistrainerin und brachte ihm das Spielen bei."
+
+msgid "Norway"
+msgstr "Norwegen"
+
+msgid "His father Christian was a top 40 player. Casper reached the US Open final in 2022."
+msgstr "Sein Vater Christian war ein Top-40-Spieler. Casper stand 2022 im Finale der US Open."
+
+msgid "He was 18 when he beat Rafael Nadal in Montreal. His mother taught him the game."
+msgstr "Mit 18 schlug er in Montreal Rafael Nadal. Seine Mutter brachte ihm das Spielen bei."
+
+msgid "His father Bryan, a former pro, was his coach when Florida won the national college title in 2021."
+msgstr "Sein Vater Bryan, ein früherer Profi, war sein Trainer, als Florida 2021 die US-College-Meisterschaft gewann."
+
+msgid "He was one of Italy's best young ski racers before he left home at 13 to play tennis."
+msgstr "Er war einer der besten jungen Skirennfahrer Italiens, bevor er mit 13 für das Tennis von zu Hause wegging."
+
+msgid "Chile"
+msgstr "Chile"
+
+msgid "He grew up around the tennis center in Maryland where his father was the janitor."
+msgstr "Er wuchs rund um das Tenniszentrum in Maryland auf, in dem sein Vater Hausmeister war."
+
+msgid "His mother was a teacher, so he is called Learner. His father is a lawyer, so his sister is called Justice."
+msgstr "Seine Mutter war Lehrerin, deshalb heißt er Learner. Sein Vater ist Anwalt, deshalb heißt seine Schwester Justice."
+
+msgid "In 2018 he drove 1,000 km to Paris with his grandmother for a late place in the French Open, and won his match."
+msgstr "2018 fuhr er mit seiner Großmutter 1000 km nach Paris, um bei den French Open nachzurücken, und gewann sein Match."
+
+msgid "Greece"
+msgstr "Griechenland"
+
+msgid "His father once saved him from drowning off the coast of Crete."
+msgstr "Sein Vater rettete ihn einmal vor der Küste Kretas vor dem Ertrinken."
+
+msgid "Monaco"
+msgstr "Monaco"
+
+msgid "Ranked 204 in the world, he won the Shanghai Masters in 2025, beating his cousin in the final."
+msgstr "Als Nummer 204 der Welt gewann er 2025 das Masters in Shanghai, im Finale gegen seinen Cousin."
+
+msgid "Paraguay"
+msgstr "Paraguay"
+
+msgid "He beat Carlos Alcaraz in straight sets at the 2024 US Open, months after thinking about retiring."
+msgstr "Bei den US Open 2024 schlug er Carlos Alcaraz in drei Sätzen, Monate nachdem er ans Aufhören gedacht hatte."
+
+msgid "Finland"
+msgstr "Finnland"
+
+msgid "Hong Kong"
+msgstr "Hongkong"
+
+msgid "In 2025 he became the first man from Hong Kong to win a Grand Slam singles match in the Open era."
+msgstr "2025 gewann er als erster Mann aus Hongkong ein Einzel bei einem Grand Slam in der Open Era."
+
+msgid "In 2023 he became the first man from China to win a title on the main tour."
+msgstr "2023 gewann er als erster Mann aus China einen Titel auf der großen Tour."
+
+msgid "He was the US college champion twice in a row, for Columbia in New York."
+msgstr "Er war zweimal in Folge US-College-Meister, für Columbia in New York."
+
+msgid "He has lived with type 1 diabetes since he was four. His foundation helps children who have it too."
+msgstr "Seit er vier ist, lebt er mit Diabetes Typ 1. Seine Stiftung hilft Kindern, die ihn auch haben."
+
+msgid "Being played"
+msgstr "Läuft gerade"
+
+msgid "Up Next"
+msgstr "Als Nächstes"
+
+msgid "You won the title!"
+msgstr "Du hast den Titel gewonnen!"
+
+msgid "Champion: %s"
+msgstr "Sieger: %s"
+
+msgid "Lost the final"
+msgstr "Finale verloren"
+
+msgid "Out in the semifinals"
+msgstr "Aus im Halbfinale"
+
+msgid "Out in the quarterfinals"
+msgstr "Aus im Viertelfinale"
+
+msgid "Out in the round of %d"
+msgstr "Aus in der Runde der letzten %d"
+
+msgid "Jan"
+msgstr "Jan"
+
+msgid "Melbourne Open"
+msgstr "Melbourne Open"
+
+msgid "SEASON %d"
+msgstr "SAISON %d"
+
+msgid "World no. %d  |  %d points  |  Season: %d-%d  |  Titles: %d"
+msgstr "Weltrangliste: %d  |  %d Punkte  |  Saison: %d-%d  |  Titel: %d"
+
+msgid "Continue: %s"
+msgstr "Weiter: %s"
+
+msgid "Play: %s"
+msgstr "Spielen: %s"
+
+msgid "The season is over. You finish it as world no. %d."
+msgstr "Die Saison ist vorbei. Du beendest sie auf Platz %d der Weltrangliste."
+
+msgid "%s: you are in the %s"
+msgstr "%s: Als Nächstes kommt für dich: %s"
+
+msgid "%s: you are out"
+msgstr "%s: Du bist ausgeschieden"
+
+msgid "Only the best %d of the season play the %s. You did not qualify."
+msgstr "Nur die besten %d der Saison spielen hier: %s. Du bist nicht qualifiziert."
+
+msgid "Next: %s, %s"
+msgstr "Als Nächstes: %s, %s"
+
+msgid "  |  %d points to defend"
+msgstr "  |  %d Punkte zu verteidigen"
+
+msgid "You are level at %d-%d"
+msgstr "Es steht %d-%d"
+
+msgid "You lead %d-%d"
+msgstr "Du führst %d-%d"
+
+msgid "You trail %d-%d"
+msgstr "Du liegst %d-%d zurück"
+
+msgid "Simulate It"
+msgstr "Simulieren"
+
+msgid "Start the Next Season"
+msgstr "Nächste Saison beginnen"
+
+msgid "Main Menu"
+msgstr "Hauptmenü"
+
+msgid "WORLD RANKING"
+msgstr "WELTRANGLISTE"
+
+msgid "FORM"
+msgstr "FORM"
+
+msgid "Steady"
+msgstr "Solide"
+
+msgid "RIVAL"
+msgstr "RIVALE"
+
+msgid "Nobody yet. Whoever you meet most becomes your rival."
+msgstr "Noch keiner. Wen du am häufigsten triffst, der wird dein Rivale."
+
+msgid "Quarterfinals"
+msgstr "Viertelfinale"
+
+msgid "Semifinals"
+msgstr "Halbfinale"
+
+msgid "Final"
+msgstr "Finale"
+
+msgid "QF"
+msgstr "VF"
+
+msgid "SF"
+msgstr "HF"
+
+msgid "%s  |  %s  |  Men's Singles  |  %d players"
+msgstr "%s  |  %s  |  Herreneinzel  |  %d Spieler"
+
+msgid "Your matches: best of %d sets"
+msgstr "Deine Matches: Best of %d"
+
+msgid "FINISHED"
+msgstr "BEENDET"
+
+msgid "LIVE"
+msgstr "LIVE"
+
+msgid "Continue the %s (%s)"
+msgstr "%s fortsetzen (%s)"
+
+msgid "Play the %s"
+msgstr "%s spielen"
+
+msgid "You are the %s champion!"
+msgstr "%s: Du bist der Champion!"
+
+msgid "Next: %s against %s"
+msgstr "Als Nächstes: %s gegen %s"
+
+msgid "You lost to %s in the %s %s"
+msgstr "Niederlage gegen %s (%s) %s"
+
+msgid "Champion"
+msgstr "Champion"
+
+msgid "Previous round"
+msgstr "Vorherige Runde"
+
+msgid "My Match"
+msgstr "Mein Match"
+
+msgid "Next round"
+msgstr "Nächste Runde"
+
+msgid "1st Round"
+msgstr "1. Runde"
+
+msgid "2nd Round"
+msgstr "2. Runde"
+
+msgid "3rd Round"
+msgstr "3. Runde"
+
+msgid "Simulate My Match"
+msgstr "Mein Match simulieren"
+
+msgid "Simulate to the Final"
+msgstr "Bis zum Finale simulieren"
+
+msgid "NEWS"
+msgstr "NEUIGKEITEN"
+
+msgid "The draw is out. Play your first match!"
+msgstr "Die Auslosung steht. Spiel dein erstes Match!"
+
+msgid "Cup"
+msgstr "Cup"
+
+msgid "Season Finals"
+msgstr "Saisonfinale"
+
+msgid "Grand Slam"
+msgstr "Grand Slam"
+
+msgid "Masters"
+msgstr "Masters"
+
+msgid "%s CHAMPION"
+msgstr "%s: CHAMPION"
+
+msgid "TBD"
+msgstr "Offen"
+
+msgid "%s won %s"
+msgstr "%s gewann %s"
+
+msgid "Win chance  ·  best of %d sets"
+msgstr "Siegchance  ·  Best of %d"
+
+msgid "Left"
+msgstr "Links"
+
+msgid "Right"
+msgstr "Rechts"
+
+msgid "HEAD 2 HEAD"
+msgstr "DIREKTER VERGLEICH"
+
+msgid "VS"
+msgstr "VS"
+
+msgid "Win chance"
+msgstr "Siegchance"
+
+msgid "Ranking"
+msgstr "Rang"
+
+msgid "Height"
+msgstr "Größe"
+
+msgid "Plays"
+msgstr "Schlaghand"
+
+msgid "Tournament"
+msgstr "Turnier"
+
+msgid "Return"
+msgstr "Return"
+
+msgid "Rally"
+msgstr "Ballwechsel"
+
+msgid "one-handed backhand"
+msgstr "einhändige Rückhand"
+
+msgid "two-handed backhand"
+msgstr "beidhändige Rückhand"
+
+msgid "Into the %s"
+msgstr "Erreicht: %s"
+
+msgid "Out in the %s"
+msgstr "Ausgeschieden: %s"
+
+msgid "PROFILE"
+msgstr "PROFIL"
+
+msgid "Seed"
+msgstr "Gesetzt"
+
+msgid "Age"
+msgstr "Alter"
+
+msgid "Path"
+msgstr "Weg"
+
+msgid "%s wins the %s, beating %s %s"
+msgstr "%s gewinnt das Turnier %s gegen %s %s"
+
+msgid "You beat %s %s and reach the %s"
+msgstr "Du schlägst %s %s, als Nächstes: %s"
+
+msgid "%s ends your run in the %s"
+msgstr "%s beendet deinen Lauf (%s)"
+
+msgid "Upset! %s knocks out %s in the %s"
+msgstr "Sensation! %s wirft %s raus (%s)"
+
+msgid "%s comes back from two sets down against %s"
+msgstr "%s dreht einen 0:2-Satzrückstand gegen %s"
+
+msgid "%s outlasts %s in five sets, %s"
+msgstr "%s ringt %s in fünf Sätzen nieder, %s"
+
+msgid "%s edges %s in a %d-%d tiebreak"
+msgstr "%s schlägt %s knapp im Tiebreak, %d-%d"
+
+msgid "%s serves up a bagel to %s, %s"
+msgstr "%s gewinnt gegen %s einen Satz zu null, %s"
+
+msgid "Barcelona Cup"
+msgstr "Barcelona Cup"
+
+msgid "Barcelona, Spain"
+msgstr "Barcelona, Spanien"
+
+msgid "Apr"
+msgstr "Apr"
+
+msgid "Berlin Cup"
+msgstr "Berlin Cup"
+
+msgid "Berlin, Germany"
+msgstr "Berlin, Deutschland"
+
+msgid "Jun"
+msgstr "Jun"
+
+msgid "Buenos Aires Cup"
+msgstr "Buenos Aires Cup"
+
+msgid "Buenos Aires, Argentina"
+msgstr "Buenos Aires, Argentinien"
+
+msgid "Feb"
+msgstr "Feb"
+
+msgid "London Championships"
+msgstr "London Championships"
+
+msgid "London, Great Britain"
+msgstr "London, Großbritannien"
+
+msgid "Jul"
+msgstr "Jul"
+
+msgid "Madrid Masters"
+msgstr "Madrid Masters"
+
+msgid "Madrid, Spain"
+msgstr "Madrid, Spanien"
+
+msgid "May"
+msgstr "Mai"
+
+msgid "Melbourne, Australia"
+msgstr "Melbourne, Australien"
+
+msgid "Miami Masters"
+msgstr "Miami Masters"
+
+msgid "Miami, USA"
+msgstr "Miami, USA"
+
+msgid "Mar"
+msgstr "Mär"
+
+msgid "Paris Open"
+msgstr "Paris Open"
+
+msgid "Paris, France"
+msgstr "Paris, Frankreich"
+
+msgid "Turin, Italy"
+msgstr "Turin, Italien"
+
+msgid "Nov"
+msgstr "Nov"
+
+msgid "Shanghai Masters"
+msgstr "Shanghai Masters"
+
+msgid "Shanghai, China"
+msgstr "Shanghai, China"
+
+msgid "Oct"
+msgstr "Okt"
+
+msgid "Toronto Masters"
+msgstr "Toronto Masters"
+
+msgid "Toronto, Canada"
+msgstr "Toronto, Kanada"
+
+msgid "Aug"
+msgstr "Aug"
+
+msgid "New York, USA"
+msgstr "New York, USA"
+
+msgid "Sep"
+msgstr "Sep"
+
+msgid "E / RT  request a ball      T / View  drills      Esc / Start  menu"
+msgstr "E / RT  nächster Ball      T / View  Übungen      Esc / Start  Menü"
+
+msgid "NET"
+msgstr "NETZ"
+
+msgid "1 point"
+msgstr "1 Punkt"
+
+msgid "%d points"
+msgstr "%d Punkte"
+
+msgid "First Lessons"
+msgstr "Erste Lektionen"
+
+msgid "Drills"
+msgstr "Übungen"
+
+msgid "Ball %d / %d"
+msgstr "Ball %d / %d"
+
+msgid "Gold"
+msgstr "Gold"
+
+msgid "%s at %d"
+msgstr "%s ab %d"
+
+msgid "The ball is played again"
+msgstr "Der Ball wird wiederholt"
+
+msgid "Drill"
+msgstr "Übung"
+
+msgid "Goal"
+msgstr "Ziel"
+
+msgid "%d balls, at most %d points"
+msgstr "%d Bälle, höchstens %d Punkte"
+
+msgid "Best result: %s"
+msgstr "Bestes Ergebnis: %s"
+
+msgid "Not played yet"
+msgstr "Noch nicht gespielt"
+
+msgid "Free Training"
+msgstr "Freies Training"
+
+msgid "Tip"
+msgstr "Tipp"
+
+msgid "New best result!"
+msgstr "Neues bestes Ergebnis!"
+
+msgid "Gold medal!"
+msgstr "Goldmedaille!"
+
+msgid "%s to %s"
+msgstr "%s bis %s"
+
+msgid "Next: %s"
+msgstr "Weiter: %s"
+
+msgid "All Drills"
+msgstr "Alle Übungen"
+
+msgid "Best result"
+msgstr "Bestes Ergebnis"
+
+msgid "Play Again"
+msgstr "Noch einmal"
+
+msgid "MISSED"
+msgstr "VERPASST"
+
+msgid "CUT OFF"
+msgstr "ABGEFANGEN"
+
+msgid "Your partner reached the ball"
+msgstr "Dein Partner hat den Ball erreicht"
+
+msgid "You did not reach the ball"
+msgstr "Du hast den Ball nicht erreicht"
+
+msgid "TOO LATE"
+msgstr "ZU SPÄT"
+
+msgid "Take the ball before it bounces"
+msgstr "Nimm den Ball, bevor er aufspringt"
+
+msgid "LET"
+msgstr "NETZAUFSCHLAG"
+
+msgid "FAULT"
+msgstr "FEHLER"
+
+msgid "TARGET  %s"
+msgstr "ZIEL  %s"
+
+msgid "%.1f m beside the target  -  %s"
+msgstr "%.1f m neben dem Ziel  -  %s"
+
+msgid "IN  %s"
+msgstr "IN  %s"
+
+msgid "%s TIMING - %s"
+msgstr "TIMING: %s - %s"
+
+msgid "Only volleys count"
+msgstr "Nur Volleys zählen"
+
+msgid "Only smashes count"
+msgstr "Nur Schmetterbälle zählen"
+
+msgid "Only lobs count"
+msgstr "Nur Lobs zählen"
+
+msgid "Changing Direction"
+msgstr "Richtung wechseln"
+
+msgid "The balls come cross court. Play them back cross court and down the line in turn."
+msgstr "Die Bälle kommen cross. Spiel sie abwechselnd cross und die Linie entlang zurück."
+
+msgid "Back cross court the net is lower and the court is longer. Down the line you change the direction of the ball, which takes better timing: do not aim too close to the lines."
+msgstr "Cross ist das Netz niedriger und der Platz länger. Die Linie entlang änderst du die Richtung des Balls, das verlangt besseres Timing: Ziele nicht zu nah an die Linien."
+
+msgid "Passing Shots"
+msgstr "Passierbälle"
+
+msgid "Pass the player at the net: along the lines or with a lob."
+msgstr "Passiere den Spieler am Netz: an den Linien entlang oder mit einem Lob."
+
+msgid "Look where your partner stands and play to the other side. A lob over the net player counts as well, on the mats and beside them."
+msgstr "Schau, wo dein Partner steht, und spiel auf die andere Seite. Ein Lob über den Spieler am Netz zählt auch, auf den Matten und daneben."
+
+msgid "Returns"
+msgstr "Returns"
+
+msgid "Return the serves deep onto the mat."
+msgstr "Spiel die Aufschläge lang auf die Matte zurück."
+
+msgid "There is little time: press the shot button as the serve comes, and block it back with a slice if it is too fast. The first half are slower second serves. A serve that misses the box is played again."
+msgstr "Du hast wenig Zeit: Drück die Schlagtaste, sobald der Aufschlag kommt, und blocke ihn mit einem Slice, wenn er zu schnell ist. Die erste Hälfte sind langsamere zweite Aufschläge. Ein Aufschlag neben das Feld wird wiederholt."
+
+msgid "Serve Targets"
+msgstr "Aufschlagziele"
+
+msgid "Serve onto the mat: down the T from both sides, then wide."
+msgstr "Schlag auf die Matte auf: von beiden Seiten durch die Mitte, dann nach außen."
+
+msgid "A serve timed close to contact is faster and lands closer to where you aim. The slice curves away from the middle, the kick is the safest."
+msgstr "Ein Aufschlag nahe am Treffpunkt ist schneller und landet näher an deinem Ziel. Der Slice dreht sich von der Mitte weg, der Kick ist am sichersten."
+
+msgid "Smashes"
+msgstr "Schmetterbälle"
+
+msgid "Smash the lobs into the corners."
+msgstr "Schmettere die Lobs in die Ecken."
+
+msgid "Get under the ball early and stand still before you release the topspin button. The farther from the net, the more margin the smash needs."
+msgstr "Sei früh unter dem Ball und steh still, bevor du die Topspin-Taste loslässt. Je weiter weg vom Netz, desto mehr Sicherheit braucht der Schmetterball."
+
+msgid "Volleys"
+msgstr "Volleys"
+
+msgid "Put the volleys away into the corners."
+msgstr "Spiel die Volleys in die Ecken."
+
+msgid "Step in and take the ball in front of you. Low balls have to be lifted: aim them deep instead of close to the lines."
+msgstr "Geh nach vorne und nimm den Ball vor dem Körper. Tiefe Bälle musst du anheben: Ziele lang statt nah an die Linien."
+
+msgid "Aiming"
+msgstr "Zielen"
+
+msgid "Play the balls onto the mat, left and right in turn."
+msgstr "Spiel die Bälle auf die Matte, abwechselnd links und rechts."
+
+msgid "Aim while you hold the shot button. The circle on the other side shows where the ball can land: keep all of it on the mat."
+msgstr "Ziele, während du die Schlagtaste hältst. Der Kreis auf der anderen Seite zeigt, wo der Ball landen kann: Halte ihn ganz auf der Matte."
+
+msgid "At the Net"
+msgstr "Am Netz"
+
+msgid "Volley the balls into the court before they bounce."
+msgstr "Spiel die Bälle als Volley ins Feld, bevor sie aufspringen."
+
+msgid "Stay close to the net: there a shot button plays a volley. The drop shot button lets it die right behind the net."
+msgstr "Bleib nahe am Netz: Dort spielt eine Schlagtaste einen Volley. Mit der Stopp-Taste stirbt er direkt hinter dem Netz."
+
+msgid "First Serves"
+msgstr "Erste Aufschläge"
+
+msgid "Serve into the service box diagonally opposite."
+msgstr "Schlag in das Aufschlagfeld schräg gegenüber auf."
+
+msgid "Hold a serve button and aim, release it to toss the ball, and press it again right before the racket meets the ball. A perfectly timed serve brings two points more."
+msgstr "Halte eine Aufschlagtaste und ziele, lass sie los, um den Ball hochzuwerfen, und drück sie noch einmal, kurz bevor der Schläger den Ball trifft. Ein Aufschlag mit perfektem Timing bringt zwei Punkte mehr."
+
+msgid "Hit the balls back into the court."
+msgstr "Spiel die Bälle zurück ins Feld."
+
+msgid "Run to the ring on your side early. Press a shot button as the ball comes, hold it, and release it just before the racket meets the ball. A perfectly timed shot brings two points more."
+msgstr "Lauf früh zum Ring auf deiner Seite. Drück eine Schlagtaste, wenn der Ball kommt, halte sie und lass sie los, kurz bevor der Schläger den Ball trifft. Ein Schlag mit perfektem Timing bringt zwei Punkte mehr."
+
+msgid "Lobs"
+msgstr "Lobs"
+
+msgid "Lob the balls deep onto the mat, over an opponent at the net."
+msgstr "Spiel die Bälle als Lob lang auf die Matte, über einen Gegner am Netz."
+
+msgid "Play the ball with the lob button: F, I with the keyboard alone, or B. The longer you hold it, the lower and faster the lob gets."
+msgstr "Spiel den Ball mit der Lob-Taste: F, nur mit der Tastatur I, oder B. Je länger du sie hältst, desto flacher und schneller wird der Lob."
+
+msgid "READY"
+msgstr "BEREIT"
+
+msgid "Longest rally: %d shots"
+msgstr "Längster Ballwechsel: %d Schläge"
+
+msgid "%s wins set %d  ·  %d-%d"
+msgstr "%s gewinnt Satz %d  ·  %d-%d"
+
+msgid "Match Statistics"
+msgstr "Match-Statistik"
+
+msgid "%s wins the match"
+msgstr "%s gewinnt das Match"
+
+msgid "Back to the Draw"
+msgstr "Zurück zum Turnierbaum"
+
+msgid "Aces"
+msgstr "Asse"
+
+msgid "Double faults"
+msgstr "Doppelfehler"
+
+msgid "1st serve in"
+msgstr "1. Aufschlag im Feld"
+
+msgid "1st serve points won"
+msgstr "Punkte mit 1. Aufschlag"
+
+msgid "2nd serve points won"
+msgstr "Punkte mit 2. Aufschlag"
+
+msgid "Fastest serve"
+msgstr "Schnellster Aufschlag"
+
+msgid "Avg. 1st serve speed"
+msgstr "Ø Tempo 1. Aufschlag"
+
+msgid "Break points won"
+msgstr "Breakbälle genutzt"
+
+msgid "Break points saved"
+msgstr "Breakbälle abgewehrt"
+
+msgid "Winners"
+msgstr "Winner"
+
+msgid "Errors"
+msgstr "Fehler"
+
+msgid "Unforced errors"
+msgstr "Unerzwungene Fehler"
+
+msgid "Net points won"
+msgstr "Netzpunkte gewonnen"
+
+msgid "Total points won"
+msgstr "Gewonnene Punkte"
+
+msgid "Distance covered"
+msgstr "Laufstrecke"
+
+msgid "Continue"
+msgstr "Weiter"
+
+msgid "B / Esc: back"
+msgstr "B / Esc: zurück"
+
+msgid "Pressure"
+msgstr "Druck"
+
+msgid "Confidence"
+msgstr "Selbstvertrauen"
+
+msgid "Resume"
+msgstr "Fortsetzen"
+
+msgid "Stop"
+msgstr "Stopp"
+
+msgid "Skip"
+msgstr "Überspringen"
+
+msgid "CHAMPIONSHIP POINT"
+msgstr "MATCHBALL ZUM TITEL"
+
+msgid "SET POINT"
+msgstr "SATZBALL"
+
+msgid "BREAK POINT"
+msgstr "BREAKBALL"
+
+msgid "DEUCE"
+msgstr "EINSTAND"
+
+msgid "BREAK POINTS WON"
+msgstr "BREAKBÄLLE GENUTZT"
+
+msgid "1ST SERVE IN"
+msgstr "1. AUFSCHLAG IM FELD"
+
+msgid "1ST SERVE POINTS WON"
+msgstr "PUNKTE MIT 1. AUFSCHLAG"
+
+msgid "ACES"
+msgstr "ASSE"
+
+msgid "WINNERS"
+msgstr "WINNER"
+
+msgid "UNFORCED ERRORS"
+msgstr "UNERZWUNGENE FEHLER"
+
+msgid "LAST %d POINTS"
+msgstr "LETZTE %d PUNKTE"
+
+msgid "One-handed"
+msgstr "Einhändig"
+
+msgid "Two-handed"
+msgstr "Beidhändig"
+
+msgid "Net play"
+msgstr "Netzspiel"
+
+msgid "Nerves"
+msgstr "Nerven"
+
+msgid "World ranking"
+msgstr "Weltrangliste"
+
+msgid "Racket"
+msgstr "Schläger"
+
+msgid "Strengths"
+msgstr "Stärken"
+
+msgid "DID YOU KNOW?"
+msgstr "SCHON GEWUSST?"
+
+msgid "HEAD TO HEAD"
+msgstr "DIREKTER VERGLEICH"
+
+msgid "NOW PLAYING"
+msgstr "JETZT LÄUFT"
+
+msgid "Move a controller left or right to play that side. A side without one is played by the CPU."
+msgstr "Bewege einen Controller nach links oder rechts, um diese Seite zu spielen. Eine Seite ohne Controller spielt die CPU."
+
+msgid "Move a controller left to play with it."
+msgstr "Bewege einen Controller nach links, um damit zu spielen."
+
+msgid "Done"
+msgstr "Fertig"
+
+msgid "Controllers"
+msgstr "Controller"
+
+msgid "Paused"
+msgstr "Pause"
+
+msgid "Match Stats"
+msgstr "Match-Statistik"
+
+msgid "Restart"
+msgstr "Neu starten"
+
+msgid "Options"
+msgstr "Optionen"
+
+msgid "Exit Game"
+msgstr "Spiel beenden"
+
+msgid "Restart the game?"
+msgstr "Das Spiel neu starten?"
+
+msgid "Confirm Restart"
+msgstr "Neustart bestätigen"
+
+msgid "Exit to the main menu?"
+msgstr "Zurück zum Hauptmenü?"
+
+msgid "Confirm Exit"
+msgstr "Beenden bestätigen"
+
+msgid "Exit the game?"
+msgstr "Das Spiel beenden?"
+
+msgid "Camera :"
+msgstr "Kamera:"
+
+msgid "Unstoppable"
+msgstr "Nicht zu stoppen"
+
+msgid "In good form"
+msgstr "In guter Form"
+
+msgid "Struggling"
+msgstr "Angeschlagen"
+
+msgid "Out of form"
+msgstr "Außer Form"
+
+msgid "4th Round"
+msgstr "4. Runde"
+
+msgid "CHANGED DIRECTION"
+msgstr "RICHTUNG GEÄNDERT"
+
+msgid "ON THE RUN"
+msgstr "AUS DEM LAUF"
+
+msgid "TOO MUCH PACE"
+msgstr "ZU VIEL TEMPO"
+
+msgid "DROP SHOT FROM DEEP"
+msgstr "STOPP VON WEIT HINTEN"
+
+msgid "DROP SHOT OFF PACE"
+msgstr "STOPP AUS HOHEM TEMPO"
+
+msgid "Bronze"
+msgstr "Bronze"
+
+msgid "Silver"
+msgstr "Silber"
+
+msgid "WIDE"
+msgstr "SEITLICH AUS"
+
+msgid "LONG"
+msgstr "ZU LANG"
+
+msgid "Actions & Inputs"
+msgstr "Aktionen & Eingaben"
+
+msgid "Add"
+msgstr "Hinzufügen"
+
+msgid "Already Assigned"
+msgstr "Schon belegt"
+
+msgid "Any Moment Now..."
+msgstr "Gleich geht's los ..."
+
+msgid "Are you sure you want to remove {key} from {action}?"
+msgstr "{key} wirklich von {action} entfernen?"
+
+msgid "Are you sure you want to reset controls back to the defaults?"
+msgstr "Die Steuerung wirklich auf die Standardbelegung zurücksetzen?"
+
+msgid "Assign Key for {action}"
+msgstr "Taste für {action} zuweisen"
+
+msgid "Audio"
+msgstr "Audio"
+
+msgid "Cancel"
+msgstr "Abbrechen"
+
+msgid "Close"
+msgstr "Schließen"
+
+msgid "Confirm"
+msgstr "Bestätigen"
+
+msgid "Controls"
+msgstr "Steuerung"
+
+msgid "Credits"
+msgstr "Mitwirkende"
+
+msgid "Disabled for fullscreen"
+msgstr "Im Vollbild nicht verfügbar"
+
+msgid "Exit"
+msgstr "Beenden"
+
+msgid "Focus here to assign inputs."
+msgstr "Hier auswählen, um Eingaben zuzuweisen."
+
+msgid "Fullscreen :"
+msgstr "Vollbild:"
+
+msgid "Gameplay"
+msgstr "Gameplay"
+
+msgid "Graphics"
+msgstr "Grafik"
+
+msgid "Inputs"
+msgstr "Eingaben"
+
+msgid "Interface"
+msgstr "Oberfläche"
+
+msgid "Listening for input..."
+msgstr "Warte auf Eingabe ..."
+
+msgid "Loading Complete!"
+msgstr "Geladen!"
+
+msgid "Loading..."
+msgstr "Lädt ..."
+
+msgid "Mute :"
+msgstr "Stumm:"
+
+msgid "New Game"
+msgstr "Neues Spiel"
+
+msgid "On"
+msgstr "An"
+
+msgid "One Input Minimum"
+msgstr "Mindestens eine Eingabe"
+
+msgid "Press again to confirm..."
+msgstr "Zum Bestätigen noch einmal drücken ..."
+
+msgid "Really exit the game?"
+msgstr "Das Spiel wirklich beenden?"
+
+msgid "Remove"
+msgstr "Entfernen"
+
+msgid "Remove Key"
+msgstr "Taste entfernen"
+
+msgid "Remove Key for {action}"
+msgstr "Taste für {action} entfernen"
+
+msgid "Reset"
+msgstr "Zurücksetzen"
+
+msgid "Reset to Default"
+msgstr "Auf Standard zurücksetzen"
+
+msgid "Resolution :"
+msgstr "Auflösung:"
+
+msgid "Select a screen size"
+msgstr "Bildschirmgröße wählen"
+
+msgid "Still Loading..."
+msgstr "Lädt immer noch ..."
+
+msgid "V-Sync :"
+msgstr "V-Sync:"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "{key} already assigned to {action}."
+msgstr "{key} ist schon {action} zugewiesen."
+
+msgid "Move Left"
+msgstr "Nach links laufen"
+
+msgid "Move Right"
+msgstr "Nach rechts laufen"
+
+msgid "Move Front"
+msgstr "Nach vorne laufen"
+
+msgid "Move Back"
+msgstr "Nach hinten laufen"
+
+msgid "Request Ball"
+msgstr "Ball anfordern"
+
+msgid "Open Drills"
+msgstr "Übungen öffnen"
+
+msgid "Sprint"
+msgstr "Sprinten"
+
+msgid "Slice"
+msgstr "Slice"
+
+msgid "Challenge"
+msgstr "Challenge"
+
+msgid "Drop Shot"
+msgstr "Stoppball"
+
+msgid "Primary"
+msgstr "Erste"
+
+msgid "Secondary"
+msgstr "Zweite"
+
+msgid "Tertiary"
+msgstr "Dritte"
+
+msgid "Left Trigger"
+msgstr "Linker Trigger"
+
+msgid "Right Trigger"
+msgstr "Rechter Trigger"
+
+msgid "Left Shoulder"
+msgstr "Linke Schultertaste"
+
+msgid "Right Shoulder"
+msgstr "Rechte Schultertaste"
+
+msgid "Button Start"
+msgstr "Start-Taste"
+
+msgid "Button Back"
+msgstr "Back-Taste"
+
+msgid "Master :"
+msgstr "Gesamt:"
+
+msgid "Music :"
+msgstr "Musik:"
+
+msgid "SFX :"
+msgstr "Effekte:"
+
+msgid "Umpire :"
+msgstr "Schiedsrichter:"
+
+msgid "Crowd :"
+msgstr "Publikum:"
+
+msgid "Commentary :"
+msgstr "Kommentar:"
+
+msgid "Disabled"
+msgstr "Aus"
+
+msgid "Enabled"
+msgstr "An"
+
+msgid "Adaptive"
+msgstr "Adaptiv"
+
+msgid "Mailbox"
+msgstr "Mailbox"

@@ -26,6 +26,11 @@ Author: [Panayiotis Lipiridis and contributors](https://github.com/lipis/flag-ic
 Source: [github: flag-icons](https://github.com/lipis/flag-icons)  
 License: [MIT License](https://github.com/lipis/flag-icons/blob/main/LICENSE)
 
+#### Menu Font
+Author: [The Figtree Project Authors](https://github.com/erikdkennedy/figtree)  
+Source: [Google Fonts: Figtree](https://fonts.google.com/specimen/Figtree)  
+License: [SIL Open Font License 1.1](assets/fonts/Figtree-OFL.txt)
+
 #### PBR Textures
 Author: Lennart Demes  
 Source: [ambientCG](https://ambientcg.com) (Bricks101, Concrete012, Concrete034, Fabric034, Fabric036, Fabric082A, Fabric084, Metal029, PavingStones136, Plaster001, Plastic010, Rubber004)  
@@ -65,9 +70,13 @@ License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 Source: recordings on [freesound.org](https://freesound.org) (numbers 68247, 88502, 170501, 394355, 505296, 533410, 635110, 675056, 760256, 763876, 763880, 763884, 788264, 788265, 870631, 870651; `https://freesound.org/s/<number>/`), cut and layered with `pelota-files/sounds/freesound/make_sounds.py`  
 License: [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
 
-#### Handshake Animation
-Source: [CMU Graphics Lab Motion Capture Database](http://mocap.cs.cmu.edu) (subject 18, trial 1). The database was created with funding from NSF EIA-0196217.  
+#### Handshake, Walk, Jog, Run and Backpedal Animations
+Source: [CMU Graphics Lab Motion Capture Database](http://mocap.cs.cmu.edu) (subject 18, trial 1; subject 16, trials 36 and 55; subject 35, trial 1; subject 141, trial 31; subject 143, trial 39). The database was created with funding from NSF EIA-0196217.  
 License: free for all uses, see the database's terms
+
+#### Hanging Head Animation
+Source: [100STYLE dataset](https://doi.org/10.5281/zenodo.8127870) by Ian Mason, Sebastian Starke and Taku Komura (`Depressed_ID`), adapted to the player.  
+License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 #### Godot Engine Logo
 Author: Andrea Calabró  

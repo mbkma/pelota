@@ -73,7 +73,7 @@ func _show_page(index: int) -> void:
 	_page_image.texture = page.image
 	_try_button.visible = page.drill != null
 	if page.drill:
-		_try_button.text = "Try It: %s" % page.drill.title
+		_try_button.text = tr("Try It: %s") % tr(page.drill.title)
 	elif not _next_button.has_focus():
 		_next_button.grab_focus()
 
@@ -87,4 +87,4 @@ func _show_page(index: int) -> void:
 	for i in _dots.get_child_count():
 		_dots.get_child(i).modulate = DOT_ACTIVE_COLOR if i == index else DOT_INACTIVE_COLOR
 	_previous_button.disabled = index == 0
-	_next_button.text = "Finish" if index == tutorial.pages.size() - 1 else "Next"
+	_next_button.text = tr("Finish") if index == tutorial.pages.size() - 1 else tr("Next")

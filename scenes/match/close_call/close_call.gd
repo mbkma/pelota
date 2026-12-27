@@ -103,7 +103,7 @@ func _read(report: PointReport) -> bool:
 		* Basis.from_scale(Vector3(BounceMark.HALF_WIDTH, 1.0, mark.half_length))
 	)
 	var is_in: bool = report.line_margin >= 0.0
-	_call_label.text = "IN" if is_in else "OUT"
+	_call_label.text = tr("IN") if is_in else tr("OUT")
 	_distance_label.text = "%d mm" % maxi(roundi(absf(report.line_margin) * 1000.0), 1)
 	(_call.get_theme_stylebox(&"panel") as StyleBoxFlat).bg_color = (
 		in_color if is_in else out_color

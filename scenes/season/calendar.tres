@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="SeasonCalendar" format=3]
+
+[ext_resource type="Script" path="res://scenes/season/season_calendar.gd" id="calendar"]
+[ext_resource type="Script" path="res://scenes/tournament/tournament_info.gd" id="info"]
+[ext_resource type="Resource" path="res://scenes/tournament/events/melbourne_open.tres" id="melbourne_open"]
+[ext_resource type="Resource" path="res://scenes/tournament/events/buenos_aires_cup.tres" id="buenos_aires_cup"]
+[ext_resource type="Resource" path="res://scenes/tournament/events/miami_masters.tres" id="miami_masters"]
+[ext_resource type="Resource" path="res://scenes/tournament/events/barcelona_cup.tres" id="barcelona_cup"]
+[ext_resource type="Resource" path="res://scenes/tournament/events/madrid_masters.tres" id="madrid_masters"]
+[ext_resource type="Resource" path="res://scenes/tournament/events/paris_open.tres" id="paris_open"]
+[ext_resource type="Resource" path="res://scenes/tournament/events/berlin_cup.tres" id="berlin_cup"]
+[ext_resource type="Resource" path="res://scenes/tournament/events/london_championships.tres" id="london_championships"]
+[ext_resource type="Resource" path="res://scenes/tournament/events/toronto_masters.tres" id="toronto_masters"]
+[ext_resource type="Resource" path="res://scenes/tournament/events/us_open.tres" id="us_open"]
+[ext_resource type="Resource" path="res://scenes/tournament/events/shanghai_masters.tres" id="shanghai_masters"]
+[ext_resource type="Resource" path="res://scenes/tournament/events/season_finals.tres" id="season_finals"]
+
+[resource]
+script = ExtResource("calendar")
+events = Array[ExtResource("info")]([ExtResource("melbourne_open"), ExtResource("buenos_aires_cup"), ExtResource("miami_masters"), ExtResource("barcelona_cup"), ExtResource("madrid_masters"), ExtResource("paris_open"), ExtResource("berlin_cup"), ExtResource("london_championships"), ExtResource("toronto_masters"), ExtResource("us_open"), ExtResource("shanghai_masters"), ExtResource("season_finals")])

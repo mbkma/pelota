@@ -1,5 +1,5 @@
 ## Global game data: the available players, the selection for the next match or training (or the
-## saved match it continues), and the tournament being played.
+## saved match it continues), and the tournament and the season being played.
 extends Node
 
 ## The devices controlling the teams changed (see set_match_input_devices)
@@ -22,6 +22,8 @@ var best_of_sets: int = DEFAULT_BEST_OF_SETS
 var night_session: bool = false
 ## The tournament being played; null outside a tournament
 var tournament: Tournament
+## The season the tournament belongs to; null outside a season
+var season: Season
 ## The saved match the next match continues; null for a new match
 var resumed_match: SavedMatch
 ## Input device id per team; InputDevice.NO_DEVICE_ID means the team is AI controlled.
@@ -49,35 +51,104 @@ func get_ranked_players() -> Array[PlayerData]:
 static func _ranked_before(a: PlayerData, b: PlayerData) -> bool:
 	if (a.rank > 0) != (b.rank > 0):
 		return a.rank > 0
+	if a.rank == b.rank:
+		return a.last_name < b.last_name
 	return a.rank < b.rank
 
 
 ## Sets up a match outside a tournament.
 func set_match_players(player: PlayerData, opponent: PlayerData) -> void:
-	tournament = null
+	_leave_tournament()
 	resumed_match = null
 	best_of_sets = DEFAULT_BEST_OF_SETS
 	selected_match_player = player
 	selected_match_opponent = opponent
 
 
-## Starts a new tournament of the ranked players, in which the player plays `player`; it
-## replaces a saved one (and a saved match of it).
+## Starts the US Open with the ranked players, in which the player plays `player`; it replaces a
+## saved one (and a saved match of it).
 func start_tournament(player: PlayerData) -> void:
-	tournament = Tournament.create(get_ranked_players(), player, DEFAULT_BEST_OF_SETS)
-	tournament.save()
-	SavedMatch.delete_saved(true)
+	season = null
+	tournament = Tournament.create(
+		TournamentInfo.us_open(), get_ranked_players(), player, DEFAULT_BEST_OF_SETS
+	)
+	save_tournament()
+	SavedMatch.delete_saved(SavedMatch.Slot.TOURNAMENT)
+
+
+## Starts a new career of `player`; it replaces a saved one (and a saved match of it).
+func start_season(player: PlayerData) -> void:
+	tournament = null
+	season = Season.create(get_ranked_players(), player, DEFAULT_BEST_OF_SETS)
+	season.save()
+	SavedMatch.delete_saved(SavedMatch.Slot.SEASON)
+
+
+## Continues the saved `saved_season`, the player playing with `device_id`.
+func continue_season(saved_season: Season, device_id: int) -> void:
+	season = saved_season
+	tournament = season.tournament
+	set_match_input_devices(device_id, InputDevice.NO_DEVICE_ID)
+
+
+## Draws the next tournament of the season.
+func start_season_event() -> void:
+	season.start_event()
+	tournament = season.tournament
+	SavedMatch.delete_saved(SavedMatch.Slot.SEASON)
+	save_tournament()
+
+
+## Books the season's tournament once it is over (see Season.finish_event).
+func finish_season_event() -> void:
+	season.finish_event()
+	tournament = null
+	season.save()
+
+
+## Saves the tournament being played, or the season it belongs to.
+func save_tournament() -> void:
+	if season:
+		season.save()
+	else:
+		tournament.save()
+
+
+## Where the match being played is saved.
+func saved_match_slot() -> SavedMatch.Slot:
+	if season:
+		return SavedMatch.Slot.SEASON
+	return SavedMatch.Slot.TOURNAMENT if tournament else SavedMatch.Slot.MATCH
+
+
+## The world ranking of `player` (in the season, if one is played), 0 without one.
+func rank_of(player: PlayerData) -> int:
+	return season.rank_of(player) if season and season.entry_of(player) else player.rank
+
+
+## How much better (in stat points) `player` plays than usual, see SeasonEntry.
+func form_of(player: PlayerData) -> float:
+	return tournament.forms.get(player, 0.0) if tournament else 0.0
+
+
+## Whether the match is played at the US Open, or could be: a match on a hard court outside a
+## tournament.
+func is_at_us_open() -> bool:
+	if tournament:
+		return tournament.info.us_open_boards
+	return CourtSurface.current.type == CourtSurface.Type.HARD
 
 
 ## Continues `saved`, a match outside a tournament, with the devices it was played with that are
 ## still connected: player 1 with the first connected device otherwise, player 2 by the CPU.
 func continue_match(saved: SavedMatch) -> void:
-	tournament = null
+	_leave_tournament()
 	resumed_match = saved
 	selected_match_player = saved.players[0]
 	selected_match_opponent = saved.players[1]
 	best_of_sets = saved.match_data.score.best_of_sets
 	night_session = saved.night_session
+	CourtSurface.current = CourtSurface.of_type(saved.surface)
 	var connected: Array[int] = InputDevice.get_connected_device_ids()
 	var player1_device: int = saved.input_devices[0]
 	if player1_device != InputDevice.NO_DEVICE_ID and player1_device not in connected:
@@ -90,6 +161,7 @@ func continue_match(saved: SavedMatch) -> void:
 
 ## Continues the saved `saved_tournament`, the player playing with `device_id`.
 func continue_tournament(saved_tournament: Tournament, device_id: int) -> void:
+	season = null
 	tournament = saved_tournament
 	set_match_input_devices(device_id, InputDevice.NO_DEVICE_ID)
 
@@ -101,6 +173,7 @@ func prepare_tournament_match() -> void:
 	selected_match_opponent = tournament.player_match().opponent_of(tournament.player)
 	resumed_match = saved_tournament_match()
 	night_session = tournament.is_night_session()
+	CourtSurface.current = tournament.info.court_surface()
 	best_of_sets = (
 		resumed_match.match_data.score.best_of_sets if resumed_match else tournament.best_of_sets
 	)
@@ -108,7 +181,7 @@ func prepare_tournament_match() -> void:
 
 ## The saved match of the player's next match of the tournament, null if there is none.
 func saved_tournament_match() -> SavedMatch:
-	var saved: SavedMatch = SavedMatch.load_saved(true)
+	var saved: SavedMatch = SavedMatch.load_saved(saved_match_slot())
 	var own_match: TournamentMatch = tournament.player_match()
 	if not saved or not own_match:
 		return null
@@ -119,8 +192,15 @@ func saved_tournament_match() -> SavedMatch:
 
 ## Sets up a training of `player`, beginning with `drill` if there is one.
 func set_training(player: PlayerData, drill: Drill = null) -> void:
+	_leave_tournament()
+	CourtSurface.current = CourtSurface.of_type(CourtSurface.Type.HARD)
 	selected_training_player = player
 	training_drill = drill
+
+
+func _leave_tournament() -> void:
+	tournament = null
+	season = null
 
 
 func set_match_input_devices(player1_device_id: int, player2_device_id: int) -> void:

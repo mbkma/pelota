@@ -68,8 +68,10 @@ func _show_drill(drill: Drill) -> void:
 	_title.text = drill.title
 	_goal.text = drill.goal
 	_tip.text = drill.tip
-	_balls.text = "%d balls, at most %d points" % [drill.balls, drill.max_points()]
-	_best.text = "Best result: %s" % Drill.points_text(best) if best > 0 else "Not played yet"
+	_balls.text = tr("%d balls, at most %d points") % [drill.balls, drill.max_points()]
+	_best.text = (
+		tr("Best result: %s") % Drill.points_text(best) if best > 0 else tr("Not played yet")
+	)
 	for goal: MedalGoal in _medals.get_children():
 		goal.show_goal(drill, best)
 

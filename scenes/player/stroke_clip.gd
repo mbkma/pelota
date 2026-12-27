@@ -13,8 +13,6 @@ enum Stance { ANY, OPEN, CLOSED }
 @export var animation: StringName
 ## Stroke types this clip can play.
 @export var stroke_types: Array[Stroke.StrokeType] = []
-## Whether this clip returns a serve: a returner swings it instead of the other clips of its types.
-@export var returns_serve: bool = false
 ## The stance this clip is hit in.
 @export var stance: Stance = Stance.ANY
 ## Which of the player's versions of the stroke this clip belongs to, from 0: a player who hits a
@@ -34,8 +32,4 @@ func has_stance(wanted: Stance) -> bool:
 ## Whether this clip plays in the same situations as `other`, so that a player's own one replaces it
 ## (at whatever contact height).
 func replaces(other: StrokeClip) -> bool:
-	return (
-		returns_serve == other.returns_serve
-		and (stance == Stance.ANY or stance == other.stance)
-		and other.stroke_types.all(supports)
-	)
+	return (stance == Stance.ANY or stance == other.stance) and other.stroke_types.all(supports)

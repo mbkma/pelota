@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="CourtSurface" format=3]
+
+[ext_resource type="Script" path="res://scenes/court/surfaces/court_surface.gd" id="surface"]
+[ext_resource type="Material" path="res://scenes/court/materials/court.tres" id="court"]
+[ext_resource type="Material" path="res://scenes/court/materials/line.tres" id="line"]
+[ext_resource type="Material" path="res://scenes/environments/us_open/materials/field.tres" id="surround"]
+[ext_resource type="AudioStream" path="res://scenes/ball/sounds/bounce.tres" id="bounce"]
+[ext_resource type="AudioStream" path="res://scenes/player/sounds/step.tres" id="step"]
+[ext_resource type="AudioStream" path="res://scenes/player/sounds/squeak.tres" id="slide"]
+
+[resource]
+script = ExtResource("surface")
+type = 0
+display_name = "Hard Court"
+color = Color(0.29, 0.5, 0.85, 1)
+court_material = ExtResource("court")
+line_material = ExtResource("line")
+surround_material = ExtResource("surround")
+bounce_sound = ExtResource("bounce")
+step_sound = ExtResource("step")
+slide_sound = ExtResource("slide")

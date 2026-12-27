@@ -43,7 +43,9 @@ func _on_started(drill: Drill) -> void:
 
 
 func _show_ball(index: int) -> void:
-	_ball_count.text = "Ball %d / %d" % [mini(index + 1, runner.drill.balls), runner.drill.balls]
+	_ball_count.text = (
+		tr("Ball %d / %d") % [mini(index + 1, runner.drill.balls), runner.drill.balls]
+	)
 
 
 func _show_points() -> void:
@@ -52,11 +54,13 @@ func _show_points() -> void:
 	_points.text = Drill.points_text(runner.points)
 	_medal.medal = medal
 	if medal == Drill.Medal.GOLD:
-		_next_medal.text = "Gold"
+		_next_medal.text = tr("Gold")
 	else:
 		var next_medal: Drill.Medal = (medal + 1) as Drill.Medal
 		var medal_name: String = Drill.Medal.keys()[next_medal]
-		_next_medal.text = "%s at %d" % [medal_name.capitalize(), drill.points_for(next_medal)]
+		_next_medal.text = (
+			tr("%s at %d") % [tr(medal_name.capitalize()), drill.points_for(next_medal)]
+		)
 
 
 func _on_ball_judged(gained: int, headline: String, detail: String) -> void:
@@ -69,7 +73,7 @@ func _on_ball_judged(gained: int, headline: String, detail: String) -> void:
 
 
 func _on_ball_repeated(reason: String) -> void:
-	_show_result(reason, "The ball is played again", Palette.CREAM)
+	_show_result(reason, tr("The ball is played again"), Palette.CREAM)
 
 
 func _show_result(headline: String, detail: String, color: Color) -> void:

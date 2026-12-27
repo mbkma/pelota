@@ -38,42 +38,6 @@ script = ExtResource("2_clip")
 animation = &"fritz_serve"
 stroke_types = Array[int]([3])
 
-[sub_resource type="Resource" id="StrokeClip_fritz_forehand_return"]
-script = ExtResource("2_clip")
-animation = &"fritz_forehand_return"
-stroke_types = Array[int]([0])
-returns_serve = true
-
-[sub_resource type="Resource" id="StrokeClip_fritz_forehand_return_down"]
-script = ExtResource("2_clip")
-animation = &"fritz_forehand_return_down"
-stroke_types = Array[int]([0])
-returns_serve = true
-
-[sub_resource type="Resource" id="StrokeClip_fritz_forehand_return_up"]
-script = ExtResource("2_clip")
-animation = &"fritz_forehand_return_up"
-stroke_types = Array[int]([0])
-returns_serve = true
-
-[sub_resource type="Resource" id="StrokeClip_fritz_backhand_return"]
-script = ExtResource("2_clip")
-animation = &"fritz_backhand_return"
-stroke_types = Array[int]([2])
-returns_serve = true
-
-[sub_resource type="Resource" id="StrokeClip_fritz_backhand_return_down"]
-script = ExtResource("2_clip")
-animation = &"fritz_backhand_return_down"
-stroke_types = Array[int]([2])
-returns_serve = true
-
-[sub_resource type="Resource" id="StrokeClip_fritz_backhand_return_up"]
-script = ExtResource("2_clip")
-animation = &"fritz_backhand_return_up"
-stroke_types = Array[int]([2])
-returns_serve = true
-
 [sub_resource type="Resource" id="StrokeClip_medvedev_forehand_volley"]
 script = ExtResource("2_clip")
 animation = &"medvedev_forehand_volley"
@@ -136,5 +100,5 @@ stroke_types = Array[int]([5])
 
 [resource]
 script = ExtResource("1_style")
-clips = Array[ExtResource("2_clip")]([SubResource("StrokeClip_fritz_forehand"), SubResource("StrokeClip_fritz_forehand_down"), SubResource("StrokeClip_fritz_forehand_up"), SubResource("StrokeClip_fritz_backhand"), SubResource("StrokeClip_fritz_backhand_down"), SubResource("StrokeClip_fritz_backhand_up"), SubResource("StrokeClip_fritz_serve"), SubResource("StrokeClip_fritz_forehand_return"), SubResource("StrokeClip_fritz_forehand_return_down"), SubResource("StrokeClip_fritz_forehand_return_up"), SubResource("StrokeClip_fritz_backhand_return"), SubResource("StrokeClip_fritz_backhand_return_down"), SubResource("StrokeClip_fritz_backhand_return_up"), SubResource("StrokeClip_medvedev_forehand_volley"), SubResource("StrokeClip_medvedev_forehand_volley_down"), SubResource("StrokeClip_medvedev_forehand_volley_up"), SubResource("StrokeClip_medvedev_backhand_volley"), SubResource("StrokeClip_medvedev_backhand_volley_down"), SubResource("StrokeClip_medvedev_backhand_volley_up"), SubResource("StrokeClip_medvedev_backhand_slice"), SubResource("StrokeClip_medvedev_backhand_slice_down"), SubResource("StrokeClip_medvedev_forehand_drop"), SubResource("StrokeClip_medvedev_forehand_drop_down"), SubResource("StrokeClip_medvedev_backhand_drop"), SubResource("StrokeClip_medvedev_backhand_drop_down")])
+clips = Array[ExtResource("2_clip")]([SubResource("StrokeClip_fritz_forehand"), SubResource("StrokeClip_fritz_forehand_down"), SubResource("StrokeClip_fritz_forehand_up"), SubResource("StrokeClip_fritz_backhand"), SubResource("StrokeClip_fritz_backhand_down"), SubResource("StrokeClip_fritz_backhand_up"), SubResource("StrokeClip_fritz_serve"), SubResource("StrokeClip_medvedev_forehand_volley"), SubResource("StrokeClip_medvedev_forehand_volley_down"), SubResource("StrokeClip_medvedev_forehand_volley_up"), SubResource("StrokeClip_medvedev_backhand_volley"), SubResource("StrokeClip_medvedev_backhand_volley_down"), SubResource("StrokeClip_medvedev_backhand_volley_up"), SubResource("StrokeClip_medvedev_backhand_slice"), SubResource("StrokeClip_medvedev_backhand_slice_down"), SubResource("StrokeClip_medvedev_forehand_drop"), SubResource("StrokeClip_medvedev_forehand_drop_down"), SubResource("StrokeClip_medvedev_backhand_drop"), SubResource("StrokeClip_medvedev_backhand_drop_down")])
 serve_bounce = &"fritz_serve_bounce"

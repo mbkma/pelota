@@ -1,5 +1,6 @@
 ## Sounds of a player's shoes on the court, from where the feet come down: the steps, louder the
-## faster the player runs, and the squeak of a foot that brakes, turns or slides.
+## faster the player runs, and the squeak (on clay and grass the scrape) of a foot that brakes,
+## turns or slides. The court's surface has the sounds (see CourtSurface).
 class_name StepSounds
 extends AudioStreamPlayer3D
 
@@ -9,8 +10,6 @@ const SOFT_DB: float = -20.0
 @export var footwork: FootworkModifier
 ## While a stroke on the run sounds, its own squeak is heard.
 @export var stroke_sounds: StrokeSounds
-@export var step: AudioStream
-@export var squeak: AudioStream
 ## Speeds (m/s) between which the steps get louder
 @export var step_speeds: Vector2 = Vector2(0.4, 5.5)
 ## Shortest time between two steps
@@ -22,7 +21,6 @@ const SOFT_DB: float = -20.0
 @export_range(0.0, 1.0, 0.05) var squeak_share: float = 0.4
 ## Speed a foot has to land with to squeak
 @export_range(0.0, 5.0, 0.1, "suffix:m/s") var squeak_min_speed: float = 1.2
-@export_range(-30.0, 10.0, 0.5, "suffix:dB") var squeak_db: float = -7.0
 ## Shortest time between two squeaks
 @export_range(0.0, 5.0, 0.1, "suffix:s") var squeak_pause: float = 0.7
 
@@ -48,7 +46,7 @@ func _on_foot_landed(at: Vector3, speed: float, acceleration: float) -> void:
 		return
 	_since_step = 0.0
 	var loudness: float = clampf(inverse_lerp(step_speeds.x, step_speeds.y, speed), 0.0, 1.0)
-	_play(step, at, lerpf(SOFT_DB, 0.0, sqrt(loudness)))
+	_play(CourtSurface.current.step_sound, at, lerpf(SOFT_DB, 0.0, sqrt(loudness)))
 	var share: float = smoothstep(squeak_accelerations.x, squeak_accelerations.y, acceleration)
 	if speed >= squeak_min_speed and randf() < share * squeak_share:
 		_squeak(at)
@@ -58,7 +56,7 @@ func _squeak(at: Vector3) -> void:
 	if _since_squeak < squeak_pause or stroke_sounds.playing:
 		return
 	_since_squeak = 0.0
-	_play(squeak, at, squeak_db)
+	_play(CourtSurface.current.slide_sound, at, CourtSurface.current.slide_db)
 
 
 ## The sounds of the feet overlap (see max_polyphony).

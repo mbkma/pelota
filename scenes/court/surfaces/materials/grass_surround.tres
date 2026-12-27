@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://scenes/court/surfaces/grass_court.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" uid="uid://bouxyr7y4gam1" path="res://assets/textures/court/court_tone.tres" id="2_tone"]
+[ext_resource type="Texture2D" uid="uid://cve7fyhew6l6t" path="res://assets/textures/pbr/concrete_012/concrete_012_normalgl.jpg" id="3_normal"]
+
+[resource]
+resource_name = "grass_surround"
+shader = ExtResource("1_shader")
+shader_parameter/tone_noise = ExtResource("2_tone")
+shader_parameter/blade_normal = ExtResource("3_normal")
+shader_parameter/wear = 0.6

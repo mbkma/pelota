@@ -1,0 +1,236 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/season/season_screen.gd" id="1_screen"]
+[ext_resource type="PackedScene" path="res://scenes/season/season_event_row.tscn" id="2_event"]
+[ext_resource type="PackedScene" path="res://scenes/season/ranking_row.tscn" id="3_ranking"]
+[ext_resource type="PackedScene" path="res://scenes/tournament/draw/player_avatar.tscn" id="4_avatar"]
+
+[node name="SeasonScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_screen")
+tournament_scene_path = "res://scenes/tournament/tournament_screen.tscn"
+event_row_scene = ExtResource("2_event")
+ranking_row_scene = ExtResource("3_ranking")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.141, 0.102, 0.188, 1)
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 28
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 28
+
+[node name="Columns" type="HBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 28
+
+[node name="Main" type="VBoxContainer" parent="Margin/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 14
+
+[node name="Header" type="PanelContainer" parent="Margin/Columns/Main"]
+layout_mode = 2
+
+[node name="HeaderRow" type="HBoxContainer" parent="Margin/Columns/Main/Header"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Badge" type="PanelContainer" parent="Margin/Columns/Main/Header/HeaderRow"]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+theme_type_variation = &"TournamentBadge"
+
+[node name="SeasonLabel" type="Label" parent="Margin/Columns/Main/Header/HeaderRow/Badge"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"InkLabel"
+theme_override_font_sizes/font_size = 26
+text = "SEASON 1"
+horizontal_alignment = 1
+
+[node name="Info" type="VBoxContainer" parent="Margin/Columns/Main/Header/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+theme_override_constants/separation = 2
+
+[node name="PlayerLabel" type="Label" parent="Margin/Columns/Main/Header/HeaderRow/Info"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"BoldLabel"
+theme_override_font_sizes/font_size = 34
+text = "Carlos Alcaraz"
+
+[node name="RecordLabel" type="Label" parent="Margin/Columns/Main/Header/HeaderRow/Info"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+theme_override_font_sizes/font_size = 18
+text = "World no. 3"
+
+[node name="NextLabel" type="Label" parent="Margin/Columns/Main/Header/HeaderRow/Info"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Next: Melbourne Open"
+autowrap_mode = 3
+theme_override_colors/font_color = Color(1, 0.714, 0.196, 1)
+
+[node name="CalendarScroll" type="ScrollContainer" parent="Margin/Columns/Main"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Calendar" type="VBoxContainer" parent="Margin/Columns/Main/CalendarScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 7
+
+[node name="Buttons" type="HBoxContainer" parent="Margin/Columns/Main"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 20
+
+[node name="PlayButton" type="Button" parent="Margin/Columns/Main/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Play the Melbourne Open"
+
+[node name="SimulateButton" type="Button" parent="Margin/Columns/Main/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Simulate It"
+
+[node name="NextSeasonButton" type="Button" parent="Margin/Columns/Main/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Start the Next Season"
+
+[node name="MainMenuButton" type="Button" parent="Margin/Columns/Main/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Main Menu"
+
+[node name="Side" type="VBoxContainer" parent="Margin/Columns"]
+custom_minimum_size = Vector2(440, 0)
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="RankingCard" type="PanelContainer" parent="Margin/Columns/Side"]
+layout_mode = 2
+theme_type_variation = &"SideCard"
+
+[node name="Box" type="VBoxContainer" parent="Margin/Columns/Side/RankingCard"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="TitleLabel" type="Label" parent="Margin/Columns/Side/RankingCard/Box"]
+layout_mode = 2
+theme_type_variation = &"CardTitleLabel"
+text = "WORLD RANKING"
+
+[node name="Ranking" type="VBoxContainer" parent="Margin/Columns/Side/RankingCard/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="FormCard" type="PanelContainer" parent="Margin/Columns/Side"]
+layout_mode = 2
+theme_type_variation = &"SideCard"
+
+[node name="Box" type="VBoxContainer" parent="Margin/Columns/Side/FormCard"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="TitleLabel" type="Label" parent="Margin/Columns/Side/FormCard/Box"]
+layout_mode = 2
+theme_type_variation = &"CardTitleLabel"
+text = "FORM"
+
+[node name="FormLabel" type="Label" parent="Margin/Columns/Side/FormCard/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"BoldLabel"
+theme_override_font_sizes/font_size = 24
+text = "Steady"
+
+[node name="FormBar" type="ProgressBar" parent="Margin/Columns/Side/FormCard/Box"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+theme_type_variation = &"RatingBar"
+min_value = -5.0
+max_value = 5.0
+step = 0.1
+show_percentage = false
+
+[node name="RivalCard" type="PanelContainer" parent="Margin/Columns/Side"]
+layout_mode = 2
+theme_type_variation = &"SideCard"
+
+[node name="Box" type="VBoxContainer" parent="Margin/Columns/Side/RivalCard"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="TitleLabel" type="Label" parent="Margin/Columns/Side/RivalCard/Box"]
+layout_mode = 2
+theme_type_variation = &"CardTitleLabel"
+text = "RIVAL"
+
+[node name="RivalRow" type="HBoxContainer" parent="Margin/Columns/Side/RivalCard/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="RivalAvatar" parent="Margin/Columns/Side/RivalCard/Box/RivalRow" instance=ExtResource("4_avatar")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+initials_font_size = 20
+
+[node name="RivalText" type="VBoxContainer" parent="Margin/Columns/Side/RivalCard/Box/RivalRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="RivalNameLabel" type="Label" parent="Margin/Columns/Side/RivalCard/Box/RivalRow/RivalText"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"BoldLabel"
+theme_override_font_sizes/font_size = 22
+text = "Jannik Sinner"
+
+[node name="RivalRecordLabel" type="Label" parent="Margin/Columns/Side/RivalCard/Box/RivalRow/RivalText"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+theme_override_font_sizes/font_size = 18
+text = "You lead 2-1"
+
+[node name="NoRivalLabel" type="Label" parent="Margin/Columns/Side/RivalCard/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+theme_override_font_sizes/font_size = 18
+text = "Nobody yet. Whoever you meet most becomes your rival."
+autowrap_mode = 3

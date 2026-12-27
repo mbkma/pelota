@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://dut8n5t52dm7l" path="res://scenes/ui/music/music_director.gd" id="1_director"]
 [ext_resource type="Resource" uid="uid://xk4bhxhvo68n" path="res://assets/sounds/music/playlist.tres" id="2_playlist"]
 [ext_resource type="Script" uid="uid://d28ts2p0hjye8" path="res://scenes/ui/music/now_playing_banner.gd" id="3_banner"]
-[ext_resource type="FontFile" uid="uid://bkyrq2b8hve32" path="res://assets/fonts/Outfit-Regular.otf" id="4_font"]
+[ext_resource type="FontVariation" path="res://assets/fonts/figtree_bold.tres" id="4_font"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_banner"]
 content_margin_left = 16.0
@@ -38,12 +38,7 @@ corner_radius_bottom_left = 6
 
 [sub_resource type="FontVariation" id="FontVariation_caps"]
 base_font = ExtResource("4_font")
-variation_embolden = 0.5
 spacing_glyph = 3
-
-[sub_resource type="FontVariation" id="FontVariation_bold"]
-base_font = ExtResource("4_font")
-variation_embolden = 0.7
 
 [node name="MusicDirector" type="CanvasLayer" unique_id=1630458105 groups=["music_director"]]
 layer = 50
@@ -140,7 +135,7 @@ text = "NOW PLAYING"
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.933, 0.843, 0.553, 1)
-theme_override_fonts/font = SubResource("FontVariation_bold")
+theme_override_fonts/font = ExtResource("4_font")
 theme_override_font_sizes/font_size = 26
 text = "Title"
 

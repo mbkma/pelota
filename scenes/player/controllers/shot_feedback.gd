@@ -42,22 +42,28 @@ static func show(player: Player, kind: Kind, timing: Variant, spread: ShotRisk.S
 	var quality: float = minf(timing_quality, positioning)
 	player.mental_state.on_stroke(quality)
 	var miss: String = "" if kind == Kind.SERVE else predicted_miss(player)
-	var rating: String = "PERFECT!"
+	var rating: String = TranslationServer.translate("PERFECT!")
 	var color: Color = RATING_COLOR_PERFECT
 	if not miss.is_empty():
-		rating = "%s\n%s" % [miss, _miss_cause(miss, kind, timed, positioning, spread)]
+		rating = (
+			"%s\n%s"
+			% [
+				TranslationServer.translate(miss),
+				_miss_cause(miss, kind, timed, positioning, spread)
+			]
+		)
 		color = RATING_COLOR_BAD
 		quality = 0.0
 	elif kind == Kind.REFLEX:
-		rating = "REFLEX"
+		rating = TranslationServer.translate("REFLEX")
 		color = RATING_COLOR_BAD
 	elif quality >= RATING_PERFECT:
 		pass
 	elif quality >= RATING_GREAT:
-		rating = "GREAT"
+		rating = TranslationServer.translate("GREAT")
 		color = RATING_COLOR_GREAT
 	elif quality >= RATING_GOOD:
-		rating = "GOOD"
+		rating = TranslationServer.translate("GOOD")
 		color = RATING_COLOR_GOOD
 	else:
 		rating = _weakness(kind, timed, timing_quality, positioning)
@@ -69,10 +75,14 @@ static func show(player: Player, kind: Kind, timing: Variant, spread: ShotRisk.S
 ## What went wrong with a shot rated less than good
 static func _weakness(kind: Kind, timed: bool, timing_quality: float, positioning: float) -> String:
 	if positioning < timing_quality:
-		return "OUT OF POSITION"
+		return TranslationServer.translate("OUT OF POSITION")
 	if timed:
-		return "EARLY"
-	return "MISTIMED" if kind == Kind.SERVE else "LATE"
+		return TranslationServer.translate("EARLY")
+	return (
+		TranslationServer.translate("MISTIMED")
+		if kind == Kind.SERVE
+		else TranslationServer.translate("LATE")
+	)
 
 
 ## How the ball `player` just hit misses the opponent's court ("NET", "WIDE" or "LONG") by its
@@ -97,11 +107,15 @@ static func _miss_cause(
 	miss: String, kind: Kind, timed: bool, positioning: float, spread: ShotRisk.Spread
 ) -> String:
 	if kind == Kind.REFLEX:
-		return "REFLEX"
+		return TranslationServer.translate("REFLEX")
 	if not timed:
-		return "LATE"
+		return TranslationServer.translate("LATE")
 	if positioning < RATING_GOOD:
-		return "OUT OF POSITION"
+		return TranslationServer.translate("OUT OF POSITION")
 	if spread and spread.cause in MISS_CAUSE_TEXT:
-		return MISS_CAUSE_TEXT[spread.cause]
-	return "TOO LOW" if miss == "NET" else "TOO CLOSE TO THE LINE"
+		return TranslationServer.translate(MISS_CAUSE_TEXT[spread.cause])
+	return (
+		TranslationServer.translate("TOO LOW")
+		if miss == "NET"
+		else TranslationServer.translate("TOO CLOSE TO THE LINE")
+	)

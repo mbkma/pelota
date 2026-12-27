@@ -24,13 +24,14 @@ const STRENGTH_COUNT: int = 2
 func show_player(player: PlayerData) -> void:
 	_first_name_label.text = player.first_name
 	_last_name_label.text = player.last_name.to_upper()
-	_country_label.text = player.country.to_upper()
+	_country_label.text = tr(player.country).to_upper()
 	_flag.country_code = player.country_code
-	_ranking_label.text = "#%d" % player.rank if player.rank > 0 else "-"
+	var rank: int = GlobalGameData.rank_of(player)
+	_ranking_label.text = "#%d" % rank if rank > 0 else "-"
 	_age_label.text = str(player.age)
 	_height_label.text = "%d cm" % player.height
-	_plays_label.text = "Left-handed" if player.hand == "L" else "Right-handed"
-	_backhand_label.text = "One-handed" if player.backhand == 1 else "Two-handed"
+	_plays_label.text = tr("Left-handed") if player.hand == "L" else tr("Right-handed")
+	_backhand_label.text = tr("One-handed") if player.backhand == 1 else tr("Two-handed")
 	_racket_label.text = _racket_name(player.racket)
 	_strengths_label.text = " · ".join(_strengths(player.stats))
 	_fact.visible = not player.fact.is_empty()
@@ -45,16 +46,16 @@ static func _racket_name(racket: RacketDesign) -> String:
 
 
 ## What the player is best at, the best first.
-static func _strengths(stats: PlayerStatsProfile) -> Array[String]:
+func _strengths(stats: PlayerStatsProfile) -> Array[String]:
 	var ratings: Dictionary[String, float] = {
-		"Forehand": stats.forehand,
-		"Backhand": stats.backhand,
-		"Serve": MatchSimulator.serve_rating(stats),
-		"Return": MatchSimulator.return_rating(stats),
-		"Speed": stats.top_speed,
-		"Net play": (stats.volley_skill + stats.net_play) / 2.0,
-		"Stamina": stats.stamina,
-		"Nerves": (stats.composure + stats.clutch) / 2.0,
+		tr("Forehand"): stats.forehand,
+		tr("Backhand"): stats.backhand,
+		tr("Serve"): MatchSimulator.serve_rating(stats),
+		tr("Return"): MatchSimulator.return_rating(stats),
+		tr("Speed"): stats.top_speed,
+		tr("Net play"): (stats.volley_skill + stats.net_play) / 2.0,
+		tr("Stamina"): stats.stamina,
+		tr("Nerves"): (stats.composure + stats.clutch) / 2.0,
 	}
 	var names: Array[String] = ratings.keys()
 	names.sort_custom(func(a: String, b: String) -> bool: return ratings[a] > ratings[b])

@@ -34,7 +34,7 @@ func show_player(tournament_match: TournamentMatch, index: int, tournament: Tour
 	disabled = player == null
 	focus_mode = Control.FOCUS_NONE if player == null else Control.FOCUS_ALL
 	if player == null:
-		_name_label.text = "TBD"
+		_name_label.text = tr("TBD")
 		_name_label.modulate.a = loser_alpha
 		return
 	_flag.country_code = player.country_code

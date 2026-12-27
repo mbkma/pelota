@@ -8,10 +8,9 @@
 class_name BroadcastCameraBuilder
 extends SceneTree
 
-const BROADCAST_CAMERA_PATH: String = (
-	"res://scenes/environments/us_open/cameras/broadcast_camera.tscn"
-)
-const MATERIAL_FOLDER: String = "res://scenes/environments/us_open/cameras/materials/"
+const FOLDER: String = "res://scenes/environments/us_open/cameras/"
+const BROADCAST_CAMERA_PATH: String = FOLDER + "broadcast_camera.tscn"
+const MATERIAL_FOLDER: String = FOLDER + "materials/"
 ## Height (m) of the lens axis
 const LENS_HEIGHT: float = 0.95
 ## Front of the rain cover (z, m), and the lens's glass radius (lens_glass.tres's glass_radius)

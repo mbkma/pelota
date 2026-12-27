@@ -9,9 +9,10 @@ extends PanelContainer
 @onready var _country_label: Label = %CountryLabel
 
 
-func show_champion(champion: PlayerData) -> void:
+func show_champion(tournament: Tournament) -> void:
+	var champion: PlayerData = tournament.champion()
 	_avatar.show_player(champion)
-	_title_label.text = "%s CHAMPION" % Tournament.NAME.to_upper()
+	_title_label.text = tr("%s CHAMPION") % tr(tournament.info.display_name).to_upper()
 	_name_label.text = champion.full_name()
 	_flag.country_code = champion.country_code
 	_country_label.text = champion.country

@@ -21,6 +21,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_screen")
 match_scene_path = "res://scenes/match/tennis_match.tscn"
+season_scene_path = "res://scenes/season/season_screen.tscn"
 news_item_scene = ExtResource("7_news")
 
 [node name="Background" type="ColorRect" parent="." unique_id=1947354665]

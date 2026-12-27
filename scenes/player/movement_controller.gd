@@ -12,7 +12,8 @@ extends RefCounted
 
 const DIRECTION_CHANGE_PENALTY_DURATION: float = 0.15  # seconds to apply penalty
 ## Braking (m/s²) the arrival at a movement target is planned with: the player runs as fast as
-## it can still stop at the target, so it neither crawls the last meter nor overshoots.
+## it can still stop at the target, so it neither crawls the last meter nor overshoots. The court's
+## surface scales it (see arrival_deceleration).
 const ARRIVAL_DECELERATION: float = 8.0
 ## Share of the top speed reached moving sideways and backward (forward is 1.0).
 const LATERAL_SPEED_FACTOR: float = 0.8
@@ -23,6 +24,11 @@ var _target: Variant = null
 var _velocity: Vector3 = Vector3.ZERO
 var _last_direction: Vector3 = Vector3.ZERO
 var _direction_change_time: float = 0.0
+
+
+## Braking (m/s²) players plan to arrive with on the court they play on: on clay they slide.
+static func arrival_deceleration() -> float:
+	return ARRIVAL_DECELERATION * CourtSurface.current.braking_factor
 
 
 ## Returns the current computed velocity (used by stamina drain calculations).
@@ -85,7 +91,7 @@ func compute_direction(
 
 	var direction: Vector3 = offset / distance
 	var max_speed: float = top_speed(direction, facing, stats, stamina01, move_speed)
-	var stopping_speed: float = sqrt(2.0 * ARRIVAL_DECELERATION * distance)
+	var stopping_speed: float = sqrt(2.0 * arrival_deceleration() * distance)
 	var input_strength: float = clampf(stopping_speed / maxf(max_speed, 0.001), 0.0, speed_factor)
 	return direction * input_strength
 
@@ -109,7 +115,7 @@ func top_speed(
 
 ## Seconds a player standing still needs to run `offset` and stop there: it speeds up at its
 ## acceleration, runs at most at its top speed in that direction (slower backward than forward)
-## and brakes at ARRIVAL_DECELERATION. `speed_factor` scales the top speed, like a shorter push
+## and brakes at arrival_deceleration(). `speed_factor` scales the top speed, like a shorter push
 ## of the direction does.
 func reach_time(
 	offset: Vector3,
@@ -125,9 +131,12 @@ func reach_time(
 		top_speed(offset.normalized(), facing, stats, stamina01, move_speed) * speed_factor
 	)
 	var accel: float = (
-		acceleration * stats.acceleration_multiplier(stamina01) * _stamina_factor(stamina01)
+		acceleration
+		* stats.acceleration_multiplier(stamina01)
+		* _stamina_factor(stamina01)
+		* CourtSurface.current.acceleration_factor
 	)
-	var ramps: float = 1.0 / accel + 1.0 / ARRIVAL_DECELERATION
+	var ramps: float = 1.0 / accel + 1.0 / arrival_deceleration()
 	var peak_speed: float = sqrt(2.0 * distance / ramps)
 	if peak_speed <= max_speed:
 		return peak_speed * ramps
@@ -164,7 +173,10 @@ func tick(
 
 	var effective_max_speed: float = top_speed(move_direction, facing, stats, stamina01, move_speed)
 	var effective_acceleration: float = (
-		acceleration * stats.acceleration_multiplier(stamina01) * _stamina_factor(stamina01)
+		acceleration
+		* stats.acceleration_multiplier(stamina01)
+		* _stamina_factor(stamina01)
+		* CourtSurface.current.acceleration_factor
 	)
 
 	# Detect direction change: sharp turns apply extra braking

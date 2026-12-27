@@ -31,18 +31,21 @@ func show_player(player: PlayerData, tournament: Tournament) -> void:
 	_flag.country_code = player.country_code
 	_country_label.text = player.country
 	var seed_number: int = tournament.seed_of(player)
-	_ranking_label.text = "#%d" % player.rank if player.rank > 0 else "-"
+	var rank: int = GlobalGameData.rank_of(player)
+	_ranking_label.text = "#%d" % rank if rank > 0 else "-"
 	_seed_label.text = str(seed_number) if seed_number > 0 else "-"
 	_age_label.text = str(player.age)
 	_height_label.text = "%d cm" % player.height
 	_plays_label.text = (
-		"%s-handed, %s backhand"
-		% [
-			"Left" if player.hand == "L" else "Right",
-			"one-handed" if player.backhand == 1 else "two-handed",
-		]
+		", "
+		. join(
+			[
+				tr("Left-handed") if player.hand == "L" else tr("Right-handed"),
+				tr("one-handed backhand") if player.backhand == 1 else tr("two-handed backhand"),
+			]
+		)
 	)
-	_standing_title_label.text = Tournament.NAME
+	_standing_title_label.text = tr(tournament.info.display_name)
 	_standing_label.text = _standing(player, tournament)
 	for row in _path_rows.get_children():
 		row.queue_free()
@@ -58,9 +61,9 @@ static func _standing(player: PlayerData, tournament: Tournament) -> String:
 	var last_round: String = tournament.round_short_name(
 		tournament.matches_of(player)[-1].round_index
 	)
-	var text: String = "Into the %s" % last_round
+	var text: String = TranslationServer.translate("Into the %s") % last_round
 	if tournament.is_over() and tournament.champion() == player:
-		text = "Champion"
+		text = TranslationServer.translate("Champion")
 	elif record.y > 0:
-		text = "Out in the %s" % last_round
+		text = TranslationServer.translate("Out in the %s") % last_round
 	return "%s  (%d-%d)" % [text, record.x, record.y]

@@ -227,14 +227,14 @@ func _on_hit_ball_landed() -> void:
 		_hit_ball.global_position, get_far_half(signf(player.global_position.z))
 	)
 	_show_shot_result(
-		"%s  %d km/h" % ["IN" if is_in else "OUT", roundi(_hit_speed_kmh)],
+		"%s  %d km/h" % [tr("IN") if is_in else tr("OUT"), roundi(_hit_speed_kmh)],
 		RESULT_COLOR_IN if is_in else RESULT_COLOR_MISS
 	)
 	_stop_tracking_hit_ball()
 
 
 func _on_hit_ball_in_net() -> void:
-	_show_shot_result("NET", RESULT_COLOR_MISS)
+	_show_shot_result(tr("NET"), RESULT_COLOR_MISS)
 	_stop_tracking_hit_ball()
 
 

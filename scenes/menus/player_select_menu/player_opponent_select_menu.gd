@@ -1,12 +1,12 @@
 extends Control
-## Player select menu. Every connected input device is shown in the device lanes (see
-## DeviceLanes): moving a device left or right gives it control of that player; a player
-## without a device is AI controlled. A device on a side picks that side's character with up
-## and down and confirms with its accept button (A / Enter). The start button gets the focus
-## once every human player has confirmed. Cancel (B / Esc) on a confirmed device takes the
-## confirmation back; otherwise it leaves the menu. The selected players stand beside their stats
-## (see PlayerPreview).
-## In training and for a tournament only player 1 is picked, and a device has to control it.
+## Player select menu. Every connected input device is shown in the device lanes (see DeviceLanes):
+## moving a device left or right gives it control of that player; a player without a device is AI
+## controlled. A device on a side picks that side's character with up and down and confirms with
+## its accept button (A / Enter). The start button gets the focus once every human player has
+## confirmed. Cancel (B / Esc) on a confirmed device takes the confirmation back; otherwise it
+## leaves the menu. The selected players stand beside their stats (see PlayerPreview). In training,
+## for a tournament and for a season only player 1 is picked, and a device has to control it.
+## The retired players stand under a heading of their own at the end of the lists.
 
 signal selection_confirmed
 
@@ -15,14 +15,14 @@ enum Mode {
 	MATCH,
 	TRAINING,
 	TOURNAMENT,
+	SEASON,
 }
 
 const PLAYER1_CHART_COLOR := Palette.PLAYER_1
 const PLAYER2_CHART_COLOR := Palette.PLAYER_2
 const READY_COLOR := Palette.AMBER
 
-## What the players are picked for: a match picks both, a training and a tournament the
-## player's own.
+## What the players are picked for: a match picks both, the others the player's own.
 @export var mode: Mode = Mode.MATCH
 
 var _players: Array[PlayerData] = []
@@ -41,8 +41,11 @@ var _players: Array[PlayerData] = []
 @onready var stats_chart: Chart = %StatsChart
 @onready var start_button: Button = %StartButton
 @onready var night_session_button: CheckButton = %NightSessionButton
+@onready var surface_row: Control = %SurfaceRow
+@onready var surface_button: OptionButton = %SurfaceButton
 @onready var difficulty_row: Control = %DifficultyRow
 @onready var difficulty_button: OptionButton = %DifficultyButton
+@onready var tournament_logo: TextureRect = %TournamentLogo
 @onready var title_label: Label = %TitleLabel
 @onready var devices_hint_label: Label = %DevicesHintLabel
 @onready var opponent_select_column: Control = %OpponentSelectColumn
@@ -54,13 +57,15 @@ func _ready() -> void:
 	# A tournament plays its rounds by day and by night in turn.
 	night_session_button.visible = mode == Mode.MATCH
 	night_session_button.button_pressed = GlobalGameData.night_session
+	surface_row.visible = mode == Mode.MATCH
+	_populate_surfaces()
 	_players = GlobalGameData.get_players()
 	_populate_option_buttons()
 	_populate_difficulties()
 	device_lanes.changed.connect(_refresh_control_labels)
 	device_lanes.character_step_requested.connect(_cycle_character)
-	player_option_button.item_selected.connect(_on_player_selected)
-	opponent_option_button.item_selected.connect(_on_opponent_selected)
+	player_option_button.item_selected.connect(_on_player_selected.unbind(1))
+	opponent_option_button.item_selected.connect(_on_opponent_selected.unbind(1))
 	player_option_button.get_popup().popup_hide.connect(_update_start_focus)
 	opponent_option_button.get_popup().popup_hide.connect(_update_start_focus)
 	_refresh_view()
@@ -78,14 +83,39 @@ func _input(event: InputEvent) -> void:
 
 
 func _populate_option_buttons() -> void:
-	player_option_button.clear()
-	opponent_option_button.clear()
-	for p in _players:
-		var display_name := "%s %s" % [p.first_name, p.last_name]
-		player_option_button.add_item(display_name)
-		opponent_option_button.add_item(display_name)
-	player_option_button.select(0)
-	opponent_option_button.select(1)
+	for button: OptionButton in [player_option_button, opponent_option_button]:
+		button.clear()
+		for retired: bool in [false, true]:
+			if retired:
+				button.add_separator(tr("Retired"))
+			for i in _players.size():
+				if _players[i].is_retired == retired:
+					button.add_item(_players[i].full_name(), i)
+	_select_player(player_option_button, 0)
+	_select_player(opponent_option_button, 1)
+
+
+## Selects player `index` (of _players) in `button`: the heading is an item of the list, too, so the
+## items are found by their id.
+func _select_player(button: OptionButton, index: int) -> void:
+	button.select(button.get_item_index(index))
+
+
+func _populate_surfaces() -> void:
+	surface_button.clear()
+	for surface in CourtSurface.all():
+		surface_button.add_item(surface.display_name, surface.type)
+	surface_button.select(surface_button.get_item_index(CourtSurface.current.type))
+	surface_button.item_selected.connect(_refresh_logo.unbind(1))
+	_refresh_logo()
+
+
+## The US Open's logo, for what is played there (see GlobalGameData.is_at_us_open). The space for
+## it stays, as the title is centered beside it.
+func _refresh_logo() -> void:
+	var is_hard: bool = surface_button.get_selected_id() == CourtSurface.Type.HARD
+	var at_us_open: bool = mode == Mode.TOURNAMENT or (mode != Mode.SEASON and is_hard)
+	tournament_logo.modulate.a = 1.0 if at_us_open else 0.0
 
 
 ## How good the CPU is, for a match against it. The setting is the one in the options.
@@ -104,16 +134,21 @@ func _picks_one_player() -> bool:
 	return mode != Mode.MATCH
 
 
-## Training and tournament: only the player's side, and its device lane.
+## Training, tournament and season: only the player's side, and its device lane.
 func _apply_one_player_layout() -> void:
-	if mode == Mode.TRAINING:
-		title_label.text = "Training"
-		devices_hint_label.text = ("Move a controller left to train with it, then confirm with A / Enter")
-		start_button.text = "Start Training"
-	else:
-		title_label.text = Tournament.NAME
-		devices_hint_label.text = "Move a controller left to play with it, then confirm with A / Enter"
-		start_button.text = "Start %s" % Tournament.NAME
+	match mode:
+		Mode.TRAINING:
+			title_label.text = tr("Training")
+			start_button.text = tr("Start Training")
+		Mode.TOURNAMENT:
+			title_label.text = TournamentInfo.us_open().display_name
+			start_button.text = tr("Start %s") % TournamentInfo.us_open().display_name
+		Mode.SEASON:
+			title_label.text = tr("Season")
+			start_button.text = tr("Start Season")
+	devices_hint_label.text = tr(
+		"Move a controller left to play with it, then confirm with A / Enter"
+	)
 	device_lanes.one_player = true
 	opponent_select_column.hide()
 	opponent_preview.hide()
@@ -133,7 +168,7 @@ func _refresh_control_labels() -> void:
 ## Whether a human player plays against the CPU: only then the difficulty counts.
 func _plays_against_cpu() -> bool:
 	if mode != Mode.MATCH:
-		return mode == Mode.TOURNAMENT
+		return mode in [Mode.TOURNAMENT, Mode.SEASON]
 	return (
 		(device_lanes.get_lane_device_id(DeviceLanes.Lane.PLAYER1) == InputDevice.NO_DEVICE_ID)
 		!= (device_lanes.get_lane_device_id(DeviceLanes.Lane.PLAYER2) == InputDevice.NO_DEVICE_ID)
@@ -151,14 +186,14 @@ func _refresh_control_label(label: Label, lane: DeviceLanes.Lane) -> void:
 func _control_text(lane: DeviceLanes.Lane) -> String:
 	var device_name: String = device_lanes.get_lane_device_name(lane)
 	if device_name.is_empty():
-		return "CPU"
+		return tr("CPU")
 	if device_lanes.is_lane_confirmed(lane):
-		return "%s - READY" % device_name
-	return "%s - press A / Enter to confirm" % device_name
+		return tr("%s - READY") % device_name
+	return tr("%s - press A / Enter to confirm") % device_name
 
 
 ## Focuses the start button once every human player confirmed (right away without humans). A
-## training or a tournament can only start once a device controls the player.
+## training, a tournament or a season can only start once a device controls the player.
 func _update_start_focus() -> void:
 	start_button.disabled = (
 		_picks_one_player()
@@ -179,35 +214,39 @@ func _cycle_character(lane: DeviceLanes.Lane, step: int) -> void:
 	match lane:
 		DeviceLanes.Lane.PLAYER1:
 			_select_character(player_option_button, opponent_option_button, step)
-			_on_player_selected(player_option_button.selected)
+			_on_player_selected()
 		DeviceLanes.Lane.PLAYER2:
 			_select_character(opponent_option_button, player_option_button, step)
-			_on_opponent_selected(opponent_option_button.selected)
+			_on_opponent_selected()
 
 
 ## Selects the next character in `step` direction that the other side has not picked.
 func _select_character(button: OptionButton, other_button: OptionButton, step: int) -> void:
-	var index: int = posmod(button.selected + step, _players.size())
-	if index == other_button.selected:
+	var index: int = posmod(button.get_selected_id() + step, _players.size())
+	if index == other_button.get_selected_id():
 		index = posmod(index + step, _players.size())
-	button.select(index)
+	_select_player(button, index)
 
 
-func _on_player_selected(index: int) -> void:
-	if index == opponent_option_button.selected:
-		opponent_option_button.select((index + 1) % _players.size())
-	_refresh_view()
+func _on_player_selected() -> void:
+	_keep_apart(player_option_button, opponent_option_button)
 
 
-func _on_opponent_selected(index: int) -> void:
-	if index == player_option_button.selected:
-		player_option_button.select((index + 1) % _players.size())
+func _on_opponent_selected() -> void:
+	_keep_apart(opponent_option_button, player_option_button)
+
+
+## Gives `other_button` the next player if it has the one just picked in `button`.
+func _keep_apart(button: OptionButton, other_button: OptionButton) -> void:
+	var index: int = button.get_selected_id()
+	if index == other_button.get_selected_id():
+		_select_player(other_button, (index + 1) % _players.size())
 	_refresh_view()
 
 
 func _refresh_view() -> void:
-	var player := _players[player_option_button.selected]
-	var opponent := _players[opponent_option_button.selected]
+	var player := _players[player_option_button.get_selected_id()]
+	var opponent := _players[opponent_option_button.get_selected_id()]
 
 	selected_player_label.text = _player_summary(player)
 	selected_opponent_label.text = _player_summary(opponent)
@@ -219,14 +258,13 @@ func _refresh_view() -> void:
 
 func _player_summary(player_data: PlayerData) -> String:
 	return (
-		"#%s  %s %s\n%s  |  %scm  |  %sH"
+		"%s  %s\n%s  |  %s cm  |  %s"
 		% [
-			str(player_data.rank),
-			player_data.first_name,
-			player_data.last_name,
-			player_data.country,
+			tr("Retired") if player_data.is_retired else "#%d" % player_data.rank,
+			player_data.full_name(),
+			tr(player_data.country),
 			str(player_data.height),
-			player_data.hand,
+			tr("Left-handed") if player_data.hand == "L" else tr("Right-handed"),
 		]
 	)
 
@@ -237,7 +275,14 @@ func _player_summary(player_data: PlayerData) -> String:
 
 func _plot_stats(player_data: PlayerData, opponent_data: PlayerData) -> void:
 	var x_values: Array = [
-		"Serve", "Serve Acc", "Forehand", "Backhand", "Speed", "Agility", "Stamina", "Focus"
+		tr("Serve"),
+		tr("Serve Acc"),
+		tr("Forehand"),
+		tr("Backhand"),
+		tr("Speed"),
+		tr("Agility"),
+		tr("Stamina"),
+		tr("Focus")
 	]
 	var player_values: Array = _extract_chart_stats(player_data.stats)
 	var opponent_values: Array = _extract_chart_stats(opponent_data.stats)
@@ -316,15 +361,20 @@ func _extract_chart_stats(stats: PlayerStatsProfile) -> Array:
 
 
 func _on_start_button_pressed() -> void:
-	var player: PlayerData = _players[player_option_button.selected]
+	var player: PlayerData = _players[player_option_button.get_selected_id()]
 	match mode:
 		Mode.MATCH:
-			GlobalGameData.set_match_players(player, _players[opponent_option_button.selected])
+			GlobalGameData.set_match_players(
+				player, _players[opponent_option_button.get_selected_id()]
+			)
 			GlobalGameData.night_session = night_session_button.button_pressed
+			CourtSurface.current = CourtSurface.of_type(surface_button.get_selected_id())
 		Mode.TRAINING:
 			GlobalGameData.set_training(player)
 		Mode.TOURNAMENT:
 			GlobalGameData.start_tournament(player)
+		Mode.SEASON:
+			GlobalGameData.start_season(player)
 	GlobalGameData.set_match_input_devices(
 		device_lanes.get_lane_device_id(DeviceLanes.Lane.PLAYER1),
 		device_lanes.get_lane_device_id(DeviceLanes.Lane.PLAYER2)

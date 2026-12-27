@@ -1,11 +1,14 @@
 ## What the player does between its strokes: it waits for a serve in its own way (see ReturnStyle),
-## bounces on its toes during a rally, split steps for the opponent's hit and bounces
-## the ball before it serves (see PlayerAnimator's gestures).
+## bounces on its toes during a rally, split steps for the opponent's hit, bounces the ball before
+## it serves and takes the one for a second serve out of its pocket (see PlayerAnimator's gestures).
 class_name PlayerGestures
 extends Node
 
 const SPLIT_STEP_ANIMATION: StringName = &"split_step"
 const SPLIT_STEP_LAND_MARKER: StringName = &"land"
+const TAKE_BALL_ANIMATION: StringName = &"take_ball"
+## The hand has the ball from here on.
+const TAKE_BALL_MARKER: StringName = &"grab"
 const RALLY_WAIT_ANIMATION: StringName = &"rally_hop"
 
 @export var player: Player
@@ -29,11 +32,16 @@ const RALLY_WAIT_ANIMATION: StringName = &"rally_hop"
 @export_range(0.0, 5.0, 0.05, "suffix:s") var bounce_pause: float = 1.6
 ## Moving slower than this counts as standing still.
 @export_range(0.0, 1.0, 0.05, "suffix:m/s") var bounce_max_speed: float = 0.3
+@export_group("Next ball")
+## Seconds it takes from the end of the serve to reaching for the pocket
+@export_range(0.05, 1.0, 0.05, "suffix:s") var take_ball_fade_in: float = 0.3
 
 ## Whether the split step for the opponent's next hit is still to come
 var _split_step_due: bool = false
 ## Seconds until the server may bounce the ball (again)
 var _bounce_wait: float = 0.0
+## Whether the player is still to take the ball for another serve out of its pocket
+var _next_ball_due: bool = false
 
 @onready var _animator: PlayerAnimator = model.animator
 
@@ -46,7 +54,6 @@ func _physics_process(delta: float) -> void:
 	if not player.is_physics_processing():
 		# A replay shows the recorded gestures.
 		return
-	model.returning_serve = player.is_returning_serve()
 	var is_awaiting_serve: bool = player.is_awaiting_serve()
 	_animator.ready_stance = is_awaiting_serve or _is_in_phase(MatchLifecycleBus.Phase.RALLY)
 	if is_awaiting_serve:
@@ -56,6 +63,22 @@ func _physics_process(delta: float) -> void:
 	_update_split_step()
 	if _is_in_phase(MatchLifecycleBus.Phase.SERVE_SETUP):
 		_update_bounce(delta)
+	elif _next_ball_due and not _is_playing_stroke():
+		_next_ball_due = false
+		_animator.play_gesture(TAKE_BALL_ANIMATION, 1, take_ball_fade_in, true, true)
+	elif has_next_ball():
+		model.hold_ball(true)
+
+
+## Whether the player has taken the ball for the next serve.
+func has_next_ball() -> bool:
+	return (
+		_animator.get_gesture() == TAKE_BALL_ANIMATION
+		and (
+			_animator.get_gesture_time()
+			>= _animator.get_animation(TAKE_BALL_ANIMATION).get_marker_time(TAKE_BALL_MARKER)
+		)
+	)
 
 
 ## The server takes the stance it bounces the ball and starts its serve in: right away with
@@ -112,8 +135,10 @@ func _on_phase_changed(phase: MatchLifecycleBus.Phase) -> void:
 	match phase:
 		MatchLifecycleBus.Phase.SERVE_SETUP:
 			_bounce_wait = bounce_delay
+			_next_ball_due = false
 		MatchLifecycleBus.Phase.SERVING:
 			# A ball still bouncing is back in the hand before the toss.
 			_animator.finish_gesture()
 		MatchLifecycleBus.Phase.POINT_ENDED:
 			_animator.stop_gesture()
+			_next_ball_due = player.session.is_serving_again(player)

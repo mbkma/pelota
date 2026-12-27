@@ -1,29 +1,23 @@
-## The men's singles of the US Open: a draw of the 128 best ranked players, seven rounds to the
-## title. The player plays their own matches; every other match is simulated (see
+## The men's singles of a tournament (see TournamentInfo): a draw of the best ranked players, round
+## by round to the title. The player plays their own matches; every other match is simulated (see
 ## MatchSimulator). A round is finished once the player's match is played: then the other matches
 ## of the round are simulated and the winners drawn into the next round. Once the player is out,
 ## the rest of the tournament can be simulated to the end.
 ##
-## The draw is made like a Grand Slam's: the 32 best ranked players are seeded and kept apart
-## (seeds 1 and 2 can only meet in the final, 1 to 4 in the semifinals, 1 to 8 in the
-## quarterfinals, and so on), the others are drawn at random into the remaining places.
+## The draw is made like the tour's: the best ranked players are seeded and kept apart (seeds 1 and
+## 2 can only meet in the final, 1 to 4 in the semifinals, 1 to 8 in the quarterfinals, and so on),
+## the others are drawn at random into the remaining places.
 class_name Tournament
 extends Resource
 
-const NAME: String = "US Open"
-const LOCATION: String = "New York, USA"
-const CATEGORY: String = "Grand Slam"
-const DRAW_SIZE: int = 128
-const SEED_COUNT: int = 32
-const ROUND_NAMES: PackedStringArray = [
-	"1st Round", "2nd Round", "3rd Round", "4th Round", "Quarterfinals", "Semifinals", "Final"
-]
-## Sets of the simulated matches (men's singles at a Grand Slam: best of five)
-const SIMULATED_BEST_OF_SETS: int = 5
-## Where the running tournament is saved
-const SAVE_PATH: String = "user://us_open.tres"
+## Where the running tournament outside a season is saved (a season saves its own)
+const FILE_NAME: String = "us_open.tres"
+## Rounds before the quarterfinals
+const EARLY_ROUND_NAMES: PackedStringArray = ["1st Round", "2nd Round", "3rd Round", "4th Round"]
 
-## The player's own player
+## What is played, and where
+@export var info: TournamentInfo
+## The player's own player, null for a tournament without one
 @export var player: PlayerData
 ## Sets of the player's own matches
 @export var best_of_sets: int = 3
@@ -33,23 +27,31 @@ const SAVE_PATH: String = "user://us_open.tres"
 @export var matches: Array[TournamentMatch] = []
 ## Round being played
 @export var current_round: int = 0
+## Stat points the players play better (or worse) than usual (see SeasonEntry); empty outside a
+## season
+@export var forms: Dictionary[PlayerData, float] = {}
 
 
-## A new tournament of the best ranked `entrants` (at least DRAW_SIZE, best ranked first), in
-## which the player plays `own_player`.
+## A new tournament `event` of the best ranked `entrants` (at least the size of the draw, best
+## ranked first), in which the player plays `own_player` (null to have all of it simulated).
 static func create(
-	entrants: Array[PlayerData], own_player: PlayerData, own_best_of_sets: int
+	event: TournamentInfo,
+	entrants: Array[PlayerData],
+	own_player: PlayerData,
+	own_best_of_sets: int
 ) -> Tournament:
 	var tournament := Tournament.new()
+	tournament.info = event
 	tournament.player = own_player
 	tournament.best_of_sets = own_best_of_sets
-	var field: Array[PlayerData] = entrants.slice(0, DRAW_SIZE)
-	if not field.has(own_player):
+	var draw_size: int = event.category.draw_size
+	var field: Array[PlayerData] = entrants.slice(0, draw_size)
+	if own_player and not field.has(own_player):
 		# A player outside the field takes the place of the lowest ranked one.
-		field[DRAW_SIZE - 1] = own_player
-	tournament.seeds = field.slice(0, SEED_COUNT)
-	var lines: Array[PlayerData] = _draw(field)
-	for i in range(0, DRAW_SIZE, 2):
+		field[draw_size - 1] = own_player
+	tournament.seeds = field.slice(0, event.category.seed_count)
+	var lines: Array[PlayerData] = _draw(field, event.category.seed_count)
+	for i in range(0, draw_size, 2):
 		var first_round := TournamentMatch.new()
 		first_round.players = [lines[i], lines[i + 1]]
 		tournament.matches.append(first_round)
@@ -58,58 +60,76 @@ static func create(
 
 ## The saved tournament, or null if there is none.
 static func load_saved() -> Tournament:
-	if not ResourceLoader.exists(SAVE_PATH):
-		return null
-	return ResourceLoader.load(SAVE_PATH, "", ResourceLoader.CACHE_MODE_IGNORE)
+	var saved := SaveFiles.load_resource(FILE_NAME) as Tournament
+	if saved and not saved.info:
+		# Saved before there were other tournaments
+		saved.info = TournamentInfo.us_open()
+	return saved
 
 
 func save() -> void:
-	var error: Error = ResourceSaver.save(self, SAVE_PATH)
-	assert(error == OK, "Could not save the tournament: %s" % error_string(error))
+	SaveFiles.save_resource(self, FILE_NAME)
 
 
 func round_count() -> int:
-	return ROUND_NAMES.size()
+	return info.category.round_count()
 
 
 ## Whether the player's match is played at night: every other round, and the final in the afternoon.
 func is_night_session() -> bool:
-	return current_round % 2 == 1
+	return (round_count() - 1 - current_round) % 2 == 1
 
 
 func round_name(round_index: int) -> String:
-	return ROUND_NAMES[round_index]
+	match _players_left(round_index):
+		8:
+			return tr("Quarterfinals")
+		4:
+			return tr("Semifinals")
+		2:
+			return tr("Final")
+	return tr(EARLY_ROUND_NAMES[round_index])
 
 
 ## Short name of a round as on a draw: R128, R64, R32, R16, QF, SF, F.
 func round_short_name(round_index: int) -> String:
-	var players_left: int = DRAW_SIZE >> round_index
+	var players_left: int = _players_left(round_index)
 	match players_left:
 		8:
-			return "QF"
+			return tr("QF")
 		4:
-			return "SF"
+			return tr("SF")
 		2:
-			return "F"
-	return "R%d" % players_left
+			return tr("F")
+	return tr("R%d") % players_left
 
 
 func round_matches(round_index: int) -> Array[TournamentMatch]:
 	return matches.filter(func(m: TournamentMatch) -> bool: return m.round_index == round_index)
 
 
-## Seed (1 to SEED_COUNT) of `entrant`, 0 if not seeded.
+## Seed of `entrant` (1 for the first), 0 if not seeded.
 func seed_of(entrant: PlayerData) -> int:
 	return seeds.find(entrant) + 1
 
 
 func is_over() -> bool:
+	var final: TournamentMatch = final_match()
+	return final != null and final.is_played()
+
+
+## The final, null until it is drawn.
+func final_match() -> TournamentMatch:
 	var final: Array[TournamentMatch] = round_matches(round_count() - 1)
-	return not final.is_empty() and final[0].is_played()
+	return null if final.is_empty() else final[0]
+
+
+func has_entrant(entrant: PlayerData) -> bool:
+	return not matches_of(entrant).is_empty()
 
 
 func champion() -> PlayerData:
-	return round_matches(round_count() - 1)[0].get_winner()
+	return final_match().get_winner()
 
 
 ## The player's match of the current round, null once the player is out or the tournament over.
@@ -165,7 +185,7 @@ func record_player_match(final_score: Score) -> void:
 ## it), then the other matches of the round, and draws the next round.
 func simulate_player_match() -> void:
 	var own: TournamentMatch = player_match()
-	var final_score: Score = MatchSimulator.play(own.players, best_of_sets)
+	var final_score: Score = _simulate(own, best_of_sets)
 	own.record(0 if final_score.sets[0] > final_score.sets[1] else 1, final_score)
 	finish_round()
 
@@ -174,7 +194,7 @@ func simulate_player_match() -> void:
 func finish_round() -> void:
 	for m in round_matches(current_round):
 		if not m.is_played():
-			var final_score: Score = MatchSimulator.play(m.players, SIMULATED_BEST_OF_SETS)
+			var final_score: Score = _simulate(m, info.category.best_of_sets)
 			m.record(0 if final_score.sets[0] > final_score.sets[1] else 1, final_score)
 	if current_round == round_count() - 1:
 		return
@@ -195,6 +215,19 @@ func finish() -> void:
 		finish_round()
 
 
+## The forms of the players of `m`, in its order.
+func forms_of(m: TournamentMatch) -> Array[float]:
+	return [forms.get(m.players[0], 0.0), forms.get(m.players[1], 0.0)]
+
+
+func _simulate(m: TournamentMatch, sets: int) -> Score:
+	return MatchSimulator.play(m.players, sets, info.court_surface(), forms_of(m))
+
+
+func _players_left(round_index: int) -> int:
+	return info.category.draw_size >> round_index
+
+
 ## `final_score` of a match where the players' indices in the draw were the other way around:
 ## the player was index 0 in the match played, but `player_index` in the draw.
 static func _seen_from(final_score: Score, player_index: int) -> Score:
@@ -211,24 +244,24 @@ static func _seen_from(final_score: Score, player_index: int) -> Score:
 
 ## The players in draw order: the seeds in their places (see the top of the file), the others at
 ## random in between.
-static func _draw(field: Array[PlayerData]) -> Array[PlayerData]:
+static func _draw(field: Array[PlayerData], seed_count: int) -> Array[PlayerData]:
 	var lines: Array[PlayerData] = []
-	lines.resize(DRAW_SIZE)
-	# The draw is 32 sections of four lines, one seed per section: the seed at the top of its
+	lines.resize(field.size())
+	# The draw has a section per seed (of four lines at a Grand Slam): the seed at the top of its
 	# section in the upper half, at the bottom in the lower half.
-	var section_seeds: Array[int] = _bracket_order(SEED_COUNT)
+	var section_seeds: Array[int] = _bracket_order(seed_count)
 	_shuffle_seed_groups(section_seeds)
 	@warning_ignore("integer_division")
-	var section_size: int = DRAW_SIZE / SEED_COUNT
-	for section in SEED_COUNT:
+	var section_size: int = field.size() / seed_count
+	for section in seed_count:
 		var line: int = section * section_size
 		@warning_ignore("integer_division")
-		if section >= SEED_COUNT / 2:
+		if section >= seed_count / 2:
 			line += section_size - 1
 		lines[line] = field[section_seeds[section] - 1]
-	var unseeded: Array[PlayerData] = field.slice(SEED_COUNT)
+	var unseeded: Array[PlayerData] = field.slice(seed_count)
 	unseeded.shuffle()
-	for line in DRAW_SIZE:
+	for line in field.size():
 		if lines[line] == null:
 			lines[line] = unseeded.pop_back()
 	return lines

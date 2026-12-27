@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="StrokeStyle" format=3]
+[gd_resource type="Resource" script_class="StrokeStyle" format=3 uid="uid://cubwx05ue1lw2"]
 
 [ext_resource type="Script" uid="uid://cd7gmjbx4gtio" path="res://scenes/player/stroke_style.gd" id="1_style"]
 [ext_resource type="Script" uid="uid://bdi2jtuqtbtwe" path="res://scenes/player/stroke_clip.gd" id="2_clip"]

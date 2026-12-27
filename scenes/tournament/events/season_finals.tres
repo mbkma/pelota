@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="TournamentInfo" format=3]
+
+[ext_resource type="Script" path="res://scenes/tournament/tournament_info.gd" id="info"]
+[ext_resource type="Resource" path="res://scenes/tournament/categories/finals.tres" id="category"]
+
+[resource]
+script = ExtResource("info")
+display_name = "Season Finals"
+location = "Turin, Italy"
+country_code = "ITA"
+month = "Nov"
+category = ExtResource("category")
+surface = 0
+us_open_boards = false

@@ -25,6 +25,8 @@ var _strike_age: float = 0.0
 ## Court regions as rectangles on the ground (x, z)
 var _court_regions: Dictionary[CourtRegion, Rect2] = {}
 
+## Marks on a clay court
+@onready var marks: CourtMarks = $Marks
 @onready var _net_led_bars: NetLedBars = $NetLedBars
 
 

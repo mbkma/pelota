@@ -19,26 +19,8 @@ script = ExtResource("2_clip")
 animation = &"dimitrov_backhand_one_handed_up"
 stroke_types = Array[int]([2])
 
-[sub_resource type="Resource" id="StrokeClip_dimitrov_backhand_one_handed_return"]
-script = ExtResource("2_clip")
-animation = &"dimitrov_backhand_one_handed_return"
-stroke_types = Array[int]([2])
-returns_serve = true
-
-[sub_resource type="Resource" id="StrokeClip_dimitrov_backhand_one_handed_return_down"]
-script = ExtResource("2_clip")
-animation = &"dimitrov_backhand_one_handed_return_down"
-stroke_types = Array[int]([2])
-returns_serve = true
-
-[sub_resource type="Resource" id="StrokeClip_dimitrov_backhand_one_handed_return_up"]
-script = ExtResource("2_clip")
-animation = &"dimitrov_backhand_one_handed_return_up"
-stroke_types = Array[int]([2])
-returns_serve = true
-
 [resource]
 script = ExtResource("1_style")
 base = ExtResource("3_base")
-clips = Array[ExtResource("2_clip")]([SubResource("StrokeClip_dimitrov_backhand_one_handed"), SubResource("StrokeClip_dimitrov_backhand_one_handed_down"), SubResource("StrokeClip_dimitrov_backhand_one_handed_up"), SubResource("StrokeClip_dimitrov_backhand_one_handed_return"), SubResource("StrokeClip_dimitrov_backhand_one_handed_return_down"), SubResource("StrokeClip_dimitrov_backhand_one_handed_return_up")])
+clips = Array[ExtResource("2_clip")]([SubResource("StrokeClip_dimitrov_backhand_one_handed"), SubResource("StrokeClip_dimitrov_backhand_one_handed_down"), SubResource("StrokeClip_dimitrov_backhand_one_handed_up")])
 serve_bounce = &"fils_serve_bounce"

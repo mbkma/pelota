@@ -1,63 +1,61 @@
 ## A match saved between points, to be continued later from the start of the next point: its
 ## players, the devices playing them and the match so far (score, statistics and match time). The
 ## match manager saves it after every point and deletes it when the match is over or a new one
-## starts. One match outside a tournament and the player's match of the saved tournament are saved
-## at a time; a match of the tournament is continued from the tournament.
+## starts. There is a slot each for a match outside a tournament, for the player's match of the
+## saved tournament and for the one of the season; the latter two are continued from the
+## tournament's draw.
 class_name SavedMatch
 extends Resource
 
-## Where a match outside a tournament is saved, and where the player's match of the tournament
-const SAVE_PATH: String = "user://match.tres"
-const TOURNAMENT_SAVE_PATH: String = "user://us_open_match.tres"
+enum Slot { MATCH, TOURNAMENT, SEASON }
+
+const FILE_NAMES: Dictionary[Slot, String] = {
+	Slot.MATCH: "match.tres",
+	Slot.TOURNAMENT: "us_open_match.tres",
+	Slot.SEASON: "season_match.tres",
+}
 
 ## Player 1 and player 2 of the match (in a tournament: the player and the opponent)
 @export var players: Array[PlayerData] = []
 ## Device id per team (see GlobalGameData.set_match_input_devices)
 @export var input_devices: Array[int] = []
-## Whether the match is the player's match of the saved tournament
-@export var in_tournament: bool = false
+@export var slot: Slot = Slot.MATCH
 ## Whether the match is played at night
 @export var night_session: bool = false
+## What the match is played on
+@export var surface: CourtSurface.Type = CourtSurface.Type.HARD
 @export var match_data: MatchData
 
 
 static func create(
 	match_players: Array[PlayerData],
 	devices: Array[int],
-	tournament_match: bool,
+	saved_slot: Slot,
 	at_night: bool,
+	played_on: CourtSurface.Type,
 	data: MatchData
 ) -> SavedMatch:
 	var saved := SavedMatch.new()
 	saved.players = match_players
 	saved.input_devices = devices
-	saved.in_tournament = tournament_match
+	saved.slot = saved_slot
 	saved.night_session = at_night
+	saved.surface = played_on
 	saved.match_data = data
 	return saved
 
 
-## The saved match outside a tournament (or of the tournament), or null if there is none.
-static func load_saved(tournament_match: bool) -> SavedMatch:
-	var path: String = _save_path(tournament_match)
-	if not ResourceLoader.exists(path):
-		return null
-	return ResourceLoader.load(path, "", ResourceLoader.CACHE_MODE_IGNORE)
+## The match saved in `saved_slot`, or null if there is none.
+static func load_saved(saved_slot: Slot) -> SavedMatch:
+	return SaveFiles.load_resource(FILE_NAMES[saved_slot]) as SavedMatch
 
 
-static func delete_saved(tournament_match: bool) -> void:
-	var path: String = _save_path(tournament_match)
-	if FileAccess.file_exists(path):
-		DirAccess.remove_absolute(path)
+static func delete_saved(saved_slot: Slot) -> void:
+	SaveFiles.delete(FILE_NAMES[saved_slot])
 
 
 func save() -> void:
-	var error: Error = ResourceSaver.save(self, _save_path(in_tournament))
-	assert(error == OK, "Could not save the match: %s" % error_string(error))
-
-
-static func _save_path(tournament_match: bool) -> String:
-	return TOURNAMENT_SAVE_PATH if tournament_match else SAVE_PATH
+	SaveFiles.save_resource(self, FILE_NAMES[slot])
 
 
 ## Whether this is the match of `player` against `opponent`.

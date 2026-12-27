@@ -1,12 +1,14 @@
 ## Debug viewer of the player animations (run the scene on its own): plays every animation of the
 ## player's AnimationLibrary on the player model from beginning to end, with timing and motion
 ## stats. Two modes:
-## - Clip: the bare clip on the AnimationPlayer, scrubbable.
+## - Clip: the bare clip on the AnimationPlayer, scrubbable, without the game's footwork on top.
 ## - Game: the way a match plays it. Strokes run on the PlayerAnimator's stroke clock with its
 ##   fades from and back to locomotion; with game timing, a serve holds the ball, tosses it at its
 ##   `toss` marker and is timed by the SwingTimer to meet it at `hit`, and any other stroke is
 ##   timed to meet a ball time_to_contact seconds away. Locomotion clips run through the
 ##   locomotion blend spaces at their own speed.
+## In both modes a gait takes the player over the ground at the clip's speed and cadence: on the
+## spot its feet would slide.
 ## For a clip with a `toss` marker (the serve) the stats suggest its markers as the
 ## clip moves the racket on the player's body: `hit` where the racket's sweet spot is highest,
 ## `toss` where the tossing hand first reaches its highest point before that, `swing` at the
@@ -20,8 +22,7 @@ enum Mode { CLIP, GAME }
 
 ## Frame rate the clips are authored at, for frame numbers and stepping
 const FRAME_RATE: float = 30.0
-## Locomotion directions (x = right, y = forward) of the locomotion clips, played in Game mode at
-## their clip's travel speed
+## Locomotion directions (x = right, y = forward) of the gaits, played at their clip's travel speed
 const LOCOMOTION_DIRECTIONS: Dictionary[StringName, Vector2] = {
 	&"walk": Vector2(0, 1),
 	&"jog": Vector2(0, 1),
@@ -39,7 +40,8 @@ const GESTURES: Dictionary[StringName, int] = {&"split_step": 1, SERVE_BOUNCE_SU
 const SERVE_BOUNCE_SUFFIX: StringName = &"serve_bounce"
 const READY_ANIMATION: StringName = &"ready"
 const TRAVEL_SPEED_META: StringName = &"travel_speed"
-## Seconds a locomotion clip plays in Game mode before it counts as finished
+const CYCLE_TIME_META: StringName = &"cycle_time"
+## Seconds a gait plays before the next animation follows
 const LOCOMOTION_PLAY_TIME: float = 3.0
 ## Seconds to wait after an animation has finished before it repeats or the next one starts
 const FINISHED_PAUSE: float = 0.6
@@ -122,6 +124,9 @@ var _line_material := StandardMaterial3D.new()
 @onready var _animator: PlayerAnimator = _model.animator
 @onready var _player: AnimationPlayer = _animator.get_node(_animator.anim_player)
 @onready var _skeleton: Skeleton3D = _model.get_node("Body").get_node("%GeneralSkeleton")
+@onready var _model_start: Vector3 = _model.position
+@onready var _pivot_start: Vector3 = (%CameraPivot as Node3D).position
+@onready var _ground: Node3D = %Ground
 @onready var _camera_pivot: Node3D = %CameraPivot
 @onready var _camera: Camera3D = %Camera
 @onready var _lines: MeshInstance3D = %Lines
@@ -177,6 +182,8 @@ func _set_ui_sounds_muted(muted: bool) -> void:
 
 
 func _process(delta: float) -> void:
+	_play_time += delta
+	_travel(_locomotion * delta)
 	if _mode == Mode.GAME:
 		_update_game(delta)
 	_check_finished(delta)
@@ -234,8 +241,13 @@ func _restart() -> void:
 	_free_ball()
 	_stroke = null
 	_ball_time_left = INF
-	_locomotion = Vector2.ZERO
 	var animation: Animation = _player.get_animation(_animation)
+	var direction: Vector2 = LOCOMOTION_DIRECTIONS.get(_animation, Vector2.ZERO)
+	_locomotion = direction * float(animation.get_meta(TRAVEL_SPEED_META, 0.0))
+	_model.position = _model_start
+	_model.velocity = _model.basis * Vector3(_locomotion.x, 0.0, -_locomotion.y)
+	_camera_pivot.position = _pivot_start
+	_set_footwork_active(_mode == Mode.GAME)
 	_timeline.max_value = animation.length
 	_timeline.editable = _mode == Mode.CLIP
 	_marker_bar.queue_redraw()
@@ -243,6 +255,7 @@ func _restart() -> void:
 	if _mode == Mode.CLIP:
 		_animator.active = false
 		_model.hold_ball(false)
+		_player.speed_scale = _clip_speed(animation)
 		_player.play(_animation)
 		_player.seek(0.0, true)
 		return
@@ -258,8 +271,31 @@ func _restart() -> void:
 	else:
 		_animator.stop_stroke()
 		_animator.ready_stance = _animation == READY_ANIMATION
-		var direction: Vector2 = LOCOMOTION_DIRECTIONS.get(_animation, Vector2.ZERO)
-		_locomotion = direction * float(animation.get_meta(TRAVEL_SPEED_META, 0.0))
+
+
+## Takes the player, the camera and the ground along by `way` (m, x = right, y = forward).
+func _travel(way: Vector2) -> void:
+	var step: Vector3 = _model.basis * Vector3(way.x, 0.0, -way.y)
+	_model.position += step
+	_camera_pivot.position += step
+	_ground.position = Vector3(_model.position.x, 0.0, _model.position.z)
+
+
+## How fast the bare clip plays: the gaits' cycles are stored at one length (see
+## AnimationClipImport).
+func _clip_speed(animation: Animation) -> float:
+	return animation.length / float(animation.get_meta(CYCLE_TIME_META, animation.length))
+
+
+func _is_gait() -> bool:
+	return _animation in LOCOMOTION_DIRECTIONS
+
+
+## The footwork plants and moves the feet on top of the animation.
+func _set_footwork_active(is_active: bool) -> void:
+	for modifier in _model.modifiers:
+		if modifier is FootworkModifier:
+			modifier.active = is_active
 
 
 func _gesture_kind(animation: StringName) -> StringName:
@@ -288,7 +324,6 @@ func _stroke_clip(animation: StringName) -> StrokeClip:
 
 
 func _update_game(delta: float) -> void:
-	_play_time += delta
 	_animator.set_locomotion(_locomotion, delta)
 	if _stroke and _game_timing.button_pressed:
 		if _player.get_animation(_stroke.low.animation).has_marker(PlayerAnimator.TOSS_MARKER):
@@ -339,6 +374,10 @@ func _check_finished(delta: float) -> void:
 
 
 func _is_finished() -> bool:
+	if _is_gait():
+		# A repeated gait just goes on.
+		var goes_on: bool = _repeat.button_pressed and not _auto_advance.button_pressed
+		return _play_time >= LOCOMOTION_PLAY_TIME and not goes_on
 	if _mode == Mode.CLIP:
 		# A looping clip has finished once it wraps around.
 		var clip_position: float = _player.current_animation_position
@@ -361,8 +400,11 @@ func _step(frames: int) -> void:
 	if not _paused:
 		_toggle_pause()
 	if _mode == Mode.CLIP:
+		var length: float = _player.get_animation(_animation).length
 		var time: float = _player.current_animation_position + frames / FRAME_RATE
-		_player.seek(clampf(time, 0.0, _player.get_animation(_animation).length), true)
+		time = fposmod(time, length) if _is_gait() else clampf(time, 0.0, length)
+		_player.seek(time, true)
+		_travel(_locomotion * frames / FRAME_RATE / _player.speed_scale)
 	elif frames > 0:
 		Engine.time_scale = Engine.get_frames_per_second() / FRAME_RATE
 		await get_tree().process_frame

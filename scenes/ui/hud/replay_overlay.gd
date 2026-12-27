@@ -28,7 +28,7 @@ func _process(_delta: float) -> void:
 	var duration: float = replay.get_duration_seconds()
 	var progress: float = 100.0 * playhead / duration if duration > 0.0 else 0.0
 	_status_label.text = "%.2fs / %.2fs (%.0f%%)" % [playhead, duration, progress]
-	_play_pause_button.text = "Resume" if replay.is_paused() else "Pause"
+	_play_pause_button.text = tr("Resume") if replay.is_paused() else tr("Pause")
 
 
 func _on_playback_started() -> void:

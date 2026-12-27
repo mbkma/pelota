@@ -1,0 +1,191 @@
+[gd_resource type="Resource" script_class="AnimationSetImport" format=3]
+
+[ext_resource type="Script" uid="uid://b8hbrkn7o3y3c" path="res://scenes/player/rig/animation_set_import.gd" id="1_set"]
+[ext_resource type="Script" uid="uid://l46m2y770xo0" path="res://scenes/player/rig/animation_clip_import.gd" id="2_clip"]
+
+[sub_resource type="Resource" id="sinner_forehand"]
+script = ExtResource("2_clip")
+source = &"sinner_forehand_built"
+name = &"sinner_forehand"
+markers = Dictionary[StringName, float]({
+&"hit": 1.1,
+&"swing": 0.948
+})
+
+[sub_resource type="Resource" id="sinner_forehand_down"]
+script = ExtResource("2_clip")
+source = &"sinner_forehand_down_built"
+name = &"sinner_forehand_down"
+markers = Dictionary[StringName, float]({
+&"hit": 1.1,
+&"swing": 0.948
+})
+
+[sub_resource type="Resource" id="sinner_forehand_up"]
+script = ExtResource("2_clip")
+source = &"sinner_forehand_up_built"
+name = &"sinner_forehand_up"
+markers = Dictionary[StringName, float]({
+&"hit": 1.1,
+&"swing": 0.948
+})
+
+[sub_resource type="Resource" id="sinner_backhand"]
+script = ExtResource("2_clip")
+source = &"sinner_backhand_built"
+name = &"sinner_backhand"
+markers = Dictionary[StringName, float]({
+&"hit": 1.156,
+&"swing": 1.0
+})
+
+[sub_resource type="Resource" id="sinner_backhand_down"]
+script = ExtResource("2_clip")
+source = &"sinner_backhand_down_built"
+name = &"sinner_backhand_down"
+markers = Dictionary[StringName, float]({
+&"hit": 1.156,
+&"swing": 1.0
+})
+
+[sub_resource type="Resource" id="sinner_backhand_up"]
+script = ExtResource("2_clip")
+source = &"sinner_backhand_up_built"
+name = &"sinner_backhand_up"
+markers = Dictionary[StringName, float]({
+&"hit": 1.156,
+&"swing": 1.0
+})
+
+[sub_resource type="Resource" id="sinner_serve"]
+script = ExtResource("2_clip")
+source = &"sinner_serve_built"
+name = &"sinner_serve"
+markers = Dictionary[StringName, float]({
+&"hit": 1.543,
+&"swing": 1.443,
+&"toss": 0.529
+})
+
+[sub_resource type="Resource" id="sinner_forehand_volley"]
+script = ExtResource("2_clip")
+source = &"sinner_forehand_volley_built"
+name = &"sinner_forehand_volley"
+markers = Dictionary[StringName, float]({
+&"hit": 0.7,
+&"swing": 0.62
+})
+
+[sub_resource type="Resource" id="sinner_forehand_volley_down"]
+script = ExtResource("2_clip")
+source = &"sinner_forehand_volley_down_built"
+name = &"sinner_forehand_volley_down"
+markers = Dictionary[StringName, float]({
+&"hit": 0.7,
+&"swing": 0.62
+})
+
+[sub_resource type="Resource" id="sinner_forehand_volley_up"]
+script = ExtResource("2_clip")
+source = &"sinner_forehand_volley_up_built"
+name = &"sinner_forehand_volley_up"
+markers = Dictionary[StringName, float]({
+&"hit": 0.7,
+&"swing": 0.62
+})
+
+[sub_resource type="Resource" id="sinner_backhand_volley"]
+script = ExtResource("2_clip")
+source = &"sinner_backhand_volley_built"
+name = &"sinner_backhand_volley"
+markers = Dictionary[StringName, float]({
+&"hit": 0.567,
+&"swing": 0.48
+})
+
+[sub_resource type="Resource" id="sinner_backhand_volley_down"]
+script = ExtResource("2_clip")
+source = &"sinner_backhand_volley_down_built"
+name = &"sinner_backhand_volley_down"
+markers = Dictionary[StringName, float]({
+&"hit": 0.567,
+&"swing": 0.48
+})
+
+[sub_resource type="Resource" id="sinner_backhand_volley_up"]
+script = ExtResource("2_clip")
+source = &"sinner_backhand_volley_up_built"
+name = &"sinner_backhand_volley_up"
+markers = Dictionary[StringName, float]({
+&"hit": 0.567,
+&"swing": 0.48
+})
+
+[sub_resource type="Resource" id="sinner_backhand_slice"]
+script = ExtResource("2_clip")
+source = &"sinner_backhand_slice_built"
+name = &"sinner_backhand_slice"
+markers = Dictionary[StringName, float]({
+&"hit": 1.133,
+&"swing": 1.033
+})
+
+[sub_resource type="Resource" id="sinner_backhand_slice_down"]
+script = ExtResource("2_clip")
+source = &"sinner_backhand_slice_down_built"
+name = &"sinner_backhand_slice_down"
+markers = Dictionary[StringName, float]({
+&"hit": 1.133,
+&"swing": 1.033
+})
+
+[sub_resource type="Resource" id="sinner_forehand_drop"]
+script = ExtResource("2_clip")
+source = &"sinner_forehand_drop_built"
+name = &"sinner_forehand_drop"
+markers = Dictionary[StringName, float]({
+&"hit": 0.85,
+&"swing": 0.717
+})
+
+[sub_resource type="Resource" id="sinner_forehand_drop_down"]
+script = ExtResource("2_clip")
+source = &"sinner_forehand_drop_down_built"
+name = &"sinner_forehand_drop_down"
+markers = Dictionary[StringName, float]({
+&"hit": 0.85,
+&"swing": 0.717
+})
+
+[sub_resource type="Resource" id="sinner_backhand_drop"]
+script = ExtResource("2_clip")
+source = &"sinner_backhand_drop_built"
+name = &"sinner_backhand_drop"
+markers = Dictionary[StringName, float]({
+&"hit": 1.416,
+&"swing": 1.291
+})
+
+[sub_resource type="Resource" id="sinner_backhand_drop_down"]
+script = ExtResource("2_clip")
+source = &"sinner_backhand_drop_down_built"
+name = &"sinner_backhand_drop_down"
+markers = Dictionary[StringName, float]({
+&"hit": 1.416,
+&"swing": 1.291
+})
+
+[sub_resource type="Resource" id="sinner_serve_bounce"]
+script = ExtResource("2_clip")
+source = &"sinner_serve_bounce_built"
+name = &"sinner_serve_bounce"
+loop = true
+markers = Dictionary[StringName, float]({
+&"catch": 0.502,
+&"drop": 0.167
+})
+
+[resource]
+script = ExtResource("1_set")
+output_dir = "res://scenes/player/animations"
+clips = Array[ExtResource("2_clip")]([SubResource("sinner_forehand"), SubResource("sinner_forehand_down"), SubResource("sinner_forehand_up"), SubResource("sinner_backhand"), SubResource("sinner_backhand_down"), SubResource("sinner_backhand_up"), SubResource("sinner_serve"), SubResource("sinner_forehand_volley"), SubResource("sinner_forehand_volley_down"), SubResource("sinner_forehand_volley_up"), SubResource("sinner_backhand_volley"), SubResource("sinner_backhand_volley_down"), SubResource("sinner_backhand_volley_up"), SubResource("sinner_backhand_slice"), SubResource("sinner_backhand_slice_down"), SubResource("sinner_forehand_drop"), SubResource("sinner_forehand_drop_down"), SubResource("sinner_backhand_drop"), SubResource("sinner_backhand_drop_down"), SubResource("sinner_serve_bounce")])

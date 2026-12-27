@@ -18,24 +18,6 @@ script = ExtResource("2_clip")
 animation = &"auger_forehand_down"
 stroke_types = Array[int]([0])
 
-[sub_resource type="Resource" id="StrokeClip_auger_forehand_return"]
-script = ExtResource("2_clip")
-animation = &"auger_forehand_return"
-stroke_types = Array[int]([0])
-returns_serve = true
-
-[sub_resource type="Resource" id="StrokeClip_auger_forehand_return_up"]
-script = ExtResource("2_clip")
-animation = &"auger_forehand_return_up"
-stroke_types = Array[int]([0])
-returns_serve = true
-
-[sub_resource type="Resource" id="StrokeClip_auger_forehand_return_down"]
-script = ExtResource("2_clip")
-animation = &"auger_forehand_return_down"
-stroke_types = Array[int]([0])
-returns_serve = true
-
 [sub_resource type="Resource" id="StrokeClip_auger_forehand_2"]
 script = ExtResource("2_clip")
 animation = &"auger_forehand_2"
@@ -68,24 +50,6 @@ stroke_types = Array[int]([2])
 script = ExtResource("2_clip")
 animation = &"auger_backhand_down"
 stroke_types = Array[int]([2])
-
-[sub_resource type="Resource" id="StrokeClip_auger_backhand_return"]
-script = ExtResource("2_clip")
-animation = &"auger_backhand_return"
-stroke_types = Array[int]([2])
-returns_serve = true
-
-[sub_resource type="Resource" id="StrokeClip_auger_backhand_return_up"]
-script = ExtResource("2_clip")
-animation = &"auger_backhand_return_up"
-stroke_types = Array[int]([2])
-returns_serve = true
-
-[sub_resource type="Resource" id="StrokeClip_auger_backhand_return_down"]
-script = ExtResource("2_clip")
-animation = &"auger_backhand_return_down"
-stroke_types = Array[int]([2])
-returns_serve = true
 
 [sub_resource type="Resource" id="StrokeClip_auger_backhand_2"]
 script = ExtResource("2_clip")
@@ -178,6 +142,6 @@ stroke_types = Array[int]([5])
 
 [resource]
 script = ExtResource("1_style")
-clips = Array[ExtResource("2_clip")]([SubResource("StrokeClip_auger_forehand"), SubResource("StrokeClip_auger_forehand_up"), SubResource("StrokeClip_auger_forehand_down"), SubResource("StrokeClip_auger_forehand_return"), SubResource("StrokeClip_auger_forehand_return_up"), SubResource("StrokeClip_auger_forehand_return_down"), SubResource("StrokeClip_auger_forehand_2"), SubResource("StrokeClip_auger_forehand_2_up"), SubResource("StrokeClip_auger_forehand_2_down"), SubResource("StrokeClip_auger_backhand"), SubResource("StrokeClip_auger_backhand_up"), SubResource("StrokeClip_auger_backhand_down"), SubResource("StrokeClip_auger_backhand_return"), SubResource("StrokeClip_auger_backhand_return_up"), SubResource("StrokeClip_auger_backhand_return_down"), SubResource("StrokeClip_auger_backhand_2"), SubResource("StrokeClip_auger_backhand_2_up"), SubResource("StrokeClip_auger_backhand_2_down"), SubResource("StrokeClip_auger_backhand_slice"), SubResource("StrokeClip_auger_backhand_slice_down"), SubResource("StrokeClip_auger_serve"), SubResource("StrokeClip_auger_serve_2"), SubResource("StrokeClip_shelton_forehand_volley"), SubResource("StrokeClip_shelton_forehand_volley_down"), SubResource("StrokeClip_shelton_forehand_volley_up"), SubResource("StrokeClip_shelton_backhand_volley"), SubResource("StrokeClip_shelton_backhand_volley_down"), SubResource("StrokeClip_shelton_backhand_volley_up"), SubResource("StrokeClip_shelton_forehand_drop"), SubResource("StrokeClip_shelton_forehand_drop_down"), SubResource("StrokeClip_shelton_backhand_drop"), SubResource("StrokeClip_shelton_backhand_drop_down")])
+clips = Array[ExtResource("2_clip")]([SubResource("StrokeClip_auger_forehand"), SubResource("StrokeClip_auger_forehand_up"), SubResource("StrokeClip_auger_forehand_down"), SubResource("StrokeClip_auger_forehand_2"), SubResource("StrokeClip_auger_forehand_2_up"), SubResource("StrokeClip_auger_forehand_2_down"), SubResource("StrokeClip_auger_backhand"), SubResource("StrokeClip_auger_backhand_up"), SubResource("StrokeClip_auger_backhand_down"), SubResource("StrokeClip_auger_backhand_2"), SubResource("StrokeClip_auger_backhand_2_up"), SubResource("StrokeClip_auger_backhand_2_down"), SubResource("StrokeClip_auger_backhand_slice"), SubResource("StrokeClip_auger_backhand_slice_down"), SubResource("StrokeClip_auger_serve"), SubResource("StrokeClip_auger_serve_2"), SubResource("StrokeClip_shelton_forehand_volley"), SubResource("StrokeClip_shelton_forehand_volley_down"), SubResource("StrokeClip_shelton_forehand_volley_up"), SubResource("StrokeClip_shelton_backhand_volley"), SubResource("StrokeClip_shelton_backhand_volley_down"), SubResource("StrokeClip_shelton_backhand_volley_up"), SubResource("StrokeClip_shelton_forehand_drop"), SubResource("StrokeClip_shelton_forehand_drop_down"), SubResource("StrokeClip_shelton_backhand_drop"), SubResource("StrokeClip_shelton_backhand_drop_down")])
 serve_bounce = &"auger_serve_bounce"
 version_bounces = Array[StringName]([&"auger_serve_2_bounce"])

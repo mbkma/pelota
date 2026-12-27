@@ -5,7 +5,8 @@
 class_name HeadToHeadCard
 extends PanelContainer
 
-## Win chance of the first of two players per pairing and number of sets, computed once
+## Win chance of the first of two players per pairing, number of sets, surface and form, computed
+## once
 static var _win_chances: Dictionary = {}
 
 ## Simulated matches behind a win chance
@@ -36,13 +37,15 @@ func show_match(tournament_match: TournamentMatch, tournament: Tournament) -> vo
 	var best_of: int = (
 		tournament.best_of_sets
 		if tournament_match.has_player(tournament.player)
-		else Tournament.SIMULATED_BEST_OF_SETS
+		else tournament.info.category.best_of_sets
 	)
-	show_players(players, best_of)
+	show_players(
+		players, best_of, tournament.info.court_surface(), tournament.forms_of(tournament_match)
+	)
 	_round_label.text = tournament.round_name(tournament_match.round_index)
 	if tournament_match.is_played():
 		_caption_label.text = (
-			"%s won %s" % [tournament_match.get_winner().short_name(), tournament_match.score]
+			tr("%s won %s") % [tournament_match.get_winner().short_name(), tournament_match.score]
 		)
 	_tournament_row.show_values(
 		_win_loss(tournament.win_loss(players[0])), _win_loss(tournament.win_loss(players[1]))
@@ -50,12 +53,15 @@ func show_match(tournament_match: TournamentMatch, tournament: Tournament) -> vo
 	_tournament_row.show()
 
 
-## Shows two players about to play over `best_of` sets, without a tournament.
-func show_players(players: Array[PlayerData], best_of: int) -> void:
+## Shows two players about to play over `best_of` sets on `surface`, in their `forms` (see
+## MatchSimulator.play).
+func show_players(
+	players: Array[PlayerData], best_of: int, surface: CourtSurface, forms: Array[float]
+) -> void:
 	_round_label.text = ""
 	_tournament_row.hide()
-	_caption_label.text = "Win chance  ·  best of %d sets" % best_of
-	var chance: float = _win_chance(players[0], players[1], best_of)
+	_caption_label.text = tr("Win chance  ·  best of %d sets") % best_of
+	var chance: float = _win_chance(players, best_of, surface, forms)
 	_ring.value = chance
 	_percent_labels[0].text = "%d%%" % roundi(chance * 100.0)
 	_percent_labels[1].text = "%d%%" % (100 - roundi(chance * 100.0))
@@ -81,22 +87,29 @@ func show_players(players: Array[PlayerData], best_of: int) -> void:
 	)
 
 
-## Chance that `player` beats `opponent` over `best_of_sets`, simulated once per pairing.
-func _win_chance(player: PlayerData, opponent: PlayerData, best_of_sets: int) -> float:
-	var key: Array = [player, opponent, best_of_sets]
+## Chance that the first of `players` wins, simulated once per pairing.
+func _win_chance(
+	players: Array[PlayerData], best_of_sets: int, surface: CourtSurface, forms: Array[float]
+) -> float:
+	var key: Array = [players[0], players[1], best_of_sets, surface, forms[0], forms[1]]
 	if not _win_chances.has(key):
 		_win_chances[key] = MatchSimulator.win_chance(
-			player, opponent, best_of_sets, win_chance_runs
+			players[0], players[1], best_of_sets, win_chance_runs, surface, forms
 		)
 	return _win_chances[key]
 
 
 static func _ranking(player: PlayerData) -> String:
-	return "#%d" % player.rank if player.rank > 0 else "-"
+	var rank: int = GlobalGameData.rank_of(player)
+	return "#%d" % rank if rank > 0 else "-"
 
 
 static func _hand(player: PlayerData) -> String:
-	return "Left" if player.hand == "L" else "Right"
+	return (
+		TranslationServer.translate("Left")
+		if player.hand == "L"
+		else TranslationServer.translate("Right")
+	)
 
 
 static func _win_loss(record: Vector2i) -> String:

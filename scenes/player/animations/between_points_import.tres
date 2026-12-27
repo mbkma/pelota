@@ -8,8 +8,40 @@ script = ExtResource("2_clip")
 source = &"walk_built"
 name = &"walk"
 loop = true
-cycle_time = 1.117
-travel_speed = 1.15
+cycle_time = 1.125
+travel_speed = 1.29
+
+[sub_resource type="Resource" id="jog"]
+script = ExtResource("2_clip")
+source = &"jog_built"
+name = &"jog"
+loop = true
+cycle_time = 0.8
+travel_speed = 2.77
+
+[sub_resource type="Resource" id="run"]
+script = ExtResource("2_clip")
+source = &"run_built"
+name = &"run"
+loop = true
+cycle_time = 0.6
+travel_speed = 4.55
+
+[sub_resource type="Resource" id="walk_backward"]
+script = ExtResource("2_clip")
+source = &"walk_backward_built"
+name = &"walk_backward"
+loop = true
+cycle_time = 0.617
+travel_speed = 1.81
+
+[sub_resource type="Resource" id="run_backward"]
+script = ExtResource("2_clip")
+source = &"run_backward_built"
+name = &"run_backward"
+loop = true
+cycle_time = 0.497
+travel_speed = 2.95
 
 [sub_resource type="Resource" id="fist_pump"]
 script = ExtResource("2_clip")
@@ -20,11 +52,6 @@ name = &"fist_pump"
 script = ExtResource("2_clip")
 source = &"roar_built"
 name = &"roar"
-
-[sub_resource type="Resource" id="check_strings"]
-script = ExtResource("2_clip")
-source = &"check_strings_built"
-name = &"check_strings"
 
 [sub_resource type="Resource" id="hang_head"]
 script = ExtResource("2_clip")
@@ -83,7 +110,15 @@ markers = Dictionary[StringName, float]({
 &"grab": 0.42
 })
 
+[sub_resource type="Resource" id="take_ball"]
+script = ExtResource("2_clip")
+source = &"take_ball_built"
+name = &"take_ball"
+markers = Dictionary[StringName, float]({
+&"grab": 0.66
+})
+
 [resource]
 script = ExtResource("1_set")
 output_dir = "res://scenes/player/animations"
-clips = Array[ExtResource("2_clip")]([SubResource("walk"), SubResource("fist_pump"), SubResource("roar"), SubResource("check_strings"), SubResource("hang_head"), SubResource("handshake"), SubResource("handshake_left"), SubResource("wave"), SubResource("lift_trophy"), SubResource("sit"), SubResource("sit_towel"), SubResource("kneel"), SubResource("stand_by"), SubResource("pick_up")])
+clips = Array[ExtResource("2_clip")]([SubResource("walk"), SubResource("jog"), SubResource("run"), SubResource("walk_backward"), SubResource("run_backward"), SubResource("fist_pump"), SubResource("roar"), SubResource("hang_head"), SubResource("handshake"), SubResource("handshake_left"), SubResource("wave"), SubResource("lift_trophy"), SubResource("sit"), SubResource("sit_towel"), SubResource("kneel"), SubResource("stand_by"), SubResource("pick_up"), SubResource("take_ball")])

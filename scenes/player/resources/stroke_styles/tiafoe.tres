@@ -38,42 +38,6 @@ script = ExtResource("2_clip")
 animation = &"tiafoe_serve"
 stroke_types = Array[int]([3])
 
-[sub_resource type="Resource" id="StrokeClip_tiafoe_forehand_return"]
-script = ExtResource("2_clip")
-animation = &"tiafoe_forehand_return"
-stroke_types = Array[int]([0])
-returns_serve = true
-
-[sub_resource type="Resource" id="StrokeClip_tiafoe_forehand_return_down"]
-script = ExtResource("2_clip")
-animation = &"tiafoe_forehand_return_down"
-stroke_types = Array[int]([0])
-returns_serve = true
-
-[sub_resource type="Resource" id="StrokeClip_tiafoe_forehand_return_up"]
-script = ExtResource("2_clip")
-animation = &"tiafoe_forehand_return_up"
-stroke_types = Array[int]([0])
-returns_serve = true
-
-[sub_resource type="Resource" id="StrokeClip_tiafoe_backhand_return"]
-script = ExtResource("2_clip")
-animation = &"tiafoe_backhand_return"
-stroke_types = Array[int]([2])
-returns_serve = true
-
-[sub_resource type="Resource" id="StrokeClip_tiafoe_backhand_return_down"]
-script = ExtResource("2_clip")
-animation = &"tiafoe_backhand_return_down"
-stroke_types = Array[int]([2])
-returns_serve = true
-
-[sub_resource type="Resource" id="StrokeClip_tiafoe_backhand_return_up"]
-script = ExtResource("2_clip")
-animation = &"tiafoe_backhand_return_up"
-stroke_types = Array[int]([2])
-returns_serve = true
-
 [sub_resource type="Resource" id="StrokeClip_forehand_volley"]
 script = ExtResource("2_clip")
 animation = &"forehand_volley"
@@ -178,6 +142,6 @@ version = 1
 
 [resource]
 script = ExtResource("1_style")
-clips = Array[ExtResource("2_clip")]([SubResource("StrokeClip_tiafoe_forehand"), SubResource("StrokeClip_tiafoe_forehand_down"), SubResource("StrokeClip_tiafoe_forehand_up"), SubResource("StrokeClip_tiafoe_backhand"), SubResource("StrokeClip_tiafoe_backhand_down"), SubResource("StrokeClip_tiafoe_backhand_up"), SubResource("StrokeClip_tiafoe_serve"), SubResource("StrokeClip_tiafoe_forehand_return"), SubResource("StrokeClip_tiafoe_forehand_return_down"), SubResource("StrokeClip_tiafoe_forehand_return_up"), SubResource("StrokeClip_tiafoe_backhand_return"), SubResource("StrokeClip_tiafoe_backhand_return_down"), SubResource("StrokeClip_tiafoe_backhand_return_up"), SubResource("StrokeClip_forehand_volley"), SubResource("StrokeClip_forehand_volley_down"), SubResource("StrokeClip_forehand_volley_up"), SubResource("StrokeClip_backhand_volley"), SubResource("StrokeClip_backhand_volley_down"), SubResource("StrokeClip_backhand_volley_up"), SubResource("StrokeClip_backhand_slice"), SubResource("StrokeClip_backhand_slice_down"), SubResource("StrokeClip_forehand_drop"), SubResource("StrokeClip_forehand_drop_down"), SubResource("StrokeClip_backhand_drop"), SubResource("StrokeClip_backhand_drop_down"), SubResource("StrokeClip_tiafoe_forehand_2"), SubResource("StrokeClip_tiafoe_forehand_2_up"), SubResource("StrokeClip_tiafoe_forehand_2_down"), SubResource("StrokeClip_tiafoe_backhand_2"), SubResource("StrokeClip_tiafoe_backhand_2_up"), SubResource("StrokeClip_tiafoe_backhand_2_down"), SubResource("StrokeClip_tiafoe_serve_2")])
+clips = Array[ExtResource("2_clip")]([SubResource("StrokeClip_tiafoe_forehand"), SubResource("StrokeClip_tiafoe_forehand_down"), SubResource("StrokeClip_tiafoe_forehand_up"), SubResource("StrokeClip_tiafoe_backhand"), SubResource("StrokeClip_tiafoe_backhand_down"), SubResource("StrokeClip_tiafoe_backhand_up"), SubResource("StrokeClip_tiafoe_serve"), SubResource("StrokeClip_forehand_volley"), SubResource("StrokeClip_forehand_volley_down"), SubResource("StrokeClip_forehand_volley_up"), SubResource("StrokeClip_backhand_volley"), SubResource("StrokeClip_backhand_volley_down"), SubResource("StrokeClip_backhand_volley_up"), SubResource("StrokeClip_backhand_slice"), SubResource("StrokeClip_backhand_slice_down"), SubResource("StrokeClip_forehand_drop"), SubResource("StrokeClip_forehand_drop_down"), SubResource("StrokeClip_backhand_drop"), SubResource("StrokeClip_backhand_drop_down"), SubResource("StrokeClip_tiafoe_forehand_2"), SubResource("StrokeClip_tiafoe_forehand_2_up"), SubResource("StrokeClip_tiafoe_forehand_2_down"), SubResource("StrokeClip_tiafoe_backhand_2"), SubResource("StrokeClip_tiafoe_backhand_2_up"), SubResource("StrokeClip_tiafoe_backhand_2_down"), SubResource("StrokeClip_tiafoe_serve_2")])
 serve_bounce = &"tiafoe_serve_bounce"
 version_bounces = Array[StringName]([&"tiafoe_serve_2_bounce"])

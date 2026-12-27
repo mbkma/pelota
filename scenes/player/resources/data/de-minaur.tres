@@ -14,7 +14,7 @@
 [ext_resource type="Script" path="res://scenes/player/kit/kit_logo.gd" id="logo_script"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/kit/logos/wilson.png" id="logo_wilson"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/faces/de-minaur.png" id="face"]
-[ext_resource type="Resource" path="res://scenes/player/resources/return_styles/hop.tres" id="return_style"]
+[ext_resource type="Resource" path="res://scenes/player/resources/return_styles/tall.tres" id="return_style"]
 [ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/de-minaur.tres" id="stroke_style"]
 
 [sub_resource type="Resource" id="KitLogo_chest_left"]

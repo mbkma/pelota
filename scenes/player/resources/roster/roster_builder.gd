@@ -106,7 +106,7 @@ const STYLE_RETURN: Dictionary[String, Vector2] = {
 const RETURN_VARIATION: float = 0.4
 const RETURN_STYLE_DIR: String = "res://scenes/player/resources/return_styles/"
 ## How the generated players wait for a serve; the more often listed, the more players do
-const RETURN_STYLES: Array[String] = ["sway", "sway", "hop", "wide", "sway", "hop", "tall"]
+const RETURN_STYLES: Array[String] = ["sway", "sway", "wide", "tall", "sway", "wide", "tall"]
 const STROKE_STYLE_DIR: String = "res://scenes/player/resources/stroke_styles/"
 ## Whose captured strokes the players without strokes of their own swing, by playing style (a
 ## stroke style's file name; "" for the model's own strokes, which are MODEL_PLAYER's)

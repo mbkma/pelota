@@ -6,7 +6,6 @@
 [ext_resource type="Script" path="res://scenes/ball/ball_streak.gd" id="3_streak"]
 [ext_resource type="Material" path="res://scenes/tools/motion_streak.tres" id="4_streak"]
 [ext_resource type="Script" path="res://scenes/ball/ball_sounds.gd" id="5_sounds"]
-[ext_resource type="AudioStream" path="res://scenes/ball/sounds/bounce.tres" id="6_bounce"]
 [ext_resource type="AudioStream" path="res://scenes/ball/sounds/net.tres" id="7_net"]
 [ext_resource type="AudioStream" path="res://scenes/ball/sounds/net_cord.tres" id="8_net_cord"]
 
@@ -36,6 +35,5 @@ bus = &"SFX"
 attenuation_filter_cutoff_hz = 20500.0
 script = ExtResource("5_sounds")
 ball = NodePath("..")
-bounce = ExtResource("6_bounce")
 net = ExtResource("7_net")
 net_cord = ExtResource("8_net_cord")

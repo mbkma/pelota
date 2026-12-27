@@ -30,33 +30,6 @@ markers = Dictionary[StringName, float]({
 &"swing": 0.883
 })
 
-[sub_resource type="Resource" id="deminaur_forehand_return"]
-script = ExtResource("2_clip")
-source = &"deminaur_forehand_return_built"
-name = &"deminaur_forehand_return"
-markers = Dictionary[StringName, float]({
-&"hit": 0.579,
-&"swing": 0.42
-})
-
-[sub_resource type="Resource" id="deminaur_forehand_return_up"]
-script = ExtResource("2_clip")
-source = &"deminaur_forehand_return_up_built"
-name = &"deminaur_forehand_return_up"
-markers = Dictionary[StringName, float]({
-&"hit": 0.579,
-&"swing": 0.42
-})
-
-[sub_resource type="Resource" id="deminaur_forehand_return_down"]
-script = ExtResource("2_clip")
-source = &"deminaur_forehand_return_down_built"
-name = &"deminaur_forehand_return_down"
-markers = Dictionary[StringName, float]({
-&"hit": 0.579,
-&"swing": 0.42
-})
-
 [sub_resource type="Resource" id="deminaur_forehand_2"]
 script = ExtResource("2_clip")
 source = &"deminaur_forehand_2_built"
@@ -138,33 +111,6 @@ markers = Dictionary[StringName, float]({
 &"swing": 0.65
 })
 
-[sub_resource type="Resource" id="deminaur_backhand_return"]
-script = ExtResource("2_clip")
-source = &"deminaur_backhand_return_built"
-name = &"deminaur_backhand_return"
-markers = Dictionary[StringName, float]({
-&"hit": 0.57,
-&"swing": 0.42
-})
-
-[sub_resource type="Resource" id="deminaur_backhand_return_up"]
-script = ExtResource("2_clip")
-source = &"deminaur_backhand_return_up_built"
-name = &"deminaur_backhand_return_up"
-markers = Dictionary[StringName, float]({
-&"hit": 0.57,
-&"swing": 0.42
-})
-
-[sub_resource type="Resource" id="deminaur_backhand_return_down"]
-script = ExtResource("2_clip")
-source = &"deminaur_backhand_return_down_built"
-name = &"deminaur_backhand_return_down"
-markers = Dictionary[StringName, float]({
-&"hit": 0.57,
-&"swing": 0.42
-})
-
 [sub_resource type="Resource" id="deminaur_backhand_2"]
 script = ExtResource("2_clip")
 source = &"deminaur_backhand_2_built"
@@ -233,4 +179,4 @@ markers = Dictionary[StringName, float]({
 [resource]
 script = ExtResource("1_set")
 output_dir = "res://scenes/player/animations"
-clips = Array[ExtResource("2_clip")]([SubResource("deminaur_forehand"), SubResource("deminaur_forehand_up"), SubResource("deminaur_forehand_down"), SubResource("deminaur_forehand_return"), SubResource("deminaur_forehand_return_up"), SubResource("deminaur_forehand_return_down"), SubResource("deminaur_forehand_2"), SubResource("deminaur_forehand_2_up"), SubResource("deminaur_forehand_2_down"), SubResource("deminaur_forehand_3"), SubResource("deminaur_forehand_3_up"), SubResource("deminaur_forehand_3_down"), SubResource("deminaur_backhand"), SubResource("deminaur_backhand_up"), SubResource("deminaur_backhand_down"), SubResource("deminaur_backhand_return"), SubResource("deminaur_backhand_return_up"), SubResource("deminaur_backhand_return_down"), SubResource("deminaur_backhand_2"), SubResource("deminaur_backhand_2_up"), SubResource("deminaur_backhand_2_down"), SubResource("deminaur_serve"), SubResource("deminaur_serve_bounce"), SubResource("deminaur_serve_2"), SubResource("deminaur_serve_2_bounce")])
+clips = Array[ExtResource("2_clip")]([SubResource("deminaur_forehand"), SubResource("deminaur_forehand_up"), SubResource("deminaur_forehand_down"), SubResource("deminaur_forehand_2"), SubResource("deminaur_forehand_2_up"), SubResource("deminaur_forehand_2_down"), SubResource("deminaur_forehand_3"), SubResource("deminaur_forehand_3_up"), SubResource("deminaur_forehand_3_down"), SubResource("deminaur_backhand"), SubResource("deminaur_backhand_up"), SubResource("deminaur_backhand_down"), SubResource("deminaur_backhand_2"), SubResource("deminaur_backhand_2_up"), SubResource("deminaur_backhand_2_down"), SubResource("deminaur_serve"), SubResource("deminaur_serve_bounce"), SubResource("deminaur_serve_2"), SubResource("deminaur_serve_2_bounce")])

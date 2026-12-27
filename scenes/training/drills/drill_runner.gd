@@ -75,7 +75,7 @@ func _physics_process(delta: float) -> void:
 		return
 	_ball_seconds += delta
 	if _ball_seconds > BALL_TIME:
-		_judge(0, "MISSED", "")
+		_judge(0, tr("MISSED"), "")
 
 
 func is_running() -> bool:
@@ -286,7 +286,7 @@ func _on_partner_hit() -> void:
 	var is_reply: bool = _hitter == _player
 	_hitter = _partner
 	if is_reply:
-		_judge(0, "CUT OFF", "Your partner reached the ball")
+		_judge(0, tr("CUT OFF"), tr("Your partner reached the ball"))
 
 
 func _on_player_hit() -> void:
@@ -328,9 +328,9 @@ func _on_ball_landed() -> void:
 	elif _hitter == _partner and _partner and _ball.bounces_since_stroke == 1:
 		_check_partner_serve()
 	elif _ball.bounces_since_stroke >= 2:
-		_judge(0, "MISSED", "You did not reach the ball")
+		_judge(0, tr("MISSED"), tr("You did not reach the ball"))
 	elif drill.shot == Drill.Shot.VOLLEY or drill.shot == Drill.Shot.SMASH:
-		_judge(0, "TOO LATE", "Take the ball before it bounces")
+		_judge(0, tr("TOO LATE"), tr("Take the ball before it bounces"))
 
 
 ## A serve of the partner that is not in is played again.
@@ -338,7 +338,7 @@ func _check_partner_serve() -> void:
 	var box: Court.CourtRegion = session.get_service_box(_is_from_right(), -_side())
 	var margin: float = session.court.line_margin(_ball.position, _ball.impact, box)
 	if margin < 0.0 or _has_clipped_net:
-		_repeat("LET" if margin >= 0.0 else "FAULT")
+		_repeat(tr("LET") if margin >= 0.0 else tr("FAULT"))
 
 
 ## The first bounce of the player's ball decides.
@@ -352,13 +352,13 @@ func _judge_landing() -> void:
 	)
 	var is_in: bool = session.court.line_margin(_ball.position, _ball.impact, region) >= 0.0
 	if is_in and is_serve and _has_clipped_net:
-		_repeat("LET")
+		_repeat(tr("LET"))
 		return
 	if not is_in:
 		_judge_miss(landing, is_serve)
 		return
 	if not _is_right_shot:
-		_judge(0, "IN", _wrong_shot_text())
+		_judge(0, tr("IN"), _wrong_shot_text())
 		return
 
 	var speed: String = "%d km/h" % roundi(_hit_speed_kmh)
@@ -370,12 +370,12 @@ func _judge_landing() -> void:
 		var to_zone: float = _distance(areas[i], Vector2(landing.x, landing.z))
 		if to_zone <= ZONE_TOLERANCE:
 			_zones[i].flash()
-			_judge(drill.zone_points + bonus, "TARGET  %s" % speed, timing)
+			_judge(drill.zone_points + bonus, tr("TARGET  %s") % speed, timing)
 			return
 		distance = minf(distance, to_zone)
 	if distance < NEAR_MISS:
-		timing = "%.1f m beside the target  -  %s" % [distance, timing]
-	_judge(drill.in_points + bonus, "IN  %s" % speed, timing)
+		timing = tr("%.1f m beside the target  -  %s") % [distance, timing]
+	_judge(drill.in_points + bonus, tr("IN  %s") % speed, timing)
 
 
 ## Tells how and why the player's ball missed the court.
@@ -392,20 +392,20 @@ func _judge_miss(landing: Vector3, is_serve: bool) -> void:
 	var cause: String = _rating.get_slice("\n", 1) if "\n" in _rating else _rating
 	if is_serve and _quality >= ShotFeedback.RATING_GOOD:
 		cause = (
-			"%s TIMING - %s"
-			% [_rating, "TOO LOW" if headline == "NET" else "TOO CLOSE TO THE LINE"]
+			tr("%s TIMING - %s")
+			% [_rating, tr("TOO LOW") if headline == "NET" else tr("TOO CLOSE TO THE LINE")]
 		)
-	_judge(0, headline, cause)
+	_judge(0, tr(headline), cause)
 
 
 func _wrong_shot_text() -> String:
 	match drill.shot:
 		Drill.Shot.VOLLEY:
-			return "Only volleys count"
+			return tr("Only volleys count")
 		Drill.Shot.SMASH:
-			return "Only smashes count"
+			return tr("Only smashes count")
 		Drill.Shot.LOB:
-			return "Only lobs count"
+			return tr("Only lobs count")
 	return ""
 
 

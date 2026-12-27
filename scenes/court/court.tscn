@@ -5,6 +5,8 @@
 [ext_resource type="Script" uid="uid://cr1y11hhrkny8" path="res://scenes/court/net_led_bars.gd" id="6_led"]
 
 [ext_resource type="Material" path="res://scenes/court/materials/net.tres" id="7_net"]
+[ext_resource type="Script" path="res://scenes/court/surfaces/court_marks.gd" id="8_marks"]
+[ext_resource type="Shader" path="res://scenes/court/surfaces/court_mark.gdshader" id="9_mark"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_led"]
 albedo_color = Color(0.03, 0.03, 0.04, 1)
@@ -16,6 +18,19 @@ emission_energy_multiplier = 0.0
 [sub_resource type="BoxMesh" id="BoxMesh_led"]
 material = SubResource("StandardMaterial3D_led")
 size = Vector3(0.06, 1.068, 0.07)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mark"]
+render_priority = 1
+shader = ExtResource("9_mark")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_mark"]
+material = SubResource("ShaderMaterial_mark")
+size = Vector2(1, 1)
+
+[sub_resource type="MultiMesh" id="MultiMesh_marks"]
+transform_format = 1
+use_colors = true
+mesh = SubResource("PlaneMesh_mark")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_mxny3"]
 size = Vector3(10, 1, 0.04)
@@ -43,6 +58,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.03842455, 0, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 11.8901)
 
 [node name="CourtModel" parent="." unique_id=955980070 instance=ExtResource("2_flwb3")]
+
+[node name="Marks" type="MultiMeshInstance3D" parent="."]
+cast_shadow = 0
+gi_mode = 2
+multimesh = SubResource("MultiMesh_marks")
+custom_aabb = AABB(-10, -0.1, -20, 20, 0.2, 40)
+script = ExtResource("8_marks")
 
 [node name="NetLedBars" type="Node3D" parent="." unique_id=901562854]
 script = ExtResource("6_led")

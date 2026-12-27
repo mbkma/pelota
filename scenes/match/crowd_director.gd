@@ -56,16 +56,20 @@ func support_for(index: int) -> float:
 	var player: PlayerData = match_manager.get_player(index).player_data
 	var opponent: PlayerData = match_manager.get_player(1 - index).player_data
 	var support: float = home_support * (_is_home(player) - _is_home(opponent))
-	if player.rank > 0 and opponent.rank > 0:
+	var rank: int = GlobalGameData.rank_of(player)
+	var opponent_rank: int = GlobalGameData.rank_of(opponent)
+	if rank > 0 and opponent_rank > 0:
 		# A tenth of the other one's rank makes a far better known player.
-		var fame: float = log(float(opponent.rank) / player.rank) / log(10.0)
+		var fame: float = log(float(opponent_rank) / rank) / log(10.0)
 		support += rank_support * clampf(fame, -1.0, 1.0)
 	support -= underdog_support * match_manager.match_data.score.standing(index)
 	return clampf(support, -1.0, 1.0)
 
 
 func _is_home(player: PlayerData) -> float:
-	return float(player.country_code == home_country_code)
+	var tournament: Tournament = GlobalGameData.tournament
+	var home: String = tournament.info.country_code if tournament else home_country_code
+	return float(player.country_code == home)
 
 
 func _on_active_ball_changed(ball: Ball) -> void:

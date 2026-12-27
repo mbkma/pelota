@@ -1,5 +1,28 @@
 # Release Notes
 
+## Unreleased
+
+- **Clay and grass courts.** Each surface has its own bounce, speed, sliding, sounds and tactics of
+  the CPU. Pick it in the player selection.
+- **Season.** Twelve tournaments in a year, with ranking points to defend, form and a rival.
+- **Roger Federer.** With his own face, one-handed backhand, forehand, slice and serve. He and Rafael
+  Nadal are listed as retired players at the end of the player selection.
+- **Full strokes.** Every stroke now has its whole follow-through: the racket swings out, the weight
+  goes over onto the front foot and the player recovers. The rackets of the backhands follow the
+  path seen in slow-motion videos.
+- **New running and walking.** Walk, jog, run and backpedal come from real motion capture, and the
+  feet no longer drag along.
+- **Side steps.** Players shuffle and cross over on short ways to the ball, facing the net, and only
+  turn to run for the far ones.
+- **Cleaner serves and strokes.** Rackets no longer twist in the hand or swing through the body, and
+  returns of serve are full strokes.
+- **Second serves from the pocket.** After a fault the server stays at the line and takes the next
+  ball out of the pocket.
+- **German, Spanish and French.** Pick the language in the interface options. The menus have a
+  new font, Figtree, with the letters of all languages.
+- **Automated tests** of the rules, the ball, saved games, seasons, translations and whole CPU
+  matches, run on GitHub for every change.
+
 ## Pelota 0.3.0-alpha
 
 The third alpha is all about the players: no more look-alikes, every player in the draw now has

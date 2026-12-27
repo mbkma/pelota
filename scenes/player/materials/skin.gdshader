@@ -14,6 +14,11 @@ uniform float face_relief : hint_range(0.0, 4.0) = 0.5;
 uniform sampler2D stubble_texture : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform float stubble_scale = 22.0;
 uniform vec3 beard_color : source_color = vec3(0.12, 0.08, 0.05);
+// The scalp under the hair is as dark as the roots, so no skin shows between the locks: from the
+// first density to the second it goes over from stubble
+uniform vec3 hair_color : source_color = vec3(0.12, 0.08, 0.05);
+uniform float root_shade : hint_range(0.0, 1.0) = 0.5;
+uniform vec2 scalp_density = vec2(0.88, 0.97);
 // How dark the skin gets from the hair in it
 uniform float stubble_shadow : hint_range(0.0, 1.0) = 0.7;
 // Light coming through the skin where it turns away from the sun
@@ -52,8 +57,9 @@ void fragment() {
 	// From afar the single hairs blur into a shadow
 	stubble = max(stubble * 0.85, density * 0.32 + density * density * 0.35);
 	vec3 shadow = skin * mix(vec3(1.0), vec3(0.52, 0.52, 0.56), density * stubble_shadow);
-	ALBEDO = mix(shadow, beard_color, stubble);
-	BACKLIGHT = skin * scatter_color;
+	float scalp = smoothstep(scalp_density.x, scalp_density.y, density);
+	ALBEDO = mix(mix(shadow, beard_color, stubble), hair_color * root_shade, scalp);
+	BACKLIGHT = skin * scatter_color * (1.0 - scalp);
 	vec3 pores = mix(vec3(0.5, 0.5, 1.0), texture(pores_texture, UV * pore_scale).rgb, pore_strength);
 	// Darker marks lie deeper
 	vec2 texel = relief_texels / vec2(textureSize(skin_texture, 0));
@@ -70,7 +76,7 @@ void fragment() {
 	// Oilier where it is lighter and drier in the creases
 	float sheen = clamp((here - 0.5) * 0.25, -0.08, 0.08);
 	ROUGHNESS = mix(roughness - COLOR.g * 0.2 - sheen, wet_roughness, sweat);
-	SPECULAR = specular;
-	CLEARCOAT = wet_clearcoat * sweat;
+	SPECULAR = specular * (1.0 - scalp);
+	CLEARCOAT = wet_clearcoat * sweat * (1.0 - scalp);
 	CLEARCOAT_ROUGHNESS = 0.2;
 }

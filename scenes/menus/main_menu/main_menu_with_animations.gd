@@ -1,8 +1,8 @@
 extends MainMenu
 ## Main menu extension: animates the title and menu fading in (the player can skip it with
 ## any input), starts the music, continues a saved match, opens the how-to-play screen, the
-## player select before a new match and the modes menu, whose entries (training, tournament, a
-## saved tournament) open their own player select or continue.
+## player select before a new match and the modes menu, whose entries (training, season,
+## tournament, saved ones) open their own player select or continue.
 
 ## Player select opened by 'New Game'; confirming it starts the match.
 @export var player_select_packed_scene: PackedScene
@@ -20,9 +20,16 @@ extends MainMenu
 ## The tournament's draw, opened when a tournament starts or continues
 @export_file("*.tscn") var tournament_scene_path: String
 
+## Player select opened by the modes menu's 'New Season'; confirming it starts the season.
+@export var season_select_packed_scene: PackedScene
+## The season's calendar and ranking, opened when a season starts or continues
+@export_file("*.tscn") var season_scene_path: String
+
 var animation_state_machine: AnimationNodeStateMachinePlayback
 ## The saved tournament, null if there is none
 var _saved_tournament: Tournament
+## The saved season, null if there is none
+var _saved_season: Season
 ## The saved match outside a tournament, null if there is none
 var _saved_match: SavedMatch
 ## Whether the modes menu opens again when the sub menu opened from it closes
@@ -37,11 +44,21 @@ func _ready() -> void:
 	_start_music_once()
 	animation_state_machine = $MenuAnimationTree.get("parameters/playback")
 	_saved_tournament = Tournament.load_saved()
-	_saved_match = SavedMatch.load_saved(false)
+	_saved_season = Season.load_saved()
+	_saved_match = SavedMatch.load_saved(SavedMatch.Slot.MATCH)
+	_show_saved_match()
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready():
+		_show_saved_match()
+
+
+func _show_saved_match() -> void:
 	var continue_button: Button = %ContinueMatchButton
 	continue_button.visible = _saved_match != null
 	if _saved_match:
-		continue_button.text = "Continue Match (%s)" % _saved_match.score_text()
+		continue_button.text = tr("Continue Match (%s)") % _saved_match.score_text()
 
 
 func _input(event: InputEvent) -> void:
@@ -116,7 +133,9 @@ func _on_modes_button_pressed() -> void:
 
 func _open_modes_menu() -> void:
 	var modes: ModesMenu = _open_sub_menu(modes_packed_scene)
-	modes.setup(_saved_tournament != null)
+	modes.setup(_saved_season != null, _saved_tournament != null)
+	modes.season_requested.connect(_open_from_modes.bind(_start_season_select))
+	modes.continue_season_requested.connect(_continue_season)
 	modes.tournament_requested.connect(_open_from_modes.bind(_start_tournament_select))
 	modes.training_requested.connect(_open_from_modes.bind(_start_training_select))
 	modes.continue_tournament_requested.connect(_continue_tournament)
@@ -132,6 +151,12 @@ func _open_from_modes(open: Callable) -> void:
 func _start_tournament_select() -> void:
 	_open_sub_menu(tournament_select_packed_scene).selection_confirmed.connect(
 		_load_mode_scene.bind(tournament_scene_path)
+	)
+
+
+func _start_season_select() -> void:
+	_open_sub_menu(season_select_packed_scene).selection_confirmed.connect(
+		_load_mode_scene.bind(season_scene_path)
 	)
 
 
@@ -161,3 +186,9 @@ func _load_mode_scene(scene_path: String) -> void:
 func _continue_tournament() -> void:
 	GlobalGameData.continue_tournament(_saved_tournament, InputDevice.get_connected_device_ids()[0])
 	SceneLoader.load_scene(tournament_scene_path)
+
+
+## Continues the saved season, played with the first connected device.
+func _continue_season() -> void:
+	GlobalGameData.continue_season(_saved_season, InputDevice.get_connected_device_ids()[0])
+	SceneLoader.load_scene(season_scene_path)

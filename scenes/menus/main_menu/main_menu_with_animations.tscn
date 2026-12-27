@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://bos507lbwmxat"]
 
+[ext_resource type="PackedScene" path="res://scenes/menus/player_select_menu/season_select_menu.tscn" id="14_season_select"]
 [ext_resource type="PackedScene" uid="uid://c6k5nnpbypshi" path="res://addons/maaacks_game_template/base/nodes/menus/main_menu/main_menu.tscn" id="1_sr523"]
 [ext_resource type="Script" uid="uid://c3e46xroxm2ym" path="res://scenes/menus/main_menu/main_menu_with_animations.gd" id="2_ixa71"]
 [ext_resource type="PackedScene" uid="uid://dxgwhssxo575k" path="res://scenes/windows/main_menu_options_window.tscn" id="3_2k5l7"]
@@ -330,6 +331,8 @@ tutorial_packed_scene = ExtResource("10_tutorial")
 training_select_packed_scene = ExtResource("11_training_select")
 training_scene_path = "res://scenes/training/training.tscn"
 tournament_select_packed_scene = ExtResource("12_tournament_select")
+season_select_packed_scene = ExtResource("14_season_select")
+season_scene_path = "res://scenes/season/season_screen.tscn"
 tournament_scene_path = "res://scenes/tournament/tournament_screen.tscn"
 game_scene_path = "uid://bcwuxgarbilrg"
 options_packed_scene = ExtResource("3_2k5l7")

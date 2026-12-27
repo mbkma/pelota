@@ -12,7 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://c62f2lf7du1ci" path="res://assets/textures/players/skin/light.png" id="6_emvag"]
 [ext_resource type="PackedScene" uid="uid://xo8qkm1teijy" path="res://assets/models/players/davidovich-fokina/davidovich-fokina.glb" id="7_opday"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/faces/davidovich-fokina.png" id="face"]
-[ext_resource type="Resource" path="res://scenes/player/resources/return_styles/hop.tres" id="return_style"]
+[ext_resource type="Resource" path="res://scenes/player/resources/return_styles/wide.tres" id="return_style"]
 [ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/cobolli.tres" id="stroke_style"]
 
 [sub_resource type="Resource" id="Resource_csdpj"]

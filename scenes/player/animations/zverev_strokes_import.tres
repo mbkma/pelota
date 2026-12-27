@@ -1,0 +1,191 @@
+[gd_resource type="Resource" script_class="AnimationSetImport" format=3]
+
+[ext_resource type="Script" uid="uid://b8hbrkn7o3y3c" path="res://scenes/player/rig/animation_set_import.gd" id="1_set"]
+[ext_resource type="Script" uid="uid://l46m2y770xo0" path="res://scenes/player/rig/animation_clip_import.gd" id="2_clip"]
+
+[sub_resource type="Resource" id="zverev_forehand"]
+script = ExtResource("2_clip")
+source = &"zverev_forehand_built"
+name = &"zverev_forehand"
+markers = Dictionary[StringName, float]({
+&"hit": 1.27,
+&"swing": 1.14
+})
+
+[sub_resource type="Resource" id="zverev_forehand_down"]
+script = ExtResource("2_clip")
+source = &"zverev_forehand_down_built"
+name = &"zverev_forehand_down"
+markers = Dictionary[StringName, float]({
+&"hit": 1.27,
+&"swing": 1.14
+})
+
+[sub_resource type="Resource" id="zverev_forehand_up"]
+script = ExtResource("2_clip")
+source = &"zverev_forehand_up_built"
+name = &"zverev_forehand_up"
+markers = Dictionary[StringName, float]({
+&"hit": 1.27,
+&"swing": 1.14
+})
+
+[sub_resource type="Resource" id="zverev_backhand"]
+script = ExtResource("2_clip")
+source = &"zverev_backhand_built"
+name = &"zverev_backhand"
+markers = Dictionary[StringName, float]({
+&"hit": 1.056,
+&"swing": 0.925
+})
+
+[sub_resource type="Resource" id="zverev_backhand_down"]
+script = ExtResource("2_clip")
+source = &"zverev_backhand_down_built"
+name = &"zverev_backhand_down"
+markers = Dictionary[StringName, float]({
+&"hit": 1.056,
+&"swing": 0.925
+})
+
+[sub_resource type="Resource" id="zverev_backhand_up"]
+script = ExtResource("2_clip")
+source = &"zverev_backhand_up_built"
+name = &"zverev_backhand_up"
+markers = Dictionary[StringName, float]({
+&"hit": 1.056,
+&"swing": 0.925
+})
+
+[sub_resource type="Resource" id="zverev_serve"]
+script = ExtResource("2_clip")
+source = &"zverev_serve_built"
+name = &"zverev_serve"
+markers = Dictionary[StringName, float]({
+&"hit": 1.429,
+&"swing": 1.353,
+&"toss": 0.329
+})
+
+[sub_resource type="Resource" id="zverev_forehand_volley"]
+script = ExtResource("2_clip")
+source = &"zverev_forehand_volley_built"
+name = &"zverev_forehand_volley"
+markers = Dictionary[StringName, float]({
+&"hit": 0.492,
+&"swing": 0.425
+})
+
+[sub_resource type="Resource" id="zverev_forehand_volley_down"]
+script = ExtResource("2_clip")
+source = &"zverev_forehand_volley_down_built"
+name = &"zverev_forehand_volley_down"
+markers = Dictionary[StringName, float]({
+&"hit": 0.492,
+&"swing": 0.425
+})
+
+[sub_resource type="Resource" id="zverev_forehand_volley_up"]
+script = ExtResource("2_clip")
+source = &"zverev_forehand_volley_up_built"
+name = &"zverev_forehand_volley_up"
+markers = Dictionary[StringName, float]({
+&"hit": 0.492,
+&"swing": 0.425
+})
+
+[sub_resource type="Resource" id="zverev_backhand_volley"]
+script = ExtResource("2_clip")
+source = &"zverev_backhand_volley_built"
+name = &"zverev_backhand_volley"
+markers = Dictionary[StringName, float]({
+&"hit": 0.745,
+&"swing": 0.64
+})
+
+[sub_resource type="Resource" id="zverev_backhand_volley_down"]
+script = ExtResource("2_clip")
+source = &"zverev_backhand_volley_down_built"
+name = &"zverev_backhand_volley_down"
+markers = Dictionary[StringName, float]({
+&"hit": 0.745,
+&"swing": 0.64
+})
+
+[sub_resource type="Resource" id="zverev_backhand_volley_up"]
+script = ExtResource("2_clip")
+source = &"zverev_backhand_volley_up_built"
+name = &"zverev_backhand_volley_up"
+markers = Dictionary[StringName, float]({
+&"hit": 0.745,
+&"swing": 0.64
+})
+
+[sub_resource type="Resource" id="zverev_backhand_slice"]
+script = ExtResource("2_clip")
+source = &"zverev_backhand_slice_built"
+name = &"zverev_backhand_slice"
+markers = Dictionary[StringName, float]({
+&"hit": 0.745,
+&"swing": 0.64
+})
+
+[sub_resource type="Resource" id="zverev_backhand_slice_down"]
+script = ExtResource("2_clip")
+source = &"zverev_backhand_slice_down_built"
+name = &"zverev_backhand_slice_down"
+markers = Dictionary[StringName, float]({
+&"hit": 0.745,
+&"swing": 0.64
+})
+
+[sub_resource type="Resource" id="zverev_forehand_drop"]
+script = ExtResource("2_clip")
+source = &"zverev_forehand_drop_built"
+name = &"zverev_forehand_drop"
+markers = Dictionary[StringName, float]({
+&"hit": 0.703,
+&"swing": 0.607
+})
+
+[sub_resource type="Resource" id="zverev_forehand_drop_down"]
+script = ExtResource("2_clip")
+source = &"zverev_forehand_drop_down_built"
+name = &"zverev_forehand_drop_down"
+markers = Dictionary[StringName, float]({
+&"hit": 0.703,
+&"swing": 0.607
+})
+
+[sub_resource type="Resource" id="zverev_backhand_drop"]
+script = ExtResource("2_clip")
+source = &"zverev_backhand_drop_built"
+name = &"zverev_backhand_drop"
+markers = Dictionary[StringName, float]({
+&"hit": 0.931,
+&"swing": 0.8
+})
+
+[sub_resource type="Resource" id="zverev_backhand_drop_down"]
+script = ExtResource("2_clip")
+source = &"zverev_backhand_drop_down_built"
+name = &"zverev_backhand_drop_down"
+markers = Dictionary[StringName, float]({
+&"hit": 0.931,
+&"swing": 0.8
+})
+
+[sub_resource type="Resource" id="zverev_serve_bounce"]
+script = ExtResource("2_clip")
+source = &"zverev_serve_bounce_built"
+name = &"zverev_serve_bounce"
+loop = true
+markers = Dictionary[StringName, float]({
+&"catch": 0.502,
+&"drop": 0.167
+})
+
+[resource]
+script = ExtResource("1_set")
+output_dir = "res://scenes/player/animations"
+clips = Array[ExtResource("2_clip")]([SubResource("zverev_forehand"), SubResource("zverev_forehand_down"), SubResource("zverev_forehand_up"), SubResource("zverev_backhand"), SubResource("zverev_backhand_down"), SubResource("zverev_backhand_up"), SubResource("zverev_serve"), SubResource("zverev_forehand_volley"), SubResource("zverev_forehand_volley_down"), SubResource("zverev_forehand_volley_up"), SubResource("zverev_backhand_volley"), SubResource("zverev_backhand_volley_down"), SubResource("zverev_backhand_volley_up"), SubResource("zverev_backhand_slice"), SubResource("zverev_backhand_slice_down"), SubResource("zverev_forehand_drop"), SubResource("zverev_forehand_drop_down"), SubResource("zverev_backhand_drop"), SubResource("zverev_backhand_drop_down"), SubResource("zverev_serve_bounce")])

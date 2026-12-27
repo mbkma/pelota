@@ -84,7 +84,7 @@ static func _choose_intent(context: AiPointContext) -> AiPointContext.ShotIntent
 	attack_probability += BOLD_ATTACK_CHANCE * context.boldness
 	if context.planned_side != 0.0:
 		attack_probability += PLANNED_ATTACK_CHANCE * context.difficulty.adaptation
-	attack_probability *= context.difficulty.attack_factor
+	attack_probability *= context.difficulty.attack_factor * CourtSurface.current.attack_factor
 	attack_probability *= 1.0 - context.depth_pressure
 	attack_probability *= context.attackable
 

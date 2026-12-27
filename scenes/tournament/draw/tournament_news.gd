@@ -52,21 +52,37 @@ static func _story(m: TournamentMatch, tournament: Tournament) -> Dictionary:
 			m,
 			Kind.CHAMPION,
 			100,
-			"%s wins the %s, beating %s %s" % [w, Tournament.NAME, l, m.score]
+			(
+				TranslationServer.translate("%s wins the %s, beating %s %s")
+				% [w, TranslationServer.translate(tournament.info.display_name), l, m.score]
+			)
 		)
 	if m.has_player(tournament.player):
 		var next: String = tournament.round_name(m.round_index + 1)
 		if winner == tournament.player:
-			return _make(m, Kind.OWN, 90, "You beat %s %s and reach the %s" % [l, m.score, next])
-		return _make(m, Kind.OWN, 90, "%s ends your run in the %s" % [w, round_name])
+			return _make(
+				m,
+				Kind.OWN,
+				90,
+				TranslationServer.translate("You beat %s %s and reach the %s") % [l, m.score, next]
+			)
+		return _make(
+			m,
+			Kind.OWN,
+			90,
+			TranslationServer.translate("%s ends your run in the %s") % [w, round_name]
+		)
 	var winner_seed: int = tournament.seed_of(winner)
 	var loser_seed: int = tournament.seed_of(loser)
 	if loser_seed > 0 and (winner_seed == 0 or winner_seed - loser_seed >= UPSET_SEED_GAP):
 		return _make(
 			m,
 			Kind.UPSET,
-			60 + Tournament.SEED_COUNT - loser_seed,
-			"Upset! %s knocks out %s in the %s" % [_seeded(winner, tournament), l, round_name]
+			60 + tournament.seeds.size() - loser_seed,
+			(
+				TranslationServer.translate("Upset! %s knocks out %s in the %s")
+				% [_seeded(winner, tournament), l, round_name]
+			)
 		)
 	var games: Array[Vector2i] = m.set_games
 	if games.size() == 5:
@@ -76,9 +92,17 @@ static func _story(m: TournamentMatch, tournament: Tournament) -> Dictionary:
 		)
 		if lost_first_two:
 			return _make(
-				m, Kind.COMEBACK, 55, "%s comes back from two sets down against %s" % [w, l]
+				m,
+				Kind.COMEBACK,
+				55,
+				TranslationServer.translate("%s comes back from two sets down against %s") % [w, l]
 			)
-		return _make(m, Kind.FIVE_SETTER, 40, "%s outlasts %s in five sets, %s" % [w, l, m.score])
+		return _make(
+			m,
+			Kind.FIVE_SETTER,
+			40,
+			TranslationServer.translate("%s outlasts %s in five sets, %s") % [w, l, m.score]
+		)
 	for set_index in games.size():
 		if m.tiebreak_loser_points(set_index) >= LONG_TIEBREAK_POINTS:
 			var points: Vector2i = m.set_tiebreaks[set_index]
@@ -87,13 +111,18 @@ static func _story(m: TournamentMatch, tournament: Tournament) -> Dictionary:
 				Kind.TIEBREAK,
 				30,
 				(
-					"%s edges %s in a %d-%d tiebreak"
+					TranslationServer.translate("%s edges %s in a %d-%d tiebreak")
 					% [w, l, maxi(points.x, points.y), mini(points.x, points.y)]
 				)
 			)
 	for set_games in games:
 		if set_games[m.winner] == Score.GAMES_PER_SET and set_games[1 - m.winner] == 0:
-			return _make(m, Kind.BAGEL, 20, "%s serves up a bagel to %s, %s" % [w, l, m.score])
+			return _make(
+				m,
+				Kind.BAGEL,
+				20,
+				TranslationServer.translate("%s serves up a bagel to %s, %s") % [w, l, m.score]
+			)
 	return {}
 
 

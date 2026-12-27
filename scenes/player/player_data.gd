@@ -12,6 +12,9 @@ extends Resource
 @export var backhand := 2
 ## ATP singles ranking; 0 for a player without one (e.g. retired)
 @export var rank := 1
+## Whether the player has ended the career: listed apart in the player select menu, and in no
+## tournament field
+@export var is_retired: bool = false
 ## Identity-layer play style profile used by tactical systems.
 @export var play_style: AiPlayStyle
 ## Full gameplay stat profile used by movement, stamina, shot synthesis, and AI behavior.

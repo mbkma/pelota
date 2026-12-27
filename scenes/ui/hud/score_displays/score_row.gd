@@ -32,7 +32,7 @@ const POINT_TEXTS: Dictionary[Score.TennisPoint, String] = {
 
 
 func set_player(player_data: PlayerData) -> void:
-	_seed.text = str(player_data.rank)
+	_seed.text = str(GlobalGameData.rank_of(player_data))
 	_name.text = player_data.last_name.to_upper()
 	_country.text = player_data.country_code
 

@@ -31,25 +31,16 @@ const TOPSPIN_ACCEL_MAX: float = 15.0
 const BACKSPIN_ACCEL_MAX: float = 12.0
 const SIDESPIN_ACCEL_MAX: float = 8.0
 
-# Ground: share of the vertical speed kept by a bounce (gentle impacts keep more than hard
-# ones, up to the impact speed BOUNCE_HARD_IMPACT_SPEED), share of the horizontal speed kept by
-# the friction of a bounce (a hard court grips the ball: Hawk-Eye tracking of the Australian Open
-# has rallies about 1.2-1.3 s from stroke to stroke), and the vertical impact speed below which
-# the ball rolls instead.
-const BOUNCE_RESTITUTION_SOFT: float = 0.78
-const BOUNCE_RESTITUTION_HARD: float = 0.6
+# Ground: what the ball keeps of its speed and what its spin does is up to the surface (see
+# CourtSurface; on the hard court rallies are about 1.2-1.3 s from stroke to stroke, as in Hawk-Eye
+# tracking of the Australian Open). Gentle impacts keep more of the vertical speed than hard ones,
+# up to the impact speed BOUNCE_HARD_IMPACT_SPEED; below ROLL_SPEED_THRESHOLD the ball rolls.
 const BOUNCE_HARD_IMPACT_SPEED: float = 12.0
-const BOUNCE_HORIZONTAL_RETENTION: float = 0.6
 const ROLL_SPEED_THRESHOLD: float = 0.6
 # Spin on the bounce: topspin kicks the ball higher and forward, backspin keeps it low and
-# checks it, sidespin kicks it sideways (m/s at full spin and a ball of SPIN_KICK_FULL_SPEED).
-const SPIN_BOUNCE_LIFT: float = 0.2
-const SPIN_BOUNCE_FORWARD_KICK: float = 0.8
-const SPIN_BOUNCE_SIDE_KICK: float = 2.0
+# checks it, sidespin kicks it sideways, fully at a speed of SPIN_KICK_FULL_SPEED.
 const SPIN_RETENTION_ON_BOUNCE: float = 0.6
 const SPIN_KICK_FULL_SPEED: float = 20.0
-# Rolling deceleration (m/s²)
-const ROLL_DECELERATION: float = 1.5
 
 # Net: a singles net, its posts 0.914 m outside the singles sidelines (inside the doubles alleys,
 # no singles sticks); the cord sags from NET_POST_HEIGHT at the posts to NET_CENTER_HEIGHT.
@@ -113,6 +104,8 @@ class State:
 		rolling = p_rolling
 
 
+## What the ball bounces on
+var surface: CourtSurface = CourtSurface.current
 var initial_position: Vector3
 var initial_velocity: Vector3
 ## Last predicted trajectory of the ball itself (see predict_trajectory)
@@ -291,17 +284,12 @@ func _touch_ground(state: State) -> StepEvent:
 	var side: Vector3 = _sidespin_direction(state.velocity)
 	# Slow balls carry less spin into the bounce.
 	var kick_factor: float = minf(horizontal.length() / SPIN_KICK_FULL_SPEED, 1.0)
-	horizontal *= BOUNCE_HORIZONTAL_RETENTION
-	horizontal += forward * state.spin.y * SPIN_BOUNCE_FORWARD_KICK * kick_factor
-	horizontal += side * state.spin.x * SPIN_BOUNCE_SIDE_KICK * kick_factor
+	horizontal *= surface.speed_retention
+	horizontal += forward * state.spin.y * surface.forward_kick * kick_factor
+	horizontal += side * state.spin.x * surface.side_kick * kick_factor
 
-	var restitution: float = lerpf(
-		BOUNCE_RESTITUTION_SOFT,
-		BOUNCE_RESTITUTION_HARD,
-		clampf(impact_speed / BOUNCE_HARD_IMPACT_SPEED, 0.0, 1.0)
-	)
-	var spin_lift: float = 1.0 + state.spin.y * SPIN_BOUNCE_LIFT
-	state.velocity = Vector3(horizontal.x, impact_speed * restitution * spin_lift, horizontal.z)
+	var upward: float = impact_speed * surface.restitution(impact_speed, state.spin.y)
+	state.velocity = Vector3(horizontal.x, upward, horizontal.z)
 	state.spin *= SPIN_RETENTION_ON_BOUNCE
 	return StepEvent.BOUNCED
 
@@ -309,7 +297,7 @@ func _touch_ground(state: State) -> StepEvent:
 func _roll(state: State, delta: float) -> void:
 	var speed: float = state.velocity.length()
 	if speed > 0.0:
-		state.velocity *= maxf(speed - ROLL_DECELERATION * delta, 0.0) / speed
+		state.velocity *= maxf(speed - surface.roll_deceleration * delta, 0.0) / speed
 	state.position += state.velocity * delta
 	state.position.y = RADIUS
 
@@ -477,6 +465,11 @@ func velocity_to_reach(
 			break
 		start_velocity += miss / flight_time
 	return start_velocity
+
+
+## Whether the ball has stopped bouncing.
+func is_rolling() -> bool:
+	return _rolling
 
 
 ## Whether the ball flies away from `point` along the length of the court.

@@ -60,7 +60,7 @@ func get_device_id() -> int:
 
 
 func get_display_name() -> String:
-	return "Keyboard & Mouse" if _uses_mouse() else "Keyboard"
+	return tr("Keyboard & Mouse") if _uses_mouse() else tr("Keyboard")
 
 
 func get_aim_mode() -> AimMode:

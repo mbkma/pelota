@@ -13,7 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://k2xfukeei6qn" path="res://assets/models/players/cobolli/cobolli.glb" id="6_4dwqw"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/faces/cobolli.png" id="face"]
 [ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/cobolli.tres" id="cobolli_style"]
-[ext_resource type="Resource" path="res://scenes/player/resources/return_styles/hop.tres" id="return_style"]
+[ext_resource type="Resource" path="res://scenes/player/resources/return_styles/wide.tres" id="return_style"]
 
 [sub_resource type="Resource" id="Resource_nbpr3"]
 script = ExtResource("2_22rph")

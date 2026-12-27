@@ -5,10 +5,12 @@
 class_name PoseTransitionModifier
 extends SkeletonModifier3D
 
-## Seconds until the body moves with the new animation entirely
+## Seconds until the body moves with the new animation entirely, unless `begin` says otherwise
 @export_range(0.05, 1.0, 0.01, "suffix:s") var duration: float = 0.24
 
 var _time_left: float = 0.0
+## Seconds the current change takes
+var _length: float = 0.0
 ## Pose of each bone when the animation changed, until the first pose of the new one is known, and
 ## how far each bone is off the new animation then
 var _left_pose: Array[Quaternion] = []
@@ -17,8 +19,9 @@ var _offsets: Array[Quaternion] = []
 var _hips_offset: Vector3 = Vector3.ZERO
 
 
-## The animation is about to change: takes the pose the body is in.
-func begin() -> void:
+## The animation is about to change: takes the pose the body is in, and leaves it over `seconds`
+## (0: `duration`).
+func begin(seconds: float = 0.0) -> void:
 	var skeleton: Skeleton3D = get_skeleton()
 	var share: float = _share()
 	_left_pose.clear()
@@ -28,6 +31,7 @@ func begin() -> void:
 			rotation = Quaternion.IDENTITY.slerp(_offsets[bone], share) * rotation
 		_left_pose.append(rotation)
 	_left_hips = skeleton.get_bone_pose_position(0) + _hips_offset * share
+	_length = seconds if seconds > 0.0 else duration
 
 
 func _process_modification_with_delta(delta: float) -> void:
@@ -39,7 +43,7 @@ func _process_modification_with_delta(delta: float) -> void:
 			_offsets.append((_left_pose[bone] * rotation.inverse()).normalized())
 		_hips_offset = _left_hips - skeleton.get_bone_pose_position(0)
 		_left_pose.clear()
-		_time_left = duration
+		_time_left = _length
 	elif _time_left > 0.0:
 		_time_left = maxf(_time_left - delta, 0.0)
 	var share: float = _share()
@@ -55,4 +59,4 @@ func _process_modification_with_delta(delta: float) -> void:
 
 ## Share of the offsets left
 func _share() -> float:
-	return smoothstep(0.0, 1.0, _time_left / duration)
+	return smoothstep(0.0, 1.0, _time_left / _length) if _time_left > 0.0 else 0.0

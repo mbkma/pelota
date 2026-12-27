@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="TournamentCategory" format=3]
+
+[ext_resource type="Script" path="res://scenes/tournament/tournament_category.gd" id="category"]
+
+[resource]
+script = ExtResource("category")
+display_name = "Season Finals"
+draw_size = 8
+seed_count = 8
+best_of_sets = 3
+points = Array[int]([1500, 1000, 600, 300])
+qualified_only = true

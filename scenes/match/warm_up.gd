@@ -54,7 +54,12 @@ func begin() -> void:
 		player.place_at(Vector3(0.0, player.global_position.y, side * RALLY_DEPTH))
 		player.get_lifecycle_bus().set_phase(MatchLifecycleBus.Phase.RALLY)
 		players.append(player.player_data)
-	head_to_head.show_players(players, match_manager.match_data.score.best_of_sets)
+	var forms: Array[float] = [
+		GlobalGameData.form_of(players[0]), GlobalGameData.form_of(players[1])
+	]
+	head_to_head.show_players(
+		players, match_manager.match_data.score.best_of_sets, CourtSurface.current, forms
+	)
 	_compared = false
 	_turn = 0
 	_seconds = 0.0

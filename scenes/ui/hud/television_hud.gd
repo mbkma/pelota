@@ -45,12 +45,17 @@ func set_player(player_index: int, player_data: PlayerData) -> void:
 	_score_display.set_player(player_index, player_data)
 
 
-## Brings the score panel in and names the stadium.
+## Brings the score panel in and names the stadium, or the tournament elsewhere.
 func start_broadcast(score: Score) -> void:
 	_score_display.set_score(score)
 	_score_display.play_intro()
 	await get_tree().create_timer(ScoreDisplay.INTRO_TIME).timeout
-	_score_display.show_caption(VENUE, CAPTION_SECONDS)
+	var tournament: Tournament = GlobalGameData.tournament
+	var venue: String = VENUE if GlobalGameData.is_at_us_open() else ""
+	if tournament and not tournament.info.us_open_boards:
+		venue = tr(tournament.info.display_name).to_upper()
+	if not venue.is_empty():
+		_score_display.show_caption(venue, CAPTION_SECONDS)
 
 
 ## Shows the score after a point won by `winner`, and maybe a caption or a statistic.
@@ -83,20 +88,20 @@ func _caption(score: Score) -> String:
 	]
 	if importance.has(Score.PointImportance.MATCH):
 		_championship_points += 1
-		return _counted("CHAMPIONSHIP POINT", _championship_points)
+		return _counted(tr("CHAMPIONSHIP POINT"), _championship_points)
 	if importance.has(Score.PointImportance.SET):
 		_set_points += 1
-		return _counted("SET POINT", _set_points)
+		return _counted(tr("SET POINT"), _set_points)
 	if importance[1] == Score.PointImportance.BREAK:
 		_break_points += 1
-		return _counted("BREAK POINT", _break_points)
+		return _counted(tr("BREAK POINT"), _break_points)
 	if (
 		not score.is_tiebreak
 		and score.points[0] == Score.TennisPoint.FORTY
 		and score.points[1] == Score.TennisPoint.FORTY
 	):
 		_deuces += 1
-		return _counted("DEUCE", _deuces)
+		return _counted(tr("DEUCE"), _deuces)
 	return ""
 
 
@@ -111,7 +116,7 @@ func _show_statistic(match_data: MatchData) -> void:
 	if stats[0].break_points_played + stats[1].break_points_played > 0:
 		choices.append(
 			[
-				"BREAK POINTS WON",
+				tr("BREAK POINTS WON"),
 				_ratios(
 					stats[0].break_points_won,
 					stats[0].break_points_played,
@@ -123,7 +128,7 @@ func _show_statistic(match_data: MatchData) -> void:
 	if stats[0].first_serves_total > 0 and stats[1].first_serves_total > 0:
 		choices.append(
 			[
-				"1ST SERVE IN",
+				tr("1ST SERVE IN"),
 				_ratios(
 					stats[0].first_serves_in,
 					stats[0].first_serves_total,
@@ -135,7 +140,7 @@ func _show_statistic(match_data: MatchData) -> void:
 	if stats[0].first_serve_points_played > 0 and stats[1].first_serve_points_played > 0:
 		choices.append(
 			[
-				"1ST SERVE POINTS WON",
+				tr("1ST SERVE POINTS WON"),
 				_ratios(
 					stats[0].first_serve_points_won,
 					stats[0].first_serve_points_played,
@@ -145,17 +150,17 @@ func _show_statistic(match_data: MatchData) -> void:
 			]
 		)
 	if stats[0].aces + stats[1].aces > 0:
-		choices.append(["ACES", _counts(stats[0].aces, stats[1].aces)])
+		choices.append([tr("ACES"), _counts(stats[0].aces, stats[1].aces)])
 	if stats[0].winners + stats[1].winners > 0:
-		choices.append(["WINNERS", _counts(stats[0].winners, stats[1].winners)])
+		choices.append([tr("WINNERS"), _counts(stats[0].winners, stats[1].winners)])
 	if stats[0].unforced_errors + stats[1].unforced_errors > 0:
 		choices.append(
-			["UNFORCED ERRORS", _counts(stats[0].unforced_errors, stats[1].unforced_errors)]
+			[tr("UNFORCED ERRORS"), _counts(stats[0].unforced_errors, stats[1].unforced_errors)]
 		)
 	if _recent_winners.size() == RECENT_POINTS:
 		choices.append(
 			[
-				"LAST %d POINTS" % RECENT_POINTS,
+				tr("LAST %d POINTS") % RECENT_POINTS,
 				_counts(_recent_winners.count(0), _recent_winners.count(1))
 			]
 		)

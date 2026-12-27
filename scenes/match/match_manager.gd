@@ -83,6 +83,8 @@ var ground_contacts: int = 0
 var _finished_ball: Ball
 ## Whether the current serve clipped the net cord (a let if it lands in the service box)
 var _serve_clipped_net: bool = false
+## Whether the break before another serve of the same point is on (see _serve_again_after_break)
+var _serves_again: bool = false
 ## Serve (1 or 2) that started the current rally, 0 while no serve was in
 var _point_serve_number: int = 0
 ## Whether the current point is a break point
@@ -112,7 +114,7 @@ func _ready() -> void:
 	else:
 		match_data = MatchData.new()
 		match_data.score.best_of_sets = GlobalGameData.best_of_sets
-		SavedMatch.delete_saved(_is_tournament_match())
+		SavedMatch.delete_saved(GlobalGameData.saved_match_slot())
 
 	var players: Array[Player] = [player0, player1]
 	for i in players.size():
@@ -121,6 +123,7 @@ func _ready() -> void:
 		player.session = self
 		player.ball_hit.connect(_on_player_ball_hit.bind(i))
 		player.ball_spawned.connect(set_active_ball)
+		player.slid.connect(court.marks.add_slide_mark)
 		active_ball_changed.connect(player.set_active_ball)
 		var bus: MatchLifecycleBus = player.get_lifecycle_bus()
 		bus.serve_requested.connect(_on_player_serve_requested)
@@ -176,6 +179,13 @@ func set_active_ball(b: Ball) -> void:
 		ball.on_ground.connect(_on_ball_on_ground)
 		ball.on_net_cord.connect(_on_ball_on_net_cord)
 		ball.struck_net.connect(court.shake_net)
+		ball.on_ground.connect(_mark_bounce.bind(ball))
+
+
+## A ball leaves a mark on a clay court, until it rolls.
+func _mark_bounce(bounced: Ball) -> void:
+	if not bounced.is_rolling():
+		court.marks.add_ball_mark(bounced.last_bounce_position, bounced.impact)
 
 
 func get_player(index: int) -> Player:
@@ -218,6 +228,10 @@ func is_second_serve() -> bool:
 	return current_state == MatchState.SECOND_SERVE
 
 
+func is_serving_again(player: Player) -> bool:
+	return _serves_again and player == get_server()
+
+
 func get_opponent_position(player: Player) -> Vector3:
 	return player.opponent.global_position
 
@@ -254,7 +268,7 @@ func add_point(winner: int) -> void:
 	get_player(winner).reactions.react_to(report, true)
 	get_player(1 - winner).reactions.react_to(report, false)
 	if score.is_match_over():
-		SavedMatch.delete_saved(_is_tournament_match())
+		SavedMatch.delete_saved(GlobalGameData.saved_match_slot())
 		_end_match(report)
 		return
 	_save_match()
@@ -351,12 +365,14 @@ func _request_serve() -> void:
 	_stop_players()
 	_remove_balls()
 	await place_players()
+	_serves_again = false
 	get_server().request_serve()
 
 
 ## Lets the ball of a missed serve or a let fly on for SERVE_AGAIN_BREAK, no longer counting, then
-## serves again.
+## serves again. The server stays where it is meanwhile and takes the next ball out of its pocket.
 func _serve_again_after_break() -> void:
+	_serves_again = true
 	_end_point_for_players()
 	_retire_ball()
 	await get_tree().create_timer(SERVE_AGAIN_BREAK, false).timeout
@@ -656,6 +672,7 @@ func _hold_set_break() -> void:
 	changeover.play()
 	set_break_started.emit(match_data.score.completed_sets.size())
 	await set_break_ended
+	court.marks.sweep()
 	changeover.stop()
 	crowd.end_changeover()
 	get_tree().call_group(MusicDirector.GROUP, &"stop")
@@ -770,7 +787,12 @@ func _save_match() -> void:
 		GlobalGameData.get_match_input_device(0), GlobalGameData.get_match_input_device(1)
 	]
 	var saved := SavedMatch.create(
-		players, devices, _is_tournament_match(), stadium.night_session, match_data
+		players,
+		devices,
+		GlobalGameData.saved_match_slot(),
+		stadium.night_session,
+		CourtSurface.current.type,
+		match_data
 	)
 	saved.save()
 

@@ -1,10 +1,16 @@
-name: Static checks
+name: Checks
 
 on:
   push:
     branches: [main]
     paths:
       - "**.gd"
+      - "**.tscn"
+      - "**.tres"
+      - "**.po"
+      - "**.glb"
+      - "**.gltf"
+      - project.godot
       - gdlintrc
       - requirements.txt
       - .github/workflows/godot-checks.yml
@@ -12,6 +18,12 @@ on:
     branches: [main]
     paths:
       - "**.gd"
+      - "**.tscn"
+      - "**.tres"
+      - "**.po"
+      - "**.glb"
+      - "**.gltf"
+      - project.godot
       - gdlintrc
       - requirements.txt
       - .github/workflows/godot-checks.yml
@@ -43,7 +55,61 @@ jobs:
 
       # The addons folder is third-party code and is not checked.
       - name: Check formatting
-        run: gdformat --check --diff scenes scripts
+        run: gdformat --check --diff scenes scripts tests
 
       - name: Lint
-        run: gdlint scenes scripts
+        run: gdlint scenes scripts tests
+
+  tests:
+    name: Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GODOT_VERSION: 4.8-stable
+    steps:
+      - uses: actions/checkout@v4
+
+      # The models are kept between runs: downloading them counts against the LFS quota.
+      - name: List the models
+        run: git lfs ls-files --long | cut -d ' ' -f 1 | sort > .lfs-files
+
+      - uses: actions/cache@v4
+        with:
+          path: .git/lfs
+          key: lfs-${{ hashFiles('.lfs-files') }}
+          restore-keys: lfs-
+
+      - name: Download the models
+        run: git lfs pull
+
+      - uses: actions/cache@v4
+        id: godot
+        with:
+          path: ~/godot
+          key: godot-${{ env.GODOT_VERSION }}
+
+      - name: Download Godot
+        if: steps.godot.outputs.cache-hit != 'true'
+        run: |
+          file="Godot_v${GODOT_VERSION}_linux.x86_64"
+          curl --fail --location --output godot.zip \
+            "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/${file}.zip"
+          unzip godot.zip -d ~/godot
+          mv ~/godot/"${file}" ~/godot/godot
+          rm godot.zip
+
+      - uses: actions/cache@v4
+        with:
+          path: .godot
+          key: import-${{ env.GODOT_VERSION }}-${{ github.sha }}
+          restore-keys: import-${{ env.GODOT_VERSION }}-
+
+      # The first import of a clone reports errors about files not imported yet: the tests tell
+      # whether something is really missing.
+      - name: Import the project
+        run: ~/godot/godot --headless --path . --import
+
+      - name: Run the tests
+        run: >
+          ~/godot/godot --headless --audio-driver Dummy --fixed-fps 60 --path .
+          res://tests/test_runner.tscn

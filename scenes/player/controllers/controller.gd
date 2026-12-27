@@ -118,7 +118,7 @@ func walk_to(spot: Variant) -> void:
 
 
 ## Walks back behind the baseline after a point, around to where the next one starts if it is on
-## this side.
+## this side. Between two serves of a point it only takes the steps to its place.
 func stroll_home() -> void:
 	await get_tree().create_timer(STROLL_DELAY, false).timeout
 	if not is_inside_tree() or not is_strolling() or errand != null:
@@ -130,6 +130,11 @@ func stroll_home() -> void:
 		(GameConstants.COURT_LENGTH_HALF + STROLL_BEHIND_BASELINE) * side
 	)
 	var next: Variant = player.session.get_next_position(player)
+	var session: PlaySession = player.session
+	if session.is_serving_again(player) or session.is_serving_again(player.opponent):
+		if next != null and next.distance_to(player.global_position) > STROLL_MIN_DISTANCE:
+			player.request_move_to(next)
+		return
 	if next != null and signf(next.z) == side:
 		home = next
 	var turn := Vector3(
@@ -450,7 +455,7 @@ func _slowed_at_ideal_position(given: Vector3) -> Vector3:
 	if offset.normalized().dot(given.normalized()) < SPOT_HEADING:
 		return given
 	var stopping_speed: float = sqrt(
-		2.0 * MovementController.ARRIVAL_DECELERATION * offset.length()
+		2.0 * MovementController.arrival_deceleration() * offset.length()
 	)
 	return given.limit_length(maxf(stopping_speed / player.move_speed, PASSING_SPEED_FACTOR))
 

@@ -243,7 +243,7 @@ func _first_true(candidates: Dictionary[StringName, bool]) -> StringName:
 func _say_event(event: StringName, topic: int) -> void:
 	if not library.events.has(event):
 		return
-	var choices: Array[CommentaryExchange] = library.events[event].exchanges.filter(_has_names)
+	var choices: Array[CommentaryExchange] = library.events[event].exchanges.filter(_can_say)
 	if choices.size() > 1:
 		choices.erase(_last_said.get(event))
 	if choices.is_empty():
@@ -296,12 +296,13 @@ func _begin_story() -> void:
 		var player_name: String = _player_name(i)
 		if library.player_stories.has(player_name):
 			about_players.append_array(library.player_stories[player_name].exchanges)
-	var untold := func(story: CommentaryExchange) -> bool: return not _told_stories.has(story)
+	var untold := func(story: CommentaryExchange) -> bool:
+		return not _told_stories.has(story) and _can_say(story)
 	var player_choices: Array[CommentaryExchange] = about_players.filter(untold)
 	var choices: Array[CommentaryExchange] = library.stories.exchanges.filter(untold)
 	if choices.is_empty():
 		_told_stories.clear()
-		choices = library.stories.exchanges
+		choices = library.stories.exchanges.filter(_can_say)
 	if not player_choices.is_empty() and randf() < player_story_chance:
 		choices = player_choices
 	if choices.is_empty():
@@ -375,8 +376,11 @@ func _clip(line: CommentaryLine) -> AudioStream:
 	return spoken.excited if line.delivery == CommentaryLine.Delivery.EXCITED else spoken.normal
 
 
-## Whether the names `exchange` needs are recorded (not those of players made by the user).
-func _has_names(exchange: CommentaryExchange) -> bool:
+## Whether `exchange` fits the place and the names it needs are recorded (not those of players made
+## by the user).
+func _can_say(exchange: CommentaryExchange) -> bool:
+	if exchange.us_open_only and not GlobalGameData.is_at_us_open():
+		return false
 	return exchange.lines.all(
 		func(line: CommentaryLine) -> bool:
 			return (

@@ -6,6 +6,8 @@
 ## The serve positions lie on the baseline's back edge; the server stands right behind it (see
 ## Player.place_to_serve). The receive positions give the side and width a returner stands at for an
 ## average depth; how deep it stands is its own (see ReturnPosition).
+## The court, its lines and the surround are of the surface played on (see CourtSurface), and the
+## boards of the tournament (see UsOpenLogos.show_boards).
 ## In a night session the floodlights on the roof light the court instead of the sun.
 class_name Stadium
 extends Node3D
@@ -20,6 +22,14 @@ enum StadiumPosition {
 	RECEIVE_BACK_RIGHT,
 	RECEIVE_BACK_LEFT
 }
+
+## Materials of the hard court the stadium is built with, by their names, and the slogan painted
+## beside the court
+const COURT_MATERIAL: StringName = &"court"
+const LINE_MATERIAL: StringName = &"line"
+const SURROUND_MATERIAL: StringName = &"field"
+const PAINT_MATERIAL: StringName = &"logos"
+const NO_PAINT: Material = preload("res://scenes/court/surfaces/materials/no_paint.tres")
 
 ## Seconds the server has between points
 const SERVE_CLOCK_SECONDS: float = 25.0
@@ -60,18 +70,41 @@ const SERVE_CLOCK_SECONDS: float = 25.0
 @onready var _floodlights: Node3D = $Floodlights
 @onready var _baked_light: LightmapGI = $BakedLight
 @onready var _court_reflections: ReflectionProbe = $CourtReflections
+@onready var _court_model: MeshInstance3D = $Court/CourtModel
+@onready var _courtside: MeshInstance3D = $ArthurAshe/Courtside
 @onready var _benches: Array[Node3D] = [$Courtside/Player1Bench, $Courtside/Player2Bench]
 
 
 func _ready() -> void:
 	_serve_clock_timer.timeout.connect(stop_serve_clocks)
 	set_process(false)
+	_lay_surface(CourtSurface.current)
+	UsOpenLogos.show_boards(GlobalGameData.is_at_us_open())
 	_light_session()
 
 
 func _process(_delta: float) -> void:
 	for clock: ServeClock in _serve_clocks:
 		clock.show_seconds(int(_serve_clock_timer.time_left))
+
+
+## Covers the court and its surround with `surface`.
+func _lay_surface(surface: CourtSurface) -> void:
+	var court_materials: Dictionary[StringName, Material] = {
+		COURT_MATERIAL: surface.court_material, LINE_MATERIAL: surface.line_material
+	}
+	if not surface.shows_paint:
+		court_materials[PAINT_MATERIAL] = NO_PAINT
+	_replace_materials(_court_model, court_materials)
+	_replace_materials(_courtside, {SURROUND_MATERIAL: surface.surround_material})
+
+
+## Shows the surfaces of `model` whose material has one of the names with that material instead.
+func _replace_materials(model: MeshInstance3D, materials: Dictionary[StringName, Material]) -> void:
+	for i in model.mesh.get_surface_count():
+		var built: Material = model.mesh.surface_get_material(i)
+		if built and materials.has(built.resource_name):
+			model.set_surface_override_material(i, materials[built.resource_name])
 
 
 func _light_session() -> void:

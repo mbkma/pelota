@@ -14,6 +14,8 @@ signal ball_spawned(ball: Ball)
 signal controller_changed
 ## Emitted with the rating of the ball just hit and its quality in [0, 1] (see ShotFeedback)
 signal shot_rated(rating: String, quality: float)
+## Emitted when a foot starts to slide over the court `at` a point
+signal slid(at: Vector3, player_velocity: Vector3)
 
 const DISTANCE_THRESHOLD: float = 0.01
 ## The ball is only hit if it passes the racket's strings: within this distance (m) of the sweet
@@ -46,7 +48,7 @@ const SERVE_LINE_GAP: float = 0.02
 ## Acceleration (m/s²) of a player walking between the points
 const STROLL_ACCELERATION: float = 2.2
 ## A strolling player looks at the ground this far (m) ahead.
-const STROLL_GAZE: float = 3.5
+const STROLL_GAZE: float = 10.0
 const EYE_HEIGHT: float = 1.65
 ## A server put to serve at most this far (m) from where it stands steps there
 const SERVE_STEP_DISTANCE: float = 0.5
@@ -72,6 +74,7 @@ const REACH_BACK_TIME: float = 0.35
 @export var opponent: Player
 ## Ball scene spawned as the toss ball when serving.
 @export var ball_scene: PackedScene
+@export var footwork: FootworkModifier
 ## Maximum stroke playback speed used to reach the ball when the swing starts late.
 @export var max_stroke_speed: float = 1.8
 
@@ -82,10 +85,14 @@ const REACH_BACK_TIME: float = 0.35
 ## Base acceleration in m/s² (pros sprint 5 m in ~1.0 s); the player's stats scale it.
 @export var acceleration: float = 11.0
 
-## Current active ball this player tracks and can hit.
-var ball: Ball
+## Current active ball this player tracks and can hit, null once it is gone.
+var ball: Ball:
+	get:
+		return ball if is_instance_valid(ball) else null
 ## Runtime stat profile: the player's stats affected by stamina and pressure.
 var stats: PlayerRuntimeStats
+## How much better (in stat points) the player plays than usual (see SeasonEntry)
+var form: float = 0.0
 ## Runtime mental state used by tactical and execution systems.
 var mental_state: PlayerMentalState
 ## Stroke waiting for the ball or being swung until racket contact.
@@ -152,7 +159,7 @@ var _controller_change_pending: bool = false
 
 func _ready() -> void:
 	mental_state = PlayerMentalState.new(player_data.stats)
-	stats = PlayerRuntimeStats.new(player_data.stats, mental_state)
+	stats = PlayerRuntimeStats.new(player_data.stats, mental_state, form)
 	_stamina = PlayerStamina.new(stats)
 	label_3d.text = player_data.last_name
 	model.load_body(player_data.body)
@@ -166,6 +173,7 @@ func _ready() -> void:
 	_lifecycle_bus.phase_changed.connect(_on_lifecycle_phase_changed)
 	model.animator.stroke_marker_reached.connect(_on_stroke_marker_reached)
 	model.animator.stroke_finished.connect(_on_stroke_animation_finished)
+	footwork.foot_slid.connect(func(at: Vector3) -> void: slid.emit(at, velocity))
 	_add_controller()
 	GlobalGameData.match_input_devices_changed.connect(_on_match_input_devices_changed)
 
@@ -260,7 +268,8 @@ func stop() -> void:
 	_playing_out = false
 	cancel_movement()
 	cancel_stroke()
-	model.hold_ball(false)
+	if not _gestures.has_next_ball():
+		model.hold_ball(false)
 	set_active_ball(null)
 	_lifecycle_bus.end_point(self)
 
@@ -361,7 +370,7 @@ func apply_movement(direction: Vector3, delta: float) -> void:
 	model.velocity = velocity
 	model.watched_point = _watched_point()
 	var leg_yaw: float = _leg_turn.compute_yaw(
-		global_basis.inverse() * velocity, _movement_purpose(), model
+		global_basis.inverse() * velocity, _movement_purpose(), model, _distance_to_go()
 	)
 	model.turn_body_toward(leg_yaw, delta)
 	model.animator.set_locomotion(_locomotion_velocity(velocity, model.body_yaw), delta)
@@ -377,6 +386,14 @@ func apply_movement(direction: Vector3, delta: float) -> void:
 		_stamina.drain_running(_movement.get_velocity().length() / move_speed, delta)
 	else:
 		_stamina.recover(delta)
+
+
+## How far (m) the player still has to go to its movement target, 0 without one (steered by hand).
+func _distance_to_go() -> float:
+	var target: Variant = _movement.get_target()
+	if target == null:
+		return 0.0
+	return Vector2(target.x - global_position.x, target.z - global_position.z).length()
 
 
 func _movement_purpose() -> LegTurn.Purpose:

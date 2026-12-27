@@ -1,15 +1,18 @@
-## The player's stat profile as it plays out in the match: pressure lowers precision, and
-## confidence speeds up recovery.
+## The player's stat profile as it plays out in the match: pressure lowers precision, the
+## form of the season raises or lowers it, and confidence speeds up recovery.
 class_name PlayerRuntimeStats
 extends RefCounted
 
 var _base: PlayerStatsProfile
 var _mental_state: PlayerMentalState
+## Added to the precision, in [-1, 1]
+var _form01: float
 
 
-func _init(profile: PlayerStatsProfile, mental_state: PlayerMentalState) -> void:
+func _init(profile: PlayerStatsProfile, mental_state: PlayerMentalState, form: float = 0.0) -> void:
 	_base = profile
 	_mental_state = mental_state
+	_form01 = form / 100.0
 
 
 func stamina_capacity() -> float:
@@ -41,7 +44,10 @@ func shot_side_skill01(is_backhand: bool) -> float:
 
 
 func shot_control01(stamina01: float) -> float:
-	return _base.shot_control01(stamina01) * lerpf(0.75, 1.0, _mental_state.pressure_modifier())
+	return (
+		_in_form(_base.shot_control01(stamina01))
+		* lerpf(0.75, 1.0, _mental_state.pressure_modifier())
+	)
 
 
 func spin_control01(stroke_type: Stroke.StrokeType, stamina01: float) -> float:
@@ -74,8 +80,15 @@ func volley01() -> float:
 
 
 func serve_accuracy01(stamina01: float) -> float:
-	return _base.serve_accuracy01(stamina01) * lerpf(0.8, 1.0, _mental_state.pressure_modifier())
+	return (
+		_in_form(_base.serve_accuracy01(stamina01))
+		* lerpf(0.8, 1.0, _mental_state.pressure_modifier())
+	)
 
 
 func tactical_net_play01() -> float:
 	return _base.net_play01()
+
+
+func _in_form(skill01: float) -> float:
+	return clampf(skill01 + _form01, 0.0, 1.0)

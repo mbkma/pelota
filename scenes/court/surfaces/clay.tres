@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="CourtSurface" format=3]
+
+[ext_resource type="Script" path="res://scenes/court/surfaces/court_surface.gd" id="surface"]
+[ext_resource type="Material" path="res://scenes/court/surfaces/materials/clay_court.tres" id="court"]
+[ext_resource type="Material" path="res://scenes/court/surfaces/materials/clay_line.tres" id="line"]
+[ext_resource type="Material" path="res://scenes/court/surfaces/materials/clay_surround.tres" id="surround"]
+[ext_resource type="AudioStream" path="res://scenes/court/surfaces/sounds/clay_bounce.tres" id="bounce"]
+[ext_resource type="AudioStream" path="res://scenes/court/surfaces/sounds/clay_step.tres" id="step"]
+[ext_resource type="AudioStream" path="res://scenes/court/surfaces/sounds/clay_slide.tres" id="slide"]
+
+[resource]
+script = ExtResource("surface")
+type = 1
+display_name = "Clay"
+color = Color(0.85, 0.42, 0.22, 1)
+restitution_soft = 0.79
+restitution_hard = 0.61
+speed_retention = 0.5
+topspin_lift = 0.23
+backspin_drop = 0.14
+forward_kick = 0.7
+side_kick = 2.1
+roll_deceleration = 2.4
+acceleration_factor = 0.98
+braking_factor = 0.8
+slide_speed = 1.3
+slide_times = Vector2(-0.45, 0.8)
+return_depth = 0.7
+attack_factor = 0.75
+serve_point_chance = 0.615
+specialist_stats = Array[StringName]([&"topspin_skill", &"stamina", &"consistency", &"agility"])
+specialist_weight = 0.5
+shows_paint = false
+mark_color = Color(0.3, 0.12, 0.07, 0.4)
+slide_db = -4.0
+court_material = ExtResource("court")
+line_material = ExtResource("line")
+surround_material = ExtResource("surround")
+bounce_sound = ExtResource("bounce")
+step_sound = ExtResource("step")
+slide_sound = ExtResource("slide")

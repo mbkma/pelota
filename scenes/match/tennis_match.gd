@@ -54,6 +54,8 @@ func _add_player(team_index: int) -> Player:
 			if team_index == 1
 			else GlobalGameData.selected_match_player
 		)
+	if player.player_data:
+		player.form = GlobalGameData.form_of(player.player_data)
 	player.position = Vector3(0.0, 0.0, START_Z if team_index == 0 else -START_Z)
 	add_child(player)
 	return player
@@ -62,4 +64,4 @@ func _add_player(team_index: int) -> Player:
 ## Records the finished match in the tournament (the player is player 0) and saves it.
 func _record_tournament_match() -> void:
 	GlobalGameData.tournament.record_player_match(match_manager.match_data.score)
-	GlobalGameData.tournament.save()
+	GlobalGameData.save_tournament()

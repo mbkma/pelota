@@ -27,6 +27,7 @@ func _init(player: Player) -> void:
 func spot_for(marker: Vector3, is_second_serve: bool) -> Vector3:
 	var data: PlayerData = _player.player_data
 	var depth: float = data.second_return_depth if is_second_serve else data.first_return_depth
+	depth += CourtSurface.current.return_depth
 	var aside: float = absf(marker.x) + (depth - MARKED_DEPTH) * WIDENING
 	return Vector3(
 		aside * signf(marker.x) + _player.controller.get_return_lean(marker),

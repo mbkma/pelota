@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/tools/translations/update_translations.gd" id="1_update"]
+
+[node name="UpdateTranslations" type="Node"]
+script = ExtResource("1_update")

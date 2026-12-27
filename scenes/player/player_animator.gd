@@ -29,8 +29,9 @@ signal stroke_marker_reached(marker: StringName)
 ## Emitted when the stroke starts to fade out and locomotion takes over again.
 signal stroke_finished
 
-## Emitted right before the pose changes suddenly: another stroke replaces the one playing.
-signal pose_changing
+## Emitted right before the pose changes suddenly: another stroke or gesture replaces the one
+## playing. The body gets into the new pose over `seconds` (0: as fast as it changes strokes).
+signal pose_changing(seconds: float)
 
 const HIT_MARKER: StringName = &"hit"
 const TOSS_MARKER: StringName = &"toss"
@@ -68,9 +69,10 @@ const RUNNING_LEGS_SPEED: Vector2 = Vector2(1.0, 2.5)
 const RUNNING_LEGS_TIME: float = 0.1
 ## Around the hit the player steps into the stroke's own stance unless it really runs: the legs only
 ## go on running between these speeds (m/s) then. The stance is taken from the first to the second
-## of STANCE_TIMES (s from `hit` on the stroke's timeline), and left from the third to the fourth.
+## of STANCE_TIMES (s from `hit` on the stroke's timeline), and left from the third to the fourth:
+## not before the weight went over onto the front foot and the back foot came through.
 const STANCE_LEGS_SPEED: Vector2 = Vector2(2.6, 4.4)
-const STANCE_TIMES: Vector4 = Vector4(-0.85, -0.5, 0.12, 0.4)
+const STANCE_TIMES: Vector4 = Vector4(-0.85, -0.5, 0.3, 0.6)
 ## Seconds of the stroke's timeline after `hit` that play before the stroke may start to fade out:
 ## a clip ending soon after its hit (e.g. at the top of its follow-through) holds its last pose
 ## while it fades, so the follow-through is not faded away.
@@ -114,7 +116,7 @@ const _GESTURE_SEEK: StringName = &"parameters/GestureSeek/seek_request"
 
 ## Whether a standing player waits in the ready stance rather than at ease
 var ready_stance: bool = false
-## Loop the ready stance is: one of the inputs of WaitSelect in the tree (e.g. swaying or hopping)
+## Loop the ready stance is: one of the inputs of WaitSelect in the tree (e.g. swaying)
 var waiting_animation: StringName = READY_ANIMATION:
 	set(value):
 		if value == waiting_animation:
@@ -313,6 +315,8 @@ func play_gesture(
 	hold: bool = false,
 	walking: bool = false
 ) -> void:
+	if _gesture_weight > 0.0 and fade_in_time > 0.0 and animation != _gesture:
+		pose_changing.emit(fade_in_time)
 	_gesture_holds = hold
 	_gesture_walks = walking
 	_gesture_fade_in = fade_in_time
@@ -392,7 +396,7 @@ func play_stroke(
 	stroke: StrokeBlend, speed: float = 1.0, start_time: float = 0.0, hold_marker := &""
 ) -> void:
 	if _stroke_weight > 0.0:
-		pose_changing.emit()
+		pose_changing.emit(0.0)
 	_stroke = stroke
 	_stroke_speed = speed
 	_hold_marker = hold_marker
@@ -410,7 +414,7 @@ func play_stroke(
 ## markers) instead of the playing stroke, as far through it as the playing stroke is: at the
 ## same share between the same markers.
 func change_stroke(stroke: StrokeBlend) -> void:
-	pose_changing.emit()
+	pose_changing.emit(0.0)
 	var previous_keys: PackedFloat32Array = _blend_keys
 	_stroke = stroke
 	_set_stroke_keys()

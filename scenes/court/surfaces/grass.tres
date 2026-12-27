@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="CourtSurface" format=3]
+
+[ext_resource type="Script" path="res://scenes/court/surfaces/court_surface.gd" id="surface"]
+[ext_resource type="Material" path="res://scenes/court/surfaces/materials/grass_court.tres" id="court"]
+[ext_resource type="Material" path="res://scenes/court/surfaces/materials/grass_line.tres" id="line"]
+[ext_resource type="Material" path="res://scenes/court/surfaces/materials/grass_surround.tres" id="surround"]
+[ext_resource type="AudioStream" path="res://scenes/court/surfaces/sounds/grass_bounce.tres" id="bounce"]
+[ext_resource type="AudioStream" path="res://scenes/court/surfaces/sounds/grass_step.tres" id="step"]
+[ext_resource type="AudioStream" path="res://scenes/court/surfaces/sounds/grass_slide.tres" id="slide"]
+
+[resource]
+script = ExtResource("surface")
+type = 2
+display_name = "Grass"
+color = Color(0.45, 0.68, 0.27, 1)
+restitution_soft = 0.7
+restitution_hard = 0.55
+speed_retention = 0.7
+topspin_lift = 0.13
+backspin_drop = 0.3
+forward_kick = 0.9
+side_kick = 1.8
+roll_deceleration = 3.0
+acceleration_factor = 0.95
+braking_factor = 0.85
+slide_speed = 2.0
+return_depth = -0.3
+attack_factor = 1.25
+serve_point_chance = 0.67
+specialist_stats = Array[StringName]([&"serve_power", &"slice_skill", &"volley_skill", &"net_play"])
+specialist_weight = 0.4
+shows_paint = false
+slide_db = -9.0
+court_material = ExtResource("court")
+line_material = ExtResource("line")
+surround_material = ExtResource("surround")
+bounce_sound = ExtResource("bounce")
+step_sound = ExtResource("step")
+slide_sound = ExtResource("slide")

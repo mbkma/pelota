@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/season/ranking_row.gd" id="1_row"]
+[ext_resource type="PackedScene" uid="uid://3sd6kfiu4wcd" path="res://scenes/tournament/draw/country_flag.tscn" id="2_flag"]
+
+[node name="RankingRow" type="HBoxContainer"]
+script = ExtResource("1_row")
+theme_override_constants/separation = 10
+
+[node name="RankLabel" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"BoldLabel"
+theme_override_font_sizes/font_size = 18
+text = "1"
+custom_minimum_size = Vector2(38, 0)
+horizontal_alignment = 2
+
+[node name="CountryFlag" parent="." instance=ExtResource("2_flag")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="NameLabel" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "C. Alcaraz"
+size_flags_horizontal = 3
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="PointsLabel" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+theme_override_font_sizes/font_size = 18
+text = "11500"
+horizontal_alignment = 2

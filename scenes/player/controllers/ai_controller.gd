@@ -159,7 +159,9 @@ func get_current_phase() -> Phase:
 
 
 func ball_changed(_ball: Ball) -> void:
-	_reset_to_anticipation()
+	# The ball the server tosses is not one to return.
+	if _current_phase != Phase.SERVING:
+		_reset_to_anticipation()
 
 
 func on_lifecycle_phase_changed(current_phase: MatchLifecycleBus.Phase) -> void:
@@ -349,8 +351,9 @@ func _volley_step(trajectory: Array[TrajectoryStep]) -> TrajectoryStep:
 
 
 ## After hitting, maybe follows a good offensive shot to the net, then covers the angles of the
-## reply. An approach starts right away; otherwise the AI recovers after the follow-through. A
-## net player that had to play a groundstroke gives the net up.
+## reply. An approach starts right away; otherwise the AI recovers after the follow-through. After
+## a serve that misses it stays where it is, to serve again. A net player that had to play a
+## groundstroke gives the net up.
 func _on_player_ball_hit() -> void:
 	var hit_stroke: Stroke = player.queued_stroke
 	var landing: TrajectoryStep = _predicted_landing()
@@ -373,7 +376,7 @@ func _on_player_ball_hit() -> void:
 	_recovering = not approaches
 	if approaches:
 		player.request_move_to(recovery)
-	else:
+	elif hit_stroke.stroke_type != Stroke.StrokeType.SERVE or _is_serve_in(landing):
 		player.move_to_defensive_position(recovery)
 	_strategy.stroke_hit(hit_stroke.stroke_target)
 	_reset_to_anticipation()
@@ -417,6 +420,18 @@ func _predicted_landing() -> TrajectoryStep:
 		if step.bounces > 0:
 			return step if signf(step.point.z) != signf(player.global_position.z) else null
 	return null
+
+
+## Whether a serve landing at `landing` is in the service box diagonally across.
+func _is_serve_in(landing: TrajectoryStep) -> bool:
+	if landing == null:
+		return false
+	var across: float = -landing.point.x * signf(player.global_position.x)
+	return (
+		absf(landing.point.z) <= GameConstants.SERVICE_LINE + Ball.RADIUS
+		and across >= -Ball.RADIUS
+		and across <= GameConstants.COURT_WIDTH_HALF + Ball.RADIUS
+	)
 
 
 ## Baseline depth (m from the net) the AI's play style recovers to.

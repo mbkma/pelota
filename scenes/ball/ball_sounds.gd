@@ -1,5 +1,5 @@
-## Sounds of the ball on the court, heard from where it is: its bounce, louder the harder it comes
-## down, the net it runs into and the net cord it clips.
+## Sounds of the ball on the court, heard from where it is: its bounce (see CourtSurface), louder
+## the harder it comes down, the net it runs into and the net cord it clips.
 class_name BallSounds
 extends AudioStreamPlayer3D
 
@@ -7,7 +7,6 @@ extends AudioStreamPlayer3D
 const SOFT_DB: float = -18.0
 
 @export var ball: Ball
-@export var bounce: AudioStream
 @export var net: AudioStream
 @export var net_cord: AudioStream
 ## Speeds (m/s) between which a bounce gets louder (downward), and a ball into the net
@@ -25,7 +24,10 @@ func _ready() -> void:
 
 
 func _on_ball_on_ground() -> void:
-	_play(bounce, inverse_lerp(bounce_speeds.x, bounce_speeds.y, absf(ball.impact.y)))
+	_play(
+		ball.surface.bounce_sound,
+		inverse_lerp(bounce_speeds.x, bounce_speeds.y, absf(ball.impact.y))
+	)
 
 
 func _on_ball_on_net() -> void:

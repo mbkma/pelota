@@ -1,6 +1,7 @@
 [gd_resource type="Theme" format=3 uid="uid://bf5jbkqr0wloq"]
 
-[ext_resource type="FontFile" uid="uid://bkyrq2b8hve32" path="res://assets/fonts/Outfit-Regular.otf" id="1_font"]
+[ext_resource type="FontVariation" path="res://assets/fonts/figtree_regular.tres" id="1_font"]
+[ext_resource type="FontVariation" path="res://assets/fonts/figtree_bold.tres" id="2_font"]
 
 [sub_resource type="StyleBoxFlat" id="avatar"]
 content_margin_left = 0.0
@@ -17,11 +18,6 @@ corner_radius_top_left = 999
 corner_radius_top_right = 999
 corner_radius_bottom_right = 999
 corner_radius_bottom_left = 999
-
-[sub_resource type="FontVariation" id="font_bold"]
-base_font = ExtResource("1_font")
-variation_embolden = 0.6
-spacing_glyph = 1
 
 [sub_resource type="StyleBoxFlat" id="badge_amber"]
 content_margin_left = 8.0
@@ -623,7 +619,7 @@ Avatar/base_type = &"PanelContainer"
 Avatar/styles/panel = SubResource("avatar")
 AvatarLabel/base_type = &"Label"
 AvatarLabel/colors/font_color = Color(0.933, 0.843, 0.553, 1)
-AvatarLabel/fonts/font = SubResource("font_bold")
+AvatarLabel/fonts/font = ExtResource("2_font")
 BadgeAmber/base_type = &"PanelContainer"
 BadgeAmber/styles/panel = SubResource("badge_amber")
 BadgePurple/base_type = &"PanelContainer"
@@ -633,14 +629,14 @@ BadgeRed/styles/panel = SubResource("badge_red")
 BadgeTeal/base_type = &"PanelContainer"
 BadgeTeal/styles/panel = SubResource("badge_teal")
 BoldLabel/base_type = &"Label"
-BoldLabel/fonts/font = SubResource("font_bold")
+BoldLabel/fonts/font = ExtResource("2_font")
 Button/colors/font_color = Color(0.933, 0.843, 0.553, 1)
 Button/colors/font_disabled_color = Color(0.933, 0.843, 0.553, 0.4)
 Button/colors/font_focus_color = Color(0.933, 0.843, 0.553, 1)
 Button/colors/font_hover_color = Color(0.141, 0.102, 0.188, 1)
 Button/colors/font_hover_pressed_color = Color(0.933, 0.843, 0.553, 1)
 Button/colors/font_pressed_color = Color(0.933, 0.843, 0.553, 1)
-Button/fonts/font = SubResource("font_bold")
+Button/fonts/font = ExtResource("2_font")
 Button/styles/disabled = SubResource("button_disabled")
 Button/styles/focus = SubResource("button_focus")
 Button/styles/hover = SubResource("button_hover")
@@ -650,7 +646,7 @@ Button/styles/pressed = SubResource("button_pressed")
 CardTitleLabel/base_type = &"Label"
 CardTitleLabel/colors/font_color = Color(1, 0.714, 0.196, 1)
 CardTitleLabel/font_sizes/font_size = 22
-CardTitleLabel/fonts/font = SubResource("font_bold")
+CardTitleLabel/fonts/font = ExtResource("2_font")
 ChampionCard/base_type = &"PanelContainer"
 ChampionCard/styles/panel = SubResource("draw_card_champion")
 CheckBox/colors/font_color = Color(0.933, 0.843, 0.553, 1)
@@ -686,7 +682,7 @@ HSlider/styles/grabber_area_highlight = SubResource("slider_fill")
 HSlider/styles/slider = SubResource("slider")
 InkLabel/base_type = &"Label"
 InkLabel/colors/font_color = Color(0.141, 0.102, 0.188, 1)
-InkLabel/fonts/font = SubResource("font_bold")
+InkLabel/fonts/font = ExtResource("2_font")
 Label/colors/font_color = Color(0.933, 0.843, 0.553, 1)
 Label/colors/font_outline_color = Color(0.141, 0.102, 0.188, 1)
 Label/colors/font_shadow_color = Color(0.141, 0.102, 0.188, 0.8)
@@ -702,7 +698,7 @@ MenuButton/colors/font_focus_color = Color(0.933, 0.843, 0.553, 1)
 MenuButton/colors/font_hover_color = Color(0.141, 0.102, 0.188, 1)
 MenuButton/colors/font_hover_pressed_color = Color(0.933, 0.843, 0.553, 1)
 MenuButton/colors/font_pressed_color = Color(0.933, 0.843, 0.553, 1)
-MenuButton/fonts/font = SubResource("font_bold")
+MenuButton/fonts/font = ExtResource("2_font")
 MenuButton/styles/disabled = SubResource("button_disabled")
 MenuButton/styles/focus = SubResource("button_focus")
 MenuButton/styles/hover = SubResource("button_hover")
@@ -718,7 +714,7 @@ OptionButton/colors/font_focus_color = Color(0.933, 0.843, 0.553, 1)
 OptionButton/colors/font_hover_color = Color(0.141, 0.102, 0.188, 1)
 OptionButton/colors/font_hover_pressed_color = Color(0.933, 0.843, 0.553, 1)
 OptionButton/colors/font_pressed_color = Color(0.933, 0.843, 0.553, 1)
-OptionButton/fonts/font = SubResource("font_bold")
+OptionButton/fonts/font = ExtResource("2_font")
 OptionButton/styles/disabled = SubResource("button_disabled")
 OptionButton/styles/focus = SubResource("button_focus")
 OptionButton/styles/hover = SubResource("button_hover")
@@ -759,14 +755,14 @@ SpinBox/styles/focus = SubResource("field_focus")
 TabBar/colors/font_hovered_color = Color(0.933, 0.843, 0.553, 1)
 TabBar/colors/font_selected_color = Color(0.141, 0.102, 0.188, 1)
 TabBar/colors/font_unselected_color = Color(0.933, 0.843, 0.553, 0.75)
-TabBar/fonts/font = SubResource("font_bold")
+TabBar/fonts/font = ExtResource("2_font")
 TabBar/styles/tab_hovered = SubResource("tab_hover")
 TabBar/styles/tab_selected = SubResource("tab_selected")
 TabBar/styles/tab_unselected = SubResource("tab_unselected")
 TabContainer/colors/font_hovered_color = Color(0.933, 0.843, 0.553, 1)
 TabContainer/colors/font_selected_color = Color(0.141, 0.102, 0.188, 1)
 TabContainer/colors/font_unselected_color = Color(0.933, 0.843, 0.553, 0.75)
-TabContainer/fonts/font = SubResource("font_bold")
+TabContainer/fonts/font = ExtResource("2_font")
 TabContainer/styles/panel = SubResource("panel")
 TabContainer/styles/tab_hovered = SubResource("tab_hover")
 TabContainer/styles/tab_selected = SubResource("tab_selected")

@@ -18,24 +18,6 @@ script = ExtResource("2_clip")
 animation = &"deminaur_forehand_down"
 stroke_types = Array[int]([0])
 
-[sub_resource type="Resource" id="StrokeClip_deminaur_forehand_return"]
-script = ExtResource("2_clip")
-animation = &"deminaur_forehand_return"
-stroke_types = Array[int]([0])
-returns_serve = true
-
-[sub_resource type="Resource" id="StrokeClip_deminaur_forehand_return_up"]
-script = ExtResource("2_clip")
-animation = &"deminaur_forehand_return_up"
-stroke_types = Array[int]([0])
-returns_serve = true
-
-[sub_resource type="Resource" id="StrokeClip_deminaur_forehand_return_down"]
-script = ExtResource("2_clip")
-animation = &"deminaur_forehand_return_down"
-stroke_types = Array[int]([0])
-returns_serve = true
-
 [sub_resource type="Resource" id="StrokeClip_deminaur_forehand_2"]
 script = ExtResource("2_clip")
 animation = &"deminaur_forehand_2"
@@ -87,24 +69,6 @@ script = ExtResource("2_clip")
 animation = &"deminaur_backhand_down"
 stroke_types = Array[int]([2])
 
-[sub_resource type="Resource" id="StrokeClip_deminaur_backhand_return"]
-script = ExtResource("2_clip")
-animation = &"deminaur_backhand_return"
-stroke_types = Array[int]([2])
-returns_serve = true
-
-[sub_resource type="Resource" id="StrokeClip_deminaur_backhand_return_up"]
-script = ExtResource("2_clip")
-animation = &"deminaur_backhand_return_up"
-stroke_types = Array[int]([2])
-returns_serve = true
-
-[sub_resource type="Resource" id="StrokeClip_deminaur_backhand_return_down"]
-script = ExtResource("2_clip")
-animation = &"deminaur_backhand_return_down"
-stroke_types = Array[int]([2])
-returns_serve = true
-
 [sub_resource type="Resource" id="StrokeClip_deminaur_backhand_2"]
 script = ExtResource("2_clip")
 animation = &"deminaur_backhand_2"
@@ -136,6 +100,6 @@ version = 1
 
 [resource]
 script = ExtResource("1_style")
-clips = Array[ExtResource("2_clip")]([SubResource("StrokeClip_deminaur_forehand"), SubResource("StrokeClip_deminaur_forehand_up"), SubResource("StrokeClip_deminaur_forehand_down"), SubResource("StrokeClip_deminaur_forehand_return"), SubResource("StrokeClip_deminaur_forehand_return_up"), SubResource("StrokeClip_deminaur_forehand_return_down"), SubResource("StrokeClip_deminaur_forehand_2"), SubResource("StrokeClip_deminaur_forehand_2_up"), SubResource("StrokeClip_deminaur_forehand_2_down"), SubResource("StrokeClip_deminaur_forehand_3"), SubResource("StrokeClip_deminaur_forehand_3_up"), SubResource("StrokeClip_deminaur_forehand_3_down"), SubResource("StrokeClip_deminaur_backhand"), SubResource("StrokeClip_deminaur_backhand_up"), SubResource("StrokeClip_deminaur_backhand_down"), SubResource("StrokeClip_deminaur_backhand_return"), SubResource("StrokeClip_deminaur_backhand_return_up"), SubResource("StrokeClip_deminaur_backhand_return_down"), SubResource("StrokeClip_deminaur_backhand_2"), SubResource("StrokeClip_deminaur_backhand_2_up"), SubResource("StrokeClip_deminaur_backhand_2_down"), SubResource("StrokeClip_deminaur_serve"), SubResource("StrokeClip_deminaur_serve_2")])
+clips = Array[ExtResource("2_clip")]([SubResource("StrokeClip_deminaur_forehand"), SubResource("StrokeClip_deminaur_forehand_up"), SubResource("StrokeClip_deminaur_forehand_down"), SubResource("StrokeClip_deminaur_forehand_2"), SubResource("StrokeClip_deminaur_forehand_2_up"), SubResource("StrokeClip_deminaur_forehand_2_down"), SubResource("StrokeClip_deminaur_forehand_3"), SubResource("StrokeClip_deminaur_forehand_3_up"), SubResource("StrokeClip_deminaur_forehand_3_down"), SubResource("StrokeClip_deminaur_backhand"), SubResource("StrokeClip_deminaur_backhand_up"), SubResource("StrokeClip_deminaur_backhand_down"), SubResource("StrokeClip_deminaur_backhand_2"), SubResource("StrokeClip_deminaur_backhand_2_up"), SubResource("StrokeClip_deminaur_backhand_2_down"), SubResource("StrokeClip_deminaur_serve"), SubResource("StrokeClip_deminaur_serve_2")])
 serve_bounce = &"deminaur_serve_bounce"
 version_bounces = Array[StringName]([&"deminaur_serve_2_bounce"])

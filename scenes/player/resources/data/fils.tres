@@ -14,7 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://ba7otoxxvbku4" path="res://assets/models/players/fils/fils.glb" id="6_getwj"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/faces/fils.png" id="face"]
 [ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/fils.tres" id="fils_style"]
-[ext_resource type="Resource" path="res://scenes/player/resources/return_styles/hop.tres" id="return_style"]
+[ext_resource type="Resource" path="res://scenes/player/resources/return_styles/sway.tres" id="return_style"]
 
 [sub_resource type="Resource" id="Resource_flp8t"]
 script = ExtResource("2_dsyfm")

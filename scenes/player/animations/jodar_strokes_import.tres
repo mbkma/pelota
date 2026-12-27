@@ -67,60 +67,6 @@ markers = Dictionary[StringName, float]({
 &"toss": 0.867
 })
 
-[sub_resource type="Resource" id="jodar_forehand_return"]
-script = ExtResource("2_clip")
-source = &"jodar_forehand_return_built"
-name = &"jodar_forehand_return"
-markers = Dictionary[StringName, float]({
-&"hit": 0.553,
-&"swing": 0.42
-})
-
-[sub_resource type="Resource" id="jodar_forehand_return_down"]
-script = ExtResource("2_clip")
-source = &"jodar_forehand_return_down_built"
-name = &"jodar_forehand_return_down"
-markers = Dictionary[StringName, float]({
-&"hit": 0.553,
-&"swing": 0.42
-})
-
-[sub_resource type="Resource" id="jodar_forehand_return_up"]
-script = ExtResource("2_clip")
-source = &"jodar_forehand_return_up_built"
-name = &"jodar_forehand_return_up"
-markers = Dictionary[StringName, float]({
-&"hit": 0.553,
-&"swing": 0.42
-})
-
-[sub_resource type="Resource" id="jodar_backhand_return"]
-script = ExtResource("2_clip")
-source = &"jodar_backhand_return_built"
-name = &"jodar_backhand_return"
-markers = Dictionary[StringName, float]({
-&"hit": 0.537,
-&"swing": 0.42
-})
-
-[sub_resource type="Resource" id="jodar_backhand_return_down"]
-script = ExtResource("2_clip")
-source = &"jodar_backhand_return_down_built"
-name = &"jodar_backhand_return_down"
-markers = Dictionary[StringName, float]({
-&"hit": 0.537,
-&"swing": 0.42
-})
-
-[sub_resource type="Resource" id="jodar_backhand_return_up"]
-script = ExtResource("2_clip")
-source = &"jodar_backhand_return_up_built"
-name = &"jodar_backhand_return_up"
-markers = Dictionary[StringName, float]({
-&"hit": 0.537,
-&"swing": 0.42
-})
-
 [sub_resource type="Resource" id="jodar_serve_bounce"]
 script = ExtResource("2_clip")
 source = &"jodar_serve_bounce_built"
@@ -134,4 +80,4 @@ markers = Dictionary[StringName, float]({
 [resource]
 script = ExtResource("1_set")
 output_dir = "res://scenes/player/animations"
-clips = Array[ExtResource("2_clip")]([SubResource("jodar_forehand"), SubResource("jodar_forehand_down"), SubResource("jodar_forehand_up"), SubResource("jodar_backhand"), SubResource("jodar_backhand_down"), SubResource("jodar_backhand_up"), SubResource("jodar_serve"), SubResource("jodar_serve_bounce"), SubResource("jodar_forehand_return"), SubResource("jodar_forehand_return_down"), SubResource("jodar_forehand_return_up"), SubResource("jodar_backhand_return"), SubResource("jodar_backhand_return_down"), SubResource("jodar_backhand_return_up")])
+clips = Array[ExtResource("2_clip")]([SubResource("jodar_forehand"), SubResource("jodar_forehand_down"), SubResource("jodar_forehand_up"), SubResource("jodar_backhand"), SubResource("jodar_backhand_down"), SubResource("jodar_backhand_up"), SubResource("jodar_serve"), SubResource("jodar_serve_bounce")])

@@ -18,11 +18,10 @@ signal foot_slid(at: Vector3)
 
 enum FootState { SWINGING, PLANTED, STEPPING }
 
-## Seconds before and after contact between which a braking player may slide
-const SLIDE_TIMES: Vector2 = Vector2(-0.3, 0.7)
-
 const HIPS_BONE: StringName = &"Hips"
 const GRAVITY: float = 9.8
+## Slower than this (m/s) the player does not walk: only lifted feet swing.
+const WALKING_SPEED: float = 0.5
 
 @export var model: Model
 @export_group("Planting")
@@ -30,12 +29,15 @@ const GRAVITY: float = 9.8
 ## animation has lifted it.
 @export_range(0.0, 0.1, 0.005, "suffix:m") var plant_height: float = 0.02
 @export_range(0.0, 0.2, 0.005, "suffix:m") var lift_height: float = 0.045
+## A foot the animation moves over the ground faster than this share of the player's speed swings to
+## its next step, however low it passes.
+@export_range(0.1, 2.0, 0.05) var swing_speed_share: float = 0.45
 ## Seconds in which a lifted foot gets back to the animation
 @export_range(0.01, 0.3, 0.01, "suffix:s") var release_time: float = 0.07
 @export_group("Steps")
 ## A planted foot steps once the animation has it farther away than this, standing and moving.
 @export_range(0.02, 0.5, 0.01, "suffix:m") var standing_tolerance: float = 0.09
-@export_range(0.02, 0.6, 0.01, "suffix:m") var moving_tolerance: float = 0.2
+@export_range(0.02, 0.6, 0.01, "suffix:m") var moving_tolerance: float = 0.28
 @export_range(0.05, 0.5, 0.01, "suffix:s") var step_time: float = 0.17
 @export_range(0.0, 0.2, 0.005, "suffix:m") var step_lift: float = 0.05
 ## A foot this far off steps even while the other one does.
@@ -58,9 +60,8 @@ const GRAVITY: float = 9.8
 @export_range(0.0, 2.0, 0.05) var lunge_step: float = 0.9
 @export_range(0.0, 1.0, 0.05) var lunge_sink: float = 0.22
 @export_group("Slide")
-## Speed from which a player braking for a stroke slides rather than steps, and share of its speed
-## the sliding foot moves with
-@export_range(0.5, 6.0, 0.1, "suffix:m/s") var slide_speed: float = 2.2
+## Share of its speed the foot of a player moves with that slides, braking for a stroke; when it
+## does depends on the court (see CourtSurface.slide_speed)
 @export_range(0.0, 1.0, 0.05) var slide_share: float = 0.8
 
 var _legs: Array[Leg] = []
@@ -93,6 +94,10 @@ class Leg:
 	var foot_pose: Transform3D
 	var toes_from_foot: Vector3
 	var height: float
+	## How fast (m/s) the animation moves the foot over the ground
+	var speed: float = 0.0
+	## Whether the foot is on its way to the next step
+	var swings: bool = false
 
 	func _init(skeleton: Skeleton3D, side: String) -> void:
 		upper = skeleton.find_bone(side + "UpperLeg")
@@ -116,7 +121,7 @@ func _process_modification_with_delta(delta: float) -> void:
 	)
 	_previous_position = position
 	for leg in _legs:
-		_read_animation(skeleton, leg)
+		_read_animation(skeleton, leg, delta)
 	if teleported:
 		_start_anew()
 	_update_weight(delta)
@@ -135,14 +140,21 @@ func _start_anew() -> void:
 		leg.position = leg.animated
 
 
-func _read_animation(skeleton: Skeleton3D, leg: Leg) -> void:
+func _read_animation(skeleton: Skeleton3D, leg: Leg, delta: float) -> void:
 	leg.foot_pose = skeleton.get_bone_global_pose(leg.foot)
 	var toes: Vector3 = skeleton.get_bone_global_pose(leg.toes).origin
 	leg.toes_from_foot = toes - leg.foot_pose.origin
 	leg.height = minf(toes.y - leg.toes_height, leg.foot_pose.origin.y - leg.foot_height)
 	# A foot the animation has below the ground stands on it.
 	toes.y -= minf(leg.height, 0.0)
-	leg.animated = skeleton.global_transform * toes
+	var animated: Vector3 = skeleton.global_transform * toes
+	leg.speed = Vector2(animated.x - leg.animated.x, animated.z - leg.animated.z).length() / delta
+	leg.animated = animated
+	var speed: float = model.velocity.length()
+	leg.swings = (
+		leg.height > lift_height
+		or (speed > WALKING_SPEED and leg.speed > speed * swing_speed_share)
+	)
 
 
 func _update_weight(delta: float) -> void:
@@ -183,11 +195,12 @@ func _lunge(skeleton: Skeleton3D) -> void:
 ## Whether the foot of `leg` slides over the court: the front one of a player braking in a stroke.
 func _is_sliding(leg: Leg, other: Leg) -> bool:
 	var from_contact: float = model.animator.get_seconds_from_contact()
-	if from_contact < SLIDE_TIMES.x or from_contact > SLIDE_TIMES.y:
+	var surface: CourtSurface = CourtSurface.current
+	if from_contact < surface.slide_times.x or from_contact > surface.slide_times.y:
 		return false
 	var velocity: Vector3 = model.velocity
 	return (
-		velocity.length() > slide_speed
+		velocity.length() > surface.slide_speed
 		and _acceleration.dot(velocity) < 0.0
 		and (leg.position - other.position).dot(velocity) > 0.0
 	)
@@ -199,7 +212,7 @@ func _update_foot(leg: Leg, other: Leg, delta: float) -> void:
 		FootState.SWINGING:
 			leg.offset *= exp(-delta / release_time)
 			leg.position = leg.animated + leg.offset
-			if leg.height < plant_height:
+			if leg.height < plant_height and not leg.swings:
 				_plant(leg)
 		FootState.PLANTED:
 			var was_sliding: bool = leg.is_sliding
@@ -214,7 +227,7 @@ func _update_foot(leg: Leg, other: Leg, delta: float) -> void:
 			var tolerance: float = lerpf(
 				standing_tolerance, moving_tolerance, clampf(speed / 1.5, 0.0, 1.0)
 			)
-			if leg.height > lift_height:
+			if leg.swings:
 				_release(leg)
 			elif (
 				off.length() > urgent_tolerance
@@ -224,7 +237,7 @@ func _update_foot(leg: Leg, other: Leg, delta: float) -> void:
 				leg.step_start = leg.position
 				leg.step_progress = 0.0
 		FootState.STEPPING:
-			if leg.height > lift_height:
+			if leg.swings:
 				_release(leg)
 				return
 			leg.step_progress = minf(leg.step_progress + delta / step_time, 1.0)
