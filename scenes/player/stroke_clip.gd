@@ -17,6 +17,10 @@ enum Stance { ANY, OPEN, CLOSED }
 @export var returns_serve: bool = false
 ## The stance this clip is hit in.
 @export var stance: Stance = Stance.ANY
+## Which of the player's versions of the stroke this clip belongs to, from 0: a player who hits a
+## stroke in several ways picks one for every ball (see Model.update_stance). The clips of one
+## version are the stroke at different heights.
+@export var version: int = 0
 
 
 func supports(stroke_type: Stroke.StrokeType) -> bool:

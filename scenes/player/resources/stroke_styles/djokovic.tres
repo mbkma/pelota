@@ -1,0 +1,128 @@
+[gd_resource type="Resource" script_class="StrokeStyle" format=3]
+
+[ext_resource type="Script" uid="uid://cd7gmjbx4gtio" path="res://scenes/player/stroke_style.gd" id="1_style"]
+[ext_resource type="Script" uid="uid://bdi2jtuqtbtwe" path="res://scenes/player/stroke_clip.gd" id="2_clip"]
+
+[sub_resource type="Resource" id="StrokeClip_djokovic_forehand_2"]
+script = ExtResource("2_clip")
+animation = &"djokovic_forehand_2"
+stroke_types = Array[int]([0])
+version = 1
+
+[sub_resource type="Resource" id="StrokeClip_djokovic_forehand_2_up"]
+script = ExtResource("2_clip")
+animation = &"djokovic_forehand_2_up"
+stroke_types = Array[int]([0])
+version = 1
+
+[sub_resource type="Resource" id="StrokeClip_djokovic_forehand_2_down"]
+script = ExtResource("2_clip")
+animation = &"djokovic_forehand_2_down"
+stroke_types = Array[int]([0])
+version = 1
+
+[sub_resource type="Resource" id="StrokeClip_djokovic_backhand_2"]
+script = ExtResource("2_clip")
+animation = &"djokovic_backhand_2"
+stroke_types = Array[int]([2])
+version = 1
+
+[sub_resource type="Resource" id="StrokeClip_djokovic_backhand_2_up"]
+script = ExtResource("2_clip")
+animation = &"djokovic_backhand_2_up"
+stroke_types = Array[int]([2])
+version = 1
+
+[sub_resource type="Resource" id="StrokeClip_djokovic_backhand_2_down"]
+script = ExtResource("2_clip")
+animation = &"djokovic_backhand_2_down"
+stroke_types = Array[int]([2])
+version = 1
+
+[sub_resource type="Resource" id="StrokeClip_djokovic_serve_2"]
+script = ExtResource("2_clip")
+animation = &"djokovic_serve_2"
+stroke_types = Array[int]([3])
+version = 1
+
+[sub_resource type="Resource" id="StrokeClip_serve"]
+script = ExtResource("2_clip")
+animation = &"serve"
+stroke_types = Array[int]([3])
+
+[sub_resource type="Resource" id="StrokeClip_backhand"]
+script = ExtResource("2_clip")
+animation = &"backhand"
+stroke_types = Array[int]([2])
+stance = 1
+
+[sub_resource type="Resource" id="StrokeClip_backhand_down"]
+script = ExtResource("2_clip")
+animation = &"backhand_down"
+stroke_types = Array[int]([2])
+stance = 1
+
+[sub_resource type="Resource" id="StrokeClip_backhand_up"]
+script = ExtResource("2_clip")
+animation = &"backhand_up"
+stroke_types = Array[int]([2])
+stance = 1
+
+[sub_resource type="Resource" id="StrokeClip_forehand"]
+script = ExtResource("2_clip")
+animation = &"forehand"
+stroke_types = Array[int]([0])
+stance = 1
+
+[sub_resource type="Resource" id="StrokeClip_forehand_down"]
+script = ExtResource("2_clip")
+animation = &"forehand_down"
+stroke_types = Array[int]([0])
+stance = 1
+
+[sub_resource type="Resource" id="StrokeClip_forehand_up"]
+script = ExtResource("2_clip")
+animation = &"forehand_up"
+stroke_types = Array[int]([0])
+stance = 1
+
+[sub_resource type="Resource" id="StrokeClip_djokovic_forehand_closed"]
+script = ExtResource("2_clip")
+animation = &"djokovic_forehand_closed"
+stroke_types = Array[int]([0])
+stance = 2
+
+[sub_resource type="Resource" id="StrokeClip_djokovic_forehand_closed_down"]
+script = ExtResource("2_clip")
+animation = &"djokovic_forehand_closed_down"
+stroke_types = Array[int]([0])
+stance = 2
+
+[sub_resource type="Resource" id="StrokeClip_djokovic_forehand_closed_up"]
+script = ExtResource("2_clip")
+animation = &"djokovic_forehand_closed_up"
+stroke_types = Array[int]([0])
+stance = 2
+
+[sub_resource type="Resource" id="StrokeClip_djokovic_backhand_closed"]
+script = ExtResource("2_clip")
+animation = &"djokovic_backhand_closed"
+stroke_types = Array[int]([2])
+stance = 2
+
+[sub_resource type="Resource" id="StrokeClip_djokovic_backhand_closed_down"]
+script = ExtResource("2_clip")
+animation = &"djokovic_backhand_closed_down"
+stroke_types = Array[int]([2])
+stance = 2
+
+[sub_resource type="Resource" id="StrokeClip_djokovic_backhand_closed_up"]
+script = ExtResource("2_clip")
+animation = &"djokovic_backhand_closed_up"
+stroke_types = Array[int]([2])
+stance = 2
+
+[resource]
+script = ExtResource("1_style")
+clips = Array[ExtResource("2_clip")]([SubResource("StrokeClip_djokovic_forehand_2"), SubResource("StrokeClip_djokovic_forehand_2_up"), SubResource("StrokeClip_djokovic_forehand_2_down"), SubResource("StrokeClip_djokovic_backhand_2"), SubResource("StrokeClip_djokovic_backhand_2_up"), SubResource("StrokeClip_djokovic_backhand_2_down"), SubResource("StrokeClip_djokovic_serve_2"), SubResource("StrokeClip_serve"), SubResource("StrokeClip_backhand"), SubResource("StrokeClip_backhand_down"), SubResource("StrokeClip_backhand_up"), SubResource("StrokeClip_forehand"), SubResource("StrokeClip_forehand_down"), SubResource("StrokeClip_forehand_up"), SubResource("StrokeClip_djokovic_forehand_closed"), SubResource("StrokeClip_djokovic_forehand_closed_down"), SubResource("StrokeClip_djokovic_forehand_closed_up"), SubResource("StrokeClip_djokovic_backhand_closed"), SubResource("StrokeClip_djokovic_backhand_closed_down"), SubResource("StrokeClip_djokovic_backhand_closed_up")])
+version_bounces = Array[StringName]([&"djokovic_serve_2_bounce"])

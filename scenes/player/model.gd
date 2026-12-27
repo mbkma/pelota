@@ -146,6 +146,12 @@ var _reach_share: float = 0.0
 var _stance_chosen: bool = false
 ## How fast (rad/s) the body turns now
 var _turn_velocity: float = 0.0
+## Which version of its strokes the player swings next, of those there are (see StrokeClip.version),
+## and which of its serve
+var _version: int = 0
+var _serve_version: int = 0
+## The gestures bouncing the ball before each version of the serve
+var _serve_bounces: Array[StringName] = [DEFAULT_SERVE_BOUNCE]
 ## The stroke clips the player swings: stroke_clips with the player's own (see load_stroke_style)
 var _swung_clips: Array[StrokeClip] = []
 ## Where the racket's sweet spot meets the ball in the stroke clips asked for so far, in model space
@@ -252,7 +258,12 @@ func forehand_direction() -> Vector3:
 ## Swings the strokes of `style` in place of the model's; none swings the model's.
 func load_stroke_style(style: StrokeStyle) -> void:
 	_swung_clips = style.applied_to(stroke_clips) if style else stroke_clips
-	serve_bounce = style.serve_bounce if style else DEFAULT_SERVE_BOUNCE
+	_serve_bounces.clear()
+	_serve_bounces.append(style.serve_bounce if style else DEFAULT_SERVE_BOUNCE)
+	if style:
+		_serve_bounces.append_array(style.version_bounces)
+	_serve_version = 0
+	serve_bounce = _serve_bounces[0]
 	for clip in _swung_clips:
 		assert(
 			animator.has_stroke_animation(clip.animation),
@@ -264,14 +275,16 @@ func load_stroke_style(style: StrokeStyle) -> void:
 		)
 
 
-## Chooses the stance once for every `ball` coming in (null: none in play), as soon as the opponent
-## has hit it: by how far and how soon it passes the player (see OPEN_FOREHAND_RUN).
+## Chooses the stance and the version of the stroke once for every `ball` coming in (null: none in
+## play), as soon as the opponent has hit it. The stance is chosen by how far and how soon it passes
+## the player (see OPEN_FOREHAND_RUN).
 func update_stance(ball: Ball) -> void:
 	var incoming: bool = (
 		is_instance_valid(ball) and ball.velocity.z * signf(global_position.z) > 0.0
 	)
 	if incoming and not _stance_chosen:
 		_choose_stance(ball)
+		_choose_versions()
 	_stance_chosen = incoming
 
 
@@ -290,6 +303,14 @@ func _choose_stance(ball: Ball) -> void:
 	if side > 0.0:
 		is_open = side - STANDING_REACH > OPEN_FOREHAND_RUN or passing.time < OPEN_FOREHAND_TIME
 	stance = StrokeClip.Stance.OPEN if is_open else StrokeClip.Stance.CLOSED
+
+
+## Picks the versions the player hits its strokes in: those of the rally for the ball coming in, and
+## that of its next serve already here, as a server takes its place by it before the point.
+func _choose_versions() -> void:
+	_version = randi()
+	_serve_version = randi() % _serve_bounces.size()
+	serve_bounce = _serve_bounces[_serve_version]
 
 
 ## Moves the racket, the sweat drops and the held ball onto the attachments of `body`, and the
@@ -428,6 +449,7 @@ func get_stroke_blend(stroke: Stroke) -> StrokeBlend:
 				return not clip.returns_serve and clip.has_stance(stance)
 		)
 	assert(not clips.is_empty(), "Model: no StrokeClip for stroke type %d" % stroke.stroke_type)
+	clips = _of_one_version(clips, stroke)
 	if not stroke.step:
 		return StrokeBlend.new(clips[0], clips[0], 0.0)
 	clips.sort_custom(
@@ -443,6 +465,18 @@ func get_stroke_blend(stroke: Stroke) -> StrokeBlend:
 			var weight: float = inverse_lerp(low_height, high_height, height)
 			return StrokeBlend.new(clips[i - 1], clips[i], weight)
 	return StrokeBlend.new(clips[-1], clips[-1], 0.0)
+
+
+## Those of the `clips` of one kind of stroke that are of the version the player swings now.
+func _of_one_version(clips: Array[StrokeClip], stroke: Stroke) -> Array[StrokeClip]:
+	var versions: Array[int] = []
+	for clip in clips:
+		if clip.version not in versions:
+			versions.append(clip.version)
+	versions.sort()
+	var is_serve: bool = stroke.stroke_type == Stroke.StrokeType.SERVE
+	var version: int = versions[(_serve_version if is_serve else _version) % versions.size()]
+	return clips.filter(func(clip: StrokeClip) -> bool: return clip.version == version)
 
 
 ## World position where the racket meets the ball when the player swings `swing` facing its

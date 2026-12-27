@@ -1,0 +1,227 @@
+[gd_resource type="Resource" script_class="AnimationSetImport" format=3]
+
+[ext_resource type="Script" uid="uid://b8hbrkn7o3y3c" path="res://scenes/player/rig/animation_set_import.gd" id="1_set"]
+[ext_resource type="Script" uid="uid://l46m2y770xo0" path="res://scenes/player/rig/animation_clip_import.gd" id="2_clip"]
+
+[sub_resource type="Resource" id="auger_forehand"]
+script = ExtResource("2_clip")
+source = &"auger_forehand_built"
+name = &"auger_forehand"
+markers = Dictionary[StringName, float]({
+&"hit": 0.845,
+&"swing": 0.683
+})
+
+[sub_resource type="Resource" id="auger_forehand_up"]
+script = ExtResource("2_clip")
+source = &"auger_forehand_up_built"
+name = &"auger_forehand_up"
+markers = Dictionary[StringName, float]({
+&"hit": 0.845,
+&"swing": 0.683
+})
+
+[sub_resource type="Resource" id="auger_forehand_down"]
+script = ExtResource("2_clip")
+source = &"auger_forehand_down_built"
+name = &"auger_forehand_down"
+markers = Dictionary[StringName, float]({
+&"hit": 0.845,
+&"swing": 0.683
+})
+
+[sub_resource type="Resource" id="auger_forehand_return"]
+script = ExtResource("2_clip")
+source = &"auger_forehand_return_built"
+name = &"auger_forehand_return"
+markers = Dictionary[StringName, float]({
+&"hit": 0.582,
+&"swing": 0.42
+})
+
+[sub_resource type="Resource" id="auger_forehand_return_up"]
+script = ExtResource("2_clip")
+source = &"auger_forehand_return_up_built"
+name = &"auger_forehand_return_up"
+markers = Dictionary[StringName, float]({
+&"hit": 0.582,
+&"swing": 0.42
+})
+
+[sub_resource type="Resource" id="auger_forehand_return_down"]
+script = ExtResource("2_clip")
+source = &"auger_forehand_return_down_built"
+name = &"auger_forehand_return_down"
+markers = Dictionary[StringName, float]({
+&"hit": 0.582,
+&"swing": 0.42
+})
+
+[sub_resource type="Resource" id="auger_forehand_2"]
+script = ExtResource("2_clip")
+source = &"auger_forehand_2_built"
+name = &"auger_forehand_2"
+markers = Dictionary[StringName, float]({
+&"hit": 0.933,
+&"swing": 0.793
+})
+
+[sub_resource type="Resource" id="auger_forehand_2_up"]
+script = ExtResource("2_clip")
+source = &"auger_forehand_2_up_built"
+name = &"auger_forehand_2_up"
+markers = Dictionary[StringName, float]({
+&"hit": 0.933,
+&"swing": 0.793
+})
+
+[sub_resource type="Resource" id="auger_forehand_2_down"]
+script = ExtResource("2_clip")
+source = &"auger_forehand_2_down_built"
+name = &"auger_forehand_2_down"
+markers = Dictionary[StringName, float]({
+&"hit": 0.933,
+&"swing": 0.793
+})
+
+[sub_resource type="Resource" id="auger_backhand"]
+script = ExtResource("2_clip")
+source = &"auger_backhand_built"
+name = &"auger_backhand"
+markers = Dictionary[StringName, float]({
+&"hit": 1.108,
+&"swing": 0.95
+})
+
+[sub_resource type="Resource" id="auger_backhand_up"]
+script = ExtResource("2_clip")
+source = &"auger_backhand_up_built"
+name = &"auger_backhand_up"
+markers = Dictionary[StringName, float]({
+&"hit": 1.108,
+&"swing": 0.95
+})
+
+[sub_resource type="Resource" id="auger_backhand_down"]
+script = ExtResource("2_clip")
+source = &"auger_backhand_down_built"
+name = &"auger_backhand_down"
+markers = Dictionary[StringName, float]({
+&"hit": 1.108,
+&"swing": 0.95
+})
+
+[sub_resource type="Resource" id="auger_backhand_return"]
+script = ExtResource("2_clip")
+source = &"auger_backhand_return_built"
+name = &"auger_backhand_return"
+markers = Dictionary[StringName, float]({
+&"hit": 0.578,
+&"swing": 0.42
+})
+
+[sub_resource type="Resource" id="auger_backhand_return_up"]
+script = ExtResource("2_clip")
+source = &"auger_backhand_return_up_built"
+name = &"auger_backhand_return_up"
+markers = Dictionary[StringName, float]({
+&"hit": 0.578,
+&"swing": 0.42
+})
+
+[sub_resource type="Resource" id="auger_backhand_return_down"]
+script = ExtResource("2_clip")
+source = &"auger_backhand_return_down_built"
+name = &"auger_backhand_return_down"
+markers = Dictionary[StringName, float]({
+&"hit": 0.578,
+&"swing": 0.42
+})
+
+[sub_resource type="Resource" id="auger_backhand_2"]
+script = ExtResource("2_clip")
+source = &"auger_backhand_2_built"
+name = &"auger_backhand_2"
+markers = Dictionary[StringName, float]({
+&"hit": 0.733,
+&"swing": 0.597
+})
+
+[sub_resource type="Resource" id="auger_backhand_2_up"]
+script = ExtResource("2_clip")
+source = &"auger_backhand_2_up_built"
+name = &"auger_backhand_2_up"
+markers = Dictionary[StringName, float]({
+&"hit": 0.733,
+&"swing": 0.597
+})
+
+[sub_resource type="Resource" id="auger_backhand_2_down"]
+script = ExtResource("2_clip")
+source = &"auger_backhand_2_down_built"
+name = &"auger_backhand_2_down"
+markers = Dictionary[StringName, float]({
+&"hit": 0.733,
+&"swing": 0.597
+})
+
+[sub_resource type="Resource" id="auger_backhand_slice"]
+script = ExtResource("2_clip")
+source = &"auger_backhand_slice_built"
+name = &"auger_backhand_slice"
+markers = Dictionary[StringName, float]({
+&"hit": 0.833,
+&"swing": 0.733
+})
+
+[sub_resource type="Resource" id="auger_backhand_slice_down"]
+script = ExtResource("2_clip")
+source = &"auger_backhand_slice_down_built"
+name = &"auger_backhand_slice_down"
+markers = Dictionary[StringName, float]({
+&"hit": 0.833,
+&"swing": 0.733
+})
+
+[sub_resource type="Resource" id="auger_serve"]
+script = ExtResource("2_clip")
+source = &"auger_serve_built"
+name = &"auger_serve"
+markers = Dictionary[StringName, float]({
+&"hit": 1.592,
+&"swing": 1.5,
+&"toss": 0.55
+})
+
+[sub_resource type="Resource" id="auger_serve_bounce"]
+script = ExtResource("2_clip")
+source = &"auger_serve_bounce_built"
+name = &"auger_serve_bounce"
+markers = Dictionary[StringName, float]({
+&"catch": 0.502,
+&"drop": 0.167
+})
+
+[sub_resource type="Resource" id="auger_serve_2"]
+script = ExtResource("2_clip")
+source = &"auger_serve_2_built"
+name = &"auger_serve_2"
+markers = Dictionary[StringName, float]({
+&"hit": 1.233,
+&"swing": 1.142,
+&"toss": 0.283
+})
+
+[sub_resource type="Resource" id="auger_serve_2_bounce"]
+script = ExtResource("2_clip")
+source = &"auger_serve_2_bounce_built"
+name = &"auger_serve_2_bounce"
+markers = Dictionary[StringName, float]({
+&"catch": 0.502,
+&"drop": 0.167
+})
+
+[resource]
+script = ExtResource("1_set")
+output_dir = "res://scenes/player/animations"
+clips = Array[ExtResource("2_clip")]([SubResource("auger_forehand"), SubResource("auger_forehand_up"), SubResource("auger_forehand_down"), SubResource("auger_forehand_return"), SubResource("auger_forehand_return_up"), SubResource("auger_forehand_return_down"), SubResource("auger_forehand_2"), SubResource("auger_forehand_2_up"), SubResource("auger_forehand_2_down"), SubResource("auger_backhand"), SubResource("auger_backhand_up"), SubResource("auger_backhand_down"), SubResource("auger_backhand_return"), SubResource("auger_backhand_return_up"), SubResource("auger_backhand_return_down"), SubResource("auger_backhand_2"), SubResource("auger_backhand_2_up"), SubResource("auger_backhand_2_down"), SubResource("auger_backhand_slice"), SubResource("auger_backhand_slice_down"), SubResource("auger_serve"), SubResource("auger_serve_bounce"), SubResource("auger_serve_2"), SubResource("auger_serve_2_bounce")])

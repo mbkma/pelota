@@ -10,6 +10,8 @@ extends Resource
 ## The gesture bouncing the ball before the serve. It stands on the spots the player's own serve
 ## starts on, so that no foot moves in between: a serve of its own needs a bounce of its own.
 @export var serve_bounce: StringName = &"serve_bounce"
+## The same for the serve's further versions, from version 1 (see StrokeClip.version)
+@export var version_bounces: Array[StringName] = []
 
 
 ## `defaults` with the player's own clips in place of those they replace.

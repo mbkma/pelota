@@ -107,6 +107,54 @@ input_24/name = "pick_up"
 input_24/auto_advance = false
 input_24/break_loop_at_end = false
 input_24/reset = true
+input_25/name = "sinner_serve_2_bounce"
+input_25/auto_advance = false
+input_25/break_loop_at_end = false
+input_25/reset = true
+input_26/name = "alcaraz_serve_2_bounce"
+input_26/auto_advance = false
+input_26/break_loop_at_end = false
+input_26/reset = true
+input_27/name = "zverev_serve_2_bounce"
+input_27/auto_advance = false
+input_27/break_loop_at_end = false
+input_27/reset = true
+input_28/name = "shelton_serve_2_bounce"
+input_28/auto_advance = false
+input_28/break_loop_at_end = false
+input_28/reset = true
+input_29/name = "medvedev_serve_2_bounce"
+input_29/auto_advance = false
+input_29/break_loop_at_end = false
+input_29/reset = true
+input_30/name = "cobolli_serve_2_bounce"
+input_30/auto_advance = false
+input_30/break_loop_at_end = false
+input_30/reset = true
+input_31/name = "djokovic_serve_2_bounce"
+input_31/auto_advance = false
+input_31/break_loop_at_end = false
+input_31/reset = true
+input_32/name = "tiafoe_serve_2_bounce"
+input_32/auto_advance = false
+input_32/break_loop_at_end = false
+input_32/reset = true
+input_33/name = "auger_serve_bounce"
+input_33/auto_advance = false
+input_33/break_loop_at_end = false
+input_33/reset = true
+input_34/name = "auger_serve_2_bounce"
+input_34/auto_advance = false
+input_34/break_loop_at_end = false
+input_34/reset = true
+input_35/name = "deminaur_serve_bounce"
+input_35/auto_advance = false
+input_35/break_loop_at_end = false
+input_35/reset = true
+input_36/name = "deminaur_serve_2_bounce"
+input_36/auto_advance = false
+input_36/break_loop_at_end = false
+input_36/reset = true
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_gesture_sinner"]
 animation = &"sinner_serve_bounce"
@@ -1120,6 +1168,434 @@ input_232/name = "smash"
 input_232/auto_advance = false
 input_232/break_loop_at_end = false
 input_232/reset = true
+input_233/name = "sinner_forehand_2"
+input_233/auto_advance = false
+input_233/break_loop_at_end = false
+input_233/reset = true
+input_234/name = "sinner_forehand_2_up"
+input_234/auto_advance = false
+input_234/break_loop_at_end = false
+input_234/reset = true
+input_235/name = "sinner_forehand_2_down"
+input_235/auto_advance = false
+input_235/break_loop_at_end = false
+input_235/reset = true
+input_236/name = "sinner_backhand_2"
+input_236/auto_advance = false
+input_236/break_loop_at_end = false
+input_236/reset = true
+input_237/name = "sinner_backhand_2_up"
+input_237/auto_advance = false
+input_237/break_loop_at_end = false
+input_237/reset = true
+input_238/name = "sinner_backhand_2_down"
+input_238/auto_advance = false
+input_238/break_loop_at_end = false
+input_238/reset = true
+input_239/name = "sinner_serve_2"
+input_239/auto_advance = false
+input_239/break_loop_at_end = false
+input_239/reset = true
+input_240/name = "alcaraz_forehand_2"
+input_240/auto_advance = false
+input_240/break_loop_at_end = false
+input_240/reset = true
+input_241/name = "alcaraz_forehand_2_up"
+input_241/auto_advance = false
+input_241/break_loop_at_end = false
+input_241/reset = true
+input_242/name = "alcaraz_forehand_2_down"
+input_242/auto_advance = false
+input_242/break_loop_at_end = false
+input_242/reset = true
+input_243/name = "alcaraz_backhand_2"
+input_243/auto_advance = false
+input_243/break_loop_at_end = false
+input_243/reset = true
+input_244/name = "alcaraz_backhand_2_up"
+input_244/auto_advance = false
+input_244/break_loop_at_end = false
+input_244/reset = true
+input_245/name = "alcaraz_backhand_2_down"
+input_245/auto_advance = false
+input_245/break_loop_at_end = false
+input_245/reset = true
+input_246/name = "alcaraz_serve_2"
+input_246/auto_advance = false
+input_246/break_loop_at_end = false
+input_246/reset = true
+input_247/name = "zverev_forehand_2"
+input_247/auto_advance = false
+input_247/break_loop_at_end = false
+input_247/reset = true
+input_248/name = "zverev_forehand_2_up"
+input_248/auto_advance = false
+input_248/break_loop_at_end = false
+input_248/reset = true
+input_249/name = "zverev_forehand_2_down"
+input_249/auto_advance = false
+input_249/break_loop_at_end = false
+input_249/reset = true
+input_250/name = "zverev_backhand_2"
+input_250/auto_advance = false
+input_250/break_loop_at_end = false
+input_250/reset = true
+input_251/name = "zverev_backhand_2_up"
+input_251/auto_advance = false
+input_251/break_loop_at_end = false
+input_251/reset = true
+input_252/name = "zverev_backhand_2_down"
+input_252/auto_advance = false
+input_252/break_loop_at_end = false
+input_252/reset = true
+input_253/name = "zverev_serve_2"
+input_253/auto_advance = false
+input_253/break_loop_at_end = false
+input_253/reset = true
+input_254/name = "shelton_forehand_2"
+input_254/auto_advance = false
+input_254/break_loop_at_end = false
+input_254/reset = true
+input_255/name = "shelton_forehand_2_up"
+input_255/auto_advance = false
+input_255/break_loop_at_end = false
+input_255/reset = true
+input_256/name = "shelton_forehand_2_down"
+input_256/auto_advance = false
+input_256/break_loop_at_end = false
+input_256/reset = true
+input_257/name = "shelton_backhand_2"
+input_257/auto_advance = false
+input_257/break_loop_at_end = false
+input_257/reset = true
+input_258/name = "shelton_backhand_2_up"
+input_258/auto_advance = false
+input_258/break_loop_at_end = false
+input_258/reset = true
+input_259/name = "shelton_backhand_2_down"
+input_259/auto_advance = false
+input_259/break_loop_at_end = false
+input_259/reset = true
+input_260/name = "shelton_serve_2"
+input_260/auto_advance = false
+input_260/break_loop_at_end = false
+input_260/reset = true
+input_261/name = "medvedev_forehand_2"
+input_261/auto_advance = false
+input_261/break_loop_at_end = false
+input_261/reset = true
+input_262/name = "medvedev_forehand_2_up"
+input_262/auto_advance = false
+input_262/break_loop_at_end = false
+input_262/reset = true
+input_263/name = "medvedev_forehand_2_down"
+input_263/auto_advance = false
+input_263/break_loop_at_end = false
+input_263/reset = true
+input_264/name = "medvedev_backhand_2"
+input_264/auto_advance = false
+input_264/break_loop_at_end = false
+input_264/reset = true
+input_265/name = "medvedev_backhand_2_up"
+input_265/auto_advance = false
+input_265/break_loop_at_end = false
+input_265/reset = true
+input_266/name = "medvedev_backhand_2_down"
+input_266/auto_advance = false
+input_266/break_loop_at_end = false
+input_266/reset = true
+input_267/name = "medvedev_serve_2"
+input_267/auto_advance = false
+input_267/break_loop_at_end = false
+input_267/reset = true
+input_268/name = "cobolli_forehand_2"
+input_268/auto_advance = false
+input_268/break_loop_at_end = false
+input_268/reset = true
+input_269/name = "cobolli_forehand_2_up"
+input_269/auto_advance = false
+input_269/break_loop_at_end = false
+input_269/reset = true
+input_270/name = "cobolli_forehand_2_down"
+input_270/auto_advance = false
+input_270/break_loop_at_end = false
+input_270/reset = true
+input_271/name = "cobolli_backhand_2"
+input_271/auto_advance = false
+input_271/break_loop_at_end = false
+input_271/reset = true
+input_272/name = "cobolli_backhand_2_up"
+input_272/auto_advance = false
+input_272/break_loop_at_end = false
+input_272/reset = true
+input_273/name = "cobolli_backhand_2_down"
+input_273/auto_advance = false
+input_273/break_loop_at_end = false
+input_273/reset = true
+input_274/name = "cobolli_serve_2"
+input_274/auto_advance = false
+input_274/break_loop_at_end = false
+input_274/reset = true
+input_275/name = "cobolli_backhand_slice"
+input_275/auto_advance = false
+input_275/break_loop_at_end = false
+input_275/reset = true
+input_276/name = "cobolli_backhand_slice_down"
+input_276/auto_advance = false
+input_276/break_loop_at_end = false
+input_276/reset = true
+input_277/name = "cobolli_backhand_slice_2"
+input_277/auto_advance = false
+input_277/break_loop_at_end = false
+input_277/reset = true
+input_278/name = "cobolli_backhand_slice_2_down"
+input_278/auto_advance = false
+input_278/break_loop_at_end = false
+input_278/reset = true
+input_279/name = "djokovic_forehand_2"
+input_279/auto_advance = false
+input_279/break_loop_at_end = false
+input_279/reset = true
+input_280/name = "djokovic_forehand_2_up"
+input_280/auto_advance = false
+input_280/break_loop_at_end = false
+input_280/reset = true
+input_281/name = "djokovic_forehand_2_down"
+input_281/auto_advance = false
+input_281/break_loop_at_end = false
+input_281/reset = true
+input_282/name = "djokovic_backhand_2"
+input_282/auto_advance = false
+input_282/break_loop_at_end = false
+input_282/reset = true
+input_283/name = "djokovic_backhand_2_up"
+input_283/auto_advance = false
+input_283/break_loop_at_end = false
+input_283/reset = true
+input_284/name = "djokovic_backhand_2_down"
+input_284/auto_advance = false
+input_284/break_loop_at_end = false
+input_284/reset = true
+input_285/name = "djokovic_serve_2"
+input_285/auto_advance = false
+input_285/break_loop_at_end = false
+input_285/reset = true
+input_286/name = "tiafoe_forehand_2"
+input_286/auto_advance = false
+input_286/break_loop_at_end = false
+input_286/reset = true
+input_287/name = "tiafoe_forehand_2_up"
+input_287/auto_advance = false
+input_287/break_loop_at_end = false
+input_287/reset = true
+input_288/name = "tiafoe_forehand_2_down"
+input_288/auto_advance = false
+input_288/break_loop_at_end = false
+input_288/reset = true
+input_289/name = "tiafoe_backhand_2"
+input_289/auto_advance = false
+input_289/break_loop_at_end = false
+input_289/reset = true
+input_290/name = "tiafoe_backhand_2_up"
+input_290/auto_advance = false
+input_290/break_loop_at_end = false
+input_290/reset = true
+input_291/name = "tiafoe_backhand_2_down"
+input_291/auto_advance = false
+input_291/break_loop_at_end = false
+input_291/reset = true
+input_292/name = "tiafoe_serve_2"
+input_292/auto_advance = false
+input_292/break_loop_at_end = false
+input_292/reset = true
+input_293/name = "auger_forehand"
+input_293/auto_advance = false
+input_293/break_loop_at_end = false
+input_293/reset = true
+input_294/name = "auger_forehand_up"
+input_294/auto_advance = false
+input_294/break_loop_at_end = false
+input_294/reset = true
+input_295/name = "auger_forehand_down"
+input_295/auto_advance = false
+input_295/break_loop_at_end = false
+input_295/reset = true
+input_296/name = "auger_forehand_return"
+input_296/auto_advance = false
+input_296/break_loop_at_end = false
+input_296/reset = true
+input_297/name = "auger_forehand_return_up"
+input_297/auto_advance = false
+input_297/break_loop_at_end = false
+input_297/reset = true
+input_298/name = "auger_forehand_return_down"
+input_298/auto_advance = false
+input_298/break_loop_at_end = false
+input_298/reset = true
+input_299/name = "auger_forehand_2"
+input_299/auto_advance = false
+input_299/break_loop_at_end = false
+input_299/reset = true
+input_300/name = "auger_forehand_2_up"
+input_300/auto_advance = false
+input_300/break_loop_at_end = false
+input_300/reset = true
+input_301/name = "auger_forehand_2_down"
+input_301/auto_advance = false
+input_301/break_loop_at_end = false
+input_301/reset = true
+input_302/name = "auger_backhand"
+input_302/auto_advance = false
+input_302/break_loop_at_end = false
+input_302/reset = true
+input_303/name = "auger_backhand_up"
+input_303/auto_advance = false
+input_303/break_loop_at_end = false
+input_303/reset = true
+input_304/name = "auger_backhand_down"
+input_304/auto_advance = false
+input_304/break_loop_at_end = false
+input_304/reset = true
+input_305/name = "auger_backhand_return"
+input_305/auto_advance = false
+input_305/break_loop_at_end = false
+input_305/reset = true
+input_306/name = "auger_backhand_return_up"
+input_306/auto_advance = false
+input_306/break_loop_at_end = false
+input_306/reset = true
+input_307/name = "auger_backhand_return_down"
+input_307/auto_advance = false
+input_307/break_loop_at_end = false
+input_307/reset = true
+input_308/name = "auger_backhand_2"
+input_308/auto_advance = false
+input_308/break_loop_at_end = false
+input_308/reset = true
+input_309/name = "auger_backhand_2_up"
+input_309/auto_advance = false
+input_309/break_loop_at_end = false
+input_309/reset = true
+input_310/name = "auger_backhand_2_down"
+input_310/auto_advance = false
+input_310/break_loop_at_end = false
+input_310/reset = true
+input_311/name = "auger_backhand_slice"
+input_311/auto_advance = false
+input_311/break_loop_at_end = false
+input_311/reset = true
+input_312/name = "auger_backhand_slice_down"
+input_312/auto_advance = false
+input_312/break_loop_at_end = false
+input_312/reset = true
+input_313/name = "auger_serve"
+input_313/auto_advance = false
+input_313/break_loop_at_end = false
+input_313/reset = true
+input_314/name = "auger_serve_2"
+input_314/auto_advance = false
+input_314/break_loop_at_end = false
+input_314/reset = true
+input_315/name = "deminaur_forehand"
+input_315/auto_advance = false
+input_315/break_loop_at_end = false
+input_315/reset = true
+input_316/name = "deminaur_forehand_up"
+input_316/auto_advance = false
+input_316/break_loop_at_end = false
+input_316/reset = true
+input_317/name = "deminaur_forehand_down"
+input_317/auto_advance = false
+input_317/break_loop_at_end = false
+input_317/reset = true
+input_318/name = "deminaur_forehand_return"
+input_318/auto_advance = false
+input_318/break_loop_at_end = false
+input_318/reset = true
+input_319/name = "deminaur_forehand_return_up"
+input_319/auto_advance = false
+input_319/break_loop_at_end = false
+input_319/reset = true
+input_320/name = "deminaur_forehand_return_down"
+input_320/auto_advance = false
+input_320/break_loop_at_end = false
+input_320/reset = true
+input_321/name = "deminaur_forehand_2"
+input_321/auto_advance = false
+input_321/break_loop_at_end = false
+input_321/reset = true
+input_322/name = "deminaur_forehand_2_up"
+input_322/auto_advance = false
+input_322/break_loop_at_end = false
+input_322/reset = true
+input_323/name = "deminaur_forehand_2_down"
+input_323/auto_advance = false
+input_323/break_loop_at_end = false
+input_323/reset = true
+input_324/name = "deminaur_forehand_3"
+input_324/auto_advance = false
+input_324/break_loop_at_end = false
+input_324/reset = true
+input_325/name = "deminaur_forehand_3_up"
+input_325/auto_advance = false
+input_325/break_loop_at_end = false
+input_325/reset = true
+input_326/name = "deminaur_forehand_3_down"
+input_326/auto_advance = false
+input_326/break_loop_at_end = false
+input_326/reset = true
+input_327/name = "deminaur_backhand"
+input_327/auto_advance = false
+input_327/break_loop_at_end = false
+input_327/reset = true
+input_328/name = "deminaur_backhand_up"
+input_328/auto_advance = false
+input_328/break_loop_at_end = false
+input_328/reset = true
+input_329/name = "deminaur_backhand_down"
+input_329/auto_advance = false
+input_329/break_loop_at_end = false
+input_329/reset = true
+input_330/name = "deminaur_backhand_return"
+input_330/auto_advance = false
+input_330/break_loop_at_end = false
+input_330/reset = true
+input_331/name = "deminaur_backhand_return_up"
+input_331/auto_advance = false
+input_331/break_loop_at_end = false
+input_331/reset = true
+input_332/name = "deminaur_backhand_return_down"
+input_332/auto_advance = false
+input_332/break_loop_at_end = false
+input_332/reset = true
+input_333/name = "deminaur_backhand_2"
+input_333/auto_advance = false
+input_333/break_loop_at_end = false
+input_333/reset = true
+input_334/name = "deminaur_backhand_2_up"
+input_334/auto_advance = false
+input_334/break_loop_at_end = false
+input_334/reset = true
+input_335/name = "deminaur_backhand_2_down"
+input_335/auto_advance = false
+input_335/break_loop_at_end = false
+input_335/reset = true
+input_336/name = "deminaur_serve"
+input_336/auto_advance = false
+input_336/break_loop_at_end = false
+input_336/reset = true
+input_337/name = "deminaur_serve_2"
+input_337/auto_advance = false
+input_337/break_loop_at_end = false
+input_337/reset = true
+input_338/name = "shelton_backhand_slice_2"
+input_338/auto_advance = false
+input_338/break_loop_at_end = false
+input_338/reset = true
+input_339/name = "shelton_backhand_slice_2_down"
+input_339/auto_advance = false
+input_339/break_loop_at_end = false
+input_339/reset = true
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_alcaraz_backhand"]
 animation = &"alcaraz_backhand"
@@ -3039,6 +3515,434 @@ input_232/name = "smash"
 input_232/auto_advance = false
 input_232/break_loop_at_end = false
 input_232/reset = true
+input_233/name = "sinner_forehand_2"
+input_233/auto_advance = false
+input_233/break_loop_at_end = false
+input_233/reset = true
+input_234/name = "sinner_forehand_2_up"
+input_234/auto_advance = false
+input_234/break_loop_at_end = false
+input_234/reset = true
+input_235/name = "sinner_forehand_2_down"
+input_235/auto_advance = false
+input_235/break_loop_at_end = false
+input_235/reset = true
+input_236/name = "sinner_backhand_2"
+input_236/auto_advance = false
+input_236/break_loop_at_end = false
+input_236/reset = true
+input_237/name = "sinner_backhand_2_up"
+input_237/auto_advance = false
+input_237/break_loop_at_end = false
+input_237/reset = true
+input_238/name = "sinner_backhand_2_down"
+input_238/auto_advance = false
+input_238/break_loop_at_end = false
+input_238/reset = true
+input_239/name = "sinner_serve_2"
+input_239/auto_advance = false
+input_239/break_loop_at_end = false
+input_239/reset = true
+input_240/name = "alcaraz_forehand_2"
+input_240/auto_advance = false
+input_240/break_loop_at_end = false
+input_240/reset = true
+input_241/name = "alcaraz_forehand_2_up"
+input_241/auto_advance = false
+input_241/break_loop_at_end = false
+input_241/reset = true
+input_242/name = "alcaraz_forehand_2_down"
+input_242/auto_advance = false
+input_242/break_loop_at_end = false
+input_242/reset = true
+input_243/name = "alcaraz_backhand_2"
+input_243/auto_advance = false
+input_243/break_loop_at_end = false
+input_243/reset = true
+input_244/name = "alcaraz_backhand_2_up"
+input_244/auto_advance = false
+input_244/break_loop_at_end = false
+input_244/reset = true
+input_245/name = "alcaraz_backhand_2_down"
+input_245/auto_advance = false
+input_245/break_loop_at_end = false
+input_245/reset = true
+input_246/name = "alcaraz_serve_2"
+input_246/auto_advance = false
+input_246/break_loop_at_end = false
+input_246/reset = true
+input_247/name = "zverev_forehand_2"
+input_247/auto_advance = false
+input_247/break_loop_at_end = false
+input_247/reset = true
+input_248/name = "zverev_forehand_2_up"
+input_248/auto_advance = false
+input_248/break_loop_at_end = false
+input_248/reset = true
+input_249/name = "zverev_forehand_2_down"
+input_249/auto_advance = false
+input_249/break_loop_at_end = false
+input_249/reset = true
+input_250/name = "zverev_backhand_2"
+input_250/auto_advance = false
+input_250/break_loop_at_end = false
+input_250/reset = true
+input_251/name = "zverev_backhand_2_up"
+input_251/auto_advance = false
+input_251/break_loop_at_end = false
+input_251/reset = true
+input_252/name = "zverev_backhand_2_down"
+input_252/auto_advance = false
+input_252/break_loop_at_end = false
+input_252/reset = true
+input_253/name = "zverev_serve_2"
+input_253/auto_advance = false
+input_253/break_loop_at_end = false
+input_253/reset = true
+input_254/name = "shelton_forehand_2"
+input_254/auto_advance = false
+input_254/break_loop_at_end = false
+input_254/reset = true
+input_255/name = "shelton_forehand_2_up"
+input_255/auto_advance = false
+input_255/break_loop_at_end = false
+input_255/reset = true
+input_256/name = "shelton_forehand_2_down"
+input_256/auto_advance = false
+input_256/break_loop_at_end = false
+input_256/reset = true
+input_257/name = "shelton_backhand_2"
+input_257/auto_advance = false
+input_257/break_loop_at_end = false
+input_257/reset = true
+input_258/name = "shelton_backhand_2_up"
+input_258/auto_advance = false
+input_258/break_loop_at_end = false
+input_258/reset = true
+input_259/name = "shelton_backhand_2_down"
+input_259/auto_advance = false
+input_259/break_loop_at_end = false
+input_259/reset = true
+input_260/name = "shelton_serve_2"
+input_260/auto_advance = false
+input_260/break_loop_at_end = false
+input_260/reset = true
+input_261/name = "medvedev_forehand_2"
+input_261/auto_advance = false
+input_261/break_loop_at_end = false
+input_261/reset = true
+input_262/name = "medvedev_forehand_2_up"
+input_262/auto_advance = false
+input_262/break_loop_at_end = false
+input_262/reset = true
+input_263/name = "medvedev_forehand_2_down"
+input_263/auto_advance = false
+input_263/break_loop_at_end = false
+input_263/reset = true
+input_264/name = "medvedev_backhand_2"
+input_264/auto_advance = false
+input_264/break_loop_at_end = false
+input_264/reset = true
+input_265/name = "medvedev_backhand_2_up"
+input_265/auto_advance = false
+input_265/break_loop_at_end = false
+input_265/reset = true
+input_266/name = "medvedev_backhand_2_down"
+input_266/auto_advance = false
+input_266/break_loop_at_end = false
+input_266/reset = true
+input_267/name = "medvedev_serve_2"
+input_267/auto_advance = false
+input_267/break_loop_at_end = false
+input_267/reset = true
+input_268/name = "cobolli_forehand_2"
+input_268/auto_advance = false
+input_268/break_loop_at_end = false
+input_268/reset = true
+input_269/name = "cobolli_forehand_2_up"
+input_269/auto_advance = false
+input_269/break_loop_at_end = false
+input_269/reset = true
+input_270/name = "cobolli_forehand_2_down"
+input_270/auto_advance = false
+input_270/break_loop_at_end = false
+input_270/reset = true
+input_271/name = "cobolli_backhand_2"
+input_271/auto_advance = false
+input_271/break_loop_at_end = false
+input_271/reset = true
+input_272/name = "cobolli_backhand_2_up"
+input_272/auto_advance = false
+input_272/break_loop_at_end = false
+input_272/reset = true
+input_273/name = "cobolli_backhand_2_down"
+input_273/auto_advance = false
+input_273/break_loop_at_end = false
+input_273/reset = true
+input_274/name = "cobolli_serve_2"
+input_274/auto_advance = false
+input_274/break_loop_at_end = false
+input_274/reset = true
+input_275/name = "cobolli_backhand_slice"
+input_275/auto_advance = false
+input_275/break_loop_at_end = false
+input_275/reset = true
+input_276/name = "cobolli_backhand_slice_down"
+input_276/auto_advance = false
+input_276/break_loop_at_end = false
+input_276/reset = true
+input_277/name = "cobolli_backhand_slice_2"
+input_277/auto_advance = false
+input_277/break_loop_at_end = false
+input_277/reset = true
+input_278/name = "cobolli_backhand_slice_2_down"
+input_278/auto_advance = false
+input_278/break_loop_at_end = false
+input_278/reset = true
+input_279/name = "djokovic_forehand_2"
+input_279/auto_advance = false
+input_279/break_loop_at_end = false
+input_279/reset = true
+input_280/name = "djokovic_forehand_2_up"
+input_280/auto_advance = false
+input_280/break_loop_at_end = false
+input_280/reset = true
+input_281/name = "djokovic_forehand_2_down"
+input_281/auto_advance = false
+input_281/break_loop_at_end = false
+input_281/reset = true
+input_282/name = "djokovic_backhand_2"
+input_282/auto_advance = false
+input_282/break_loop_at_end = false
+input_282/reset = true
+input_283/name = "djokovic_backhand_2_up"
+input_283/auto_advance = false
+input_283/break_loop_at_end = false
+input_283/reset = true
+input_284/name = "djokovic_backhand_2_down"
+input_284/auto_advance = false
+input_284/break_loop_at_end = false
+input_284/reset = true
+input_285/name = "djokovic_serve_2"
+input_285/auto_advance = false
+input_285/break_loop_at_end = false
+input_285/reset = true
+input_286/name = "tiafoe_forehand_2"
+input_286/auto_advance = false
+input_286/break_loop_at_end = false
+input_286/reset = true
+input_287/name = "tiafoe_forehand_2_up"
+input_287/auto_advance = false
+input_287/break_loop_at_end = false
+input_287/reset = true
+input_288/name = "tiafoe_forehand_2_down"
+input_288/auto_advance = false
+input_288/break_loop_at_end = false
+input_288/reset = true
+input_289/name = "tiafoe_backhand_2"
+input_289/auto_advance = false
+input_289/break_loop_at_end = false
+input_289/reset = true
+input_290/name = "tiafoe_backhand_2_up"
+input_290/auto_advance = false
+input_290/break_loop_at_end = false
+input_290/reset = true
+input_291/name = "tiafoe_backhand_2_down"
+input_291/auto_advance = false
+input_291/break_loop_at_end = false
+input_291/reset = true
+input_292/name = "tiafoe_serve_2"
+input_292/auto_advance = false
+input_292/break_loop_at_end = false
+input_292/reset = true
+input_293/name = "auger_forehand"
+input_293/auto_advance = false
+input_293/break_loop_at_end = false
+input_293/reset = true
+input_294/name = "auger_forehand_up"
+input_294/auto_advance = false
+input_294/break_loop_at_end = false
+input_294/reset = true
+input_295/name = "auger_forehand_down"
+input_295/auto_advance = false
+input_295/break_loop_at_end = false
+input_295/reset = true
+input_296/name = "auger_forehand_return"
+input_296/auto_advance = false
+input_296/break_loop_at_end = false
+input_296/reset = true
+input_297/name = "auger_forehand_return_up"
+input_297/auto_advance = false
+input_297/break_loop_at_end = false
+input_297/reset = true
+input_298/name = "auger_forehand_return_down"
+input_298/auto_advance = false
+input_298/break_loop_at_end = false
+input_298/reset = true
+input_299/name = "auger_forehand_2"
+input_299/auto_advance = false
+input_299/break_loop_at_end = false
+input_299/reset = true
+input_300/name = "auger_forehand_2_up"
+input_300/auto_advance = false
+input_300/break_loop_at_end = false
+input_300/reset = true
+input_301/name = "auger_forehand_2_down"
+input_301/auto_advance = false
+input_301/break_loop_at_end = false
+input_301/reset = true
+input_302/name = "auger_backhand"
+input_302/auto_advance = false
+input_302/break_loop_at_end = false
+input_302/reset = true
+input_303/name = "auger_backhand_up"
+input_303/auto_advance = false
+input_303/break_loop_at_end = false
+input_303/reset = true
+input_304/name = "auger_backhand_down"
+input_304/auto_advance = false
+input_304/break_loop_at_end = false
+input_304/reset = true
+input_305/name = "auger_backhand_return"
+input_305/auto_advance = false
+input_305/break_loop_at_end = false
+input_305/reset = true
+input_306/name = "auger_backhand_return_up"
+input_306/auto_advance = false
+input_306/break_loop_at_end = false
+input_306/reset = true
+input_307/name = "auger_backhand_return_down"
+input_307/auto_advance = false
+input_307/break_loop_at_end = false
+input_307/reset = true
+input_308/name = "auger_backhand_2"
+input_308/auto_advance = false
+input_308/break_loop_at_end = false
+input_308/reset = true
+input_309/name = "auger_backhand_2_up"
+input_309/auto_advance = false
+input_309/break_loop_at_end = false
+input_309/reset = true
+input_310/name = "auger_backhand_2_down"
+input_310/auto_advance = false
+input_310/break_loop_at_end = false
+input_310/reset = true
+input_311/name = "auger_backhand_slice"
+input_311/auto_advance = false
+input_311/break_loop_at_end = false
+input_311/reset = true
+input_312/name = "auger_backhand_slice_down"
+input_312/auto_advance = false
+input_312/break_loop_at_end = false
+input_312/reset = true
+input_313/name = "auger_serve"
+input_313/auto_advance = false
+input_313/break_loop_at_end = false
+input_313/reset = true
+input_314/name = "auger_serve_2"
+input_314/auto_advance = false
+input_314/break_loop_at_end = false
+input_314/reset = true
+input_315/name = "deminaur_forehand"
+input_315/auto_advance = false
+input_315/break_loop_at_end = false
+input_315/reset = true
+input_316/name = "deminaur_forehand_up"
+input_316/auto_advance = false
+input_316/break_loop_at_end = false
+input_316/reset = true
+input_317/name = "deminaur_forehand_down"
+input_317/auto_advance = false
+input_317/break_loop_at_end = false
+input_317/reset = true
+input_318/name = "deminaur_forehand_return"
+input_318/auto_advance = false
+input_318/break_loop_at_end = false
+input_318/reset = true
+input_319/name = "deminaur_forehand_return_up"
+input_319/auto_advance = false
+input_319/break_loop_at_end = false
+input_319/reset = true
+input_320/name = "deminaur_forehand_return_down"
+input_320/auto_advance = false
+input_320/break_loop_at_end = false
+input_320/reset = true
+input_321/name = "deminaur_forehand_2"
+input_321/auto_advance = false
+input_321/break_loop_at_end = false
+input_321/reset = true
+input_322/name = "deminaur_forehand_2_up"
+input_322/auto_advance = false
+input_322/break_loop_at_end = false
+input_322/reset = true
+input_323/name = "deminaur_forehand_2_down"
+input_323/auto_advance = false
+input_323/break_loop_at_end = false
+input_323/reset = true
+input_324/name = "deminaur_forehand_3"
+input_324/auto_advance = false
+input_324/break_loop_at_end = false
+input_324/reset = true
+input_325/name = "deminaur_forehand_3_up"
+input_325/auto_advance = false
+input_325/break_loop_at_end = false
+input_325/reset = true
+input_326/name = "deminaur_forehand_3_down"
+input_326/auto_advance = false
+input_326/break_loop_at_end = false
+input_326/reset = true
+input_327/name = "deminaur_backhand"
+input_327/auto_advance = false
+input_327/break_loop_at_end = false
+input_327/reset = true
+input_328/name = "deminaur_backhand_up"
+input_328/auto_advance = false
+input_328/break_loop_at_end = false
+input_328/reset = true
+input_329/name = "deminaur_backhand_down"
+input_329/auto_advance = false
+input_329/break_loop_at_end = false
+input_329/reset = true
+input_330/name = "deminaur_backhand_return"
+input_330/auto_advance = false
+input_330/break_loop_at_end = false
+input_330/reset = true
+input_331/name = "deminaur_backhand_return_up"
+input_331/auto_advance = false
+input_331/break_loop_at_end = false
+input_331/reset = true
+input_332/name = "deminaur_backhand_return_down"
+input_332/auto_advance = false
+input_332/break_loop_at_end = false
+input_332/reset = true
+input_333/name = "deminaur_backhand_2"
+input_333/auto_advance = false
+input_333/break_loop_at_end = false
+input_333/reset = true
+input_334/name = "deminaur_backhand_2_up"
+input_334/auto_advance = false
+input_334/break_loop_at_end = false
+input_334/reset = true
+input_335/name = "deminaur_backhand_2_down"
+input_335/auto_advance = false
+input_335/break_loop_at_end = false
+input_335/reset = true
+input_336/name = "deminaur_serve"
+input_336/auto_advance = false
+input_336/break_loop_at_end = false
+input_336/reset = true
+input_337/name = "deminaur_serve_2"
+input_337/auto_advance = false
+input_337/break_loop_at_end = false
+input_337/reset = true
+input_338/name = "shelton_backhand_slice_2"
+input_338/auto_advance = false
+input_338/break_loop_at_end = false
+input_338/reset = true
+input_339/name = "shelton_backhand_slice_2_down"
+input_339/auto_advance = false
+input_339/break_loop_at_end = false
+input_339/reset = true
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_alcaraz_backhand"]
 animation = &"alcaraz_backhand"
@@ -3771,6 +4675,684 @@ filters = ["%GeneralSkeleton:Hips", "%GeneralSkeleton:LeftFoot", "%GeneralSkelet
 [sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_stroke"]
 
 [sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_f6ay8"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_sinner_forehand_2"]
+animation = &"sinner_forehand_2"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_sinner_forehand_2_up"]
+animation = &"sinner_forehand_2_up"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_sinner_forehand_2_down"]
+animation = &"sinner_forehand_2_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_sinner_backhand_2"]
+animation = &"sinner_backhand_2"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_sinner_backhand_2_up"]
+animation = &"sinner_backhand_2_up"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_sinner_backhand_2_down"]
+animation = &"sinner_backhand_2_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_sinner_serve_2"]
+animation = &"sinner_serve_2"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_alcaraz_forehand_2"]
+animation = &"alcaraz_forehand_2"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_alcaraz_forehand_2_up"]
+animation = &"alcaraz_forehand_2_up"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_alcaraz_forehand_2_down"]
+animation = &"alcaraz_forehand_2_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_alcaraz_backhand_2"]
+animation = &"alcaraz_backhand_2"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_alcaraz_backhand_2_up"]
+animation = &"alcaraz_backhand_2_up"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_alcaraz_backhand_2_down"]
+animation = &"alcaraz_backhand_2_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_alcaraz_serve_2"]
+animation = &"alcaraz_serve_2"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_zverev_forehand_2"]
+animation = &"zverev_forehand_2"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_zverev_forehand_2_up"]
+animation = &"zverev_forehand_2_up"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_zverev_forehand_2_down"]
+animation = &"zverev_forehand_2_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_zverev_backhand_2"]
+animation = &"zverev_backhand_2"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_zverev_backhand_2_up"]
+animation = &"zverev_backhand_2_up"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_zverev_backhand_2_down"]
+animation = &"zverev_backhand_2_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_zverev_serve_2"]
+animation = &"zverev_serve_2"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_shelton_forehand_2"]
+animation = &"shelton_forehand_2"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_shelton_forehand_2_up"]
+animation = &"shelton_forehand_2_up"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_shelton_forehand_2_down"]
+animation = &"shelton_forehand_2_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_shelton_backhand_2"]
+animation = &"shelton_backhand_2"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_shelton_backhand_2_up"]
+animation = &"shelton_backhand_2_up"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_shelton_backhand_2_down"]
+animation = &"shelton_backhand_2_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_shelton_serve_2"]
+animation = &"shelton_serve_2"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_medvedev_forehand_2"]
+animation = &"medvedev_forehand_2"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_medvedev_forehand_2_up"]
+animation = &"medvedev_forehand_2_up"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_medvedev_forehand_2_down"]
+animation = &"medvedev_forehand_2_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_medvedev_backhand_2"]
+animation = &"medvedev_backhand_2"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_medvedev_backhand_2_up"]
+animation = &"medvedev_backhand_2_up"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_medvedev_backhand_2_down"]
+animation = &"medvedev_backhand_2_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_medvedev_serve_2"]
+animation = &"medvedev_serve_2"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_cobolli_forehand_2"]
+animation = &"cobolli_forehand_2"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_cobolli_forehand_2_up"]
+animation = &"cobolli_forehand_2_up"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_cobolli_forehand_2_down"]
+animation = &"cobolli_forehand_2_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_cobolli_backhand_2"]
+animation = &"cobolli_backhand_2"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_cobolli_backhand_2_up"]
+animation = &"cobolli_backhand_2_up"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_cobolli_backhand_2_down"]
+animation = &"cobolli_backhand_2_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_cobolli_serve_2"]
+animation = &"cobolli_serve_2"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_cobolli_backhand_slice"]
+animation = &"cobolli_backhand_slice"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_cobolli_backhand_slice_down"]
+animation = &"cobolli_backhand_slice_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_cobolli_backhand_slice_2"]
+animation = &"cobolli_backhand_slice_2"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_cobolli_backhand_slice_2_down"]
+animation = &"cobolli_backhand_slice_2_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_djokovic_forehand_2"]
+animation = &"djokovic_forehand_2"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_djokovic_forehand_2_up"]
+animation = &"djokovic_forehand_2_up"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_djokovic_forehand_2_down"]
+animation = &"djokovic_forehand_2_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_djokovic_backhand_2"]
+animation = &"djokovic_backhand_2"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_djokovic_backhand_2_up"]
+animation = &"djokovic_backhand_2_up"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_djokovic_backhand_2_down"]
+animation = &"djokovic_backhand_2_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_djokovic_serve_2"]
+animation = &"djokovic_serve_2"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_tiafoe_forehand_2"]
+animation = &"tiafoe_forehand_2"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_tiafoe_forehand_2_up"]
+animation = &"tiafoe_forehand_2_up"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_tiafoe_forehand_2_down"]
+animation = &"tiafoe_forehand_2_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_tiafoe_backhand_2"]
+animation = &"tiafoe_backhand_2"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_tiafoe_backhand_2_up"]
+animation = &"tiafoe_backhand_2_up"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_tiafoe_backhand_2_down"]
+animation = &"tiafoe_backhand_2_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_tiafoe_serve_2"]
+animation = &"tiafoe_serve_2"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_auger_forehand"]
+animation = &"auger_forehand"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_auger_forehand_up"]
+animation = &"auger_forehand_up"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_auger_forehand_down"]
+animation = &"auger_forehand_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_auger_forehand_return"]
+animation = &"auger_forehand_return"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_auger_forehand_return_up"]
+animation = &"auger_forehand_return_up"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_auger_forehand_return_down"]
+animation = &"auger_forehand_return_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_auger_forehand_2"]
+animation = &"auger_forehand_2"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_auger_forehand_2_up"]
+animation = &"auger_forehand_2_up"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_auger_forehand_2_down"]
+animation = &"auger_forehand_2_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_auger_backhand"]
+animation = &"auger_backhand"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_auger_backhand_up"]
+animation = &"auger_backhand_up"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_auger_backhand_down"]
+animation = &"auger_backhand_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_auger_backhand_return"]
+animation = &"auger_backhand_return"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_auger_backhand_return_up"]
+animation = &"auger_backhand_return_up"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_auger_backhand_return_down"]
+animation = &"auger_backhand_return_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_auger_backhand_2"]
+animation = &"auger_backhand_2"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_auger_backhand_2_up"]
+animation = &"auger_backhand_2_up"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_auger_backhand_2_down"]
+animation = &"auger_backhand_2_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_auger_backhand_slice"]
+animation = &"auger_backhand_slice"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_auger_backhand_slice_down"]
+animation = &"auger_backhand_slice_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_auger_serve"]
+animation = &"auger_serve"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_auger_serve_2"]
+animation = &"auger_serve_2"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_deminaur_forehand"]
+animation = &"deminaur_forehand"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_deminaur_forehand_up"]
+animation = &"deminaur_forehand_up"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_deminaur_forehand_down"]
+animation = &"deminaur_forehand_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_deminaur_forehand_return"]
+animation = &"deminaur_forehand_return"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_deminaur_forehand_return_up"]
+animation = &"deminaur_forehand_return_up"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_deminaur_forehand_return_down"]
+animation = &"deminaur_forehand_return_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_deminaur_forehand_2"]
+animation = &"deminaur_forehand_2"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_deminaur_forehand_2_up"]
+animation = &"deminaur_forehand_2_up"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_deminaur_forehand_2_down"]
+animation = &"deminaur_forehand_2_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_deminaur_forehand_3"]
+animation = &"deminaur_forehand_3"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_deminaur_forehand_3_up"]
+animation = &"deminaur_forehand_3_up"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_deminaur_forehand_3_down"]
+animation = &"deminaur_forehand_3_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_deminaur_backhand"]
+animation = &"deminaur_backhand"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_deminaur_backhand_up"]
+animation = &"deminaur_backhand_up"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_deminaur_backhand_down"]
+animation = &"deminaur_backhand_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_deminaur_backhand_return"]
+animation = &"deminaur_backhand_return"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_deminaur_backhand_return_up"]
+animation = &"deminaur_backhand_return_up"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_deminaur_backhand_return_down"]
+animation = &"deminaur_backhand_return_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_deminaur_backhand_2"]
+animation = &"deminaur_backhand_2"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_deminaur_backhand_2_up"]
+animation = &"deminaur_backhand_2_up"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_deminaur_backhand_2_down"]
+animation = &"deminaur_backhand_2_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_deminaur_serve"]
+animation = &"deminaur_serve"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_deminaur_serve_2"]
+animation = &"deminaur_serve_2"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_shelton_backhand_slice_2"]
+animation = &"shelton_backhand_slice_2"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_low_shelton_backhand_slice_2_down"]
+animation = &"shelton_backhand_slice_2_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_sinner_forehand_2"]
+animation = &"sinner_forehand_2"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_sinner_forehand_2_up"]
+animation = &"sinner_forehand_2_up"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_sinner_forehand_2_down"]
+animation = &"sinner_forehand_2_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_sinner_backhand_2"]
+animation = &"sinner_backhand_2"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_sinner_backhand_2_up"]
+animation = &"sinner_backhand_2_up"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_sinner_backhand_2_down"]
+animation = &"sinner_backhand_2_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_sinner_serve_2"]
+animation = &"sinner_serve_2"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_alcaraz_forehand_2"]
+animation = &"alcaraz_forehand_2"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_alcaraz_forehand_2_up"]
+animation = &"alcaraz_forehand_2_up"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_alcaraz_forehand_2_down"]
+animation = &"alcaraz_forehand_2_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_alcaraz_backhand_2"]
+animation = &"alcaraz_backhand_2"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_alcaraz_backhand_2_up"]
+animation = &"alcaraz_backhand_2_up"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_alcaraz_backhand_2_down"]
+animation = &"alcaraz_backhand_2_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_alcaraz_serve_2"]
+animation = &"alcaraz_serve_2"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_zverev_forehand_2"]
+animation = &"zverev_forehand_2"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_zverev_forehand_2_up"]
+animation = &"zverev_forehand_2_up"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_zverev_forehand_2_down"]
+animation = &"zverev_forehand_2_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_zverev_backhand_2"]
+animation = &"zverev_backhand_2"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_zverev_backhand_2_up"]
+animation = &"zverev_backhand_2_up"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_zverev_backhand_2_down"]
+animation = &"zverev_backhand_2_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_zverev_serve_2"]
+animation = &"zverev_serve_2"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_shelton_forehand_2"]
+animation = &"shelton_forehand_2"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_shelton_forehand_2_up"]
+animation = &"shelton_forehand_2_up"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_shelton_forehand_2_down"]
+animation = &"shelton_forehand_2_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_shelton_backhand_2"]
+animation = &"shelton_backhand_2"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_shelton_backhand_2_up"]
+animation = &"shelton_backhand_2_up"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_shelton_backhand_2_down"]
+animation = &"shelton_backhand_2_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_shelton_serve_2"]
+animation = &"shelton_serve_2"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_medvedev_forehand_2"]
+animation = &"medvedev_forehand_2"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_medvedev_forehand_2_up"]
+animation = &"medvedev_forehand_2_up"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_medvedev_forehand_2_down"]
+animation = &"medvedev_forehand_2_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_medvedev_backhand_2"]
+animation = &"medvedev_backhand_2"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_medvedev_backhand_2_up"]
+animation = &"medvedev_backhand_2_up"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_medvedev_backhand_2_down"]
+animation = &"medvedev_backhand_2_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_medvedev_serve_2"]
+animation = &"medvedev_serve_2"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_cobolli_forehand_2"]
+animation = &"cobolli_forehand_2"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_cobolli_forehand_2_up"]
+animation = &"cobolli_forehand_2_up"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_cobolli_forehand_2_down"]
+animation = &"cobolli_forehand_2_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_cobolli_backhand_2"]
+animation = &"cobolli_backhand_2"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_cobolli_backhand_2_up"]
+animation = &"cobolli_backhand_2_up"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_cobolli_backhand_2_down"]
+animation = &"cobolli_backhand_2_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_cobolli_serve_2"]
+animation = &"cobolli_serve_2"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_cobolli_backhand_slice"]
+animation = &"cobolli_backhand_slice"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_cobolli_backhand_slice_down"]
+animation = &"cobolli_backhand_slice_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_cobolli_backhand_slice_2"]
+animation = &"cobolli_backhand_slice_2"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_cobolli_backhand_slice_2_down"]
+animation = &"cobolli_backhand_slice_2_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_djokovic_forehand_2"]
+animation = &"djokovic_forehand_2"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_djokovic_forehand_2_up"]
+animation = &"djokovic_forehand_2_up"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_djokovic_forehand_2_down"]
+animation = &"djokovic_forehand_2_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_djokovic_backhand_2"]
+animation = &"djokovic_backhand_2"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_djokovic_backhand_2_up"]
+animation = &"djokovic_backhand_2_up"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_djokovic_backhand_2_down"]
+animation = &"djokovic_backhand_2_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_djokovic_serve_2"]
+animation = &"djokovic_serve_2"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_tiafoe_forehand_2"]
+animation = &"tiafoe_forehand_2"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_tiafoe_forehand_2_up"]
+animation = &"tiafoe_forehand_2_up"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_tiafoe_forehand_2_down"]
+animation = &"tiafoe_forehand_2_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_tiafoe_backhand_2"]
+animation = &"tiafoe_backhand_2"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_tiafoe_backhand_2_up"]
+animation = &"tiafoe_backhand_2_up"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_tiafoe_backhand_2_down"]
+animation = &"tiafoe_backhand_2_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_tiafoe_serve_2"]
+animation = &"tiafoe_serve_2"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_auger_forehand"]
+animation = &"auger_forehand"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_auger_forehand_up"]
+animation = &"auger_forehand_up"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_auger_forehand_down"]
+animation = &"auger_forehand_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_auger_forehand_return"]
+animation = &"auger_forehand_return"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_auger_forehand_return_up"]
+animation = &"auger_forehand_return_up"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_auger_forehand_return_down"]
+animation = &"auger_forehand_return_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_auger_forehand_2"]
+animation = &"auger_forehand_2"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_auger_forehand_2_up"]
+animation = &"auger_forehand_2_up"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_auger_forehand_2_down"]
+animation = &"auger_forehand_2_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_auger_backhand"]
+animation = &"auger_backhand"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_auger_backhand_up"]
+animation = &"auger_backhand_up"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_auger_backhand_down"]
+animation = &"auger_backhand_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_auger_backhand_return"]
+animation = &"auger_backhand_return"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_auger_backhand_return_up"]
+animation = &"auger_backhand_return_up"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_auger_backhand_return_down"]
+animation = &"auger_backhand_return_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_auger_backhand_2"]
+animation = &"auger_backhand_2"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_auger_backhand_2_up"]
+animation = &"auger_backhand_2_up"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_auger_backhand_2_down"]
+animation = &"auger_backhand_2_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_auger_backhand_slice"]
+animation = &"auger_backhand_slice"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_auger_backhand_slice_down"]
+animation = &"auger_backhand_slice_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_auger_serve"]
+animation = &"auger_serve"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_auger_serve_2"]
+animation = &"auger_serve_2"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_deminaur_forehand"]
+animation = &"deminaur_forehand"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_deminaur_forehand_up"]
+animation = &"deminaur_forehand_up"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_deminaur_forehand_down"]
+animation = &"deminaur_forehand_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_deminaur_forehand_return"]
+animation = &"deminaur_forehand_return"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_deminaur_forehand_return_up"]
+animation = &"deminaur_forehand_return_up"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_deminaur_forehand_return_down"]
+animation = &"deminaur_forehand_return_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_deminaur_forehand_2"]
+animation = &"deminaur_forehand_2"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_deminaur_forehand_2_up"]
+animation = &"deminaur_forehand_2_up"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_deminaur_forehand_2_down"]
+animation = &"deminaur_forehand_2_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_deminaur_forehand_3"]
+animation = &"deminaur_forehand_3"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_deminaur_forehand_3_up"]
+animation = &"deminaur_forehand_3_up"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_deminaur_forehand_3_down"]
+animation = &"deminaur_forehand_3_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_deminaur_backhand"]
+animation = &"deminaur_backhand"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_deminaur_backhand_up"]
+animation = &"deminaur_backhand_up"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_deminaur_backhand_down"]
+animation = &"deminaur_backhand_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_deminaur_backhand_return"]
+animation = &"deminaur_backhand_return"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_deminaur_backhand_return_up"]
+animation = &"deminaur_backhand_return_up"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_deminaur_backhand_return_down"]
+animation = &"deminaur_backhand_return_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_deminaur_backhand_2"]
+animation = &"deminaur_backhand_2"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_deminaur_backhand_2_up"]
+animation = &"deminaur_backhand_2_up"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_deminaur_backhand_2_down"]
+animation = &"deminaur_backhand_2_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_deminaur_serve"]
+animation = &"deminaur_serve"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_deminaur_serve_2"]
+animation = &"deminaur_serve_2"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_shelton_backhand_slice_2"]
+animation = &"shelton_backhand_slice_2"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_shelton_backhand_slice_2_down"]
+animation = &"shelton_backhand_slice_2_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_gesture_sinner_serve_2_bounce"]
+animation = &"sinner_serve_2_bounce"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_gesture_alcaraz_serve_2_bounce"]
+animation = &"alcaraz_serve_2_bounce"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_gesture_zverev_serve_2_bounce"]
+animation = &"zverev_serve_2_bounce"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_gesture_shelton_serve_2_bounce"]
+animation = &"shelton_serve_2_bounce"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_gesture_medvedev_serve_2_bounce"]
+animation = &"medvedev_serve_2_bounce"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_gesture_cobolli_serve_2_bounce"]
+animation = &"cobolli_serve_2_bounce"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_gesture_djokovic_serve_2_bounce"]
+animation = &"djokovic_serve_2_bounce"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_gesture_tiafoe_serve_2_bounce"]
+animation = &"tiafoe_serve_2_bounce"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_gesture_auger_serve_bounce"]
+animation = &"auger_serve_bounce"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_gesture_auger_serve_2_bounce"]
+animation = &"auger_serve_2_bounce"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_gesture_deminaur_serve_bounce"]
+animation = &"deminaur_serve_bounce"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_gesture_deminaur_serve_2_bounce"]
+animation = &"deminaur_serve_2_bounce"
 
 [resource]
 nodes/output/position = Vector2(900, 0)
@@ -4788,4 +6370,457 @@ nodes/High_dimitrov_backhand_one_handed_return_down/node = SubResource("Animatio
 nodes/High_dimitrov_backhand_one_handed_return_down/position = Vector2(-900, 27540)
 nodes/High_dimitrov_backhand_one_handed_return_up/node = SubResource("AnimationNodeAnimation_high_dimitrov_backhand_one_handed_return_up")
 nodes/High_dimitrov_backhand_one_handed_return_up/position = Vector2(-900, 27610)
-node_connections = [&"output", 0, &"RunningLegs", &"LowSelect", 0, &"Low_forehand", &"LowSelect", 1, &"Low_forehand_down", &"LowSelect", 2, &"Low_forehand_up", &"LowSelect", 3, &"Low_forehand_open", &"LowSelect", 4, &"Low_backhand", &"LowSelect", 5, &"Low_backhand_down", &"LowSelect", 6, &"Low_backhand_up", &"LowSelect", 7, &"Low_backhand_slice", &"LowSelect", 8, &"Low_serve", &"LowSelect", 9, &"Low_forehand_return", &"LowSelect", 10, &"Low_forehand_return_down", &"LowSelect", 11, &"Low_forehand_return_up", &"LowSelect", 12, &"Low_backhand_return", &"LowSelect", 13, &"Low_backhand_return_down", &"LowSelect", 14, &"Low_backhand_return_up", &"LowSelect", 15, &"Low_backhand_slice_down", &"LowSelect", 16, &"Low_forehand_volley", &"LowSelect", 17, &"Low_forehand_volley_down", &"LowSelect", 18, &"Low_forehand_volley_up", &"LowSelect", 19, &"Low_backhand_volley", &"LowSelect", 20, &"Low_backhand_volley_down", &"LowSelect", 21, &"Low_backhand_volley_up", &"LowSelect", 22, &"Low_forehand_drop", &"LowSelect", 23, &"Low_forehand_drop_down", &"LowSelect", 24, &"Low_backhand_drop", &"LowSelect", 25, &"Low_backhand_drop_down", &"LowSelect", 26, &"Low_sinner_forehand", &"LowSelect", 27, &"Low_sinner_forehand_down", &"LowSelect", 28, &"Low_sinner_forehand_up", &"LowSelect", 29, &"Low_sinner_backhand", &"LowSelect", 30, &"Low_sinner_backhand_down", &"LowSelect", 31, &"Low_sinner_backhand_up", &"LowSelect", 32, &"Low_zverev_forehand", &"LowSelect", 33, &"Low_zverev_forehand_down", &"LowSelect", 34, &"Low_zverev_forehand_up", &"LowSelect", 35, &"Low_zverev_backhand", &"LowSelect", 36, &"Low_zverev_backhand_down", &"LowSelect", 37, &"Low_zverev_backhand_up", &"LowSelect", 38, &"Low_sinner_serve", &"LowSelect", 39, &"Low_zverev_serve", &"LowSelect", 40, &"Low_sinner_forehand_return", &"LowSelect", 41, &"Low_sinner_forehand_return_down", &"LowSelect", 42, &"Low_sinner_forehand_return_up", &"LowSelect", 43, &"Low_sinner_backhand_return", &"LowSelect", 44, &"Low_sinner_backhand_return_down", &"LowSelect", 45, &"Low_sinner_backhand_return_up", &"LowSelect", 46, &"Low_sinner_forehand_volley", &"LowSelect", 47, &"Low_sinner_forehand_volley_down", &"LowSelect", 48, &"Low_sinner_forehand_volley_up", &"LowSelect", 49, &"Low_sinner_backhand_volley", &"LowSelect", 50, &"Low_sinner_backhand_volley_down", &"LowSelect", 51, &"Low_sinner_backhand_volley_up", &"LowSelect", 52, &"Low_sinner_backhand_slice", &"LowSelect", 53, &"Low_sinner_backhand_slice_down", &"LowSelect", 54, &"Low_sinner_forehand_drop", &"LowSelect", 55, &"Low_sinner_forehand_drop_down", &"LowSelect", 56, &"Low_sinner_backhand_drop", &"LowSelect", 57, &"Low_sinner_backhand_drop_down", &"LowSelect", 58, &"Low_zverev_forehand_return", &"LowSelect", 59, &"Low_zverev_forehand_return_down", &"LowSelect", 60, &"Low_zverev_forehand_return_up", &"LowSelect", 61, &"Low_zverev_backhand_return", &"LowSelect", 62, &"Low_zverev_backhand_return_down", &"LowSelect", 63, &"Low_zverev_backhand_return_up", &"LowSelect", 64, &"Low_zverev_forehand_volley", &"LowSelect", 65, &"Low_zverev_forehand_volley_down", &"LowSelect", 66, &"Low_zverev_forehand_volley_up", &"LowSelect", 67, &"Low_zverev_backhand_volley", &"LowSelect", 68, &"Low_zverev_backhand_volley_down", &"LowSelect", 69, &"Low_zverev_backhand_volley_up", &"LowSelect", 70, &"Low_zverev_backhand_slice", &"LowSelect", 71, &"Low_zverev_backhand_slice_down", &"LowSelect", 72, &"Low_zverev_forehand_drop", &"LowSelect", 73, &"Low_zverev_forehand_drop_down", &"LowSelect", 74, &"Low_zverev_backhand_drop", &"LowSelect", 75, &"Low_zverev_backhand_drop_down", &"LowSelect", 76, &"Low_djokovic_forehand_closed", &"LowSelect", 77, &"Low_djokovic_forehand_closed_down", &"LowSelect", 78, &"Low_djokovic_forehand_closed_up", &"LowSelect", 79, &"Low_djokovic_backhand_closed", &"LowSelect", 80, &"Low_djokovic_backhand_closed_down", &"LowSelect", 81, &"Low_djokovic_backhand_closed_up", &"LowSelect", 82, &"Low_medvedev_forehand", &"LowSelect", 83, &"Low_medvedev_forehand_down", &"LowSelect", 84, &"Low_medvedev_forehand_up", &"LowSelect", 85, &"Low_medvedev_backhand", &"LowSelect", 86, &"Low_medvedev_backhand_down", &"LowSelect", 87, &"Low_medvedev_backhand_up", &"LowSelect", 88, &"Low_medvedev_serve", &"LowSelect", 89, &"Low_medvedev_forehand_return", &"LowSelect", 90, &"Low_medvedev_forehand_return_down", &"LowSelect", 91, &"Low_medvedev_forehand_return_up", &"LowSelect", 92, &"Low_medvedev_backhand_return", &"LowSelect", 93, &"Low_medvedev_backhand_return_down", &"LowSelect", 94, &"Low_medvedev_backhand_return_up", &"LowSelect", 95, &"Low_medvedev_forehand_volley", &"LowSelect", 96, &"Low_medvedev_forehand_volley_down", &"LowSelect", 97, &"Low_medvedev_forehand_volley_up", &"LowSelect", 98, &"Low_medvedev_backhand_volley", &"LowSelect", 99, &"Low_medvedev_backhand_volley_down", &"LowSelect", 100, &"Low_medvedev_backhand_volley_up", &"LowSelect", 101, &"Low_medvedev_backhand_slice", &"LowSelect", 102, &"Low_medvedev_backhand_slice_down", &"LowSelect", 103, &"Low_medvedev_forehand_drop", &"LowSelect", 104, &"Low_medvedev_forehand_drop_down", &"LowSelect", 105, &"Low_medvedev_backhand_drop", &"LowSelect", 106, &"Low_medvedev_backhand_drop_down", &"LowSelect", 107, &"Low_alcaraz_forehand", &"LowSelect", 108, &"Low_alcaraz_forehand_down", &"LowSelect", 109, &"Low_alcaraz_forehand_up", &"LowSelect", 110, &"Low_alcaraz_backhand", &"LowSelect", 111, &"Low_alcaraz_backhand_down", &"LowSelect", 112, &"Low_alcaraz_backhand_up", &"LowSelect", 113, &"Low_alcaraz_serve", &"LowSelect", 114, &"Low_alcaraz_forehand_return", &"LowSelect", 115, &"Low_alcaraz_forehand_return_down", &"LowSelect", 116, &"Low_alcaraz_forehand_return_up", &"LowSelect", 117, &"Low_alcaraz_backhand_return", &"LowSelect", 118, &"Low_alcaraz_backhand_return_down", &"LowSelect", 119, &"Low_alcaraz_backhand_return_up", &"LowSelect", 120, &"Low_alcaraz_forehand_volley", &"LowSelect", 121, &"Low_alcaraz_forehand_volley_down", &"LowSelect", 122, &"Low_alcaraz_forehand_volley_up", &"LowSelect", 123, &"Low_alcaraz_backhand_volley", &"LowSelect", 124, &"Low_alcaraz_backhand_volley_down", &"LowSelect", 125, &"Low_alcaraz_backhand_volley_up", &"LowSelect", 126, &"Low_alcaraz_backhand_slice", &"LowSelect", 127, &"Low_alcaraz_backhand_slice_down", &"LowSelect", 128, &"Low_alcaraz_forehand_drop", &"LowSelect", 129, &"Low_alcaraz_forehand_drop_down", &"LowSelect", 130, &"Low_alcaraz_backhand_drop", &"LowSelect", 131, &"Low_alcaraz_backhand_drop_down", &"LowSelect", 132, &"Low_shelton_forehand", &"LowSelect", 133, &"Low_shelton_forehand_down", &"LowSelect", 134, &"Low_shelton_forehand_up", &"LowSelect", 135, &"Low_shelton_backhand", &"LowSelect", 136, &"Low_shelton_backhand_down", &"LowSelect", 137, &"Low_shelton_backhand_up", &"LowSelect", 138, &"Low_shelton_serve", &"LowSelect", 139, &"Low_shelton_forehand_return", &"LowSelect", 140, &"Low_shelton_forehand_return_down", &"LowSelect", 141, &"Low_shelton_forehand_return_up", &"LowSelect", 142, &"Low_shelton_backhand_return", &"LowSelect", 143, &"Low_shelton_backhand_return_down", &"LowSelect", 144, &"Low_shelton_backhand_return_up", &"LowSelect", 145, &"Low_shelton_forehand_volley", &"LowSelect", 146, &"Low_shelton_forehand_volley_down", &"LowSelect", 147, &"Low_shelton_forehand_volley_up", &"LowSelect", 148, &"Low_shelton_backhand_volley", &"LowSelect", 149, &"Low_shelton_backhand_volley_down", &"LowSelect", 150, &"Low_shelton_backhand_volley_up", &"LowSelect", 151, &"Low_shelton_backhand_slice", &"LowSelect", 152, &"Low_shelton_backhand_slice_down", &"LowSelect", 153, &"Low_shelton_forehand_drop", &"LowSelect", 154, &"Low_shelton_forehand_drop_down", &"LowSelect", 155, &"Low_shelton_backhand_drop", &"LowSelect", 156, &"Low_shelton_backhand_drop_down", &"LowSelect", 157, &"Low_fils_forehand", &"LowSelect", 158, &"Low_fils_forehand_down", &"LowSelect", 159, &"Low_fils_forehand_up", &"LowSelect", 160, &"Low_fils_backhand", &"LowSelect", 161, &"Low_fils_backhand_down", &"LowSelect", 162, &"Low_fils_backhand_up", &"LowSelect", 163, &"Low_fils_serve", &"LowSelect", 164, &"Low_fils_forehand_return", &"LowSelect", 165, &"Low_fils_forehand_return_down", &"LowSelect", 166, &"Low_fils_forehand_return_up", &"LowSelect", 167, &"Low_fils_backhand_return", &"LowSelect", 168, &"Low_fils_backhand_return_down", &"LowSelect", 169, &"Low_fils_backhand_return_up", &"LowSelect", 170, &"Low_fils_backhand_slice", &"LowSelect", 171, &"Low_fils_backhand_slice_down", &"LowSelect", 172, &"Low_fils_backhand_drop", &"LowSelect", 173, &"Low_fils_backhand_drop_down", &"LowSelect", 174, &"Low_cobolli_forehand", &"LowSelect", 175, &"Low_cobolli_forehand_down", &"LowSelect", 176, &"Low_cobolli_forehand_up", &"LowSelect", 177, &"Low_cobolli_backhand", &"LowSelect", 178, &"Low_cobolli_backhand_down", &"LowSelect", 179, &"Low_cobolli_backhand_up", &"LowSelect", 180, &"Low_cobolli_serve", &"LowSelect", 181, &"Low_cobolli_forehand_return", &"LowSelect", 182, &"Low_cobolli_forehand_return_down", &"LowSelect", 183, &"Low_cobolli_forehand_return_up", &"LowSelect", 184, &"Low_cobolli_backhand_return", &"LowSelect", 185, &"Low_cobolli_backhand_return_down", &"LowSelect", 186, &"Low_cobolli_backhand_return_up", &"LowSelect", 187, &"Low_tiafoe_forehand", &"LowSelect", 188, &"Low_tiafoe_forehand_down", &"LowSelect", 189, &"Low_tiafoe_forehand_up", &"LowSelect", 190, &"Low_tiafoe_backhand", &"LowSelect", 191, &"Low_tiafoe_backhand_down", &"LowSelect", 192, &"Low_tiafoe_backhand_up", &"LowSelect", 193, &"Low_tiafoe_serve", &"LowSelect", 194, &"Low_tiafoe_forehand_return", &"LowSelect", 195, &"Low_tiafoe_forehand_return_down", &"LowSelect", 196, &"Low_tiafoe_forehand_return_up", &"LowSelect", 197, &"Low_tiafoe_backhand_return", &"LowSelect", 198, &"Low_tiafoe_backhand_return_down", &"LowSelect", 199, &"Low_tiafoe_backhand_return_up", &"LowSelect", 200, &"Low_fritz_forehand", &"LowSelect", 201, &"Low_fritz_forehand_down", &"LowSelect", 202, &"Low_fritz_forehand_up", &"LowSelect", 203, &"Low_fritz_backhand", &"LowSelect", 204, &"Low_fritz_backhand_down", &"LowSelect", 205, &"Low_fritz_backhand_up", &"LowSelect", 206, &"Low_fritz_serve", &"LowSelect", 207, &"Low_fritz_forehand_return", &"LowSelect", 208, &"Low_fritz_forehand_return_down", &"LowSelect", 209, &"Low_fritz_forehand_return_up", &"LowSelect", 210, &"Low_fritz_backhand_return", &"LowSelect", 211, &"Low_fritz_backhand_return_down", &"LowSelect", 212, &"Low_fritz_backhand_return_up", &"LowSelect", 213, &"Low_jodar_forehand", &"LowSelect", 214, &"Low_jodar_forehand_down", &"LowSelect", 215, &"Low_jodar_forehand_up", &"LowSelect", 216, &"Low_jodar_backhand", &"LowSelect", 217, &"Low_jodar_backhand_down", &"LowSelect", 218, &"Low_jodar_backhand_up", &"LowSelect", 219, &"Low_jodar_serve", &"LowSelect", 220, &"Low_jodar_forehand_return", &"LowSelect", 221, &"Low_jodar_forehand_return_down", &"LowSelect", 222, &"Low_jodar_forehand_return_up", &"LowSelect", 223, &"Low_jodar_backhand_return", &"LowSelect", 224, &"Low_jodar_backhand_return_down", &"LowSelect", 225, &"Low_jodar_backhand_return_up", &"LowSelect", 226, &"Low_dimitrov_backhand_one_handed", &"LowSelect", 227, &"Low_dimitrov_backhand_one_handed_down", &"LowSelect", 228, &"Low_dimitrov_backhand_one_handed_up", &"LowSelect", 229, &"Low_dimitrov_backhand_one_handed_return", &"LowSelect", 230, &"Low_dimitrov_backhand_one_handed_return_down", &"LowSelect", 231, &"Low_dimitrov_backhand_one_handed_return_up", &"LowSelect", 232, &"Low_smash", &"LowSeek", 0, &"LowSelect", &"HighSelect", 0, &"High_forehand", &"HighSelect", 1, &"High_forehand_down", &"HighSelect", 2, &"High_forehand_up", &"HighSelect", 3, &"High_forehand_open", &"HighSelect", 4, &"High_backhand", &"HighSelect", 5, &"High_backhand_down", &"HighSelect", 6, &"High_backhand_up", &"HighSelect", 7, &"High_backhand_slice", &"HighSelect", 8, &"High_serve", &"HighSelect", 9, &"High_forehand_return", &"HighSelect", 10, &"High_forehand_return_down", &"HighSelect", 11, &"High_forehand_return_up", &"HighSelect", 12, &"High_backhand_return", &"HighSelect", 13, &"High_backhand_return_down", &"HighSelect", 14, &"High_backhand_return_up", &"HighSelect", 15, &"High_backhand_slice_down", &"HighSelect", 16, &"High_forehand_volley", &"HighSelect", 17, &"High_forehand_volley_down", &"HighSelect", 18, &"High_forehand_volley_up", &"HighSelect", 19, &"High_backhand_volley", &"HighSelect", 20, &"High_backhand_volley_down", &"HighSelect", 21, &"High_backhand_volley_up", &"HighSelect", 22, &"High_forehand_drop", &"HighSelect", 23, &"High_forehand_drop_down", &"HighSelect", 24, &"High_backhand_drop", &"HighSelect", 25, &"High_backhand_drop_down", &"HighSelect", 26, &"High_sinner_forehand", &"HighSelect", 27, &"High_sinner_forehand_down", &"HighSelect", 28, &"High_sinner_forehand_up", &"HighSelect", 29, &"High_sinner_backhand", &"HighSelect", 30, &"High_sinner_backhand_down", &"HighSelect", 31, &"High_sinner_backhand_up", &"HighSelect", 32, &"High_zverev_forehand", &"HighSelect", 33, &"High_zverev_forehand_down", &"HighSelect", 34, &"High_zverev_forehand_up", &"HighSelect", 35, &"High_zverev_backhand", &"HighSelect", 36, &"High_zverev_backhand_down", &"HighSelect", 37, &"High_zverev_backhand_up", &"HighSelect", 38, &"High_sinner_serve", &"HighSelect", 39, &"High_zverev_serve", &"HighSelect", 40, &"High_sinner_forehand_return", &"HighSelect", 41, &"High_sinner_forehand_return_down", &"HighSelect", 42, &"High_sinner_forehand_return_up", &"HighSelect", 43, &"High_sinner_backhand_return", &"HighSelect", 44, &"High_sinner_backhand_return_down", &"HighSelect", 45, &"High_sinner_backhand_return_up", &"HighSelect", 46, &"High_sinner_forehand_volley", &"HighSelect", 47, &"High_sinner_forehand_volley_down", &"HighSelect", 48, &"High_sinner_forehand_volley_up", &"HighSelect", 49, &"High_sinner_backhand_volley", &"HighSelect", 50, &"High_sinner_backhand_volley_down", &"HighSelect", 51, &"High_sinner_backhand_volley_up", &"HighSelect", 52, &"High_sinner_backhand_slice", &"HighSelect", 53, &"High_sinner_backhand_slice_down", &"HighSelect", 54, &"High_sinner_forehand_drop", &"HighSelect", 55, &"High_sinner_forehand_drop_down", &"HighSelect", 56, &"High_sinner_backhand_drop", &"HighSelect", 57, &"High_sinner_backhand_drop_down", &"HighSelect", 58, &"High_zverev_forehand_return", &"HighSelect", 59, &"High_zverev_forehand_return_down", &"HighSelect", 60, &"High_zverev_forehand_return_up", &"HighSelect", 61, &"High_zverev_backhand_return", &"HighSelect", 62, &"High_zverev_backhand_return_down", &"HighSelect", 63, &"High_zverev_backhand_return_up", &"HighSelect", 64, &"High_zverev_forehand_volley", &"HighSelect", 65, &"High_zverev_forehand_volley_down", &"HighSelect", 66, &"High_zverev_forehand_volley_up", &"HighSelect", 67, &"High_zverev_backhand_volley", &"HighSelect", 68, &"High_zverev_backhand_volley_down", &"HighSelect", 69, &"High_zverev_backhand_volley_up", &"HighSelect", 70, &"High_zverev_backhand_slice", &"HighSelect", 71, &"High_zverev_backhand_slice_down", &"HighSelect", 72, &"High_zverev_forehand_drop", &"HighSelect", 73, &"High_zverev_forehand_drop_down", &"HighSelect", 74, &"High_zverev_backhand_drop", &"HighSelect", 75, &"High_zverev_backhand_drop_down", &"HighSelect", 76, &"High_djokovic_forehand_closed", &"HighSelect", 77, &"High_djokovic_forehand_closed_down", &"HighSelect", 78, &"High_djokovic_forehand_closed_up", &"HighSelect", 79, &"High_djokovic_backhand_closed", &"HighSelect", 80, &"High_djokovic_backhand_closed_down", &"HighSelect", 81, &"High_djokovic_backhand_closed_up", &"HighSelect", 82, &"High_medvedev_forehand", &"HighSelect", 83, &"High_medvedev_forehand_down", &"HighSelect", 84, &"High_medvedev_forehand_up", &"HighSelect", 85, &"High_medvedev_backhand", &"HighSelect", 86, &"High_medvedev_backhand_down", &"HighSelect", 87, &"High_medvedev_backhand_up", &"HighSelect", 88, &"High_medvedev_serve", &"HighSelect", 89, &"High_medvedev_forehand_return", &"HighSelect", 90, &"High_medvedev_forehand_return_down", &"HighSelect", 91, &"High_medvedev_forehand_return_up", &"HighSelect", 92, &"High_medvedev_backhand_return", &"HighSelect", 93, &"High_medvedev_backhand_return_down", &"HighSelect", 94, &"High_medvedev_backhand_return_up", &"HighSelect", 95, &"High_medvedev_forehand_volley", &"HighSelect", 96, &"High_medvedev_forehand_volley_down", &"HighSelect", 97, &"High_medvedev_forehand_volley_up", &"HighSelect", 98, &"High_medvedev_backhand_volley", &"HighSelect", 99, &"High_medvedev_backhand_volley_down", &"HighSelect", 100, &"High_medvedev_backhand_volley_up", &"HighSelect", 101, &"High_medvedev_backhand_slice", &"HighSelect", 102, &"High_medvedev_backhand_slice_down", &"HighSelect", 103, &"High_medvedev_forehand_drop", &"HighSelect", 104, &"High_medvedev_forehand_drop_down", &"HighSelect", 105, &"High_medvedev_backhand_drop", &"HighSelect", 106, &"High_medvedev_backhand_drop_down", &"HighSelect", 107, &"High_alcaraz_forehand", &"HighSelect", 108, &"High_alcaraz_forehand_down", &"HighSelect", 109, &"High_alcaraz_forehand_up", &"HighSelect", 110, &"High_alcaraz_backhand", &"HighSelect", 111, &"High_alcaraz_backhand_down", &"HighSelect", 112, &"High_alcaraz_backhand_up", &"HighSelect", 113, &"High_alcaraz_serve", &"HighSelect", 114, &"High_alcaraz_forehand_return", &"HighSelect", 115, &"High_alcaraz_forehand_return_down", &"HighSelect", 116, &"High_alcaraz_forehand_return_up", &"HighSelect", 117, &"High_alcaraz_backhand_return", &"HighSelect", 118, &"High_alcaraz_backhand_return_down", &"HighSelect", 119, &"High_alcaraz_backhand_return_up", &"HighSelect", 120, &"High_alcaraz_forehand_volley", &"HighSelect", 121, &"High_alcaraz_forehand_volley_down", &"HighSelect", 122, &"High_alcaraz_forehand_volley_up", &"HighSelect", 123, &"High_alcaraz_backhand_volley", &"HighSelect", 124, &"High_alcaraz_backhand_volley_down", &"HighSelect", 125, &"High_alcaraz_backhand_volley_up", &"HighSelect", 126, &"High_alcaraz_backhand_slice", &"HighSelect", 127, &"High_alcaraz_backhand_slice_down", &"HighSelect", 128, &"High_alcaraz_forehand_drop", &"HighSelect", 129, &"High_alcaraz_forehand_drop_down", &"HighSelect", 130, &"High_alcaraz_backhand_drop", &"HighSelect", 131, &"High_alcaraz_backhand_drop_down", &"HighSelect", 132, &"High_shelton_forehand", &"HighSelect", 133, &"High_shelton_forehand_down", &"HighSelect", 134, &"High_shelton_forehand_up", &"HighSelect", 135, &"High_shelton_backhand", &"HighSelect", 136, &"High_shelton_backhand_down", &"HighSelect", 137, &"High_shelton_backhand_up", &"HighSelect", 138, &"High_shelton_serve", &"HighSelect", 139, &"High_shelton_forehand_return", &"HighSelect", 140, &"High_shelton_forehand_return_down", &"HighSelect", 141, &"High_shelton_forehand_return_up", &"HighSelect", 142, &"High_shelton_backhand_return", &"HighSelect", 143, &"High_shelton_backhand_return_down", &"HighSelect", 144, &"High_shelton_backhand_return_up", &"HighSelect", 145, &"High_shelton_forehand_volley", &"HighSelect", 146, &"High_shelton_forehand_volley_down", &"HighSelect", 147, &"High_shelton_forehand_volley_up", &"HighSelect", 148, &"High_shelton_backhand_volley", &"HighSelect", 149, &"High_shelton_backhand_volley_down", &"HighSelect", 150, &"High_shelton_backhand_volley_up", &"HighSelect", 151, &"High_shelton_backhand_slice", &"HighSelect", 152, &"High_shelton_backhand_slice_down", &"HighSelect", 153, &"High_shelton_forehand_drop", &"HighSelect", 154, &"High_shelton_forehand_drop_down", &"HighSelect", 155, &"High_shelton_backhand_drop", &"HighSelect", 156, &"High_shelton_backhand_drop_down", &"HighSelect", 157, &"High_fils_forehand", &"HighSelect", 158, &"High_fils_forehand_down", &"HighSelect", 159, &"High_fils_forehand_up", &"HighSelect", 160, &"High_fils_backhand", &"HighSelect", 161, &"High_fils_backhand_down", &"HighSelect", 162, &"High_fils_backhand_up", &"HighSelect", 163, &"High_fils_serve", &"HighSelect", 164, &"High_fils_forehand_return", &"HighSelect", 165, &"High_fils_forehand_return_down", &"HighSelect", 166, &"High_fils_forehand_return_up", &"HighSelect", 167, &"High_fils_backhand_return", &"HighSelect", 168, &"High_fils_backhand_return_down", &"HighSelect", 169, &"High_fils_backhand_return_up", &"HighSelect", 170, &"High_fils_backhand_slice", &"HighSelect", 171, &"High_fils_backhand_slice_down", &"HighSelect", 172, &"High_fils_backhand_drop", &"HighSelect", 173, &"High_fils_backhand_drop_down", &"HighSelect", 174, &"High_cobolli_forehand", &"HighSelect", 175, &"High_cobolli_forehand_down", &"HighSelect", 176, &"High_cobolli_forehand_up", &"HighSelect", 177, &"High_cobolli_backhand", &"HighSelect", 178, &"High_cobolli_backhand_down", &"HighSelect", 179, &"High_cobolli_backhand_up", &"HighSelect", 180, &"High_cobolli_serve", &"HighSelect", 181, &"High_cobolli_forehand_return", &"HighSelect", 182, &"High_cobolli_forehand_return_down", &"HighSelect", 183, &"High_cobolli_forehand_return_up", &"HighSelect", 184, &"High_cobolli_backhand_return", &"HighSelect", 185, &"High_cobolli_backhand_return_down", &"HighSelect", 186, &"High_cobolli_backhand_return_up", &"HighSelect", 187, &"High_tiafoe_forehand", &"HighSelect", 188, &"High_tiafoe_forehand_down", &"HighSelect", 189, &"High_tiafoe_forehand_up", &"HighSelect", 190, &"High_tiafoe_backhand", &"HighSelect", 191, &"High_tiafoe_backhand_down", &"HighSelect", 192, &"High_tiafoe_backhand_up", &"HighSelect", 193, &"High_tiafoe_serve", &"HighSelect", 194, &"High_tiafoe_forehand_return", &"HighSelect", 195, &"High_tiafoe_forehand_return_down", &"HighSelect", 196, &"High_tiafoe_forehand_return_up", &"HighSelect", 197, &"High_tiafoe_backhand_return", &"HighSelect", 198, &"High_tiafoe_backhand_return_down", &"HighSelect", 199, &"High_tiafoe_backhand_return_up", &"HighSelect", 200, &"High_fritz_forehand", &"HighSelect", 201, &"High_fritz_forehand_down", &"HighSelect", 202, &"High_fritz_forehand_up", &"HighSelect", 203, &"High_fritz_backhand", &"HighSelect", 204, &"High_fritz_backhand_down", &"HighSelect", 205, &"High_fritz_backhand_up", &"HighSelect", 206, &"High_fritz_serve", &"HighSelect", 207, &"High_fritz_forehand_return", &"HighSelect", 208, &"High_fritz_forehand_return_down", &"HighSelect", 209, &"High_fritz_forehand_return_up", &"HighSelect", 210, &"High_fritz_backhand_return", &"HighSelect", 211, &"High_fritz_backhand_return_down", &"HighSelect", 212, &"High_fritz_backhand_return_up", &"HighSelect", 213, &"High_jodar_forehand", &"HighSelect", 214, &"High_jodar_forehand_down", &"HighSelect", 215, &"High_jodar_forehand_up", &"HighSelect", 216, &"High_jodar_backhand", &"HighSelect", 217, &"High_jodar_backhand_down", &"HighSelect", 218, &"High_jodar_backhand_up", &"HighSelect", 219, &"High_jodar_serve", &"HighSelect", 220, &"High_jodar_forehand_return", &"HighSelect", 221, &"High_jodar_forehand_return_down", &"HighSelect", 222, &"High_jodar_forehand_return_up", &"HighSelect", 223, &"High_jodar_backhand_return", &"HighSelect", 224, &"High_jodar_backhand_return_down", &"HighSelect", 225, &"High_jodar_backhand_return_up", &"HighSelect", 226, &"High_dimitrov_backhand_one_handed", &"HighSelect", 227, &"High_dimitrov_backhand_one_handed_down", &"HighSelect", 228, &"High_dimitrov_backhand_one_handed_up", &"HighSelect", 229, &"High_dimitrov_backhand_one_handed_return", &"HighSelect", 230, &"High_dimitrov_backhand_one_handed_return_down", &"HighSelect", 231, &"High_dimitrov_backhand_one_handed_return_up", &"HighSelect", 232, &"High_smash", &"HighSeek", 0, &"HighSelect", &"HeightBlend", 0, &"LowSeek", &"HeightBlend", 1, &"HighSeek", &"StrokeClock", 0, &"HeightBlend", &"Stroke", 0, &"Gesture", &"Stroke", 1, &"StrokeClock", &"RunningLegs", 0, &"Stroke", &"RunningLegs", 1, &"LegLocomotion", &"GestureSelect", 0, &"Gesture_split_step", &"GestureSelect", 1, &"Gesture_serve_bounce", &"GestureSelect", 2, &"Gesture_sinner_serve_bounce", &"GestureSelect", 3, &"Gesture_zverev_serve_bounce", &"GestureSelect", 4, &"Gesture_medvedev_serve_bounce", &"GestureSelect", 5, &"Gesture_alcaraz_serve_bounce", &"GestureSelect", 6, &"Gesture_shelton_serve_bounce", &"GestureSelect", 7, &"Gesture_fils_serve_bounce", &"GestureSelect", 8, &"Gesture_cobolli_serve_bounce", &"GestureSelect", 9, &"Gesture_tiafoe_serve_bounce", &"GestureSelect", 10, &"Gesture_fritz_serve_bounce", &"GestureSelect", 11, &"Gesture_jodar_serve_bounce", &"GestureSelect", 12, &"Gesture_fist_pump", &"GestureSelect", 13, &"Gesture_roar", &"GestureSelect", 14, &"Gesture_check_strings", &"GestureSelect", 15, &"Gesture_hang_head", &"GestureSelect", 16, &"Gesture_handshake", &"GestureSelect", 17, &"Gesture_handshake_left", &"GestureSelect", 18, &"Gesture_wave", &"GestureSelect", 19, &"Gesture_lift_trophy", &"GestureSelect", 20, &"Gesture_sit", &"GestureSelect", 21, &"Gesture_sit_towel", &"GestureSelect", 22, &"Gesture_kneel", &"GestureSelect", 23, &"Gesture_stand_by", &"GestureSelect", 24, &"Gesture_pick_up", &"GestureSeek", 0, &"GestureSelect", &"GestureClock", 0, &"GestureSeek", &"ReadyArms", 0, &"Locomotion", &"ReadyArms", 1, &"ReadyArmsPose", &"Gesture", 0, &"ReadyArms", &"Gesture", 1, &"GestureClock"]
+nodes/Low_sinner_forehand_2/node = SubResource("AnimationNodeAnimation_low_sinner_forehand_2")
+nodes/Low_sinner_forehand_2/position = Vector2(-900, 27260)
+nodes/Low_sinner_forehand_2_up/node = SubResource("AnimationNodeAnimation_low_sinner_forehand_2_up")
+nodes/Low_sinner_forehand_2_up/position = Vector2(-900, 27330)
+nodes/Low_sinner_forehand_2_down/node = SubResource("AnimationNodeAnimation_low_sinner_forehand_2_down")
+nodes/Low_sinner_forehand_2_down/position = Vector2(-900, 27400)
+nodes/Low_sinner_backhand_2/node = SubResource("AnimationNodeAnimation_low_sinner_backhand_2")
+nodes/Low_sinner_backhand_2/position = Vector2(-900, 27470)
+nodes/Low_sinner_backhand_2_up/node = SubResource("AnimationNodeAnimation_low_sinner_backhand_2_up")
+nodes/Low_sinner_backhand_2_up/position = Vector2(-900, 27540)
+nodes/Low_sinner_backhand_2_down/node = SubResource("AnimationNodeAnimation_low_sinner_backhand_2_down")
+nodes/Low_sinner_backhand_2_down/position = Vector2(-900, 27610)
+nodes/Low_sinner_serve_2/node = SubResource("AnimationNodeAnimation_low_sinner_serve_2")
+nodes/Low_sinner_serve_2/position = Vector2(-900, 27680)
+nodes/Low_alcaraz_forehand_2/node = SubResource("AnimationNodeAnimation_low_alcaraz_forehand_2")
+nodes/Low_alcaraz_forehand_2/position = Vector2(-900, 27750)
+nodes/Low_alcaraz_forehand_2_up/node = SubResource("AnimationNodeAnimation_low_alcaraz_forehand_2_up")
+nodes/Low_alcaraz_forehand_2_up/position = Vector2(-900, 27820)
+nodes/Low_alcaraz_forehand_2_down/node = SubResource("AnimationNodeAnimation_low_alcaraz_forehand_2_down")
+nodes/Low_alcaraz_forehand_2_down/position = Vector2(-900, 27890)
+nodes/Low_alcaraz_backhand_2/node = SubResource("AnimationNodeAnimation_low_alcaraz_backhand_2")
+nodes/Low_alcaraz_backhand_2/position = Vector2(-900, 27960)
+nodes/Low_alcaraz_backhand_2_up/node = SubResource("AnimationNodeAnimation_low_alcaraz_backhand_2_up")
+nodes/Low_alcaraz_backhand_2_up/position = Vector2(-900, 28030)
+nodes/Low_alcaraz_backhand_2_down/node = SubResource("AnimationNodeAnimation_low_alcaraz_backhand_2_down")
+nodes/Low_alcaraz_backhand_2_down/position = Vector2(-900, 28100)
+nodes/Low_alcaraz_serve_2/node = SubResource("AnimationNodeAnimation_low_alcaraz_serve_2")
+nodes/Low_alcaraz_serve_2/position = Vector2(-900, 28170)
+nodes/Low_zverev_forehand_2/node = SubResource("AnimationNodeAnimation_low_zverev_forehand_2")
+nodes/Low_zverev_forehand_2/position = Vector2(-900, 28240)
+nodes/Low_zverev_forehand_2_up/node = SubResource("AnimationNodeAnimation_low_zverev_forehand_2_up")
+nodes/Low_zverev_forehand_2_up/position = Vector2(-900, 28310)
+nodes/Low_zverev_forehand_2_down/node = SubResource("AnimationNodeAnimation_low_zverev_forehand_2_down")
+nodes/Low_zverev_forehand_2_down/position = Vector2(-900, 28380)
+nodes/Low_zverev_backhand_2/node = SubResource("AnimationNodeAnimation_low_zverev_backhand_2")
+nodes/Low_zverev_backhand_2/position = Vector2(-900, 28450)
+nodes/Low_zverev_backhand_2_up/node = SubResource("AnimationNodeAnimation_low_zverev_backhand_2_up")
+nodes/Low_zverev_backhand_2_up/position = Vector2(-900, 28520)
+nodes/Low_zverev_backhand_2_down/node = SubResource("AnimationNodeAnimation_low_zverev_backhand_2_down")
+nodes/Low_zverev_backhand_2_down/position = Vector2(-900, 28590)
+nodes/Low_zverev_serve_2/node = SubResource("AnimationNodeAnimation_low_zverev_serve_2")
+nodes/Low_zverev_serve_2/position = Vector2(-900, 28660)
+nodes/Low_shelton_forehand_2/node = SubResource("AnimationNodeAnimation_low_shelton_forehand_2")
+nodes/Low_shelton_forehand_2/position = Vector2(-900, 28730)
+nodes/Low_shelton_forehand_2_up/node = SubResource("AnimationNodeAnimation_low_shelton_forehand_2_up")
+nodes/Low_shelton_forehand_2_up/position = Vector2(-900, 28800)
+nodes/Low_shelton_forehand_2_down/node = SubResource("AnimationNodeAnimation_low_shelton_forehand_2_down")
+nodes/Low_shelton_forehand_2_down/position = Vector2(-900, 28870)
+nodes/Low_shelton_backhand_2/node = SubResource("AnimationNodeAnimation_low_shelton_backhand_2")
+nodes/Low_shelton_backhand_2/position = Vector2(-900, 28940)
+nodes/Low_shelton_backhand_2_up/node = SubResource("AnimationNodeAnimation_low_shelton_backhand_2_up")
+nodes/Low_shelton_backhand_2_up/position = Vector2(-900, 29010)
+nodes/Low_shelton_backhand_2_down/node = SubResource("AnimationNodeAnimation_low_shelton_backhand_2_down")
+nodes/Low_shelton_backhand_2_down/position = Vector2(-900, 29080)
+nodes/Low_shelton_serve_2/node = SubResource("AnimationNodeAnimation_low_shelton_serve_2")
+nodes/Low_shelton_serve_2/position = Vector2(-900, 29150)
+nodes/Low_medvedev_forehand_2/node = SubResource("AnimationNodeAnimation_low_medvedev_forehand_2")
+nodes/Low_medvedev_forehand_2/position = Vector2(-900, 29220)
+nodes/Low_medvedev_forehand_2_up/node = SubResource("AnimationNodeAnimation_low_medvedev_forehand_2_up")
+nodes/Low_medvedev_forehand_2_up/position = Vector2(-900, 29290)
+nodes/Low_medvedev_forehand_2_down/node = SubResource("AnimationNodeAnimation_low_medvedev_forehand_2_down")
+nodes/Low_medvedev_forehand_2_down/position = Vector2(-900, 29360)
+nodes/Low_medvedev_backhand_2/node = SubResource("AnimationNodeAnimation_low_medvedev_backhand_2")
+nodes/Low_medvedev_backhand_2/position = Vector2(-900, 29430)
+nodes/Low_medvedev_backhand_2_up/node = SubResource("AnimationNodeAnimation_low_medvedev_backhand_2_up")
+nodes/Low_medvedev_backhand_2_up/position = Vector2(-900, 29500)
+nodes/Low_medvedev_backhand_2_down/node = SubResource("AnimationNodeAnimation_low_medvedev_backhand_2_down")
+nodes/Low_medvedev_backhand_2_down/position = Vector2(-900, 29570)
+nodes/Low_medvedev_serve_2/node = SubResource("AnimationNodeAnimation_low_medvedev_serve_2")
+nodes/Low_medvedev_serve_2/position = Vector2(-900, 29640)
+nodes/Low_cobolli_forehand_2/node = SubResource("AnimationNodeAnimation_low_cobolli_forehand_2")
+nodes/Low_cobolli_forehand_2/position = Vector2(-900, 29710)
+nodes/Low_cobolli_forehand_2_up/node = SubResource("AnimationNodeAnimation_low_cobolli_forehand_2_up")
+nodes/Low_cobolli_forehand_2_up/position = Vector2(-900, 29780)
+nodes/Low_cobolli_forehand_2_down/node = SubResource("AnimationNodeAnimation_low_cobolli_forehand_2_down")
+nodes/Low_cobolli_forehand_2_down/position = Vector2(-900, 29850)
+nodes/Low_cobolli_backhand_2/node = SubResource("AnimationNodeAnimation_low_cobolli_backhand_2")
+nodes/Low_cobolli_backhand_2/position = Vector2(-900, 29920)
+nodes/Low_cobolli_backhand_2_up/node = SubResource("AnimationNodeAnimation_low_cobolli_backhand_2_up")
+nodes/Low_cobolli_backhand_2_up/position = Vector2(-900, 29990)
+nodes/Low_cobolli_backhand_2_down/node = SubResource("AnimationNodeAnimation_low_cobolli_backhand_2_down")
+nodes/Low_cobolli_backhand_2_down/position = Vector2(-900, 30060)
+nodes/Low_cobolli_serve_2/node = SubResource("AnimationNodeAnimation_low_cobolli_serve_2")
+nodes/Low_cobolli_serve_2/position = Vector2(-900, 30130)
+nodes/Low_cobolli_backhand_slice/node = SubResource("AnimationNodeAnimation_low_cobolli_backhand_slice")
+nodes/Low_cobolli_backhand_slice/position = Vector2(-900, 30200)
+nodes/Low_cobolli_backhand_slice_down/node = SubResource("AnimationNodeAnimation_low_cobolli_backhand_slice_down")
+nodes/Low_cobolli_backhand_slice_down/position = Vector2(-900, 30270)
+nodes/Low_cobolli_backhand_slice_2/node = SubResource("AnimationNodeAnimation_low_cobolli_backhand_slice_2")
+nodes/Low_cobolli_backhand_slice_2/position = Vector2(-900, 30340)
+nodes/Low_cobolli_backhand_slice_2_down/node = SubResource("AnimationNodeAnimation_low_cobolli_backhand_slice_2_down")
+nodes/Low_cobolli_backhand_slice_2_down/position = Vector2(-900, 30410)
+nodes/Low_djokovic_forehand_2/node = SubResource("AnimationNodeAnimation_low_djokovic_forehand_2")
+nodes/Low_djokovic_forehand_2/position = Vector2(-900, 30480)
+nodes/Low_djokovic_forehand_2_up/node = SubResource("AnimationNodeAnimation_low_djokovic_forehand_2_up")
+nodes/Low_djokovic_forehand_2_up/position = Vector2(-900, 30550)
+nodes/Low_djokovic_forehand_2_down/node = SubResource("AnimationNodeAnimation_low_djokovic_forehand_2_down")
+nodes/Low_djokovic_forehand_2_down/position = Vector2(-900, 30620)
+nodes/Low_djokovic_backhand_2/node = SubResource("AnimationNodeAnimation_low_djokovic_backhand_2")
+nodes/Low_djokovic_backhand_2/position = Vector2(-900, 30690)
+nodes/Low_djokovic_backhand_2_up/node = SubResource("AnimationNodeAnimation_low_djokovic_backhand_2_up")
+nodes/Low_djokovic_backhand_2_up/position = Vector2(-900, 30760)
+nodes/Low_djokovic_backhand_2_down/node = SubResource("AnimationNodeAnimation_low_djokovic_backhand_2_down")
+nodes/Low_djokovic_backhand_2_down/position = Vector2(-900, 30830)
+nodes/Low_djokovic_serve_2/node = SubResource("AnimationNodeAnimation_low_djokovic_serve_2")
+nodes/Low_djokovic_serve_2/position = Vector2(-900, 30900)
+nodes/Low_tiafoe_forehand_2/node = SubResource("AnimationNodeAnimation_low_tiafoe_forehand_2")
+nodes/Low_tiafoe_forehand_2/position = Vector2(-900, 30970)
+nodes/Low_tiafoe_forehand_2_up/node = SubResource("AnimationNodeAnimation_low_tiafoe_forehand_2_up")
+nodes/Low_tiafoe_forehand_2_up/position = Vector2(-900, 31040)
+nodes/Low_tiafoe_forehand_2_down/node = SubResource("AnimationNodeAnimation_low_tiafoe_forehand_2_down")
+nodes/Low_tiafoe_forehand_2_down/position = Vector2(-900, 31110)
+nodes/Low_tiafoe_backhand_2/node = SubResource("AnimationNodeAnimation_low_tiafoe_backhand_2")
+nodes/Low_tiafoe_backhand_2/position = Vector2(-900, 31180)
+nodes/Low_tiafoe_backhand_2_up/node = SubResource("AnimationNodeAnimation_low_tiafoe_backhand_2_up")
+nodes/Low_tiafoe_backhand_2_up/position = Vector2(-900, 31250)
+nodes/Low_tiafoe_backhand_2_down/node = SubResource("AnimationNodeAnimation_low_tiafoe_backhand_2_down")
+nodes/Low_tiafoe_backhand_2_down/position = Vector2(-900, 31320)
+nodes/Low_tiafoe_serve_2/node = SubResource("AnimationNodeAnimation_low_tiafoe_serve_2")
+nodes/Low_tiafoe_serve_2/position = Vector2(-900, 31390)
+nodes/Low_auger_forehand/node = SubResource("AnimationNodeAnimation_low_auger_forehand")
+nodes/Low_auger_forehand/position = Vector2(-900, 31460)
+nodes/Low_auger_forehand_up/node = SubResource("AnimationNodeAnimation_low_auger_forehand_up")
+nodes/Low_auger_forehand_up/position = Vector2(-900, 31530)
+nodes/Low_auger_forehand_down/node = SubResource("AnimationNodeAnimation_low_auger_forehand_down")
+nodes/Low_auger_forehand_down/position = Vector2(-900, 31600)
+nodes/Low_auger_forehand_return/node = SubResource("AnimationNodeAnimation_low_auger_forehand_return")
+nodes/Low_auger_forehand_return/position = Vector2(-900, 31670)
+nodes/Low_auger_forehand_return_up/node = SubResource("AnimationNodeAnimation_low_auger_forehand_return_up")
+nodes/Low_auger_forehand_return_up/position = Vector2(-900, 31740)
+nodes/Low_auger_forehand_return_down/node = SubResource("AnimationNodeAnimation_low_auger_forehand_return_down")
+nodes/Low_auger_forehand_return_down/position = Vector2(-900, 31810)
+nodes/Low_auger_forehand_2/node = SubResource("AnimationNodeAnimation_low_auger_forehand_2")
+nodes/Low_auger_forehand_2/position = Vector2(-900, 31880)
+nodes/Low_auger_forehand_2_up/node = SubResource("AnimationNodeAnimation_low_auger_forehand_2_up")
+nodes/Low_auger_forehand_2_up/position = Vector2(-900, 31950)
+nodes/Low_auger_forehand_2_down/node = SubResource("AnimationNodeAnimation_low_auger_forehand_2_down")
+nodes/Low_auger_forehand_2_down/position = Vector2(-900, 32020)
+nodes/Low_auger_backhand/node = SubResource("AnimationNodeAnimation_low_auger_backhand")
+nodes/Low_auger_backhand/position = Vector2(-900, 32090)
+nodes/Low_auger_backhand_up/node = SubResource("AnimationNodeAnimation_low_auger_backhand_up")
+nodes/Low_auger_backhand_up/position = Vector2(-900, 32160)
+nodes/Low_auger_backhand_down/node = SubResource("AnimationNodeAnimation_low_auger_backhand_down")
+nodes/Low_auger_backhand_down/position = Vector2(-900, 32230)
+nodes/Low_auger_backhand_return/node = SubResource("AnimationNodeAnimation_low_auger_backhand_return")
+nodes/Low_auger_backhand_return/position = Vector2(-900, 32300)
+nodes/Low_auger_backhand_return_up/node = SubResource("AnimationNodeAnimation_low_auger_backhand_return_up")
+nodes/Low_auger_backhand_return_up/position = Vector2(-900, 32370)
+nodes/Low_auger_backhand_return_down/node = SubResource("AnimationNodeAnimation_low_auger_backhand_return_down")
+nodes/Low_auger_backhand_return_down/position = Vector2(-900, 32440)
+nodes/Low_auger_backhand_2/node = SubResource("AnimationNodeAnimation_low_auger_backhand_2")
+nodes/Low_auger_backhand_2/position = Vector2(-900, 32510)
+nodes/Low_auger_backhand_2_up/node = SubResource("AnimationNodeAnimation_low_auger_backhand_2_up")
+nodes/Low_auger_backhand_2_up/position = Vector2(-900, 32580)
+nodes/Low_auger_backhand_2_down/node = SubResource("AnimationNodeAnimation_low_auger_backhand_2_down")
+nodes/Low_auger_backhand_2_down/position = Vector2(-900, 32650)
+nodes/Low_auger_backhand_slice/node = SubResource("AnimationNodeAnimation_low_auger_backhand_slice")
+nodes/Low_auger_backhand_slice/position = Vector2(-900, 32720)
+nodes/Low_auger_backhand_slice_down/node = SubResource("AnimationNodeAnimation_low_auger_backhand_slice_down")
+nodes/Low_auger_backhand_slice_down/position = Vector2(-900, 32790)
+nodes/Low_auger_serve/node = SubResource("AnimationNodeAnimation_low_auger_serve")
+nodes/Low_auger_serve/position = Vector2(-900, 32860)
+nodes/Low_auger_serve_2/node = SubResource("AnimationNodeAnimation_low_auger_serve_2")
+nodes/Low_auger_serve_2/position = Vector2(-900, 32930)
+nodes/Low_deminaur_forehand/node = SubResource("AnimationNodeAnimation_low_deminaur_forehand")
+nodes/Low_deminaur_forehand/position = Vector2(-900, 33000)
+nodes/Low_deminaur_forehand_up/node = SubResource("AnimationNodeAnimation_low_deminaur_forehand_up")
+nodes/Low_deminaur_forehand_up/position = Vector2(-900, 33070)
+nodes/Low_deminaur_forehand_down/node = SubResource("AnimationNodeAnimation_low_deminaur_forehand_down")
+nodes/Low_deminaur_forehand_down/position = Vector2(-900, 33140)
+nodes/Low_deminaur_forehand_return/node = SubResource("AnimationNodeAnimation_low_deminaur_forehand_return")
+nodes/Low_deminaur_forehand_return/position = Vector2(-900, 33210)
+nodes/Low_deminaur_forehand_return_up/node = SubResource("AnimationNodeAnimation_low_deminaur_forehand_return_up")
+nodes/Low_deminaur_forehand_return_up/position = Vector2(-900, 33280)
+nodes/Low_deminaur_forehand_return_down/node = SubResource("AnimationNodeAnimation_low_deminaur_forehand_return_down")
+nodes/Low_deminaur_forehand_return_down/position = Vector2(-900, 33350)
+nodes/Low_deminaur_forehand_2/node = SubResource("AnimationNodeAnimation_low_deminaur_forehand_2")
+nodes/Low_deminaur_forehand_2/position = Vector2(-900, 33420)
+nodes/Low_deminaur_forehand_2_up/node = SubResource("AnimationNodeAnimation_low_deminaur_forehand_2_up")
+nodes/Low_deminaur_forehand_2_up/position = Vector2(-900, 33490)
+nodes/Low_deminaur_forehand_2_down/node = SubResource("AnimationNodeAnimation_low_deminaur_forehand_2_down")
+nodes/Low_deminaur_forehand_2_down/position = Vector2(-900, 33560)
+nodes/Low_deminaur_forehand_3/node = SubResource("AnimationNodeAnimation_low_deminaur_forehand_3")
+nodes/Low_deminaur_forehand_3/position = Vector2(-900, 33630)
+nodes/Low_deminaur_forehand_3_up/node = SubResource("AnimationNodeAnimation_low_deminaur_forehand_3_up")
+nodes/Low_deminaur_forehand_3_up/position = Vector2(-900, 33700)
+nodes/Low_deminaur_forehand_3_down/node = SubResource("AnimationNodeAnimation_low_deminaur_forehand_3_down")
+nodes/Low_deminaur_forehand_3_down/position = Vector2(-900, 33770)
+nodes/Low_deminaur_backhand/node = SubResource("AnimationNodeAnimation_low_deminaur_backhand")
+nodes/Low_deminaur_backhand/position = Vector2(-900, 33840)
+nodes/Low_deminaur_backhand_up/node = SubResource("AnimationNodeAnimation_low_deminaur_backhand_up")
+nodes/Low_deminaur_backhand_up/position = Vector2(-900, 33910)
+nodes/Low_deminaur_backhand_down/node = SubResource("AnimationNodeAnimation_low_deminaur_backhand_down")
+nodes/Low_deminaur_backhand_down/position = Vector2(-900, 33980)
+nodes/Low_deminaur_backhand_return/node = SubResource("AnimationNodeAnimation_low_deminaur_backhand_return")
+nodes/Low_deminaur_backhand_return/position = Vector2(-900, 34050)
+nodes/Low_deminaur_backhand_return_up/node = SubResource("AnimationNodeAnimation_low_deminaur_backhand_return_up")
+nodes/Low_deminaur_backhand_return_up/position = Vector2(-900, 34120)
+nodes/Low_deminaur_backhand_return_down/node = SubResource("AnimationNodeAnimation_low_deminaur_backhand_return_down")
+nodes/Low_deminaur_backhand_return_down/position = Vector2(-900, 34190)
+nodes/Low_deminaur_backhand_2/node = SubResource("AnimationNodeAnimation_low_deminaur_backhand_2")
+nodes/Low_deminaur_backhand_2/position = Vector2(-900, 34260)
+nodes/Low_deminaur_backhand_2_up/node = SubResource("AnimationNodeAnimation_low_deminaur_backhand_2_up")
+nodes/Low_deminaur_backhand_2_up/position = Vector2(-900, 34330)
+nodes/Low_deminaur_backhand_2_down/node = SubResource("AnimationNodeAnimation_low_deminaur_backhand_2_down")
+nodes/Low_deminaur_backhand_2_down/position = Vector2(-900, 34400)
+nodes/Low_deminaur_serve/node = SubResource("AnimationNodeAnimation_low_deminaur_serve")
+nodes/Low_deminaur_serve/position = Vector2(-900, 34470)
+nodes/Low_deminaur_serve_2/node = SubResource("AnimationNodeAnimation_low_deminaur_serve_2")
+nodes/Low_deminaur_serve_2/position = Vector2(-900, 34540)
+nodes/Low_shelton_backhand_slice_2/node = SubResource("AnimationNodeAnimation_low_shelton_backhand_slice_2")
+nodes/Low_shelton_backhand_slice_2/position = Vector2(-900, 34610)
+nodes/Low_shelton_backhand_slice_2_down/node = SubResource("AnimationNodeAnimation_low_shelton_backhand_slice_2_down")
+nodes/Low_shelton_backhand_slice_2_down/position = Vector2(-900, 34680)
+nodes/High_sinner_forehand_2/node = SubResource("AnimationNodeAnimation_high_sinner_forehand_2")
+nodes/High_sinner_forehand_2/position = Vector2(-900, 67680)
+nodes/High_sinner_forehand_2_up/node = SubResource("AnimationNodeAnimation_high_sinner_forehand_2_up")
+nodes/High_sinner_forehand_2_up/position = Vector2(-900, 67750)
+nodes/High_sinner_forehand_2_down/node = SubResource("AnimationNodeAnimation_high_sinner_forehand_2_down")
+nodes/High_sinner_forehand_2_down/position = Vector2(-900, 67820)
+nodes/High_sinner_backhand_2/node = SubResource("AnimationNodeAnimation_high_sinner_backhand_2")
+nodes/High_sinner_backhand_2/position = Vector2(-900, 67890)
+nodes/High_sinner_backhand_2_up/node = SubResource("AnimationNodeAnimation_high_sinner_backhand_2_up")
+nodes/High_sinner_backhand_2_up/position = Vector2(-900, 67960)
+nodes/High_sinner_backhand_2_down/node = SubResource("AnimationNodeAnimation_high_sinner_backhand_2_down")
+nodes/High_sinner_backhand_2_down/position = Vector2(-900, 68030)
+nodes/High_sinner_serve_2/node = SubResource("AnimationNodeAnimation_high_sinner_serve_2")
+nodes/High_sinner_serve_2/position = Vector2(-900, 68100)
+nodes/High_alcaraz_forehand_2/node = SubResource("AnimationNodeAnimation_high_alcaraz_forehand_2")
+nodes/High_alcaraz_forehand_2/position = Vector2(-900, 68170)
+nodes/High_alcaraz_forehand_2_up/node = SubResource("AnimationNodeAnimation_high_alcaraz_forehand_2_up")
+nodes/High_alcaraz_forehand_2_up/position = Vector2(-900, 68240)
+nodes/High_alcaraz_forehand_2_down/node = SubResource("AnimationNodeAnimation_high_alcaraz_forehand_2_down")
+nodes/High_alcaraz_forehand_2_down/position = Vector2(-900, 68310)
+nodes/High_alcaraz_backhand_2/node = SubResource("AnimationNodeAnimation_high_alcaraz_backhand_2")
+nodes/High_alcaraz_backhand_2/position = Vector2(-900, 68380)
+nodes/High_alcaraz_backhand_2_up/node = SubResource("AnimationNodeAnimation_high_alcaraz_backhand_2_up")
+nodes/High_alcaraz_backhand_2_up/position = Vector2(-900, 68450)
+nodes/High_alcaraz_backhand_2_down/node = SubResource("AnimationNodeAnimation_high_alcaraz_backhand_2_down")
+nodes/High_alcaraz_backhand_2_down/position = Vector2(-900, 68520)
+nodes/High_alcaraz_serve_2/node = SubResource("AnimationNodeAnimation_high_alcaraz_serve_2")
+nodes/High_alcaraz_serve_2/position = Vector2(-900, 68590)
+nodes/High_zverev_forehand_2/node = SubResource("AnimationNodeAnimation_high_zverev_forehand_2")
+nodes/High_zverev_forehand_2/position = Vector2(-900, 68660)
+nodes/High_zverev_forehand_2_up/node = SubResource("AnimationNodeAnimation_high_zverev_forehand_2_up")
+nodes/High_zverev_forehand_2_up/position = Vector2(-900, 68730)
+nodes/High_zverev_forehand_2_down/node = SubResource("AnimationNodeAnimation_high_zverev_forehand_2_down")
+nodes/High_zverev_forehand_2_down/position = Vector2(-900, 68800)
+nodes/High_zverev_backhand_2/node = SubResource("AnimationNodeAnimation_high_zverev_backhand_2")
+nodes/High_zverev_backhand_2/position = Vector2(-900, 68870)
+nodes/High_zverev_backhand_2_up/node = SubResource("AnimationNodeAnimation_high_zverev_backhand_2_up")
+nodes/High_zverev_backhand_2_up/position = Vector2(-900, 68940)
+nodes/High_zverev_backhand_2_down/node = SubResource("AnimationNodeAnimation_high_zverev_backhand_2_down")
+nodes/High_zverev_backhand_2_down/position = Vector2(-900, 69010)
+nodes/High_zverev_serve_2/node = SubResource("AnimationNodeAnimation_high_zverev_serve_2")
+nodes/High_zverev_serve_2/position = Vector2(-900, 69080)
+nodes/High_shelton_forehand_2/node = SubResource("AnimationNodeAnimation_high_shelton_forehand_2")
+nodes/High_shelton_forehand_2/position = Vector2(-900, 69150)
+nodes/High_shelton_forehand_2_up/node = SubResource("AnimationNodeAnimation_high_shelton_forehand_2_up")
+nodes/High_shelton_forehand_2_up/position = Vector2(-900, 69220)
+nodes/High_shelton_forehand_2_down/node = SubResource("AnimationNodeAnimation_high_shelton_forehand_2_down")
+nodes/High_shelton_forehand_2_down/position = Vector2(-900, 69290)
+nodes/High_shelton_backhand_2/node = SubResource("AnimationNodeAnimation_high_shelton_backhand_2")
+nodes/High_shelton_backhand_2/position = Vector2(-900, 69360)
+nodes/High_shelton_backhand_2_up/node = SubResource("AnimationNodeAnimation_high_shelton_backhand_2_up")
+nodes/High_shelton_backhand_2_up/position = Vector2(-900, 69430)
+nodes/High_shelton_backhand_2_down/node = SubResource("AnimationNodeAnimation_high_shelton_backhand_2_down")
+nodes/High_shelton_backhand_2_down/position = Vector2(-900, 69500)
+nodes/High_shelton_serve_2/node = SubResource("AnimationNodeAnimation_high_shelton_serve_2")
+nodes/High_shelton_serve_2/position = Vector2(-900, 69570)
+nodes/High_medvedev_forehand_2/node = SubResource("AnimationNodeAnimation_high_medvedev_forehand_2")
+nodes/High_medvedev_forehand_2/position = Vector2(-900, 69640)
+nodes/High_medvedev_forehand_2_up/node = SubResource("AnimationNodeAnimation_high_medvedev_forehand_2_up")
+nodes/High_medvedev_forehand_2_up/position = Vector2(-900, 69710)
+nodes/High_medvedev_forehand_2_down/node = SubResource("AnimationNodeAnimation_high_medvedev_forehand_2_down")
+nodes/High_medvedev_forehand_2_down/position = Vector2(-900, 69780)
+nodes/High_medvedev_backhand_2/node = SubResource("AnimationNodeAnimation_high_medvedev_backhand_2")
+nodes/High_medvedev_backhand_2/position = Vector2(-900, 69850)
+nodes/High_medvedev_backhand_2_up/node = SubResource("AnimationNodeAnimation_high_medvedev_backhand_2_up")
+nodes/High_medvedev_backhand_2_up/position = Vector2(-900, 69920)
+nodes/High_medvedev_backhand_2_down/node = SubResource("AnimationNodeAnimation_high_medvedev_backhand_2_down")
+nodes/High_medvedev_backhand_2_down/position = Vector2(-900, 69990)
+nodes/High_medvedev_serve_2/node = SubResource("AnimationNodeAnimation_high_medvedev_serve_2")
+nodes/High_medvedev_serve_2/position = Vector2(-900, 70060)
+nodes/High_cobolli_forehand_2/node = SubResource("AnimationNodeAnimation_high_cobolli_forehand_2")
+nodes/High_cobolli_forehand_2/position = Vector2(-900, 70130)
+nodes/High_cobolli_forehand_2_up/node = SubResource("AnimationNodeAnimation_high_cobolli_forehand_2_up")
+nodes/High_cobolli_forehand_2_up/position = Vector2(-900, 70200)
+nodes/High_cobolli_forehand_2_down/node = SubResource("AnimationNodeAnimation_high_cobolli_forehand_2_down")
+nodes/High_cobolli_forehand_2_down/position = Vector2(-900, 70270)
+nodes/High_cobolli_backhand_2/node = SubResource("AnimationNodeAnimation_high_cobolli_backhand_2")
+nodes/High_cobolli_backhand_2/position = Vector2(-900, 70340)
+nodes/High_cobolli_backhand_2_up/node = SubResource("AnimationNodeAnimation_high_cobolli_backhand_2_up")
+nodes/High_cobolli_backhand_2_up/position = Vector2(-900, 70410)
+nodes/High_cobolli_backhand_2_down/node = SubResource("AnimationNodeAnimation_high_cobolli_backhand_2_down")
+nodes/High_cobolli_backhand_2_down/position = Vector2(-900, 70480)
+nodes/High_cobolli_serve_2/node = SubResource("AnimationNodeAnimation_high_cobolli_serve_2")
+nodes/High_cobolli_serve_2/position = Vector2(-900, 70550)
+nodes/High_cobolli_backhand_slice/node = SubResource("AnimationNodeAnimation_high_cobolli_backhand_slice")
+nodes/High_cobolli_backhand_slice/position = Vector2(-900, 70620)
+nodes/High_cobolli_backhand_slice_down/node = SubResource("AnimationNodeAnimation_high_cobolli_backhand_slice_down")
+nodes/High_cobolli_backhand_slice_down/position = Vector2(-900, 70690)
+nodes/High_cobolli_backhand_slice_2/node = SubResource("AnimationNodeAnimation_high_cobolli_backhand_slice_2")
+nodes/High_cobolli_backhand_slice_2/position = Vector2(-900, 70760)
+nodes/High_cobolli_backhand_slice_2_down/node = SubResource("AnimationNodeAnimation_high_cobolli_backhand_slice_2_down")
+nodes/High_cobolli_backhand_slice_2_down/position = Vector2(-900, 70830)
+nodes/High_djokovic_forehand_2/node = SubResource("AnimationNodeAnimation_high_djokovic_forehand_2")
+nodes/High_djokovic_forehand_2/position = Vector2(-900, 70900)
+nodes/High_djokovic_forehand_2_up/node = SubResource("AnimationNodeAnimation_high_djokovic_forehand_2_up")
+nodes/High_djokovic_forehand_2_up/position = Vector2(-900, 70970)
+nodes/High_djokovic_forehand_2_down/node = SubResource("AnimationNodeAnimation_high_djokovic_forehand_2_down")
+nodes/High_djokovic_forehand_2_down/position = Vector2(-900, 71040)
+nodes/High_djokovic_backhand_2/node = SubResource("AnimationNodeAnimation_high_djokovic_backhand_2")
+nodes/High_djokovic_backhand_2/position = Vector2(-900, 71110)
+nodes/High_djokovic_backhand_2_up/node = SubResource("AnimationNodeAnimation_high_djokovic_backhand_2_up")
+nodes/High_djokovic_backhand_2_up/position = Vector2(-900, 71180)
+nodes/High_djokovic_backhand_2_down/node = SubResource("AnimationNodeAnimation_high_djokovic_backhand_2_down")
+nodes/High_djokovic_backhand_2_down/position = Vector2(-900, 71250)
+nodes/High_djokovic_serve_2/node = SubResource("AnimationNodeAnimation_high_djokovic_serve_2")
+nodes/High_djokovic_serve_2/position = Vector2(-900, 71320)
+nodes/High_tiafoe_forehand_2/node = SubResource("AnimationNodeAnimation_high_tiafoe_forehand_2")
+nodes/High_tiafoe_forehand_2/position = Vector2(-900, 71390)
+nodes/High_tiafoe_forehand_2_up/node = SubResource("AnimationNodeAnimation_high_tiafoe_forehand_2_up")
+nodes/High_tiafoe_forehand_2_up/position = Vector2(-900, 71460)
+nodes/High_tiafoe_forehand_2_down/node = SubResource("AnimationNodeAnimation_high_tiafoe_forehand_2_down")
+nodes/High_tiafoe_forehand_2_down/position = Vector2(-900, 71530)
+nodes/High_tiafoe_backhand_2/node = SubResource("AnimationNodeAnimation_high_tiafoe_backhand_2")
+nodes/High_tiafoe_backhand_2/position = Vector2(-900, 71600)
+nodes/High_tiafoe_backhand_2_up/node = SubResource("AnimationNodeAnimation_high_tiafoe_backhand_2_up")
+nodes/High_tiafoe_backhand_2_up/position = Vector2(-900, 71670)
+nodes/High_tiafoe_backhand_2_down/node = SubResource("AnimationNodeAnimation_high_tiafoe_backhand_2_down")
+nodes/High_tiafoe_backhand_2_down/position = Vector2(-900, 71740)
+nodes/High_tiafoe_serve_2/node = SubResource("AnimationNodeAnimation_high_tiafoe_serve_2")
+nodes/High_tiafoe_serve_2/position = Vector2(-900, 71810)
+nodes/High_auger_forehand/node = SubResource("AnimationNodeAnimation_high_auger_forehand")
+nodes/High_auger_forehand/position = Vector2(-900, 71880)
+nodes/High_auger_forehand_up/node = SubResource("AnimationNodeAnimation_high_auger_forehand_up")
+nodes/High_auger_forehand_up/position = Vector2(-900, 71950)
+nodes/High_auger_forehand_down/node = SubResource("AnimationNodeAnimation_high_auger_forehand_down")
+nodes/High_auger_forehand_down/position = Vector2(-900, 72020)
+nodes/High_auger_forehand_return/node = SubResource("AnimationNodeAnimation_high_auger_forehand_return")
+nodes/High_auger_forehand_return/position = Vector2(-900, 72090)
+nodes/High_auger_forehand_return_up/node = SubResource("AnimationNodeAnimation_high_auger_forehand_return_up")
+nodes/High_auger_forehand_return_up/position = Vector2(-900, 72160)
+nodes/High_auger_forehand_return_down/node = SubResource("AnimationNodeAnimation_high_auger_forehand_return_down")
+nodes/High_auger_forehand_return_down/position = Vector2(-900, 72230)
+nodes/High_auger_forehand_2/node = SubResource("AnimationNodeAnimation_high_auger_forehand_2")
+nodes/High_auger_forehand_2/position = Vector2(-900, 72300)
+nodes/High_auger_forehand_2_up/node = SubResource("AnimationNodeAnimation_high_auger_forehand_2_up")
+nodes/High_auger_forehand_2_up/position = Vector2(-900, 72370)
+nodes/High_auger_forehand_2_down/node = SubResource("AnimationNodeAnimation_high_auger_forehand_2_down")
+nodes/High_auger_forehand_2_down/position = Vector2(-900, 72440)
+nodes/High_auger_backhand/node = SubResource("AnimationNodeAnimation_high_auger_backhand")
+nodes/High_auger_backhand/position = Vector2(-900, 72510)
+nodes/High_auger_backhand_up/node = SubResource("AnimationNodeAnimation_high_auger_backhand_up")
+nodes/High_auger_backhand_up/position = Vector2(-900, 72580)
+nodes/High_auger_backhand_down/node = SubResource("AnimationNodeAnimation_high_auger_backhand_down")
+nodes/High_auger_backhand_down/position = Vector2(-900, 72650)
+nodes/High_auger_backhand_return/node = SubResource("AnimationNodeAnimation_high_auger_backhand_return")
+nodes/High_auger_backhand_return/position = Vector2(-900, 72720)
+nodes/High_auger_backhand_return_up/node = SubResource("AnimationNodeAnimation_high_auger_backhand_return_up")
+nodes/High_auger_backhand_return_up/position = Vector2(-900, 72790)
+nodes/High_auger_backhand_return_down/node = SubResource("AnimationNodeAnimation_high_auger_backhand_return_down")
+nodes/High_auger_backhand_return_down/position = Vector2(-900, 72860)
+nodes/High_auger_backhand_2/node = SubResource("AnimationNodeAnimation_high_auger_backhand_2")
+nodes/High_auger_backhand_2/position = Vector2(-900, 72930)
+nodes/High_auger_backhand_2_up/node = SubResource("AnimationNodeAnimation_high_auger_backhand_2_up")
+nodes/High_auger_backhand_2_up/position = Vector2(-900, 73000)
+nodes/High_auger_backhand_2_down/node = SubResource("AnimationNodeAnimation_high_auger_backhand_2_down")
+nodes/High_auger_backhand_2_down/position = Vector2(-900, 73070)
+nodes/High_auger_backhand_slice/node = SubResource("AnimationNodeAnimation_high_auger_backhand_slice")
+nodes/High_auger_backhand_slice/position = Vector2(-900, 73140)
+nodes/High_auger_backhand_slice_down/node = SubResource("AnimationNodeAnimation_high_auger_backhand_slice_down")
+nodes/High_auger_backhand_slice_down/position = Vector2(-900, 73210)
+nodes/High_auger_serve/node = SubResource("AnimationNodeAnimation_high_auger_serve")
+nodes/High_auger_serve/position = Vector2(-900, 73280)
+nodes/High_auger_serve_2/node = SubResource("AnimationNodeAnimation_high_auger_serve_2")
+nodes/High_auger_serve_2/position = Vector2(-900, 73350)
+nodes/High_deminaur_forehand/node = SubResource("AnimationNodeAnimation_high_deminaur_forehand")
+nodes/High_deminaur_forehand/position = Vector2(-900, 73420)
+nodes/High_deminaur_forehand_up/node = SubResource("AnimationNodeAnimation_high_deminaur_forehand_up")
+nodes/High_deminaur_forehand_up/position = Vector2(-900, 73490)
+nodes/High_deminaur_forehand_down/node = SubResource("AnimationNodeAnimation_high_deminaur_forehand_down")
+nodes/High_deminaur_forehand_down/position = Vector2(-900, 73560)
+nodes/High_deminaur_forehand_return/node = SubResource("AnimationNodeAnimation_high_deminaur_forehand_return")
+nodes/High_deminaur_forehand_return/position = Vector2(-900, 73630)
+nodes/High_deminaur_forehand_return_up/node = SubResource("AnimationNodeAnimation_high_deminaur_forehand_return_up")
+nodes/High_deminaur_forehand_return_up/position = Vector2(-900, 73700)
+nodes/High_deminaur_forehand_return_down/node = SubResource("AnimationNodeAnimation_high_deminaur_forehand_return_down")
+nodes/High_deminaur_forehand_return_down/position = Vector2(-900, 73770)
+nodes/High_deminaur_forehand_2/node = SubResource("AnimationNodeAnimation_high_deminaur_forehand_2")
+nodes/High_deminaur_forehand_2/position = Vector2(-900, 73840)
+nodes/High_deminaur_forehand_2_up/node = SubResource("AnimationNodeAnimation_high_deminaur_forehand_2_up")
+nodes/High_deminaur_forehand_2_up/position = Vector2(-900, 73910)
+nodes/High_deminaur_forehand_2_down/node = SubResource("AnimationNodeAnimation_high_deminaur_forehand_2_down")
+nodes/High_deminaur_forehand_2_down/position = Vector2(-900, 73980)
+nodes/High_deminaur_forehand_3/node = SubResource("AnimationNodeAnimation_high_deminaur_forehand_3")
+nodes/High_deminaur_forehand_3/position = Vector2(-900, 74050)
+nodes/High_deminaur_forehand_3_up/node = SubResource("AnimationNodeAnimation_high_deminaur_forehand_3_up")
+nodes/High_deminaur_forehand_3_up/position = Vector2(-900, 74120)
+nodes/High_deminaur_forehand_3_down/node = SubResource("AnimationNodeAnimation_high_deminaur_forehand_3_down")
+nodes/High_deminaur_forehand_3_down/position = Vector2(-900, 74190)
+nodes/High_deminaur_backhand/node = SubResource("AnimationNodeAnimation_high_deminaur_backhand")
+nodes/High_deminaur_backhand/position = Vector2(-900, 74260)
+nodes/High_deminaur_backhand_up/node = SubResource("AnimationNodeAnimation_high_deminaur_backhand_up")
+nodes/High_deminaur_backhand_up/position = Vector2(-900, 74330)
+nodes/High_deminaur_backhand_down/node = SubResource("AnimationNodeAnimation_high_deminaur_backhand_down")
+nodes/High_deminaur_backhand_down/position = Vector2(-900, 74400)
+nodes/High_deminaur_backhand_return/node = SubResource("AnimationNodeAnimation_high_deminaur_backhand_return")
+nodes/High_deminaur_backhand_return/position = Vector2(-900, 74470)
+nodes/High_deminaur_backhand_return_up/node = SubResource("AnimationNodeAnimation_high_deminaur_backhand_return_up")
+nodes/High_deminaur_backhand_return_up/position = Vector2(-900, 74540)
+nodes/High_deminaur_backhand_return_down/node = SubResource("AnimationNodeAnimation_high_deminaur_backhand_return_down")
+nodes/High_deminaur_backhand_return_down/position = Vector2(-900, 74610)
+nodes/High_deminaur_backhand_2/node = SubResource("AnimationNodeAnimation_high_deminaur_backhand_2")
+nodes/High_deminaur_backhand_2/position = Vector2(-900, 74680)
+nodes/High_deminaur_backhand_2_up/node = SubResource("AnimationNodeAnimation_high_deminaur_backhand_2_up")
+nodes/High_deminaur_backhand_2_up/position = Vector2(-900, 74750)
+nodes/High_deminaur_backhand_2_down/node = SubResource("AnimationNodeAnimation_high_deminaur_backhand_2_down")
+nodes/High_deminaur_backhand_2_down/position = Vector2(-900, 74820)
+nodes/High_deminaur_serve/node = SubResource("AnimationNodeAnimation_high_deminaur_serve")
+nodes/High_deminaur_serve/position = Vector2(-900, 74890)
+nodes/High_deminaur_serve_2/node = SubResource("AnimationNodeAnimation_high_deminaur_serve_2")
+nodes/High_deminaur_serve_2/position = Vector2(-900, 74960)
+nodes/High_shelton_backhand_slice_2/node = SubResource("AnimationNodeAnimation_high_shelton_backhand_slice_2")
+nodes/High_shelton_backhand_slice_2/position = Vector2(-900, 75030)
+nodes/High_shelton_backhand_slice_2_down/node = SubResource("AnimationNodeAnimation_high_shelton_backhand_slice_2_down")
+nodes/High_shelton_backhand_slice_2_down/position = Vector2(-900, 75100)
+nodes/Gesture_sinner_serve_2_bounce/node = SubResource("AnimationNodeAnimation_gesture_sinner_serve_2_bounce")
+nodes/Gesture_sinner_serve_2_bounce/position = Vector2(-600, 2060)
+nodes/Gesture_alcaraz_serve_2_bounce/node = SubResource("AnimationNodeAnimation_gesture_alcaraz_serve_2_bounce")
+nodes/Gesture_alcaraz_serve_2_bounce/position = Vector2(-600, 2140)
+nodes/Gesture_zverev_serve_2_bounce/node = SubResource("AnimationNodeAnimation_gesture_zverev_serve_2_bounce")
+nodes/Gesture_zverev_serve_2_bounce/position = Vector2(-600, 2220)
+nodes/Gesture_shelton_serve_2_bounce/node = SubResource("AnimationNodeAnimation_gesture_shelton_serve_2_bounce")
+nodes/Gesture_shelton_serve_2_bounce/position = Vector2(-600, 2300)
+nodes/Gesture_medvedev_serve_2_bounce/node = SubResource("AnimationNodeAnimation_gesture_medvedev_serve_2_bounce")
+nodes/Gesture_medvedev_serve_2_bounce/position = Vector2(-600, 2380)
+nodes/Gesture_cobolli_serve_2_bounce/node = SubResource("AnimationNodeAnimation_gesture_cobolli_serve_2_bounce")
+nodes/Gesture_cobolli_serve_2_bounce/position = Vector2(-600, 2460)
+nodes/Gesture_djokovic_serve_2_bounce/node = SubResource("AnimationNodeAnimation_gesture_djokovic_serve_2_bounce")
+nodes/Gesture_djokovic_serve_2_bounce/position = Vector2(-600, 2540)
+nodes/Gesture_tiafoe_serve_2_bounce/node = SubResource("AnimationNodeAnimation_gesture_tiafoe_serve_2_bounce")
+nodes/Gesture_tiafoe_serve_2_bounce/position = Vector2(-600, 2620)
+nodes/Gesture_auger_serve_bounce/node = SubResource("AnimationNodeAnimation_gesture_auger_serve_bounce")
+nodes/Gesture_auger_serve_bounce/position = Vector2(-600, 2700)
+nodes/Gesture_auger_serve_2_bounce/node = SubResource("AnimationNodeAnimation_gesture_auger_serve_2_bounce")
+nodes/Gesture_auger_serve_2_bounce/position = Vector2(-600, 2780)
+nodes/Gesture_deminaur_serve_bounce/node = SubResource("AnimationNodeAnimation_gesture_deminaur_serve_bounce")
+nodes/Gesture_deminaur_serve_bounce/position = Vector2(-600, 2860)
+nodes/Gesture_deminaur_serve_2_bounce/node = SubResource("AnimationNodeAnimation_gesture_deminaur_serve_2_bounce")
+nodes/Gesture_deminaur_serve_2_bounce/position = Vector2(-600, 2940)
+
+node_connections = [&"output", 0, &"RunningLegs", &"LowSelect", 0, &"Low_forehand", &"LowSelect", 1, &"Low_forehand_down", &"LowSelect", 2, &"Low_forehand_up", &"LowSelect", 3, &"Low_forehand_open", &"LowSelect", 4, &"Low_backhand", &"LowSelect", 5, &"Low_backhand_down", &"LowSelect", 6, &"Low_backhand_up", &"LowSelect", 7, &"Low_backhand_slice", &"LowSelect", 8, &"Low_serve", &"LowSelect", 9, &"Low_forehand_return", &"LowSelect", 10, &"Low_forehand_return_down", &"LowSelect", 11, &"Low_forehand_return_up", &"LowSelect", 12, &"Low_backhand_return", &"LowSelect", 13, &"Low_backhand_return_down", &"LowSelect", 14, &"Low_backhand_return_up", &"LowSelect", 15, &"Low_backhand_slice_down", &"LowSelect", 16, &"Low_forehand_volley", &"LowSelect", 17, &"Low_forehand_volley_down", &"LowSelect", 18, &"Low_forehand_volley_up", &"LowSelect", 19, &"Low_backhand_volley", &"LowSelect", 20, &"Low_backhand_volley_down", &"LowSelect", 21, &"Low_backhand_volley_up", &"LowSelect", 22, &"Low_forehand_drop", &"LowSelect", 23, &"Low_forehand_drop_down", &"LowSelect", 24, &"Low_backhand_drop", &"LowSelect", 25, &"Low_backhand_drop_down", &"LowSelect", 26, &"Low_sinner_forehand", &"LowSelect", 27, &"Low_sinner_forehand_down", &"LowSelect", 28, &"Low_sinner_forehand_up", &"LowSelect", 29, &"Low_sinner_backhand", &"LowSelect", 30, &"Low_sinner_backhand_down", &"LowSelect", 31, &"Low_sinner_backhand_up", &"LowSelect", 32, &"Low_zverev_forehand", &"LowSelect", 33, &"Low_zverev_forehand_down", &"LowSelect", 34, &"Low_zverev_forehand_up", &"LowSelect", 35, &"Low_zverev_backhand", &"LowSelect", 36, &"Low_zverev_backhand_down", &"LowSelect", 37, &"Low_zverev_backhand_up", &"LowSelect", 38, &"Low_sinner_serve", &"LowSelect", 39, &"Low_zverev_serve", &"LowSelect", 40, &"Low_sinner_forehand_return", &"LowSelect", 41, &"Low_sinner_forehand_return_down", &"LowSelect", 42, &"Low_sinner_forehand_return_up", &"LowSelect", 43, &"Low_sinner_backhand_return", &"LowSelect", 44, &"Low_sinner_backhand_return_down", &"LowSelect", 45, &"Low_sinner_backhand_return_up", &"LowSelect", 46, &"Low_sinner_forehand_volley", &"LowSelect", 47, &"Low_sinner_forehand_volley_down", &"LowSelect", 48, &"Low_sinner_forehand_volley_up", &"LowSelect", 49, &"Low_sinner_backhand_volley", &"LowSelect", 50, &"Low_sinner_backhand_volley_down", &"LowSelect", 51, &"Low_sinner_backhand_volley_up", &"LowSelect", 52, &"Low_sinner_backhand_slice", &"LowSelect", 53, &"Low_sinner_backhand_slice_down", &"LowSelect", 54, &"Low_sinner_forehand_drop", &"LowSelect", 55, &"Low_sinner_forehand_drop_down", &"LowSelect", 56, &"Low_sinner_backhand_drop", &"LowSelect", 57, &"Low_sinner_backhand_drop_down", &"LowSelect", 58, &"Low_zverev_forehand_return", &"LowSelect", 59, &"Low_zverev_forehand_return_down", &"LowSelect", 60, &"Low_zverev_forehand_return_up", &"LowSelect", 61, &"Low_zverev_backhand_return", &"LowSelect", 62, &"Low_zverev_backhand_return_down", &"LowSelect", 63, &"Low_zverev_backhand_return_up", &"LowSelect", 64, &"Low_zverev_forehand_volley", &"LowSelect", 65, &"Low_zverev_forehand_volley_down", &"LowSelect", 66, &"Low_zverev_forehand_volley_up", &"LowSelect", 67, &"Low_zverev_backhand_volley", &"LowSelect", 68, &"Low_zverev_backhand_volley_down", &"LowSelect", 69, &"Low_zverev_backhand_volley_up", &"LowSelect", 70, &"Low_zverev_backhand_slice", &"LowSelect", 71, &"Low_zverev_backhand_slice_down", &"LowSelect", 72, &"Low_zverev_forehand_drop", &"LowSelect", 73, &"Low_zverev_forehand_drop_down", &"LowSelect", 74, &"Low_zverev_backhand_drop", &"LowSelect", 75, &"Low_zverev_backhand_drop_down", &"LowSelect", 76, &"Low_djokovic_forehand_closed", &"LowSelect", 77, &"Low_djokovic_forehand_closed_down", &"LowSelect", 78, &"Low_djokovic_forehand_closed_up", &"LowSelect", 79, &"Low_djokovic_backhand_closed", &"LowSelect", 80, &"Low_djokovic_backhand_closed_down", &"LowSelect", 81, &"Low_djokovic_backhand_closed_up", &"LowSelect", 82, &"Low_medvedev_forehand", &"LowSelect", 83, &"Low_medvedev_forehand_down", &"LowSelect", 84, &"Low_medvedev_forehand_up", &"LowSelect", 85, &"Low_medvedev_backhand", &"LowSelect", 86, &"Low_medvedev_backhand_down", &"LowSelect", 87, &"Low_medvedev_backhand_up", &"LowSelect", 88, &"Low_medvedev_serve", &"LowSelect", 89, &"Low_medvedev_forehand_return", &"LowSelect", 90, &"Low_medvedev_forehand_return_down", &"LowSelect", 91, &"Low_medvedev_forehand_return_up", &"LowSelect", 92, &"Low_medvedev_backhand_return", &"LowSelect", 93, &"Low_medvedev_backhand_return_down", &"LowSelect", 94, &"Low_medvedev_backhand_return_up", &"LowSelect", 95, &"Low_medvedev_forehand_volley", &"LowSelect", 96, &"Low_medvedev_forehand_volley_down", &"LowSelect", 97, &"Low_medvedev_forehand_volley_up", &"LowSelect", 98, &"Low_medvedev_backhand_volley", &"LowSelect", 99, &"Low_medvedev_backhand_volley_down", &"LowSelect", 100, &"Low_medvedev_backhand_volley_up", &"LowSelect", 101, &"Low_medvedev_backhand_slice", &"LowSelect", 102, &"Low_medvedev_backhand_slice_down", &"LowSelect", 103, &"Low_medvedev_forehand_drop", &"LowSelect", 104, &"Low_medvedev_forehand_drop_down", &"LowSelect", 105, &"Low_medvedev_backhand_drop", &"LowSelect", 106, &"Low_medvedev_backhand_drop_down", &"LowSelect", 107, &"Low_alcaraz_forehand", &"LowSelect", 108, &"Low_alcaraz_forehand_down", &"LowSelect", 109, &"Low_alcaraz_forehand_up", &"LowSelect", 110, &"Low_alcaraz_backhand", &"LowSelect", 111, &"Low_alcaraz_backhand_down", &"LowSelect", 112, &"Low_alcaraz_backhand_up", &"LowSelect", 113, &"Low_alcaraz_serve", &"LowSelect", 114, &"Low_alcaraz_forehand_return", &"LowSelect", 115, &"Low_alcaraz_forehand_return_down", &"LowSelect", 116, &"Low_alcaraz_forehand_return_up", &"LowSelect", 117, &"Low_alcaraz_backhand_return", &"LowSelect", 118, &"Low_alcaraz_backhand_return_down", &"LowSelect", 119, &"Low_alcaraz_backhand_return_up", &"LowSelect", 120, &"Low_alcaraz_forehand_volley", &"LowSelect", 121, &"Low_alcaraz_forehand_volley_down", &"LowSelect", 122, &"Low_alcaraz_forehand_volley_up", &"LowSelect", 123, &"Low_alcaraz_backhand_volley", &"LowSelect", 124, &"Low_alcaraz_backhand_volley_down", &"LowSelect", 125, &"Low_alcaraz_backhand_volley_up", &"LowSelect", 126, &"Low_alcaraz_backhand_slice", &"LowSelect", 127, &"Low_alcaraz_backhand_slice_down", &"LowSelect", 128, &"Low_alcaraz_forehand_drop", &"LowSelect", 129, &"Low_alcaraz_forehand_drop_down", &"LowSelect", 130, &"Low_alcaraz_backhand_drop", &"LowSelect", 131, &"Low_alcaraz_backhand_drop_down", &"LowSelect", 132, &"Low_shelton_forehand", &"LowSelect", 133, &"Low_shelton_forehand_down", &"LowSelect", 134, &"Low_shelton_forehand_up", &"LowSelect", 135, &"Low_shelton_backhand", &"LowSelect", 136, &"Low_shelton_backhand_down", &"LowSelect", 137, &"Low_shelton_backhand_up", &"LowSelect", 138, &"Low_shelton_serve", &"LowSelect", 139, &"Low_shelton_forehand_return", &"LowSelect", 140, &"Low_shelton_forehand_return_down", &"LowSelect", 141, &"Low_shelton_forehand_return_up", &"LowSelect", 142, &"Low_shelton_backhand_return", &"LowSelect", 143, &"Low_shelton_backhand_return_down", &"LowSelect", 144, &"Low_shelton_backhand_return_up", &"LowSelect", 145, &"Low_shelton_forehand_volley", &"LowSelect", 146, &"Low_shelton_forehand_volley_down", &"LowSelect", 147, &"Low_shelton_forehand_volley_up", &"LowSelect", 148, &"Low_shelton_backhand_volley", &"LowSelect", 149, &"Low_shelton_backhand_volley_down", &"LowSelect", 150, &"Low_shelton_backhand_volley_up", &"LowSelect", 151, &"Low_shelton_backhand_slice", &"LowSelect", 152, &"Low_shelton_backhand_slice_down", &"LowSelect", 153, &"Low_shelton_forehand_drop", &"LowSelect", 154, &"Low_shelton_forehand_drop_down", &"LowSelect", 155, &"Low_shelton_backhand_drop", &"LowSelect", 156, &"Low_shelton_backhand_drop_down", &"LowSelect", 157, &"Low_fils_forehand", &"LowSelect", 158, &"Low_fils_forehand_down", &"LowSelect", 159, &"Low_fils_forehand_up", &"LowSelect", 160, &"Low_fils_backhand", &"LowSelect", 161, &"Low_fils_backhand_down", &"LowSelect", 162, &"Low_fils_backhand_up", &"LowSelect", 163, &"Low_fils_serve", &"LowSelect", 164, &"Low_fils_forehand_return", &"LowSelect", 165, &"Low_fils_forehand_return_down", &"LowSelect", 166, &"Low_fils_forehand_return_up", &"LowSelect", 167, &"Low_fils_backhand_return", &"LowSelect", 168, &"Low_fils_backhand_return_down", &"LowSelect", 169, &"Low_fils_backhand_return_up", &"LowSelect", 170, &"Low_fils_backhand_slice", &"LowSelect", 171, &"Low_fils_backhand_slice_down", &"LowSelect", 172, &"Low_fils_backhand_drop", &"LowSelect", 173, &"Low_fils_backhand_drop_down", &"LowSelect", 174, &"Low_cobolli_forehand", &"LowSelect", 175, &"Low_cobolli_forehand_down", &"LowSelect", 176, &"Low_cobolli_forehand_up", &"LowSelect", 177, &"Low_cobolli_backhand", &"LowSelect", 178, &"Low_cobolli_backhand_down", &"LowSelect", 179, &"Low_cobolli_backhand_up", &"LowSelect", 180, &"Low_cobolli_serve", &"LowSelect", 181, &"Low_cobolli_forehand_return", &"LowSelect", 182, &"Low_cobolli_forehand_return_down", &"LowSelect", 183, &"Low_cobolli_forehand_return_up", &"LowSelect", 184, &"Low_cobolli_backhand_return", &"LowSelect", 185, &"Low_cobolli_backhand_return_down", &"LowSelect", 186, &"Low_cobolli_backhand_return_up", &"LowSelect", 187, &"Low_tiafoe_forehand", &"LowSelect", 188, &"Low_tiafoe_forehand_down", &"LowSelect", 189, &"Low_tiafoe_forehand_up", &"LowSelect", 190, &"Low_tiafoe_backhand", &"LowSelect", 191, &"Low_tiafoe_backhand_down", &"LowSelect", 192, &"Low_tiafoe_backhand_up", &"LowSelect", 193, &"Low_tiafoe_serve", &"LowSelect", 194, &"Low_tiafoe_forehand_return", &"LowSelect", 195, &"Low_tiafoe_forehand_return_down", &"LowSelect", 196, &"Low_tiafoe_forehand_return_up", &"LowSelect", 197, &"Low_tiafoe_backhand_return", &"LowSelect", 198, &"Low_tiafoe_backhand_return_down", &"LowSelect", 199, &"Low_tiafoe_backhand_return_up", &"LowSelect", 200, &"Low_fritz_forehand", &"LowSelect", 201, &"Low_fritz_forehand_down", &"LowSelect", 202, &"Low_fritz_forehand_up", &"LowSelect", 203, &"Low_fritz_backhand", &"LowSelect", 204, &"Low_fritz_backhand_down", &"LowSelect", 205, &"Low_fritz_backhand_up", &"LowSelect", 206, &"Low_fritz_serve", &"LowSelect", 207, &"Low_fritz_forehand_return", &"LowSelect", 208, &"Low_fritz_forehand_return_down", &"LowSelect", 209, &"Low_fritz_forehand_return_up", &"LowSelect", 210, &"Low_fritz_backhand_return", &"LowSelect", 211, &"Low_fritz_backhand_return_down", &"LowSelect", 212, &"Low_fritz_backhand_return_up", &"LowSelect", 213, &"Low_jodar_forehand", &"LowSelect", 214, &"Low_jodar_forehand_down", &"LowSelect", 215, &"Low_jodar_forehand_up", &"LowSelect", 216, &"Low_jodar_backhand", &"LowSelect", 217, &"Low_jodar_backhand_down", &"LowSelect", 218, &"Low_jodar_backhand_up", &"LowSelect", 219, &"Low_jodar_serve", &"LowSelect", 220, &"Low_jodar_forehand_return", &"LowSelect", 221, &"Low_jodar_forehand_return_down", &"LowSelect", 222, &"Low_jodar_forehand_return_up", &"LowSelect", 223, &"Low_jodar_backhand_return", &"LowSelect", 224, &"Low_jodar_backhand_return_down", &"LowSelect", 225, &"Low_jodar_backhand_return_up", &"LowSelect", 226, &"Low_dimitrov_backhand_one_handed", &"LowSelect", 227, &"Low_dimitrov_backhand_one_handed_down", &"LowSelect", 228, &"Low_dimitrov_backhand_one_handed_up", &"LowSelect", 229, &"Low_dimitrov_backhand_one_handed_return", &"LowSelect", 230, &"Low_dimitrov_backhand_one_handed_return_down", &"LowSelect", 231, &"Low_dimitrov_backhand_one_handed_return_up", &"LowSelect", 232, &"Low_smash", &"LowSeek", 0, &"LowSelect", &"HighSelect", 0, &"High_forehand", &"HighSelect", 1, &"High_forehand_down", &"HighSelect", 2, &"High_forehand_up", &"HighSelect", 3, &"High_forehand_open", &"HighSelect", 4, &"High_backhand", &"HighSelect", 5, &"High_backhand_down", &"HighSelect", 6, &"High_backhand_up", &"HighSelect", 7, &"High_backhand_slice", &"HighSelect", 8, &"High_serve", &"HighSelect", 9, &"High_forehand_return", &"HighSelect", 10, &"High_forehand_return_down", &"HighSelect", 11, &"High_forehand_return_up", &"HighSelect", 12, &"High_backhand_return", &"HighSelect", 13, &"High_backhand_return_down", &"HighSelect", 14, &"High_backhand_return_up", &"HighSelect", 15, &"High_backhand_slice_down", &"HighSelect", 16, &"High_forehand_volley", &"HighSelect", 17, &"High_forehand_volley_down", &"HighSelect", 18, &"High_forehand_volley_up", &"HighSelect", 19, &"High_backhand_volley", &"HighSelect", 20, &"High_backhand_volley_down", &"HighSelect", 21, &"High_backhand_volley_up", &"HighSelect", 22, &"High_forehand_drop", &"HighSelect", 23, &"High_forehand_drop_down", &"HighSelect", 24, &"High_backhand_drop", &"HighSelect", 25, &"High_backhand_drop_down", &"HighSelect", 26, &"High_sinner_forehand", &"HighSelect", 27, &"High_sinner_forehand_down", &"HighSelect", 28, &"High_sinner_forehand_up", &"HighSelect", 29, &"High_sinner_backhand", &"HighSelect", 30, &"High_sinner_backhand_down", &"HighSelect", 31, &"High_sinner_backhand_up", &"HighSelect", 32, &"High_zverev_forehand", &"HighSelect", 33, &"High_zverev_forehand_down", &"HighSelect", 34, &"High_zverev_forehand_up", &"HighSelect", 35, &"High_zverev_backhand", &"HighSelect", 36, &"High_zverev_backhand_down", &"HighSelect", 37, &"High_zverev_backhand_up", &"HighSelect", 38, &"High_sinner_serve", &"HighSelect", 39, &"High_zverev_serve", &"HighSelect", 40, &"High_sinner_forehand_return", &"HighSelect", 41, &"High_sinner_forehand_return_down", &"HighSelect", 42, &"High_sinner_forehand_return_up", &"HighSelect", 43, &"High_sinner_backhand_return", &"HighSelect", 44, &"High_sinner_backhand_return_down", &"HighSelect", 45, &"High_sinner_backhand_return_up", &"HighSelect", 46, &"High_sinner_forehand_volley", &"HighSelect", 47, &"High_sinner_forehand_volley_down", &"HighSelect", 48, &"High_sinner_forehand_volley_up", &"HighSelect", 49, &"High_sinner_backhand_volley", &"HighSelect", 50, &"High_sinner_backhand_volley_down", &"HighSelect", 51, &"High_sinner_backhand_volley_up", &"HighSelect", 52, &"High_sinner_backhand_slice", &"HighSelect", 53, &"High_sinner_backhand_slice_down", &"HighSelect", 54, &"High_sinner_forehand_drop", &"HighSelect", 55, &"High_sinner_forehand_drop_down", &"HighSelect", 56, &"High_sinner_backhand_drop", &"HighSelect", 57, &"High_sinner_backhand_drop_down", &"HighSelect", 58, &"High_zverev_forehand_return", &"HighSelect", 59, &"High_zverev_forehand_return_down", &"HighSelect", 60, &"High_zverev_forehand_return_up", &"HighSelect", 61, &"High_zverev_backhand_return", &"HighSelect", 62, &"High_zverev_backhand_return_down", &"HighSelect", 63, &"High_zverev_backhand_return_up", &"HighSelect", 64, &"High_zverev_forehand_volley", &"HighSelect", 65, &"High_zverev_forehand_volley_down", &"HighSelect", 66, &"High_zverev_forehand_volley_up", &"HighSelect", 67, &"High_zverev_backhand_volley", &"HighSelect", 68, &"High_zverev_backhand_volley_down", &"HighSelect", 69, &"High_zverev_backhand_volley_up", &"HighSelect", 70, &"High_zverev_backhand_slice", &"HighSelect", 71, &"High_zverev_backhand_slice_down", &"HighSelect", 72, &"High_zverev_forehand_drop", &"HighSelect", 73, &"High_zverev_forehand_drop_down", &"HighSelect", 74, &"High_zverev_backhand_drop", &"HighSelect", 75, &"High_zverev_backhand_drop_down", &"HighSelect", 76, &"High_djokovic_forehand_closed", &"HighSelect", 77, &"High_djokovic_forehand_closed_down", &"HighSelect", 78, &"High_djokovic_forehand_closed_up", &"HighSelect", 79, &"High_djokovic_backhand_closed", &"HighSelect", 80, &"High_djokovic_backhand_closed_down", &"HighSelect", 81, &"High_djokovic_backhand_closed_up", &"HighSelect", 82, &"High_medvedev_forehand", &"HighSelect", 83, &"High_medvedev_forehand_down", &"HighSelect", 84, &"High_medvedev_forehand_up", &"HighSelect", 85, &"High_medvedev_backhand", &"HighSelect", 86, &"High_medvedev_backhand_down", &"HighSelect", 87, &"High_medvedev_backhand_up", &"HighSelect", 88, &"High_medvedev_serve", &"HighSelect", 89, &"High_medvedev_forehand_return", &"HighSelect", 90, &"High_medvedev_forehand_return_down", &"HighSelect", 91, &"High_medvedev_forehand_return_up", &"HighSelect", 92, &"High_medvedev_backhand_return", &"HighSelect", 93, &"High_medvedev_backhand_return_down", &"HighSelect", 94, &"High_medvedev_backhand_return_up", &"HighSelect", 95, &"High_medvedev_forehand_volley", &"HighSelect", 96, &"High_medvedev_forehand_volley_down", &"HighSelect", 97, &"High_medvedev_forehand_volley_up", &"HighSelect", 98, &"High_medvedev_backhand_volley", &"HighSelect", 99, &"High_medvedev_backhand_volley_down", &"HighSelect", 100, &"High_medvedev_backhand_volley_up", &"HighSelect", 101, &"High_medvedev_backhand_slice", &"HighSelect", 102, &"High_medvedev_backhand_slice_down", &"HighSelect", 103, &"High_medvedev_forehand_drop", &"HighSelect", 104, &"High_medvedev_forehand_drop_down", &"HighSelect", 105, &"High_medvedev_backhand_drop", &"HighSelect", 106, &"High_medvedev_backhand_drop_down", &"HighSelect", 107, &"High_alcaraz_forehand", &"HighSelect", 108, &"High_alcaraz_forehand_down", &"HighSelect", 109, &"High_alcaraz_forehand_up", &"HighSelect", 110, &"High_alcaraz_backhand", &"HighSelect", 111, &"High_alcaraz_backhand_down", &"HighSelect", 112, &"High_alcaraz_backhand_up", &"HighSelect", 113, &"High_alcaraz_serve", &"HighSelect", 114, &"High_alcaraz_forehand_return", &"HighSelect", 115, &"High_alcaraz_forehand_return_down", &"HighSelect", 116, &"High_alcaraz_forehand_return_up", &"HighSelect", 117, &"High_alcaraz_backhand_return", &"HighSelect", 118, &"High_alcaraz_backhand_return_down", &"HighSelect", 119, &"High_alcaraz_backhand_return_up", &"HighSelect", 120, &"High_alcaraz_forehand_volley", &"HighSelect", 121, &"High_alcaraz_forehand_volley_down", &"HighSelect", 122, &"High_alcaraz_forehand_volley_up", &"HighSelect", 123, &"High_alcaraz_backhand_volley", &"HighSelect", 124, &"High_alcaraz_backhand_volley_down", &"HighSelect", 125, &"High_alcaraz_backhand_volley_up", &"HighSelect", 126, &"High_alcaraz_backhand_slice", &"HighSelect", 127, &"High_alcaraz_backhand_slice_down", &"HighSelect", 128, &"High_alcaraz_forehand_drop", &"HighSelect", 129, &"High_alcaraz_forehand_drop_down", &"HighSelect", 130, &"High_alcaraz_backhand_drop", &"HighSelect", 131, &"High_alcaraz_backhand_drop_down", &"HighSelect", 132, &"High_shelton_forehand", &"HighSelect", 133, &"High_shelton_forehand_down", &"HighSelect", 134, &"High_shelton_forehand_up", &"HighSelect", 135, &"High_shelton_backhand", &"HighSelect", 136, &"High_shelton_backhand_down", &"HighSelect", 137, &"High_shelton_backhand_up", &"HighSelect", 138, &"High_shelton_serve", &"HighSelect", 139, &"High_shelton_forehand_return", &"HighSelect", 140, &"High_shelton_forehand_return_down", &"HighSelect", 141, &"High_shelton_forehand_return_up", &"HighSelect", 142, &"High_shelton_backhand_return", &"HighSelect", 143, &"High_shelton_backhand_return_down", &"HighSelect", 144, &"High_shelton_backhand_return_up", &"HighSelect", 145, &"High_shelton_forehand_volley", &"HighSelect", 146, &"High_shelton_forehand_volley_down", &"HighSelect", 147, &"High_shelton_forehand_volley_up", &"HighSelect", 148, &"High_shelton_backhand_volley", &"HighSelect", 149, &"High_shelton_backhand_volley_down", &"HighSelect", 150, &"High_shelton_backhand_volley_up", &"HighSelect", 151, &"High_shelton_backhand_slice", &"HighSelect", 152, &"High_shelton_backhand_slice_down", &"HighSelect", 153, &"High_shelton_forehand_drop", &"HighSelect", 154, &"High_shelton_forehand_drop_down", &"HighSelect", 155, &"High_shelton_backhand_drop", &"HighSelect", 156, &"High_shelton_backhand_drop_down", &"HighSelect", 157, &"High_fils_forehand", &"HighSelect", 158, &"High_fils_forehand_down", &"HighSelect", 159, &"High_fils_forehand_up", &"HighSelect", 160, &"High_fils_backhand", &"HighSelect", 161, &"High_fils_backhand_down", &"HighSelect", 162, &"High_fils_backhand_up", &"HighSelect", 163, &"High_fils_serve", &"HighSelect", 164, &"High_fils_forehand_return", &"HighSelect", 165, &"High_fils_forehand_return_down", &"HighSelect", 166, &"High_fils_forehand_return_up", &"HighSelect", 167, &"High_fils_backhand_return", &"HighSelect", 168, &"High_fils_backhand_return_down", &"HighSelect", 169, &"High_fils_backhand_return_up", &"HighSelect", 170, &"High_fils_backhand_slice", &"HighSelect", 171, &"High_fils_backhand_slice_down", &"HighSelect", 172, &"High_fils_backhand_drop", &"HighSelect", 173, &"High_fils_backhand_drop_down", &"HighSelect", 174, &"High_cobolli_forehand", &"HighSelect", 175, &"High_cobolli_forehand_down", &"HighSelect", 176, &"High_cobolli_forehand_up", &"HighSelect", 177, &"High_cobolli_backhand", &"HighSelect", 178, &"High_cobolli_backhand_down", &"HighSelect", 179, &"High_cobolli_backhand_up", &"HighSelect", 180, &"High_cobolli_serve", &"HighSelect", 181, &"High_cobolli_forehand_return", &"HighSelect", 182, &"High_cobolli_forehand_return_down", &"HighSelect", 183, &"High_cobolli_forehand_return_up", &"HighSelect", 184, &"High_cobolli_backhand_return", &"HighSelect", 185, &"High_cobolli_backhand_return_down", &"HighSelect", 186, &"High_cobolli_backhand_return_up", &"HighSelect", 187, &"High_tiafoe_forehand", &"HighSelect", 188, &"High_tiafoe_forehand_down", &"HighSelect", 189, &"High_tiafoe_forehand_up", &"HighSelect", 190, &"High_tiafoe_backhand", &"HighSelect", 191, &"High_tiafoe_backhand_down", &"HighSelect", 192, &"High_tiafoe_backhand_up", &"HighSelect", 193, &"High_tiafoe_serve", &"HighSelect", 194, &"High_tiafoe_forehand_return", &"HighSelect", 195, &"High_tiafoe_forehand_return_down", &"HighSelect", 196, &"High_tiafoe_forehand_return_up", &"HighSelect", 197, &"High_tiafoe_backhand_return", &"HighSelect", 198, &"High_tiafoe_backhand_return_down", &"HighSelect", 199, &"High_tiafoe_backhand_return_up", &"HighSelect", 200, &"High_fritz_forehand", &"HighSelect", 201, &"High_fritz_forehand_down", &"HighSelect", 202, &"High_fritz_forehand_up", &"HighSelect", 203, &"High_fritz_backhand", &"HighSelect", 204, &"High_fritz_backhand_down", &"HighSelect", 205, &"High_fritz_backhand_up", &"HighSelect", 206, &"High_fritz_serve", &"HighSelect", 207, &"High_fritz_forehand_return", &"HighSelect", 208, &"High_fritz_forehand_return_down", &"HighSelect", 209, &"High_fritz_forehand_return_up", &"HighSelect", 210, &"High_fritz_backhand_return", &"HighSelect", 211, &"High_fritz_backhand_return_down", &"HighSelect", 212, &"High_fritz_backhand_return_up", &"HighSelect", 213, &"High_jodar_forehand", &"HighSelect", 214, &"High_jodar_forehand_down", &"HighSelect", 215, &"High_jodar_forehand_up", &"HighSelect", 216, &"High_jodar_backhand", &"HighSelect", 217, &"High_jodar_backhand_down", &"HighSelect", 218, &"High_jodar_backhand_up", &"HighSelect", 219, &"High_jodar_serve", &"HighSelect", 220, &"High_jodar_forehand_return", &"HighSelect", 221, &"High_jodar_forehand_return_down", &"HighSelect", 222, &"High_jodar_forehand_return_up", &"HighSelect", 223, &"High_jodar_backhand_return", &"HighSelect", 224, &"High_jodar_backhand_return_down", &"HighSelect", 225, &"High_jodar_backhand_return_up", &"HighSelect", 226, &"High_dimitrov_backhand_one_handed", &"HighSelect", 227, &"High_dimitrov_backhand_one_handed_down", &"HighSelect", 228, &"High_dimitrov_backhand_one_handed_up", &"HighSelect", 229, &"High_dimitrov_backhand_one_handed_return", &"HighSelect", 230, &"High_dimitrov_backhand_one_handed_return_down", &"HighSelect", 231, &"High_dimitrov_backhand_one_handed_return_up", &"HighSelect", 232, &"High_smash", &"HighSeek", 0, &"HighSelect", &"HeightBlend", 0, &"LowSeek", &"HeightBlend", 1, &"HighSeek", &"StrokeClock", 0, &"HeightBlend", &"Stroke", 0, &"Gesture", &"Stroke", 1, &"StrokeClock", &"RunningLegs", 0, &"Stroke", &"RunningLegs", 1, &"LegLocomotion", &"GestureSelect", 0, &"Gesture_split_step", &"GestureSelect", 1, &"Gesture_serve_bounce", &"GestureSelect", 2, &"Gesture_sinner_serve_bounce", &"GestureSelect", 3, &"Gesture_zverev_serve_bounce", &"GestureSelect", 4, &"Gesture_medvedev_serve_bounce", &"GestureSelect", 5, &"Gesture_alcaraz_serve_bounce", &"GestureSelect", 6, &"Gesture_shelton_serve_bounce", &"GestureSelect", 7, &"Gesture_fils_serve_bounce", &"GestureSelect", 8, &"Gesture_cobolli_serve_bounce", &"GestureSelect", 9, &"Gesture_tiafoe_serve_bounce", &"GestureSelect", 10, &"Gesture_fritz_serve_bounce", &"GestureSelect", 11, &"Gesture_jodar_serve_bounce", &"GestureSelect", 12, &"Gesture_fist_pump", &"GestureSelect", 13, &"Gesture_roar", &"GestureSelect", 14, &"Gesture_check_strings", &"GestureSelect", 15, &"Gesture_hang_head", &"GestureSelect", 16, &"Gesture_handshake", &"GestureSelect", 17, &"Gesture_handshake_left", &"GestureSelect", 18, &"Gesture_wave", &"GestureSelect", 19, &"Gesture_lift_trophy", &"GestureSelect", 20, &"Gesture_sit", &"GestureSelect", 21, &"Gesture_sit_towel", &"GestureSelect", 22, &"Gesture_kneel", &"GestureSelect", 23, &"Gesture_stand_by", &"GestureSelect", 24, &"Gesture_pick_up", &"GestureSeek", 0, &"GestureSelect", &"GestureClock", 0, &"GestureSeek", &"ReadyArms", 0, &"Locomotion", &"ReadyArms", 1, &"ReadyArmsPose", &"Gesture", 0, &"ReadyArms", &"Gesture", 1, &"GestureClock", &"LowSelect", 233, &"Low_sinner_forehand_2", &"LowSelect", 234, &"Low_sinner_forehand_2_up", &"LowSelect", 235, &"Low_sinner_forehand_2_down", &"LowSelect", 236, &"Low_sinner_backhand_2", &"LowSelect", 237, &"Low_sinner_backhand_2_up", &"LowSelect", 238, &"Low_sinner_backhand_2_down", &"LowSelect", 239, &"Low_sinner_serve_2", &"LowSelect", 240, &"Low_alcaraz_forehand_2", &"LowSelect", 241, &"Low_alcaraz_forehand_2_up", &"LowSelect", 242, &"Low_alcaraz_forehand_2_down", &"LowSelect", 243, &"Low_alcaraz_backhand_2", &"LowSelect", 244, &"Low_alcaraz_backhand_2_up", &"LowSelect", 245, &"Low_alcaraz_backhand_2_down", &"LowSelect", 246, &"Low_alcaraz_serve_2", &"LowSelect", 247, &"Low_zverev_forehand_2", &"LowSelect", 248, &"Low_zverev_forehand_2_up", &"LowSelect", 249, &"Low_zverev_forehand_2_down", &"LowSelect", 250, &"Low_zverev_backhand_2", &"LowSelect", 251, &"Low_zverev_backhand_2_up", &"LowSelect", 252, &"Low_zverev_backhand_2_down", &"LowSelect", 253, &"Low_zverev_serve_2", &"LowSelect", 254, &"Low_shelton_forehand_2", &"LowSelect", 255, &"Low_shelton_forehand_2_up", &"LowSelect", 256, &"Low_shelton_forehand_2_down", &"LowSelect", 257, &"Low_shelton_backhand_2", &"LowSelect", 258, &"Low_shelton_backhand_2_up", &"LowSelect", 259, &"Low_shelton_backhand_2_down", &"LowSelect", 260, &"Low_shelton_serve_2", &"LowSelect", 261, &"Low_medvedev_forehand_2", &"LowSelect", 262, &"Low_medvedev_forehand_2_up", &"LowSelect", 263, &"Low_medvedev_forehand_2_down", &"LowSelect", 264, &"Low_medvedev_backhand_2", &"LowSelect", 265, &"Low_medvedev_backhand_2_up", &"LowSelect", 266, &"Low_medvedev_backhand_2_down", &"LowSelect", 267, &"Low_medvedev_serve_2", &"LowSelect", 268, &"Low_cobolli_forehand_2", &"LowSelect", 269, &"Low_cobolli_forehand_2_up", &"LowSelect", 270, &"Low_cobolli_forehand_2_down", &"LowSelect", 271, &"Low_cobolli_backhand_2", &"LowSelect", 272, &"Low_cobolli_backhand_2_up", &"LowSelect", 273, &"Low_cobolli_backhand_2_down", &"LowSelect", 274, &"Low_cobolli_serve_2", &"LowSelect", 275, &"Low_cobolli_backhand_slice", &"LowSelect", 276, &"Low_cobolli_backhand_slice_down", &"LowSelect", 277, &"Low_cobolli_backhand_slice_2", &"LowSelect", 278, &"Low_cobolli_backhand_slice_2_down", &"LowSelect", 279, &"Low_djokovic_forehand_2", &"LowSelect", 280, &"Low_djokovic_forehand_2_up", &"LowSelect", 281, &"Low_djokovic_forehand_2_down", &"LowSelect", 282, &"Low_djokovic_backhand_2", &"LowSelect", 283, &"Low_djokovic_backhand_2_up", &"LowSelect", 284, &"Low_djokovic_backhand_2_down", &"LowSelect", 285, &"Low_djokovic_serve_2", &"LowSelect", 286, &"Low_tiafoe_forehand_2", &"LowSelect", 287, &"Low_tiafoe_forehand_2_up", &"LowSelect", 288, &"Low_tiafoe_forehand_2_down", &"LowSelect", 289, &"Low_tiafoe_backhand_2", &"LowSelect", 290, &"Low_tiafoe_backhand_2_up", &"LowSelect", 291, &"Low_tiafoe_backhand_2_down", &"LowSelect", 292, &"Low_tiafoe_serve_2", &"LowSelect", 293, &"Low_auger_forehand", &"LowSelect", 294, &"Low_auger_forehand_up", &"LowSelect", 295, &"Low_auger_forehand_down", &"LowSelect", 296, &"Low_auger_forehand_return", &"LowSelect", 297, &"Low_auger_forehand_return_up", &"LowSelect", 298, &"Low_auger_forehand_return_down", &"LowSelect", 299, &"Low_auger_forehand_2", &"LowSelect", 300, &"Low_auger_forehand_2_up", &"LowSelect", 301, &"Low_auger_forehand_2_down", &"LowSelect", 302, &"Low_auger_backhand", &"LowSelect", 303, &"Low_auger_backhand_up", &"LowSelect", 304, &"Low_auger_backhand_down", &"LowSelect", 305, &"Low_auger_backhand_return", &"LowSelect", 306, &"Low_auger_backhand_return_up", &"LowSelect", 307, &"Low_auger_backhand_return_down", &"LowSelect", 308, &"Low_auger_backhand_2", &"LowSelect", 309, &"Low_auger_backhand_2_up", &"LowSelect", 310, &"Low_auger_backhand_2_down", &"LowSelect", 311, &"Low_auger_backhand_slice", &"LowSelect", 312, &"Low_auger_backhand_slice_down", &"LowSelect", 313, &"Low_auger_serve", &"LowSelect", 314, &"Low_auger_serve_2", &"LowSelect", 315, &"Low_deminaur_forehand", &"LowSelect", 316, &"Low_deminaur_forehand_up", &"LowSelect", 317, &"Low_deminaur_forehand_down", &"LowSelect", 318, &"Low_deminaur_forehand_return", &"LowSelect", 319, &"Low_deminaur_forehand_return_up", &"LowSelect", 320, &"Low_deminaur_forehand_return_down", &"LowSelect", 321, &"Low_deminaur_forehand_2", &"LowSelect", 322, &"Low_deminaur_forehand_2_up", &"LowSelect", 323, &"Low_deminaur_forehand_2_down", &"LowSelect", 324, &"Low_deminaur_forehand_3", &"LowSelect", 325, &"Low_deminaur_forehand_3_up", &"LowSelect", 326, &"Low_deminaur_forehand_3_down", &"LowSelect", 327, &"Low_deminaur_backhand", &"LowSelect", 328, &"Low_deminaur_backhand_up", &"LowSelect", 329, &"Low_deminaur_backhand_down", &"LowSelect", 330, &"Low_deminaur_backhand_return", &"LowSelect", 331, &"Low_deminaur_backhand_return_up", &"LowSelect", 332, &"Low_deminaur_backhand_return_down", &"LowSelect", 333, &"Low_deminaur_backhand_2", &"LowSelect", 334, &"Low_deminaur_backhand_2_up", &"LowSelect", 335, &"Low_deminaur_backhand_2_down", &"LowSelect", 336, &"Low_deminaur_serve", &"LowSelect", 337, &"Low_deminaur_serve_2", &"LowSelect", 338, &"Low_shelton_backhand_slice_2", &"LowSelect", 339, &"Low_shelton_backhand_slice_2_down", &"HighSelect", 233, &"High_sinner_forehand_2", &"HighSelect", 234, &"High_sinner_forehand_2_up", &"HighSelect", 235, &"High_sinner_forehand_2_down", &"HighSelect", 236, &"High_sinner_backhand_2", &"HighSelect", 237, &"High_sinner_backhand_2_up", &"HighSelect", 238, &"High_sinner_backhand_2_down", &"HighSelect", 239, &"High_sinner_serve_2", &"HighSelect", 240, &"High_alcaraz_forehand_2", &"HighSelect", 241, &"High_alcaraz_forehand_2_up", &"HighSelect", 242, &"High_alcaraz_forehand_2_down", &"HighSelect", 243, &"High_alcaraz_backhand_2", &"HighSelect", 244, &"High_alcaraz_backhand_2_up", &"HighSelect", 245, &"High_alcaraz_backhand_2_down", &"HighSelect", 246, &"High_alcaraz_serve_2", &"HighSelect", 247, &"High_zverev_forehand_2", &"HighSelect", 248, &"High_zverev_forehand_2_up", &"HighSelect", 249, &"High_zverev_forehand_2_down", &"HighSelect", 250, &"High_zverev_backhand_2", &"HighSelect", 251, &"High_zverev_backhand_2_up", &"HighSelect", 252, &"High_zverev_backhand_2_down", &"HighSelect", 253, &"High_zverev_serve_2", &"HighSelect", 254, &"High_shelton_forehand_2", &"HighSelect", 255, &"High_shelton_forehand_2_up", &"HighSelect", 256, &"High_shelton_forehand_2_down", &"HighSelect", 257, &"High_shelton_backhand_2", &"HighSelect", 258, &"High_shelton_backhand_2_up", &"HighSelect", 259, &"High_shelton_backhand_2_down", &"HighSelect", 260, &"High_shelton_serve_2", &"HighSelect", 261, &"High_medvedev_forehand_2", &"HighSelect", 262, &"High_medvedev_forehand_2_up", &"HighSelect", 263, &"High_medvedev_forehand_2_down", &"HighSelect", 264, &"High_medvedev_backhand_2", &"HighSelect", 265, &"High_medvedev_backhand_2_up", &"HighSelect", 266, &"High_medvedev_backhand_2_down", &"HighSelect", 267, &"High_medvedev_serve_2", &"HighSelect", 268, &"High_cobolli_forehand_2", &"HighSelect", 269, &"High_cobolli_forehand_2_up", &"HighSelect", 270, &"High_cobolli_forehand_2_down", &"HighSelect", 271, &"High_cobolli_backhand_2", &"HighSelect", 272, &"High_cobolli_backhand_2_up", &"HighSelect", 273, &"High_cobolli_backhand_2_down", &"HighSelect", 274, &"High_cobolli_serve_2", &"HighSelect", 275, &"High_cobolli_backhand_slice", &"HighSelect", 276, &"High_cobolli_backhand_slice_down", &"HighSelect", 277, &"High_cobolli_backhand_slice_2", &"HighSelect", 278, &"High_cobolli_backhand_slice_2_down", &"HighSelect", 279, &"High_djokovic_forehand_2", &"HighSelect", 280, &"High_djokovic_forehand_2_up", &"HighSelect", 281, &"High_djokovic_forehand_2_down", &"HighSelect", 282, &"High_djokovic_backhand_2", &"HighSelect", 283, &"High_djokovic_backhand_2_up", &"HighSelect", 284, &"High_djokovic_backhand_2_down", &"HighSelect", 285, &"High_djokovic_serve_2", &"HighSelect", 286, &"High_tiafoe_forehand_2", &"HighSelect", 287, &"High_tiafoe_forehand_2_up", &"HighSelect", 288, &"High_tiafoe_forehand_2_down", &"HighSelect", 289, &"High_tiafoe_backhand_2", &"HighSelect", 290, &"High_tiafoe_backhand_2_up", &"HighSelect", 291, &"High_tiafoe_backhand_2_down", &"HighSelect", 292, &"High_tiafoe_serve_2", &"HighSelect", 293, &"High_auger_forehand", &"HighSelect", 294, &"High_auger_forehand_up", &"HighSelect", 295, &"High_auger_forehand_down", &"HighSelect", 296, &"High_auger_forehand_return", &"HighSelect", 297, &"High_auger_forehand_return_up", &"HighSelect", 298, &"High_auger_forehand_return_down", &"HighSelect", 299, &"High_auger_forehand_2", &"HighSelect", 300, &"High_auger_forehand_2_up", &"HighSelect", 301, &"High_auger_forehand_2_down", &"HighSelect", 302, &"High_auger_backhand", &"HighSelect", 303, &"High_auger_backhand_up", &"HighSelect", 304, &"High_auger_backhand_down", &"HighSelect", 305, &"High_auger_backhand_return", &"HighSelect", 306, &"High_auger_backhand_return_up", &"HighSelect", 307, &"High_auger_backhand_return_down", &"HighSelect", 308, &"High_auger_backhand_2", &"HighSelect", 309, &"High_auger_backhand_2_up", &"HighSelect", 310, &"High_auger_backhand_2_down", &"HighSelect", 311, &"High_auger_backhand_slice", &"HighSelect", 312, &"High_auger_backhand_slice_down", &"HighSelect", 313, &"High_auger_serve", &"HighSelect", 314, &"High_auger_serve_2", &"HighSelect", 315, &"High_deminaur_forehand", &"HighSelect", 316, &"High_deminaur_forehand_up", &"HighSelect", 317, &"High_deminaur_forehand_down", &"HighSelect", 318, &"High_deminaur_forehand_return", &"HighSelect", 319, &"High_deminaur_forehand_return_up", &"HighSelect", 320, &"High_deminaur_forehand_return_down", &"HighSelect", 321, &"High_deminaur_forehand_2", &"HighSelect", 322, &"High_deminaur_forehand_2_up", &"HighSelect", 323, &"High_deminaur_forehand_2_down", &"HighSelect", 324, &"High_deminaur_forehand_3", &"HighSelect", 325, &"High_deminaur_forehand_3_up", &"HighSelect", 326, &"High_deminaur_forehand_3_down", &"HighSelect", 327, &"High_deminaur_backhand", &"HighSelect", 328, &"High_deminaur_backhand_up", &"HighSelect", 329, &"High_deminaur_backhand_down", &"HighSelect", 330, &"High_deminaur_backhand_return", &"HighSelect", 331, &"High_deminaur_backhand_return_up", &"HighSelect", 332, &"High_deminaur_backhand_return_down", &"HighSelect", 333, &"High_deminaur_backhand_2", &"HighSelect", 334, &"High_deminaur_backhand_2_up", &"HighSelect", 335, &"High_deminaur_backhand_2_down", &"HighSelect", 336, &"High_deminaur_serve", &"HighSelect", 337, &"High_deminaur_serve_2", &"HighSelect", 338, &"High_shelton_backhand_slice_2", &"HighSelect", 339, &"High_shelton_backhand_slice_2_down", &"GestureSelect", 25, &"Gesture_sinner_serve_2_bounce", &"GestureSelect", 26, &"Gesture_alcaraz_serve_2_bounce", &"GestureSelect", 27, &"Gesture_zverev_serve_2_bounce", &"GestureSelect", 28, &"Gesture_shelton_serve_2_bounce", &"GestureSelect", 29, &"Gesture_medvedev_serve_2_bounce", &"GestureSelect", 30, &"Gesture_cobolli_serve_2_bounce", &"GestureSelect", 31, &"Gesture_djokovic_serve_2_bounce", &"GestureSelect", 32, &"Gesture_tiafoe_serve_2_bounce", &"GestureSelect", 33, &"Gesture_auger_serve_bounce", &"GestureSelect", 34, &"Gesture_auger_serve_2_bounce", &"GestureSelect", 35, &"Gesture_deminaur_serve_bounce", &"GestureSelect", 36, &"Gesture_deminaur_serve_2_bounce"]
