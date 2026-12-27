@@ -9,6 +9,8 @@
 // the head joint as much as they are skinned to the head (UV2.y), within what a neck can turn.
 // A cheer moves the head itself, so the head follows the ball less the more the cheer is blended
 // in: the cheer's own head movement is kept, not turned on top of.
+// Some spectators wear a cap (see CrowdRefiner): its vertices are drawn in for all others, and the
+// hair under it is pressed down.
 // Skinning matrices are kept as their three rows (the first three columns of a mat4, the fourth
 // unused), so a point is skinned with dot products: (vec4(point, 1.0) * rows).xyz.
 // Spectators farther from the camera than full_detail_distance are a few pixels tall: they step
@@ -47,21 +49,41 @@ const float MAX_HEAD_YAW = 1.3;
 const float MAX_HEAD_PITCH = 0.5;
 
 // Parts of a spectator (see CrowdBaker.Part)
+const int PART_SKIN = 0;
 const int PART_TOP = 1;
 const int PART_BOTTOM = 2;
 const int PART_HAIR = 4;
-// Clothes colors; a spectator keeps the original colors of a part with this chance.
-const float KEEP_ORIGINAL_CHANCE = 0.3;
-const vec3 TOP_COLORS[10] = vec3[](
-	vec3(0.95, 0.95, 0.95), vec3(0.15, 0.15, 0.17), vec3(0.12, 0.27, 0.55), vec3(0.2, 0.5, 0.8),
-	vec3(0.75, 0.16, 0.14), vec3(0.85, 0.45, 0.1), vec3(0.15, 0.5, 0.25), vec3(0.95, 0.8, 0.25),
-	vec3(0.55, 0.2, 0.45), vec3(0.6, 0.75, 0.85));
+const int PART_CAP = 5;
+// Mean brightness of the textures of the top, the trousers and the hair: the clothes colors below are
+// what a spectator's clothes look like, whatever color they were painted in
+uniform vec3 part_brightness = vec3(0.3, 0.2, 0.1);
+// The cap in the model's rest pose: middle of its edge, and half its width, height and length
+uniform vec3 cap_middle = vec3(0.0, 1.65, 0.0);
+uniform vec3 cap_size = vec3(0.1, 0.12, 0.12);
+uniform bool can_wear_cap = true;
+const float CAP_CHANCE = 0.2;
+// How much darker or lighter a spectator's skin is
+const vec2 SKIN_SHADES = vec2(0.72, 1.12);
+// Clothes colors, those of a summer day at the US Open: mostly white, pale blue, navy, gray and
+// black, few bright ones. A spectator keeps the original colors of a part with this chance.
+const float KEEP_ORIGINAL_CHANCE = 0.12;
+const int TOP_COUNT = 20;
+const vec3 TOP_COLORS[TOP_COUNT] = vec3[](
+	vec3(0.78, 0.78, 0.77), vec3(0.74, 0.75, 0.78), vec3(0.8, 0.78, 0.74), vec3(0.7, 0.71, 0.72),
+	vec3(0.76, 0.77, 0.8), vec3(0.4, 0.54, 0.74), vec3(0.28, 0.42, 0.66), vec3(0.5, 0.62, 0.76),
+	vec3(0.03, 0.045, 0.1), vec3(0.045, 0.07, 0.15), vec3(0.018, 0.018, 0.02),
+	vec3(0.03, 0.03, 0.034), vec3(0.2, 0.21, 0.22), vec3(0.34, 0.35, 0.36), vec3(0.68, 0.42, 0.45),
+	vec3(0.5, 0.42, 0.33), vec3(0.09, 0.13, 0.09), vec3(0.5, 0.05, 0.05), vec3(0.62, 0.16, 0.26),
+	vec3(0.06, 0.2, 0.5));
 const vec3 BOTTOM_COLORS[6] = vec3[](
-	vec3(0.12, 0.12, 0.14), vec3(0.2, 0.25, 0.4), vec3(0.45, 0.42, 0.38), vec3(0.85, 0.82, 0.75),
-	vec3(0.3, 0.22, 0.15), vec3(0.15, 0.2, 0.3));
+	vec3(0.02, 0.02, 0.025), vec3(0.04, 0.06, 0.13), vec3(0.32, 0.28, 0.22), vec3(0.66, 0.64, 0.6),
+	vec3(0.12, 0.19, 0.32), vec3(0.2, 0.2, 0.21));
 const vec3 HAIR_COLORS[6] = vec3[](
-	vec3(0.08, 0.06, 0.05), vec3(0.2, 0.13, 0.07), vec3(0.4, 0.26, 0.12), vec3(0.6, 0.45, 0.22),
-	vec3(0.75, 0.62, 0.4), vec3(0.45, 0.43, 0.42));
+	vec3(0.012, 0.01, 0.009), vec3(0.035, 0.02, 0.011), vec3(0.09, 0.045, 0.02),
+	vec3(0.25, 0.15, 0.06), vec3(0.42, 0.3, 0.15), vec3(0.3, 0.29, 0.28));
+const vec3 CAP_COLORS[8] = vec3[](
+	vec3(0.66, 0.66, 0.66), vec3(0.62, 0.62, 0.6), vec3(0.68, 0.68, 0.67), vec3(0.6, 0.61, 0.64),
+	vec3(0.03, 0.05, 0.12), vec3(0.02, 0.02, 0.02), vec3(0.48, 0.04, 0.05), vec3(0.42, 0.55, 0.72));
 
 varying flat int part;
 varying flat float look;
@@ -150,9 +172,19 @@ mat4 animated(ivec4 bones, vec4 weights, vec4 instance_custom, float cheer, bool
 	return skinning + (cheering - skinning) * cheer;
 }
 
+bool wears_cap(float random_look) {
+	return can_wear_cap && hash(random_look + 0.8) < CAP_CHANCE;
+}
+
 void vertex() {
 	look = INSTANCE_CUSTOM.a;
 	part = int(UV2.x + 0.5);
+	if (part == PART_CAP && !wears_cap(look)) {
+		VERTEX = head_pivot;
+	} else if (part != PART_CAP && VERTEX.y > cap_middle.y && wears_cap(look)) {
+		vec3 out_of_cap = (VERTEX - cap_middle) / cap_size;
+		VERTEX = cap_middle + out_of_cap * min(1.0, 0.93 / length(out_of_cap)) * cap_size;
+	}
 	float cheer = cheer_blend(INSTANCE_CUSTOM);
 	bool full_detail = distance(MODEL_MATRIX[3].xyz, CAMERA_POSITION_WORLD) < full_detail_distance;
 	mat4 skinning = animated(ivec4(CUSTOM0 + 0.5), CUSTOM1, INSTANCE_CUSTOM, cheer, full_detail);
@@ -184,10 +216,11 @@ void vertex() {
 	}
 }
 
-// The texture recolored with `color`, keeping its shading and pattern.
-vec3 tinted(vec3 texture_color, vec3 color) {
+// The texture recolored with `color`, keeping its shading and pattern; `brightness` is the texture's
+// mean one.
+vec3 tinted(vec3 texture_color, vec3 color, float brightness) {
 	float luminance = dot(texture_color, vec3(0.299, 0.587, 0.114));
-	return color * clamp(luminance * 2.2, 0.0, 1.4);
+	return min(color * clamp(luminance / max(brightness, 0.01), 0.45, 1.35), vec3(0.9));
 }
 
 void fragment() {
@@ -201,12 +234,17 @@ void fragment() {
 	ALPHA_TEXTURE_COORDINATE = UV * vec2(textureSize(atlas, 0));
 #endif
 	vec3 color = texture_color.rgb;
-	if (part == PART_TOP && hash(look + 0.1) > KEEP_ORIGINAL_CHANCE) {
-		color = tinted(color, TOP_COLORS[int(hash(look + 0.2) * 10.0) % 10]);
+	if (part == PART_CAP) {
+		color = CAP_COLORS[int(hash(look + 0.9) * 8.0) % 8];
+	} else if (part == PART_TOP && hash(look + 0.1) > KEEP_ORIGINAL_CHANCE) {
+		int choice = int(hash(look + 0.2) * float(TOP_COUNT)) % TOP_COUNT;
+		color = tinted(color, TOP_COLORS[choice], part_brightness.x);
 	} else if (part == PART_BOTTOM && hash(look + 0.3) > KEEP_ORIGINAL_CHANCE) {
-		color = tinted(color, BOTTOM_COLORS[int(hash(look + 0.4) * 6.0) % 6]);
+		color = tinted(color, BOTTOM_COLORS[int(hash(look + 0.4) * 6.0) % 6], part_brightness.y);
 	} else if (part == PART_HAIR && hash(look + 0.5) > KEEP_ORIGINAL_CHANCE) {
-		color = tinted(color, HAIR_COLORS[int(hash(look + 0.6) * 6.0) % 6]);
+		color = tinted(color, HAIR_COLORS[int(hash(look + 0.6) * 6.0) % 6], part_brightness.z);
+	} else if (part == PART_SKIN) {
+		color *= mix(SKIN_SHADES.x, SKIN_SHADES.y, hash(look + 1.1));
 	}
 	ALBEDO = color;
 	ROUGHNESS = 0.85;

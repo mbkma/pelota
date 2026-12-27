@@ -69,7 +69,7 @@ const PRESET_VALUES: Dictionary[StringName, Array] = {
 	],
 	CROWD_DETAIL: [Crowd.Detail.LOW, Crowd.Detail.MEDIUM, Crowd.Detail.HIGH, Crowd.Detail.ULTRA],
 	# Share of the spectators kept (a slider in steps of 0.05)
-	CROWD_COUNT: [0.5, 0.75, 1.0, 1.0],
+	CROWD_COUNT: [0.65, 0.9, 1.0, 1.0],
 }
 ## Not part of the presets: frames per second at most (0: no limit)
 const DEFAULT_MAX_FPS: int = 0

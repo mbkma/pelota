@@ -1,6 +1,7 @@
 // The net's mesh: black cords in a square grid, see-through between them. UV is the position on
-// the net in meters. Where the cords get finer than a pixel the net fades to its average
-// density, so it does not shimmer from far away.
+// the net in meters. Below the tape the net is doubled, as the
+// tournament nets are. The cords are averaged over each pixel, so the net neither shimmers nor
+// shows stripes from far away.
 shader_type spatial;
 render_mode cull_disabled, depth_draw_opaque;
 
@@ -8,6 +9,13 @@ uniform vec3 cord_color : source_color = vec3(0.03, 0.03, 0.035);
 // Size of a mesh square and thickness of a cord (m)
 uniform float cell = 0.045;
 uniform float cord = 0.003;
+// How far (m) below the cord the net is doubled, the cord's height (m) in the middle and at the
+// posts, how far (m) those are from the middle (see Ball.net_height), and how far the second net is off the first
+uniform float doubled_depth = 0.34;
+uniform vec3 cord_line = vec3(0.914, 1.07, 5.029);
+uniform vec2 doubled_offset = vec2(0.009, 0.007);
+// How far (m) below the cord the net casts a shadow
+uniform float shadow_depth = 0.09;
 
 // The net giving where a ball struck it (see Court.shake_net): where on the net (m, as UV), how far (m,
 // toward +z) it is pushed, and the seconds since
@@ -31,15 +39,35 @@ void vertex() {
 	VERTEX.z += strike_push * swing * exp(-dot(off, off)) * free;
 }
 
-void fragment() {
-	vec2 grid = UV / cell;
-	vec2 width = fwidth(grid);
-	// Distance to the nearest cord, in pixels
-	vec2 to_cord = abs(fract(grid - 0.5) - 0.5) / max(width, vec2(1e-4));
+// How much of a pixel `width` squares wide at `at` (in squares) the cords cover, across x and y.
+vec2 cords(vec2 at, vec2 width) {
 	float thickness = cord / cell;
-	float line = 1.0 - clamp(min(to_cord.x, to_cord.y) - thickness / max(width.x, 1e-4) * 0.5, 0.0, 1.0);
-	float density = 1.0 - (1.0 - thickness) * (1.0 - thickness);
-	ALPHA = mix(line, density * 1.4, smoothstep(0.25, 0.8, max(width.x, width.y)));
-	ALBEDO = cord_color;
+	// The cords covered up to a position: whole ones and the part of the last
+	vec2 from = at - width * 0.5 + thickness * 0.5;
+	vec2 to = at + width * 0.5 + thickness * 0.5;
+	vec2 covered = (floor(to) * thickness + min(fract(to), thickness))
+		- (floor(from) * thickness + min(fract(from), thickness));
+	return clamp(covered / width, 0.0, 1.0);
+}
+
+void fragment() {
+	float top = mix(cord_line.x, cord_line.y, abs(UV.x) / cord_line.z);
+	// The cords are finer than the shadow map: only the dense part right below the tape casts a shadow,
+	// together with it, so that their line on the court has no gaps
+	if (IN_SHADOW_PASS && top - UV.y > shadow_depth) {
+		discard;
+	}
+	vec2 width = max(fwidth(UV / cell), vec2(1e-4));
+	vec2 single = cords(UV / cell, width);
+	float open = (1.0 - single.x) * (1.0 - single.y);
+	if (top - UV.y < doubled_depth) {
+		vec2 second = cords((UV + doubled_offset) / cell, width);
+		open *= (1.0 - second.x) * (1.0 - second.y);
+	}
+	// The knots catch a little light
+	vec2 to_knot = (fract(UV / cell + 0.5) - 0.5) * cell;
+	float knot = smoothstep(cord * 1.3, cord * 0.6, length(to_knot));
+	ALPHA = IN_SHADOW_PASS ? 1.0 : max(1.0 - open, knot * (1.0 - smoothstep(0.1, 0.4, max(width.x, width.y))));
+	ALBEDO = cord_color * (1.0 + knot * 0.8);
 	ROUGHNESS = 0.8;
 }

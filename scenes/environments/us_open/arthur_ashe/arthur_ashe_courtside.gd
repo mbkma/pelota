@@ -219,4 +219,6 @@ func _build_courtside_seats(geometry: FlatGeometry) -> void:
 		var count: int = floori(reach * 2.0 / 0.52)
 		for i in count:
 			var z: float = lerpf(-reach, reach, (i + 0.5) / count)
-			_courtside_seats.append(Vector4(front - depth * 0.58, row.y, z, angle))
+			_courtside_seats.append(
+				Vector4(front - depth * ArthurAsheBuilder.SEAT_POSITION, row.y, z, angle)
+			)

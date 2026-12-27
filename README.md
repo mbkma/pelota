@@ -69,10 +69,10 @@ out, costing speed and accuracy. Calmer players cope better, so pick yours wisel
 
 <br>
 
-## ◇ FIVE WAYS TO WATCH ◇
+## ◇ SIX WAYS TO WATCH ◇
 
-Switch the camera any time in the pause menu: **broadcast**, **elevated**, **courtside**, **overhead**, or
-straight through your **player's eyes**.
+Switch the camera any time in the pause menu: **broadcast**, **elevated**, **courtside**, **overhead**,
+a court level camera that rolls along a **rail** behind the baseline, or straight through your **player's eyes**.
 
 <img src="media/broadcast.gif" alt="A rally seen from the broadcast camera" width="100%">
 

@@ -1,6 +1,7 @@
 class_name FlatGeometry
 extends RefCounted
-## Collects flat-shaded triangles per material and turns them into a mesh.
+## Collects triangles per material and turns them into a mesh: flat-shaded faces, and smooth sheets
+## for round and soft things.
 
 var _tools: Dictionary[Material, SurfaceTool] = {}
 
@@ -145,6 +146,150 @@ func wall(
 		Vector3(thickness, height, (to - from).length()),
 		color
 	)
+
+
+## A smooth surface through a grid of points: `rows` of equally many points each. A row that ends
+## where it starts closes the surface around. It faces away from its middle. `material_of` (called
+## with a face's row and column) can give faces a material other than `material`, `uvs` are laid out
+## like the rows.
+func sheet(
+	material: Material,
+	rows: Array[PackedVector3Array],
+	uvs: Array[PackedVector2Array] = [],
+	material_of: Callable = Callable()
+) -> void:
+	var normals: Array[PackedVector3Array] = _sheet_normals(rows)
+	for row in rows.size() - 1:
+		for column in rows[row].size() - 1:
+			var tool: SurfaceTool = _tool(
+				material_of.call(row, column) if material_of.is_valid() else material
+			)
+			var corners: Array[Vector2i] = [
+				Vector2i(row, column),
+				Vector2i(row, column + 1),
+				Vector2i(row + 1, column + 1),
+				Vector2i(row + 1, column),
+			]
+			for triangle: Array in [[0, 1, 2], [0, 2, 3]]:
+				var at: Array = triangle.map(
+					func(corner: int) -> Vector3: return rows[corners[corner].x][corners[corner].y]
+				)
+				var facing: Vector3 = (at[2] - at[0]).cross(at[1] - at[0])
+				if facing.length_squared() < 1e-14:
+					continue
+				if facing.dot(normals[corners[triangle[1]].x][corners[triangle[1]].y]) < 0.0:
+					triangle.reverse()
+				for corner: int in triangle:
+					var place: Vector2i = corners[corner]
+					tool.set_normal(normals[place.x][place.y])
+					tool.set_color(Color.WHITE)
+					if not uvs.is_empty():
+						tool.set_uv(uvs[place.x][place.y])
+					tool.add_vertex(rows[place.x][place.y])
+
+
+## Smooth normals of the grid of points `rows` (see sheet), facing away from its middle.
+static func _sheet_normals(rows: Array[PackedVector3Array]) -> Array[PackedVector3Array]:
+	var middle := Vector3.ZERO
+	for row in rows:
+		for point in row:
+			middle += point / (rows.size() * row.size())
+	var normals: Array[PackedVector3Array] = []
+	var outward: float = 0.0
+	for i in rows.size():
+		var row_normals := PackedVector3Array()
+		var last: int = rows[i].size() - 1
+		var closed: bool = rows[i][0].is_equal_approx(rows[i][last])
+		for j in rows[i].size():
+			var before: int = last - 1 if closed and j == 0 else maxi(j - 1, 0)
+			var after: int = 1 if closed and j == last else mini(j + 1, last)
+			var along: Vector3 = rows[i][after] - rows[i][before]
+			var across: Vector3 = rows[mini(i + 1, rows.size() - 1)][j] - rows[maxi(i - 1, 0)][j]
+			var normal: Vector3 = along.cross(across)
+			outward += normal.dot(rows[i][j] - middle)
+			row_normals.append(normal.normalized())
+		normals.append(row_normals)
+	if outward < 0.0:
+		for row_normals in normals:
+			for j in row_normals.size():
+				row_normals[j] = -row_normals[j]
+	return normals
+
+
+## A closed outline around the middle, `half` wide and high: an ellipse with the `roundness` 2, the
+## more a rounded box the higher it is. Its last point is its first.
+static func rounded_outline(half: Vector2, roundness: float, sides: int) -> PackedVector2Array:
+	var outline := PackedVector2Array()
+	for i in sides + 1:
+		var angle: float = TAU * (i % sides) / sides
+		var direction := Vector2(cos(angle), sin(angle))
+		var reach: float = pow(
+			pow(absf(direction.x), roundness) + pow(absf(direction.y), roundness), -1.0 / roundness
+		)
+		outline.append(direction * reach * half)
+	return outline
+
+
+## A box of `size` with round edges and corners, placed by `place`.
+func rounded_box(material: Material, place: Transform3D, size: Vector3, radius: float) -> void:
+	var rows: Array[PackedVector3Array] = []
+	var steps: int = 4
+	for end: float in [-1.0, 1.0]:
+		for step in steps + 1:
+			var angle: float = PI * 0.5 * (step if end < 0.0 else steps - step) / steps
+			var inset: float = radius * (1.0 - sin(angle))
+			var depth: float = size.y * 0.5 - radius + radius * cos(angle)
+			var row := PackedVector3Array()
+			var half := Vector2(size.x, size.z) * 0.5 - Vector2.ONE * inset
+			for corner in 4:
+				for turn in steps + 1:
+					var around: float = PI * 0.5 * (corner + float(turn) / steps)
+					var point := Vector2(cos(around), sin(around))
+					# The middle of the corner's arc, shrinking with the inset
+					var middle := Vector2(
+						signf(cos(PI * 0.5 * corner + PI * 0.25)),
+						signf(sin(PI * 0.5 * corner + PI * 0.25))
+					)
+					point = (
+						middle * (half - Vector2.ONE * (radius - inset)) + point * (radius - inset)
+					)
+					row.append(place * Vector3(point.x, end * depth, point.y))
+			row.append(row[0])
+			rows.append(row)
+	sheet(material, rows)
+	for row: PackedVector3Array in [rows[0], rows[-1]]:
+		var facing: Vector3 = row[0] - place.origin
+		polygon(material, row.slice(0, -1), place.basis.y * signf(facing.dot(place.basis.y)))
+
+
+## A round body turned around the vertical at `at`, through `profile` (radius, height) upwards.
+func turned(material: Material, at: Vector3, profile: PackedVector2Array, sides: int) -> void:
+	var rows: Array[PackedVector3Array] = []
+	for point in profile:
+		var row := PackedVector3Array()
+		for i in sides + 1:
+			var angle: float = TAU * (i % sides) / sides
+			row.append(at + Vector3(cos(angle) * point.x, point.y, sin(angle) * point.x))
+		rows.append(row)
+	sheet(material, rows)
+
+
+## A round cord `radius` thick along the points of `path`.
+func tube(material: Material, path: PackedVector3Array, radius: float, sides: int = 8) -> void:
+	var rows: Array[PackedVector3Array] = []
+	for i in path.size():
+		var along: Vector3 = (
+			(path[mini(i + 1, path.size() - 1)] - path[maxi(i - 1, 0)]).normalized()
+		)
+		var side: Vector3 = along.cross(Vector3.UP if absf(along.y) < 0.9 else Vector3.RIGHT)
+		side = side.normalized()
+		var up: Vector3 = side.cross(along)
+		var row := PackedVector3Array()
+		for j in sides + 1:
+			var angle: float = TAU * (j % sides) / sides
+			row.append(path[i] + (side * cos(angle) + up * sin(angle)) * radius)
+		rows.append(row)
+	sheet(material, rows)
 
 
 func is_empty() -> bool:

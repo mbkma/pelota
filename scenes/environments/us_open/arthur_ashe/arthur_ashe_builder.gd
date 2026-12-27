@@ -41,8 +41,13 @@ const AISLE_WIDTH: float = 1.2
 const SECTION_LENGTH: float = 9.0
 ## Suites along the suite rings, roughly (m)
 const SUITE_LENGTH: float = 4.6
-## Where the seat stands on its row, from the row's front (share of the row's depth)
-const SEAT_POSITION: float = 0.58
+## Where the seat stands on its row, from the row's front (share of the row's depth): far enough
+## back that a spectator's feet stay on the row
+const SEAT_POSITION: float = 0.68
+## Height (m) a spectator sits at, and where the seat's back begins behind its middle. The crowd is
+## made to sit there (see make_crowd_levels.py of the CrowdRefiner).
+const SEAT_HEIGHT: float = 0.43
+const SEAT_BACK: float = 0.17
 
 ## Cross aisle between the lower bowl's tiers: from the first tier's back to this offset, at
 ## this height; the wall in front of the second tier rises to SECOND_TIER_WALL_TOP.
@@ -161,7 +166,7 @@ func _build_bowl() -> FlatGeometry:
 	)
 	_shape.ring_wall(
 		geometry,
-		_materials["terracotta"],
+		_materials["tier_wall"],
 		CROSS_AISLE_BACK,
 		CROSS_AISLE_HEIGHT,
 		SECOND_TIER_WALL_TOP,
@@ -170,7 +175,7 @@ func _build_bowl() -> FlatGeometry:
 	)
 	_shape.ring_floor(
 		geometry,
-		_materials["terracotta"],
+		_materials["tier_wall"],
 		CROSS_AISLE_BACK,
 		second.front,
 		SECOND_TIER_WALL_TOP,
@@ -179,7 +184,7 @@ func _build_bowl() -> FlatGeometry:
 	)
 	_shape.ring_wall(
 		geometry,
-		_materials["terracotta"],
+		_materials["tier_wall"],
 		second.front,
 		second.height,
 		SECOND_TIER_WALL_TOP,
@@ -651,7 +656,7 @@ func _build_facade() -> FlatGeometry:
 		for i in piers:
 			var at: Vector2 = a.lerp(b, float(i) / piers) + _shape.normals[edge] * 0.2
 			geometry.box(
-				_materials["terracotta"],
+				_materials["tier_wall"],
 				Transform3D(StadiumShape.facing(_shape.normals[edge]), Vector3(at.x, 11.0, at.y)),
 				Vector3(0.6, 22.0, 0.4)
 			)
@@ -707,21 +712,67 @@ func _make_seat_mesh() -> ArrayMesh:
 	var frame: Material = _materials["seat_frame"]
 	geometry.box(
 		seat,
-		Transform3D(Basis(Vector3.RIGHT, -0.08), Vector3(0.0, 0.43, 0.03)),
-		Vector3(0.46, 0.05, 0.4)
+		Transform3D(Basis(Vector3.RIGHT, -0.06), Vector3(0.0, SEAT_HEIGHT - 0.03, 0.03)),
+		Vector3(0.45, 0.05, 0.4)
 	)
+	_add_seat_back(geometry, seat)
+	geometry.box(frame, Transform3D(Basis(), Vector3(-0.255, 0.3, -0.05)), Vector3(0.03, 0.6, 0.3))
 	geometry.box(
-		seat,
-		Transform3D(Basis(Vector3.RIGHT, -0.2), Vector3(0.0, 0.7, -0.2)),
-		Vector3(0.46, 0.44, 0.05)
-	)
-	geometry.box(frame, Transform3D(Basis(), Vector3(-0.255, 0.3, -0.05)), Vector3(0.04, 0.6, 0.36))
-	geometry.box(
-		frame, Transform3D(Basis(), Vector3(-0.255, 0.62, 0.04)), Vector3(0.06, 0.04, 0.36)
+		frame, Transform3D(Basis(), Vector3(-0.255, 0.62, 0.02)), Vector3(0.05, 0.035, 0.34)
 	)
 	var mesh: ArrayMesh = geometry.to_mesh()
 	_save(mesh, MESH_DIR + "seat.res")
 	return mesh
+
+
+## The seat's back: a shell bent around the sitter, its upper corners cut, leaning back.
+func _add_seat_back(geometry: FlatGeometry, seat: Material) -> void:
+	# Across (share of the half width), how far it bends forward, and height of the upper edge
+	var columns: Array[Vector3] = [
+		Vector3(-1.0, 0.04, 0.76),
+		Vector3(-0.72, 0.012, 0.82),
+		Vector3(0.0, 0.0, 0.83),
+		Vector3(0.72, 0.012, 0.82),
+		Vector3(1.0, 0.04, 0.76),
+	]
+	var bottom: float = SEAT_HEIGHT + 0.03
+	var front: Array[PackedVector3Array] = []
+	for column in columns:
+		var lean: float = 0.24 * (column.z - bottom)
+		(
+			front
+			. append(
+				PackedVector3Array(
+					[
+						Vector3(column.x * 0.225, bottom, column.y - SEAT_BACK),
+						Vector3(column.x * 0.225, column.z, column.y - SEAT_BACK - lean),
+					]
+				)
+			)
+		)
+	var thickness := Vector3(0.0, 0.0, -0.03)
+	for i in columns.size() - 1:
+		var a: PackedVector3Array = front[i]
+		var b: PackedVector3Array = front[i + 1]
+		geometry.quad(seat, a[0], b[0], b[1], a[1], Vector3.BACK)
+		geometry.quad(
+			seat,
+			a[0] + thickness,
+			b[0] + thickness,
+			b[1] + thickness,
+			a[1] + thickness,
+			Vector3.FORWARD
+		)
+		geometry.quad(seat, a[1], b[1], b[1] + thickness, a[1] + thickness, Vector3.UP)
+	for side: PackedVector3Array in [front[0], front[-1]]:
+		geometry.quad(
+			seat,
+			side[0],
+			side[1],
+			side[1] + thickness,
+			side[0] + thickness,
+			Vector3(signf(side[0].x), 0.0, 0.0)
+		)
 
 
 func _add_seats() -> void:

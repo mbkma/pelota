@@ -57,7 +57,8 @@ const AERIAL_COOLDOWN: int = 6
 @export var cams: Array[Camera3D]
 ## Camera active at the start
 @export var active_cam: Camera3D
-## Camera of each camera view but the player's own (see UiSettings.CameraView), in its order
+## Camera of each camera view (see UiSettings.CameraView), in its order; the place of the
+## player's own view stays empty
 @export var view_cams: Array[Camera3D]
 ## Cameras showing the court from the front end (z > 0) and, at the same index, their twins
 ## showing it from the back end (z < 0)

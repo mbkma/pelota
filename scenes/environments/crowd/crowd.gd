@@ -19,15 +19,13 @@ extends Node
 
 enum Detail { LOW, MEDIUM, HIGH, ULTRA }
 
-## Per Detail: the most triangles a spectator's mesh keeps (see CrowdCharacter.get_mesh), how
-## soon the spectators switch to less detailed levels (see CrowdBlock.set_detail), up to which
+## Per Detail: the most triangles a spectator's mesh keeps (0: all, see CrowdCharacter.get_mesh),
+## how soon the spectators switch to less detailed levels (see CrowdBlock.set_detail), up to which
 ## distance (m) from the camera they are animated in full detail (see crowd.gdshader) and whether
 ## they follow the ball with their heads.
-## The full meshes have 50000 to 56000 triangles. Levels of about 14000 look the same as the full
-## mesh even for the spectators nearest to the crowd shot camera; the levels below tear a little
-## at their elbows and shoulders there.
-const DETAIL_MAX_TRIANGLES: Array[int] = [2500, 7000, 14000, 14000]
-const DETAIL_LOD_BIAS: Array[float] = [0.25, 0.35, 0.5, 1.0]
+## The levels are made for the crowd (see CrowdRefiner): people keep their shape down to the lowest.
+const DETAIL_MAX_TRIANGLES: Array[int] = [3200, 6300, 0, 0]
+const DETAIL_LOD_BIAS: Array[float] = [1.0, 1.0, 1.0, 1.0]
 const DETAIL_FULL_DISTANCE: Array[float] = [15.0, 25.0, 40.0, 80.0]
 const DETAIL_HEADS_FOLLOW: Array[bool] = [false, true, true, true]
 ## Whether the hair and lashes are smoothed per Detail (see crowd.gdshader): smoothing them costs

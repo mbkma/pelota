@@ -35,7 +35,7 @@ surface_material_override/1 = SubResource("StandardMaterial3D_symov")
 script = ExtResource("2_script")
 
 [node name="FrontLabel" type="Label3D" parent="." unique_id=494799207]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0.167)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.135, 0.186)
 pixel_size = 0.0016
 double_sided = false
 modulate = Color(0.95, 0.95, 0.95, 1)
@@ -45,7 +45,7 @@ font_size = 64
 outline_size = 0
 
 [node name="BackLabel" type="Label3D" parent="." unique_id=658620977]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.15, -0.167)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.135, -0.186)
 pixel_size = 0.0016
 double_sided = false
 modulate = Color(0.95, 0.95, 0.95, 1)

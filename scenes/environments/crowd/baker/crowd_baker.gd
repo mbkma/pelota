@@ -3,6 +3,8 @@
 ##
 ##     godot --headless --path . -s res://scenes/environments/crowd/baker/crowd_baker.gd
 ##
+## and then the CrowdRefiner, which makes the lower levels of detail and seats them.
+##
 ## For each character it
 ## - merges all meshes into one surface whose textures share one atlas (ATLAS_SIZE), and marks
 ##   each vertex with the part it belongs to (for the clothes colors);
@@ -23,6 +25,8 @@ enum Part {
 	BOTTOM,
 	SHOES,
 	HAIR,
+	## Added by the CrowdRefiner
+	CAP,
 }
 
 const SOURCE_DIR: String = "res://assets/models/crowd/source/"

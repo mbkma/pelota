@@ -1,12 +1,12 @@
-[gd_resource type="StandardMaterial3D" format=3 uid="uid://4k6juyu21hcx"]
+[gd_resource type="StandardMaterial3D" format=3]
 
 [ext_resource type="Texture2D" uid="uid://xik4topyx55g" path="res://assets/textures/pbr/plaster_001/plaster_001_roughness.jpg" id="1_roughness"]
 [ext_resource type="Texture2D" uid="uid://bbkd50ib7smbn" path="res://assets/textures/pbr/plaster_001/plaster_001_normalgl.jpg" id="2_normalgl"]
 
 [resource]
-resource_name = "terracotta"
+resource_name = "tier_wall"
 vertex_color_use_as_albedo = true
-albedo_color = Color(0.6, 0.32, 0.24, 1)
+albedo_color = Color(0.17, 0.24, 0.4, 1)
 roughness_texture = ExtResource("1_roughness")
 normal_enabled = true
 normal_scale = 0.5

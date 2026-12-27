@@ -33,12 +33,14 @@ enum CameraView {
 	BROADCAST,
 	## Lower and closer behind the baseline
 	ELEVATED,
-	## From the side of the court
+	## Low behind the baseline, turning after the player
 	COURTSIDE,
 	## From straight above
 	OVERHEAD,
 	## Through the eyes of the player
 	PLAYER,
+	## At court level behind the baseline, rolling left and right with the player
+	RAIL,
 }
 
 const SECTION: StringName = AppSettings.GAME_SECTION

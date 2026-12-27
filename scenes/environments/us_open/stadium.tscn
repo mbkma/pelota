@@ -33,6 +33,9 @@
 [ext_resource type="PackedScene" path="res://scenes/environments/us_open/props/towel.tscn" id="p_towel"]
 [ext_resource type="LightmapGIData" path="res://scenes/environments/us_open/light/day.lmbake" id="light_day"]
 [ext_resource type="LightmapGIData" path="res://scenes/environments/us_open/light/night.lmbake" id="light_night"]
+[ext_resource type="Script" path="res://scenes/environments/us_open/cameras/rail_camera.gd" id="9_rail"]
+[ext_resource type="PackedScene" path="res://scenes/environments/us_open/props/cooler.tscn" id="p_cooler"]
+[ext_resource type="PackedScene" path="res://scenes/environments/us_open/props/bin.tscn" id="p_bin"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tnopl"]
 resource_name = "bag_body"
@@ -119,6 +122,18 @@ dof_blur_far_enabled = true
 dof_blur_far_distance = 30.0
 dof_blur_far_transition = 25.0
 dof_blur_amount = 0.035
+
+[sub_resource type="CameraAttributesPractical" id="Focus_rail_front"]
+dof_blur_far_enabled = true
+dof_blur_far_distance = 30.0
+dof_blur_far_transition = 25.0
+dof_blur_amount = 0.03
+
+[sub_resource type="CameraAttributesPractical" id="Focus_rail_back"]
+dof_blur_far_enabled = true
+dof_blur_far_distance = 30.0
+dof_blur_far_transition = 25.0
+dof_blur_amount = 0.03
 
 [sub_resource type="CameraAttributesPractical" id="Focus_courtside_back"]
 dof_blur_far_enabled = true
@@ -242,7 +257,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0.9, -8.5)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.9, 0)
 
 [node name="Probe8" type="LightmapProbe" parent="LightProbes"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 1.2)
 
 [node name="Probe9" type="LightmapProbe" parent="LightProbes"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0.9, 0)
@@ -287,7 +302,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 4, -8.5)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 4, 0)
 
 [node name="Probe23" type="LightmapProbe" parent="LightProbes"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 1.2)
 
 [node name="Probe24" type="LightmapProbe" parent="LightProbes"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 4, 0)
@@ -400,6 +415,27 @@ transform = Transform3D(-0.9123723, -0.3732143, 0.16818997, 0.29873696, -0.32611
 
 [node name="Seat" type="Marker3D" parent="Courtside/Player2Bench"]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -1.05, 0, -0.3)
+
+[node name="Cooler" parent="Courtside" instance=ExtResource("p_cooler")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -11.3, 0, 1.35)
+
+[node name="CoolerBottle1" parent="Courtside" instance=ExtResource("p_bottle")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.02, 0.72, 1.0)
+
+[node name="CoolerBottle2" parent="Courtside" instance=ExtResource("p_bottle")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.1, 0.72, 1.1)
+
+[node name="CoolerBottle3" parent="Courtside" instance=ExtResource("p_bottle")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.04, 0.72, 1.2)
+
+[node name="CoolerBottle4" parent="Courtside" instance=ExtResource("p_bottle")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.94, 0, 0.72)
+
+[node name="CoolerBottle5" parent="Courtside" instance=ExtResource("p_bottle")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.05, 0, 0.75)
+
+[node name="Bin" parent="Courtside" instance=ExtResource("p_bin")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.1, 0, 1.2)
 
 [node name="Photographers" type="Node3D" parent="Courtside" unique_id=792675761]
 script = ExtResource("p_row")
@@ -588,11 +624,11 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 1.4,
 
 [node name="Cameras" type="Node3D" parent="." unique_id=1668762139 node_paths=PackedStringArray("cams", "active_cam", "view_cams", "front_end_cams", "back_end_cams", "front_close_up_cam", "back_close_up_cam", "crowd_cam", "aerial_cam")]
 script = ExtResource("4_2gjwx")
-cams = [NodePath("FlyingCam"), NodePath("TopFront"), NodePath("TopBack"), NodePath("MiddleFront"), NodePath("MiddleBack"), NodePath("CourtSideFront"), NodePath("CourtSideBack"), NodePath("CameraTop")]
+cams = [NodePath("FlyingCam"), NodePath("TopFront"), NodePath("TopBack"), NodePath("MiddleFront"), NodePath("MiddleBack"), NodePath("CourtSideFront"), NodePath("CourtSideBack"), NodePath("RailFront"), NodePath("RailBack"), NodePath("CameraTop")]
 active_cam = NodePath("TopFront")
-view_cams = [NodePath("TopFront"), NodePath("MiddleFront"), NodePath("CourtSideFront"), NodePath("CameraTop")]
-front_end_cams = [NodePath("TopFront"), NodePath("MiddleFront"), NodePath("CourtSideFront")]
-back_end_cams = [NodePath("TopBack"), NodePath("MiddleBack"), NodePath("CourtSideBack")]
+view_cams = [NodePath("TopFront"), NodePath("MiddleFront"), NodePath("CourtSideFront"), NodePath("CameraTop"), null, NodePath("RailFront")]
+front_end_cams = [NodePath("TopFront"), NodePath("MiddleFront"), NodePath("CourtSideFront"), NodePath("RailFront")]
+back_end_cams = [NodePath("TopBack"), NodePath("MiddleBack"), NodePath("CourtSideBack"), NodePath("RailBack")]
 front_close_up_cam = NodePath("FrontCloseUp")
 back_close_up_cam = NodePath("BackCloseUp")
 crowd_cam = NodePath("CrowdShot")
@@ -639,6 +675,18 @@ transform = Transform3D(-1, 0, 0, 0, 0.984808, 0.173648, 0, 0.173648, -0.984808,
 attributes = SubResource("Focus_courtside_back")
 fov = 28.0
 script = ExtResource("9_courtside")
+
+[node name="RailFront" type="Camera3D" parent="Cameras"]
+transform = Transform3D(1, 0, 0, 0, 0.987688, 0.156434, 0, -0.156434, 0.987688, 0, 2.9, 20.35)
+attributes = SubResource("Focus_rail_front")
+fov = 38.0
+script = ExtResource("9_rail")
+
+[node name="RailBack" type="Camera3D" parent="Cameras"]
+transform = Transform3D(-1, 0, 0, 0, 0.987688, 0.156434, 0, 0.156434, -0.987688, 0, 2.9, -20.35)
+attributes = SubResource("Focus_rail_back")
+fov = 38.0
+script = ExtResource("9_rail")
 
 [node name="CameraTop" type="Camera3D" parent="Cameras" unique_id=1099254777]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 20, 0)

@@ -32,9 +32,14 @@ func _process(delta: float) -> void:
 func follow(player: Player) -> void:
 	_player = player
 	rotation = Vector3(deg_to_rad(TILT_DEGREES), _pan(), 0.0)
+	focus_on_court()
+	set_process(true)
+
+
+## Keeps everything up to behind the far baseline sharp.
+func focus_on_court() -> void:
 	var far_end: float = absf(global_position.z) + COURT_LENGTH * 0.5 + FAR_MARGIN
 	CameraFocus.focus(self, far_end * 0.5, far_end * 0.5)
-	set_process(true)
 
 
 func _pan() -> float:

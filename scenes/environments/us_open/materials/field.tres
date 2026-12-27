@@ -10,7 +10,7 @@
 resource_name = "field"
 render_priority = 0
 shader = ExtResource("1_shader")
-shader_parameter/paint_color = Color(0.17, 0.31, 0.18, 1)
+shader_parameter/paint_color = Color(0.23, 0.38, 0.225, 1)
 shader_parameter/roughness = 0.8
 shader_parameter/grain_normal = ExtResource("2_normal")
 shader_parameter/grain_roughness = ExtResource("3_roughness")

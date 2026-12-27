@@ -11,6 +11,9 @@ extends SceneTree
 
 const COURT_MODEL_PATH: String = "res://scenes/court/court_model.tscn"
 const MESH_PATH: String = "res://scenes/court/court_model.res"
+## The net is a mesh of its own, lit by the light probes: it is too fine for the baked light, which
+## has to be baked again only after the court itself changed.
+const NET_MESH_PATH: String = "res://scenes/court/net_model.res"
 ## The court's materials: the painted acrylic of the court and of its lines (see
 ## hard_court.gdshader), the net and its posts and tape
 const MATERIAL_FOLDER: String = "res://scenes/court/materials/"
@@ -29,7 +32,9 @@ const CENTER_MARK_LENGTH: float = 0.1
 const POST: Vector2 = Vector2(Ball.NET_HALF_WIDTH, Ball.NET_POST_HEIGHT)
 ## Height of the white tape over the cord, and the net's thickness
 const TAPE_HEIGHT: float = 0.065
-const NET_HALF_THICKNESS: float = 0.012
+const NET_HALF_THICKNESS: float = 0.017
+## Points around the padded tape
+const TAPE_SIDES: int = 14
 ## Segments the net's sagging top is made of, and rows of the mesh, which gives when a ball strikes
 ## it (see net.gdshader)
 const NET_SEGMENTS: int = 96
@@ -51,7 +56,8 @@ func _build() -> void:
 
 	var geometry := FlatGeometry.new()
 	_build_surface(geometry)
-	_build_net(geometry)
+	var net_geometry := FlatGeometry.new()
+	_build_net(net_geometry)
 
 	var mesh: ArrayMesh = geometry.to_mesh(LIGHTMAP_TEXEL_SIZE)
 	ResourceSaver.save(mesh, MESH_PATH, ResourceSaver.FLAG_COMPRESS)
@@ -59,6 +65,15 @@ func _build() -> void:
 	var model := MeshInstance3D.new()
 	model.name = "CourtModel"
 	model.mesh = mesh
+	var net_mesh: ArrayMesh = net_geometry.to_mesh()
+	ResourceSaver.save(net_mesh, NET_MESH_PATH, ResourceSaver.FLAG_COMPRESS)
+	net_mesh.take_over_path(NET_MESH_PATH)
+	var net := MeshInstance3D.new()
+	net.name = "Net"
+	net.mesh = net_mesh
+	net.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
+	model.add_child(net)
+	net.owner = model
 	var scene := PackedScene.new()
 	scene.pack(model)
 	ResourceSaver.save(scene, COURT_MODEL_PATH)
@@ -135,20 +150,24 @@ func _build_net(geometry: FlatGeometry) -> void:
 	var half: float = NET_HALF_THICKNESS
 	for side: float in [-1.0, 1.0]:
 		var post := Vector3(side * POST.x, 0.0, 0.0)
-		geometry.box(
+		geometry.rounded_box(
 			_materials["post"],
 			Transform3D(Basis(), post + Vector3.UP * POST.y * 0.5),
-			Vector3(0.1, POST.y, 0.1)
+			Vector3(0.1, POST.y, 0.1),
+			0.008
 		)
-		geometry.box(
+		geometry.rounded_box(
 			_materials["post"],
 			Transform3D(Basis(), post + Vector3.UP * (POST.y + 0.015)),
-			Vector3(0.12, 0.03, 0.12)
+			Vector3(0.12, 0.03, 0.12),
+			0.01
 		)
-		geometry.box(
+		# The winch that tightens the cord
+		geometry.rounded_box(
 			_materials["post"],
 			Transform3D(Basis(), post + Vector3(side * 0.08, 0.85, 0.0)),
-			Vector3(0.07, 0.12, 0.08)
+			Vector3(0.07, 0.12, 0.08),
+			0.012
 		)
 		# Dark band along the net's end at the post
 		var end: float = side * (POST.x - 0.07)
@@ -193,38 +212,46 @@ func _build_net(geometry: FlatGeometry) -> void:
 				Color.WHITE,
 				corners
 			)
-		# Tape over the cord, and a band along the net's foot
+		# A band along the net's foot
 		for face: float in [-1.0, 1.0]:
 			geometry.quad(
-				_materials["white"],
-				Vector3(x0, top0 - TAPE_HEIGHT, face * half),
-				Vector3(x1, top1 - TAPE_HEIGHT, face * half),
-				Vector3(x1, top1, face * half),
-				Vector3(x0, top0, face * half),
-				Vector3(0.0, 0.0, face)
-			)
-			geometry.quad(
 				_materials["post"],
-				Vector3(x0, 0.0, face * half * 0.5),
-				Vector3(x1, 0.0, face * half * 0.5),
-				Vector3(x1, 0.045, face * half * 0.5),
-				Vector3(x0, 0.045, face * half * 0.5),
+				Vector3(x0, 0.0, face * half * 0.4),
+				Vector3(x1, 0.0, face * half * 0.4),
+				Vector3(x1, 0.045, face * half * 0.4),
+				Vector3(x0, 0.045, face * half * 0.4),
 				Vector3(0.0, 0.0, face)
 			)
-		geometry.quad(
-			_materials["white"],
-			Vector3(x0, top0, -half),
-			Vector3(x1, top1, -half),
-			Vector3(x1, top1, half),
-			Vector3(x0, top0, half),
-			Vector3.UP
-		)
-	# Center strap holding the cord down
-	geometry.box(
-		_materials["white"],
+	_build_tape(geometry)
+	# Center strap holding the cord down, over the tape, with its buckle near the ground
+	geometry.rounded_box(
+		_materials["net_tape"],
 		Transform3D(Basis(), Vector3(0.0, Ball.NET_CENTER_HEIGHT * 0.5, 0.0)),
-		Vector3(0.05, Ball.NET_CENTER_HEIGHT, half * 2.4)
+		Vector3(0.05, Ball.NET_CENTER_HEIGHT + 0.006, half * 2.0 + 0.01),
+		0.005
 	)
+	geometry.rounded_box(
+		_materials["post"],
+		Transform3D(Basis(), Vector3(0.0, 0.13, 0.0)),
+		Vector3(0.062, 0.03, half * 2.0 + 0.018),
+		0.005
+	)
+
+
+## The padded white tape around the cord: round on top, closing on the mesh below.
+func _build_tape(geometry: FlatGeometry) -> void:
+	var rows: Array[PackedVector3Array] = []
+	for i in NET_SEGMENTS + 1:
+		var x: float = lerpf(-POST.x + 0.05, POST.x - 0.05, float(i) / NET_SEGMENTS)
+		var middle: float = _cord(x) - TAPE_HEIGHT * 0.5
+		var row := PackedVector3Array()
+		for point in FlatGeometry.rounded_outline(
+			Vector2(NET_HALF_THICKNESS, TAPE_HEIGHT * 0.5), 2.6, TAPE_SIDES
+		):
+			var narrow: float = remap(point.y, -TAPE_HEIGHT * 0.5, 0.0, 0.45, 1.0)
+			row.append(Vector3(x, middle + point.y, point.x * minf(narrow, 1.0)))
+		rows.append(row)
+	geometry.sheet(_materials["net_tape"], rows)
 
 
 ## Height of the net's top at `x`, where the ball meets the cord.
