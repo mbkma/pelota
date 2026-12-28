@@ -16,6 +16,8 @@ var rise_growth: float
 var top: float
 ## Whether the rows are split into sections by aisles (else into suites by partitions)
 var has_aisles: bool
+## Whether it is the tier at the field, which the walls and camera platforms reach into
+var is_lowest: bool = false
 
 
 func _init(

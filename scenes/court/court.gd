@@ -13,6 +13,8 @@ enum CourtRegion {
 
 ## Seconds after which a net struck by a ball hangs still again
 const NET_REST_TIME: float = 2.0
+## Match time (s) after which about two thirds of the wear of a match shows on the court
+const WEAR_TIME: float = 2400.0
 
 ## Material of the net (see net.gdshader)
 @export var net_material: ShaderMaterial
@@ -25,8 +27,10 @@ var _strike_age: float = 0.0
 ## Court regions as rectangles on the ground (x, z)
 var _court_regions: Dictionary[CourtRegion, Rect2] = {}
 
-## Marks on a clay court
+## Marks of balls and slides, the prints of the shoes, and the dust on a clay or grass court
 @onready var marks: CourtMarks = $Marks
+@onready var prints: CourtMarks = $Prints
+@onready var dust: GroundDust = $Dust
 @onready var _net_led_bars: NetLedBars = $NetLedBars
 
 
@@ -56,6 +60,32 @@ func _process(delta: float) -> void:
 	net_material.set_shader_parameter(&"strike_age", _strike_age)
 	if _strike_age > NET_REST_TIME:
 		set_process(false)
+
+
+## A ball landed at `at` with the velocity `impact`.
+func mark_bounce(at: Vector3, impact: Vector3) -> void:
+	marks.add_ball_mark(at, impact)
+	dust.puff_bounce(at, impact)
+
+
+## A shoe slides at `at`, the player running with `velocity`.
+func mark_slide(at: Vector3, velocity: Vector3) -> void:
+	marks.add_slide_mark(at, velocity)
+	dust.puff_slide(at, velocity)
+
+
+## Sweeps all marks away.
+func sweep() -> void:
+	marks.sweep()
+	prints.sweep()
+
+
+## Shows the court as after `seconds` of a match.
+func wear_down(seconds: float) -> void:
+	var surface: CourtSurface = CourtSurface.current
+	var worn: float = 1.0 - exp(-seconds / WEAR_TIME)
+	for material in surface.worn_materials:
+		material.set_shader_parameter(&"wear", lerpf(surface.wear.x, surface.wear.y, worn))
 
 
 ## Lets the net give where a ball struck it at `point` with the velocity `impact`.

@@ -45,6 +45,9 @@ var _ball: Ball
 
 
 func _ready() -> void:
+	var venue: Venue = GlobalGameData.venue()
+	if venue.prop_color.a > 0.0:
+		Stadium.color_props($UmpireChair, venue.prop_color)
 	_add_look_modifiers()
 
 

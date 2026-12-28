@@ -54,7 +54,7 @@ text = "Continue US Open"
 [node name="TournamentButton" type="Button" parent="Center/VBox" unique_id=49573857]
 unique_name_in_owner = true
 layout_mode = 2
-text = "US Open"
+text = "Grand Slam Tournament"
 
 [node name="TrainingButton" type="Button" parent="Center/VBox" unique_id=1180060459]
 unique_name_in_owner = true

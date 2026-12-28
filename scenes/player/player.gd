@@ -16,6 +16,8 @@ signal controller_changed
 signal shot_rated(rating: String, quality: float)
 ## Emitted when a foot starts to slide over the court `at` a point
 signal slid(at: Vector3, player_velocity: Vector3)
+## Emitted when a foot comes down `at` a point, with the way the player faces
+signal stepped(at: Vector3, facing: Vector3)
 
 const DISTANCE_THRESHOLD: float = 0.01
 ## The ball is only hit if it passes the racket's strings: within this distance (m) of the sweet
@@ -177,6 +179,10 @@ func _ready() -> void:
 	model.animator.stroke_marker_reached.connect(_on_stroke_marker_reached)
 	model.animator.stroke_finished.connect(_on_stroke_animation_finished)
 	footwork.foot_slid.connect(func(at: Vector3) -> void: slid.emit(at, velocity))
+	footwork.foot_landed.connect(
+		func(at: Vector3, _speed: float, _acceleration: float) -> void:
+			stepped.emit(at, -model.global_basis.z)
+	)
 	_add_controller()
 	GlobalGameData.match_input_devices_changed.connect(_on_match_input_devices_changed)
 

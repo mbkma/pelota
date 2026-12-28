@@ -10,10 +10,11 @@ instance uniform float pixels_across = 320.0;
 // Width / height of the board
 instance uniform float aspect = 1.78;
 
-const vec3 FIELD = vec3(0.22, 0.5, 0.3);
-const vec3 COURT = vec3(0.17, 0.33, 0.68);
+// Colors of the court in the picture (see Venue)
+uniform vec3 field_color = vec3(0.22, 0.5, 0.3);
+uniform vec3 court_color = vec3(0.17, 0.33, 0.68);
+uniform vec3 wall_color = vec3(0.08, 0.18, 0.5);
 const vec3 LINES = vec3(0.95);
-const vec3 WALL = vec3(0.08, 0.18, 0.5);
 // Camera of the picture: position, pitch down (radians) and vertical field of view (radians)
 const vec3 CAMERA = vec3(0.0, 9.8, 32.2);
 const float PITCH = 0.32;
@@ -50,14 +51,14 @@ vec3 picture(vec2 uv) {
 	if (abs(p.x) > 12.0 || abs(p.y) > 19.8) {
 		// Stands: a wall, then rows of spectators
 		float rows = hash(floor(p * vec2(2.0, 1.5)));
-		color = mix(vec3(0.12, 0.2, 0.45), vec3(0.75, 0.6, 0.5), rows * 0.6);
+		color = mix(wall_color * 0.9, vec3(0.75, 0.6, 0.5), rows * 0.6);
 		if (abs(p.y) < 21.0 && abs(p.x) < 13.0) {
-			color = WALL;
+			color = wall_color;
 		}
 	} else if (abs(p.x) < 5.485 && abs(p.y) < 11.885) {
-		color = COURT;
+		color = court_color;
 	} else {
-		color = FIELD;
+		color = field_color;
 	}
 	color = mix(color, LINES, court_lines(p, 0.09));
 	// The net
@@ -73,7 +74,7 @@ void fragment() {
 	vec3 color = picture(uv);
 	// Score bug in the top left corner
 	if (uv.x > 0.04 && uv.x < 0.3 && uv.y > 0.06 && uv.y < 0.2) {
-		color = vec3(0.04, 0.08, 0.25);
+		color = wall_color * 0.5;
 		if (uv.x > 0.06 && uv.x < 0.2 && (abs(uv.y - 0.1) < 0.012 || abs(uv.y - 0.16) < 0.012)) {
 			color = vec3(0.9);
 		}

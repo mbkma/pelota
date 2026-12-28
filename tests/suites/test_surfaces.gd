@@ -63,18 +63,45 @@ func test_shoes_grip_less_on_clay() -> void:
 	check(seconds[1] > seconds[0], "4 m take longer on clay (%s s)" % [seconds])
 
 
-func test_only_clay_keeps_marks() -> void:
+## Balls leave marks on clay only, sliding shoes on grass, too.
+func test_which_surfaces_keep_marks() -> void:
 	var court: Court = load("res://scenes/court/court.tscn").instantiate()
 	add_child(court)
 	court.marks.add_ball_mark(Vector3.ZERO, RALLY_IMPACT)
 	check_equal(court.marks.multimesh.visible_instance_count, 0, "marks on a hard court")
+	court.marks.add_slide_mark(Vector3.ZERO, Vector3.RIGHT * 4.0)
+	check_equal(court.marks.multimesh.visible_instance_count, 0, "slides on a hard court")
+	CourtSurface.current = _grass
+	court.marks.add_ball_mark(Vector3.ZERO, RALLY_IMPACT)
+	check_equal(court.marks.multimesh.visible_instance_count, 0, "balls on grass")
+	court.marks.add_slide_mark(Vector3.ZERO, Vector3.RIGHT * 4.0)
+	check_equal(court.marks.multimesh.visible_instance_count, 1, "slides on grass")
 	CourtSurface.current = _clay
-	for mark in CourtMarks.CAPACITY + 10:
+	for mark in court.marks.capacity + 10:
 		court.marks.add_ball_mark(Vector3.ZERO, RALLY_IMPACT)
 	check_equal(
-		court.marks.multimesh.visible_instance_count, CourtMarks.CAPACITY, "marks on clay, at most"
+		court.marks.multimesh.visible_instance_count, court.marks.capacity, "marks on clay, at most"
 	)
 	court.queue_free()
+
+
+func test_every_venue_is_complete() -> void:
+	for venue in Venue.all():
+		check(venue.boards() != null, "%s has boards" % venue.display_name)
+		check(venue.court_surface() != null, "%s has a surface" % venue.display_name)
+		if venue.is_us_open():
+			continue
+		for path: String in [venue.stadium_path, venue.day_light_path, venue.night_light_path]:
+			check(ResourceLoader.exists(path), "%s has %s" % [venue.display_name, path])
+		check(venue.seating() != null, "%s has seats" % venue.display_name)
+
+
+func test_grand_slams_are_played_in_their_own_stadium() -> void:
+	for venue in Venue.all():
+		var info: TournamentInfo = TournamentInfo.grand_slam(venue)
+		check_equal(info.venue, venue, "stadium of %s" % info.display_name)
+		check_equal(info.surface, venue.surface, "surface of %s" % info.display_name)
+		check(info.has_venue_boards, "%s shows its boards" % info.display_name)
 
 
 func _bounce(surface: CourtSurface, velocity: Vector3, spin: Vector3) -> Vector3:

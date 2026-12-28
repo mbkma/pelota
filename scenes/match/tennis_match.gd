@@ -30,6 +30,9 @@ func _enter_tree() -> void:
 	# directly).
 	get_tree().call_group(MusicDirector.GROUP, &"stop")
 
+	var seating: StadiumSeating = GlobalGameData.venue().seating()
+	if seating:
+		match_manager.crowd.seating = seating
 	match_manager.player0 = player0
 	match_manager.player1 = player1
 	splitscreen.player0 = player0

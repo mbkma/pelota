@@ -7,6 +7,10 @@
 [ext_resource type="Material" path="res://scenes/court/materials/net.tres" id="7_net"]
 [ext_resource type="Script" path="res://scenes/court/surfaces/court_marks.gd" id="8_marks"]
 [ext_resource type="Shader" path="res://scenes/court/surfaces/court_mark.gdshader" id="9_mark"]
+[ext_resource type="Texture2D" uid="uid://bouxyr7y4gam1" path="res://assets/textures/court/court_tone.tres" id="10_tone"]
+[ext_resource type="Script" path="res://scenes/court/surfaces/ground_dust.gd" id="11_dust"]
+[ext_resource type="Script" path="res://scenes/court/surfaces/grass_blades.gd" id="12_blades"]
+[ext_resource type="Material" path="res://scenes/court/surfaces/materials/grass_blades.tres" id="13_blades"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_led"]
 albedo_color = Color(0.03, 0.03, 0.04, 1)
@@ -22,6 +26,7 @@ size = Vector3(0.06, 1.068, 0.07)
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_mark"]
 render_priority = 1
 shader = ExtResource("9_mark")
+shader_parameter/noise = ExtResource("10_tone")
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_mark"]
 material = SubResource("ShaderMaterial_mark")
@@ -30,7 +35,65 @@ size = Vector2(1, 1)
 [sub_resource type="MultiMesh" id="MultiMesh_marks"]
 transform_format = 1
 use_colors = true
+use_custom_data = true
 mesh = SubResource("PlaneMesh_mark")
+
+[sub_resource type="MultiMesh" id="MultiMesh_prints"]
+transform_format = 1
+use_colors = true
+use_custom_data = true
+mesh = SubResource("PlaneMesh_mark")
+
+[sub_resource type="Gradient" id="Gradient_puff"]
+offsets = PackedFloat32Array(0, 0.45, 1)
+colors = PackedColorArray(1, 1, 1, 0.55, 1, 1, 1, 0.22, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_puff"]
+gradient = SubResource("Gradient_puff")
+width = 64
+height = 64
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dust"]
+transparency = 1
+vertex_color_use_as_albedo = true
+albedo_texture = SubResource("GradientTexture2D_puff")
+roughness = 1.0
+metallic_specular = 0.0
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_dust"]
+material = SubResource("StandardMaterial3D_dust")
+size = Vector2(0.16, 0.16)
+
+[sub_resource type="Curve" id="Curve_dust_size"]
+_limits = [0.0, 3.0, 0.0, 1.0]
+_data = [Vector2(0, 0.35), 0.0, 4.0, 0, 0, Vector2(1, 2.4), 0.6, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_dust_size"]
+curve = SubResource("Curve_dust_size")
+
+[sub_resource type="Gradient" id="Gradient_fade"]
+offsets = PackedFloat32Array(0, 0.2, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.7, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_fade"]
+gradient = SubResource("Gradient_fade")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_dust"]
+gravity = Vector3(0, -0.5, 0)
+damping_min = 1.2
+damping_max = 2.6
+scale_min = 0.6
+scale_max = 1.4
+scale_curve = SubResource("CurveTexture_dust_size")
+color_ramp = SubResource("GradientTexture1D_fade")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_mxny3"]
 size = Vector3(10, 1, 0.04)
@@ -65,6 +128,31 @@ gi_mode = 2
 multimesh = SubResource("MultiMesh_marks")
 custom_aabb = AABB(-10, -0.1, -20, 20, 0.2, 40)
 script = ExtResource("8_marks")
+
+[node name="Prints" type="MultiMeshInstance3D" parent="."]
+cast_shadow = 0
+gi_mode = 2
+multimesh = SubResource("MultiMesh_prints")
+custom_aabb = AABB(-10, -0.1, -20, 20, 0.2, 40)
+script = ExtResource("8_marks")
+capacity = 1200
+
+[node name="Dust" type="GPUParticles3D" parent="."]
+cast_shadow = 0
+emitting = false
+amount = 200
+lifetime = 0.9
+visibility_aabb = AABB(-12, -0.5, -21, 24, 3, 42)
+process_material = SubResource("ParticleProcessMaterial_dust")
+draw_pass_1 = SubResource("QuadMesh_dust")
+script = ExtResource("11_dust")
+
+[node name="GrassBlades" type="MeshInstance3D" parent="."]
+material_override = ExtResource("13_blades")
+cast_shadow = 0
+gi_mode = 2
+custom_aabb = AABB(-7, -0.1, -7, 14, 0.3, 14)
+script = ExtResource("12_blades")
 
 [node name="NetLedBars" type="Node3D" parent="." unique_id=901562854]
 script = ExtResource("6_led")

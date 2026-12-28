@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Venue" format=3]
+
+[ext_resource type="Script" path="res://scenes/environments/venues/venue.gd" id="venue"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/us_open_towel.png" id="towel"]
+
+[resource]
+script = ExtResource("venue")
+display_name = "US Open"
+court_name = "Arthur Ashe Stadium"
+surface = 0
+towel = ExtResource("towel")

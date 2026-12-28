@@ -83,6 +83,8 @@ border_color = Color(0.97, 0.8, 0.24, 1)
 [node name="CloseCall" type="CanvasLayer"]
 layer = 0
 script = ExtResource("1_script")
+court_material = SubResource("Material_court")
+surround_material = SubResource("Material_surround")
 
 [node name="Container" type="SubViewportContainer" parent="."]
 anchors_preset = 15

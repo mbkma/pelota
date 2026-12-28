@@ -1,7 +1,7 @@
-## The score panel of the TV broadcast, as at the US Open 2025: one row per player on a deep blue
-## panel with a glowing top edge (seed, name, country, the serve swoosh, the games of each set,
-## yellow for the set's winner, and the points in a white box; see ScoreRow). It shows extra
-## information the way the broadcast does:
+## The score panel of the TV broadcast, as at the US Open 2025 (at the other venues in their colors,
+## see Venue): one row per player on a deep blue panel with a glowing top edge (seed, name, country,
+## the serve swoosh, the games of each set, yellow for the set's winner, and the points in a white
+## box; see ScoreRow). It shows extra information the way the broadcast does:
 ## - a caption (e.g. "BREAK POINT #2") on a yellow tab that slides up from behind the panel;
 ## - a statistic: the scores wipe away while the panel widens, the statistic's values fade in
 ##   and its title rises on a tab with the IBM logo; then all of it reverses.
@@ -50,6 +50,9 @@ var _tab_shown: float = 0.0:
 var _tween: Tween
 
 @onready var _panel: Control = %Panel
+@onready var _panel_style: StyleBoxFlat = $Panel/Background.get_theme_stylebox(&"panel")
+@onready var _separator: ColorRect = $Panel/Separator
+@onready var _band_style: StyleBoxFlat = $Tab/Band.get_theme_stylebox(&"panel")
 @onready var _rows: Array[ScoreRow] = [%Player1Row, %Player2Row]
 @onready var _tab: Control = %Tab
 @onready var _tab_logo: Control = %TabLogo
@@ -60,13 +63,22 @@ var _tween: Tween
 
 
 func _ready() -> void:
-	(_sponsor_logo.texture as AtlasTexture).atlas = UsOpenLogos.atlas(
-		GlobalGameData.is_at_us_open()
-	)
+	(_sponsor_logo.texture as AtlasTexture).atlas = GlobalGameData.boards()
+	if GlobalGameData.has_venue_boards():
+		_paint(GlobalGameData.venue())
 	get_viewport().size_changed.connect(_fit_to_screen)
 	_fit_to_screen()
 	_measure()
 	_scores_shown = _scores_width
+
+
+## Gives the panel and the captions the colors of `venue`.
+func _paint(venue: Venue) -> void:
+	_panel_style.bg_color = venue.panel_color
+	_panel_style.border_color = venue.panel_edge_color
+	_separator.color = Color(venue.panel_edge_color, _separator.color.a)
+	_band_style.bg_color = venue.caption_color
+	_tab_label.add_theme_color_override(&"font_color", venue.panel_color)
 
 
 ## Shows the name, country and seed of `player_index`'s player.

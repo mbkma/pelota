@@ -2,13 +2,15 @@
 
 [ext_resource type="Script" path="res://scenes/tournament/tournament_info.gd" id="info"]
 [ext_resource type="Resource" path="res://scenes/tournament/categories/grand_slam.tres" id="category"]
+[ext_resource type="Resource" path="res://scenes/environments/venues/roland_garros.tres" id="venue"]
 
 [resource]
 script = ExtResource("info")
-display_name = "Paris Open"
+display_name = "Roland-Garros"
 location = "Paris, France"
 country_code = "FRA"
 month = "May"
 category = ExtResource("category")
 surface = 1
-us_open_boards = false
+venue = ExtResource("venue")
+has_venue_boards = true

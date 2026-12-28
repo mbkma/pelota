@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://scenes/tournament/tournament_info.gd" id="info"]
 [ext_resource type="Resource" path="res://scenes/tournament/categories/grand_slam.tres" id="category"]
+[ext_resource type="Resource" path="res://scenes/environments/venues/us_open.tres" id="venue"]
 
 [resource]
 script = ExtResource("info")
@@ -11,4 +12,5 @@ country_code = "USA"
 month = "Sep"
 category = ExtResource("category")
 surface = 0
-us_open_boards = true
+venue = ExtResource("venue")
+has_venue_boards = true

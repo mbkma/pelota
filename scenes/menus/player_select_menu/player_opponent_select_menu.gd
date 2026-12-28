@@ -26,6 +26,7 @@ const READY_COLOR := Palette.AMBER
 @export var mode: Mode = Mode.MATCH
 
 var _players: Array[PlayerData] = []
+var _venues: Array[Venue] = Venue.all()
 
 @onready var player_option_button: OptionButton = %PlayerOptionButton
 @onready var opponent_option_button: OptionButton = %OpponentOptionButton
@@ -41,14 +42,15 @@ var _players: Array[PlayerData] = []
 @onready var stats_chart: Chart = %StatsChart
 @onready var start_button: Button = %StartButton
 @onready var night_session_button: CheckButton = %NightSessionButton
-@onready var surface_row: Control = %SurfaceRow
-@onready var surface_button: OptionButton = %SurfaceButton
+@onready var venue_row: Control = %VenueRow
+@onready var venue_button: OptionButton = %VenueButton
 @onready var difficulty_row: Control = %DifficultyRow
 @onready var difficulty_button: OptionButton = %DifficultyButton
 @onready var tournament_logo: TextureRect = %TournamentLogo
 @onready var title_label: Label = %TitleLabel
 @onready var devices_hint_label: Label = %DevicesHintLabel
 @onready var opponent_select_column: Control = %OpponentSelectColumn
+@onready var _us_open_logo: Texture2D = tournament_logo.texture
 
 
 func _ready() -> void:
@@ -57,8 +59,8 @@ func _ready() -> void:
 	# A tournament plays its rounds by day and by night in turn.
 	night_session_button.visible = mode == Mode.MATCH
 	night_session_button.button_pressed = GlobalGameData.night_session
-	surface_row.visible = mode == Mode.MATCH
-	_populate_surfaces()
+	venue_row.visible = mode in [Mode.MATCH, Mode.TOURNAMENT]
+	_populate_venues()
 	_players = GlobalGameData.get_players()
 	_populate_option_buttons()
 	_populate_difficulties()
@@ -101,21 +103,33 @@ func _select_player(button: OptionButton, index: int) -> void:
 	button.select(button.get_item_index(index))
 
 
-func _populate_surfaces() -> void:
-	surface_button.clear()
-	for surface in CourtSurface.all():
-		surface_button.add_item(surface.display_name, surface.type)
-	surface_button.select(surface_button.get_item_index(CourtSurface.current.type))
-	surface_button.item_selected.connect(_refresh_logo.unbind(1))
-	_refresh_logo()
+## Where the match is played, or which tournament: each with its surface.
+func _populate_venues() -> void:
+	venue_button.clear()
+	for venue in _venues:
+		var surface_name: String = tr(venue.court_surface().display_name)
+		venue_button.add_item("%s  (%s)" % [tr(venue.display_name), surface_name])
+	venue_button.select(maxi(_venues.find(GlobalGameData.match_venue), 0))
+	venue_button.item_selected.connect(_refresh_venue.unbind(1))
+	_refresh_venue()
 
 
-## The US Open's logo, for what is played there (see GlobalGameData.is_at_us_open). The space for
-## it stays, as the title is centered beside it.
-func _refresh_logo() -> void:
-	var is_hard: bool = surface_button.get_selected_id() == CourtSurface.Type.HARD
-	var at_us_open: bool = mode == Mode.TOURNAMENT or (mode != Mode.SEASON and is_hard)
-	tournament_logo.modulate.a = 1.0 if at_us_open else 0.0
+func _selected_venue() -> Venue:
+	return _venues[venue_button.selected]
+
+
+## Shows the logo of the tournament picked: the US Open's, or the emblem on the boards of the
+## others. The space for it stays without one, as the title is centered beside it.
+func _refresh_venue() -> void:
+	var venue: Venue = Venue.us_open() if mode == Mode.TRAINING else _selected_venue()
+	if venue.is_us_open():
+		tournament_logo.texture = _us_open_logo
+	else:
+		tournament_logo.texture = UsOpenLogos.emblem(venue.boards())
+	tournament_logo.modulate.a = 0.0 if mode == Mode.SEASON else 1.0
+	if mode == Mode.TOURNAMENT:
+		title_label.text = tr(venue.display_name)
+		start_button.text = tr("Start %s") % tr(venue.display_name)
 
 
 ## How good the CPU is, for a match against it. The setting is the one in the options.
@@ -140,9 +154,6 @@ func _apply_one_player_layout() -> void:
 		Mode.TRAINING:
 			title_label.text = tr("Training")
 			start_button.text = tr("Start Training")
-		Mode.TOURNAMENT:
-			title_label.text = TournamentInfo.us_open().display_name
-			start_button.text = tr("Start %s") % TournamentInfo.us_open().display_name
 		Mode.SEASON:
 			title_label.text = tr("Season")
 			start_button.text = tr("Start Season")
@@ -368,11 +379,11 @@ func _on_start_button_pressed() -> void:
 				player, _players[opponent_option_button.get_selected_id()]
 			)
 			GlobalGameData.night_session = night_session_button.button_pressed
-			CourtSurface.current = CourtSurface.of_type(surface_button.get_selected_id())
+			GlobalGameData.set_match_venue(_selected_venue())
 		Mode.TRAINING:
 			GlobalGameData.set_training(player)
 		Mode.TOURNAMENT:
-			GlobalGameData.start_tournament(player)
+			GlobalGameData.start_tournament(player, TournamentInfo.grand_slam(_selected_venue()))
 		Mode.SEASON:
 			GlobalGameData.start_season(player)
 	GlobalGameData.set_match_input_devices(

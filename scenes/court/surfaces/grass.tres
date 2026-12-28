@@ -7,6 +7,7 @@
 [ext_resource type="AudioStream" path="res://scenes/court/surfaces/sounds/grass_bounce.tres" id="bounce"]
 [ext_resource type="AudioStream" path="res://scenes/court/surfaces/sounds/grass_step.tres" id="step"]
 [ext_resource type="AudioStream" path="res://scenes/court/surfaces/sounds/grass_slide.tres" id="slide"]
+[ext_resource type="Material" path="res://scenes/court/surfaces/materials/grass_blades.tres" id="blades"]
 
 [resource]
 script = ExtResource("surface")
@@ -37,3 +38,10 @@ surround_material = ExtResource("surround")
 bounce_sound = ExtResource("bounce")
 step_sound = ExtResource("step")
 slide_sound = ExtResource("slide")
+slide_mark_color = Color(0.3, 0.27, 0.12, 0.5)
+step_mark_color = Color(0.13, 0.2, 0.06, 0.22)
+dust_color = Color(0.3, 0.38, 0.14, 0.35)
+wear = Vector2(0.45, 1.0)
+dirt_color = Color(0.27, 0.29, 0.1, 1)
+dirtiness = 0.6
+worn_materials = Array[ShaderMaterial]([ExtResource("court"), ExtResource("line"), ExtResource("surround"), ExtResource("blades")])

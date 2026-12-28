@@ -1116,6 +1116,9 @@ msgstr "Reprendre la saison"
 msgid "New Season"
 msgstr "Nouvelle saison"
 
+msgid "Grand Slam Tournament"
+msgstr "Tournoi du Grand Chelem"
+
 msgid "Training"
 msgstr "Entraînement"
 
@@ -1338,11 +1341,11 @@ msgstr "Aucun"
 msgid "Retired"
 msgstr "Retraités"
 
-msgid "Start Training"
-msgstr "Commencer l'entraînement"
-
 msgid "Start %s"
 msgstr "Commencer %s"
+
+msgid "Start Training"
+msgstr "Commencer l'entraînement"
 
 msgid "Season"
 msgstr "Saison"
@@ -1407,8 +1410,8 @@ msgstr "Joueur 2"
 msgid "Difficulty"
 msgstr "Difficulté"
 
-msgid "Surface"
-msgstr "Surface"
+msgid "Tournament"
+msgstr "Tournoi"
 
 msgid "Night Session"
 msgstr "Session de nuit"
@@ -1824,8 +1827,8 @@ msgstr "Éliminé au tour des %d"
 msgid "Jan"
 msgstr "Janv."
 
-msgid "Melbourne Open"
-msgstr "Melbourne Open"
+msgid "Australian Open"
+msgstr "Open d'Australie"
 
 msgid "SEASON %d"
 msgstr "SAISON %d"
@@ -2013,9 +2016,6 @@ msgstr "Taille"
 msgid "Plays"
 msgstr "Main"
 
-msgid "Tournament"
-msgstr "Tournoi"
-
 msgid "Return"
 msgstr "Retour"
 
@@ -2097,8 +2097,8 @@ msgstr "Buenos Aires, Argentine"
 msgid "Feb"
 msgstr "Févr."
 
-msgid "London Championships"
-msgstr "London Championships"
+msgid "Wimbledon"
+msgstr "Wimbledon"
 
 msgid "London, Great Britain"
 msgstr "Londres, Grande-Bretagne"
@@ -2127,8 +2127,8 @@ msgstr "Miami, États-Unis"
 msgid "Mar"
 msgstr "Mars"
 
-msgid "Paris Open"
-msgstr "Paris Open"
+msgid "Roland-Garros"
+msgstr "Roland-Garros"
 
 msgid "Paris, France"
 msgstr "Paris, France"

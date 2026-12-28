@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://scenes/court/surfaces/grass_blades.gdshader" id="shader"]
+[ext_resource type="Texture2D" uid="uid://bouxyr7y4gam1" path="res://assets/textures/court/court_tone.tres" id="tone"]
+
+[resource]
+resource_name = "grass_blades"
+shader = ExtResource("shader")
+shader_parameter/tone_noise = ExtResource("tone")

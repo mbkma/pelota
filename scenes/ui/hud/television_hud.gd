@@ -17,7 +17,8 @@ const STATISTIC_CHANCE: float = 0.3
 const POINTS_BETWEEN_STATISTICS: int = 4
 ## Points the "last points" statistic looks back on
 const RECENT_POINTS: int = 10
-const VENUE: String = "ARTHUR ASHE STADIUM"
+## What the cards about the players look like
+const CARD_THEME: Theme = preload("res://resources/themes/us_open_tv.tres")
 
 ## Counts within the current game, and of championship points within the match
 var _game: int = -1
@@ -35,6 +36,23 @@ var _points_since_statistic: int = 0
 func _ready() -> void:
 	UiSettings.changed.connect(_apply_ui_settings)
 	_apply_ui_settings()
+	_paint_cards(GlobalGameData.venue() if GlobalGameData.has_venue_boards() else Venue.us_open())
+
+
+## Gives the cards about the players the colors of `venue`, like the score panel.
+func _paint_cards(venue: Venue) -> void:
+	var panel := CARD_THEME.get_stylebox(&"panel", &"PanelContainer") as StyleBoxFlat
+	panel.bg_color = Color(venue.panel_color, panel.bg_color.a)
+	panel.border_color = venue.panel_edge_color
+	var separator := CARD_THEME.get_stylebox(&"separator", &"HSeparator") as StyleBoxLine
+	separator.color = Color(venue.panel_edge_color, separator.color.a)
+	(CARD_THEME.get_stylebox(&"panel", &"YellowBand") as StyleBoxFlat).bg_color = (
+		venue.caption_color
+	)
+	(CARD_THEME.get_stylebox(&"panel", &"Avatar") as StyleBoxFlat).border_color = (
+		venue.caption_color
+	)
+	CARD_THEME.set_color(&"font_color", &"BandLabel", venue.panel_color)
 
 
 func _apply_ui_settings() -> void:
@@ -50,12 +68,10 @@ func start_broadcast(score: Score) -> void:
 	_score_display.set_score(score)
 	_score_display.play_intro()
 	await get_tree().create_timer(ScoreDisplay.INTRO_TIME).timeout
-	var tournament: Tournament = GlobalGameData.tournament
-	var venue: String = VENUE if GlobalGameData.is_at_us_open() else ""
-	if tournament and not tournament.info.us_open_boards:
-		venue = tr(tournament.info.display_name).to_upper()
-	if not venue.is_empty():
-		_score_display.show_caption(venue, CAPTION_SECONDS)
+	var place: String = GlobalGameData.venue().court_name
+	if not GlobalGameData.has_venue_boards():
+		place = tr(GlobalGameData.tournament.info.display_name)
+	_score_display.show_caption(place.to_upper(), CAPTION_SECONDS)
 
 
 ## Shows the score after a point won by `winner`, and maybe a caption or a statistic.

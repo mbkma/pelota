@@ -26,6 +26,9 @@ extends CanvasLayer
 @export_group("Colors")
 @export var in_color: Color = Color(0.13, 0.62, 0.3)
 @export var out_color: Color = Color(0.82, 0.12, 0.14)
+## Materials of the drawn court, in the colors of the venue
+@export var court_material: StandardMaterial3D
+@export var surround_material: StandardMaterial3D
 
 var _tween: Tween
 ## Path of the ball (x, y, z) around the bounce, and which way it flew
@@ -45,6 +48,9 @@ var _chase_end: Transform3D
 
 
 func _ready() -> void:
+	var venue: Venue = GlobalGameData.venue()
+	court_material.albedo_color = venue.drawn_court_color
+	surround_material.albedo_color = venue.drawn_surround_color
 	hide()
 
 

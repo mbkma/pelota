@@ -2,13 +2,15 @@
 
 [ext_resource type="Script" path="res://scenes/tournament/tournament_info.gd" id="info"]
 [ext_resource type="Resource" path="res://scenes/tournament/categories/grand_slam.tres" id="category"]
+[ext_resource type="Resource" path="res://scenes/environments/venues/wimbledon.tres" id="venue"]
 
 [resource]
 script = ExtResource("info")
-display_name = "London Championships"
+display_name = "Wimbledon"
 location = "London, Great Britain"
 country_code = "GBR"
 month = "Jul"
 category = ExtResource("category")
 surface = 2
-us_open_boards = false
+venue = ExtResource("venue")
+has_venue_boards = true

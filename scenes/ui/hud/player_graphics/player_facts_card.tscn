@@ -4,6 +4,7 @@
 [ext_resource type="Script" path="res://scenes/ui/hud/player_graphics/player_facts_card.gd" id="card"]
 [ext_resource type="PackedScene" uid="uid://3sd6kfiu4wcd" path="res://scenes/tournament/draw/country_flag.tscn" id="flag"]
 [ext_resource type="Texture2D" uid="uid://cjihyox0240ol" path="res://assets/models/stadium/textures/us_open_logo-alpha.png" id="logo"]
+[ext_resource type="Script" path="res://scenes/ui/hud/player_graphics/event_logo.gd" id="event_logo"]
 
 [node name="PlayerFactsCard" type="PanelContainer"]
 custom_minimum_size = Vector2(600, 0)
@@ -76,6 +77,7 @@ layout_mode = 2
 texture = ExtResource("logo")
 expand_mode = 1
 stretch_mode = 5
+script = ExtResource("event_logo")
 
 [node name="Separator" type="HSeparator" parent="Rows/Margin/Content"]
 layout_mode = 2

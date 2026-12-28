@@ -33,7 +33,7 @@ License: [SIL Open Font License 1.1](assets/fonts/Figtree-OFL.txt)
 
 #### PBR Textures
 Author: Lennart Demes  
-Source: [ambientCG](https://ambientcg.com) (Bricks101, Concrete012, Concrete034, Fabric034, Fabric036, Fabric082A, Fabric084, Metal029, PavingStones136, Plaster001, Plastic010, Rubber004)  
+Source: [ambientCG](https://ambientcg.com) (Bricks101, Concrete012, Concrete034, Fabric034, Fabric036, Fabric082A, Fabric084, Grass005, Ground026, Ground079S, Ground103, Metal029, PavingStones136, Plaster001, Plastic010, Rubber004)  
 License: [CC0 1.0](https://docs.ambientcg.com/license/)
 
 #### Sky (Kloofendal 43d Clear, Pure Sky)

@@ -207,18 +207,18 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 
-[node name="SurfaceRow" type="HBoxContainer" parent="MarginContainer/VBoxContainer/SettingsRow"]
+[node name="VenueRow" type="HBoxContainer" parent="MarginContainer/VBoxContainer/SettingsRow"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="SurfaceLabel" type="Label" parent="MarginContainer/VBoxContainer/SettingsRow/SurfaceRow"]
+[node name="VenueLabel" type="Label" parent="MarginContainer/VBoxContainer/SettingsRow/VenueRow"]
 layout_mode = 2
-text = "Surface"
+text = "Tournament"
 
-[node name="SurfaceButton" type="OptionButton" parent="MarginContainer/VBoxContainer/SettingsRow/SurfaceRow"]
+[node name="VenueButton" type="OptionButton" parent="MarginContainer/VBoxContainer/SettingsRow/VenueRow"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(130, 0)
+custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
 
 [node name="NightSessionButton" type="CheckButton" parent="MarginContainer/VBoxContainer/SettingsRow"]

@@ -8,6 +8,7 @@ shader_type spatial;
 render_mode cull_disabled;
 
 #include "res://scenes/player/cloth_sway.gdshaderinc"
+#include "res://scenes/player/exertion.gdshaderinc"
 
 const int MAX_LOGOS = 4;
 
@@ -35,6 +36,14 @@ uniform vec4 logo_colors[MAX_LOGOS];
 uniform mat4 logo_places[MAX_LOGOS];
 // Whether the logos show on both sides of the body, mirrored, as on a pair of shoes
 uniform bool logos_mirrored = false;
+
+// How much the player sweats and how dirty it is, in [0, 1], and the color of the dirt
+uniform float sweat : hint_range(0.0, 1.0) = 0.0;
+uniform float dirt : hint_range(0.0, 1.0) = 0.0;
+uniform vec3 dirt_color : source_color = vec3(0.55, 0.23, 0.12);
+// How the garment gets wet and dirty: 0 not at all, 1 a shirt, 2 shorts, 3 shoes, 4 socks,
+// 5 a headband, wristband or cap
+uniform int garment : hint_range(0, 5) = 0;
 
 varying vec3 rest_position;
 
@@ -79,9 +88,30 @@ void fragment() {
 	vec3 knit = mix(vec3(0.5, 0.5, 1.0), texture(knit_texture, UV * knit_scale).rgb, knit_strength * (1.0 - print * 0.7));
 	vec3 n1 = shape * 2.0 - 1.0;
 	vec3 n2 = knit * 2.0 - 1.0;
+	float wet = 0.0;
+	float dirty = 0.0;
+	if (garment == 1) {
+		wet = soaked_shirt(rest_position, sweat);
+		dirty = smeared(rest_position, dirt);
+	} else if (garment == 2) {
+		wet = soaked_shorts(rest_position, sweat);
+		dirty = smeared(rest_position, dirt);
+	} else if (garment == 3) {
+		float low = smoothstep(0.1, 0.02, rest_position.y);
+		dirty = dirty_where(low * 0.45 + blotches(rest_position * 38.0) * 0.8, dirt);
+	} else if (garment == 4) {
+		dirty = splashed(rest_position.y * 0.8, rest_position * vec3(38.0, 24.0, 38.0), dirt);
+	} else if (garment == 5) {
+		wet = sweat * 0.8;
+	}
+	// Wet cloth is darker and lets the skin show through where it is light; dark cloth gets a sheen.
+	float lightness = dot(color, vec3(0.3, 0.59, 0.11));
+	color *= mix(vec3(1.0), mix(vec3(0.42), vec3(0.58, 0.54, 0.53), smoothstep(0.1, 0.7, lightness)), wet);
+	color = mix(color, dirt_color * (0.75 + 0.35 * detail * 0.5), dirty * 0.82);
 	NORMAL_MAP = normalize(vec3(n1.xy + n2.xy, n1.z * n2.z)) * 0.5 + 0.5;
 	ALBEDO = FRONT_FACING ? color : color * 0.55;
-	ROUGHNESS = mix(roughness, 0.55, print);
-	RIM = sheen;
+	ROUGHNESS = mix(mix(mix(roughness, 0.55, print), 0.6, wet), 0.95, dirty);
+	SPECULAR = mix(0.5, 0.42, wet);
+	RIM = sheen * (1.0 - wet * 0.8);
 	RIM_TINT = 0.6;
 }

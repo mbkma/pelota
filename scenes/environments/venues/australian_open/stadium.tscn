@@ -1,0 +1,89 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/environments/venues/australian_open/meshes/courtside.res" id="1_uctdd"]
+[ext_resource type="ArrayMesh" path="res://scenes/environments/venues/australian_open/meshes/bowl.res" id="2_kwx20"]
+[ext_resource type="ArrayMesh" path="res://scenes/environments/venues/australian_open/meshes/roof.res" id="3_hip4r"]
+[ext_resource type="ArrayMesh" path="res://scenes/environments/venues/australian_open/meshes/facade.res" id="4_dff5g"]
+[ext_resource type="Script" path="res://scenes/environments/stadium_seats.gd" id="5_navyq"]
+[ext_resource type="Resource" path="res://scenes/environments/venues/australian_open/seating.res" id="6_w77tq"]
+[ext_resource type="ArrayMesh" path="res://scenes/environments/venues/australian_open/meshes/seat.res" id="7_p1gu3"]
+[ext_resource type="Material" path="res://scenes/environments/us_open/materials/video_board.tres" id="8_lbi7r"]
+[ext_resource type="ArrayMesh" path="res://scenes/environments/venues/australian_open/meshes/video_board_frames.res" id="9_6e3ov"]
+[ext_resource type="Material" path="res://scenes/environments/venues/australian_open/materials/flag.tres" id="10_6cra0"]
+[ext_resource type="ArrayMesh" path="res://scenes/environments/venues/australian_open/meshes/logos.res" id="11_bfrjw"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_8dftv"]
+material = ExtResource("8_lbi7r")
+
+[sub_resource type="QuadMesh" id="QuadMesh_4bobb"]
+material = ExtResource("10_6cra0")
+size = Vector2(6.4, 3.4)
+subdivide_width = 16
+subdivide_depth = 6
+
+[node name="AustralianOpen" type="Node3D" unique_id=1488105227]
+
+[node name="Courtside" type="MeshInstance3D" parent="." unique_id=834419991]
+mesh = ExtResource("1_uctdd")
+
+[node name="Bowl" type="MeshInstance3D" parent="." unique_id=1223215663]
+mesh = ExtResource("2_kwx20")
+
+[node name="Roof" type="MeshInstance3D" parent="." unique_id=1388158904]
+mesh = ExtResource("3_hip4r")
+
+[node name="Facade" type="MeshInstance3D" parent="." unique_id=204081443]
+mesh = ExtResource("4_dff5g")
+
+[node name="Seats" type="Node3D" parent="." unique_id=1191532024]
+script = ExtResource("5_navyq")
+seating = ExtResource("6_w77tq")
+seat_mesh = ExtResource("7_p1gu3")
+
+[node name="VideoBoards" type="Node3D" parent="." unique_id=1530553227]
+
+[node name="Screen0" type="MeshInstance3D" parent="VideoBoards" unique_id=628453225]
+transform = Transform3D(-12, 0, 0, 0, 6.75, 0, 0, 0, -1, -0.75, 31.8, 46.460003)
+cast_shadow = 0
+instance_shader_parameters/aspect = 1.7777777777777777
+mesh = SubResource("QuadMesh_8dftv")
+
+[node name="Screen1" type="MeshInstance3D" parent="VideoBoards" unique_id=2138151289]
+transform = Transform3D(12, 0, 0, 0, 6.75, 0, 0, 0, 1, -0.75, 31.8, -46.460003)
+cast_shadow = 0
+instance_shader_parameters/aspect = 1.7777777777777777
+mesh = SubResource("QuadMesh_8dftv")
+
+[node name="Screen2" type="MeshInstance3D" parent="VideoBoards" unique_id=1631981034]
+transform = Transform3D(-7.662957, 0, -0.60235995, 0, 5.4, 0, 5.7826557, 0, -0.7982247, 29.271324, 32.3, 38.789257)
+cast_shadow = 0
+instance_shader_parameters/aspect = 1.7777778170236338
+mesh = SubResource("QuadMesh_8dftv")
+
+[node name="Screen3" type="MeshInstance3D" parent="VideoBoards" unique_id=1024619488]
+transform = Transform3D(-7.520906, 0, 0.621483, 0, 5.4, 0, -5.966237, 0, -0.78342766, -30.771133, 32.3, 38.789402)
+cast_shadow = 0
+instance_shader_parameters/aspect = 1.7777778170236338
+mesh = SubResource("QuadMesh_8dftv")
+
+[node name="Screen4" type="MeshInstance3D" parent="VideoBoards" unique_id=190341797]
+transform = Transform3D(7.520906, 0, 0.621483, 0, 5.4, 0, -5.966237, 0, 0.78342766, -30.771133, 32.3, -38.789402)
+cast_shadow = 0
+instance_shader_parameters/aspect = 1.7777778170236338
+mesh = SubResource("QuadMesh_8dftv")
+
+[node name="Screen5" type="MeshInstance3D" parent="VideoBoards" unique_id=1183518131]
+transform = Transform3D(7.662957, 0, -0.60235995, 0, 5.4, 0, 5.7826557, 0, 0.7982247, 29.271324, 32.3, -38.789257)
+cast_shadow = 0
+instance_shader_parameters/aspect = 1.7777778170236338
+mesh = SubResource("QuadMesh_8dftv")
+
+[node name="VideoBoardFrames" type="MeshInstance3D" parent="." unique_id=1996580595]
+mesh = ExtResource("9_6e3ov")
+
+[node name="Flag" type="MeshInstance3D" parent="." unique_id=522366667]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.25, 33.7, -46.87)
+mesh = SubResource("QuadMesh_4bobb")
+
+[node name="Logos" type="MeshInstance3D" parent="." unique_id=124970919]
+mesh = ExtResource("11_bfrjw")

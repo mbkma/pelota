@@ -22,13 +22,12 @@ var _has_saved_season: bool = false
 
 
 ## Shows the continue buttons of what is saved.
-func setup(has_saved_season: bool, has_saved_tournament: bool) -> void:
+func setup(has_saved_season: bool, saved_tournament: Tournament) -> void:
 	_has_saved_season = has_saved_season
 	_continue_season_button.visible = has_saved_season
-	_continue_button.visible = has_saved_tournament
-	var tournament_name: String = TournamentInfo.us_open().display_name
-	_continue_button.text = tr("Continue %s") % tournament_name
-	_tournament_button.text = tournament_name
+	_continue_button.visible = saved_tournament != null
+	if saved_tournament:
+		_continue_button.text = tr("Continue %s") % tr(saved_tournament.info.display_name)
 	_focus_first()
 
 

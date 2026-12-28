@@ -15,7 +15,8 @@ extends MainMenu
 ## Player select opened by the modes menu's 'Training'; confirming it starts the training.
 @export var training_select_packed_scene: PackedScene
 @export_file("*.tscn") var training_scene_path: String
-## Player select opened by the modes menu's 'US Open'; confirming it starts a new tournament.
+## Player select opened by the modes menu's 'Grand Slam Tournament'; confirming it starts a new
+## tournament.
 @export var tournament_select_packed_scene: PackedScene
 ## The tournament's draw, opened when a tournament starts or continues
 @export_file("*.tscn") var tournament_scene_path: String
@@ -133,7 +134,7 @@ func _on_modes_button_pressed() -> void:
 
 func _open_modes_menu() -> void:
 	var modes: ModesMenu = _open_sub_menu(modes_packed_scene)
-	modes.setup(_saved_season != null, _saved_tournament != null)
+	modes.setup(_saved_season != null, _saved_tournament)
 	modes.season_requested.connect(_open_from_modes.bind(_start_season_select))
 	modes.continue_season_requested.connect(_continue_season)
 	modes.tournament_requested.connect(_open_from_modes.bind(_start_tournament_select))

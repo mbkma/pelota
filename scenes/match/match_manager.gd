@@ -123,7 +123,8 @@ func _ready() -> void:
 		player.session = self
 		player.ball_hit.connect(_on_player_ball_hit.bind(i))
 		player.ball_spawned.connect(set_active_ball)
-		player.slid.connect(court.marks.add_slide_mark)
+		player.slid.connect(court.mark_slide)
+		player.stepped.connect(court.prints.add_step)
 		active_ball_changed.connect(player.set_active_ball)
 		var bus: MatchLifecycleBus = player.get_lifecycle_bus()
 		bus.serve_requested.connect(_on_player_serve_requested)
@@ -185,7 +186,7 @@ func set_active_ball(b: Ball) -> void:
 ## A ball leaves a mark on a clay court, until it rolls.
 func _mark_bounce(bounced: Ball) -> void:
 	if not bounced.is_rolling():
-		court.marks.add_ball_mark(bounced.last_bounce_position, bounced.impact)
+		court.mark_bounce(bounced.last_bounce_position, bounced.impact)
 
 
 func get_player(index: int) -> Player:
@@ -672,7 +673,7 @@ func _hold_set_break() -> void:
 	changeover.play()
 	set_break_started.emit(match_data.score.completed_sets.size())
 	await set_break_ended
-	court.marks.sweep()
+	court.sweep()
 	changeover.stop()
 	crowd.end_changeover()
 	get_tree().call_group(MusicDirector.GROUP, &"stop")
@@ -732,15 +733,16 @@ func _record_point_statistics(winner: int) -> void:
 				stats[i].net_points_won += 1
 
 
-## Gets the players ready for the next point: their minds on the score, and as sweaty as the
-## match time makes them.
+## Gets the players ready for the next point: their minds on the score, and as sweaty and
+## dirty as the match time makes them, on a court as worn.
 func _update_players_for_next_point() -> void:
 	if match_data.score.is_match_over():
 		return
 	for i in 2:
 		var player: Player = get_player(i)
 		player.mental_state.before_point(match_data.score, i)
-		player.model.sweat_after_match_time(match_data.elapsed_seconds)
+		player.model.exert_after_match_time(match_data.elapsed_seconds)
+	court.wear_down(match_data.elapsed_seconds)
 
 
 ## Ends the ball's part in the point: it no longer counts but stays on court until the next
@@ -791,7 +793,7 @@ func _save_match() -> void:
 		devices,
 		GlobalGameData.saved_match_slot(),
 		stadium.night_session,
-		CourtSurface.current.type,
+		GlobalGameData.venue(),
 		match_data
 	)
 	saved.save()

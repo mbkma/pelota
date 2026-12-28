@@ -67,8 +67,19 @@ static var current: CourtSurface:
 @export var surround_material: Material
 ## Whether the slogan painted beside the court shows
 @export var shows_paint: bool = true
-## Color of the marks balls and sliding shoes leave; transparent for none
+## Color of the marks balls, sliding shoes and steps leave; transparent for none
 @export var mark_color: Color = Color.TRANSPARENT
+@export var slide_mark_color: Color = Color.TRANSPARENT
+@export var step_mark_color: Color = Color.TRANSPARENT
+## Color of the dust they kick up; transparent for none
+@export var dust_color: Color = Color.TRANSPARENT
+## Materials that change as the court is worn down in a match, and how worn (0 to 1) it is at the
+## start and in the end
+@export var worn_materials: Array[ShaderMaterial] = []
+@export var wear: Vector2 = Vector2(0.4, 1.0)
+## Color of the dirt on the players' clothes and legs, and how dirty (0 to 1) they get at most
+@export var dirt_color: Color = Color(0.3, 0.28, 0.26)
+@export_range(0.0, 1.0, 0.05) var dirtiness: float = 0.0
 
 @export_group("Sound")
 @export var bounce_sound: AudioStream

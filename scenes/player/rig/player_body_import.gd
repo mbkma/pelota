@@ -22,7 +22,14 @@ const SLOTS: Array[StringName] = [
 	&"WristbandRight",
 ]
 ## Mesh slots that get their rest positions
-const REST_POSITION_SLOTS: Array[StringName] = [&"Shirt", &"Shorts", &"Shoes", &"Cap"]
+const REST_POSITION_SLOTS: Array[StringName] = [
+	&"Body",
+	&"Shirt",
+	&"Shorts",
+	&"Socks",
+	&"Shoes",
+	&"Cap",
+]
 ## Height (m) of the head bone of the default body: the rest positions of every body are scaled to
 ## it, so the logos and the sweat patches lie on the same parts of every garment
 const REFERENCE_HEAD_HEIGHT: float = 1.683
@@ -60,8 +67,8 @@ func _find_mesh(scene: Node, slot: StringName) -> MeshInstance3D:
 
 
 ## `mesh` with each vertex's rest position, scaled by `scale`, also in CUSTOM0, for the logos (see
-## kit.gdshader) and the sweat patches (see sweat_patches.gdshader), which have to follow the cloth
-## when the player moves.
+## kit.gdshader) and the sweat and dirt on it (see exertion.gdshaderinc), which have to follow the
+## cloth when the player moves.
 func _with_rest_positions(mesh: ArrayMesh, scale: float) -> ArrayMesh:
 	var result := ArrayMesh.new()
 	result.resource_name = mesh.resource_name

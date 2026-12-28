@@ -20,7 +20,7 @@ func test_match_goes_on_where_it_was_saved() -> void:
 		[0, InputDevice.NO_DEVICE_ID],
 		SavedMatch.Slot.MATCH,
 		true,
-		CourtSurface.Type.CLAY,
+		Venue.with_surface(CourtSurface.Type.CLAY),
 		data
 	)
 	saved.save()
@@ -29,6 +29,7 @@ func test_match_goes_on_where_it_was_saved() -> void:
 	check(loaded.is_between(players[0], players[1]), "with its players")
 	check(loaded.night_session, "at night")
 	check_equal(loaded.surface, CourtSurface.Type.CLAY, "on clay")
+	check_equal(loaded.venue.display_name, "Roland-Garros", "at its venue")
 	check_equal(loaded.match_data.elapsed_seconds, data.elapsed_seconds, "match time")
 	check_equal(_facts(loaded.match_data.score), _facts(data.score), "score")
 	# The same points have to lead to the same end.
@@ -43,7 +44,7 @@ func test_deleted_match_is_gone() -> void:
 	var data := MatchData.new()
 	(
 		SavedMatch
-		. create(_players(2), [0, 1], SavedMatch.Slot.MATCH, false, CourtSurface.Type.HARD, data)
+		. create(_players(2), [0, 1], SavedMatch.Slot.MATCH, false, Venue.us_open(), data)
 		. save()
 	)
 	SavedMatch.delete_saved(SavedMatch.Slot.MATCH)

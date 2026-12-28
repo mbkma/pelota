@@ -2,8 +2,15 @@
 
 ## Unreleased
 
+- **Four Grand Slams.** The Australian Open, Roland-Garros and Wimbledon join the US Open, each with
+  its own stadium, court, boards, score panel and light by day and by night. Play them as a
+  tournament, in the season or in a single match.
+- **Clay and grass up close.** Both have a real relief, balls, slides and steps leave marks pressed
+  into the ground, clay throws up dust, and the lawn has standing blades and wears off.
+- **Sweat and dirt.** Players sweat visibly after two or three games, on the skin and the clothes,
+  and get dirty on clay and grass.
 - **Clay and grass courts.** Each surface has its own bounce, speed, sliding, sounds and tactics of
-  the CPU. Pick it in the player selection.
+  the CPU. Pick a stadium in the player selection.
 - **Season.** Twelve tournaments in a year, with ranking points to defend, form and a rival.
 - **Roger Federer.** With his own face, one-handed backhand, forehand, slice and serve. He and Rafael
   Nadal are listed as retired players at the end of the player selection.

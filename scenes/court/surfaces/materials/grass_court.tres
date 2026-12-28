@@ -1,12 +1,22 @@
 [gd_resource type="ShaderMaterial" format=3]
 
-[ext_resource type="Shader" path="res://scenes/court/surfaces/grass_court.gdshader" id="1_shader"]
-[ext_resource type="Texture2D" uid="uid://bouxyr7y4gam1" path="res://assets/textures/court/court_tone.tres" id="2_tone"]
-[ext_resource type="Texture2D" uid="uid://cve7fyhew6l6t" path="res://assets/textures/pbr/concrete_012/concrete_012_normalgl.jpg" id="3_normal"]
+[ext_resource type="Shader" path="res://scenes/court/surfaces/grass_court.gdshader" id="shader"]
+[ext_resource type="Texture2D" uid="uid://bouxyr7y4gam1" path="res://assets/textures/court/court_tone.tres" id="tone"]
+[ext_resource type="Texture2D" path="res://assets/textures/pbr/grass_005/grass_005_color.jpg" id="lawn_color"]
+[ext_resource type="Texture2D" path="res://assets/textures/pbr/grass_005/grass_005_normalgl.jpg" id="lawn_normal"]
+[ext_resource type="Texture2D" path="res://assets/textures/pbr/grass_005/grass_005_relief.jpg" id="lawn_relief"]
+[ext_resource type="Texture2D" path="res://assets/textures/pbr/ground_103/ground_103_color.jpg" id="earth_color"]
+[ext_resource type="Texture2D" path="res://assets/textures/pbr/ground_103/ground_103_normalgl.jpg" id="earth_normal"]
+[ext_resource type="Texture2D" path="res://assets/textures/pbr/ground_103/ground_103_relief.jpg" id="earth_relief"]
 
 [resource]
 resource_name = "grass_court"
-shader = ExtResource("1_shader")
-shader_parameter/tone_noise = ExtResource("2_tone")
-shader_parameter/blade_normal = ExtResource("3_normal")
-shader_parameter/wear = 0.75
+shader = ExtResource("shader")
+shader_parameter/tone_noise = ExtResource("tone")
+shader_parameter/lawn_color = ExtResource("lawn_color")
+shader_parameter/lawn_normal = ExtResource("lawn_normal")
+shader_parameter/lawn_relief = ExtResource("lawn_relief")
+shader_parameter/earth_color = ExtResource("earth_color")
+shader_parameter/earth_normal = ExtResource("earth_normal")
+shader_parameter/earth_relief = ExtResource("earth_relief")
+shader_parameter/wear = 0.5

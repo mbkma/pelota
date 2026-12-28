@@ -91,7 +91,7 @@ text = "World no. 3"
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 22
-text = "Next: Melbourne Open"
+text = "Next: Australian Open"
 autowrap_mode = 3
 theme_override_colors/font_color = Color(1, 0.714, 0.196, 1)
 
@@ -114,7 +114,7 @@ theme_override_constants/separation = 20
 [node name="PlayButton" type="Button" parent="Margin/Columns/Main/Buttons"]
 unique_name_in_owner = true
 layout_mode = 2
-text = "Play the Melbourne Open"
+text = "Play the Australian Open"
 
 [node name="SimulateButton" type="Button" parent="Margin/Columns/Main/Buttons"]
 unique_name_in_owner = true

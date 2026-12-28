@@ -6,9 +6,10 @@
 ## The serve positions lie on the baseline's back edge; the server stands right behind it (see
 ## Player.place_to_serve). The receive positions give the side and width a returner stands at for an
 ## average depth; how deep it stands is its own (see ReturnPosition).
-## The court, its lines and the surround are of the surface played on (see CourtSurface), and the
-## boards of the tournament (see UsOpenLogos.show_boards).
-## In a night session the floodlights on the roof light the court instead of the sun.
+## The court, its lines and the surround are of the surface played on (see CourtSurface). The scene
+## has the US Open's stadium; at another venue (see Venue) its own takes the place of it, with its
+## boards, light and colors. In a night session the floodlights on the roof light the court instead
+## of the sun.
 class_name Stadium
 extends Node3D
 
@@ -30,6 +31,13 @@ const LINE_MATERIAL: StringName = &"line"
 const SURROUND_MATERIAL: StringName = &"field"
 const PAINT_MATERIAL: StringName = &"logos"
 const NO_PAINT: Material = preload("res://scenes/court/surfaces/materials/no_paint.tres")
+
+## Materials of the props in the US Open's blue, which get the venue's color
+const PROP_MATERIALS: Array[StringName] = [&"mat", &"fascia", &"cover", &"navy", &"cushion"]
+## The towels on the benches
+const TOWEL_MATERIAL: ShaderMaterial = preload(
+	"res://scenes/environments/us_open/materials/towel.tres"
+)
 
 ## Seconds the server has between points
 const SERVE_CLOCK_SECONDS: float = 25.0
@@ -70,16 +78,21 @@ const SERVE_CLOCK_SECONDS: float = 25.0
 @onready var _floodlights: Node3D = $Floodlights
 @onready var _baked_light: LightmapGI = $BakedLight
 @onready var _court_reflections: ReflectionProbe = $CourtReflections
+@onready var _crowd_camera: CrowdShotCamera = $Cameras/CrowdShot
 @onready var _court_model: MeshInstance3D = $Court/CourtModel
-@onready var _courtside: MeshInstance3D = $ArthurAshe/Courtside
+@onready var _bowl: Node3D = $ArthurAshe
 @onready var _benches: Array[Node3D] = [$Courtside/Player1Bench, $Courtside/Player2Bench]
 
 
 func _ready() -> void:
 	_serve_clock_timer.timeout.connect(stop_serve_clocks)
 	set_process(false)
-	_lay_surface(CourtSurface.current)
-	UsOpenLogos.show_boards(GlobalGameData.is_at_us_open())
+	var venue: Venue = GlobalGameData.venue()
+	if venue.stadium_path:
+		_move_to(venue)
+	_lay_surface(CourtSurface.current, venue)
+	UsOpenLogos.show_boards(GlobalGameData.boards())
+	TOWEL_MATERIAL.set_shader_parameter(&"print", venue.towel)
 	_light_session()
 
 
@@ -88,15 +101,55 @@ func _process(_delta: float) -> void:
 		clock.show_seconds(int(_serve_clock_timer.time_left))
 
 
-## Covers the court and its surround with `surface`.
-func _lay_surface(surface: CourtSurface) -> void:
+## Puts the stadium of `venue` in the place of the one in the scene. (Its baked light finds the
+## stadium by the name "Venue".)
+func _move_to(venue: Venue) -> void:
+	var place: int = _bowl.get_index()
+	remove_child(_bowl)
+	_bowl.queue_free()
+	_bowl = (load(venue.stadium_path) as PackedScene).instantiate()
+	_bowl.name = "Venue"
+	add_child(_bowl)
+	move_child(_bowl, place)
+	day_light = load(venue.day_light_path)
+	night_light = load(venue.night_light_path)
+	_crowd_camera.seating = venue.seating()
+	if venue.prop_color.a > 0.0:
+		for props: Node in [$Courtside, $PlatformCameras]:
+			color_props(props, venue.prop_color)
+
+
+## Gives the blue props in `parent` and below it (see PROP_MATERIALS) the color `color`.
+static func color_props(parent: Node, color: Color) -> void:
+	var painted: Dictionary[Material, Material] = {}
+	var models: Array[Node] = parent.find_children("*", "MeshInstance3D", true, false)
+	if parent is MeshInstance3D:
+		models.append(parent)
+	for model: MeshInstance3D in models:
+		for i in model.mesh.get_surface_count() if model.mesh else 0:
+			var built := model.mesh.surface_get_material(i) as BaseMaterial3D
+			if not built or built.resource_name not in PROP_MATERIALS:
+				continue
+			if not painted.has(built):
+				painted[built] = built.duplicate()
+				(painted[built] as BaseMaterial3D).albedo_color = color
+			model.set_surface_override_material(i, painted[built])
+
+
+## Covers the court and its surround with `surface`, in the paint of `venue` if it has its own.
+func _lay_surface(surface: CourtSurface, venue: Venue) -> void:
+	var court_material: Material = surface.court_material
+	var surround_material: Material = surface.surround_material
+	if venue.surface == surface.type and venue.court_material:
+		court_material = venue.court_material
+		surround_material = venue.surround_material
 	var court_materials: Dictionary[StringName, Material] = {
-		COURT_MATERIAL: surface.court_material, LINE_MATERIAL: surface.line_material
+		COURT_MATERIAL: court_material, LINE_MATERIAL: surface.line_material
 	}
 	if not surface.shows_paint:
 		court_materials[PAINT_MATERIAL] = NO_PAINT
 	_replace_materials(_court_model, court_materials)
-	_replace_materials(_courtside, {SURROUND_MATERIAL: surface.surround_material})
+	_replace_materials(_bowl.get_node(^"Courtside"), {SURROUND_MATERIAL: surround_material})
 
 
 ## Shows the surfaces of `model` whose material has one of the names with that material instead.

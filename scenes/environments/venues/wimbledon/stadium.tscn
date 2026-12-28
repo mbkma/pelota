@@ -1,0 +1,65 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/environments/venues/wimbledon/meshes/courtside.res" id="1_syyx0"]
+[ext_resource type="ArrayMesh" path="res://scenes/environments/venues/wimbledon/meshes/bowl.res" id="2_ffv4t"]
+[ext_resource type="ArrayMesh" path="res://scenes/environments/venues/wimbledon/meshes/roof.res" id="3_a47by"]
+[ext_resource type="ArrayMesh" path="res://scenes/environments/venues/wimbledon/meshes/facade.res" id="4_5gudt"]
+[ext_resource type="Script" path="res://scenes/environments/stadium_seats.gd" id="5_nrj6c"]
+[ext_resource type="Resource" path="res://scenes/environments/venues/wimbledon/seating.res" id="6_wmsqf"]
+[ext_resource type="ArrayMesh" path="res://scenes/environments/venues/wimbledon/meshes/seat.res" id="7_wv2bc"]
+[ext_resource type="Material" path="res://scenes/environments/us_open/materials/video_board.tres" id="8_a4oqu"]
+[ext_resource type="ArrayMesh" path="res://scenes/environments/venues/wimbledon/meshes/video_board_frames.res" id="9_uxv5t"]
+[ext_resource type="Material" path="res://scenes/environments/venues/wimbledon/materials/flag.tres" id="10_lbhuk"]
+[ext_resource type="ArrayMesh" path="res://scenes/environments/venues/wimbledon/meshes/logos.res" id="11_u6us0"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_ow62m"]
+material = ExtResource("8_a4oqu")
+
+[sub_resource type="QuadMesh" id="QuadMesh_i0687"]
+material = ExtResource("10_lbhuk")
+size = Vector2(6.4, 3.4)
+subdivide_width = 16
+subdivide_depth = 6
+
+[node name="Wimbledon" type="Node3D" unique_id=1754885284]
+
+[node name="Courtside" type="MeshInstance3D" parent="." unique_id=944666375]
+mesh = ExtResource("1_syyx0")
+
+[node name="Bowl" type="MeshInstance3D" parent="." unique_id=2026307022]
+mesh = ExtResource("2_ffv4t")
+
+[node name="Roof" type="MeshInstance3D" parent="." unique_id=2052908754]
+mesh = ExtResource("3_a47by")
+
+[node name="Facade" type="MeshInstance3D" parent="." unique_id=374965724]
+mesh = ExtResource("4_5gudt")
+
+[node name="Seats" type="Node3D" parent="." unique_id=558005194]
+script = ExtResource("5_nrj6c")
+seating = ExtResource("6_wmsqf")
+seat_mesh = ExtResource("7_wv2bc")
+
+[node name="VideoBoards" type="Node3D" parent="." unique_id=1909148881]
+
+[node name="Screen0" type="MeshInstance3D" parent="VideoBoards" unique_id=2013828073]
+transform = Transform3D(-6.0238667, 0, -0.5808144, 0, 4.2, 0, 4.2980266, 0, -0.814036, 23.702913, 21.9, 33.220634)
+cast_shadow = 0
+instance_shader_parameters/aspect = 1.7619048646247892
+mesh = SubResource("QuadMesh_ow62m")
+
+[node name="Screen1" type="MeshInstance3D" parent="VideoBoards" unique_id=961684796]
+transform = Transform3D(5.895457, 0, 0.6043969, 0, 4.2, 0, -4.472537, 0, 0.7966834, -25.202677, 21.9, -33.22081)
+cast_shadow = 0
+instance_shader_parameters/aspect = 1.7619048646247892
+mesh = SubResource("QuadMesh_ow62m")
+
+[node name="VideoBoardFrames" type="MeshInstance3D" parent="." unique_id=907220156]
+mesh = ExtResource("9_uxv5t")
+
+[node name="Flag" type="MeshInstance3D" parent="." unique_id=524506585]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 22.9, -38.17)
+mesh = SubResource("QuadMesh_i0687")
+
+[node name="Logos" type="MeshInstance3D" parent="." unique_id=656062096]
+mesh = ExtResource("11_u6us0")

@@ -2,10 +2,10 @@ class_name UsOpenLogos
 extends RefCounted
 ## The US Open's sponsor logos and markings in one texture atlas (sponsor_logos.png, white on
 ## transparent, drawn for the blue boards), and where each logo is in it. Other tournaments show
-## the game's own name on the same boards (see show_boards).
+## their own atlas, or the game's, on the same boards (see show_boards).
 
 const ATLAS: Texture2D = preload("res://scenes/environments/us_open/sponsor_logos.png")
-## The atlas of the other tournaments, laid out the same (made by pelota-files'
+## The atlas of the smaller tournaments, laid out the same (made by pelota-files'
 ## logos/make_tour_logos.py)
 const TOUR_ATLAS: Texture2D = preload("res://scenes/environments/us_open/tour_logos.png")
 ## The materials the logos are drawn with: blended, or cut out (for logos in front of other
@@ -46,14 +46,10 @@ const RECTS: Dictionary[StringName, Rect2] = {
 }
 
 
-## Shows the boards of the US Open, or the game's own, wherever there are logos.
-static func show_boards(at_us_open: bool) -> void:
+## Shows the logos of `atlas` wherever there are logos.
+static func show_boards(atlas: Texture2D) -> void:
 	for material: BaseMaterial3D in [MATERIAL, MATERIAL_CUT_OUT]:
-		material.albedo_texture = atlas(at_us_open)
-
-
-static func atlas(at_us_open: bool) -> Texture2D:
-	return ATLAS if at_us_open else TOUR_ATLAS
+		material.albedo_texture = atlas
 
 
 ## Width / height of `logo`.
@@ -92,6 +88,15 @@ static func add(
 			]
 		)
 	)
+
+
+## The tournament's own logo on the boards `atlas`.
+static func emblem(atlas: Texture2D) -> AtlasTexture:
+	var picture := AtlasTexture.new()
+	var rect: Rect2 = RECTS[&"us_open"]
+	picture.atlas = atlas
+	picture.region = Rect2(rect.position * atlas.get_size(), rect.size * atlas.get_size())
+	return picture
 
 
 ## Adds `logo` lying flat on the floor at `center`, `height` m deep, its top towards `up`.

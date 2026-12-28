@@ -24,6 +24,8 @@ const FILE_NAMES: Dictionary[Slot, String] = {
 @export var night_session: bool = false
 ## What the match is played on
 @export var surface: CourtSurface.Type = CourtSurface.Type.HARD
+## Where the match is played, null in matches saved before there were other venues
+@export var venue: Venue
 @export var match_data: MatchData
 
 
@@ -32,7 +34,7 @@ static func create(
 	devices: Array[int],
 	saved_slot: Slot,
 	at_night: bool,
-	played_on: CourtSurface.Type,
+	played_at: Venue,
 	data: MatchData
 ) -> SavedMatch:
 	var saved := SavedMatch.new()
@@ -40,7 +42,8 @@ static func create(
 	saved.input_devices = devices
 	saved.slot = saved_slot
 	saved.night_session = at_night
-	saved.surface = played_on
+	saved.surface = played_at.surface
+	saved.venue = played_at
 	saved.match_data = data
 	return saved
 

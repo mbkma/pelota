@@ -68,6 +68,12 @@ const LEFT_BOARD_LOGOS: Array[StringName] = [
 	&"fage", &"deloitte", &"ihg", &"evian", &"wilson", &"chubb", &"argenx", &"usopen_org"
 ]
 
+## The logos shown on the walls behind the baselines (names of the lists above); empty: all of them
+var wall_logos: Array[StringName] = []
+## The logos along the side boards, on the right and the left of the main TV camera
+var right_board_logos: Array[StringName] = RIGHT_BOARD_LOGOS
+var left_board_logos: Array[StringName] = LEFT_BOARD_LOGOS
+
 var _shape: StadiumShape
 ## Middle (x, z) and half size (m) of the field inside the walls and boards
 var _center: Vector2
@@ -172,6 +178,8 @@ func _build_logos(geometry: FlatGeometry) -> void:
 		var facing := Vector3(0.0, 0.0, -end)
 		var z: float = end * (_field.y - 0.012)
 		for logo: Array in NEAR_WALL_LOGOS if near else FAR_WALL_LOGOS:
+			if not wall_logos.is_empty() and logo[0] not in wall_logos:
+				continue
 			var x: float = -logo[1] if near else logo[1]
 			UsOpenLogos.add(geometry, _logos, logo[0], Vector3(x, logo[2], z), facing, logo[3])
 		for opening in WALL_OPENINGS:
@@ -181,12 +189,12 @@ func _build_logos(geometry: FlatGeometry) -> void:
 				Transform3D(Basis(), Vector3(x, 0.42, z)),
 				Vector3(opening.y, 0.34, 0.01)
 			)
-		for x in WALL_CHASE:
+		for x in WALL_CHASE if wall_logos.is_empty() else PackedFloat32Array():
 			UsOpenLogos.add(
 				geometry, _logos, &"chase", Vector3(-x if near else x, 0.2, z), facing, 0.12
 			)
 	for side: float in [1.0, -1.0]:
-		var logos: Array[StringName] = RIGHT_BOARD_LOGOS if side > 0.0 else LEFT_BOARD_LOGOS
+		var logos: Array[StringName] = right_board_logos if side > 0.0 else left_board_logos
 		var x: float = _center.x + side * (_field.x - 0.012)
 		var board_end: float = _field.y - CORNER_GAP
 		for i in logos.size():
@@ -220,5 +228,5 @@ func _build_courtside_seats(geometry: FlatGeometry) -> void:
 		for i in count:
 			var z: float = lerpf(-reach, reach, (i + 0.5) / count)
 			_courtside_seats.append(
-				Vector4(front - depth * ArthurAsheBuilder.SEAT_POSITION, row.y, z, angle)
+				Vector4(front - depth * StadiumStands.SEAT_POSITION, row.y, z, angle)
 			)

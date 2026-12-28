@@ -93,7 +93,8 @@ With two people playing, press `X` on the keyboard during a match to switch betw
 - **Quick match:** pick any two players and play a best of three sets.
 - **Tournament:** a 128-player draw over seven rounds, with matches over three or five sets. Play your matches, or simulate them and watch the draw fill up. Your progress is saved.
 - **Season:** a year of twelve tournaments on hard court, clay and grass, with ranking points to defend, form and a rival.
-- **Surfaces:** clay is slow and high and makes for long rallies, grass is fast and low.
+- **Four Grand Slams:** the Australian Open, Roland-Garros, Wimbledon and the US Open, each with its own stadium.
+- **Surfaces:** clay is slow and high and makes for long rallies, grass is fast and low. Balls and shoes leave marks, and clothes get sweaty and dirty.
 - **Training:** lessons for the first strokes and drills for serve targets, returns, volleys, smashes, passing shots and changing direction. Score points, win bronze, silver and gold, and beat your best result. Or let the ball machine feed you and practice in peace.
 - **Difficulty:** four levels of CPU opponents, from beginner to hard. They learn where you like to serve and hit, and go after your weaker side. Extra help with timing and positioning is in the gameplay options.
 - **Languages:** English, German, Spanish and French.

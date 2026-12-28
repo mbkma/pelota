@@ -20,6 +20,8 @@ var training_drill: Drill
 var best_of_sets: int = DEFAULT_BEST_OF_SETS
 ## Whether the next match is played at night, under the floodlights
 var night_session: bool = false
+## Where the next match outside a tournament is played
+var match_venue: Venue = Venue.us_open()
 ## The tournament being played; null outside a tournament
 var tournament: Tournament
 ## The season the tournament belongs to; null outside a season
@@ -65,13 +67,11 @@ func set_match_players(player: PlayerData, opponent: PlayerData) -> void:
 	selected_match_opponent = opponent
 
 
-## Starts the US Open with the ranked players, in which the player plays `player`; it replaces a
-## saved one (and a saved match of it).
-func start_tournament(player: PlayerData) -> void:
+## Starts the tournament `info` with the ranked players, in which the player plays `player`; it
+## replaces a saved one (and a saved match of it).
+func start_tournament(player: PlayerData, info: TournamentInfo = TournamentInfo.us_open()) -> void:
 	season = null
-	tournament = Tournament.create(
-		TournamentInfo.us_open(), get_ranked_players(), player, DEFAULT_BEST_OF_SETS
-	)
+	tournament = Tournament.create(info, get_ranked_players(), player, DEFAULT_BEST_OF_SETS)
 	save_tournament()
 	SavedMatch.delete_saved(SavedMatch.Slot.TOURNAMENT)
 
@@ -131,12 +131,29 @@ func form_of(player: PlayerData) -> float:
 	return tournament.forms.get(player, 0.0) if tournament else 0.0
 
 
-## Whether the match is played at the US Open, or could be: a match on a hard court outside a
-## tournament.
+## Where the match is played.
+func venue() -> Venue:
+	return tournament.info.venue if tournament else match_venue
+
+
+## Whether the boards are those of the venue, not the game's own (at the smaller tournaments).
+func has_venue_boards() -> bool:
+	return not tournament or tournament.info.has_venue_boards
+
+
+## The logos on the boards (see UsOpenLogos).
+func boards() -> Texture2D:
+	return venue().boards() if has_venue_boards() else UsOpenLogos.TOUR_ATLAS
+
+
 func is_at_us_open() -> bool:
-	if tournament:
-		return tournament.info.us_open_boards
-	return CourtSurface.current.type == CourtSurface.Type.HARD
+	return venue().is_us_open() and has_venue_boards()
+
+
+## Sets up a match outside a tournament at `at_venue`, on its court.
+func set_match_venue(at_venue: Venue) -> void:
+	match_venue = at_venue
+	CourtSurface.current = at_venue.court_surface()
 
 
 ## Continues `saved`, a match outside a tournament, with the devices it was played with that are
@@ -148,7 +165,8 @@ func continue_match(saved: SavedMatch) -> void:
 	selected_match_opponent = saved.players[1]
 	best_of_sets = saved.match_data.score.best_of_sets
 	night_session = saved.night_session
-	CourtSurface.current = CourtSurface.of_type(saved.surface)
+	# Matches saved before there were other venues only know their surface.
+	set_match_venue(saved.venue if saved.venue else Venue.with_surface(saved.surface))
 	var connected: Array[int] = InputDevice.get_connected_device_ids()
 	var player1_device: int = saved.input_devices[0]
 	if player1_device != InputDevice.NO_DEVICE_ID and player1_device not in connected:
@@ -193,7 +211,7 @@ func saved_tournament_match() -> SavedMatch:
 ## Sets up a training of `player`, beginning with `drill` if there is one.
 func set_training(player: PlayerData, drill: Drill = null) -> void:
 	_leave_tournament()
-	CourtSurface.current = CourtSurface.of_type(CourtSurface.Type.HARD)
+	set_match_venue(Venue.us_open())
 	selected_training_player = player
 	training_drill = drill
 

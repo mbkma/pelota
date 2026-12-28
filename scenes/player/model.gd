@@ -3,17 +3,28 @@
 ## meshes by slot (Body, Shirt, Shorts, Shoes, Hair). It can turn away from the player's facing,
 ## e.g. to run backward; the stroke clips keep the player's facing. The longer the match, the more
 ## the player sweats: the skin gets wet and shiny, the shirt soaks through, and when it tires drops
-## now and then fly off its head.
+## now and then fly off its head. On clay and grass its clothes and legs get dirty, too.
 class_name Model
 extends Node3D
 
-const SWEAT_PATCHES_SHADER: Shader = preload("res://scenes/player/sweat_patches.gdshader")
-## Match time (s) the player stays dry (about the first two or three games), and after which the
-## sweat is full; in between it grows steadily.
-const DRY_MATCH_TIME: float = 480.0
-const FULL_SWEAT_MATCH_TIME: float = 5400.0
-## Fully sweating, the skin is wet (see skin.gdshader) and the shirt soaks through in patches (see
-## sweat_patches.gdshader).
+## Match time (s) the player stays dry, and after which about two thirds of the sweat and of the
+## dirt are there: they come fast at first, so both show clearly after two or three games (about 6
+## to 8 minutes), and then more and more slowly.
+const DRY_MATCH_TIME: float = 60.0
+const SWEAT_TIME: float = 480.0
+const DIRT_TIME: float = 800.0
+## How each garment gets wet and dirty (see garment in kit.gdshader)
+const GARMENTS: Dictionary[StringName, int] = {
+	&"Shirt": 1,
+	&"Collar": 1,
+	&"Shorts": 2,
+	&"Shoes": 3,
+	&"Socks": 4,
+	&"Headband": 5,
+	&"WristbandLeft": 5,
+	&"WristbandRight": 5,
+	&"Cap": 5,
+}
 ## Sweat drops fly off in short bursts, only from a tired player (stamina below
 ## SWEAT_DROP_STAMINA) running: at most this many bursts per second (when exhausted, fully
 ## sweating and running at SWEAT_DROP_SPEED m/s or faster), each this long (s)
@@ -109,6 +120,8 @@ var stance: StrokeClip.Stance = StrokeClip.Stance.CLOSED
 var appearance: PlayerAppearance
 ## How much the player sweats, in [0, 1]
 var sweat: float = 0.0
+## How dirty the player is, in [0, 1]
+var dirt: float = 0.0
 ## How exhausted the player is, in [0, 1]: it breathes through the mouth (see FaceModifier)
 var exhaustion: float = 0.0
 ## How far (m, in the world) the hips lunge toward a ball out of the swing's reach (see
@@ -170,9 +183,9 @@ var _held_ball_rises: bool = false
 
 ## Seconds left of the current burst of sweat drops
 var _drop_burst_left: float = 0.0
-## Skin material and its dry roughness, and the sweat patches drawn over the shirt
+## Skin material, and the materials that show sweat and dirt
 var _skin_material: ShaderMaterial
-var _sweat_patches: ShaderMaterial
+var _exerted_materials: Array[ShaderMaterial] = []
 
 ## The modifiers that were active before a replay
 var _live_modifiers: Array[SkeletonModifier3D] = []
@@ -708,7 +721,7 @@ func load_appearance(player_appearance: PlayerAppearance) -> void:
 		_dress(&"Collar", cloth_material, {"pattern": null, "main_color": collar_color(kit)})
 	if _has_slot(&"Necklace"):
 		_slot_mesh(&"Necklace").material_override = necklace_material
-	var shirt: ShaderMaterial = _dress(
+	_dress(
 		&"Shirt",
 		shirt_material,
 		{
@@ -754,25 +767,32 @@ func load_appearance(player_appearance: PlayerAppearance) -> void:
 	_slot_mesh(&"Headband").visible = kit.headband
 	_slot_mesh(&"WristbandLeft").visible = kit.wristbands
 	_slot_mesh(&"WristbandRight").visible = kit.wristbands
-	_sweat_patches = ShaderMaterial.new()
-	_sweat_patches.shader = SWEAT_PATCHES_SHADER
-	_sweat_patches.set_shader_parameter(
-		"loose_heights", shirt.get_shader_parameter("loose_heights")
+	_exerted_materials = [_skin_material]
+	for slot in GARMENTS:
+		if _has_slot(slot):
+			var garment: ShaderMaterial = _slot_mesh(slot).material_override
+			garment.set_shader_parameter("garment", GARMENTS[slot])
+			_exerted_materials.append(garment)
+	set_exertion(sweat, dirt)
+
+
+## Sweats and gets dirty as after `seconds` of match time on the court played on.
+func exert_after_match_time(seconds: float) -> void:
+	var surface: CourtSurface = CourtSurface.current
+	set_exertion(
+		1.0 - exp(-maxf(seconds - DRY_MATCH_TIME, 0.0) / SWEAT_TIME),
+		surface.dirtiness * (1.0 - exp(-seconds / DIRT_TIME))
 	)
-	shirt.next_pass = _sweat_patches
-	set_sweat(sweat)
 
 
-## Sweats as after `seconds` of match time.
-func sweat_after_match_time(seconds: float) -> void:
-	set_sweat(clampf(inverse_lerp(DRY_MATCH_TIME, FULL_SWEAT_MATCH_TIME, seconds), 0.0, 1.0))
-
-
-## Sets how much the player sweats, in [0, 1].
-func set_sweat(level: float) -> void:
-	sweat = level
-	_skin_material.set_shader_parameter("sweat", sweat)
-	_sweat_patches.set_shader_parameter("sweat", sweat)
+## Sets how much the player sweats and how dirty it is, both in [0, 1].
+func set_exertion(sweat_level: float, dirt_level: float) -> void:
+	sweat = sweat_level
+	dirt = dirt_level
+	for material in _exerted_materials:
+		material.set_shader_parameter("sweat", sweat)
+		material.set_shader_parameter("dirt", dirt)
+		material.set_shader_parameter("dirt_color", CourtSurface.current.dirt_color)
 
 
 ## Now and then sheds a burst of sweat drops while running at `speed` (m/s) tired

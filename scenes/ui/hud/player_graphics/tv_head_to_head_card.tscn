@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/hud/player_graphics/tv_tape_row.tscn" id="tape"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud/player_graphics/tv_rating_row.tscn" id="rating"]
 [ext_resource type="Texture2D" uid="uid://cjihyox0240ol" path="res://assets/models/stadium/textures/us_open_logo-alpha.png" id="logo"]
+[ext_resource type="Script" path="res://scenes/ui/hud/player_graphics/event_logo.gd" id="event_logo"]
 
 [sub_resource type="Gradient" id="white"]
 offsets = PackedFloat32Array(0)
@@ -110,6 +111,7 @@ layout_mode = 2
 texture = ExtResource("logo")
 expand_mode = 1
 stretch_mode = 5
+script = ExtResource("event_logo")
 
 [node name="Right" type="VBoxContainer" parent="Rows/Margin/Content/Faceoff"]
 layout_mode = 2

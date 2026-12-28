@@ -109,7 +109,7 @@ func test_season_match_counts() -> void:
 			devices,
 			SavedMatch.Slot.SEASON,
 			false,
-			CourtSurface.Type.GRASS,
+			Venue.with_surface(CourtSurface.Type.GRASS),
 			data
 		)
 		. save()
