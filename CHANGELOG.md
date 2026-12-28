@@ -35,7 +35,7 @@
 - **German, Spanish and French.** Pick the language in the interface options. The menus have a
   new font, Figtree, with the letters of all languages.
 - **Automated tests** of the rules, the ball, saved games, seasons, translations and whole CPU
-  matches, run on GitHub for every change.
+  matches; GitHub runs the quick ones for every change.
 
 ## Pelota 0.3.0-alpha
 
