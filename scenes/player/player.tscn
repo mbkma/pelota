@@ -53,6 +53,7 @@ radius = 0.0950554
 height = 1.58024
 
 [node name="Player" type="CharacterBody3D" unique_id=1602140429 node_paths=PackedStringArray("footwork") groups=["Players"]]
+physics_interpolation_mode = 1
 script = ExtResource("1")
 player_data = ExtResource("2_uxa8p")
 ball_scene = ExtResource("2_ball")
@@ -117,6 +118,7 @@ flat = Array[AudioStream]([ExtResource("stroke_racket_hit_01"), ExtResource("str
 running = Array[AudioStream]([ExtResource("stroke_running_hit_01"), ExtResource("stroke_running_hit_02"), ExtResource("stroke_running_hit_05"), ExtResource("stroke_running_hit_06"), ExtResource("stroke_running_hit_08"), ExtResource("stroke_running_hit_09"), ExtResource("stroke_running_hit_11"), ExtResource("stroke_running_hit_15"), ExtResource("stroke_running_hit_16")])
 
 [node name="IdealPositionMarker" parent="." unique_id=1093858306 instance=ExtResource("16_ideal")]
+top_level = true
 
 [node name="BallAimMarker" parent="." unique_id=160563153 instance=ExtResource("10_7vyk4")]
 top_level = true

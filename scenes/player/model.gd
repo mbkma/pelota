@@ -40,9 +40,8 @@ const OPEN_FOREHAND_TIME: float = 0.95
 const OPEN_BACKHAND_TIME: float = 0.7
 ## Distance (m) to the side a ball is met at without a step
 const STANDING_REACH: float = 0.8
-## How fast (rad/s) the body turns at most, and the seconds it takes to ease into and out of a turn
-const BODY_TURN_SPEED: float = 8.0
-const BODY_TURN_TIME: float = 0.18
+## Seconds the body takes to turn
+const BODY_TURN_TIME: float = 0.36
 ## Eyebrows are this much darker than the hair, so light ones still show
 const EYEBROW_DARKENING: float = 0.15
 ## Garments logos are printed on (see KitLogo)
@@ -105,8 +104,8 @@ const BOUNCE_STEADY_SHARE: float = 0.55
 @export var modifiers: Array[SkeletonModifier3D] = []
 ## The one of them that makes a left-handed player of the animations
 @export var mirror_modifier: MirrorModifier
-## The last of them, which knows the final pose (see current_pose)
-@export var pose_recorder: PoseRecorder
+## The last of them, after which the pose is final
+@export var final_pose: FinalPose
 ## How far (m) the serve toss falls from its highest point before the racket meets it
 @export_range(0.0, 1.0, 0.01, "suffix:m") var toss_drop: float = 0.6
 
@@ -134,18 +133,13 @@ var expression: FaceExpression = null
 ## (see RacketGripModifier)
 var racket_in_other_hand: bool = false
 
-## Velocity (m/s) the player moves with
+## Whether the chest stays turned to the net while the legs run elsewhere, as in a rally
+var faces_net: bool = true
+## Velocity (m/s) the player moves with and how fast it changes (m/s²), see move
 var velocity: Vector3 = Vector3.ZERO
+var acceleration: Vector3 = Vector3.ZERO
 ## Point the player looks at (usually the ball), null when it looks ahead
 var watched_point: Variant = null
-
-## The body as it is seen now
-var current_pose: Pose:
-	get = _get_current_pose
-## Whether the body stops moving by itself and shows the poses of play_pose instead. Only the
-## skeleton and the cloth go on, whatever the player does.
-var is_in_playback: bool = false:
-	set = _set_in_playback
 
 ## Yaw (rad) of the body relative to the player's facing, in [-PI, PI]
 var body_yaw: float = 0.0
@@ -155,8 +149,9 @@ var _reach: Vector3 = Vector3.ZERO
 var _reach_share: float = 0.0
 ## Whether the stance is chosen for the ball coming in
 var _stance_chosen: bool = false
-## How fast (rad/s) the body turns now
-var _turn_velocity: float = 0.0
+## The yaw the body turns to (see turn_to), and how it gets there
+var _wanted_yaw: float = 0.0
+var _turn := SmoothFollow.new()
 ## Which version of its strokes the player swings next, of those there are (see StrokeClip.version),
 ## and which of its serve
 var _version: int = 0
@@ -187,34 +182,8 @@ var _drop_burst_left: float = 0.0
 var _skin_material: ShaderMaterial
 var _exerted_materials: Array[ShaderMaterial] = []
 
-## The modifiers that were active before a replay
-var _live_modifiers: Array[SkeletonModifier3D] = []
-## The live pose, taken up again after a replay
-var _live_pose: Pose
-
 @onready var _body: Node3D = $Body
 @onready var _skeleton: Skeleton3D = _body.get_node("%GeneralSkeleton")
-
-
-## How the body was seen in a frame: where it was (in the world), the pose of its bones relative to
-## their parents, and whether it held a ball
-class Pose:
-	var body: Transform3D
-	var rotations: Array[Quaternion]
-	var positions: PackedVector3Array
-	var held_ball: Variant = null
-
-	## The pose `share` of the way to `next`.
-	func interpolated(next: Pose, share: float) -> Pose:
-		var pose := Pose.new()
-		pose.body = body.interpolate_with(next.body, share)
-		pose.held_ball = held_ball
-		pose.rotations.resize(rotations.size())
-		pose.positions.resize(rotations.size())
-		for bone in mini(rotations.size(), next.rotations.size()):
-			pose.rotations[bone] = rotations[bone].slerp(next.rotations[bone], share)
-			pose.positions[bone] = positions[bone].lerp(next.positions[bone], share)
-		return pose
 
 
 func _ready() -> void:
@@ -227,7 +196,11 @@ func _ready() -> void:
 	_measure_body()
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	_turn.value.y = body_yaw
+	set_body_yaw(_turn.follow(Vector3(0.0, _wanted_yaw, 0.0), delta, BODY_TURN_TIME).y)
+	var local: Vector3 = (global_basis * Basis(Vector3.UP, body_yaw)).inverse() * velocity
+	animator.set_locomotion(Vector2(local.x, -local.z))
 	if held_ball.visible:
 		_place_held_ball()
 
@@ -374,25 +347,34 @@ func get_skeleton() -> Skeleton3D:
 	return _skeleton
 
 
+## Where the skeleton is drawn: between the last two physics steps
+func get_seen_transform() -> Transform3D:
+	return _skeleton.get_global_transform_interpolated()
+
+
 ## Mesh of the body in `slot`, null if it has none.
 func get_slot_mesh(slot: StringName) -> MeshInstance3D:
 	return _body.find_child(slot, true, false)
 
 
-## Turns the body smoothly toward `yaw` (rad, relative to the player's facing), always over its
-## front (a player running back turns the side to the net it runs to, never its back).
-func turn_body_toward(yaw: float, delta: float) -> void:
-	# A critically damped spring
-	var rate: float = 2.0 / BODY_TURN_TIME
-	var pull: float = (yaw - body_yaw) * rate * rate - _turn_velocity * 2.0 * rate
-	_turn_velocity = clampf(_turn_velocity + pull * delta, -BODY_TURN_SPEED, BODY_TURN_SPEED)
-	set_body_yaw(body_yaw + _turn_velocity * delta)
+## The player moves with `new_velocity` (m/s) from now on, `delta` seconds after it last changed.
+func move(new_velocity: Vector3, delta: float) -> void:
+	acceleration = (new_velocity - velocity) / delta
+	velocity = new_velocity
+
+
+## Lets the body turn toward `yaw` (rad, relative to the player's facing), always over its front (a
+## player running back turns the side to the net it runs to, never its back).
+func turn_to(yaw: float) -> void:
+	_wanted_yaw = yaw
 
 
 ## Faces the net right away, for a player put somewhere else.
 func face_net() -> void:
-	_turn_velocity = 0.0
-	velocity = Vector3.ZERO
+	move(Vector3.ZERO, INF)
+	animator.carried_way = Vector3.ZERO
+	_wanted_yaw = 0.0
+	_turn.set_to(Vector3.ZERO)
 	set_body_yaw(0.0)
 
 
@@ -537,16 +519,6 @@ func hold_ball(holding: bool) -> void:
 	held_ball.visible = holding
 
 
-## Gives the player `prop` (e.g. a towel) into the other hand than the racket's, or into the racket
-## hand (`in_racket_hand`), at its own transform relative to the hand. Whoever gives it takes it
-## away.
-func hold_prop(prop: Node3D, in_racket_hand: bool = false) -> void:
-	var hand: Node3D = held_ball.get_parent()
-	if in_racket_hand:
-		hand = racket.get_parent()
-	hand.add_child(prop)
-
-
 ## Puts the held ball into the tossing hand, or on its way to the ground and back during a bounce.
 func _place_held_ball() -> void:
 	held_ball.transform = _held_ball_grip
@@ -610,47 +582,6 @@ func get_serve_seconds_to_contact() -> float:
 		animator.seconds_until_marker(PlayerAnimator.TOSS_MARKER)
 		+ _toss_flight_time(release, get_contact_point(serve))
 	)
-
-
-func _get_current_pose() -> Pose:
-	var pose := Pose.new()
-	pose.body = _body.global_transform
-	pose.rotations = pose_recorder.rotations
-	pose.positions = pose_recorder.positions
-	if held_ball.visible:
-		pose.held_ball = held_ball.transform
-	return pose
-
-
-func _set_in_playback(value: bool) -> void:
-	if value == is_in_playback:
-		return
-	is_in_playback = value
-	if value:
-		_live_pose = current_pose
-		_live_modifiers.clear()
-		for modifier in modifiers:
-			if modifier.active and modifier != pose_recorder:
-				_live_modifiers.append(modifier)
-				modifier.active = false
-	else:
-		play_pose(_live_pose)
-		pose_recorder.shown_rotations = []
-		for modifier in _live_modifiers:
-			modifier.active = true
-	var mode: ProcessMode = Node.PROCESS_MODE_ALWAYS if value else Node.PROCESS_MODE_INHERIT
-	_skeleton.process_mode = mode
-	cloth_motion.process_mode = mode
-
-
-## Shows `pose` while in playback.
-func play_pose(pose: Pose) -> void:
-	_body.global_transform = pose.body
-	pose_recorder.shown_rotations = pose.rotations
-	pose_recorder.shown_positions = pose.positions
-	held_ball.visible = pose.held_ball != null
-	if held_ball.visible:
-		held_ball.transform = pose.held_ball
 
 
 ## Pose of the model for a replay: the animation and the body's yaw.

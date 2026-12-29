@@ -254,38 +254,6 @@ markers = Dictionary[StringName, float]({
 &"swing": 0.78
 })
 
-[sub_resource type="Resource" id="shuffle_left"]
-script = ExtResource("2_clip")
-source = &"shuffle_left_built"
-name = &"shuffle_left"
-loop = true
-cycle_time = 0.34
-travel_speed = 2.3
-
-[sub_resource type="Resource" id="shuffle_right"]
-script = ExtResource("2_clip")
-source = &"shuffle_right_built"
-name = &"shuffle_right"
-loop = true
-cycle_time = 0.34
-travel_speed = 2.3
-
-[sub_resource type="Resource" id="crossover_left"]
-script = ExtResource("2_clip")
-source = &"crossover_left_built"
-name = &"crossover_left"
-loop = true
-cycle_time = 0.384
-travel_speed = 3.2
-
-[sub_resource type="Resource" id="crossover_right"]
-script = ExtResource("2_clip")
-source = &"crossover_right_built"
-name = &"crossover_right"
-loop = true
-cycle_time = 0.384
-travel_speed = 3.2
-
 [sub_resource type="Resource" id="djokovic_forehand_closed"]
 script = ExtResource("2_clip")
 source = &"djokovic_forehand_closed_built"
@@ -343,4 +311,4 @@ markers = Dictionary[StringName, float]({
 [resource]
 script = ExtResource("1_set")
 output_dir = "res://scenes/player/animations"
-clips = Array[ExtResource("2_clip")]([SubResource("idle"), SubResource("ready"), SubResource("return_sway"), SubResource("return_twirl"), SubResource("return_wide"), SubResource("return_tall"), SubResource("rally_hop"), SubResource("split_step"), SubResource("serve_bounce"), SubResource("serve"), SubResource("smash"), SubResource("forehand"), SubResource("forehand_down"), SubResource("forehand_up"), SubResource("forehand_open"), SubResource("backhand"), SubResource("backhand_down"), SubResource("backhand_up"), SubResource("backhand_slice"), SubResource("backhand_slice_down"), SubResource("forehand_volley"), SubResource("forehand_volley_down"), SubResource("forehand_volley_up"), SubResource("backhand_volley"), SubResource("backhand_volley_down"), SubResource("backhand_volley_up"), SubResource("forehand_drop"), SubResource("forehand_drop_down"), SubResource("backhand_drop"), SubResource("backhand_drop_down"), SubResource("djokovic_forehand_closed"), SubResource("djokovic_forehand_closed_down"), SubResource("djokovic_forehand_closed_up"), SubResource("djokovic_backhand_closed"), SubResource("djokovic_backhand_closed_down"), SubResource("djokovic_backhand_closed_up"), SubResource("shuffle_left"), SubResource("shuffle_right"), SubResource("crossover_left"), SubResource("crossover_right")])
+clips = Array[ExtResource("2_clip")]([SubResource("idle"), SubResource("ready"), SubResource("return_sway"), SubResource("return_twirl"), SubResource("return_wide"), SubResource("return_tall"), SubResource("rally_hop"), SubResource("split_step"), SubResource("serve_bounce"), SubResource("serve"), SubResource("smash"), SubResource("forehand"), SubResource("forehand_down"), SubResource("forehand_up"), SubResource("forehand_open"), SubResource("backhand"), SubResource("backhand_down"), SubResource("backhand_up"), SubResource("backhand_slice"), SubResource("backhand_slice_down"), SubResource("forehand_volley"), SubResource("forehand_volley_down"), SubResource("forehand_volley_up"), SubResource("backhand_volley"), SubResource("backhand_volley_down"), SubResource("backhand_volley_up"), SubResource("forehand_drop"), SubResource("forehand_drop_down"), SubResource("backhand_drop"), SubResource("backhand_drop_down"), SubResource("djokovic_forehand_closed"), SubResource("djokovic_forehand_closed_down"), SubResource("djokovic_forehand_closed_up"), SubResource("djokovic_backhand_closed"), SubResource("djokovic_backhand_closed_down"), SubResource("djokovic_backhand_closed_up")])

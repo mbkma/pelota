@@ -37,7 +37,7 @@ func _process(delta: float) -> void:
 		return
 	var skeleton: Skeleton3D = model.get_skeleton()
 	var hips: Transform3D = skeleton.get_bone_global_pose(skeleton.find_bone(BODY_BONE))
-	var position: Vector3 = skeleton.global_transform * hips.origin
+	var position: Vector3 = model.get_seen_transform() * hips.origin
 	if position.distance_to(_previous_position) > MAX_JUMP:
 		_previous_position = position
 		_previous_velocity = Vector3.ZERO

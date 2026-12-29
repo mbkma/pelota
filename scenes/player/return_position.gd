@@ -8,9 +8,6 @@ extends RefCounted
 const WIDENING: float = 0.12
 ## Depth (m) behind the baseline the marked return positions are meant for
 const MARKED_DEPTH: float = 1.1
-## A returner at most this far (m) from where it is to return walks there; from farther away it is
-## put there.
-const WALK_DISTANCE: float = 3.0
 ## The returner steps in this long (s) before the opponent hits the serve.
 const STEP_IN_LEAD: float = 0.5
 
@@ -36,12 +33,9 @@ func spot_for(marker: Vector3, is_second_serve: bool) -> Vector3:
 	)
 
 
-## Sends the player to `spot`; from far away it is put there.
+## Puts the player at `spot`.
 func take(spot: Vector3) -> void:
-	if _player.global_position.distance_to(spot) > WALK_DISTANCE:
-		_player.place_at(spot)
-	else:
-		_player.request_move_to(spot)
+	_player.place_at(spot)
 	_spot = spot
 
 

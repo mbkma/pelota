@@ -36,4 +36,6 @@ func follow(player: Player) -> void:
 
 ## Where on the rail the camera wants to be.
 func _place() -> float:
-	return clampf(_player.global_position.x * follow_share, -rail_reach, rail_reach)
+	return clampf(
+		_player.get_global_transform_interpolated().origin.x * follow_share, -rail_reach, rail_reach
+	)

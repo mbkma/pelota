@@ -566,6 +566,10 @@ disable_update_check=false
 disable_install_wizard=true
 copy_path="res://"
 
+[physics]
+
+common/physics_interpolation=true
+
 [rendering]
 
 textures/default_filters/anisotropic_filtering_level=4

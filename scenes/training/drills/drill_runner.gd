@@ -171,19 +171,13 @@ func _is_partner_walking() -> bool:
 	)
 
 
-## Sends everybody to where the next ball finds them.
+## Sends everybody to where the next ball finds them; to serve and return they are put there.
 func _walk_to_places() -> void:
+	if drill.kind in [Drill.Kind.SERVE, Drill.Kind.RETURN]:
+		return
 	if _partner:
 		_partner.request_move_to(_partner_spot())
-	match drill.kind:
-		Drill.Kind.SERVE:
-			_player.request_move_to(
-				_player.get_serve_spot(session.get_serve_marker(_is_from_right(), _side()))
-			)
-		Drill.Kind.RETURN:
-			_player.request_move_to(_return_spot())
-		_:
-			_player.request_move_to(_start_spot())
+	_player.request_move_to(_start_spot())
 
 
 ## Puts the players where the first ball finds them.

@@ -15,10 +15,12 @@ class_name SwingTimer
 extends RefCounted
 
 ## Seconds the preparation may start before the swing would have to start at its natural speed
-const PREPARATION_LEAD: float = 0.6
+const PREPARATION_LEAD: float = 0.75
 ## Fastest the preparation (the take-back) plays; a preparation that would have to be faster starts
 ## later in the clip instead, cutting the take-back short.
 const MAX_PREPARATION_SPEED: float = 3.0
+## Seconds before contact at which it is too late to start a swing: nobody would see it
+const SHORTEST_SWING: float = 0.1
 ## Slowest the preparation plays when there is time to spare
 const MIN_PREPARATION_SPEED: float = 0.5
 
@@ -54,6 +56,7 @@ func is_released() -> bool:
 func update(candidate: StrokeBlend, time_to_contact: float) -> void:
 	if _released:
 		return
+	time_to_contact += _animator.drawing_delay
 	if swing and not candidate.is_same_swing(swing):
 		if candidate.is_same_stroke(swing):
 			_animator.change_stroke(candidate)
@@ -65,7 +68,7 @@ func update(candidate: StrokeBlend, time_to_contact: float) -> void:
 		var lead_time: float = (
 			_animator.get_marker_time(candidate, PlayerAnimator.HIT_MARKER) + PREPARATION_LEAD
 		)
-		if time_to_contact > lead_time:
+		if time_to_contact > lead_time or time_to_contact < SHORTEST_SWING:
 			return
 		swing = candidate
 		_start_preparation(time_to_contact)

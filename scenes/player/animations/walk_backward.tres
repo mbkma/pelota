@@ -4,6 +4,23 @@
 resource_name = "walk_backward"
 loop_mode = 1
 step = 0.016666668
+markers = [{
+"color": Color(1, 1, 1, 1),
+"name": &"left_down",
+"time": 0.0
+}, {
+"color": Color(1, 1, 1, 1),
+"name": &"left_up",
+"time": 0.57
+}, {
+"color": Color(1, 1, 1, 1),
+"name": &"right_down",
+"time": 0.52
+}, {
+"color": Color(1, 1, 1, 1),
+"name": &"right_up",
+"time": 0.05
+}]
 tracks/0/type = "position_3d"
 tracks/0/imported = true
 tracks/0/enabled = true

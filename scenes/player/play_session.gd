@@ -24,11 +24,6 @@ func is_serving_again(_player: Player) -> bool:
 	return false
 
 
-## Where `player` goes to after a point, to play the next one from; null if that is not known.
-func get_next_position(_player: Player) -> Variant:
-	return null
-
-
 ## Whether the CPU plays as well as the difficulty in the options says, instead of always the same.
 func uses_difficulty() -> bool:
 	return true

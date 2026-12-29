@@ -13,7 +13,11 @@
 ## clip moves the racket on the player's body: `hit` where the racket's sweet spot is highest,
 ## `toss` where the tossing hand first reaches its highest point before that, `swing` at the
 ## racket drop, the sweet spot's lowest point shortly before `hit`.
-## Left drag orbits the camera, the wheel zooms, 1/2/3 look from the front, the side and above.
+## An animation of a player is shown on that player's body, with its racket and hand.
+## The list (see AnimationBrowser) has a search. Keys: Ctrl+F searches, Page Up / Page Down go to
+## the same stroke of the previous / next player, F marks a favourite, Space pauses, comma and
+## period step a frame. Left drag orbits the camera, the wheel zooms, 1/2/3 look from the front, the
+## side and above.
 ## The UI sounds (ProjectUISoundController) are muted while the viewer runs.
 class_name AnimationViewer
 extends Node3D
@@ -34,11 +38,15 @@ const LOCOMOTION_DIRECTIONS: Dictionary[StringName, Vector2] = {
 	&"shuffle_left": Vector2(-1, 0),
 	&"shuffle_right": Vector2(1, 0),
 }
-## Gestures and how often they play in a row in Game mode, and the ready stance's clip
-const GESTURES: Dictionary[StringName, int] = {&"split_step": 1, SERVE_BOUNCE_SUFFIX: 3}
-## The ball bounces of the players are named "<player>_serve_bounce".
-const SERVE_BOUNCE_SUFFIX: StringName = &"serve_bounce"
-const READY_ANIMATION: StringName = &"ready"
+## Inputs of the player's AnimationTree that play a gesture begin with this.
+const GESTURE_NODE_PREFIX: String = "Gesture_"
+## The ball bounces before a serve end with this, and play this often in a row in Game mode.
+const BOUNCE_SUFFIX: String = "_bounce"
+const BOUNCES: int = 3
+## Loops of a player waiting for the ball
+const WAITING_ANIMATIONS: Array[StringName] = [
+	&"ready", &"return_sway", &"return_twirl", &"return_wide", &"return_tall", &"rally_hop"
+]
 const TRAVEL_SPEED_META: StringName = &"travel_speed"
 const CYCLE_TIME_META: StringName = &"cycle_time"
 ## Seconds a gait plays before the next animation follows
@@ -52,6 +60,8 @@ const BALL_LIFETIME: float = 3.0
 const SPEED_FRAME_TIME: Vector2 = Vector2(1.0 / 400.0, 1.0 / 15.0)
 ## Most points kept of the racket and hips trails
 const TRAIL_POINTS: int = 600
+## Most players named of those who swing a stroke
+const SWINGERS_SHOWN: int = 6
 ## Half size (m) of the ground grid and size of the contact point cross
 const GRID_HALF_SIZE: int = 4
 const CROSS_SIZE: float = 0.08
@@ -69,17 +79,27 @@ const RACKET_DROP_SEARCH_TIME: float = 0.4
 
 ## Ball tossed by the serve in Game mode (the player's ball scene)
 @export var ball_scene: PackedScene
-## The players' own stroke styles, whose clips are shown besides the model's
-@export var stroke_styles: Array[StrokeStyle] = []
 ## Fastest the swing timer plays a swing to meet the ball (see Player.max_stroke_speed)
 @export var max_stroke_speed: float = 1.8
+## Racket of the model's own body
+@export var default_racket: RacketDesign
+## Animations without a racket in the hand, as in a match: on the bench, the ball kids', the trophy
+@export var without_racket: Array[StringName] = [
+	&"sit", &"sit_towel", &"kneel", &"stand_by", &"pick_up", &"lift_trophy"
+]
+## Those with the racket in the other hand of a right-handed player
+@export var racket_in_other_hand: Array[StringName] = [&"handshake"]
 @export var grid_color: Color = Color(1, 1, 1, 0.15)
 @export var racket_trail_color: Color = Color(1.0, 0.85, 0.2)
 @export var hips_trail_color: Color = Color(0.3, 0.8, 1.0)
 @export var contact_color: Color = Color(1.0, 0.25, 0.25)
 
 var _mode: Mode = Mode.CLIP
+var _entry: AnimationEntry
 var _animation: StringName = &""
+## The model's own body, and the player shown (null: none in particular)
+var _default_body: PackedScene
+var _shown_player: PlayerData = null
 var _paused: bool = false
 ## Seconds the current animation has played (Game mode), and since it finished (-1: not yet)
 var _play_time: float = 0.0
@@ -123,14 +143,19 @@ var _line_material := StandardMaterial3D.new()
 @onready var _model: Model = %Model
 @onready var _animator: PlayerAnimator = _model.animator
 @onready var _player: AnimationPlayer = _animator.get_node(_animator.anim_player)
-@onready var _skeleton: Skeleton3D = _model.get_node("Body").get_node("%GeneralSkeleton")
+@onready var _skeleton: Skeleton3D = _model.get_skeleton()
 @onready var _model_start: Vector3 = _model.position
 @onready var _pivot_start: Vector3 = (%CameraPivot as Node3D).position
 @onready var _ground: Node3D = %Ground
 @onready var _camera_pivot: Node3D = %CameraPivot
 @onready var _camera: Camera3D = %Camera
 @onready var _lines: MeshInstance3D = %Lines
-@onready var _animation_list: ItemList = %Animations
+@onready var _browser: AnimationBrowser = %Browser
+@onready var _title: Label = %Title
+@onready var _owner: Label = %Owner
+@onready var _favourite: Button = %Favourite
+@onready var _same_motion: OptionButton = %SameMotion
+@onready var _own_body: CheckBox = %OwnBody
 @onready var _mode_button: OptionButton = %Mode
 @onready var _game_timing: CheckBox = %GameTiming
 @onready var _time_to_contact: SpinBox = %TimeToContact
@@ -153,10 +178,13 @@ func _ready() -> void:
 	_line_material.vertex_color_use_as_albedo = true
 	_line_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	_animator.stroke_marker_reached.connect(_on_stroke_marker_reached)
-	for animation in _player.get_animation_list():
-		if animation != &"RESET":
-			_animation_list.add_item(animation)
-	_animation_list.item_selected.connect(_on_animation_selected)
+	_default_body = load(_model.get_node("Body").scene_file_path)
+	_browser.animation_picked.connect(_on_animation_picked)
+	_favourite.pressed.connect(_toggle_favourite)
+	_same_motion.item_selected.connect(_on_same_motion_selected)
+	%PreviousPlayer.pressed.connect(_browser.pick_same_motion.bind(-1))
+	%NextPlayer.pressed.connect(_browser.pick_same_motion.bind(1))
+	_own_body.toggled.connect(_on_own_body_toggled.unbind(1))
 	_mode_button.item_selected.connect(_on_mode_selected)
 	_game_timing.toggled.connect(_restart.unbind(1))
 	_play_pause.pressed.connect(_toggle_pause)
@@ -167,8 +195,12 @@ func _ready() -> void:
 	_timeline.value_changed.connect(_on_timeline_changed)
 	_marker_bar.draw.connect(_draw_markers)
 	_update_time_scale()
-	_animation_list.select(0)
-	_on_animation_selected(0)
+	_load_look(null)
+	_browser.open(
+		AnimationCatalog.new(
+			_player, GlobalGameData.get_players(), _model.stroke_clips, _browser.categories
+		)
+	)
 
 
 func _exit_tree() -> void:
@@ -207,16 +239,44 @@ func _unhandled_input(event: InputEvent) -> void:
 		var motion := event as InputEventMouseMotion
 		_orbit_yaw -= motion.relative.x * ORBIT_SPEED
 		_orbit_pitch = clampf(_orbit_pitch - motion.relative.y * ORBIT_SPEED, -1.5, 0.3)
-	elif event is InputEventKey and event.pressed:
-		match (event as InputEventKey).keycode:
-			KEY_1:
-				_set_view(0.0, -0.1)
-			KEY_2:
-				_set_view(PI / 2.0, -0.1)
-			KEY_3:
-				_set_view(0.0, -1.5)
-			KEY_SPACE:
-				_toggle_pause()
+
+
+## The keys work wherever the focus is, but for a field being typed in.
+func _input(event: InputEvent) -> void:
+	var key := event as InputEventKey
+	if key == null or not key.pressed:
+		return
+	if key.keycode == KEY_F and key.is_command_or_control_pressed():
+		_browser.focus_search()
+	elif get_viewport().gui_get_focus_owner() is LineEdit or not _press_key(key.keycode):
+		return
+	get_viewport().set_input_as_handled()
+
+
+## Whether `keycode` does something.
+func _press_key(keycode: Key) -> bool:
+	match keycode:
+		KEY_1:
+			_set_view(PI, -0.1)
+		KEY_2:
+			_set_view(PI / 2.0, -0.1)
+		KEY_3:
+			_set_view(PI, -1.5)
+		KEY_SPACE:
+			_toggle_pause()
+		KEY_COMMA:
+			_step(-1)
+		KEY_PERIOD:
+			_step(1)
+		KEY_PAGEUP:
+			_browser.pick_same_motion(-1)
+		KEY_PAGEDOWN:
+			_browser.pick_same_motion(1)
+		KEY_F:
+			_toggle_favourite()
+		_:
+			return false
+	return true
 
 
 func _set_view(yaw: float, pitch: float) -> void:
@@ -224,9 +284,55 @@ func _set_view(yaw: float, pitch: float) -> void:
 	_orbit_pitch = pitch
 
 
-func _on_animation_selected(index: int) -> void:
-	_animation = StringName(_animation_list.get_item_text(index))
+func _on_animation_picked(entry: AnimationEntry) -> void:
+	_entry = entry
+	_animation = entry.animation
+	_title.text = entry.title()
+	_owner.text = entry.owner_name()
+	_favourite.set_pressed_no_signal(_browser.is_favourite(entry))
+	_same_motion.clear()
+	for same in _browser.catalog.same_motion(entry):
+		_same_motion.add_item(same.owner_name())
+		_same_motion.set_item_metadata(-1, same)
+		if same == entry:
+			_same_motion.select(_same_motion.item_count - 1)
+	for control: BaseButton in [_same_motion, %PreviousPlayer, %NextPlayer]:
+		control.disabled = _same_motion.item_count < 2
+	_show_player(entry.player if _own_body.button_pressed else null)
+	_model.racket.visible = _animation not in without_racket
+	_model.racket_in_other_hand = _animation in racket_in_other_hand
 	_restart()
+
+
+func _on_same_motion_selected(index: int) -> void:
+	_browser.pick(_same_motion.get_item_metadata(index))
+
+
+func _on_own_body_toggled() -> void:
+	_show_player(_entry.player if _own_body.button_pressed else null)
+	_restart()
+
+
+func _toggle_favourite() -> void:
+	_browser.toggle_favourite()
+	_favourite.set_pressed_no_signal(_browser.is_favourite(_entry))
+
+
+## Shows the model as `player`: its body, look, racket and hand; null shows the model's own body.
+func _show_player(player: PlayerData) -> void:
+	if player != _shown_player:
+		_shown_player = player
+		_load_look(player)
+
+
+func _load_look(player: PlayerData) -> void:
+	_swing_timer.cancel()
+	_model.load_body(player.body if player and player.body else _default_body)
+	_model.load_appearance(player.appearance if player else PlayerAppearance.new())
+	_model.load_handedness(player != null and player.is_left_handed())
+	_model.racket.show_design(player.racket if player and player.racket else default_racket)
+	_skeleton = _model.get_skeleton()
+	_player.clear_caches()
 
 
 func _on_mode_selected(index: int) -> void:
@@ -261,16 +367,24 @@ func _restart() -> void:
 		return
 	_player.stop()
 	_animator.active = true
-	var clip: StrokeClip = _stroke_clip(_animation)
-	if clip:
+	if _entry.clip:
+		_play_stroke(_entry.clip)
+		return
+	if _animator.has_stroke_animation(_animation):
+		# A stroke nobody swings in a match
+		var clip := StrokeClip.new()
+		clip.animation = _animation
 		_play_stroke(clip)
-	elif _gesture_kind(_animation) in GESTURES:
-		_animator.stop_stroke()
-		_model.hold_ball(_gesture_kind(_animation) == SERVE_BOUNCE_SUFFIX)
-		_animator.play_gesture(_animation, GESTURES[_gesture_kind(_animation)])
-	else:
-		_animator.stop_stroke()
-		_animator.ready_stance = _animation == READY_ANIMATION
+		return
+	_animator.stop_stroke()
+	_animator.stop_gesture()
+	var is_bounce: bool = _animation.ends_with(BOUNCE_SUFFIX)
+	_model.hold_ball(is_bounce)
+	_animator.ready_stance = _animation in WAITING_ANIMATIONS
+	if _animator.ready_stance:
+		_animator.waiting_animation = _animation
+	elif _is_gesture():
+		_animator.play_gesture(_animation, BOUNCES if is_bounce else 1)
 
 
 ## Takes the player, the camera and the ground along by `way` (m, x = right, y = forward).
@@ -298,8 +412,10 @@ func _set_footwork_active(is_active: bool) -> void:
 			modifier.active = is_active
 
 
-func _gesture_kind(animation: StringName) -> StringName:
-	return SERVE_BOUNCE_SUFFIX if animation.ends_with(SERVE_BOUNCE_SUFFIX) else animation
+func _is_gesture() -> bool:
+	return (_animator.tree_root as AnimationNodeBlendTree).has_node(
+		GESTURE_NODE_PREFIX + _animation
+	)
 
 
 func _play_stroke(clip: StrokeClip) -> void:
@@ -313,18 +429,7 @@ func _play_stroke(clip: StrokeClip) -> void:
 		_ball_time_left = _time_to_contact.value
 
 
-func _stroke_clip(animation: StringName) -> StrokeClip:
-	var clips: Array[StrokeClip] = _model.stroke_clips.duplicate()
-	for style in stroke_styles:
-		clips.append_array(style.clips)
-	for clip in clips:
-		if clip.animation == animation:
-			return clip
-	return null
-
-
 func _update_game(delta: float) -> void:
-	_animator.set_locomotion(_locomotion, delta)
 	if _stroke and _game_timing.button_pressed:
 		if _player.get_animation(_stroke.low.animation).has_marker(PlayerAnimator.TOSS_MARKER):
 			_swing_timer.update_serve(delta)
@@ -365,10 +470,7 @@ func _check_finished(delta: float) -> void:
 	if _finished_time < FINISHED_PAUSE:
 		return
 	if _auto_advance.button_pressed:
-		var next: int = (_animation_list.get_selected_items()[0] + 1) % _animation_list.item_count
-		_animation_list.select(next)
-		_animation_list.ensure_current_is_visible()
-		_on_animation_selected(next)
+		_browser.pick_next()
 	elif _repeat.button_pressed:
 		_restart()
 
@@ -386,6 +488,8 @@ func _is_finished() -> bool:
 		return wrapped or clip_position >= _player.get_animation(_animation).length - 0.001
 	if _stroke:
 		return _animator.get_stroke() == null
+	if _is_gesture():
+		return _animator.get_gesture().is_empty()
 	return _play_time >= LOCOMOTION_PLAY_TIME
 
 
@@ -431,6 +535,8 @@ func _clip_time() -> float:
 		return _player.current_animation_position
 	if _stroke and _animator.get_stroke():
 		return _animator.get_stroke_clip_times().x
+	if not _animator.get_gesture().is_empty():
+		return _animator.get_gesture_time()
 	return 0.0
 
 
@@ -513,9 +619,10 @@ func _draw_lines() -> void:
 		)
 	if _trails.button_pressed:
 		for i in range(1, _racket_trail.size()):
-			_line(mesh, _racket_trail[i - 1], _racket_trail[i], racket_trail_color)
+			if _model.racket.visible:
+				_line(mesh, _racket_trail[i - 1], _racket_trail[i], racket_trail_color)
 			_line(mesh, _hips_trail[i - 1], _hips_trail[i], hips_trail_color)
-	var clip: StrokeClip = _stroke_clip(_animation)
+	var clip: StrokeClip = _entry.clip
 	if clip:
 		var contact: Vector3 = _model.get_contact_point(StrokeBlend.new(clip, clip, 0.0))
 		for axis in [Vector3.RIGHT, Vector3.UP, Vector3.BACK]:
@@ -585,13 +692,14 @@ func _update_stats() -> void:
 			% [hips.y, Vector2(hips.x - _hips_start.x, hips.z - _hips_start.z).length()]
 		)
 	)
-	lines.append(
-		(
-			"racket height %.2f m  speed %.1f m/s  peak %.1f m/s"
-			% [_sweet_spot().y, _racket_speed, _peak_racket_speed]
+	if _model.racket.visible:
+		lines.append(
+			(
+				"racket height %.2f m  speed %.1f m/s  peak %.1f m/s"
+				% [_sweet_spot().y, _racket_speed, _peak_racket_speed]
+			)
 		)
-	)
-	var clip: StrokeClip = _stroke_clip(_animation)
+	var clip: StrokeClip = _entry.clip
 	if clip:
 		lines.append(
 			(
@@ -599,7 +707,16 @@ func _update_stats() -> void:
 				% (_model.get_contact_point(StrokeBlend.new(clip, clip, 0.0)).y)
 			)
 		)
-	lines.append("racket highest at %.3f s (%.2f m)" % [_racket_top.x, _racket_top.y])
+	if not _entry.swung_by.is_empty():
+		var names: PackedStringArray = []
+		for swinger in _entry.swung_by.slice(0, SWINGERS_SHOWN):
+			names.append(swinger.last_name)
+		var more: int = _entry.swung_by.size() - names.size()
+		lines.append(
+			"in matches swung by " + ", ".join(names) + (" and %d more" % more if more > 0 else "")
+		)
+	if _model.racket.visible:
+		lines.append("racket highest at %.3f s (%.2f m)" % [_racket_top.x, _racket_top.y])
 	if not _suggested_markers.is_empty():
 		var suggested: PackedStringArray = []
 		for marker in _suggested_markers:

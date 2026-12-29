@@ -25,24 +25,14 @@ enum MatchState { NOT_STARTED, IDLE, SERVE, SECOND_SERVE, PLAY, FAULT, GAME_OVER
 
 ## Seconds the ball flies on after a first serve fault or a let before the serve is taken again
 const SERVE_AGAIN_BREAK: float = 2.0
-## Seconds at least between the end of a point and the players walking to their positions for the
-## next, after the calmest and the most exciting point: time for the crowd to react. A point ending
+## Seconds at least between the end of a point and the cut to the players in position for the next,
+## after the calmest and the most exciting point: time for the crowd to react. A point ending
 ## a game adds GAME_BREAK_BONUS. The break goes on until the umpire and the commentators have
 ## finished; a story of theirs is a cutscene that can be skipped (see _hold_break).
 const POINT_BREAK: Vector2 = Vector2(3.5, 5.0)
 const GAME_BREAK_BONUS: float = 2.0
-## Seconds the next point waits at most for the players still walking to their positions
-const WALK_BREAK: float = 3.0
-## Seconds after a point the TV shows the graphic of a close call and the replay of a great point
-const REPLAY_DELAY: float = 2.2
-## Seconds of the changeover the players are seen on their benches at least, and those after the
-## point before that
-const CHANGEOVER_TIME: float = 8.0
-const CHANGEOVER_DELAY: float = 3.0
 ## Seconds the winner of the match celebrates before the handshake
 const VICTORY_TIME: float = 3.5
-## Seconds the break goes on at least after them
-const MIN_BREAK: float = 1.0
 
 @export var player0: Player
 @export var player1: Player
@@ -55,9 +45,6 @@ const MIN_BREAK: float = 1.0
 @export var commentary: Commentary
 @export var skip_prompt: SkipPrompt
 @export var warm_up: WarmUp
-@export var tv_replay: TvReplay
-@export var close_call: CloseCall
-@export var changeover: Changeover
 @export var ceremony: MatchCeremony
 
 ## Ball in play, null between points
@@ -248,7 +235,6 @@ func add_point(winner: int) -> void:
 	var score: Score = match_data.score
 	var completed_sets_before: int = score.completed_sets.size()
 	var games_before: int = score.games_played
-	var ends_were_switched: bool = score.are_ends_switched()
 	var report: PointReport = _report_point(winner)
 	match_data.add_point(winner)
 	var game_ended: bool = score.games_played > games_before
@@ -278,20 +264,11 @@ func add_point(winner: int) -> void:
 	var point_break: float = (
 		lerpf(POINT_BREAK.x, POINT_BREAK.y, excitement) + (GAME_BREAK_BONUS if game_ended else 0.0)
 	)
-	_break_skipped = false
-	_break_seconds = 0.0
-	await _show_replays(report)
-	if not report.set_ended and _is_changeover(ends_were_switched):
-		await _hold_changeover()
-	elif not _break_skipped:
-		await _hold_break(
-			maxf(point_break - _break_seconds, MIN_BREAK),
-			cameras.cover_story.bind(get_player(winner), excitement, game_ended)
-		)
-	if score.completed_sets.size() > completed_sets_before:
+	await _hold_break(
+		point_break, cameras.cover_story.bind(get_player(winner), excitement, game_ended)
+	)
+	if report.set_ended:
 		await _hold_set_break()
-	else:
-		await _wait_for_walking_players()
 	await place_players()
 	_start_point()
 
@@ -325,20 +302,6 @@ func _place_player(
 		player.place_to_serve(marker)
 	else:
 		player.return_position.take(player.return_position.spot_for(marker, is_second_serve()))
-
-
-## Where `player` serves or returns the next point from.
-func get_next_position(player: Player) -> Variant:
-	var score: Score = match_data.score
-	if score.is_match_over() or current_state == MatchState.NOT_STARTED:
-		return null
-	var is_server: bool = player == get_server()
-	var marker: Vector3 = stadium.positions[_get_player_position(
-		is_server, score.is_deuce_court(), (player == player0) != score.are_ends_switched()
-	)]
-	if is_server:
-		return player.get_serve_spot(marker)
-	return player.return_position.spot_for(marker, is_second_serve())
 
 
 ## Starts a point with the first serve. The serve must land on the far half, and the rally
@@ -382,8 +345,8 @@ func _serve_again_after_break() -> void:
 	_request_serve()
 
 
-## The match is over: the last point is shown once more and the players shake hands (see
-## MatchCeremony), unless that is skipped.
+## The match is over: the winner celebrates and the players shake hands (see MatchCeremony), unless
+## that is skipped.
 func _end_match(report: PointReport) -> void:
 	current_state = MatchState.GAME_OVER
 	_end_point_for_players()
@@ -395,7 +358,6 @@ func _end_match(report: PointReport) -> void:
 	cameras.show_celebration(get_player(report.winner))
 	await _wait_in_break(func() -> bool: return _break_seconds >= VICTORY_TIME)
 	cameras.end_cutaways()
-	await _show_replays(report)
 	if not _break_skipped:
 		skip_prompt.open()
 		ceremony.play(get_player(report.winner), _is_tournament_final())
@@ -589,39 +551,6 @@ func _hold_break(seconds: float, cover_story: Callable) -> void:
 	skip_prompt.close()
 
 
-## Shows how close a call was and the end of a great point once more, unless the break is skipped.
-func _show_replays(report: PointReport) -> void:
-	var is_close: bool = close_call.wants(report)
-	var is_great: bool = tv_replay.wants(report)
-	if not is_close and not is_great:
-		return
-	skip_prompt.open()
-	await _wait_in_break(func() -> bool: return _break_seconds >= REPLAY_DELAY)
-	if is_close and not _break_skipped:
-		close_call.play()
-		await _wait_in_break(func() -> bool: return not close_call.is_playing())
-		close_call.stop()
-	if is_great and not _break_skipped:
-		tv_replay.play()
-		await _wait_in_break(func() -> bool: return not tv_replay.is_playing())
-		tv_replay.stop()
-	skip_prompt.close()
-
-
-## Returns once both players have walked to their positions, after WALK_BREAK at the latest.
-func _wait_for_walking_players() -> void:
-	var over_at: float = _break_seconds + WALK_BREAK
-	await _wait_in_break(
-		func() -> bool:
-			return (
-				_break_seconds >= over_at
-				or [player0, player1].all(
-					func(player: Player) -> bool: return player.get_movement_target() == null
-				)
-			)
-	)
-
-
 ## Returns once `is_over` or the break is skipped.
 func _wait_in_break(is_over: Callable) -> void:
 	while not _break_skipped and not is_over.call():
@@ -637,44 +566,14 @@ func _on_break_skipped() -> void:
 	commentary.skip()
 
 
-## Whether the players sit down before the next game: they change ends, but not in a tiebreak nor
-## after the first game of a set.
-func _is_changeover(ends_were_switched: bool) -> bool:
-	var score: Score = match_data.score
-	return (
-		score.are_ends_switched() != ends_were_switched
-		and not score.is_tiebreak
-		and score.games[0] + score.games[1] > 1
-	)
-
-
-## The players sit on their benches until the commentators have finished, CHANGEOVER_TIME at least;
-## it can be skipped.
-func _hold_changeover() -> void:
-	if not _break_skipped:
-		skip_prompt.open()
-		var from: float = _break_seconds + CHANGEOVER_DELAY
-		await _wait_in_break(func() -> bool: return _break_seconds >= from)
-	if not _break_skipped:
-		crowd.start_changeover()
-		changeover.play()
-		var end: float = _break_seconds + CHANGEOVER_TIME
-		await _wait_in_break(func() -> bool: return _is_break_over(end))
-		changeover.stop()
-		crowd.end_changeover()
-	skip_prompt.close()
-
-
 ## Pauses the match after a set: the music plays and the statistics are shown until
 ## continue_after_set_break() is called.
 func _hold_set_break() -> void:
 	get_tree().call_group(MusicDirector.GROUP, &"resume")
 	crowd.start_changeover()
-	changeover.play()
 	set_break_started.emit(match_data.score.completed_sets.size())
 	await set_break_ended
 	court.sweep()
-	changeover.stop()
 	crowd.end_changeover()
 	get_tree().call_group(MusicDirector.GROUP, &"stop")
 

@@ -12,7 +12,7 @@ func _edges() -> PackedVector3Array:
 	var camera: Camera3D = get_viewport().get_camera_3d()
 	if camera == null or not ball.is_visible_in_tree():
 		return []
-	var center: Vector3 = ball.global_position
+	var center: Vector3 = ball.get_global_transform_interpolated().origin
 	var across: Vector3 = ball.velocity.cross(camera.global_position - center)
 	if across.is_zero_approx():
 		return []

@@ -67,6 +67,9 @@ const EXHAUSTED: Vector2 = Vector2(0.6, 0.2)
 ## those it takes to come back after it
 const REACH_OUT_TIME: float = 0.32
 const REACH_BACK_TIME: float = 0.35
+## Largest share of the reach that is taken back in a frame; one that is given up goes back over
+## REACH_BACK_TIME
+const REACH_BACK_STEP: float = 0.2
 
 ## Static player identity/config data (name, handedness, sounds, stats).
 @export var player_data: PlayerData
@@ -128,6 +131,10 @@ var _reach: Vector3 = Vector3.ZERO
 ## The same as the body shows it, also before the swing starts and after the hit (see
 ## _stretch_for_ball)
 var _shown_reach: Vector3 = Vector3.ZERO
+## Share of it the ball asks for, that of a reach given up when it was, and what is left of that
+var _reach_share: float = 0.0
+var _given_up_share: float = 0.0
+var _giving_up: float = 0.0
 ## Seconds the player has been set (moving slower than SET_SPEED).
 var _set_time: float = 0.0
 ## Seconds the active ball has been flying toward this player.
@@ -140,8 +147,6 @@ var _leg_turn := LegTurn.new()
 var _is_replay_mode: bool = false
 ## Whether the player plays out a stroke after the point ended (see end_point)
 var _playing_out: bool = false
-## Whether the player sits on its bench (see sit_on)
-var _is_seated: bool = false
 ## Device the controller plays with; InputDevice.NO_DEVICE_ID for the AI
 var _controller_device_id: int = InputDevice.NO_DEVICE_ID
 ## Whether the player warms up for a match (see WarmUp)
@@ -258,11 +263,12 @@ func _consume_controller_stroke() -> void:
 	_last_consumed_decision = stroke
 
 
+## The engine shows the player between its physics steps, so it runs evenly at any frame rate.
 func _physics_process(delta: float) -> void:
 	apply_movement(controller.get_move_direction(), delta)
 	_update_readiness(delta)
 	_update_stroke_timing()
-	_stretch_for_ball()
+	_stretch_for_ball(delta)
 
 
 ## Request the input handler to initiate a serve
@@ -306,27 +312,12 @@ func is_playing_out() -> bool:
 ## Puts the player at a court position facing the net, without any leftover movement.
 func place_at(target_position: Vector3) -> void:
 	reactions.stop()
-	if _is_seated:
-		_is_seated = false
-		set_physics_process(true)
-		model.animator.cut_gesture()
 	_halt()
 	_leg_turn.running_backward = false
 	model.face_net()
 	global_position = target_position
 	rotation.y = PI if target_position.z < 0.0 else 0.0
-
-
-## Sits the player down on `seat` (its -z looks where the player does) with the gesture `animation`,
-## until it is placed elsewhere.
-func sit_on(seat: Transform3D, animation: StringName) -> void:
-	place_at(seat.origin)
-	global_basis = seat.basis.orthonormalized()
-	model.animator.play_gesture(animation, 1000, 0.0)
-	model.animator.set_locomotion(Vector2.ZERO, 1.0)
-	# It stays there, whatever its controller wants or stands in the way.
-	_is_seated = true
-	set_physics_process(false)
+	reset_physics_interpolation()
 
 
 ## Puts the player in the stance of its serve, the front foot right behind the baseline, whose back
@@ -361,7 +352,7 @@ func _halt() -> void:
 	velocity = Vector3.ZERO
 
 
-## Apply movement in given direction
+## Moves in `direction` for `delta` seconds.
 func apply_movement(direction: Vector3, delta: float) -> void:
 	_leg_turn.update(global_basis.inverse() * velocity, _state_machine.is_stroke_in_progress())
 	velocity = _movement.tick(
@@ -375,14 +366,18 @@ func apply_movement(direction: Vector3, delta: float) -> void:
 		run_out_friction if controller.is_strolling() else friction
 	)
 	move_and_slide()
+	global_position += model.animator.carried_way
+	model.animator.carried_way = Vector3.ZERO
 
-	model.velocity = velocity
+	var purpose: LegTurn.Purpose = _movement_purpose()
+	model.move(velocity, delta)
 	model.watched_point = _watched_point()
-	var leg_yaw: float = _leg_turn.compute_yaw(
-		global_basis.inverse() * velocity, _movement_purpose(), model, _distance_to_go()
+	model.faces_net = purpose != LegTurn.Purpose.STROLL
+	var yaw: float = _leg_turn.compute_yaw(
+		global_basis.inverse() * velocity, purpose, model, _distance_to_go()
 	)
-	model.turn_body_toward(leg_yaw, delta)
-	model.animator.set_locomotion(_locomotion_velocity(velocity, model.body_yaw), delta)
+	# The stroke itself is played with the hips where its clip has them.
+	model.turn_to(yaw * (1.0 - model.animator.stance_share))
 	model.shed_sweat(Vector2(velocity.x, velocity.z).length(), get_stamina_ratio(), delta)
 	model.exhaustion = clampf(inverse_lerp(EXHAUSTED.x, EXHAUSTED.y, get_stamina_ratio()), 0.0, 1.0)
 	if not _state_machine.is_stroke_in_progress():
@@ -424,14 +419,6 @@ func _watched_point() -> Variant:
 	if not is_instance_valid(ball):
 		return opponent.global_position + Vector3.UP if is_awaiting_serve() else null
 	return ball.global_position
-
-
-## Velocity (m/s, x = right, y = forward) relative to where the legs are turned to (`body_yaw`), for
-## the locomotion animation.
-func _locomotion_velocity(world_velocity: Vector3, body_yaw: float) -> Vector2:
-	var body_basis: Basis = global_basis * Basis(Vector3.UP, body_yaw)
-	var local_velocity: Vector3 = body_basis.inverse() * world_velocity
-	return Vector2(local_velocity.x, -local_velocity.z)
 
 
 ## Direction toward the movement target at most at `speed_factor` of the top speed (see
@@ -607,7 +594,7 @@ func _missed_by(swing: StrokeBlend) -> Vector3:
 
 ## Shows the reach for the ball: the body stretches out for it before contact and comes back after
 ## it.
-func _stretch_for_ball() -> void:
+func _stretch_for_ball(delta: float) -> void:
 	var share: float = 0.0
 	if queued_stroke and queued_stroke.stroke_type != Stroke.StrokeType.SERVE:
 		if is_instance_valid(ball) and _seconds_to_contact < REACH_OUT_TIME:
@@ -624,7 +611,12 @@ func _stretch_for_ball() -> void:
 		if share >= 1.0:
 			# The stroke was called off before contact.
 			share = 0.0
-	model.reach_for(_shown_reach, share)
+	if share < _reach_share - REACH_BACK_STEP:
+		_given_up_share = _reach_share
+		_giving_up = 1.0
+	_reach_share = share
+	_giving_up = move_toward(_giving_up, 0.0, delta / REACH_BACK_TIME)
+	model.reach_for(_shown_reach, maxf(share, _given_up_share * smoothstep(0.0, 1.0, _giving_up)))
 
 
 ## Seconds until the ball crosses the depth (z) of the contact point before its second bounce,
@@ -772,6 +764,8 @@ func cancel_stroke() -> void:
 ## its `hit` marker hits it.
 func serve(stroke: Stroke) -> void:
 	queued_stroke = stroke
+	# The last stroke's would show after contact.
+	_shown_reach = Vector3.ZERO
 	_lifecycle_bus.start_serving()
 	_swing_timer.prepare_serve(model.get_stroke_blend(stroke))
 	_set_state(PlayerStateMachine.State.STROKING)
@@ -815,6 +809,8 @@ func apply_replay_frame(
 
 func set_replay_mode(enabled: bool) -> void:
 	_is_replay_mode = enabled
+	_giving_up = 0.0
+	_reach_share = 0.0
 	model.reach_for(Vector3.ZERO, 0.0)
 
 
@@ -832,7 +828,6 @@ func _on_lifecycle_phase_changed(current_phase: MatchLifecycleBus.Phase) -> void
 		return
 	if _controller_change_pending:
 		_change_controller()
-	controller.stroll_home()
 
 
 ## Whether the next shot of this player is the return of a serve.

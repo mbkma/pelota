@@ -1,0 +1,131 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/tools/animation_viewer/animation_browser.gd" id="1_browser"]
+[ext_resource type="Script" path="res://scenes/tools/animation_viewer/animation_category.gd" id="2_category"]
+
+[sub_resource type="Resource" id="Category_movement"]
+script = ExtResource("2_category")
+title = "Movement"
+patterns = PackedStringArray("walk*", "jog", "run*", "shuffle_*", "crossover_*")
+
+[sub_resource type="Resource" id="Category_waiting"]
+script = ExtResource("2_category")
+title = "Waiting"
+patterns = PackedStringArray("idle", "ready", "split_step", "return_*", "rally_hop")
+
+[sub_resource type="Resource" id="Category_forehands"]
+script = ExtResource("2_category")
+title = "Forehands"
+patterns = PackedStringArray("forehand", "forehand_up", "forehand_down", "forehand_open*", "forehand_closed*", "forehand_?", "forehand_?_up", "forehand_?_down")
+
+[sub_resource type="Resource" id="Category_backhands"]
+script = ExtResource("2_category")
+title = "Backhands"
+patterns = PackedStringArray("backhand", "backhand_up", "backhand_down", "backhand_open*", "backhand_closed*", "backhand_one_handed*", "backhand_?", "backhand_?_up", "backhand_?_down")
+
+[sub_resource type="Resource" id="Category_slices"]
+script = ExtResource("2_category")
+title = "Slices"
+patterns = PackedStringArray("*slice*")
+
+[sub_resource type="Resource" id="Category_drop_shots"]
+script = ExtResource("2_category")
+title = "Drop shots"
+patterns = PackedStringArray("*drop*")
+
+[sub_resource type="Resource" id="Category_volleys"]
+script = ExtResource("2_category")
+title = "Volleys"
+patterns = PackedStringArray("*volley*")
+
+[sub_resource type="Resource" id="Category_smashes"]
+script = ExtResource("2_category")
+title = "Smashes"
+patterns = PackedStringArray("smash*")
+
+[sub_resource type="Resource" id="Category_serves"]
+script = ExtResource("2_category")
+title = "Serves"
+patterns = PackedStringArray("serve*")
+
+[sub_resource type="Resource" id="Category_emotions"]
+script = ExtResource("2_category")
+title = "Emotions"
+patterns = PackedStringArray("fist_pump", "roar", "hang_head")
+
+[sub_resource type="Resource" id="Category_after_the_match"]
+script = ExtResource("2_category")
+title = "After the match"
+patterns = PackedStringArray("handshake*", "wave", "lift_trophy")
+
+[sub_resource type="Resource" id="Category_ball_kids"]
+script = ExtResource("2_category")
+title = "Ball kids"
+patterns = PackedStringArray("kneel", "stand_by", "pick_up")
+
+[sub_resource type="Resource" id="Category_others"]
+script = ExtResource("2_category")
+title = "Others"
+
+[node name="AnimationBrowser" type="VBoxContainer"]
+script = ExtResource("1_browser")
+categories = Array[ExtResource("2_category")]([SubResource("Category_movement"), SubResource("Category_waiting"), SubResource("Category_forehands"), SubResource("Category_backhands"), SubResource("Category_slices"), SubResource("Category_drop_shots"), SubResource("Category_volleys"), SubResource("Category_smashes"), SubResource("Category_serves"), SubResource("Category_emotions"), SubResource("Category_after_the_match"), SubResource("Category_ball_kids"), SubResource("Category_others")])
+
+[node name="Search" type="LineEdit" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Words of the animation, the player or the kind, e.g. \"sinner forehand low\" (Ctrl+F).
+A player without strokes of its own finds those it swings. Arrow keys go through what is found, Escape clears."
+placeholder_text = "Search animations and players"
+clear_button_enabled = true
+
+[node name="Filters" type="HBoxContainer" parent="."]
+layout_mode = 2
+
+[node name="Category" type="OptionButton" parent="Filters"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+selected = 0
+item_count = 1
+popup/item_0/text = "All kinds"
+popup/item_0/id = 0
+
+[node name="OnlyFavourites" type="Button" parent="Filters"]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Only favourites"
+toggle_mode = true
+text = "★"
+
+[node name="Tree" type="Tree" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+columns = 2
+allow_search = false
+hide_root = true
+select_mode = 1
+
+[node name="Footer" type="HBoxContainer" parent="."]
+layout_mode = 2
+
+[node name="Count" type="Label" parent="Footer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 1, 0.5)
+theme_override_font_sizes/font_size = 16
+text = "0 animations"
+
+[node name="FoldAll" type="Button" parent="Footer"]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Fold all groups"
+text = "–"
+
+[node name="UnfoldAll" type="Button" parent="Footer"]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Unfold all groups"
+text = "+"

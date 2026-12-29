@@ -56,7 +56,7 @@ func _process_modification_with_delta(delta: float) -> void:
 	if _blink_wait < -blink_time:
 		_blink_wait = randf_range(blink_pause.x, blink_pause.y)
 	_breath = fmod(_breath + delta / breath_time, 1.0)
-	_gaze = _gaze.lerp(_wanted_gaze(skeleton, head), 1.0 - exp(-maxf(delta, 0.0) / eye_time))
+	_gaze = _gaze.lerp(_wanted_gaze(head), 1.0 - exp(-maxf(delta, 0.0) / eye_time))
 
 	var effort: float = _effort()
 	_follow_expression(1.0 - exp(-maxf(delta, 0.0) / expression_time * 3.0))
@@ -110,11 +110,11 @@ func _head_frame(skeleton: Skeleton3D) -> Transform3D:
 	)
 
 
-func _wanted_gaze(skeleton: Skeleton3D, head: Transform3D) -> Vector2:
+func _wanted_gaze(head: Transform3D) -> Vector2:
 	if model.watched_point == null:
 		return Vector2.ZERO
 	var point: Vector3 = (
-		skeleton.global_transform.affine_inverse() * (model.watched_point as Vector3)
+		model.get_seen_transform().affine_inverse() * (model.watched_point as Vector3)
 	)
 	var direction: Vector3 = head.affine_inverse() * point
 	var yaw: float = atan2(direction.x, direction.z)

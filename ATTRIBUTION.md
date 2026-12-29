@@ -70,8 +70,12 @@ License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 Source: recordings on [freesound.org](https://freesound.org) (numbers 68247, 88502, 170501, 394355, 505296, 533410, 635110, 675056, 760256, 763876, 763880, 763884, 788264, 788265, 870631, 870651; `https://freesound.org/s/<number>/`), cut and layered with `pelota-files/sounds/freesound/make_sounds.py`  
 License: [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
 
-#### Handshake, Walk, Jog, Run and Backpedal Animations
-Source: [CMU Graphics Lab Motion Capture Database](http://mocap.cs.cmu.edu) (subject 18, trial 1; subject 16, trials 36 and 55; subject 35, trial 1; subject 141, trial 31; subject 143, trial 39). The database was created with funding from NSF EIA-0196217.  
+#### Walk, Jog, Run, Shuffle and Sideways Run Animations
+Source: [Mixamo](https://www.mixamo.com) by Adobe ("Walking", "Jog Forward", "Running", "Goalkeeper Sidestep", "Left Strafe"), adapted to the player.  
+License: royalty-free as part of a game, see the [Mixamo FAQ](https://helpx.adobe.com/creative-cloud/faq/mixamo-faq.html); the animations are not under the license of this project
+
+#### Handshake and Backpedal Animations
+Source: [CMU Graphics Lab Motion Capture Database](http://mocap.cs.cmu.edu) (subject 18, trial 1; subject 141, trial 31; subject 143, trial 39). The database was created with funding from NSF EIA-0196217.  
 License: free for all uses, see the database's terms
 
 #### Hanging Head Animation

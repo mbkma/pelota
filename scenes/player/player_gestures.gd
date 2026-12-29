@@ -18,8 +18,8 @@ const RALLY_WAIT_ANIMATION: StringName = &"rally_hop"
 ## The player hops as the opponent swings and lands this long after the opponent's contact, seeing
 ## by then where the ball goes.
 @export_range(-0.1, 0.3, 0.01, "suffix:s") var land_delay: float = 0.06
-## A player running faster than this runs on instead.
-@export_range(0.0, 6.0, 0.1, "suffix:m/s") var split_step_max_speed: float = 4.2
+## A player running faster than this runs on instead; a slower one goes on stepping under it.
+@export_range(0.0, 6.0, 0.1, "suffix:m/s") var split_step_max_speed: float = 2.0
 ## Setting off faster than this after the landing cuts the split step short.
 @export_range(0.0, 6.0, 0.1, "suffix:m/s") var leave_speed: float = 1.0
 @export_group("Ball bounce")
@@ -102,7 +102,9 @@ func _update_split_step() -> void:
 	elif _split_step_due:
 		_split_step_due = false
 		if not _is_playing_stroke() and _speed() < split_step_max_speed:
-			_animator.play_gesture(SPLIT_STEP_ANIMATION)
+			_animator.play_gesture(
+				SPLIT_STEP_ANIMATION, 1, _animator.gesture_fade_in_time, false, true
+			)
 
 
 func _update_bounce(delta: float) -> void:

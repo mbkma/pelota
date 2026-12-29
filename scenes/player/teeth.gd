@@ -3,7 +3,7 @@ class_name Teeth
 extends Node3D
 
 ## Tells when the pose of the body is final
-@export var pose_recorder: PoseRecorder
+@export var final_pose: FinalPose
 @export_group("Bones")
 @export var head_bone: StringName = &"Head"
 @export var jaw_bone: StringName = &"Jaw"
@@ -15,12 +15,12 @@ extends Node3D
 
 
 func _ready() -> void:
-	pose_recorder.modification_processed.connect(_follow)
+	final_pose.modification_processed.connect(_follow)
 	hide()
 
 
 func _follow() -> void:
-	var skeleton: Skeleton3D = pose_recorder.get_skeleton()
+	var skeleton: Skeleton3D = final_pose.get_skeleton()
 	var jaw: int = skeleton.find_bone(jaw_bone)
 	var opening: float = skeleton.get_bone_pose_rotation(jaw).angle_to(
 		skeleton.get_bone_rest(jaw).basis.get_rotation_quaternion()

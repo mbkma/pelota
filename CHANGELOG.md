@@ -22,14 +22,26 @@
   do not swing at one they cannot reach. They no longer lob without need.
 - **Eyes on the ball.** The ball kids and the whole stand follow the ball with their heads.
 - **Full strokes.** Every stroke now has its whole follow-through: the racket swings out, the weight
-  goes over onto the front foot and the player recovers. The rackets of the backhands follow the
-  path seen in slow-motion videos.
-- **New running and walking.** Walk, jog, run and backpedal come from real motion capture, and the
-  feet no longer drag along.
+  goes over onto the front foot and the player recovers. Hit on the run, too, it has its own legs and
+  stance. The rackets of the backhands follow the path seen in slow-motion videos.
+- **New running and walking.** Walk, jog, run, side step and backpedal come from real motion
+  capture. Players lift their knees, and run sideways to wide balls rather than stumble.
 - **Side steps.** Players shuffle and cross over on short ways to the ball, facing the net, and only
   turn to run for the far ones.
+- **Feet that grip.** Players take real steps whenever they move, also while they prepare a stroke or
+  recover from one, and a foot on the ground stays where it is. They shuffle back to the middle in
+  clear side steps, and are set for the stroke earlier.
+- **Even motion.** Players, ball kids and the ball move evenly at any frame rate; below 60 pictures a
+  second they used to stutter.
+- **Straight to the next point.** The picture cuts to the players in position, without walks, breaks on
+  the bench or replays, and the cameras between points show players and crowd from farther away.
 - **Cleaner serves and strokes.** Rackets no longer twist in the hand or swing through the body, and
   returns of serve are full strokes.
+- **Round swings.** The racket goes through every stroke in one round movement, without hooks or sudden
+  turns of the wrist, and one movement flows into the next: running, stroke and recovery.
+- **Medvedev's own forehand.** He finishes it high over the head again, as he really does.
+- **Serves that go on.** Servers land in the court and go on from there, instead of gliding back.
+- **More running.** Players cross over and run sooner instead of shuffling, with their arms swinging.
 - **Second serves from the pocket.** After a fault the server stays at the line and takes the next
   ball out of the pocket.
 - **German, Spanish and French.** Pick the language in the interface options. The menus have a

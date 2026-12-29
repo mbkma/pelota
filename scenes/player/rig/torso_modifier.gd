@@ -15,10 +15,10 @@ const GRAVITY: float = 9.8
 @export var neck_bones: Array[StringName] = [&"Neck", &"neck02", &"neck03", &"Head"]
 @export_group("Running")
 ## Share of the legs' turn away from the net the chest turns back, at most by max_counter_turn
-@export_range(0.0, 1.0, 0.05) var counter_turn: float = 0.4
-@export_range(0.0, 90.0, 1.0, "radians_as_degrees") var max_counter_turn: float = deg_to_rad(35.0)
+@export_range(0.0, 1.0, 0.05) var counter_turn: float = 0.35
+@export_range(0.0, 90.0, 1.0, "radians_as_degrees") var max_counter_turn: float = deg_to_rad(25.0)
 ## Largest lean into an acceleration
-@export_range(0.0, 45.0, 1.0, "radians_as_degrees") var max_lean: float = deg_to_rad(10.0)
+@export_range(0.0, 45.0, 1.0, "radians_as_degrees") var max_lean: float = deg_to_rad(6.0)
 @export_range(0.01, 0.5, 0.01, "suffix:s") var lean_time: float = 0.12
 @export_group("Head")
 ## How far the head turns (up or down and sideways) from the chest to follow the ball, and the
@@ -27,10 +27,21 @@ const GRAVITY: float = 9.8
 @export_range(0.0, 60.0, 1.0, "radians_as_degrees") var max_head_tilt: float = deg_to_rad(20.0)
 @export_range(0.01, 1.0, 0.01, "suffix:s") var head_time: float = 0.12
 
-var _previous_velocity: Vector3 = Vector3.ZERO
 var _lean: Vector3 = Vector3.ZERO
+## Share of the counter turn: none for a player who walks where it goes
+var _facing: float = 1.0
+## The chest's yaw and tilt in the stroke, carried over to another one
+var _stroke_inertia := RotationInertia.new()
+## Yaw (rad) the chest is turned by into the stroke, and whether it is
+var _chest_yaw: float = 0.0
+var _is_chest_turned: bool = false
 ## Turn of the head from the animation's (yaw, pitch; rad)
 var _head_turn: Vector2 = Vector2.ZERO
+
+
+## The stroke is about to change: the chest turns to the new one over `seconds`.
+func begin_change(seconds: float) -> void:
+	_stroke_inertia.begin(seconds)
 
 
 func _process_modification_with_delta(delta: float) -> void:
@@ -41,12 +52,22 @@ func _process_modification_with_delta(delta: float) -> void:
 		skeleton, spine_bones, _running_turn(delta).slerp(Quaternion.IDENTITY, stroke_share)
 	)
 	if stroke_share > 0.0:
-		var wanted: Quaternion = (
-			Quaternion(Vector3.UP, -model.body_yaw)
-			* model.animator.get_stroke_rotation(skeleton, chest)
-		)
-		_turn_chest(skeleton, chest, wanted, stroke_share)
+		_turn_chest(skeleton, chest, _stroke_turn(skeleton, chest, delta), stroke_share)
+	else:
+		_stroke_inertia.reset()
+		_is_chest_turned = false
 	_turn_head(skeleton, delta, 1.0 - stroke_share)
+
+
+## Rotation (in the skeleton's space) the stroke has the chest in. To another stroke's it turns
+## across the net side too: its yaw is carried over apart from its tilt.
+func _stroke_turn(skeleton: Skeleton3D, chest: int, delta: float) -> Quaternion:
+	var in_stroke: Quaternion = model.animator.get_stroke_rotation(skeleton, chest)
+	var ahead: Vector3 = in_stroke * _rest_rotation(skeleton, chest).inverse() * Vector3.BACK
+	var yaw: float = atan2(ahead.x, ahead.z)
+	var tilt: Array[Quaternion] = [Quaternion(Vector3.UP, -yaw) * in_stroke]
+	yaw = _stroke_inertia.apply(tilt, delta, Vector3(0.0, yaw, 0.0)).y
+	return Quaternion(Vector3.UP, yaw - model.body_yaw) * tilt[0]
 
 
 ## Turns the chest `share` of the way to the rotation `wanted` (in the skeleton's space), first
@@ -55,6 +76,11 @@ func _process_modification_with_delta(delta: float) -> void:
 func _turn_chest(skeleton: Skeleton3D, chest: int, wanted: Quaternion, share: float) -> void:
 	var now: Quaternion = _rotation(skeleton, chest)
 	var yaw: float = _net_yaw(skeleton, chest, wanted) - _net_yaw(skeleton, chest, now)
+	if _is_chest_turned:
+		# Where either passes the back it goes on the same way around.
+		yaw = _chest_yaw + wrapf(yaw - _chest_yaw, -PI, PI)
+	_chest_yaw = yaw
+	_is_chest_turned = true
 	var tilt: Quaternion = wanted * now.inverse() * Quaternion(Vector3.UP, -yaw)
 	var turned := Quaternion.IDENTITY
 	for i in spine_bones.size():
@@ -74,14 +100,12 @@ func _net_yaw(skeleton: Skeleton3D, chest: int, rotation: Quaternion) -> float:
 
 ## Turn (in the skeleton's space) of the chest without a stroke.
 func _running_turn(delta: float) -> Quaternion:
+	_facing = lerpf(_facing, float(model.faces_net), 1.0 - exp(-maxf(delta, 0.0) / lean_time))
 	var back: float = clampf(-model.body_yaw * counter_turn, -max_counter_turn, max_counter_turn)
-	if delta > 0.0:
-		var acceleration: Vector3 = (model.velocity - _previous_velocity) / delta
-		acceleration.y = 0.0
-		_previous_velocity = model.velocity
-		_lean = _lean.lerp(
-			acceleration.limit_length(GRAVITY) / GRAVITY, 1.0 - exp(-delta / lean_time)
-		)
+	back *= _facing
+	_lean = _lean.lerp(
+		model.acceleration.limit_length(GRAVITY) / GRAVITY, 1.0 - exp(-maxf(delta, 0.0) / lean_time)
+	)
 	var lean: Vector3 = get_skeleton().global_basis.inverse() * _lean
 	var turn := Quaternion(Vector3.UP, back)
 	var axis: Vector3 = Vector3.UP.cross(lean)
@@ -99,7 +123,7 @@ func _turn_head(skeleton: Skeleton3D, delta: float, share: float) -> void:
 		var rest: Quaternion = _rest_rotation(skeleton, chest)
 		var ahead: Vector3 = _rotation(skeleton, chest) * rest.inverse() * _forward(skeleton)
 		var to_point: Vector3 = (
-			skeleton.global_transform.affine_inverse() * (model.watched_point as Vector3)
+			model.get_seen_transform().affine_inverse() * (model.watched_point as Vector3)
 			- head.origin
 		)
 		var yaw: float = wrapf(atan2(to_point.x, to_point.z) - atan2(ahead.x, ahead.z), -PI, PI)

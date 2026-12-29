@@ -1,18 +1,19 @@
 ## Drives the player AnimationTree: locomotion blending with strokes layered on top (the Stroke
 ## blend, faded in and out here).
-## Locomotion: the idle crossfades into the moving blend space up to walking speed: walking and
-## running forward and backward, and to the side shuffling and, faster, crossing over. The moving
-## clips are gait cycles of equal length that all start at the left foot's touchdown (see
-## AnimationClipImport); the blend space plays them in sync, so blending never mixes different
-## steps, at the cadence of the speed in that direction.
+## Locomotion: standing (at ease or ready) or moving in one of the gaits: walking, jogging and
+## running ahead, backward, and to the side shuffling and, faster, running sideways. A GaitClock
+## chooses the gait and runs its step cycle: the gait clips are cycles of equal length that all
+## start at the left foot's touchdown, and the tree only seeks them to the clock's phase, in the
+## full body as in the legs under a stroke. So blending never mixes different steps, and the clock
+## knows which foot is on the ground.
 ## Strokes: a StrokeBlend plays on a stroke clock this animator runs (the tree only seeks its clips
 ## to it, and the animator fades the stroke in and out by the clock, not by the clips): its speed
 ## can change at any time, and it can hold at a marker, e.g. with the racket taken back (`swing`)
 ## until the forward swing has to start. The blend's marker times (`swing`, `hit`, `toss`, ...) lie
 ## between its two clips' by its weight; each clip is played from its own times so that both reach
-## every marker together. Passing a marker emits `stroke_marker_reached`. While the player runs
-## during a stroke, before or after its hit, the legs and hips run under it; the slower it gets, the
-## more the stroke's own footwork takes over.
+## every marker together. Passing a marker emits `stroke_marker_reached`. While the player moves
+## in the preparation or after the follow-through, the legs and hips take steps under the stroke;
+## for the swing itself the whole body is the stroke's (see STANCE_TIMES).
 ## On top of the tree, the skeleton modifiers turn the chest to where the stroke has it and plant
 ## the feet (see TorsoModifier and FootworkModifier).
 ## Gestures (the split step, bouncing the ball before the serve) play full body over locomotion and
@@ -30,7 +31,7 @@ signal stroke_marker_reached(marker: StringName)
 signal stroke_finished
 
 ## Emitted right before the pose changes suddenly: another stroke or gesture replaces the one
-## playing. The body gets into the new pose over `seconds` (0: as fast as it changes strokes).
+## playing. The body gets into the new pose over `seconds`.
 signal pose_changing(seconds: float)
 
 const HIT_MARKER: StringName = &"hit"
@@ -39,40 +40,25 @@ const TOSS_MARKER: StringName = &"toss"
 const SWING_MARKER: StringName = &"swing"
 
 const READY_ANIMATION: StringName = &"ready"
-## Clips whose cycle time and speed set the cadence, moving forward or backward and to the side
-const WALK_ANIMATION: StringName = &"walk"
-const JOG_ANIMATION: StringName = &"jog"
-const RUN_ANIMATION: StringName = &"run"
-const SHUFFLE_ANIMATION: StringName = &"shuffle_left"
-const CROSSOVER_ANIMATION: StringName = &"crossover_left"
-## Moving slower than this share above the slower clip's speed is blended at it, so the blend never
-## falls between clips of opposite directions.
-const MIN_MOVE_BLEND_FACTOR: float = 1.1
-## The locomotion follows the speed with this time constant (s), and turns its direction at
-## most at LOCOMOTION_TURN_SPEED (rad/s, about as fast as the body turns), so sudden changes
-## crossfade instead of popping. Speed and direction follow separately: a reversal turns the
-## direction around rather than passing through standing still.
-const LOCOMOTION_SMOOTHING_TIME: float = 0.08
-const LOCOMOTION_TURN_SPEED: float = 12.0
-## Below this speed (m/s) the locomotion takes a new direction right away
-const LOCOMOTION_STANDING_SPEED: float = 0.05
-## Below this speed (m/s) the player stands rather than steps: a creeping player would otherwise
-## patter on the spot. The steps fade in from there over STEPPING_FADE (m/s), and the slower the
-## player walks the shorter they are (see _step_share).
-const STEPPING_SPEED: float = 0.15
-const STEPPING_FADE: float = 0.3
-## Seconds it takes to get from standing into stepping and back
-const STEPPING_TIME: float = 0.1
-## Speeds (m/s) between which the legs of a preparing stroke change over from the stroke's stance
-## to running, and the time constant (s) the legs change over with
-const RUNNING_LEGS_SPEED: Vector2 = Vector2(1.0, 2.5)
-const RUNNING_LEGS_TIME: float = 0.1
-## Around the hit the player steps into the stroke's own stance unless it really runs: the legs only
-## go on running between these speeds (m/s) then. The stance is taken from the first to the second
-## of STANCE_TIMES (s from `hit` on the stroke's timeline), and left from the third to the fourth:
-## not before the weight went over onto the front foot and the back foot came through.
-const STANCE_LEGS_SPEED: Vector2 = Vector2(2.6, 4.4)
-const STANCE_TIMES: Vector4 = Vector4(-0.85, -0.5, 0.3, 0.6)
+const AHEAD_GAITS: Array[StringName] = [&"walk", &"jog", &"run"]
+const BACK_GAITS: Array[StringName] = [&"walk_backward", &"run_backward"]
+const LEFT_GAITS: Array[StringName] = [&"shuffle_left", &"crossover_left"]
+const RIGHT_GAITS: Array[StringName] = [&"shuffle_right", &"crossover_right"]
+## Speeds (m/s) between which the legs of a stroke change over from its stance to the gait, and the
+## time constants (s) they take up steps with and stop with. A player who moves takes steps: in the
+## stroke's stance it would slide over the court.
+const RUNNING_LEGS_SPEED: Vector2 = Vector2(0.6, 1.3)
+const RUNNING_LEGS_TIME: Vector2 = Vector2(0.07, 0.14)
+## Around the hit the whole body is the stroke's, however fast the player moves: it rather slides a
+## bit than swings on running legs. The stance is taken from the first to the second of these times
+## (s from the hit), and left from the third to the fourth. It follows within STANCE_EASE_TIME (s):
+## when the ball comes is known better only after its bounce.
+const STANCE_TIMES: Vector4 = Vector4(-0.75, -0.45, 0.3, 0.6)
+const STANCE_EASE_TIME: float = 0.2
+## A player at speed runs on longer and takes the stance as it brakes, or at the latest, and leaves
+## it, at these times: fully from the second of these speeds (m/s) on
+const FAST_STANCE_TIMES: Vector4 = Vector4(-0.45, -0.2, 0.2, 0.45)
+const FAST_STANCE_SPEED: Vector2 = Vector2(2.0, 4.5)
 ## Seconds of the stroke's timeline after `hit` that play before the stroke may start to fade out:
 ## a clip ending soon after its hit (e.g. at the top of its follow-through) holds its last pose
 ## while it fades, so the follow-through is not faded away.
@@ -81,9 +67,12 @@ const MIN_FOLLOW_THROUGH: float = 0.3
 ## to its end before the fade takes it.
 const FADE_BEFORE_END: float = 0.4
 
-## Speeds (m/s) between which a player shuffling with the racket ready in front of it starts to
-## swing its arms, running
-const RUNNING_ARMS_SPEED: Vector2 = Vector2(3.6, 4.8)
+## Seconds of a stroke that cannot be skipped unseen
+const SEEN_SKIP: float = 0.03
+
+## A player holding the racket ready in front of it starts to swing its arms, running, as the gait
+## comes to clips of these speeds (m/s).
+const RUNNING_ARMS_SPEED: Vector2 = Vector2(2.6, 3.8)
 
 ## Both locomotion branches: the full body and the legs running under a stroke
 const _LOCOMOTION_BRANCHES: Array[String] = ["Locomotion", "LegLocomotion"]
@@ -98,18 +87,24 @@ const _LOW_SEEK: StringName = &"parameters/LowSeek/seek_request"
 const _HIGH_SEEK: StringName = &"parameters/HighSeek/seek_request"
 const _STROKE_SELECT_NODE: StringName = &"LowSelect"
 const _WAIT_SELECT: String = "parameters/%s/WaitSelect/transition_request"
+const _GAIT_SEEK: String = "parameters/%s/GaitSeek/seek_request"
 const _GESTURE_BLEND: StringName = &"parameters/Gesture/blend_amount"
 const _GESTURE_CLOCK: StringName = &"parameters/GestureClock/scale"
 const _GESTURE_SELECT: StringName = &"parameters/GestureSelect/transition_request"
 const _GESTURE_SEEK: StringName = &"parameters/GestureSeek/seek_request"
 
 ## Seconds a stroke fades in over when it starts, and out over when it ends
-@export var stroke_fade_in_time: float = 0.2
-@export var stroke_fade_out_time: float = 0.35
+@export var stroke_fade_in_time: float = 0.35
+@export var stroke_fade_out_time: float = 0.5
+## Seconds the body takes from one stroke into another
+@export var stroke_change_time: float = 0.4
+## Shares of the time left until contact a stroke fades in, or changes, within at most: it is there
+## when the racket meets the ball
+@export_range(0.1, 1.0, 0.05) var share_until_contact: float = 0.6
 ## Seconds a swing played faster than natural takes to slow down to its natural speed after the hit
 @export var follow_through_ease_time: float = 0.25
 ## Seconds a gesture fades in and out over
-@export var gesture_fade_in_time: float = 0.12
+@export var gesture_fade_in_time: float = 0.18
 @export var gesture_fade_out_time: float = 0.3
 ## Seconds a standing player takes to get into or out of the ready stance
 @export var ready_stance_time: float = 0.35
@@ -126,6 +121,21 @@ var waiting_animation: StringName = READY_ANIMATION:
 			set(_WAIT_SELECT % branch, String(value))
 ## Whether the player plays left-handed: the clips are mirrored (see MirrorModifier)
 var left_handed: bool = false
+## The gait the player moves in and its step cycle
+var gait_clock: GaitClock
+## Seconds the engine draws what moves in the physics behind it: a marker is passed that much
+## before the pose shows it, so the ball seen meets the racket seen
+var drawing_delay: float = 1.0 / Engine.physics_ticks_per_second
+## Way (m, in the world) the strokes have taken the player that it is still to be moved on by (see
+## _carry_on)
+var carried_way: Vector3 = Vector3.ZERO
+## Share in [0, 1] of the gait in what the legs do: the rest is standing, a stroke or a gesture
+var gait_share: float:
+	get = _compute_gait_share
+## Share in [0, 1] of the stroke's stance the player has taken for the hit
+var stance_share: float:
+	get:
+		return clampf(_stance.value.x, 0.0, 1.0)
 
 ## Stroke playing (also while it fades out), null when none is
 var _stroke: StrokeBlend = null
@@ -141,7 +151,10 @@ var _fade_end_time: float = 0.0
 var _stroke_released: bool = false
 ## Rotation of the bone get_stroke_rotation was last asked for
 var _last_stroke_rotation := Quaternion.IDENTITY
-## Share of the legs running under the stroke (see RUNNING_LEGS_SPEED)
+## Share of the legs that take steps for the speed the player moves with (see RUNNING_LEGS_SPEED),
+## and what the stroke's stance leaves of it
+var _stepping_legs: float = 0.0
+var _stance := SmoothFollow.new(Vector3.ZERO)
 var _running_legs: float = 0.0
 ## Key times (s) of the two clips and of the blend: start, markers by time, end
 var _low_keys: PackedFloat32Array
@@ -161,40 +174,23 @@ var _gesture_fade_in: float = 0.0
 var _gesture_weight: float = 0.0
 ## Share in [0, 1] of the ready stance over standing at ease
 var _ready_weight: float = 0.0
-## Share in [0, 1] of the stroke over locomotion
+## Share in [0, 1] of the stroke over locomotion, and the seconds it fades in over
 var _stroke_weight: float = 0.0
-## Locomotion velocity (m/s) the animation follows, smoothed
+var _stroke_fade_in: float = 0.35
+## Velocity (m/s, x = right, y = ahead) the player moves with, relative to where its legs are turned
 var _locomotion_velocity: Vector2 = Vector2.ZERO
-## Share of the steps over standing, following _step_share
-var _stepping: float = 0.0
-## The gaits forward and to the side, from the slowest to the fastest
-var _forward_gaits: Array[Gait]
-var _side_gaits: Array[Gait]
-## Length (s) of the gait cycle clips
-var _gait_cycle_length: float
 
-
-## Speed (m/s) of a gait clip and the distance (m) it covers in a cycle.
-class Gait:
-	var speed: float
-	var stride: float
-
-	func _init(clip: Animation) -> void:
-		speed = clip.get_meta(&"travel_speed")
-		stride = speed * float(clip.get_meta(&"cycle_time"))
+## Length (s) of the gait clips
+var _gait_length: float = 1.0
 
 
 func _ready() -> void:
-	var walk: Animation = get_animation(WALK_ANIMATION)
-	_forward_gaits = [
-		Gait.new(walk),
-		Gait.new(get_animation(JOG_ANIMATION)),
-		Gait.new(get_animation(RUN_ANIMATION))
-	]
-	_side_gaits = [
-		Gait.new(get_animation(SHUFFLE_ANIMATION)), Gait.new(get_animation(CROSSOVER_ANIMATION))
-	]
-	_gait_cycle_length = walk.length
+	gait_clock = GaitClock.new(
+		_load_gaits(AHEAD_GAITS),
+		_load_gaits(LEFT_GAITS),
+		_load_gaits(BACK_GAITS),
+		_load_gaits(RIGHT_GAITS)
+	)
 	callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
 	set(_STROKE_CLOCK, 0.0)
 	set(_STROKE_BLEND, 0.0)
@@ -206,103 +202,89 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if not active:
 		return
+	gait_clock.left_handed = left_handed
+	gait_clock.advance(_locomotion_velocity, delta)
+	_apply_locomotion()
 	_advance_stroke(delta)
+	var stance: float = _stance_weight()
 	_fade_stroke(delta)
 	_update_running_legs(delta)
+	_carry_on(stance - _stance_weight())
 	_advance_gesture(delta)
 	_ready_weight = move_toward(_ready_weight, float(ready_stance), delta / ready_stance_time)
 	_apply_ready_weight()
 	advance(delta)
 
 
-## Moves the locomotion toward the velocity (m/s) relative to where the body faces (x = right,
-## y = forward).
-func set_locomotion(velocity: Vector2, delta: float) -> void:
-	if left_handed:
-		velocity.x = -velocity.x
-	var follow: float = 1.0 - exp(-delta / LOCOMOTION_SMOOTHING_TIME)
-	var speed: float = lerpf(_locomotion_velocity.length(), velocity.length(), follow)
-	var direction: float = _locomotion_velocity.angle()
-	if _locomotion_velocity.length() < LOCOMOTION_STANDING_SPEED:
-		direction = velocity.angle()
-	elif velocity != Vector2.ZERO:
-		var max_turn: float = LOCOMOTION_TURN_SPEED * delta
-		direction += clampf(wrapf(velocity.angle() - direction, -PI, PI), -max_turn, max_turn)
-	_stepping = lerpf(
-		_stepping,
-		_step_share(Vector2.from_angle(direction) * speed),
-		1.0 - exp(-delta / STEPPING_TIME)
-	)
-	_apply_locomotion(Vector2.from_angle(direction) * speed)
-
-
-func _apply_locomotion(velocity: Vector2) -> void:
+## Moves with the velocity (m/s) relative to where the legs are turned to (x = right, y = ahead).
+func set_locomotion(velocity: Vector2) -> void:
 	_locomotion_velocity = velocity
-	var speed: float = velocity.length()
+
+
+func _apply_locomotion() -> void:
 	for branch in _LOCOMOTION_BRANCHES:
-		set("parameters/%s/Moving/blend_amount" % branch, _stepping)
-		set("parameters/%s/Cadence/scale" % branch, _cadence(velocity) * _gait_cycle_length)
-		if speed > 0.0:
-			set(
-				"parameters/%s/Move/blend_position" % branch,
-				velocity / speed * maxf(speed, _slow_speed(velocity) * MIN_MOVE_BLEND_FACTOR)
-			)
+		set("parameters/%s/Moving/blend_amount" % branch, gait_clock.stepping)
+		set("parameters/%s/Move/blend_position" % branch, gait_clock.get_blend_position())
+		set(_GAIT_SEEK % branch, gait_clock.phase * _gait_length)
 
 
-## Lets the legs run under a stroke as far as the player runs; otherwise they follow the stroke's
-## footwork.
+## The gait's part in what the legs do.
+func _compute_gait_share() -> float:
+	var stroke_share: float = get_stroke_share()
+	var gesture_share: float = smoothstep(0.0, 1.0, _gesture_weight) * (1.0 - stroke_share)
+	return gait_clock.stepping * lerpf(1.0, _running_legs, stroke_share + gesture_share)
+
+
+func _load_gaits(names: Array[StringName]) -> Array[Gait]:
+	var gaits: Array[Gait] = []
+	for gait_name in names:
+		var clip: Animation = get_animation(gait_name)
+		_gait_length = clip.length
+		gaits.append(Gait.new(clip))
+	return gaits
+
+
+## Lets the legs take steps under a stroke as far as the player moves; otherwise they follow the
+## stroke's footwork.
 func _update_running_legs(delta: float) -> void:
-	var speeds: Vector2 = RUNNING_LEGS_SPEED.lerp(STANCE_LEGS_SPEED, _stance_share())
-	var running: float = smoothstep(speeds.x, speeds.y, _locomotion_velocity.length())
+	var speeds: Vector2 = RUNNING_LEGS_SPEED
+	var stepping: float = smoothstep(speeds.x, speeds.y, _locomotion_velocity.length())
+	var time: float = RUNNING_LEGS_TIME.x if stepping > _stepping_legs else RUNNING_LEGS_TIME.y
+	_stepping_legs = lerpf(_stepping_legs, stepping, 1.0 - exp(-delta / time))
+	_running_legs = _stepping_legs
 	if _gesture_walks and not _gesture.is_empty():
-		running = maxf(running, _stepping)
-	_running_legs = lerpf(_running_legs, running, 1.0 - exp(-delta / RUNNING_LEGS_TIME))
+		_running_legs = maxf(_running_legs, gait_clock.stepping)
+	_stance.follow(Vector3(_wanted_stance(), 0.0, 0.0), delta, STANCE_EASE_TIME)
+	_running_legs *= 1.0 - stance_share
 	set(_RUNNING_LEGS, _running_legs)
 
 
-## Share in [0, 1] the player stands in the stroke's stance by now (see STANCE_TIMES).
-func _stance_share() -> float:
+## Share of its stance the stroke calls for by now (see STANCE_TIMES).
+func _wanted_stance() -> float:
 	if not _stroke:
 		return 0.0
 	var time: float = _stroke_time - _key_time(HIT_MARKER)
-	var taken: float = smoothstep(STANCE_TIMES.x, STANCE_TIMES.y, time)
-	return taken * (1.0 - smoothstep(STANCE_TIMES.z, STANCE_TIMES.w, time))
-
-
-## Share of the steps over standing at `velocity` (m/s): full from the slower gait's speed on.
-func _step_share(velocity: Vector2) -> float:
-	var speed: float = velocity.length()
-	var share: float = clampf(speed / _slow_speed(velocity), 0.0, 1.0)
-	return sqrt(share) * smoothstep(STEPPING_SPEED, STEPPING_SPEED + STEPPING_FADE, speed)
-
-
-## Share of the sideways gaits over the forward ones moving at `velocity`.
-func _side_share(velocity: Vector2) -> float:
-	return velocity.normalized().x ** 2
-
-
-## Speed (m/s) of the slower gait in the direction of `velocity`.
-func _slow_speed(velocity: Vector2) -> float:
-	return lerpf(_forward_gaits[0].speed, _side_gaits[0].speed, _side_share(velocity))
-
-
-## Gait cycles per second at `velocity` (m/s): as many as cover the ground with the stride the
-## blended clips have, so that the feet do not slide.
-func _cadence(velocity: Vector2) -> float:
-	var speed: float = velocity.length()
-	var stride: float = lerpf(
-		_stride(_forward_gaits, speed), _stride(_side_gaits, speed), _side_share(velocity)
+	if time < 0.0:
+		time = -_seconds_to_hit()
+	var fast: float = smoothstep(
+		FAST_STANCE_SPEED.x, FAST_STANCE_SPEED.y, _locomotion_velocity.length()
 	)
-	return speed / (stride * maxf(_stepping, 0.3))
+	var times: Vector4 = STANCE_TIMES.lerp(FAST_STANCE_TIMES, fast)
+	var taken: float = smoothstep(times.x, times.y, time)
+	if _stroke_fading:
+		# A swing given up lets the player run on.
+		taken *= get_stroke_share()
+	return taken * (1.0 - smoothstep(times.z, times.w, time))
 
 
-## Distance (m) covered in a cycle of the blend of the two of `gaits` around `speed`.
-func _stride(gaits: Array[Gait], speed: float) -> float:
-	for i in range(1, gaits.size()):
-		if speed < gaits[i].speed:
-			var share: float = inverse_lerp(gaits[i - 1].speed, gaits[i].speed, speed)
-			return lerpf(gaits[i - 1].stride, gaits[i].stride, maxf(share, 0.0))
-	return gaits[-1].stride
+## Seconds until `hit`: the take-back plays at the speed of the clock, a forward swing still to come
+## at its natural one.
+func _seconds_to_hit() -> float:
+	var hit: float = _key_time(HIT_MARKER)
+	if _stroke_released or _stroke_speed < 0.01 or not has_marker(_stroke, SWING_MARKER):
+		return (hit - _stroke_time) / maxf(_stroke_speed, 0.01)
+	var swing: float = _key_time(SWING_MARKER)
+	return maxf(swing - _stroke_time, 0.0) / _stroke_speed + hit - swing
 
 
 ## Plays the gesture `animation` `plays` times in a row, fading in over `fade_in_time` (s; by
@@ -395,8 +377,6 @@ func has_marker(stroke: StrokeBlend, marker: StringName) -> bool:
 func play_stroke(
 	stroke: StrokeBlend, speed: float = 1.0, start_time: float = 0.0, hold_marker := &""
 ) -> void:
-	if _stroke_weight > 0.0:
-		pose_changing.emit(0.0)
 	_stroke = stroke
 	_stroke_speed = speed
 	_hold_marker = hold_marker
@@ -404,6 +384,9 @@ func play_stroke(
 	_stroke_fading = false
 	_set_stroke_keys()
 	_stroke_time = start_time
+	_stroke_fade_in = _until_contact(stroke_fade_in_time)
+	if _stroke_weight > 0.0:
+		pose_changing.emit(_until_contact(stroke_change_time))
 	set(_LOW_SELECT, String(stroke.low.animation))
 	set(_HIGH_SELECT, String(stroke.high.animation))
 	set(_HEIGHT_BLEND, stroke.weight)
@@ -414,11 +397,11 @@ func play_stroke(
 ## markers) instead of the playing stroke, as far through it as the playing stroke is: at the
 ## same share between the same markers.
 func change_stroke(stroke: StrokeBlend) -> void:
-	pose_changing.emit(0.0)
 	var previous_keys: PackedFloat32Array = _blend_keys
 	_stroke = stroke
 	_set_stroke_keys()
 	_remap_stroke_time(previous_keys)
+	pose_changing.emit(_until_contact(stroke_change_time))
 	set(_LOW_SELECT, String(stroke.low.animation))
 	set(_HIGH_SELECT, String(stroke.high.animation))
 	set(_HEIGHT_BLEND, stroke.weight)
@@ -449,7 +432,10 @@ func release_stroke(speed: float) -> void:
 ## Jumps the stroke clock forward to `time` (s on the stroke's timeline); markers before it do
 ## not fire.
 func skip_stroke_to(time: float) -> void:
+	var is_seen: bool = time - _stroke_time > SEEN_SKIP
 	_stroke_time = maxf(_stroke_time, time)
+	if is_seen:
+		pose_changing.emit(_until_contact(stroke_change_time))
 	_seek_stroke()
 
 
@@ -508,7 +494,7 @@ func get_stroke_rotation(skeleton: Skeleton3D, bone: int) -> Quaternion:
 
 ## Seconds until the playing stroke reaches `marker` at its current speed.
 func seconds_until_marker(marker: StringName) -> float:
-	return (_key_time(marker) - _stroke_time) / _stroke_speed
+	return (_key_time(marker) - _stroke_time) / _stroke_speed - drawing_delay
 
 
 ## Seconds since the racket met the ball in the playing stroke, negative before it; INF without one
@@ -534,7 +520,7 @@ func get_snapshot() -> Dictionary:
 		}
 	return {
 		"locomotion": _locomotion_velocity,
-		"stepping": _stepping,
+		"gait": gait_clock.get_state(),
 		"stroke": stroke_snapshot,
 		"gesture": get_gesture(),
 		"gesture_time": _gesture_time,
@@ -546,8 +532,9 @@ func get_snapshot() -> Dictionary:
 
 ## Reproduce a pose recorded with `get_snapshot` (used by replays).
 func apply_snapshot(snapshot: Dictionary) -> void:
-	_stepping = snapshot["stepping"]
-	_apply_locomotion(snapshot["locomotion"])
+	_locomotion_velocity = snapshot["locomotion"]
+	gait_clock.set_state(snapshot["gait"])
+	_apply_locomotion()
 	_apply_gesture_snapshot(snapshot)
 	var stroke_snapshot: Dictionary = snapshot["stroke"]
 	if stroke_snapshot.is_empty():
@@ -585,8 +572,9 @@ func _advance_stroke(delta: float) -> void:
 	_seek_stroke()
 	if _stroke_fading:
 		return
+	var lead: float = drawing_delay * _stroke_speed
 	for marker in _marker_names:
-		var marker_time: float = _key_time(marker)
+		var marker_time: float = _key_time(marker) - lead
 		if previous_time < marker_time and marker_time <= _stroke_time:
 			stroke_marker_reached.emit(marker)
 	if _stroke and _stroke_time >= _fade_start_time():
@@ -605,10 +593,53 @@ func _fade_start_time() -> float:
 ## Fades the stroke in while it plays and out once it fades (or is gone).
 func _fade_stroke(delta: float) -> void:
 	if _stroke and not _stroke_fading:
-		_stroke_weight = minf(_stroke_weight + delta / stroke_fade_in_time, 1.0)
+		_stroke_weight = minf(_stroke_weight + delta / _stroke_fade_in, 1.0)
 	else:
 		_stroke_weight = maxf(_stroke_weight - delta / stroke_fade_out_time, 0.0)
 	set(_STROKE_BLEND, smoothstep(0.0, 1.0, _stroke_weight))
+
+
+## Share of the stroke's own stance in the pose of the hips and legs
+func _stance_weight() -> float:
+	return get_stroke_share() * (1.0 - _running_legs)
+
+
+## A stroke that ends away from where it began (a serve lands in the court) leaves the player there:
+## while its stance gives way, by `left` now, the player itself moves on by what the body loses.
+func _carry_on(left: float) -> void:
+	if not _stroke or is_zero_approx(left) or _stroke_time < _key_time(HIT_MARKER):
+		return
+	var skeleton: Skeleton3D = get_node(root_node).get_node("%GeneralSkeleton")
+	var way: Vector3 = _stroke_hips(skeleton, get_stroke_clip_times())
+	# A server has stood where the serve begins, any other stroke brought the player there itself.
+	if not has_marker(_stroke, TOSS_MARKER):
+		way -= _stroke_hips(skeleton, Vector2.ZERO)
+	way.y = 0.0
+	if left_handed:
+		way = MirrorModifier.MIRROR * way
+	carried_way += skeleton.global_basis * way * left
+
+
+## Where the hips are in the stroke's clips at `times`.
+func _stroke_hips(skeleton: Skeleton3D, times: Vector2) -> Vector3:
+	var pose: Transform3D = ClipPose.blended_bone_pose(
+		get_animation(_stroke.low.animation),
+		times.x,
+		get_animation(_stroke.high.animation),
+		times.y,
+		_stroke.weight,
+		skeleton,
+		skeleton.find_bone(FootworkModifier.HIPS_BONE)
+	)
+	return pose.origin
+
+
+## `seconds`, or less when the racket meets the ball soon.
+func _until_contact(seconds: float) -> float:
+	var left: float = _key_time(HIT_MARKER) - _stroke_time
+	if left <= 0.0:
+		return seconds
+	return clampf(left / maxf(_stroke_speed, 0.01) * share_until_contact, 0.05, seconds)
 
 
 func _is_stroke_fading_in() -> bool:
@@ -643,10 +674,10 @@ func _apply_ready_weight() -> void:
 	for branch in _LOCOMOTION_BRANCHES:
 		set("parameters/%s/Stance/blend_amount" % branch, get_ready_share())
 	var running: float = smoothstep(
-		RUNNING_ARMS_SPEED.x, RUNNING_ARMS_SPEED.y, _locomotion_velocity.length()
+		RUNNING_ARMS_SPEED.x, RUNNING_ARMS_SPEED.y, gait_clock.get_blend_position().length()
 	)
 	# Standing, the arms are those of the loop the player waits in.
-	set(_READY_ARMS, get_ready_share() * (1.0 - running) * _stepping)
+	set(_READY_ARMS, get_ready_share() * (1.0 - running) * gait_clock.stepping)
 
 
 func _apply_gesture_snapshot(snapshot: Dictionary) -> void:

@@ -13,6 +13,7 @@
 radius = 0.04
 
 [node name="Ball" type="CharacterBody3D" unique_id=1405282757]
+physics_interpolation_mode = 1
 script = ExtResource("1")
 
 [node name="TennisBall" parent="." unique_id=1368146021 instance=ExtResource("2_ix6ww")]
@@ -21,6 +22,7 @@ script = ExtResource("1")
 shape = SubResource("3")
 
 [node name="Streak" type="MeshInstance3D" parent="." node_paths=PackedStringArray("ball")]
+physics_interpolation_mode = 2
 material_override = ExtResource("4_streak")
 cast_shadow = 0
 script = ExtResource("3_streak")

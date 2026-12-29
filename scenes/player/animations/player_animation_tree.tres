@@ -2156,7 +2156,7 @@ animation = &"zverev_serve"
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_high_zverev_serve_2"]
 animation = &"zverev_serve_2"
 
-[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_nowfb"]
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_nowfb"]
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_yewcw"]
 animation = &"idle"
@@ -2191,24 +2191,25 @@ animation = &"jog"
 [sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_3tt45"]
 min_space = Vector2(-5, -5)
 max_space = Vector2(5, 5)
-sync_mode = 1
+sync_mode = 3
+cyclic_length = 1.0
 blend_point_0/node = SubResource("AnimationNodeAnimation_sqj06")
-blend_point_0/pos = Vector2(0, 1.29)
+blend_point_0/pos = Vector2(0, 1.8)
 blend_point_0/name = &"walk"
 blend_point_1/node = SubResource("AnimationNodeAnimation_qkwjg")
-blend_point_1/pos = Vector2(0, 4.55)
+blend_point_1/pos = Vector2(0, 4.62)
 blend_point_1/name = &"run"
 blend_point_2/node = SubResource("AnimationNodeAnimation_v5hjg")
-blend_point_2/pos = Vector2(-2.3, 0)
+blend_point_2/pos = Vector2(-2.46, 0)
 blend_point_2/name = &"shuffle_left"
 blend_point_3/node = SubResource("AnimationNodeAnimation_umkf2")
-blend_point_3/pos = Vector2(-3.2, 0)
+blend_point_3/pos = Vector2(-4.7, 0)
 blend_point_3/name = &"crossover_left"
 blend_point_4/node = SubResource("AnimationNodeAnimation_1mnt1")
-blend_point_4/pos = Vector2(2.3, 0)
+blend_point_4/pos = Vector2(2.46, 0)
 blend_point_4/name = &"shuffle_right"
 blend_point_5/node = SubResource("AnimationNodeAnimation_2occb")
-blend_point_5/pos = Vector2(3.2, 0)
+blend_point_5/pos = Vector2(4.7, 0)
 blend_point_5/name = &"crossover_right"
 blend_point_6/node = SubResource("AnimationNodeAnimation_we5au")
 blend_point_6/pos = Vector2(0, -1.81)
@@ -2217,7 +2218,7 @@ blend_point_7/node = SubResource("AnimationNodeAnimation_0bmij")
 blend_point_7/pos = Vector2(0, -2.95)
 blend_point_7/name = &"run_backward"
 blend_point_8/node = SubResource("AnimationNodeAnimation_jog_3tt45")
-blend_point_8/pos = Vector2(0, 2.77)
+blend_point_8/pos = Vector2(0, 2.68)
 blend_point_8/name = &"jog"
 triangles = PackedInt32Array(0, 2, 6, 0, 4, 6, 2, 3, 7, 2, 6, 7, 4, 5, 7, 4, 6, 7, 4, 5, 8, 1, 5, 8, 0, 4, 8, 2, 3, 8, 1, 3, 8, 0, 2, 8)
 
@@ -2276,8 +2277,8 @@ nodes/Idle/node = SubResource("AnimationNodeAnimation_yewcw")
 nodes/Idle/position = Vector2(0, -200)
 nodes/Move/node = SubResource("AnimationNodeBlendSpace2D_3tt45")
 nodes/Move/position = Vector2(0, 100)
-nodes/Cadence/node = SubResource("AnimationNodeTimeScale_nowfb")
-nodes/Cadence/position = Vector2(250, 100)
+nodes/GaitSeek/node = SubResource("AnimationNodeTimeSeek_nowfb")
+nodes/GaitSeek/position = Vector2(250, 100)
 nodes/Moving/node = SubResource("AnimationNodeBlend2_atuv1")
 nodes/Moving/position = Vector2(480, 0)
 nodes/Ready/node = SubResource("AnimationNodeAnimation_n52i6")
@@ -2296,9 +2297,9 @@ nodes/ReturnTall/node = SubResource("AnimationNodeAnimation_legs_return_tall")
 nodes/ReturnTall/position = Vector2(-350, 240)
 nodes/RallyHop/node = SubResource("AnimationNodeAnimation_legs_rally_hop")
 nodes/RallyHop/position = Vector2(-350, 400)
-node_connections = [&"output", 0, &"Moving", &"Cadence", 0, &"Move", &"Moving", 0, &"Stance", &"Moving", 1, &"Cadence", &"Stance", 0, &"Idle", &"Stance", 1, &"WaitSelect", &"WaitSelect", 0, &"Ready", &"WaitSelect", 1, &"ReturnSway", &"WaitSelect", 2, &"ReturnTwirl", &"WaitSelect", 3, &"ReturnWide", &"WaitSelect", 4, &"ReturnTall", &"WaitSelect", 5, &"RallyHop"]
+node_connections = [&"output", 0, &"Moving", &"GaitSeek", 0, &"Move", &"Moving", 0, &"Stance", &"Moving", 1, &"GaitSeek", &"Stance", 0, &"Idle", &"Stance", 1, &"WaitSelect", &"WaitSelect", 0, &"Ready", &"WaitSelect", 1, &"ReturnSway", &"WaitSelect", 2, &"ReturnTwirl", &"WaitSelect", 3, &"ReturnWide", &"WaitSelect", 4, &"ReturnTall", &"WaitSelect", 5, &"RallyHop"]
 
-[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_cadence"]
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_cadence"]
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_vliv1"]
 animation = &"idle"
@@ -2333,24 +2334,25 @@ animation = &"jog"
 [sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_3ltei"]
 min_space = Vector2(-5, -5)
 max_space = Vector2(5, 5)
-sync_mode = 1
+sync_mode = 3
+cyclic_length = 1.0
 blend_point_0/node = SubResource("AnimationNodeAnimation_gwalk")
-blend_point_0/pos = Vector2(0, 1.29)
+blend_point_0/pos = Vector2(0, 1.8)
 blend_point_0/name = &"walk"
 blend_point_1/node = SubResource("AnimationNodeAnimation_g00t3")
-blend_point_1/pos = Vector2(0, 4.55)
+blend_point_1/pos = Vector2(0, 4.62)
 blend_point_1/name = &"run"
 blend_point_2/node = SubResource("AnimationNodeAnimation_swlft")
-blend_point_2/pos = Vector2(-2.3, 0)
+blend_point_2/pos = Vector2(-2.46, 0)
 blend_point_2/name = &"shuffle_left"
 blend_point_3/node = SubResource("AnimationNodeAnimation_civy7")
-blend_point_3/pos = Vector2(-3.2, 0)
+blend_point_3/pos = Vector2(-4.7, 0)
 blend_point_3/name = &"crossover_left"
 blend_point_4/node = SubResource("AnimationNodeAnimation_swrgt")
-blend_point_4/pos = Vector2(2.3, 0)
+blend_point_4/pos = Vector2(2.46, 0)
 blend_point_4/name = &"shuffle_right"
 blend_point_5/node = SubResource("AnimationNodeAnimation_k3ymg")
-blend_point_5/pos = Vector2(3.2, 0)
+blend_point_5/pos = Vector2(4.7, 0)
 blend_point_5/name = &"crossover_right"
 blend_point_6/node = SubResource("AnimationNodeAnimation_wback")
 blend_point_6/pos = Vector2(0, -1.81)
@@ -2359,7 +2361,7 @@ blend_point_7/node = SubResource("AnimationNodeAnimation_rback")
 blend_point_7/pos = Vector2(0, -2.95)
 blend_point_7/name = &"run_backward"
 blend_point_8/node = SubResource("AnimationNodeAnimation_jog_3ltei")
-blend_point_8/pos = Vector2(0, 2.77)
+blend_point_8/pos = Vector2(0, 2.68)
 blend_point_8/name = &"jog"
 triangles = PackedInt32Array(0, 2, 6, 0, 4, 6, 2, 3, 7, 2, 6, 7, 4, 5, 7, 4, 6, 7, 4, 5, 8, 1, 5, 8, 0, 4, 8, 2, 3, 8, 1, 3, 8, 0, 2, 8)
 
@@ -2418,8 +2420,8 @@ nodes/Idle/node = SubResource("AnimationNodeAnimation_vliv1")
 nodes/Idle/position = Vector2(0, -200)
 nodes/Move/node = SubResource("AnimationNodeBlendSpace2D_3ltei")
 nodes/Move/position = Vector2(0, 100)
-nodes/Cadence/node = SubResource("AnimationNodeTimeScale_cadence")
-nodes/Cadence/position = Vector2(250, 100)
+nodes/GaitSeek/node = SubResource("AnimationNodeTimeSeek_cadence")
+nodes/GaitSeek/position = Vector2(250, 100)
 nodes/Moving/node = SubResource("AnimationNodeBlend2_moving")
 nodes/Moving/position = Vector2(480, 0)
 nodes/Ready/node = SubResource("AnimationNodeAnimation_w63e4")
@@ -2438,7 +2440,7 @@ nodes/ReturnTall/node = SubResource("AnimationNodeAnimation_body_return_tall")
 nodes/ReturnTall/position = Vector2(-350, 240)
 nodes/RallyHop/node = SubResource("AnimationNodeAnimation_body_rally_hop")
 nodes/RallyHop/position = Vector2(-350, 400)
-node_connections = [&"output", 0, &"Moving", &"Cadence", 0, &"Move", &"Moving", 0, &"Stance", &"Moving", 1, &"Cadence", &"Stance", 0, &"Idle", &"Stance", 1, &"WaitSelect", &"WaitSelect", 0, &"Ready", &"WaitSelect", 1, &"ReturnSway", &"WaitSelect", 2, &"ReturnTwirl", &"WaitSelect", 3, &"ReturnWide", &"WaitSelect", 4, &"ReturnTall", &"WaitSelect", 5, &"RallyHop"]
+node_connections = [&"output", 0, &"Moving", &"GaitSeek", 0, &"Move", &"Moving", 0, &"Stance", &"Moving", 1, &"GaitSeek", &"Stance", 0, &"Idle", &"Stance", 1, &"WaitSelect", &"WaitSelect", 0, &"Ready", &"WaitSelect", 1, &"ReturnSway", &"WaitSelect", 2, &"ReturnTwirl", &"WaitSelect", 3, &"ReturnWide", &"WaitSelect", 4, &"ReturnTall", &"WaitSelect", 5, &"RallyHop"]
 
 [sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_ubl1x"]
 

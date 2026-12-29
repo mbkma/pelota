@@ -3,10 +3,8 @@
 [ext_resource type="Script" uid="uid://bttwt1k5vtg1e" path="res://scenes/tools/animation_viewer/animation_viewer.gd" id="1_viewer"]
 [ext_resource type="PackedScene" uid="uid://b5t7f8r1backb" path="res://scenes/player/model.tscn" id="2_model"]
 [ext_resource type="PackedScene" uid="uid://b2t51ehdhdsfk" path="res://scenes/ball/ball.tscn" id="3_ball"]
-[ext_resource type="Resource" uid="uid://b2lg67qebbxj" path="res://scenes/player/resources/stroke_styles/sinner.tres" id="4_sinner"]
-[ext_resource type="Resource" uid="uid://buo4d7dwp0q0" path="res://scenes/player/resources/stroke_styles/zverev.tres" id="5_zverev"]
-[ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/medvedev.tres" id="7_medvedev"]
-[ext_resource type="Script" uid="uid://cd7gmjbx4gtio" path="res://scenes/player/stroke_style.gd" id="6_style"]
+[ext_resource type="PackedScene" path="res://scenes/tools/animation_viewer/animation_browser.tscn" id="4_browser"]
+[ext_resource type="Resource" uid="uid://c731jty5tjwui" path="res://scenes/player/racket/designs/head_speed.tres" id="5_racket"]
 
 [sub_resource type="Environment" id="Environment_viewer"]
 background_mode = 1
@@ -30,7 +28,7 @@ size = Vector2(30, 30)
 process_priority = 100
 script = ExtResource("1_viewer")
 ball_scene = ExtResource("3_ball")
-stroke_styles = Array[ExtResource("6_style")]([ExtResource("4_sinner"), ExtResource("5_zverev"), ExtResource("7_medvedev")])
+default_racket = ExtResource("5_racket")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=388206957]
 environment = SubResource("Environment_viewer")
@@ -73,29 +71,92 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Sidebar" type="PanelContainer" parent="UI/Root" unique_id=209539079]
+[node name="Left" type="PanelContainer" parent="UI/Root" unique_id=1096550604]
 layout_mode = 1
 anchors_preset = 9
 anchor_bottom = 1.0
 offset_left = 8.0
 offset_top = 8.0
-offset_right = 248.0
+offset_right = 408.0
 offset_bottom = -112.0
 grow_vertical = 2
 
-[node name="VBox" type="VBoxContainer" parent="UI/Root/Sidebar" unique_id=1358899381]
-layout_mode = 2
-
-[node name="AnimationsLabel" type="Label" parent="UI/Root/Sidebar/VBox" unique_id=1305834326]
-layout_mode = 2
-text = "Animations"
-
-[node name="Animations" type="ItemList" parent="UI/Root/Sidebar/VBox" unique_id=434460065]
+[node name="Browser" parent="UI/Root/Left" unique_id=1045359952 instance=ExtResource("4_browser")]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_vertical = 3
 
-[node name="Mode" type="OptionButton" parent="UI/Root/Sidebar/VBox" unique_id=990159161]
+[node name="Right" type="PanelContainer" parent="UI/Root" unique_id=403087350]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -488.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = 48.0
+grow_horizontal = 0
+
+[node name="VBox" type="VBoxContainer" parent="UI/Root/Right" unique_id=348047364]
+layout_mode = 2
+
+[node name="Heading" type="HBoxContainer" parent="UI/Root/Right/VBox" unique_id=746913829]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="UI/Root/Right/VBox/Heading" unique_id=696007139]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 28
+text = "Forehand"
+text_overrun_behavior = 3
+
+[node name="Favourite" type="Button" parent="UI/Root/Right/VBox/Heading" unique_id=1076213845]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Favourite (F)"
+toggle_mode = true
+text = "★"
+
+[node name="Owner" type="Label" parent="UI/Root/Right/VBox" unique_id=386334294]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.714, 0.196, 1)
+text = "General"
+
+[node name="SameMotionRow" type="HBoxContainer" parent="UI/Root/Right/VBox" unique_id=847809490]
+layout_mode = 2
+
+[node name="SameMotionLabel" type="Label" parent="UI/Root/Right/VBox/SameMotionRow" unique_id=138410469]
+layout_mode = 2
+text = "Same of"
+
+[node name="PreviousPlayer" type="Button" parent="UI/Root/Right/VBox/SameMotionRow" unique_id=279860292]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "The same of the previous player (Page Up)"
+text = "<"
+
+[node name="SameMotion" type="OptionButton" parent="UI/Root/Right/VBox/SameMotionRow" unique_id=1627050425]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Everybody who has this stroke, to compare them"
+clip_text = true
+
+[node name="NextPlayer" type="Button" parent="UI/Root/Right/VBox/SameMotionRow" unique_id=1716512394]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "The same of the next player (Page Down)"
+text = ">"
+
+[node name="Options" type="FoldableContainer" parent="UI/Root/Right/VBox" unique_id=810963484]
+layout_mode = 2
+title = "Options"
+
+[node name="VBox" type="VBoxContainer" parent="UI/Root/Right/VBox/Options" unique_id=1123045389]
+layout_mode = 2
+
+[node name="Mode" type="OptionButton" parent="UI/Root/Right/VBox/Options/VBox" unique_id=990159161]
 unique_name_in_owner = true
 layout_mode = 2
 tooltip_text = "Clip: the bare clip on the AnimationPlayer.
@@ -107,22 +168,22 @@ popup/item_0/id = 0
 popup/item_1/text = "Game"
 popup/item_1/id = 1
 
-[node name="GameTiming" type="CheckBox" parent="UI/Root/Sidebar/VBox" unique_id=956302293]
+[node name="GameTiming" type="CheckBox" parent="UI/Root/Right/VBox/Options/VBox" unique_id=956302293]
 unique_name_in_owner = true
 layout_mode = 2
 tooltip_text = "Game mode: time strokes with the SwingTimer like in a match. The serve holds the ball, tosses it at `toss` and holds at `swing` until the ball has fallen far enough; other strokes meet a ball arriving after the time to contact."
 button_pressed = true
 text = "Game timing (toss / ball)"
 
-[node name="TimeToContactRow" type="HBoxContainer" parent="UI/Root/Sidebar/VBox" unique_id=1231530365]
+[node name="TimeToContactRow" type="HBoxContainer" parent="UI/Root/Right/VBox/Options/VBox" unique_id=1231530365]
 layout_mode = 2
 
-[node name="TimeToContactLabel" type="Label" parent="UI/Root/Sidebar/VBox/TimeToContactRow" unique_id=1874012732]
+[node name="TimeToContactLabel" type="Label" parent="UI/Root/Right/VBox/Options/VBox/TimeToContactRow" unique_id=1874012732]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Time to contact"
 
-[node name="TimeToContact" type="SpinBox" parent="UI/Root/Sidebar/VBox/TimeToContactRow" unique_id=1539912094]
+[node name="TimeToContact" type="SpinBox" parent="UI/Root/Right/VBox/Options/VBox/TimeToContactRow" unique_id=1539912094]
 unique_name_in_owner = true
 layout_mode = 2
 tooltip_text = "Game timing of strokes other than the serve: seconds the ball takes to the contact point."
@@ -132,45 +193,42 @@ step = 0.05
 value = 1.2000000000000002
 suffix = "s"
 
-[node name="PlaybackLabel" type="Label" parent="UI/Root/Sidebar/VBox" unique_id=403245891]
-layout_mode = 2
-text = "Playback"
-
-[node name="Repeat" type="CheckBox" parent="UI/Root/Sidebar/VBox" unique_id=1995241059]
+[node name="Repeat" type="CheckBox" parent="UI/Root/Right/VBox/Options/VBox" unique_id=1995241059]
 unique_name_in_owner = true
 layout_mode = 2
 button_pressed = true
 text = "Repeat"
 
-[node name="AutoAdvance" type="CheckBox" parent="UI/Root/Sidebar/VBox" unique_id=140606471]
+[node name="AutoAdvance" type="CheckBox" parent="UI/Root/Right/VBox/Options/VBox" unique_id=140606471]
 unique_name_in_owner = true
 layout_mode = 2
-text = "Play all in turn"
+tooltip_text = "Goes on to the next animation of the list, as it is searched and filtered."
+text = "Play the list in turn"
 
-[node name="Follow" type="CheckBox" parent="UI/Root/Sidebar/VBox" unique_id=429009043]
+[node name="Follow" type="CheckBox" parent="UI/Root/Right/VBox/Options/VBox" unique_id=429009043]
 unique_name_in_owner = true
 layout_mode = 2
 button_pressed = true
 text = "Camera follows hips"
 
-[node name="Trails" type="CheckBox" parent="UI/Root/Sidebar/VBox" unique_id=600046599]
+[node name="Trails" type="CheckBox" parent="UI/Root/Right/VBox/Options/VBox" unique_id=600046599]
 unique_name_in_owner = true
 layout_mode = 2
 button_pressed = true
 text = "Racket / hips trails"
 
-[node name="StatsPanel" type="PanelContainer" parent="UI/Root" unique_id=540916528]
-layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -468.0
-offset_top = 8.0
-offset_right = -8.0
-offset_bottom = 48.0
-grow_horizontal = 0
+[node name="OwnBody" type="CheckBox" parent="UI/Root/Right/VBox/Options/VBox" unique_id=142903318]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Shows a player's animation on that player: body, racket and playing hand. Otherwise on the standard body."
+button_pressed = true
+text = "Player's own body"
 
-[node name="Stats" type="RichTextLabel" parent="UI/Root/StatsPanel" unique_id=744326680]
+[node name="Details" type="FoldableContainer" parent="UI/Root/Right/VBox" unique_id=655472661]
+layout_mode = 2
+title = "Details"
+
+[node name="Stats" type="RichTextLabel" parent="UI/Root/Right/VBox/Details" unique_id=744326680]
 unique_name_in_owner = true
 layout_mode = 2
 bbcode_enabled = true
@@ -211,13 +269,13 @@ text = "Restart"
 [node name="StepBack" type="Button" parent="UI/Root/Transport/VBox/Buttons" unique_id=218805440]
 unique_name_in_owner = true
 layout_mode = 2
-tooltip_text = "One frame back (Clip mode)"
+tooltip_text = "One frame back (comma, Clip mode)"
 text = "<"
 
 [node name="StepForward" type="Button" parent="UI/Root/Transport/VBox/Buttons" unique_id=1850476255]
 unique_name_in_owner = true
 layout_mode = 2
-tooltip_text = "One frame forward"
+tooltip_text = "One frame forward (period)"
 text = ">"
 
 [node name="SpeedTitle" type="Label" parent="UI/Root/Transport/VBox/Buttons" unique_id=328451505]
@@ -243,7 +301,7 @@ text = "x1.00"
 layout_mode = 2
 size_flags_horizontal = 10
 theme_override_colors/font_color = Color(1, 1, 1, 0.5)
-text = "Drag: orbit   Wheel: zoom   1 / 2 / 3: front / side / top   Space: pause"
+text = "Ctrl+F: search   Page Up / Down: same of other players   F: favourite   Space: pause   , / .: frame   1 / 2 / 3: front / side / top"
 
 [node name="MarkerBar" type="Control" parent="UI/Root/Transport/VBox" unique_id=464468566]
 unique_name_in_owner = true

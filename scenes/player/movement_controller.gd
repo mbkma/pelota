@@ -15,6 +15,9 @@ const DIRECTION_CHANGE_PENALTY_DURATION: float = 0.15  # seconds to apply penalt
 ## it can still stop at the target, so it neither crawls the last meter nor overshoots. The court's
 ## surface scales it (see arrival_deceleration).
 const ARRIVAL_DECELERATION: float = 8.0
+## Farthest (m) from its target a late player still brakes for the ball, stretching the rest of the
+## way; farther off it runs through the ball.
+const STRETCH_DISTANCE: float = 0.45
 ## Share of the top speed reached moving sideways and backward (forward is 1.0).
 const LATERAL_SPEED_FACTOR: float = 0.8
 const BACKWARD_SPEED_FACTOR: float = 0.7
@@ -72,7 +75,8 @@ func _reset_momentum() -> void:
 
 ## Direction toward the current movement target, its length the share of the top speed toward
 ## the target that still allows stopping there, at most `speed_factor`. A player late for a ball it
-## has to meet in `seconds_left` does not brake: it runs through it.
+## has to meet in `seconds_left` runs at its top speed, and one that is too late to reach it even
+## stretching (see STRETCH_DISTANCE) does not brake: it runs through it.
 func compute_direction(
 	body_position: Vector3,
 	facing: Vector3,
@@ -93,8 +97,10 @@ func compute_direction(
 
 	var direction: Vector3 = offset / distance
 	var max_speed: float = top_speed(direction, facing, stats, stamina01, move_speed)
-	if _braked_run_time(distance, max_speed * speed_factor) > seconds_left:
+	if _braked_run_time(maxf(distance - STRETCH_DISTANCE, 0.0), max_speed) > seconds_left:
 		return direction
+	if _braked_run_time(distance, max_speed * speed_factor) > seconds_left:
+		speed_factor = 1.0
 	var stopping_speed: float = sqrt(2.0 * arrival_deceleration() * distance)
 	var input_strength: float = clampf(stopping_speed / maxf(max_speed, 0.001), 0.0, speed_factor)
 	return direction * input_strength

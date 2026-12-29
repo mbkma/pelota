@@ -129,6 +129,9 @@ const DESIGNED_FAR_BLUR: StringName = &"graphics_designed_far_blur"
 
 ## Custom settings that are a preset's (after the presets changed) are that preset.
 func _ready() -> void:
+	# Only what moves in the physics steps is drawn between them: the players, the ball and the ball
+	# kids, whose scenes turn it on.
+	get_tree().root.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	get_tree().node_added.connect(_configure)
 	if get_preset() == Preset.CUSTOM:
 		PlayerConfig.set_config(SECTION, PRESET, _matching_preset())

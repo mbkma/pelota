@@ -1,4 +1,9 @@
-## Footwork of the player on top of the played animation: keeps a foot where it is planted instead
+## Footwork of the player on top of the played animation. While the player moves in a gait, the gait
+## clock says which foot is on the ground (see GaitClock): that foot stays where it came down, and
+## the other one swings to its next step. The steps are fitted to how the player really moves: as
+## long as its speed needs and in the direction it goes, though the clip steps straight ahead or to
+## the side. Otherwise (standing, in a stroke's stance) it works out from the pose itself which foot
+## stands: keeps a foot where it is planted instead
 ## of letting it slide over the court, takes small steps of its own when the body moves away from
 ## its feet (e.g. drifting in a stroke's stance), lunges for a ball out of the swing's reach,
 ## slides on the front foot braking hard in a stroke, keeps the feet above the ground, lowers the
@@ -22,6 +27,8 @@ const HIPS_BONE: StringName = &"Hips"
 const GRAVITY: float = 9.8
 ## Slower than this (m/s) the player does not walk: only lifted feet swing.
 const WALKING_SPEED: float = 0.5
+## Seconds over which the middle of a foot's steps is worked out
+const MIDDLE_TIME: float = 0.5
 
 @export var model: Model
 @export_group("Planting")
@@ -34,6 +41,17 @@ const WALKING_SPEED: float = 0.5
 @export_range(0.1, 2.0, 0.05) var swing_speed_share: float = 0.45
 ## Seconds in which a lifted foot gets back to the animation
 @export_range(0.01, 0.3, 0.01, "suffix:s") var release_time: float = 0.07
+@export_group("Gait")
+## From this share of the gait in the legs on, the gait clock says which foot is on the ground.
+@export_range(0.0, 1.0, 0.05) var gait_share: float = 0.5
+## Farthest a foot on the ground stays behind the animation: beyond it, it slides along
+@export_range(0.05, 0.6, 0.01, "suffix:m") var gait_tolerance: float = 0.3
+## Share of a swing in which the foot gets from where it stood back to the animation
+@export_range(0.1, 1.0, 0.05) var gait_release: float = 0.8
+## Least height a foot reaches in the middle of its swing: a shuffle barely clears the ground
+@export_range(0.0, 0.2, 0.005, "suffix:m") var gait_lift: float = 0.05
+## Farthest the steps turn from the clip's direction to where the player goes
+@export_range(0.0, 90.0, 1.0, "radians_as_degrees") var max_step_turn: float = deg_to_rad(50.0)
 @export_group("Steps")
 ## A planted foot steps once the animation has it farther away than this, standing and moving.
 @export_range(0.02, 0.5, 0.01, "suffix:m") var standing_tolerance: float = 0.09
@@ -65,11 +83,12 @@ const WALKING_SPEED: float = 0.5
 @export_range(0.0, 1.0, 0.05) var slide_share: float = 0.8
 
 var _legs: Array[Leg] = []
-var _previous_velocity: Vector3 = Vector3.ZERO
 var _previous_position: Vector3 = Vector3.INF
 ## Smoothed acceleration (m/s², horizontal) and how far the hips sink (m)
 var _acceleration: Vector3 = Vector3.ZERO
 var _sink: float = 0.0
+## Whether the gait clock says which foot is on the ground
+var _in_gait: bool = false
 
 
 ## A leg and what its foot does. Positions are those of the toes, in the world.
@@ -78,6 +97,11 @@ class Leg:
 	var lower: int
 	var foot: int
 	var toes: int
+	var is_left: bool
+	## Middle (m, relative to the skeleton) of the foot's steps, which they are fitted around
+	var middle: Vector3 = Vector3.ZERO
+	## `offset` as the foot left the ground
+	var release_offset: Vector3 = Vector3.ZERO
 	## Heights (m) of the ankle and the toes standing flat
 	var foot_height: float
 	var toes_height: float
@@ -100,6 +124,7 @@ class Leg:
 	var swings: bool = false
 
 	func _init(skeleton: Skeleton3D, side: String) -> void:
+		is_left = side == "Left"
 		upper = skeleton.find_bone(side + "UpperLeg")
 		lower = skeleton.find_bone(side + "LowerLeg")
 		foot = skeleton.find_bone(side + "Foot")
@@ -115,13 +140,17 @@ func _process_modification_with_delta(delta: float) -> void:
 	if delta <= 0.0:
 		_solve(skeleton)
 		return
-	var position: Vector3 = model.global_position
+	var position: Vector3 = model.get_seen_transform().origin
 	var teleported: bool = (
 		_previous_position == Vector3.INF or position.distance_to(_previous_position) > 0.5
 	)
 	_previous_position = position
+	var in_gait: bool = model.animator.gait_share > gait_share
 	for leg in _legs:
 		_read_animation(skeleton, leg, delta)
+		if in_gait and not _in_gait and leg.state == FootState.SWINGING:
+			leg.release_offset = leg.offset
+	_in_gait = in_gait
 	if teleported:
 		_start_anew()
 	_update_weight(delta)
@@ -132,11 +161,11 @@ func _process_modification_with_delta(delta: float) -> void:
 
 
 func _start_anew() -> void:
-	_previous_velocity = model.velocity
 	_acceleration = Vector3.ZERO
 	for leg in _legs:
 		leg.state = FootState.SWINGING
 		leg.offset = Vector3.ZERO
+		leg.release_offset = Vector3.ZERO
 		leg.position = leg.animated
 
 
@@ -147,7 +176,8 @@ func _read_animation(skeleton: Skeleton3D, leg: Leg, delta: float) -> void:
 	leg.height = minf(toes.y - leg.toes_height, leg.foot_pose.origin.y - leg.foot_height)
 	# A foot the animation has below the ground stands on it.
 	toes.y -= minf(leg.height, 0.0)
-	var animated: Vector3 = skeleton.global_transform * toes
+	toes = _fitted_step(skeleton, leg, toes, delta)
+	var animated: Vector3 = model.get_seen_transform() * toes
 	leg.speed = Vector2(animated.x - leg.animated.x, animated.z - leg.animated.z).length() / delta
 	leg.animated = animated
 	var speed: float = model.velocity.length()
@@ -157,13 +187,33 @@ func _read_animation(skeleton: Skeleton3D, leg: Leg, delta: float) -> void:
 	)
 
 
+## Where the gait's step has the `toes` once it is as long as the player's speed needs and goes
+## where the player goes. Only the way of the foot along the clip's direction changes, around its
+## middle.
+func _fitted_step(skeleton: Skeleton3D, leg: Leg, toes: Vector3, delta: float) -> Vector3:
+	var share: float = model.animator.gait_share
+	if share < 0.01:
+		leg.middle = toes
+		return toes
+	var cycle: float = 1.0 - exp(-delta / MIDDLE_TIME)
+	leg.middle = leg.middle.lerp(toes, cycle)
+	var velocity: Vector3 = skeleton.global_basis.inverse() * model.velocity
+	velocity.y = 0.0
+	var ahead: Vector3 = Vector3.BACK.rotated(
+		Vector3.UP, GaitClock.yaw_of_way(model.animator.gait_clock.get_way())
+	)
+	var turn: float = clampf(
+		ahead.signed_angle_to(velocity, Vector3.UP), -max_step_turn, max_step_turn
+	)
+	var along: float = (toes - leg.middle).dot(ahead)
+	var fitted: Vector3 = ahead.rotated(Vector3.UP, turn) * model.animator.gait_clock.stride_scale
+	return toes + (fitted - ahead) * along * share
+
+
 func _update_weight(delta: float) -> void:
 	var velocity: Vector3 = model.velocity
-	var acceleration: Vector3 = (velocity - _previous_velocity) / delta
-	_previous_velocity = velocity
-	acceleration.y = 0.0
 	var follow: float = 1.0 - exp(-delta / weight_shift_time)
-	_acceleration = _acceleration.lerp(acceleration.limit_length(GRAVITY), follow)
+	_acceleration = _acceleration.lerp(model.acceleration.limit_length(GRAVITY), follow)
 	var moving: float = smoothstep(0.5, 2.0, velocity.length())
 	var athletic: float = maxf(moving, model.animator.get_ready_share())
 	var braking: float = clampf(-_acceleration.dot(velocity.normalized()) / GRAVITY, 0.0, 1.0)
@@ -183,7 +233,7 @@ func _lunge(skeleton: Skeleton3D) -> void:
 		return
 	var direction: Vector3 = sideways.normalized()
 	var hips: Vector3 = (
-		skeleton.global_transform
+		model.get_seen_transform()
 		* skeleton.get_bone_global_pose(skeleton.find_bone(HIPS_BONE)).origin
 	)
 	var near: Leg = _legs[0]
@@ -207,6 +257,36 @@ func _is_sliding(leg: Leg, other: Leg) -> bool:
 
 
 func _update_foot(leg: Leg, other: Leg, delta: float) -> void:
+	if _in_gait:
+		_step_in_gait(leg, other, delta)
+	else:
+		_step_freely(leg, other, delta)
+
+
+## Keeps a foot the gait has on the ground where it came down, and lets it swing otherwise.
+func _step_in_gait(leg: Leg, other: Leg, delta: float) -> void:
+	if not model.animator.gait_clock.is_down(leg.is_left):
+		if leg.state != FootState.SWINGING:
+			_release(leg)
+		var swing: float = model.animator.gait_clock.get_swing(leg.is_left)
+		leg.offset = leg.release_offset * (1.0 - smoothstep(0.0, 1.0, swing / gait_release))
+		leg.position = leg.animated + leg.offset
+		leg.position.y += maxf(gait_lift * sin(PI * swing) - maxf(leg.height, 0.0), 0.0)
+		return
+	if leg.state != FootState.PLANTED:
+		_plant(leg)
+	var was_sliding: bool = leg.is_sliding
+	leg.is_sliding = _is_sliding(leg, other)
+	if leg.is_sliding:
+		leg.position += model.velocity * slide_share * delta
+		if not was_sliding:
+			foot_slid.emit(leg.position)
+	var off: Vector3 = leg.position - leg.animated
+	off.y = 0.0
+	leg.position = leg.animated + off.limit_length(gait_tolerance)
+
+
+func _step_freely(leg: Leg, other: Leg, delta: float) -> void:
 	var speed: float = model.velocity.length()
 	match leg.state:
 		FootState.SWINGING:
@@ -259,11 +339,12 @@ func _plant(leg: Leg) -> void:
 func _release(leg: Leg) -> void:
 	leg.state = FootState.SWINGING
 	leg.offset = leg.position - leg.animated
+	leg.release_offset = leg.offset
 
 
 ## Moves the hips and puts the feet where they are.
 func _solve(skeleton: Skeleton3D) -> void:
-	var to_skeleton: Transform3D = skeleton.global_transform.affine_inverse()
+	var to_skeleton: Transform3D = model.get_seen_transform().affine_inverse()
 	var hips: int = skeleton.find_bone(HIPS_BONE)
 	var hips_pose: Transform3D = skeleton.get_bone_global_pose(hips)
 	var shift: Vector3 = _acceleration / GRAVITY * weight_shift

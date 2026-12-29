@@ -1,4 +1,4 @@
-## Camera for what happens beside the match (the handshake, the changeover, the trophy): it stands
+## Camera for what happens beside the match (the handshake, the trophy): it stands
 ## where it is put and follows its subject like an operator, slowly coming closer.
 class_name RitualCamera
 extends Camera3D
@@ -44,7 +44,7 @@ func show_from(from: Vector3, subjects: Array[Node3D], aim_height: float, pictur
 func _subject_point() -> Vector3:
 	var middle := Vector3.ZERO
 	for subject in _subjects:
-		middle += subject.global_position / _subjects.size()
+		middle += subject.get_global_transform_interpolated().origin / _subjects.size()
 	return middle + Vector3.UP * _aim_height
 
 

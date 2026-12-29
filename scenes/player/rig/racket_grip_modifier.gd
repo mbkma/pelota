@@ -24,14 +24,20 @@ extends SkeletonModifier3D
 ## Where on the racket the left hand can hold it: distance (m) from the butt
 @export var hold_range: Vector2 = Vector2(0.14, 0.32)
 
+## Seconds the left hand takes to the racket or off it
+@export_range(0.01, 0.5, 0.01, "suffix:s") var hold_time: float = 0.12
 
-func _process_modification_with_delta(_delta: float) -> void:
+## Share in [0, 1] (x) the left hand holds the racket by
+var _hold := SmoothFollow.new()
+
+
+func _process_modification_with_delta(delta: float) -> void:
 	var skeleton: Skeleton3D = get_skeleton()
 	if model.racket_in_other_hand:
 		_carry_in_left_hand(skeleton)
 		return
 	_pose_fingers(skeleton, right_grip, 1.0)
-	_hold_with_left_hand(skeleton)
+	_hold_with_left_hand(skeleton, delta)
 
 
 func _pose_fingers(skeleton: Skeleton3D, pose: HandPose, share: float) -> void:
@@ -62,7 +68,7 @@ func _carry_in_left_hand(skeleton: Skeleton3D) -> void:
 	skeleton.set_bone_global_pose(grip, skeleton.get_bone_global_pose(left_hand) * in_hand)
 
 
-func _hold_with_left_hand(skeleton: Skeleton3D) -> void:
+func _hold_with_left_hand(skeleton: Skeleton3D, delta: float) -> void:
 	var hand: int = skeleton.find_bone(hand_bone)
 	var hand_pose: Transform3D = skeleton.get_bone_global_pose(hand)
 	var frame: Basis = hand_pose.basis.orthonormalized() * _hand_frame(skeleton, hand)
@@ -73,8 +79,9 @@ func _hold_with_left_hand(skeleton: Skeleton3D) -> void:
 	var palm: Vector3 = hand_pose.origin + frame * hold_point
 	var along: float = clampf((palm - butt).dot(shaft), hold_range.x, hold_range.y)
 	var hold: Vector3 = butt + shaft * along
-	var share: float = 1.0 - smoothstep(hold_distance.x, hold_distance.y, palm.distance_to(hold))
-	if share <= 0.0:
+	var near: float = 1.0 - smoothstep(hold_distance.x, hold_distance.y, palm.distance_to(hold))
+	var share: float = clampf(_hold.follow(Vector3(near, 0.0, 0.0), delta, hold_time).x, 0.0, 1.0)
+	if share <= 0.001:
 		return
 
 	var turn := Quaternion((frame * hold_direction).normalized(), shaft)

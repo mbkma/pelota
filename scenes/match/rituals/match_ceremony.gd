@@ -81,7 +81,7 @@ func stop() -> void:
 		player.model.expression = null
 		player.model.animator.stop_gesture()
 	if _trophy.visible:
-		_winner.model.pose_recorder.modification_processed.disconnect(_carry_trophy)
+		_winner.model.final_pose.modification_processed.disconnect(_carry_trophy)
 	_trophy.hide()
 	_confetti.emitting = false
 	cameras.end_cutaways()
@@ -116,7 +116,7 @@ func _shake_hands() -> void:
 		player.model.racket_in_other_hand = not player.model.left_handed
 		player.controller.walk_to(Vector3(meeting_x, player.global_position.y, side * net_distance))
 	var subjects: Array[Node3D] = [_winner, _winner.opponent]
-	_camera.show_from(Vector3(meeting_x, 0.0, 0.0) + handshake_camera, subjects, 1.15, 2.3)
+	_camera.show_from(Vector3(meeting_x, 0.0, 0.0) + handshake_camera, subjects, 1.05, 3.4)
 	cameras.activate(_camera)
 	await _wait(approach_time, _have_arrived)
 	if not _is_playing:
@@ -153,7 +153,7 @@ func _wave() -> void:
 	var side: float = signf(_winner.global_position.z)
 	_winner.place_at(Vector3(0.0, _winner.global_position.y, side * wave_from))
 	_winner.controller.walk_to(Vector3(0.0, _winner.global_position.y, side * wave_to))
-	_show_winner(wave_camera, side, 1.35, 2.15)
+	_show_winner(wave_camera, side, 1.1, 3.4)
 	crowd.cheer(1.0)
 	var animator: PlayerAnimator = _winner.model.animator
 	animator.play_gesture(WAVE, 1, 0.3, false, true)
@@ -167,11 +167,11 @@ func _lift_trophy() -> void:
 	_winner.controller.walk_to(spot)
 	_winner.model.racket.hide()
 	_winner.model.animator.play_gesture(LIFT_TROPHY, 1, 0.0, true)
-	_winner.model.pose_recorder.modification_processed.connect(_carry_trophy)
+	_winner.model.final_pose.modification_processed.connect(_carry_trophy)
 	_trophy.show()
 	_confetti.global_position = Vector3(0.0, CONFETTI_HEIGHT, side * trophy_distance)
 	_confetti.restart()
-	_show_winner(trophy_camera, side, 1.6, 2.1)
+	_show_winner(trophy_camera, side, 1.25, 3.6)
 	crowd.cheer(1.0)
 	await _wait(trophy_time)
 

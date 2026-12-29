@@ -28,21 +28,10 @@ const MAX_GROUNDSTROKE_HEIGHT: float = 1.85
 const COVER_SPEED_FACTOR: float = 0.55
 const COVER_BEHIND_BASELINE: float = 0.9
 const COVER_NET_DEPTH: float = 8.5
-## After a point the player watches the ball for STROLL_DELAY seconds, then walks back behind the
-## baseline at STROLL_SPEED_FACTOR of its top speed, unless it is within STROLL_MIN_DISTANCE (m):
-## to where it plays the next point from.
-const STROLL_DELAY: float = 0.6
-const STROLL_SPEED_FACTOR: float = 0.25
-const STROLL_MIN_DISTANCE: float = 0.6
-## Share of the top speed a player walks to its spot at to return a serve
-const RETURN_WALK_FACTOR: float = 0.4
-const STROLL_BEHIND_BASELINE: float = 1.2
-## On its way it walks toward the back fence first, to this far (m) behind the baseline and at least
-## STROLL_DETOUR (m) deeper than its spot, and turns around STROLL_TURN_RADIUS (m) before getting
-## there.
-const STROLL_DEPTH: float = 4.2
-const STROLL_DETOUR: float = 1.2
-const STROLL_TURN_RADIUS: float = 0.7
+## Share of the top speed a player sent somewhere between the points walks at
+const STROLL_SPEED_FACTOR: float = 0.3
+## Share of the top speed a player steps in at to return a serve
+const RETURN_STEP_FACTOR: float = 0.4
 ## A human direction at most this far (cosine) off the way to the ball runs there; within
 ## SPOT_RADIUS (m) of the spot the player stays on it whatever the direction.
 const SPOT_HEADING: float = 0.5
@@ -118,43 +107,6 @@ func walk_to(spot: Variant) -> void:
 		player.cancel_movement()
 	else:
 		player.request_move_to(spot)
-
-
-## Walks back behind the baseline after a point, around to where the next one starts if it is on
-## this side. Between two serves of a point it only takes the steps to its place.
-func stroll_home() -> void:
-	await get_tree().create_timer(STROLL_DELAY, false).timeout
-	if not is_inside_tree() or not is_strolling() or errand != null:
-		return
-	var side: float = signf(player.global_position.z)
-	var home := Vector3(
-		player.global_position.x * 0.5,
-		player.global_position.y,
-		(GameConstants.COURT_LENGTH_HALF + STROLL_BEHIND_BASELINE) * side
-	)
-	var next: Variant = player.session.get_next_position(player)
-	var session: PlaySession = player.session
-	if session.is_serving_again(player) or session.is_serving_again(player.opponent):
-		if next != null and next.distance_to(player.global_position) > STROLL_MIN_DISTANCE:
-			player.request_move_to(next)
-		return
-	if next != null and signf(next.z) == side:
-		home = next
-	var turn := Vector3(
-		(player.global_position.x + home.x) * 0.5,
-		home.y,
-		maxf(GameConstants.COURT_LENGTH_HALF + STROLL_DEPTH, absf(home.z) + STROLL_DETOUR) * side
-	)
-	player.request_move_to(turn)
-	while turn.distance_to(player.global_position) > STROLL_TURN_RADIUS:
-		await get_tree().physics_frame
-		# Another controller took over or the match was left.
-		if not is_inside_tree():
-			return
-		if not is_strolling() or player.get_movement_target() == null or errand != null:
-			return
-	if home.distance_to(player.global_position) > STROLL_MIN_DISTANCE:
-		player.request_move_to(home)
 
 
 ## Aim marker position; null hides the marker.
@@ -480,4 +432,4 @@ func _own_move_direction(speed_factor: float) -> Vector3:
 	if not player.is_awaiting_serve():
 		return player.compute_move_dir(speed_factor)
 	player.return_position.step_in()
-	return player.compute_move_dir(RETURN_WALK_FACTOR)
+	return player.compute_move_dir(RETURN_STEP_FACTOR)

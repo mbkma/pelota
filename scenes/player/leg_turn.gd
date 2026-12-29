@@ -31,6 +31,8 @@ const MAX_RECOVERY_TURN: float = deg_to_rad(60.0)
 ## Farthest (rad) the legs turn away from the chest during a stroke: a player running around its
 ## backhand shuffles rather than turning its back to the shot.
 const MAX_STROKE_TWIST: float = deg_to_rad(65.0)
+## How much worse it is to twist farther than that than to turn away from where the legs would be
+const TWIST_COST: float = 4.0
 ## Between points the player walks where it goes, turned that way from this speed (m/s) on.
 const STROLL_TURN_SPEED: Vector2 = Vector2(0.3, 0.9)
 
@@ -74,7 +76,28 @@ func compute_yaw(local_velocity: Vector3, purpose: Purpose, model: Model, distan
 		turn_speed = RECOVERY_TURN_SPEED
 		turn = clampf(turn, -MAX_RECOVERY_TURN, MAX_RECOVERY_TURN)
 	turn *= smoothstep(turn_speed.x, turn_speed.y, speed)
-	return _limit_twist(turn, model)
+	return _aligned(_limit_twist(turn, model), direction, model)
+
+
+## `turn` changed so that running in `direction` is one of the gaits: ahead, back or to a side, the
+## one that takes the least turning. Recovering diagonally the player turns a little and shuffles.
+## During a stroke a gait that twists the legs too far from the chest gives way to another one.
+func _aligned(turn: float, direction: float, model: Model) -> float:
+	var gait_clock: GaitClock = model.animator.gait_clock
+	var chest_yaw: float = model.get_stroke_chest_yaw()
+	var stroke_share: float = model.animator.get_stroke_share()
+	var aligned: float = turn
+	var least: float = INF
+	for way: GaitClock.Way in GaitClock.Way.values():
+		var off: float = angle_difference(turn, direction - GaitClock.yaw_of_way(way))
+		var twist: float = absf(turn + off - chest_yaw) - MAX_STROKE_TWIST
+		var cost: float = absf(off) + TWIST_COST * maxf(twist, 0.0) * stroke_share
+		if way == gait_clock.get_way():
+			cost -= GaitClock.WAY_HYSTERESIS
+		if cost < least:
+			least = cost
+			aligned = turn + off
+	return aligned
 
 
 ## `turn` limited to MAX_STROKE_TWIST from the chest while a stroke is played.

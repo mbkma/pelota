@@ -86,7 +86,6 @@ func _set_view_camera(player: Player, camera: Camera3D) -> void:
 ## Places a camera behind and above its player, looking toward the net.
 func _follow(camera: Camera3D, player: Player) -> void:
 	var backward: Vector3 = player.global_basis.z
-	camera.global_position = (
-		player.global_position + backward * FOLLOW_DISTANCE + Vector3.UP * FOLLOW_HEIGHT
-	)
-	camera.look_at(player.global_position - backward * FOLLOW_LOOK_AHEAD, Vector3.UP)
+	var at: Vector3 = player.get_global_transform_interpolated().origin
+	camera.global_position = (at + backward * FOLLOW_DISTANCE + Vector3.UP * FOLLOW_HEIGHT)
+	camera.look_at(at - backward * FOLLOW_LOOK_AHEAD, Vector3.UP)

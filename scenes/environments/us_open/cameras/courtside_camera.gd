@@ -43,7 +43,7 @@ func focus_on_court() -> void:
 
 
 func _pan() -> float:
-	var to_player: Vector3 = _player.global_position - global_position
+	var to_player: Vector3 = _player.get_global_transform_interpolated().origin - global_position
 	var bearing: float = atan2(-to_player.x, -to_player.z)
 	# Straight down the court, towards the net
 	var ahead: float = atan2(global_position.x, global_position.z)

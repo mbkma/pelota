@@ -131,22 +131,19 @@ func _run_to(spot: Vector3, delta: float) -> void:
 
 func _move(delta: float) -> void:
 	global_position += _velocity * delta
-	_model.velocity = _velocity
+	_model.move(_velocity, delta)
+	_model.faces_net = false
 	var local: Vector3 = global_basis.orthonormalized().inverse() * _velocity
 	var speed: float = local.length()
 	if speed > 0.3:
 		var yaw: float = atan2(-local.x, -local.z)
-		_model.turn_body_toward(_model.body_yaw + angle_difference(_model.body_yaw, yaw), delta)
-	var turned: Vector3 = Basis(Vector3.UP, _model.body_yaw).inverse() * local
-	_model.animator.set_locomotion(Vector2(turned.x, -turned.z) / size, delta)
+		_model.turn_to(_model.body_yaw + angle_difference(_model.body_yaw, yaw))
 
 
 func _wait_in_place() -> void:
 	_state = State.WAITING
 	_velocity = Vector3.ZERO
 	global_position = _home.origin
-	_model.velocity = Vector3.ZERO
 	_model.hold_ball(false)
 	_model.face_net()
-	_model.animator.set_locomotion(Vector2.ZERO, 1.0)
 	_model.animator.play_gesture(waiting_gesture, 1000000, 0.35)

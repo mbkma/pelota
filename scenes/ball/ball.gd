@@ -130,6 +130,7 @@ func _ready() -> void:
 	set_meta("logger_name", "Ball")
 	velocity = initial_velocity
 	global_position = initial_position
+	reset_physics_interpolation()
 	_angular_velocity = _spin_angular_velocity(velocity, spin)
 	for group in ["Ground", "Net", "Players"]:
 		for body in get_tree().get_nodes_in_group(group):
