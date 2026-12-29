@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="CareerEvent" format=3]
+
+[ext_resource type="Script" path="res://scenes/season/career/career_event.gd" id="event"]
+[ext_resource type="Script" path="res://scenes/season/career/career_choice.gd" id="choice"]
+
+[sub_resource type="Resource" id="choice_0"]
+script = ExtResource("choice")
+title = "Follow the Plan"
+health = 6.0
+form = -0.5
+sponsor_weeks = -0.5
+
+[sub_resource type="Resource" id="choice_1"]
+script = ExtResource("choice")
+title = "Order a Pizza"
+form = 0.5
+health = -2.0
+
+[resource]
+script = ExtResource("event")
+title = "The New Diet"
+description = "A nutritionist has written a strict plan for you. No more pizza."
+choices = Array[ExtResource("choice")]([SubResource("choice_0"), SubResource("choice_1")])

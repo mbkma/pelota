@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="CareerEvent" format=3]
+
+[ext_resource type="Script" path="res://scenes/season/career/career_event.gd" id="event"]
+[ext_resource type="Script" path="res://scenes/season/career/career_choice.gd" id="choice"]
+[ext_resource type="Resource" path="res://scenes/season/career/skills/return.tres" id="return"]
+
+[sub_resource type="Resource" id="choice_0"]
+script = ExtResource("choice")
+title = "Study Them"
+better_skill = ExtResource("return")
+energy = -10.0
+
+[sub_resource type="Resource" id="choice_1"]
+script = ExtResource("choice")
+title = "Enjoy the Evenings"
+energy = 8.0
+
+[resource]
+script = ExtResource("event")
+title = "Watching Videos"
+description = "There are hours of videos of the best servers. Watching them takes your evenings."
+choices = Array[ExtResource("choice")]([SubResource("choice_0"), SubResource("choice_1")])

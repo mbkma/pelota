@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" uid="uid://cvsbd8q1l01h5" path="res://scenes/environments/us_open/arthur_ashe/video_board.gdshader" id="1_shader"]
+
+[resource]
+resource_name = "video_board"
+render_priority = 0
+shader = ExtResource("1_shader")
+shader_parameter/energy = 1.3
+shader_parameter/court_color = Vector3(0.72, 0.36, 0.2)
+shader_parameter/field_color = Vector3(0.68, 0.33, 0.18)
+shader_parameter/wall_color = Vector3(0.05, 0.2, 0.14)

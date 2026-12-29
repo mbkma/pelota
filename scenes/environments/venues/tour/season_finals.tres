@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="Venue" format=3]
+
+[ext_resource type="Script" path="res://scenes/environments/venues/venue.gd" id="venue"]
+[ext_resource type="Texture2D" path="res://scenes/environments/venues/tour/towel.png" id="towel"]
+
+[resource]
+script = ExtResource("venue")
+display_name = "Season Finals"
+court_name = ""
+surface = 0
+stadium_path = "res://scenes/environments/venues/hall/stadium.tscn"
+seating_path = "res://scenes/environments/venues/hall/seating.res"
+night_light_path = "res://scenes/environments/venues/hall/light/night.lmbake"
+boards_path = "res://scenes/environments/venues/tour/boards/season_finals.png"
+towel = ExtResource("towel")
+crowd_share = 0.9
+floodlight_position = Vector3(12.67, 20.77, 22.5)
+is_indoor = true
+is_court_painted = true
+drawn_court_color = Color(0.12, 0.26, 0.6, 1)
+drawn_surround_color = Color(0.08, 0.1, 0.22, 1)
+drawn_wall_color = Color(0.03, 0.05, 0.14, 1)
+prop_color = Color(0.03, 0.05, 0.14, 1)
+seat_color = Color(0.1, 0.14, 0.32, 1)
+wall_color = Color(0.03, 0.05, 0.14, 1)
+trim_color = Color(0.1, 0.4, 0.9, 1)
+canvas_color = Color(0.94, 0.94, 0.92, 1)
+panel_color = Color(0.017, 0.028, 0.077, 1)
+panel_edge_color = Color(0.1, 0.4, 0.9, 1)
+caption_color = Color(0.595, 0.73, 0.955, 1)

@@ -76,7 +76,8 @@ func _reset_momentum() -> void:
 ## Direction toward the current movement target, its length the share of the top speed toward
 ## the target that still allows stopping there, at most `speed_factor`. A player late for a ball it
 ## has to meet in `seconds_left` runs at its top speed, and one that is too late to reach it even
-## stretching (see STRETCH_DISTANCE) does not brake: it runs through it.
+## stretching (see STRETCH_DISTANCE) does not brake: it runs through it. So does one who hits the
+## ball on the run (`runs_through`), as fast as it takes to be there just in time.
 func compute_direction(
 	body_position: Vector3,
 	facing: Vector3,
@@ -84,7 +85,8 @@ func compute_direction(
 	stamina01: float,
 	move_speed: float,
 	speed_factor: float = 1.0,
-	seconds_left: float = INF
+	seconds_left: float = INF,
+	runs_through: bool = false
 ) -> Vector3:
 	if _target == null:
 		return Vector3.ZERO
@@ -99,6 +101,8 @@ func compute_direction(
 	var max_speed: float = top_speed(direction, facing, stats, stamina01, move_speed)
 	if _braked_run_time(maxf(distance - STRETCH_DISTANCE, 0.0), max_speed) > seconds_left:
 		return direction
+	if runs_through:
+		return direction * minf(distance / maxf(seconds_left * max_speed, 0.001), 1.0)
 	if _braked_run_time(distance, max_speed * speed_factor) > seconds_left:
 		speed_factor = 1.0
 	var stopping_speed: float = sqrt(2.0 * arrival_deceleration() * distance)

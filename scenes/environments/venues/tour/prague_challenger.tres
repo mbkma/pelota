@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="Venue" format=3]
+
+[ext_resource type="Script" path="res://scenes/environments/venues/venue.gd" id="venue"]
+[ext_resource type="Texture2D" path="res://scenes/environments/venues/tour/towel.png" id="towel"]
+
+[resource]
+script = ExtResource("venue")
+display_name = "Prague Challenger"
+court_name = ""
+surface = 1
+stadium_path = "res://scenes/environments/venues/club/stadium.tscn"
+seating_path = "res://scenes/environments/venues/club/seating.res"
+day_light_path = "res://scenes/environments/venues/club/light/day.lmbake"
+night_light_path = "res://scenes/environments/venues/club/light/night.lmbake"
+boards_path = "res://scenes/environments/venues/tour/boards/prague_challenger.png"
+towel = ExtResource("towel")
+crowd_share = 0.55
+press_share = 0.35
+floodlight_position = Vector3(23, 15, 25)
+drawn_court_color = Color(0.72, 0.36, 0.2, 1)
+drawn_surround_color = Color(0.68, 0.33, 0.18, 1)
+drawn_wall_color = Color(0.05, 0.2, 0.13, 1)
+prop_color = Color(0.05, 0.2, 0.13, 1)
+seat_color = Color(0.8, 0.66, 0.3, 1)
+wall_color = Color(0.05, 0.2, 0.13, 1)
+trim_color = Color(0.06, 0.26, 0.16, 1)
+canvas_color = Color(0.95, 0.92, 0.82, 1)
+panel_color = Color(0.028, 0.11, 0.072, 1)
+panel_edge_color = Color(0.72, 0.36, 0.2, 1)
+caption_color = Color(0.874, 0.712, 0.64, 1)

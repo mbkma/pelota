@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="WeakSpot" format=3]
+
+[ext_resource type="Script" path="res://scenes/player/ai/scouting/weak_spot.gd" id="script"]
+
+[resource]
+script = ExtResource("script")
+description = "The forehand breaks down first."
+tip = "Play to the forehand when it matters."
+error_growth = 0.45
+pace_loss = 0.06

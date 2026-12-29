@@ -1,0 +1,51 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/season/screen/news_article_view.gd" id="1"]
+[ext_resource type="Shader" path="res://scenes/season/screen/halftone.gdshader" id="2"]
+
+[sub_resource type="ShaderMaterial" id="print"]
+shader = ExtResource("2")
+
+[node name="NewsArticleView" type="HBoxContainer"]
+script = ExtResource("1")
+theme_override_constants/separation = 14
+mouse_filter = 2
+size_flags_horizontal = 3
+
+[node name="Texts" type="VBoxContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+mouse_filter = 2
+
+[node name="DateLabel" type="Label" parent="Texts"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Text"
+theme_type_variation = &"NewsText"
+theme_override_font_sizes/font_size = 15
+mouse_filter = 2
+
+[node name="HeadlineLabel" type="Label" parent="Texts"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Title"
+theme_type_variation = &"NewsHeadline"
+autowrap_mode = 3
+
+[node name="BodyLabel" type="Label" parent="Texts"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Description"
+theme_type_variation = &"NewsText"
+autowrap_mode = 3
+
+[node name="Picture" type="TextureRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(112, 112)
+size_flags_vertical = 0
+material = SubResource("print")
+expand_mode = 1
+stretch_mode = 6
+mouse_filter = 2

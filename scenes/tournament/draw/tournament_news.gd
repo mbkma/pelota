@@ -47,7 +47,7 @@ static func _story(m: TournamentMatch, tournament: Tournament) -> Dictionary:
 	var w: String = winner.full_name()
 	var l: String = _seeded(loser, tournament)
 	var round_name: String = tournament.round_name(m.round_index)
-	if m.round_index == tournament.round_count() - 1:
+	if m.round_index == tournament.round_count() - 1 and not tournament.is_qualifying():
 		return _make(
 			m,
 			Kind.CHAMPION,
@@ -58,7 +58,9 @@ static func _story(m: TournamentMatch, tournament: Tournament) -> Dictionary:
 			)
 		)
 	if m.has_player(tournament.player):
-		var next: String = tournament.round_name(m.round_index + 1)
+		var next: String = TranslationServer.translate("Main Draw")
+		if m.round_index < tournament.round_count() - 1:
+			next = tournament.round_name(m.round_index + 1)
 		if winner == tournament.player:
 			return _make(
 				m,

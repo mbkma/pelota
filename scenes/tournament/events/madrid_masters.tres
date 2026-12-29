@@ -2,15 +2,14 @@
 
 [ext_resource type="Script" path="res://scenes/tournament/tournament_info.gd" id="info"]
 [ext_resource type="Resource" path="res://scenes/tournament/categories/masters.tres" id="category"]
-[ext_resource type="Resource" path="res://scenes/environments/venues/roland_garros.tres" id="venue"]
+[ext_resource type="Resource" path="res://scenes/environments/venues/tour/madrid_masters.tres" id="venue"]
 
 [resource]
 script = ExtResource("info")
 display_name = "Madrid Masters"
 location = "Madrid, Spain"
 country_code = "ESP"
-month = "May"
+week = 17
 category = ExtResource("category")
 surface = 1
 venue = ExtResource("venue")
-has_venue_boards = false

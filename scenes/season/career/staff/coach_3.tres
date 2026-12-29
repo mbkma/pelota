@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="StaffMember" format=3]
+
+[ext_resource type="Script" path="res://scenes/season/career/staff_member.gd" id="member"]
+[ext_resource type="Resource" path="res://scenes/season/career/personalities/ambitious.tres" id="personality"]
+[ext_resource type="Resource" path="res://scenes/season/career/skills/serve.tres" id="specialty"]
+
+[resource]
+script = ExtResource("member")
+full_name = "Vittorio Salani"
+country_code = "ITA"
+role = 0
+strength = 0.9
+wage = 22000
+needed_rank = 15
+personality = ExtResource("personality")
+specialty = ExtResource("specialty")

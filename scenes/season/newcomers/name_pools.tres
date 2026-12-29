@@ -1,0 +1,248 @@
+[gd_resource type="Resource" script_class="NamePools" format=3]
+
+[ext_resource type="Script" path="res://scenes/season/newcomers/name_pools.gd" id="pools"]
+[ext_resource type="Script" path="res://scenes/season/newcomers/name_pool.gd" id="pool"]
+
+[sub_resource type="Resource" id="arg"]
+script = ExtResource("pool")
+country = "Argentina"
+country_code = "ARG"
+weight = 3.0
+first_names = PackedStringArray("Facundo", "Joaquin", "Bautista", "Lautaro", "Nahuel", "Ramiro", "Santino", "Valentin", "Benicio", "Gonzalo")
+last_names = PackedStringArray("Quinteros", "Villalba", "Sosa", "Ledesma", "Aguirre", "Peralta", "Maidana", "Ocampo", "Farias", "Godoy", "Bustos", "Cardozo")
+
+[sub_resource type="Resource" id="aus"]
+script = ExtResource("pool")
+country = "Australia"
+country_code = "AUS"
+weight = 2.0
+first_names = PackedStringArray("Lachlan", "Callum", "Harrison", "Cooper", "Riley", "Angus", "Tyson", "Jarrah", "Blake", "Hamish")
+last_names = PackedStringArray("Whitlock", "Brannigan", "Harcourt", "Penrose", "Kerslake", "Dunmore", "Fairweather", "Tolhurst", "Mackay", "Redfern", "Langley", "Cresswell")
+
+[sub_resource type="Resource" id="aut"]
+script = ExtResource("pool")
+country = "Austria"
+country_code = "AUT"
+weight = 1.0
+first_names = PackedStringArray("Florian", "Matthias", "Tobias", "Lorenz", "Fabian", "Raphael", "Clemens", "Moritz")
+last_names = PackedStringArray("Hofstetter", "Gruber", "Aigner", "Leitner", "Pichler", "Reisinger", "Wallner", "Steindl", "Moser", "Kogler")
+
+[sub_resource type="Resource" id="bel"]
+script = ExtResource("pool")
+country = "Belgium"
+country_code = "BEL"
+weight = 1.0
+first_names = PackedStringArray("Wout", "Thibault", "Seppe", "Maxence", "Jasper", "Simon", "Arne", "Lars")
+last_names = PackedStringArray("Claes", "Vermeulen", "Dupont", "Lambrechts", "Segers", "Goossens", "Renard", "Mertens", "Wouters", "Delcourt")
+
+[sub_resource type="Resource" id="bra"]
+script = ExtResource("pool")
+country = "Brazil"
+country_code = "BRA"
+weight = 2.0
+first_names = PackedStringArray("Caio", "Matheus", "Rafael", "Vinicius", "Murilo", "Otavio", "Davi", "Breno", "Igor", "Leandro")
+last_names = PackedStringArray("Azevedo", "Carvalho", "Teixeira", "Moreira", "Nogueira", "Barbosa", "Rezende", "Siqueira", "Pacheco", "Coutinho", "Falcao", "Prates")
+
+[sub_resource type="Resource" id="can"]
+script = ExtResource("pool")
+country = "Canada"
+country_code = "CAN"
+weight = 1.5
+first_names = PackedStringArray("Ethan", "Mathieu", "Owen", "Noah", "Xavier", "Declan", "Tristan", "Wyatt")
+last_names = PackedStringArray("Tremblay", "Gauthier", "Mckinnon", "Bouchard", "Sinclair", "Pelletier", "Lavoie", "Fraser", "Beaulieu", "Whitaker")
+
+[sub_resource type="Resource" id="chi"]
+script = ExtResource("pool")
+country = "Chile"
+country_code = "CHI"
+weight = 1.0
+first_names = PackedStringArray("Benjamin", "Vicente", "Matias", "Ignacio", "Agustin", "Maximiliano", "Cristobal", "Diego")
+last_names = PackedStringArray("Fuentes", "Sepulveda", "Araya", "Contreras", "Vergara", "Riquelme", "Saavedra", "Valdes", "Orellana", "Pizarro")
+
+[sub_resource type="Resource" id="chn"]
+script = ExtResource("pool")
+country = "China"
+country_code = "CHN"
+weight = 1.5
+first_names = PackedStringArray("Haoran", "Zihan", "Yuxuan", "Jiahao", "Tianyu", "Mingze", "Bowen", "Junjie")
+last_names = PackedStringArray("Liang", "Zheng", "Guo", "Tang", "Feng", "Xu", "Deng", "Shen", "Luo", "Peng")
+
+[sub_resource type="Resource" id="cro"]
+script = ExtResource("pool")
+country = "Croatia"
+country_code = "CRO"
+weight = 1.0
+first_names = PackedStringArray("Luka", "Ivan", "Marko", "Dino", "Filip", "Josip", "Bruno", "Toni")
+last_names = PackedStringArray("Horvat", "Kovacic", "Babic", "Juric", "Matic", "Vukovic", "Pavlovic", "Tomic", "Knezevic", "Blazevic")
+
+[sub_resource type="Resource" id="cze"]
+script = ExtResource("pool")
+country = "Czechia"
+country_code = "CZE"
+weight = 1.5
+first_names = PackedStringArray("Vojtech", "Ondrej", "Matyas", "Adam", "Stepan", "Dominik", "Radek", "Filip")
+last_names = PackedStringArray("Svoboda", "Dvorak", "Prochazka", "Kucera", "Vesely", "Horak", "Pokorny", "Marek", "Fiala", "Sedlacek")
+
+[sub_resource type="Resource" id="fin"]
+script = ExtResource("pool")
+country = "Finland"
+country_code = "FIN"
+weight = 0.5
+first_names = PackedStringArray("Eetu", "Aleksi", "Onni", "Veeti", "Lauri", "Joonas")
+last_names = PackedStringArray("Korhonen", "Makinen", "Laine", "Heikkinen", "Salonen", "Rantanen", "Niemi", "Koskinen")
+
+[sub_resource type="Resource" id="fra"]
+script = ExtResource("pool")
+country = "France"
+country_code = "FRA"
+weight = 3.5
+first_names = PackedStringArray("Baptiste", "Enzo", "Theo", "Mathis", "Clement", "Antonin", "Leo", "Romain", "Maxime", "Bastien")
+last_names = PackedStringArray("Lefevre", "Marchand", "Rousseau", "Girard", "Fontaine", "Mercier", "Chevalier", "Barbier", "Perrin", "Gaillard", "Renaud", "Collet")
+
+[sub_resource type="Resource" id="ger"]
+script = ExtResource("pool")
+country = "Germany"
+country_code = "GER"
+weight = 3.0
+first_names = PackedStringArray("Jonas", "Niklas", "Finn", "Leon", "Paul", "Jannik", "Erik", "Till", "Moritz", "Lennart")
+last_names = PackedStringArray("Brandt", "Hartmann", "Lindemann", "Krause", "Winkler", "Vogel", "Seidel", "Baumann", "Ziegler", "Lorenz", "Engel", "Reuter")
+
+[sub_resource type="Resource" id="gbr"]
+script = ExtResource("pool")
+country = "Great Britain"
+country_code = "GBR"
+weight = 2.0
+first_names = PackedStringArray("Oliver", "Harry", "Alfie", "Theodore", "Rhys", "Callum", "Archie", "Fergus", "Toby", "Lewis")
+last_names = PackedStringArray("Ashworth", "Pemberton", "Hargreaves", "Whitfield", "Sinclair", "Thornton", "Aldridge", "Radcliffe", "Pritchard", "Lockwood", "Mercer", "Holloway")
+
+[sub_resource type="Resource" id="gre"]
+script = ExtResource("pool")
+country = "Greece"
+country_code = "GRE"
+weight = 0.5
+first_names = PackedStringArray("Nikos", "Giorgos", "Dimitris", "Yannis", "Kostas", "Andreas")
+last_names = PackedStringArray("Papadakis", "Nikolaidis", "Georgiou", "Vlachos", "Makris", "Angelopoulos", "Karras", "Dimou")
+
+[sub_resource type="Resource" id="hun"]
+script = ExtResource("pool")
+country = "Hungary"
+country_code = "HUN"
+weight = 0.5
+first_names = PackedStringArray("Bence", "Levente", "Marton", "Balazs", "Gergo", "Zsombor")
+last_names = PackedStringArray("Nagy", "Szabo", "Toth", "Kovacs", "Farkas", "Molnar", "Balogh", "Takacs")
+
+[sub_resource type="Resource" id="ita"]
+script = ExtResource("pool")
+country = "Italy"
+country_code = "ITA"
+weight = 4.0
+first_names = PackedStringArray("Alessio", "Tommaso", "Riccardo", "Edoardo", "Davide", "Pietro", "Gabriele", "Niccolo", "Samuele", "Filippo")
+last_names = PackedStringArray("Marchetti", "Ferrara", "Colombo", "Bianchi", "Rinaldi", "Galli", "Santoro", "Moretti", "Gentile", "Caruso", "Pellegrini", "Fabbri")
+
+[sub_resource type="Resource" id="jpn"]
+script = ExtResource("pool")
+country = "Japan"
+country_code = "JPN"
+weight = 1.5
+first_names = PackedStringArray("Haruto", "Sota", "Ren", "Yuto", "Kaito", "Riku", "Takumi", "Shota")
+last_names = PackedStringArray("Yamashita", "Kobayashi", "Fujimoto", "Matsuda", "Okada", "Hayashi", "Sakamoto", "Murakami", "Ishikawa", "Ogawa")
+
+[sub_resource type="Resource" id="kaz"]
+script = ExtResource("pool")
+country = "Kazakhstan"
+country_code = "KAZ"
+weight = 0.5
+first_names = PackedStringArray("Arman", "Daniyar", "Timur", "Nurlan", "Sanzhar", "Alikhan")
+last_names = PackedStringArray("Akhmetov", "Suleimenov", "Ospanov", "Iskakov", "Zhunusov", "Baimenov")
+
+[sub_resource type="Resource" id="ned"]
+script = ExtResource("pool")
+country = "Netherlands"
+country_code = "NED"
+weight = 1.0
+first_names = PackedStringArray("Daan", "Sem", "Thijs", "Bram", "Ruben", "Jurre", "Stijn", "Koen")
+last_names = PackedStringArray("Visser", "Dekker", "Hoekstra", "Kuiper", "Brouwer", "Postma", "Vos", "Hendriks", "Bosman", "Schouten")
+
+[sub_resource type="Resource" id="nor"]
+script = ExtResource("pool")
+country = "Norway"
+country_code = "NOR"
+weight = 0.5
+first_names = PackedStringArray("Sondre", "Magnus", "Henrik", "Eirik", "Jonas", "Sander")
+last_names = PackedStringArray("Haugen", "Lunde", "Bakken", "Solberg", "Nygard", "Strand", "Moen", "Berge")
+
+[sub_resource type="Resource" id="pol"]
+script = ExtResource("pool")
+country = "Poland"
+country_code = "POL"
+weight = 1.0
+first_names = PackedStringArray("Mateusz", "Jakub", "Szymon", "Bartosz", "Kacper", "Wojciech", "Igor", "Tomasz")
+last_names = PackedStringArray("Nowak", "Wisniewski", "Zielinski", "Kaminski", "Lewandowicz", "Mazur", "Wrobel", "Pawlak", "Sikora", "Duda")
+
+[sub_resource type="Resource" id="por"]
+script = ExtResource("pool")
+country = "Portugal"
+country_code = "POR"
+weight = 1.0
+first_names = PackedStringArray("Goncalo", "Tomas", "Duarte", "Afonso", "Martim", "Rodrigo", "Tiago", "Miguel")
+last_names = PackedStringArray("Oliveira", "Ferreira", "Marques", "Pinto", "Cardoso", "Tavares", "Pires", "Lopes", "Vieira", "Moura")
+
+[sub_resource type="Resource" id="rus"]
+script = ExtResource("pool")
+country = "Russia"
+country_code = "RUS"
+weight = 2.0
+first_names = PackedStringArray("Maxim", "Kirill", "Artem", "Nikita", "Egor", "Timofey", "Ilya", "Gleb", "Matvey", "Denis")
+last_names = PackedStringArray("Volkov", "Sokolov", "Morozov", "Lebedev", "Orlov", "Fedorov", "Belov", "Zaitsev", "Kuzmin", "Gusev", "Titov", "Baranov")
+
+[sub_resource type="Resource" id="srb"]
+script = ExtResource("pool")
+country = "Serbia"
+country_code = "SRB"
+weight = 1.0
+first_names = PackedStringArray("Stefan", "Nikola", "Vuk", "Uros", "Lazar", "Ognjen", "Marko", "Pavle")
+last_names = PackedStringArray("Jovanovic", "Petrovic", "Stankovic", "Milosevic", "Radovic", "Ilic", "Savic", "Obradovic", "Zivkovic", "Markovic")
+
+[sub_resource type="Resource" id="svk"]
+script = ExtResource("pool")
+country = "Slovakia"
+country_code = "SVK"
+weight = 0.5
+first_names = PackedStringArray("Samuel", "Matej", "Patrik", "Marek", "Andrej", "Peter")
+last_names = PackedStringArray("Kovac", "Hudak", "Balaz", "Varga", "Urban", "Polak", "Kollar", "Simko")
+
+[sub_resource type="Resource" id="rsa"]
+script = ExtResource("pool")
+country = "South Africa"
+country_code = "RSA"
+weight = 0.5
+first_names = PackedStringArray("Thabo", "Ruan", "Kagiso", "Dylan", "Sipho", "Christiaan")
+last_names = PackedStringArray("Nkosi", "Botha", "Dlamini", "Pretorius", "Venter", "Mokoena", "Steyn", "Khumalo")
+
+[sub_resource type="Resource" id="esp"]
+script = ExtResource("pool")
+country = "Spain"
+country_code = "ESP"
+weight = 3.5
+first_names = PackedStringArray("Alvaro", "Iker", "Hugo", "Adrian", "Sergio", "Marcos", "Unai", "Gonzalo", "Pau", "Izan")
+last_names = PackedStringArray("Navarro", "Herrero", "Castellanos", "Molina", "Iglesias", "Ortega", "Serrano", "Rubio", "Vidal", "Cabrera", "Lozano", "Medrano")
+
+[sub_resource type="Resource" id="sui"]
+script = ExtResource("pool")
+country = "Switzerland"
+country_code = "SUI"
+weight = 1.0
+first_names = PackedStringArray("Noah", "Levin", "Nico", "Silvan", "Yannick", "Loris", "Remo", "Gian")
+last_names = PackedStringArray("Baumgartner", "Keller", "Zimmermann", "Frei", "Brunner", "Steiner", "Hofer", "Rochat", "Favre", "Bianchetti")
+
+[sub_resource type="Resource" id="usa"]
+script = ExtResource("pool")
+country = "USA"
+country_code = "USA"
+weight = 4.0
+first_names = PackedStringArray("Mason", "Tyler", "Carter", "Hunter", "Elijah", "Jaylen", "Austin", "Wesley", "Cole", "Garrett")
+last_names = PackedStringArray("Whitaker", "Bradshaw", "Callahan", "Prescott", "Donovan", "Hollis", "Mcallister", "Sutton", "Ramsey", "Coleman", "Beckett", "Harding")
+
+[resource]
+script = ExtResource("pools")
+pools = Array[ExtResource("pool")]([SubResource("arg"), SubResource("aus"), SubResource("aut"), SubResource("bel"), SubResource("bra"), SubResource("can"), SubResource("chi"), SubResource("chn"), SubResource("cro"), SubResource("cze"), SubResource("fin"), SubResource("fra"), SubResource("ger"), SubResource("gbr"), SubResource("gre"), SubResource("hun"), SubResource("ita"), SubResource("jpn"), SubResource("kaz"), SubResource("ned"), SubResource("nor"), SubResource("pol"), SubResource("por"), SubResource("rus"), SubResource("srb"), SubResource("svk"), SubResource("rsa"), SubResource("esp"), SubResource("sui"), SubResource("usa")])

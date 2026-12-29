@@ -1,0 +1,98 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/season/screen/week_cell.gd" id="1"]
+
+[node name="WeekCell" type="MarginContainer"]
+script = ExtResource("1")
+custom_minimum_size = Vector2(0, 110)
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Button" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"CalendarCell"
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 8
+
+[node name="Box" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="Top" type="HBoxContainer" parent="Margin/Box"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="DateLabel" type="Label" parent="Margin/Box/Top"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Text"
+theme_type_variation = &"MutedLabel"
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 15
+
+[node name="PointsLabel" type="Label" parent="Margin/Box/Top"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "+400"
+theme_type_variation = &"BoldLabel"
+theme_override_font_sizes/font_size = 16
+
+[node name="Event1" type="HBoxContainer" parent="Margin/Box"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Chip" type="ColorRect" parent="Margin/Box/Event1"]
+layout_mode = 2
+custom_minimum_size = Vector2(12, 12)
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="NameLabel" type="Label" parent="Margin/Box/Event1"]
+layout_mode = 2
+text = "C. Alcaraz"
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 17
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="Event2" type="HBoxContainer" parent="Margin/Box"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Chip" type="ColorRect" parent="Margin/Box/Event2"]
+layout_mode = 2
+custom_minimum_size = Vector2(12, 12)
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="NameLabel" type="Label" parent="Margin/Box/Event2"]
+layout_mode = 2
+text = "C. Alcaraz"
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 17
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="Space" type="Control" parent="Margin/Box"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="PlanLabel" type="Label" parent="Margin/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Text"
+theme_type_variation = &"BoldLabel"
+theme_override_font_sizes/font_size = 17
+clip_text = true
+text_overrun_behavior = 3

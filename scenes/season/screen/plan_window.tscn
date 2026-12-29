@@ -1,0 +1,45 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://addons/maaacks_game_template/base/nodes/windows/overlaid_window.tscn" id="1"]
+[ext_resource type="Script" path="res://scenes/season/screen/plan_window.gd" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/season/screen/tactic_row.tscn" id="3"]
+
+[node name="PlanWindow" instance=ExtResource("1")]
+script = ExtResource("2")
+custom_minimum_size = Vector2(1080, 860)
+offset_left = -540.0
+offset_top = -430.0
+offset_right = 540.0
+offset_bottom = 430.0
+update_content = true
+close_button_text = "Close"
+title = "Match Plan"
+title_font_size = 26
+row_scene = ExtResource("3")
+
+[node name="BodyMargin" parent="ContentContainer/BoxContainer" index="1"]
+layout_mode = 2
+visible = false
+
+[node name="Plan" type="VBoxContainer" parent="ContentContainer/BoxContainer" index="2"]
+layout_mode = 2
+theme_override_constants/separation = 16
+size_flags_vertical = 3
+
+[node name="IntroLabel" type="Label" parent="ContentContainer/BoxContainer/Plan"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Description"
+theme_override_font_sizes/font_size = 19
+autowrap_mode = 3
+
+[node name="Rows" type="VBoxContainer" parent="ContentContainer/BoxContainer/Plan"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+size_flags_vertical = 3
+
+[node name="NoPlanButton" type="Button" parent="ContentContainer/BoxContainer/MenuButtonsMargin/MenuButtons" index="0"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Play Without a Plan"

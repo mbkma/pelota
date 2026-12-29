@@ -7,6 +7,8 @@ extends RefCounted
 
 ## Facets per corner
 var corner_facets: int
+## Whether only the parts along the court's long sides are built: stands without ends
+var sides_only: bool = false
 ## Outward normal and direction of each edge (x, z)
 var normals := PackedVector2Array()
 var directions := PackedVector2Array()
@@ -47,6 +49,11 @@ func _init(
 		var before: Vector2 = normals[(i - 1 + count) % count]
 		var after: Vector2 = normals[i]
 		_miters.append((before + after) / (1.0 + before.dot(after)))
+
+
+## Whether anything is built along `edge` (see sides_only).
+func builds(edge: int) -> bool:
+	return not sides_only or is_long_side(edge)
 
 
 func edge_count() -> int:
@@ -103,7 +110,7 @@ func ring_wall(
 	inward: bool,
 	shading: float = 0.04
 ) -> void:
-	for edge in edge_count():
+	for edge in range(edge_count()).filter(builds):
 		var a: Vector2 = at(edge, d)
 		var b: Vector2 = at(edge + 1, d)
 		geometry.quad(
@@ -139,7 +146,7 @@ func ring_slope(
 	up: bool,
 	shading: float = 0.04
 ) -> void:
-	for edge in edge_count():
+	for edge in range(edge_count()).filter(builds):
 		geometry.quad(
 			material,
 			point(edge, from.x, from.y),

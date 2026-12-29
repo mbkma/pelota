@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="CareerEvent" format=3]
+
+[ext_resource type="Script" path="res://scenes/season/career/career_event.gd" id="event"]
+[ext_resource type="Script" path="res://scenes/season/career/career_choice.gd" id="choice"]
+
+[sub_resource type="Resource" id="choice_0"]
+script = ExtResource("choice")
+title = "Say Thank You"
+trust = 5.0
+popularity = 3.0
+
+[sub_resource type="Resource" id="choice_1"]
+script = ExtResource("choice")
+title = "Ask for Even More Work"
+trust = 8.0
+energy = -12.0
+form = 1.5
+
+[resource]
+script = ExtResource("event")
+title = "A Good Word"
+description = "{member} tells the newspapers that nobody works harder than you."
+choices = Array[ExtResource("choice")]([SubResource("choice_0"), SubResource("choice_1")])
+role = 0
+lowest_trust = 62.0

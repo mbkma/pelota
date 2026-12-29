@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://addons/maaacks_game_template/base/nodes/windows/overlaid_window.tscn" id="1"]
+[ext_resource type="Script" path="res://scenes/season/screen/team_window.gd" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/season/screen/staff_row.tscn" id="3"]
+
+[node name="TeamWindow" instance=ExtResource("1")]
+script = ExtResource("2")
+custom_minimum_size = Vector2(1400, 900)
+offset_left = -700.0
+offset_top = -450.0
+offset_right = 700.0
+offset_bottom = 450.0
+update_content = true
+close_button_text = "Close"
+title = "Your Team"
+title_font_size = 26
+row_scene = ExtResource("3")
+
+[node name="BodyMargin" parent="ContentContainer/BoxContainer" index="1"]
+layout_mode = 2
+visible = false
+
+[node name="Team" type="VBoxContainer" parent="ContentContainer/BoxContainer" index="2"]
+layout_mode = 2
+theme_override_constants/separation = 12
+size_flags_vertical = 3
+
+[node name="BalanceLabel" type="Label" parent="ContentContainer/BoxContainer/Team"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "$0"
+theme_type_variation = &"BoldLabel"
+theme_override_font_sizes/font_size = 20
+
+[node name="Rows" type="VBoxContainer" parent="ContentContainer/BoxContainer/Team"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 12
+size_flags_vertical = 3

@@ -23,4 +23,5 @@ stroke_types = Array[int]([2])
 script = ExtResource("1_style")
 base = ExtResource("3_base")
 clips = Array[ExtResource("2_clip")]([SubResource("StrokeClip_dimitrov_backhand_one_handed"), SubResource("StrokeClip_dimitrov_backhand_one_handed_down"), SubResource("StrokeClip_dimitrov_backhand_one_handed_up")])
+one_handed_backhand = true
 serve_bounce = &"cobolli_serve_bounce"

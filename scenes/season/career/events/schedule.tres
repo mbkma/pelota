@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="CareerEvent" format=3]
+
+[ext_resource type="Script" path="res://scenes/season/career/career_event.gd" id="event"]
+[ext_resource type="Script" path="res://scenes/season/career/career_choice.gd" id="choice"]
+
+[sub_resource type="Resource" id="choice_0"]
+script = ExtResource("choice")
+title = "Leave It Out"
+trust = 10.0
+energy = 5.0
+withdraws = true
+
+[sub_resource type="Resource" id="choice_1"]
+script = ExtResource("choice")
+title = "Play It Anyway"
+trust = -10.0
+form = 1.0
+
+[resource]
+script = ExtResource("event")
+title = "Too Many Tournaments?"
+description = "{member} shakes their head at your calendar: you should leave out the next tournament and work instead."
+choices = Array[ExtResource("choice")]([SubResource("choice_0"), SubResource("choice_1")])
+role = 0
+needs_entry = true
+highest_energy = 75.0

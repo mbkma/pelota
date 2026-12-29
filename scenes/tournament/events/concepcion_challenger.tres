@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TournamentInfo" format=3]
+
+[ext_resource type="Script" path="res://scenes/tournament/tournament_info.gd" id="info"]
+[ext_resource type="Resource" path="res://scenes/tournament/categories/challenger.tres" id="category"]
+[ext_resource type="Resource" path="res://scenes/environments/venues/tour/concepcion_challenger.tres" id="venue"]
+
+[resource]
+script = ExtResource("info")
+display_name = "Concepción Challenger"
+location = "Concepción, Chile"
+country_code = "CHI"
+week = 6
+category = ExtResource("category")
+surface = 1
+venue = ExtResource("venue")

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="CareerEvent" format=3]
+
+[ext_resource type="Script" path="res://scenes/season/career/career_event.gd" id="event"]
+[ext_resource type="Script" path="res://scenes/season/career/career_choice.gd" id="choice"]
+
+[sub_resource type="Resource" id="choice_0"]
+script = ExtResource("choice")
+title = "Take It Easy"
+trust = 8.0
+health = 5.0
+form = -1.0
+
+[sub_resource type="Resource" id="choice_1"]
+script = ExtResource("choice")
+title = "It Is Nothing"
+trust = -8.0
+health = -5.0
+
+[resource]
+script = ExtResource("event")
+title = "A Warning"
+description = "{member} does not like the look of your knee and wants you to take it easy."
+choices = Array[ExtResource("choice")]([SubResource("choice_0"), SubResource("choice_1")])
+role = 2
+highest_energy = 70.0

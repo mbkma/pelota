@@ -34,7 +34,7 @@ func show_player(player: PlayerData, tournament: Tournament) -> void:
 	var rank: int = GlobalGameData.rank_of(player)
 	_ranking_label.text = "#%d" % rank if rank > 0 else "-"
 	_seed_label.text = str(seed_number) if seed_number > 0 else "-"
-	_age_label.text = str(player.age)
+	_age_label.text = str(GlobalGameData.age_of(player))
 	_height_label.text = "%d cm" % player.height
 	_plays_label.text = (
 		", "

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="WeakSpot" format=3]
+
+[ext_resource type="Script" path="res://scenes/player/ai/scouting/weak_spot.gd" id="script"]
+
+[resource]
+script = ExtResource("script")
+kind = 6
+description = "Volleys are not a strength."
+tip = "Bring them to the net, then pass."
+error_growth = 0.8
+pace_loss = 0.12

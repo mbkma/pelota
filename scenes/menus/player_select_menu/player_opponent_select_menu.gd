@@ -26,7 +26,10 @@ const READY_COLOR := Palette.AMBER
 @export var mode: Mode = Mode.MATCH
 
 var _players: Array[PlayerData] = []
-var _venues: Array[Venue] = Venue.all()
+## What the venue button lists: the Grand Slam tournaments, all venues or the training courts
+var _venues: Array[Venue] = []
+## The user's own player, once one is made (see CreatePlayerWindow)
+var _own_player: PlayerData
 
 @onready var player_option_button: OptionButton = %PlayerOptionButton
 @onready var opponent_option_button: OptionButton = %OpponentOptionButton
@@ -43,9 +46,12 @@ var _venues: Array[Venue] = Venue.all()
 @onready var start_button: Button = %StartButton
 @onready var night_session_button: CheckButton = %NightSessionButton
 @onready var venue_row: Control = %VenueRow
+@onready var venue_label: Label = %VenueLabel
 @onready var venue_button: OptionButton = %VenueButton
 @onready var difficulty_row: Control = %DifficultyRow
 @onready var difficulty_button: OptionButton = %DifficultyButton
+@onready var create_player_button: Button = %CreatePlayerButton
+@onready var create_player_window: CreatePlayerWindow = %CreatePlayerWindow
 @onready var tournament_logo: TextureRect = %TournamentLogo
 @onready var title_label: Label = %TitleLabel
 @onready var devices_hint_label: Label = %DevicesHintLabel
@@ -59,7 +65,11 @@ func _ready() -> void:
 	# A tournament plays its rounds by day and by night in turn.
 	night_session_button.visible = mode == Mode.MATCH
 	night_session_button.button_pressed = GlobalGameData.night_session
-	venue_row.visible = mode in [Mode.MATCH, Mode.TOURNAMENT]
+	venue_row.visible = mode != Mode.SEASON
+	create_player_button.visible = mode == Mode.SEASON
+	create_player_button.pressed.connect(_on_create_player_pressed)
+	create_player_window.created.connect(_on_player_created)
+	create_player_window.closed.connect(_on_create_player_closed)
 	_populate_venues()
 	_players = GlobalGameData.get_players()
 	_populate_option_buttons()
@@ -75,6 +85,8 @@ func _ready() -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if create_player_window.visible:
+		return
 	if event.is_action("ui_cancel") and device_lanes.handle_cancel(event):
 		get_viewport().set_input_as_handled()
 		return
@@ -106,9 +118,17 @@ func _select_player(button: OptionButton, index: int) -> void:
 ## Where the match is played, or which tournament: each with its surface.
 func _populate_venues() -> void:
 	venue_button.clear()
+	match mode:
+		Mode.MATCH:
+			_venues = Venue.for_matches()
+		Mode.TRAINING:
+			_venues.assign(Venue.PRACTICE_PATHS.keys().map(Venue.practice))
+		_:
+			_venues = Venue.all()
 	for venue in _venues:
 		var surface_name: String = tr(venue.court_surface().display_name)
-		venue_button.add_item("%s  (%s)" % [tr(venue.display_name), surface_name])
+		var item: String = "%s  (%s)" % [tr(venue.display_name), surface_name]
+		venue_button.add_item(surface_name if mode == Mode.TRAINING else item)
 	venue_button.select(maxi(_venues.find(GlobalGameData.match_venue), 0))
 	venue_button.item_selected.connect(_refresh_venue.unbind(1))
 	_refresh_venue()
@@ -121,7 +141,7 @@ func _selected_venue() -> Venue:
 ## Shows the logo of the tournament picked: the US Open's, or the emblem on the boards of the
 ## others. The space for it stays without one, as the title is centered beside it.
 func _refresh_venue() -> void:
-	var venue: Venue = Venue.us_open() if mode == Mode.TRAINING else _selected_venue()
+	var venue: Venue = _selected_venue()
 	if venue.is_us_open():
 		tournament_logo.texture = _us_open_logo
 	else:
@@ -153,10 +173,11 @@ func _apply_one_player_layout() -> void:
 	match mode:
 		Mode.TRAINING:
 			title_label.text = tr("Training")
+			venue_label.text = tr("Court")
 			start_button.text = tr("Start Training")
 		Mode.SEASON:
-			title_label.text = tr("Season")
-			start_button.text = tr("Start Season")
+			title_label.text = tr("Career")
+			start_button.text = tr("Start Career")
 	devices_hint_label.text = tr(
 		"Move a controller left to play with it, then confirm with A / Enter"
 	)
@@ -271,13 +292,39 @@ func _player_summary(player_data: PlayerData) -> String:
 	return (
 		"%s  %s\n%s  |  %s cm  |  %s"
 		% [
-			tr("Retired") if player_data.is_retired else "#%d" % player_data.rank,
+			_standing(player_data),
 			player_data.full_name(),
 			tr(player_data.country),
 			str(player_data.height),
 			tr("Left-handed") if player_data.hand == "L" else tr("Right-handed"),
 		]
 	)
+
+
+func _standing(player_data: PlayerData) -> String:
+	if player_data.is_retired:
+		return tr("Retired")
+	return "#%d" % player_data.rank if player_data.rank > 0 else tr("Newcomer")
+
+
+## The controllers steer the window while it is open.
+func _on_create_player_pressed() -> void:
+	device_lanes.process_mode = Node.PROCESS_MODE_DISABLED
+	create_player_window.open(GlobalGameData.get_players())
+
+
+func _on_create_player_closed() -> void:
+	device_lanes.process_mode = Node.PROCESS_MODE_INHERIT
+	_update_start_focus()
+
+
+## Puts the user's own player first in the list, in place of one made before.
+func _on_player_created(player: PlayerData) -> void:
+	_players.erase(_own_player)
+	_own_player = player
+	_players.push_front(player)
+	_populate_option_buttons()
+	_refresh_view()
 
 
 ## Stats chart
@@ -381,7 +428,7 @@ func _on_start_button_pressed() -> void:
 			GlobalGameData.night_session = night_session_button.button_pressed
 			GlobalGameData.set_match_venue(_selected_venue())
 		Mode.TRAINING:
-			GlobalGameData.set_training(player)
+			GlobalGameData.set_training(player, null, _selected_venue().surface)
 		Mode.TOURNAMENT:
 			GlobalGameData.start_tournament(player, TournamentInfo.grand_slam(_selected_venue()))
 		Mode.SEASON:

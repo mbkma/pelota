@@ -46,6 +46,7 @@ const VICTORY_TIME: float = 3.5
 @export var skip_prompt: SkipPrompt
 @export var warm_up: WarmUp
 @export var ceremony: MatchCeremony
+@export var key_moments: KeyMoments
 
 ## Ball in play, null between points
 var ball: Ball
@@ -119,6 +120,8 @@ func _ready() -> void:
 		bus.point_ended.connect(stadium.stop_serve_clocks.unbind(1))
 		television_hud.set_player(i, player.player_data)
 		cameras.register_player_view(player)
+		if not match_data.freshness.is_empty():
+			player.start_freshness = match_data.freshness[i]
 	skip_prompt.skipped.connect(_on_break_skipped)
 	active_ball_changed.connect(crowd.follow_ball)
 	active_ball_changed.connect(umpire.follow_ball)
@@ -134,6 +137,7 @@ func _ready() -> void:
 	await place_players()
 	if not resumed:
 		await _hold_warm_up()
+	await _skip_to_key_moment()
 	await umpire.call_ready_play()
 	cameras.open_match()
 	_start_point()
@@ -269,8 +273,20 @@ func add_point(winner: int) -> void:
 	)
 	if report.set_ended:
 		await _hold_set_break()
+	await _skip_to_key_moment()
 	await place_players()
 	_start_point()
+
+
+## Simulates the points up to the next key moment, if the player only plays those (see KeyMoments).
+func _skip_to_key_moment() -> void:
+	if not key_moments.is_skipping():
+		return
+	await key_moments.play_on()
+	_update_players_for_next_point()
+	stadium.aim_ball_camera(get_server())
+	_save_match()
+	await place_players()
 
 
 ## Position players based on current server and game state
@@ -360,16 +376,19 @@ func _end_match(report: PointReport) -> void:
 	cameras.end_cutaways()
 	if not _break_skipped:
 		skip_prompt.open()
-		ceremony.play(get_player(report.winner), _is_tournament_final())
+		ceremony.play(get_player(report.winner), _wins_title(report.winner))
 		await _wait_in_break(func() -> bool: return not ceremony.is_playing())
 		ceremony.stop()
 	skip_prompt.close()
 	match_finished.emit(report.winner)
 
 
-func _is_tournament_final() -> bool:
+func _wins_title(winner: int) -> bool:
 	var tournament: Tournament = GlobalGameData.tournament
-	return tournament != null and tournament.is_over()
+	if not tournament or not tournament.is_over() or tournament.is_qualifying():
+		return false
+	# In an event of teams the winner of the match may have lost the final.
+	return tournament.has_won_title(get_player(winner).player_data)
 
 
 ## Swap rally zone from back to front or vice versa
@@ -637,6 +656,7 @@ func _record_point_statistics(winner: int) -> void:
 func _update_players_for_next_point() -> void:
 	if match_data.score.is_match_over():
 		return
+	match_data.freshness = [player0.get_freshness(), player1.get_freshness()]
 	for i in 2:
 		var player: Player = get_player(i)
 		player.mental_state.before_point(match_data.score, i)

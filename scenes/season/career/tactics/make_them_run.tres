@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Tactic" format=3]
+
+[ext_resource type="Script" path="res://scenes/season/career/tactics/tactic.gd" id="script"]
+
+[resource]
+script = ExtResource("script")
+kind = 6
+display_name = "Make Them Run"
+description = "Change the corner with every ball you hit."
+advice = "Against players who tire or lose patience"
+full_share = 0.5
+own_ratings = Array[StringName]([&"stamina", &"consistency"])
+their_ratings = Array[StringName]([&"stamina", &"consistency"])

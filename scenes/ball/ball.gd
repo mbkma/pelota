@@ -510,6 +510,14 @@ func predict_trajectory(
 	return trajectory
 
 
+## Where the ball bounces first since the last stroke, null if it is not predicted to.
+func landing_point() -> Variant:
+	for step in predict_trajectory():
+		if step.bounces > 0:
+			return step.point
+	return null
+
+
 ## Flight of a ball launched from `start_position` until it first lands, ignoring the net.
 func _simulate_flight(
 	start_position: Vector3, start_velocity: Vector3, spin_value: Vector3

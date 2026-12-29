@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/scouting/scouting_note.gd" id="1"]
+
+[node name="ScoutingNote" type="VBoxContainer"]
+script = ExtResource("1")
+theme_override_constants/separation = 0
+
+[node name="TextLabel" type="Label" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Loves the serve down the T."
+autowrap_mode = 3
+
+[node name="TipLabel" type="Label" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+theme_override_font_sizes/font_size = 20
+text = "Lean to the middle on first serves."
+autowrap_mode = 3

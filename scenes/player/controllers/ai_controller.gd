@@ -28,6 +28,8 @@ const COMMIT_TIME: float = 0.35
 ## Seconds the AI needs to react at the net (see REACTION_TIME), waiting on its toes for a ball that
 ## is there twice as fast.
 const NET_REACTION_TIME: float = 0.16
+## Seconds added to both for a player without any stamina left
+const TIRED_REACTION_TIME: float = 0.09
 ## Net play skill of a player who avoids the net, and of one who loves to be there: the stats of the
 ## professionals all lie in between.
 const NET_PLAY_RANGE: Vector2 = Vector2(0.62, 0.9)
@@ -39,6 +41,10 @@ const NET_APPROACH_CHANCE: Vector2 = Vector2(0.25, 0.85)
 const NET_FOLLOW_DEPTH: Vector2 = Vector2(8.2, 10.2)
 ## Chance to follow a first serve in to the net, for NET_PLAY_RANGE
 const SERVE_AND_VOLLEY_CHANCE: Vector2 = Vector2(0.0, 0.14)
+## The same for a player whose pattern that is (see GamePattern), and the chance to follow a good
+## offensive shot of one whose pattern is to rush the net
+const PATTERN_SERVE_AND_VOLLEY_CHANCE: float = 0.45
+const PATTERN_APPROACH_CHANCE: float = 0.95
 ## Depth (m from the net) a player waits at after a drop shot from deep in the court
 const DROP_SHOT_RECOVERY_DEPTH: float = 10.5
 ## A good offensive shot to approach behind: an attack met in position (positioning quality),
@@ -201,15 +207,11 @@ func _reset_to_anticipation() -> void:
 func watch_shot(is_serve: bool) -> void:
 	_serve_surprise = 0.0
 	var opponent: Player = player.opponent
-	var landing: Variant = null
-	for step in player.ball.predict_trajectory():
-		if step.bounces > 0:
-			landing = step.point
-			break
+	var landing: Variant = player.ball.landing_point()
 	if landing == null or signf(landing.z) != signf(player.global_position.z):
 		return
 	if is_serve:
-		var from_side: int = int(signf(opponent.global_position.x))
+		var from_side: int = int(signf(opponent.global_position.x * opponent.global_position.z))
 		var spot: OpponentMemory.ServeSpot = OpponentMemory.serve_spot_at(landing.x)
 		_serve_surprise = _surprise_of(from_side, spot)
 		_strategy.memory.see_serve(from_side, spot)
@@ -232,9 +234,15 @@ func point_played(won: bool) -> void:
 	_strategy.point_played(won)
 
 
+## Knows what an earlier opponent has shown before (see OpponentStudy).
+func recall(study: OpponentStudy) -> void:
+	study.recall(_strategy.memory)
+
+
 ## Leans toward where the opponent likes to serve.
 func get_return_lean(marker: Vector3) -> float:
-	var from_side: int = -int(signf(marker.x))
+	# The server stands diagonally across the net.
+	var from_side: int = int(signf(marker.x * marker.z))
 	var wide: float = _strategy.memory.serve_habit(from_side, OpponentMemory.ServeSpot.WIDE)
 	var to_t: float = _strategy.memory.serve_habit(from_side, OpponentMemory.ServeSpot.T)
 	return (wide - to_t) * SERVE_LEAN * signf(marker.x) * _adaptation()
@@ -247,6 +255,7 @@ func _reaction_time() -> float:
 		+ player.ball.reaction_delay
 		+ GameplaySettings.get_ai_difficulty(player).reaction_delay
 		+ _serve_surprise
+		+ TIRED_REACTION_TIME * (1.0 - player.get_stamina_ratio())
 	)
 
 
@@ -411,12 +420,21 @@ func _approach_chance(hit_stroke: Stroke, landing: TrajectoryStep) -> float:
 	if hit_stroke.stroke_type == Stroke.StrokeType.SERVE:
 		if not _is_serve_in(landing) or player.session.is_second_serve():
 			return 0.0
-		return lerpf(SERVE_AND_VOLLEY_CHANCE.x, SERVE_AND_VOLLEY_CHANCE.y, _net_affinity())
+		return maxf(
+			lerpf(SERVE_AND_VOLLEY_CHANCE.x, SERVE_AND_VOLLEY_CHANCE.y, _net_affinity()),
+			PATTERN_SERVE_AND_VOLLEY_CHANCE * _habit(GamePattern.Kind.SERVE_AND_VOLLEY)
+		)
 	var chance: float = 0.0
 	if _is_approach_shot(hit_stroke, landing):
 		chance = lerpf(NET_APPROACH_CHANCE.x, NET_APPROACH_CHANCE.y, _net_affinity())
+		chance = maxf(chance, PATTERN_APPROACH_CHANCE * _habit(GamePattern.Kind.RUSH_THE_NET))
 	var depth: float = absf(player.global_position.z)
 	return maxf(chance, 1.0 - smoothstep(NET_FOLLOW_DEPTH.x, NET_FOLLOW_DEPTH.y, depth))
+
+
+## How strongly the AI follows the pattern `kind` (see ScoutingReport)
+func _habit(kind: GamePattern.Kind) -> float:
+	return ScoutingReport.of(player.player_data).strength(kind)
 
 
 ## Whether the ball just hit is a good offensive shot to follow to the net: an attack from

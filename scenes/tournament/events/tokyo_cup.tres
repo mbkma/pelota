@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TournamentInfo" format=3]
+
+[ext_resource type="Script" path="res://scenes/tournament/tournament_info.gd" id="info"]
+[ext_resource type="Resource" path="res://scenes/tournament/categories/cup.tres" id="category"]
+[ext_resource type="Resource" path="res://scenes/environments/venues/tour/tokyo_cup.tres" id="venue"]
+
+[resource]
+script = ExtResource("info")
+display_name = "Tokyo Cup"
+location = "Tokyo, Japan"
+country_code = "JPN"
+week = 39
+category = ExtResource("category")
+surface = 0
+venue = ExtResource("venue")

@@ -25,6 +25,7 @@ controls_label = NodePath("Hud/ControlsLabel")
 drill_runner = NodePath("DrillRunner")
 drill_menu = NodePath("DrillMenu")
 drill_result_window = NodePath("DrillResultWindow")
+season_scene_path = "res://scenes/season/season_screen.tscn"
 
 [node name="Player" parent="." unique_id=1298395186 instance=ExtResource("2_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 12)

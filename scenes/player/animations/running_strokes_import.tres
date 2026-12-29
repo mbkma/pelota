@@ -1,0 +1,63 @@
+[gd_resource type="Resource" script_class="AnimationSetImport" format=3]
+
+[ext_resource type="Script" uid="uid://b8hbrkn7o3y3c" path="res://scenes/player/rig/animation_set_import.gd" id="1_set"]
+[ext_resource type="Script" uid="uid://l46m2y770xo0" path="res://scenes/player/rig/animation_clip_import.gd" id="2_clip"]
+
+[sub_resource type="Resource" id="running_forehand"]
+script = ExtResource("2_clip")
+source = &"running_forehand_built"
+name = &"running_forehand"
+markers = Dictionary[StringName, float]({
+&"hit": 0.817,
+&"swing": 0.683
+})
+
+[sub_resource type="Resource" id="running_forehand_down"]
+script = ExtResource("2_clip")
+source = &"running_forehand_down_built"
+name = &"running_forehand_down"
+markers = Dictionary[StringName, float]({
+&"hit": 0.817,
+&"swing": 0.683
+})
+
+[sub_resource type="Resource" id="running_forehand_up"]
+script = ExtResource("2_clip")
+source = &"running_forehand_up_built"
+name = &"running_forehand_up"
+markers = Dictionary[StringName, float]({
+&"hit": 0.817,
+&"swing": 0.683
+})
+
+[sub_resource type="Resource" id="running_backhand"]
+script = ExtResource("2_clip")
+source = &"running_backhand_built"
+name = &"running_backhand"
+markers = Dictionary[StringName, float]({
+&"hit": 0.823,
+&"swing": 0.683
+})
+
+[sub_resource type="Resource" id="running_backhand_down"]
+script = ExtResource("2_clip")
+source = &"running_backhand_down_built"
+name = &"running_backhand_down"
+markers = Dictionary[StringName, float]({
+&"hit": 0.823,
+&"swing": 0.683
+})
+
+[sub_resource type="Resource" id="running_backhand_up"]
+script = ExtResource("2_clip")
+source = &"running_backhand_up_built"
+name = &"running_backhand_up"
+markers = Dictionary[StringName, float]({
+&"hit": 0.823,
+&"swing": 0.683
+})
+
+[resource]
+script = ExtResource("1_set")
+output_dir = "res://scenes/player/animations"
+clips = Array[ExtResource("2_clip")]([SubResource("running_forehand"), SubResource("running_forehand_down"), SubResource("running_forehand_up"), SubResource("running_backhand"), SubResource("running_backhand_down"), SubResource("running_backhand_up")])

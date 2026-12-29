@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="GamePattern" format=3]
+
+[ext_resource type="Script" path="res://scenes/player/ai/scouting/game_pattern.gd" id="script"]
+
+[resource]
+script = ExtResource("script")
+description = "Serves wide, then attacks the open court."
+tip = "Stand a step wider, and get back to the middle at once."

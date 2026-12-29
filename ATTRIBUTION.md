@@ -51,14 +51,22 @@ The photos were fitted to the players' heads and evened out in light and color (
 are under the license of their photo.  
 - alcaraz: [Damir Džumhur vs Carlos Alcaraz, 2025 Roland Garros, 2025-05-30 (237) (cropped).jpg](https://commons.wikimedia.org/wiki/File:Damir_D%C5%BEumhur_vs_Carlos_Alcaraz,_2025_Roland_Garros,_2025-05-30_(237)_(cropped).jpg) by Like tears in rain, CC BY-SA 4.0
 - alcaraz: [Damir Džumhur vs Carlos Alcaraz, 2025 Roland Garros, 2025-05-30 (2) (cropped).jpg](https://commons.wikimedia.org/wiki/File:Damir_D%C5%BEumhur_vs_Carlos_Alcaraz,_2025_Roland_Garros,_2025-05-30_(2)_(cropped).jpg) by Like tears in rain, CC BY-SA 4.0
+- auger-aliassime: [Félix Auger-Aliassime (2023 DC Open) 01 (cropped).jpg](https://commons.wikimedia.org/wiki/File:F%C3%A9lix_Auger-Aliassime_(2023_DC_Open)_01_(cropped).jpg) by Hameltion, CC BY-SA 4.0
+- djokovic: [Novak Djokovic Eastbourne tennis 2017-12-2 (35456277672) (cropped) 2.jpg](https://commons.wikimedia.org/wiki/File:Novak_Djokovic_Eastbourne_tennis_2017-12-2_(35456277672)_(cropped)_2.jpg) by James Boyes from UK, CC BY 2.0
+- djokovic: [Paris-FR-75-open de tennis-31-5-17-Roland Garros-Novak Djokovic-03.jpg](https://commons.wikimedia.org/wiki/File:Paris-FR-75-open_de_tennis-31-5-17-Roland_Garros-Novak_Djokovic-03.jpg) by François GOGLINS, CC BY-SA 4.0
 - fritz: [Taylor Fritz (2025 DC Open) 01.jpg](https://commons.wikimedia.org/wiki/File:Taylor_Fritz_(2025_DC_Open)_01.jpg) by Hameltion, CC BY-SA 4.0
 - jodar: [Rafael Jódar at the Swiss Indoors Basel 2026 media conference. DSC00031.jpg](https://commons.wikimedia.org/wiki/File:Rafael_J%C3%B3dar_at_the_Swiss_Indoors_Basel_2026_media_conference._DSC00031.jpg) by Skyscraper2010, CC BY-SA 4.0
 - jodar: [Rafael Jódar at the Swiss Indoors Basel 2026 media conference. DSC00115.jpg](https://commons.wikimedia.org/wiki/File:Rafael_J%C3%B3dar_at_the_Swiss_Indoors_Basel_2026_media_conference._DSC00115.jpg) by Skyscraper2010, CC BY-SA 4.0
+- lehecka: [Jiří Lehečka (2023 US Open) 05.jpg](https://commons.wikimedia.org/wiki/File:Ji%C5%99%C3%AD_Lehe%C4%8Dka_(2023_US_Open)_05.jpg) by Hameltion, CC BY-SA 4.0
 - medvedev: [Daniil Medvedev (2025 DC Open) 02.jpg](https://commons.wikimedia.org/wiki/File:Daniil_Medvedev_(2025_DC_Open)_02.jpg) by Hameltion, CC BY-SA 4.0
 - medvedev: [Daniil Medvedev (2025 DC Open) 03.jpg](https://commons.wikimedia.org/wiki/File:Daniil_Medvedev_(2025_DC_Open)_03.jpg) by Hameltion, CC BY-SA 4.0
+- mensik: [Jakub Menšík (2023 US Open) 22.jpg](https://commons.wikimedia.org/wiki/File:Jakub_Men%C5%A1%C3%ADk_(2023_US_Open)_22.jpg) by Hameltion, CC BY-SA 4.0
+- mensik: [Jakub Menšík (2023 US Open) 21.jpg](https://commons.wikimedia.org/wiki/File:Jakub_Men%C5%A1%C3%ADk_(2023_US_Open)_21.jpg) by Hameltion, CC BY-SA 4.0
+- nakashima: [Brandon Nakashima (2024 DC Open) 01 (cropped).jpg](https://commons.wikimedia.org/wiki/File:Brandon_Nakashima_(2024_DC_Open)_01_(cropped).jpg) by Hameltion, CC BY-SA 4.0
 - shelton: [Ben Shelton (2023 DC Open) 08.jpg](https://commons.wikimedia.org/wiki/File:Ben_Shelton_(2023_DC_Open)_08.jpg) by Hameltion, CC BY-SA 4.0
 - sinner: [Jannik Sinner (2024 US Open) 01.jpg](https://commons.wikimedia.org/wiki/File:Jannik_Sinner_(2024_US_Open)_01.jpg) by Hameltion, CC BY-SA 4.0
 - tiafoe: [Frances Tiafoe (2025 DC Open) 04.jpg](https://commons.wikimedia.org/wiki/File:Frances_Tiafoe_(2025_DC_Open)_04.jpg) by Hameltion, CC BY-SA 4.0
+- tien: [Learner Tien (2025 DC Open) 01.jpg](https://commons.wikimedia.org/wiki/File:Learner_Tien_(2025_DC_Open)_01.jpg) by Hameltion, CC BY-SA 4.0
 - zverev: [Alexander Zverev in Miami.jpg](https://commons.wikimedia.org/wiki/File:Alexander_Zverev_in_Miami.jpg) by Rick Munroe, CC BY-SA 4.0
 
 #### Player Shorts (mindfront_male_swimming_trunks_01)

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TournamentCategory" format=3]
+
+[ext_resource type="Script" path="res://scenes/tournament/tournament_category.gd" id="category"]
+
+[resource]
+script = ExtResource("category")
+display_name = "Olympics"
+draw_size = 32
+seed_count = 8
+best_of_sets = 3
+points = Array[int]([0, 0, 0, 0, 0, 0])
+prize_money = Array[int]([0, 0, 0, 0, 0, 0])
+players_per_country = 3
+has_medals = true
+glory = 18.0

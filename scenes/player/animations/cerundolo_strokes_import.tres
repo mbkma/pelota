@@ -1,0 +1,128 @@
+[gd_resource type="Resource" script_class="AnimationSetImport" format=3]
+
+[ext_resource type="Script" uid="uid://b8hbrkn7o3y3c" path="res://scenes/player/rig/animation_set_import.gd" id="1_set"]
+[ext_resource type="Script" uid="uid://l46m2y770xo0" path="res://scenes/player/rig/animation_clip_import.gd" id="2_clip"]
+
+[sub_resource type="Resource" id="cerundolo_forehand"]
+script = ExtResource("2_clip")
+source = &"cerundolo_forehand_built"
+name = &"cerundolo_forehand"
+markers = Dictionary[StringName, float]({
+&"hit": 1.05,
+&"swing": 0.917
+})
+
+[sub_resource type="Resource" id="cerundolo_forehand_down"]
+script = ExtResource("2_clip")
+source = &"cerundolo_forehand_down_built"
+name = &"cerundolo_forehand_down"
+markers = Dictionary[StringName, float]({
+&"hit": 1.05,
+&"swing": 0.917
+})
+
+[sub_resource type="Resource" id="cerundolo_forehand_up"]
+script = ExtResource("2_clip")
+source = &"cerundolo_forehand_up_built"
+name = &"cerundolo_forehand_up"
+markers = Dictionary[StringName, float]({
+&"hit": 1.05,
+&"swing": 0.917
+})
+
+[sub_resource type="Resource" id="cerundolo_backhand"]
+script = ExtResource("2_clip")
+source = &"cerundolo_backhand_built"
+name = &"cerundolo_backhand"
+markers = Dictionary[StringName, float]({
+&"hit": 1.175,
+&"swing": 1.04
+})
+
+[sub_resource type="Resource" id="cerundolo_backhand_down"]
+script = ExtResource("2_clip")
+source = &"cerundolo_backhand_down_built"
+name = &"cerundolo_backhand_down"
+markers = Dictionary[StringName, float]({
+&"hit": 1.175,
+&"swing": 1.04
+})
+
+[sub_resource type="Resource" id="cerundolo_backhand_up"]
+script = ExtResource("2_clip")
+source = &"cerundolo_backhand_up_built"
+name = &"cerundolo_backhand_up"
+markers = Dictionary[StringName, float]({
+&"hit": 1.175,
+&"swing": 1.04
+})
+
+[sub_resource type="Resource" id="cerundolo_forehand_2"]
+script = ExtResource("2_clip")
+source = &"cerundolo_forehand_2_built"
+name = &"cerundolo_forehand_2"
+markers = Dictionary[StringName, float]({
+&"hit": 1.133,
+&"swing": 1.0
+})
+
+[sub_resource type="Resource" id="cerundolo_forehand_2_down"]
+script = ExtResource("2_clip")
+source = &"cerundolo_forehand_2_down_built"
+name = &"cerundolo_forehand_2_down"
+markers = Dictionary[StringName, float]({
+&"hit": 1.133,
+&"swing": 1.0
+})
+
+[sub_resource type="Resource" id="cerundolo_forehand_2_up"]
+script = ExtResource("2_clip")
+source = &"cerundolo_forehand_2_up_built"
+name = &"cerundolo_forehand_2_up"
+markers = Dictionary[StringName, float]({
+&"hit": 1.133,
+&"swing": 1.0
+})
+
+[sub_resource type="Resource" id="cerundolo_serve"]
+script = ExtResource("2_clip")
+source = &"cerundolo_serve_built"
+name = &"cerundolo_serve"
+markers = Dictionary[StringName, float]({
+&"hit": 1.755,
+&"swing": 1.66,
+&"toss": 0.633
+})
+
+[sub_resource type="Resource" id="cerundolo_serve_bounce"]
+script = ExtResource("2_clip")
+source = &"cerundolo_serve_bounce_built"
+name = &"cerundolo_serve_bounce"
+markers = Dictionary[StringName, float]({
+&"catch": 0.502,
+&"drop": 0.167
+})
+
+[sub_resource type="Resource" id="cerundolo_serve_2"]
+script = ExtResource("2_clip")
+source = &"cerundolo_serve_2_built"
+name = &"cerundolo_serve_2"
+markers = Dictionary[StringName, float]({
+&"hit": 1.617,
+&"swing": 1.522,
+&"toss": 0.417
+})
+
+[sub_resource type="Resource" id="cerundolo_serve_2_bounce"]
+script = ExtResource("2_clip")
+source = &"cerundolo_serve_2_bounce_built"
+name = &"cerundolo_serve_2_bounce"
+markers = Dictionary[StringName, float]({
+&"catch": 0.502,
+&"drop": 0.167
+})
+
+[resource]
+script = ExtResource("1_set")
+output_dir = "res://scenes/player/animations"
+clips = Array[ExtResource("2_clip")]([SubResource("cerundolo_forehand"), SubResource("cerundolo_forehand_down"), SubResource("cerundolo_forehand_up"), SubResource("cerundolo_backhand"), SubResource("cerundolo_backhand_down"), SubResource("cerundolo_backhand_up"), SubResource("cerundolo_forehand_2"), SubResource("cerundolo_forehand_2_down"), SubResource("cerundolo_forehand_2_up"), SubResource("cerundolo_serve"), SubResource("cerundolo_serve_bounce"), SubResource("cerundolo_serve_2"), SubResource("cerundolo_serve_2_bounce")])

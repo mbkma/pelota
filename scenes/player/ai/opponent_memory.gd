@@ -19,6 +19,8 @@ const HABIT_SAMPLES: float = 4.0
 ## How much more a skill on one side than on the other says about the weaker side, before the match
 ## shows it
 const SKILL_WEIGHT: float = 2.5
+## The same for a side known to be a weak spot of the opponent (see WeakSpot)
+const WEAK_SPOT_WEIGHT: float = 0.6
 ## How much a mistake or a winner on one side says about it
 const RESULT_WEIGHT: float = 0.12
 ## Shots of a point the result is put down to: the last ones
@@ -28,7 +30,7 @@ const PATTERN_PRIOR: float = 3.0
 ## Factor of a pattern that always loses and of one that always wins
 const PATTERN_FACTOR: Vector2 = Vector2(0.4, 1.8)
 
-## Serves seen per side of the court served from (sign of x) and ServeSpot
+## Serves seen per side of the court served from (1: the deuce side, -1: the ad side) and ServeSpot
 var _serves: Dictionary[int, PackedFloat32Array] = {}
 ## Shots seen per side they were hit on: cross court and down the line
 var _shots: Dictionary[AiPointContext.BallSide, PackedFloat32Array] = {}
@@ -104,6 +106,11 @@ func weakness(opponent: Player, ball_side: AiPointContext.BallSide) -> float:
 		(opponent.stats.shot_side_skill01(false) - opponent.stats.shot_side_skill01(true))
 		* SKILL_WEIGHT
 	)
+	var report: ScoutingReport = ScoutingReport.of(opponent.player_data)
+	if report.has_weak_spot(WeakSpot.Kind.BACKHAND):
+		by_skill += WEAK_SPOT_WEIGHT
+	if report.has_weak_spot(WeakSpot.Kind.FOREHAND):
+		by_skill -= WEAK_SPOT_WEIGHT
 	var backhand: float = clampf(by_skill + _backhand_weakness, -1.0, 1.0)
 	return backhand if ball_side == AiPointContext.BallSide.BACKHAND else -backhand
 

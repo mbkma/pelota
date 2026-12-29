@@ -39,12 +39,12 @@ horizontal_alignment = 1
 [node name="ContinueSeasonButton" type="Button" parent="Center/VBox"]
 unique_name_in_owner = true
 layout_mode = 2
-text = "Continue Season"
+text = "Continue Career"
 
 [node name="SeasonButton" type="Button" parent="Center/VBox"]
 unique_name_in_owner = true
 layout_mode = 2
-text = "New Season"
+text = "New Career"
 
 [node name="ContinueTournamentButton" type="Button" parent="Center/VBox" unique_id=1039794145]
 unique_name_in_owner = true
@@ -70,6 +70,6 @@ text = "Back"
 unique_name_in_owner = true
 visible = false
 layout_mode = 1
-confirm_button_text = "Start New Season"
-text = "Your saved season will be lost."
-title = "New Season"
+confirm_button_text = "Start New Career"
+text = "Your saved career will be lost."
+title = "New Career"

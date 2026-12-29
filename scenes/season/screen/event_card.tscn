@@ -1,0 +1,56 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/season/screen/event_card.gd" id="1"]
+
+[node name="EventCard" type="PanelContainer"]
+script = ExtResource("1")
+theme_type_variation = &"DrawCard"
+
+[node name="Row" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="SurfaceChip" type="ColorRect" parent="Row"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(18, 18)
+size_flags_vertical = 4
+
+[node name="Texts" type="VBoxContainer" parent="Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="NameLabel" type="Label" parent="Row/Texts"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Title"
+theme_type_variation = &"BoldLabel"
+theme_override_font_sizes/font_size = 24
+
+[node name="InfoLabel" type="Label" parent="Row/Texts"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Text"
+theme_override_font_sizes/font_size = 18
+
+[node name="PrizeLabel" type="Label" parent="Row/Texts"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Text"
+theme_type_variation = &"MutedLabel"
+theme_override_font_sizes/font_size = 17
+
+[node name="StateLabel" type="Label" parent="Row"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Text"
+theme_type_variation = &"BoldLabel"
+theme_override_font_sizes/font_size = 18
+
+[node name="EnterButton" type="Button" parent="Row"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Enter"
+custom_minimum_size = Vector2(150, 0)
+size_flags_vertical = 4

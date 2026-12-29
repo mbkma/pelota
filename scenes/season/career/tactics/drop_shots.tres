@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Tactic" format=3]
+
+[ext_resource type="Script" path="res://scenes/season/career/tactics/tactic.gd" id="script"]
+
+[resource]
+script = ExtResource("script")
+kind = 5
+display_name = "Drop Shots"
+description = "Bring your opponent forward with a drop shot."
+advice = "Against players who are slow to the front"
+full_share = 0.25
+own_ratings = Array[StringName]([&"slice_skill", &"accuracy"])
+their_ratings = Array[StringName]([&"acceleration", &"net_play"])

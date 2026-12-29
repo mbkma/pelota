@@ -61,7 +61,10 @@ func show_players(
 	_round_label.text = ""
 	_tournament_row.hide()
 	_caption_label.text = tr("Win chance  ·  best of %d sets") % best_of
-	var chance: float = _win_chance(players, best_of, surface, forms)
+	var stats: Array[PlayerStatsProfile] = [
+		GlobalGameData.stats_of(players[0]), GlobalGameData.stats_of(players[1])
+	]
+	var chance: float = _win_chance(players, best_of, surface, forms, stats)
 	_ring.value = chance
 	_percent_labels[0].text = "%d%%" % roundi(chance * 100.0)
 	_percent_labels[1].text = "%d%%" % (100 - roundi(chance * 100.0))
@@ -72,10 +75,9 @@ func show_players(
 		_flags[i].country_code = players[i].country_code
 		_code_labels[i].text = players[i].country_code
 	_ranking_row.show_values(_ranking(players[0]), _ranking(players[1]))
-	_age_row.show_values(str(players[0].age), str(players[1].age))
+	_age_row.show_values(_age(players[0]), _age(players[1]))
 	_height_row.show_values("%d cm" % players[0].height, "%d cm" % players[1].height)
 	_plays_row.show_values(_hand(players[0]), _hand(players[1]))
-	var stats: Array[PlayerStatsProfile] = [players[0].stats, players[1].stats]
 	_serve_row.show_ratings(
 		MatchSimulator.serve_rating(stats[0]), MatchSimulator.serve_rating(stats[1])
 	)
@@ -89,12 +91,25 @@ func show_players(
 
 ## Chance that the first of `players` wins, simulated once per pairing.
 func _win_chance(
-	players: Array[PlayerData], best_of_sets: int, surface: CourtSurface, forms: Array[float]
+	players: Array[PlayerData],
+	best_of_sets: int,
+	surface: CourtSurface,
+	forms: Array[float],
+	stats: Array[PlayerStatsProfile]
 ) -> float:
-	var key: Array = [players[0], players[1], best_of_sets, surface, forms[0], forms[1]]
+	var key: Array = [
+		players[0],
+		players[1],
+		best_of_sets,
+		surface,
+		forms[0],
+		forms[1],
+		stats[0].average(),
+		stats[1].average(),
+	]
 	if not _win_chances.has(key):
 		_win_chances[key] = MatchSimulator.win_chance(
-			players[0], players[1], best_of_sets, win_chance_runs, surface, forms
+			players[0], players[1], best_of_sets, win_chance_runs, surface, forms, stats
 		)
 	return _win_chances[key]
 
@@ -102,6 +117,10 @@ func _win_chance(
 static func _ranking(player: PlayerData) -> String:
 	var rank: int = GlobalGameData.rank_of(player)
 	return "#%d" % rank if rank > 0 else "-"
+
+
+static func _age(player: PlayerData) -> String:
+	return str(GlobalGameData.age_of(player))
 
 
 static func _hand(player: PlayerData) -> String:

@@ -1,0 +1,128 @@
+[gd_resource type="Resource" script_class="AnimationSetImport" format=3]
+
+[ext_resource type="Script" uid="uid://b8hbrkn7o3y3c" path="res://scenes/player/rig/animation_set_import.gd" id="1_set"]
+[ext_resource type="Script" uid="uid://l46m2y770xo0" path="res://scenes/player/rig/animation_clip_import.gd" id="2_clip"]
+
+[sub_resource type="Resource" id="lehecka_forehand"]
+script = ExtResource("2_clip")
+source = &"lehecka_forehand_built"
+name = &"lehecka_forehand"
+markers = Dictionary[StringName, float]({
+&"hit": 1.313,
+&"swing": 1.18
+})
+
+[sub_resource type="Resource" id="lehecka_forehand_down"]
+script = ExtResource("2_clip")
+source = &"lehecka_forehand_down_built"
+name = &"lehecka_forehand_down"
+markers = Dictionary[StringName, float]({
+&"hit": 1.313,
+&"swing": 1.18
+})
+
+[sub_resource type="Resource" id="lehecka_forehand_up"]
+script = ExtResource("2_clip")
+source = &"lehecka_forehand_up_built"
+name = &"lehecka_forehand_up"
+markers = Dictionary[StringName, float]({
+&"hit": 1.313,
+&"swing": 1.18
+})
+
+[sub_resource type="Resource" id="lehecka_serve"]
+script = ExtResource("2_clip")
+source = &"lehecka_serve_built"
+name = &"lehecka_serve"
+markers = Dictionary[StringName, float]({
+&"hit": 1.417,
+&"swing": 1.32,
+&"toss": 0.37
+})
+
+[sub_resource type="Resource" id="lehecka_serve_bounce"]
+script = ExtResource("2_clip")
+source = &"lehecka_serve_bounce_built"
+name = &"lehecka_serve_bounce"
+markers = Dictionary[StringName, float]({
+&"catch": 0.502,
+&"drop": 0.167
+})
+
+[sub_resource type="Resource" id="lehecka_backhand"]
+script = ExtResource("2_clip")
+source = &"lehecka_backhand_built"
+name = &"lehecka_backhand"
+markers = Dictionary[StringName, float]({
+&"hit": 1.14,
+&"swing": 1.007
+})
+
+[sub_resource type="Resource" id="lehecka_backhand_down"]
+script = ExtResource("2_clip")
+source = &"lehecka_backhand_down_built"
+name = &"lehecka_backhand_down"
+markers = Dictionary[StringName, float]({
+&"hit": 1.14,
+&"swing": 1.007
+})
+
+[sub_resource type="Resource" id="lehecka_backhand_up"]
+script = ExtResource("2_clip")
+source = &"lehecka_backhand_up_built"
+name = &"lehecka_backhand_up"
+markers = Dictionary[StringName, float]({
+&"hit": 1.14,
+&"swing": 1.007
+})
+
+[sub_resource type="Resource" id="lehecka_serve_2"]
+script = ExtResource("2_clip")
+source = &"lehecka_serve_2_built"
+name = &"lehecka_serve_2"
+markers = Dictionary[StringName, float]({
+&"hit": 1.797,
+&"swing": 1.702,
+&"toss": 0.95
+})
+
+[sub_resource type="Resource" id="lehecka_serve_2_bounce"]
+script = ExtResource("2_clip")
+source = &"lehecka_serve_2_bounce_built"
+name = &"lehecka_serve_2_bounce"
+markers = Dictionary[StringName, float]({
+&"catch": 0.502,
+&"drop": 0.167
+})
+
+[sub_resource type="Resource" id="lehecka_forehand_2"]
+script = ExtResource("2_clip")
+source = &"lehecka_forehand_2_built"
+name = &"lehecka_forehand_2"
+markers = Dictionary[StringName, float]({
+&"hit": 1.493,
+&"swing": 1.36
+})
+
+[sub_resource type="Resource" id="lehecka_forehand_2_down"]
+script = ExtResource("2_clip")
+source = &"lehecka_forehand_2_down_built"
+name = &"lehecka_forehand_2_down"
+markers = Dictionary[StringName, float]({
+&"hit": 1.493,
+&"swing": 1.36
+})
+
+[sub_resource type="Resource" id="lehecka_forehand_2_up"]
+script = ExtResource("2_clip")
+source = &"lehecka_forehand_2_up_built"
+name = &"lehecka_forehand_2_up"
+markers = Dictionary[StringName, float]({
+&"hit": 1.493,
+&"swing": 1.36
+})
+
+[resource]
+script = ExtResource("1_set")
+output_dir = "res://scenes/player/animations"
+clips = Array[ExtResource("2_clip")]([SubResource("lehecka_forehand"), SubResource("lehecka_forehand_down"), SubResource("lehecka_forehand_up"), SubResource("lehecka_serve"), SubResource("lehecka_serve_bounce"), SubResource("lehecka_backhand"), SubResource("lehecka_backhand_down"), SubResource("lehecka_backhand_up"), SubResource("lehecka_serve_2"), SubResource("lehecka_serve_2_bounce"), SubResource("lehecka_forehand_2"), SubResource("lehecka_forehand_2_down"), SubResource("lehecka_forehand_2_up")])

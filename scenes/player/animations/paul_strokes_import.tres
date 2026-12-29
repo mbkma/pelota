@@ -1,0 +1,191 @@
+[gd_resource type="Resource" script_class="AnimationSetImport" format=3]
+
+[ext_resource type="Script" uid="uid://b8hbrkn7o3y3c" path="res://scenes/player/rig/animation_set_import.gd" id="1_set"]
+[ext_resource type="Script" uid="uid://l46m2y770xo0" path="res://scenes/player/rig/animation_clip_import.gd" id="2_clip"]
+
+[sub_resource type="Resource" id="paul_backhand_slice"]
+script = ExtResource("2_clip")
+source = &"paul_backhand_slice_built"
+name = &"paul_backhand_slice"
+markers = Dictionary[StringName, float]({
+&"hit": 0.9,
+&"swing": 0.77
+})
+
+[sub_resource type="Resource" id="paul_backhand_slice_down"]
+script = ExtResource("2_clip")
+source = &"paul_backhand_slice_down_built"
+name = &"paul_backhand_slice_down"
+markers = Dictionary[StringName, float]({
+&"hit": 0.9,
+&"swing": 0.77
+})
+
+[sub_resource type="Resource" id="paul_serve_2"]
+script = ExtResource("2_clip")
+source = &"paul_serve_2_built"
+name = &"paul_serve_2"
+markers = Dictionary[StringName, float]({
+&"hit": 1.375,
+&"swing": 1.28,
+&"toss": 0.49
+})
+
+[sub_resource type="Resource" id="paul_serve_2_bounce"]
+script = ExtResource("2_clip")
+source = &"paul_serve_2_bounce_built"
+name = &"paul_serve_2_bounce"
+markers = Dictionary[StringName, float]({
+&"catch": 0.502,
+&"drop": 0.167
+})
+
+[sub_resource type="Resource" id="paul_backhand"]
+script = ExtResource("2_clip")
+source = &"paul_backhand_built"
+name = &"paul_backhand"
+markers = Dictionary[StringName, float]({
+&"hit": 0.833,
+&"swing": 0.7
+})
+
+[sub_resource type="Resource" id="paul_backhand_down"]
+script = ExtResource("2_clip")
+source = &"paul_backhand_down_built"
+name = &"paul_backhand_down"
+markers = Dictionary[StringName, float]({
+&"hit": 0.833,
+&"swing": 0.7
+})
+
+[sub_resource type="Resource" id="paul_backhand_up"]
+script = ExtResource("2_clip")
+source = &"paul_backhand_up_built"
+name = &"paul_backhand_up"
+markers = Dictionary[StringName, float]({
+&"hit": 0.833,
+&"swing": 0.7
+})
+
+[sub_resource type="Resource" id="paul_serve"]
+script = ExtResource("2_clip")
+source = &"paul_serve_built"
+name = &"paul_serve"
+markers = Dictionary[StringName, float]({
+&"hit": 1.325,
+&"swing": 1.23,
+&"toss": 0.43
+})
+
+[sub_resource type="Resource" id="paul_serve_bounce"]
+script = ExtResource("2_clip")
+source = &"paul_serve_bounce_built"
+name = &"paul_serve_bounce"
+markers = Dictionary[StringName, float]({
+&"catch": 0.502,
+&"drop": 0.167
+})
+
+[sub_resource type="Resource" id="paul_backhand_2"]
+script = ExtResource("2_clip")
+source = &"paul_backhand_2_built"
+name = &"paul_backhand_2"
+markers = Dictionary[StringName, float]({
+&"hit": 1.265,
+&"swing": 1.133
+})
+
+[sub_resource type="Resource" id="paul_backhand_2_down"]
+script = ExtResource("2_clip")
+source = &"paul_backhand_2_down_built"
+name = &"paul_backhand_2_down"
+markers = Dictionary[StringName, float]({
+&"hit": 1.265,
+&"swing": 1.133
+})
+
+[sub_resource type="Resource" id="paul_backhand_2_up"]
+script = ExtResource("2_clip")
+source = &"paul_backhand_2_up_built"
+name = &"paul_backhand_2_up"
+markers = Dictionary[StringName, float]({
+&"hit": 1.265,
+&"swing": 1.133
+})
+
+[sub_resource type="Resource" id="paul_forehand"]
+script = ExtResource("2_clip")
+source = &"paul_forehand_built"
+name = &"paul_forehand"
+markers = Dictionary[StringName, float]({
+&"hit": 1.233,
+&"swing": 1.1
+})
+
+[sub_resource type="Resource" id="paul_forehand_down"]
+script = ExtResource("2_clip")
+source = &"paul_forehand_down_built"
+name = &"paul_forehand_down"
+markers = Dictionary[StringName, float]({
+&"hit": 1.233,
+&"swing": 1.1
+})
+
+[sub_resource type="Resource" id="paul_forehand_up"]
+script = ExtResource("2_clip")
+source = &"paul_forehand_up_built"
+name = &"paul_forehand_up"
+markers = Dictionary[StringName, float]({
+&"hit": 1.233,
+&"swing": 1.1
+})
+
+[sub_resource type="Resource" id="paul_forehand_2"]
+script = ExtResource("2_clip")
+source = &"paul_forehand_2_built"
+name = &"paul_forehand_2"
+markers = Dictionary[StringName, float]({
+&"hit": 0.7,
+&"swing": 0.567
+})
+
+[sub_resource type="Resource" id="paul_forehand_2_down"]
+script = ExtResource("2_clip")
+source = &"paul_forehand_2_down_built"
+name = &"paul_forehand_2_down"
+markers = Dictionary[StringName, float]({
+&"hit": 0.7,
+&"swing": 0.567
+})
+
+[sub_resource type="Resource" id="paul_forehand_2_up"]
+script = ExtResource("2_clip")
+source = &"paul_forehand_2_up_built"
+name = &"paul_forehand_2_up"
+markers = Dictionary[StringName, float]({
+&"hit": 0.7,
+&"swing": 0.567
+})
+
+[sub_resource type="Resource" id="paul_backhand_drop"]
+script = ExtResource("2_clip")
+source = &"paul_backhand_drop_built"
+name = &"paul_backhand_drop"
+markers = Dictionary[StringName, float]({
+&"hit": 1.125,
+&"swing": 0.963
+})
+
+[sub_resource type="Resource" id="paul_backhand_drop_down"]
+script = ExtResource("2_clip")
+source = &"paul_backhand_drop_down_built"
+name = &"paul_backhand_drop_down"
+markers = Dictionary[StringName, float]({
+&"hit": 1.125,
+&"swing": 0.963
+})
+
+[resource]
+script = ExtResource("1_set")
+output_dir = "res://scenes/player/animations"
+clips = Array[ExtResource("2_clip")]([SubResource("paul_backhand_slice"), SubResource("paul_backhand_slice_down"), SubResource("paul_serve_2"), SubResource("paul_serve_2_bounce"), SubResource("paul_backhand"), SubResource("paul_backhand_down"), SubResource("paul_backhand_up"), SubResource("paul_serve"), SubResource("paul_serve_bounce"), SubResource("paul_backhand_2"), SubResource("paul_backhand_2_down"), SubResource("paul_backhand_2_up"), SubResource("paul_forehand"), SubResource("paul_forehand_down"), SubResource("paul_forehand_up"), SubResource("paul_forehand_2"), SubResource("paul_forehand_2_down"), SubResource("paul_forehand_2_up"), SubResource("paul_backhand_drop"), SubResource("paul_backhand_drop_down")])

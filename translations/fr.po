@@ -123,17 +123,68 @@ msgstr "Sur terre battue, la balle rebondit haut et lentement et les échanges d
 msgid "In a season, ranking points count for a year: at each tournament you defend what you won there last season."
 msgstr "Dans une saison, les points du classement comptent un an : à chaque tournoi, vous défendez ceux gagnés la saison précédente."
 
+msgid "Without you: %d of %d points won"
+msgstr "Sans toi : %d points gagnés sur %d"
+
+msgid "MATCH POINT"
+msgstr "BALLE DE MATCH"
+
+msgid "SET POINT"
+msgstr "BALLE DE SET"
+
+msgid "TIEBREAK"
+msgstr "TIE-BREAK"
+
+msgid "BREAK POINT"
+msgstr "BALLE DE BREAK"
+
+msgid "THE DECIDING SET"
+msgstr "LE SET DÉCISIF"
+
+msgid "END OF THE SET"
+msgstr "FIN DU SET"
+
+msgid "%d-%d, %s-%s, %s serves"
+msgstr "%d-%d, %s-%s, %s au service"
+
+msgid "%d%% of the serves from the deuce side go %s"
+msgstr "%d%% des services côté égalité vont %s"
+
+msgid "%d%% of the serves from the ad side go %s"
+msgstr "%d%% des services côté avantage vont %s"
+
+msgid "%d%% of the forehands go %s"
+msgstr "%d%% des coups droits vont %s"
+
+msgid "%d%% of the backhands go %s"
+msgstr "%d%% des revers vont %s"
+
+msgid "%d of %d mistakes with the forehand"
+msgstr "%d fautes sur %d en coup droit"
+
+msgid "%d of %d mistakes with the backhand"
+msgstr "%d fautes sur %d en revers"
+
+msgid "Won %d of %d points at the net"
+msgstr "%d points gagnés sur %d au filet"
+
+msgid "down the T"
+msgstr "au T"
+
+msgid "at the body"
+msgstr "sur le corps"
+
+msgid "wide"
+msgstr "à l'extérieur"
+
+msgid "cross court"
+msgstr "croisés"
+
+msgid "down the line"
+msgstr "le long de la ligne"
+
 msgid "Exit to the main menu?\nThe match is saved and can be continued from this point."
 msgstr "Quitter vers le menu principal ?\nLe match est sauvegardé et peut reprendre d'ici."
-
-msgid "IN"
-msgstr "BONNE"
-
-msgid "OUT"
-msgstr "FAUTE"
-
-msgid "ELECTRONIC LINE CALL"
-msgstr "ARBITRAGE ÉLECTRONIQUE"
 
 msgid "Hello everybody, and welcome to Arthur Ashe Stadium, the biggest stage in tennis."
 msgstr "Bonjour à tous et bienvenue au Arthur Ashe Stadium, la plus grande scène du tennis."
@@ -1089,8 +1140,140 @@ msgstr "Et avec ça, un revers à une main."
 msgid "I would stand somewhere up in the seats."
 msgstr "Moi, je me mettrais quelque part dans les tribunes."
 
-msgid "REPLAY"
-msgstr "RALENTI"
+msgid "Right-handed"
+msgstr "Droitier"
+
+msgid "Left-handed"
+msgstr "Gaucher"
+
+msgid "One-handed"
+msgstr "À une main"
+
+msgid "Two-handed"
+msgstr "À deux mains"
+
+msgid "%d cm"
+msgstr "%d cm"
+
+msgid "%d cm, with a headband"
+msgstr "%d cm, avec un bandeau"
+
+msgid "Tone %d"
+msgstr "Teint %d"
+
+msgid "Outfit %d"
+msgstr "Tenue %d"
+
+msgid "What suits the style"
+msgstr "Ce qui va avec le style"
+
+msgid "Like %s"
+msgstr "Comme %s"
+
+msgid "Your player needs a first and a last name."
+msgstr "Ton joueur a besoin d'un prénom et d'un nom."
+
+msgid "Somebody on the tour already has this last name."
+msgstr "Quelqu'un sur le circuit porte déjà ce nom."
+
+msgid "Back"
+msgstr "Retour"
+
+msgid "Create Your Own Player"
+msgstr "Créer ton propre joueur"
+
+msgid "WHO YOU ARE"
+msgstr "QUI TU ES"
+
+msgid "First name"
+msgstr "Prénom"
+
+msgid "Last name"
+msgstr "Nom"
+
+msgid "Country"
+msgstr "Pays"
+
+msgid "Pick a Name From There"
+msgstr "Choisir un nom de là-bas"
+
+msgid "HOW YOU PLAY"
+msgstr "COMMENT TU JOUES"
+
+msgid "Hand"
+msgstr "Main"
+
+msgid "Backhand"
+msgstr "Revers"
+
+msgid "Style"
+msgstr "Style"
+
+msgid "Strokes"
+msgstr "Coups"
+
+msgid "Racket"
+msgstr "Raquette"
+
+msgid "HOW YOU LOOK"
+msgstr "TON APPARENCE"
+
+msgid "Height"
+msgstr "Taille"
+
+msgid "Skin"
+msgstr "Peau"
+
+msgid "Hair"
+msgstr "Cheveux"
+
+msgid "Eyes"
+msgstr "Yeux"
+
+msgid "Outfit"
+msgstr "Tenue"
+
+msgid "Wristbands"
+msgstr "Poignets"
+
+msgid "Random Look"
+msgstr "Apparence au hasard"
+
+msgid "You start at the age of 17, far down the world ranking: small tournaments and qualifying first."
+msgstr "Tu commences à 17 ans, loin au classement mondial : d'abord des petits tournois et des qualifications."
+
+msgid "Take This Player"
+msgstr "Prendre ce joueur"
+
+msgid "Attacker"
+msgstr "Attaquant"
+
+msgid "Big strokes from the baseline that end the point early, and more mistakes."
+msgstr "De grosses frappes du fond qui finissent vite le point, et plus de fautes."
+
+msgid "All-Court Player"
+msgstr "Joueur complet"
+
+msgid "Slices, volleys and touch: at home everywhere on the court."
+msgstr "Slices, volées et toucher : à l'aise partout sur le court."
+
+msgid "Baseliner"
+msgstr "Joueur de fond de court"
+
+msgid "Steady from both sides with a lot of topspin; does not like the net."
+msgstr "Régulier des deux côtés avec beaucoup de lift ; n'aime pas le filet."
+
+msgid "Big Server"
+msgstr "Gros serveur"
+
+msgid "The serve wins the points; the return and the legs are slower."
+msgstr "Le service gagne les points ; le retour et les jambes sont plus lents."
+
+msgid "Counterpuncher"
+msgstr "Contreur"
+
+msgid "Fast, and gets every ball back; the serve brings few free points."
+msgstr "Rapide, et renvoie toutes les balles ; le service donne peu de points gratuits."
 
 msgid "Continue Match (%s)"
 msgstr "Reprendre le match (%s)"
@@ -1110,11 +1293,11 @@ msgstr "Comment jouer"
 msgid "Continue %s"
 msgstr "Reprendre %s"
 
-msgid "Continue Season"
-msgstr "Reprendre la saison"
+msgid "Continue Career"
+msgstr "Continuer la carrière"
 
-msgid "New Season"
-msgstr "Nouvelle saison"
+msgid "New Career"
+msgstr "Nouvelle carrière"
 
 msgid "Grand Slam Tournament"
 msgstr "Tournoi du Grand Chelem"
@@ -1122,14 +1305,11 @@ msgstr "Tournoi du Grand Chelem"
 msgid "Training"
 msgstr "Entraînement"
 
-msgid "Back"
-msgstr "Retour"
+msgid "Start New Career"
+msgstr "Commencer une nouvelle carrière"
 
-msgid "Start New Season"
-msgstr "Commencer une nouvelle saison"
-
-msgid "Your saved season will be lost."
-msgstr "Votre saison sauvegardée sera perdue."
+msgid "Your saved career will be lost."
+msgstr "Votre carrière enregistrée sera perdue."
 
 msgid "Input Device :"
 msgstr "Appareil d'entrée :"
@@ -1344,14 +1524,17 @@ msgstr "Retraités"
 msgid "Start %s"
 msgstr "Commencer %s"
 
+msgid "Court"
+msgstr "Court"
+
 msgid "Start Training"
 msgstr "Commencer l'entraînement"
 
-msgid "Season"
-msgstr "Saison"
+msgid "Career"
+msgstr "Carrière"
 
-msgid "Start Season"
-msgstr "Commencer la saison"
+msgid "Start Career"
+msgstr "Commencer la carrière"
 
 msgid "Move a controller left to play with it, then confirm with A / Enter"
 msgstr "Poussez une manette à gauche pour jouer avec, puis confirmez avec A / Entrée"
@@ -1365,11 +1548,8 @@ msgstr "%s - PRÊT"
 msgid "%s - press A / Enter to confirm"
 msgstr "%s - appuyez sur A / Entrée pour confirmer"
 
-msgid "Left-handed"
-msgstr "Gaucher"
-
-msgid "Right-handed"
-msgstr "Droitier"
+msgid "Newcomer"
+msgstr "Débutant"
 
 msgid "Serve"
 msgstr "Service"
@@ -1379,9 +1559,6 @@ msgstr "Préc. service"
 
 msgid "Forehand"
 msgstr "Coup droit"
-
-msgid "Backhand"
-msgstr "Revers"
 
 msgid "Speed"
 msgstr "Vitesse"
@@ -1502,6 +1679,162 @@ msgstr "Lobs et smashs"
 
 msgid "The lob flies high over an opponent at the net, or wins you time when you are far out of position. The longer you hold the button, the lower and faster it gets.\n\nWhen a lob comes to you close to the net, use the topspin button and your player smashes it. Get under the ball early: a smash is very fast, but it goes wrong easily out of position, badly timed or from far back."
 msgstr "Le lob passe haut au-dessus d'un adversaire au filet, ou vous donne du temps quand vous êtes loin de votre place. Plus vous maintenez la touche, plus il est bas et rapide.\n\nQuand un lob arrive sur vous près du filet, utilisez la touche de lift et votre joueur le smashe. Placez-vous tôt sous la balle : un smash est très rapide, mais se rate facilement si vous êtes mal placé, à contretemps ou loin du filet."
+
+msgid "Steps in and attacks second serves."
+msgstr "Avance et attaque les deuxièmes services."
+
+msgid "Get the first serve in, and place the second."
+msgstr "Passez votre première balle et placez bien la seconde."
+
+msgid "Likes the backhand down the line."
+msgstr "Aime le revers le long de la ligne."
+
+msgid "After a cross court ball, watch the line."
+msgstr "Après une balle croisée, surveillez la ligne."
+
+msgid "Gets everything back from far behind the baseline."
+msgstr "Renvoie tout, loin derrière la ligne de fond."
+
+msgid "Use drop shots and angles, not only power."
+msgstr "Jouez des amorties et des angles, pas seulement en force."
+
+msgid "Plays drop shots from anywhere."
+msgstr "Joue des amorties de n'importe où."
+
+msgid "Do not stand too deep, and be ready to sprint."
+msgstr "Ne restez pas trop loin et soyez prêt à sprinter."
+
+msgid "Attacks with the forehand at every chance."
+msgstr "Attaque en coup droit à la moindre occasion."
+
+msgid "Keep the ball on the other side."
+msgstr "Gardez la balle de l'autre côté."
+
+msgid "Heavy topspin that jumps up high."
+msgstr "Un lift lourd qui rebondit très haut."
+
+msgid "Take the ball early, before it rises."
+msgstr "Prenez la balle tôt, avant qu'elle ne monte."
+
+msgid "Second serves come to your backhand."
+msgstr "Les deuxièmes services arrivent sur votre revers."
+
+msgid "Wait for it: step around it, or take it early."
+msgstr "Attendez-le : contournez-le ou prenez-le tôt."
+
+msgid "Rallies cross court and waits for your mistake."
+msgstr "Joue croisé et attend votre faute."
+
+msgid "Change the direction first, but on a good ball."
+msgstr "Changez de direction en premier, mais sur une bonne balle."
+
+msgid "Plays ball after ball to your backhand."
+msgstr "Joue balle après balle sur votre revers."
+
+msgid "Break it up: go down the line early, or slice."
+msgstr "Cassez le rythme : jouez vite long de ligne, ou slicez."
+
+msgid "Follows every good attack to the net."
+msgstr "Suit chaque bonne attaque au filet."
+
+msgid "Have the lob and the passing shot ready."
+msgstr "Tenez prêts le lob et le passing."
+
+msgid "Often follows the serve to the net."
+msgstr "Suit souvent son service au filet."
+
+msgid "Return low, or lob the first volley away."
+msgstr "Retournez bas, ou lobez la première volée."
+
+msgid "Loves the serve down the T."
+msgstr "Adore le service au T."
+
+msgid "Lean to the middle on first serves."
+msgstr "Penchez vers le centre sur les premières balles."
+
+msgid "Serves wide, then attacks the open court."
+msgstr "Sert à l'extérieur, puis attaque le court ouvert."
+
+msgid "Stand a step wider, and get back to the middle at once."
+msgstr "Placez-vous un pas plus à l'extérieur et revenez vite au centre."
+
+msgid "Opens the court with short angles."
+msgstr "Ouvre le court avec des angles courts."
+
+msgid "Play deep: short balls invite them."
+msgstr "Jouez long : les balles courtes l'y invitent."
+
+msgid "Slices the backhand low and deep."
+msgstr "Slice son revers, bas et long."
+
+msgid "Bend low and play with topspin, not flat."
+msgstr "Fléchissez bien et jouez lifté, pas à plat."
+
+msgid "Volleys are not a strength."
+msgstr "La volée n'est pas un point fort."
+
+msgid "Bring them to the net, then pass."
+msgstr "Attirez au filet, puis passez."
+
+msgid "The backhand is the weaker side."
+msgstr "Le revers est le côté le plus faible."
+
+msgid "Play to the backhand, again and again."
+msgstr "Jouez sur le revers, encore et encore."
+
+msgid "Gets tight on the big points."
+msgstr "Se crispe sur les points importants."
+
+msgid "Make them play every break point."
+msgstr "Faites jouer chaque balle de break."
+
+msgid "The forehand breaks down first."
+msgstr "Le coup droit craque en premier."
+
+msgid "Play to the forehand when it matters."
+msgstr "Jouez sur le coup droit quand ça compte."
+
+msgid "High balls to the backhand are trouble."
+msgstr "Les balles hautes sur le revers posent problème."
+
+msgid "Loop the ball high to the backhand, or serve with kick."
+msgstr "Jouez haut sur le revers, ou servez kické."
+
+msgid "Loses patience in long rallies."
+msgstr "Perd patience dans les longs échanges."
+
+msgid "Keep the ball in play: the mistake will come."
+msgstr "Gardez la balle en jeu : la faute viendra."
+
+msgid "Does not like to bend for low balls."
+msgstr "N'aime pas se baisser sur les balles basses."
+
+msgid "Slice, and keep the ball low."
+msgstr "Slicez et gardez la balle basse."
+
+msgid "Loses control on the run."
+msgstr "Perd le contrôle en pleine course."
+
+msgid "Move them from corner to corner."
+msgstr "Faites courir l'adversaire d'un coin à l'autre."
+
+msgid "Returns are often weak."
+msgstr "Les retours sont souvent faibles."
+
+msgid "Serve boldly, and look for the short return."
+msgstr "Servez avec audace et guettez le retour court."
+
+msgid "The second serve is shaky."
+msgstr "La deuxième balle est fragile."
+
+msgid "Step in and attack second serves."
+msgstr "Avancez et attaquez les deuxièmes services."
+
+msgid "Uncomfortable moving forward."
+msgstr "Mal à l'aise en avançant."
+
+msgid "Lure them in with drop shots and short slices."
+msgstr "Attirez vers l'avant avec des amorties et des slices courts."
 
 msgid "PERFECT!"
 msgstr "PARFAIT !"
@@ -1800,17 +2133,56 @@ msgstr "Champion universitaire américain deux fois de suite, avec Columbia à N
 msgid "He has lived with type 1 diabetes since he was four. His foundation helps children who have it too."
 msgstr "Vit avec un diabète de type 1 depuis ses quatre ans. Sa fondation aide les enfants qui en ont un aussi."
 
-msgid "Being played"
-msgstr "En cours"
+msgid "Said no"
+msgstr "A refusé"
 
-msgid "Up Next"
-msgstr "À venir"
+msgid "Plays the %s"
+msgstr "Joue : %s"
+
+msgid "Season %d, %s, %s: won %s"
+msgstr "Saison %d, %s, %s : gagné %s"
+
+msgid "Season %d, %s, %s: lost %s"
+msgstr "Saison %d, %s, %s : perdu %s"
+
+msgid "Too late"
+msgstr "Trop tard"
+
+msgid "Injured"
+msgstr "Blessé"
+
+msgid "Only for the best %d of your country"
+msgstr "Seulement pour les %d meilleurs de ton pays"
+
+msgid "Only for the best %d of the season"
+msgstr "Réservé aux %d meilleurs de la saison"
+
+msgid "Only from rank %d on"
+msgstr "Seulement à partir de la %de place"
+
+msgid "Only for the top %d"
+msgstr "Réservé au top %d"
+
+msgid "%s, week %d"
+msgstr "%s, semaine %d"
 
 msgid "You won the title!"
 msgstr "Vous avez gagné le titre !"
 
+msgid "Out in the qualifying"
+msgstr "Éliminé en qualifications"
+
 msgid "Champion: %s"
 msgstr "Champion : %s"
+
+msgid "Gold medal!"
+msgstr "Médaille d'or !"
+
+msgid "Silver medal"
+msgstr "Médaille d'argent"
+
+msgid "Bronze medal"
+msgstr "Médaille de bronze"
 
 msgid "Lost the final"
 msgstr "Finale perdue"
@@ -1824,11 +2196,11 @@ msgstr "Éliminé en quart de finale"
 msgid "Out in the round of %d"
 msgstr "Éliminé au tour des %d"
 
-msgid "Jan"
-msgstr "Janv."
+msgid "Continue: %s"
+msgstr "Reprendre : %s"
 
-msgid "Australian Open"
-msgstr "Open d'Australie"
+msgid "Play: %s"
+msgstr "Jouer : %s"
 
 msgid "SEASON %d"
 msgstr "SAISON %d"
@@ -1836,11 +2208,8 @@ msgstr "SAISON %d"
 msgid "World no. %d  |  %d points  |  Season: %d-%d  |  Titles: %d"
 msgstr "N° %d mondial  |  %d points  |  Saison : %d-%d  |  Titres : %d"
 
-msgid "Continue: %s"
-msgstr "Reprendre : %s"
-
-msgid "Play: %s"
-msgstr "Jouer : %s"
+msgid "Injured: %s"
+msgstr "Blessé : %s"
 
 msgid "The season is over. You finish it as world no. %d."
 msgstr "La saison est terminée. Vous la finissez numéro %d mondial."
@@ -1851,14 +2220,728 @@ msgstr "%s : votre prochain tour : %s"
 msgid "%s: you are out"
 msgstr "%s : vous êtes éliminé"
 
-msgid "Only the best %d of the season play the %s. You did not qualify."
-msgstr "Seuls les %d meilleurs de la saison jouent ici : %s. Vous ne vous êtes pas qualifié."
+msgid "Pick the tournaments you want to play in the calendar."
+msgstr "Choisissez dans le calendrier les tournois que vous voulez jouer."
 
 msgid "Next: %s, %s"
 msgstr "Ensuite : %s, %s"
 
+msgid "Energy"
+msgstr "Énergie"
+
+msgid "Health"
+msgstr "Santé"
+
+msgid "Popularity"
+msgstr "Popularité"
+
+msgid "Simulate It"
+msgstr "Le simuler"
+
+msgid "Next Week"
+msgstr "Semaine suivante"
+
+msgid "On to the Next Tournament"
+msgstr "Aller au prochain tournoi"
+
+msgid "Start the Next Season"
+msgstr "Commencer la saison suivante"
+
+msgid "World Ranking"
+msgstr "Classement mondial"
+
+msgid "My Career"
+msgstr "Ma carrière"
+
+msgid "Main Menu"
+msgstr "Menu principal"
+
+msgid "Too expensive"
+msgstr "Trop cher"
+
+msgid "Form"
+msgstr "Forme"
+
+msgid "Weeks of injury %+d"
+msgstr "Semaines de blessure %+d"
+
+msgid "Trust"
+msgstr "Confiance"
+
+msgid "Blister"
+msgstr "Ampoule"
+
+msgid "Every step stings."
+msgstr "Chaque pas brûle."
+
+msgid "Back Pain"
+msgstr "Mal de dos"
+
+msgid "Bending down for low balls hurts."
+msgstr "Se baisser sur les balles basses fait mal."
+
+msgid "Sprained Ankle"
+msgstr "Entorse de la cheville"
+
+msgid "Your first step is slow, and you slide with care."
+msgstr "Ton premier pas est lent, et tu glisses avec prudence."
+
+msgid "Thigh Strain"
+msgstr "Élongation à la cuisse"
+
+msgid "You cannot sprint, and your legs get heavy early."
+msgstr "Tu ne peux pas sprinter, et tes jambes sont vite lourdes."
+
+msgid "Shoulder Inflammation"
+msgstr "Inflammation de l'épaule"
+
+msgid "Every serve hurts."
+msgstr "Chaque service fait mal."
+
+msgid "Tennis Elbow"
+msgstr "Tennis elbow"
+
+msgid "You feel every hard hit in your arm."
+msgstr "Tu sens chaque grosse frappe dans ton bras."
+
+msgid "Stress Fracture"
+msgstr "Fracture de fatigue"
+
+msgid "Sportswear"
+msgstr "Vêtements de sport"
+
+msgid "Watches"
+msgstr "Montres"
+
+msgid "Drinks"
+msgstr "Boissons"
+
+msgid "End the season in the top %d"
+msgstr "Finir la saison dans le top %d"
+
+msgid "Titles this season: %d"
+msgstr "Titres cette saison : %d"
+
+msgid "Matches won at one Grand Slam: %d"
+msgstr "Matchs gagnés dans un Grand Chelem : %d"
+
+msgid "A title on this surface: %s"
+msgstr "Un titre sur cette surface : %s"
+
+msgid "Matches won this season: %d"
+msgstr "Matchs gagnés cette saison : %d"
+
+msgid "now %d"
+msgstr "maintenant %d"
+
+msgid "%s: up to %d km/h"
+msgstr "%s : jusqu'à %d km/h"
+
+msgid "%s: %+.1f since the season began"
+msgstr "%s : %+.1f depuis le début de la saison"
+
+msgid "Exhausted: slow feet, and mistakes will come early. Keep the points short."
+msgstr "Épuisement : jambes lourdes et fautes précoces. Gardez les points courts."
+
+msgid "Tired: your legs will get heavy in a long match."
+msgstr "Fatigue : vos jambes seront lourdes dans un long match."
+
+msgid "Fresh legs: you can run all day."
+msgstr "Jambes fraîches : vous pouvez courir toute la journée."
+
+msgid "Health Work"
+msgstr "Soins"
+
+msgid "Rest"
+msgstr "Repos"
+
+msgid "Play the Match"
+msgstr "Jouer le match"
+
+msgid "Send a Signed Racket"
+msgstr "Envoyer une raquette signée"
+
+msgid "For a Good Cause"
+msgstr "Pour la bonne cause"
+
+msgid "A children's hospital asks you to play a show match for its new wing."
+msgstr "Un hôpital pour enfants vous demande un match d'exhibition pour sa nouvelle aile."
+
+msgid "Open It Yourself"
+msgstr "L'inaugurer en personne"
+
+msgid "Send Your Greetings"
+msgstr "Envoyer vos salutations"
+
+msgid "Your Own Centre Court"
+msgstr "Votre propre court central"
+
+msgid "The club where you learned to play names its centre court after you."
+msgstr "Le club où vous avez appris à jouer donne votre nom à son court central."
+
+msgid "Follow the Plan"
+msgstr "Suivre le plan"
+
+msgid "Order a Pizza"
+msgstr "Commander une pizza"
+
+msgid "The New Diet"
+msgstr "Le nouveau régime"
+
+msgid "A nutritionist has written a strict plan for you. No more pizza."
+msgstr "Un cabinet de nutrition vous a écrit un plan strict. Fini la pizza."
+
+msgid "Cancel Everything"
+msgstr "Tout annuler"
+
+msgid "Carry On"
+msgstr "Continuer"
+
+msgid "Running on Empty"
+msgstr "À bout de forces"
+
+msgid "Your doctor warns you: you are doing too much."
+msgstr "Votre médecin vous prévient : vous en faites trop."
+
+msgid "Run"
+msgstr "Courir"
+
+msgid "Stay in Bed"
+msgstr "Rester au lit"
+
+msgid "The Morning Run"
+msgstr "Le footing du matin"
+
+msgid "{member} is waiting outside at six in the morning, in the rain."
+msgstr "{member} attend dehors à six heures du matin, sous la pluie."
+
+msgid "Rest Until It Has Healed"
+msgstr "Se reposer jusqu'à la guérison"
+
+msgid "Play With It"
+msgstr "Jouer avec"
+
+msgid "Pay for a Special Treatment"
+msgstr "Payer un traitement spécial"
+
+msgid "{injury}: {weeks} weeks until it has healed. {effect} You can still play tournaments with it, but it does not heal then and may get worse."
+msgstr "{injury} : {weeks} semaines avant la guérison. {effect} Tu peux quand même jouer des tournois, mais alors cela ne guérit pas et peut s'aggraver."
+
+msgid "Invite Them"
+msgstr "Les inviter"
+
+msgid "Stay with Tennis"
+msgstr "Rester au tennis"
+
+msgid "The Big Interview"
+msgstr "La grande interview"
+
+msgid "A magazine wants to follow you for a day and write about your life on the tour."
+msgstr "Un magazine veut vous suivre une journée et raconter votre vie sur le circuit."
+
+msgid "Do It"
+msgstr "Le faire"
+
+msgid "Not Now"
+msgstr "Pas maintenant"
+
+msgid "A Quick Deal"
+msgstr "Une affaire rapide"
+
+msgid "{member} has a big advertisement for you: two days of filming, tomorrow."
+msgstr "{member} a une grande publicité pour toi : deux jours de tournage, dès demain."
+
+msgid "Go Along"
+msgstr "Les accompagner"
+
+msgid "Go to Bed"
+msgstr "Aller au lit"
+
+msgid "A Long Night"
+msgstr "Une longue nuit"
+
+msgid "Old friends are in town and want to celebrate until the morning."
+msgstr "De vieux amis sont en ville et veulent faire la fête jusqu'au matin."
+
+msgid "Take It Easy"
+msgstr "Lever le pied"
+
+msgid "It Is Nothing"
+msgstr "Ce n'est rien"
+
+msgid "A Warning"
+msgstr "Un avertissement"
+
+msgid "{member} does not like the look of your knee and wants you to take it easy."
+msgstr "{member} n'aime pas l'état de ton genou et veut que tu lèves le pied."
+
+msgid "Say Thank You"
+msgstr "Dire merci"
+
+msgid "Ask for Even More Work"
+msgstr "Demander encore plus de travail"
+
+msgid "A Good Word"
+msgstr "Un mot gentil"
+
+msgid "{member} tells the newspapers that nobody works harder than you."
+msgstr "{member} dit aux journaux que personne ne travaille plus que toi."
+
+msgid "Apologize"
+msgstr "S'excuser"
+
+msgid "Stand Your Ground"
+msgstr "Tenir bon"
+
+msgid "A Quarrel"
+msgstr "Une dispute"
+
+msgid "{member} is angry: you do not listen in training. The whole team has heard it."
+msgstr "{member} est en colère : tu n'écoutes pas à l'entraînement. Toute l'équipe l'a entendu."
+
+msgid "Hit Back in the Press"
+msgstr "Répliquer dans la presse"
+
+msgid "Answer on Court"
+msgstr "Répondre sur le court"
+
+msgid "Harsh Words"
+msgstr "Des mots durs"
+
+msgid "Your rival says in an interview that you were only lucky."
+msgstr "Votre rival dit dans une interview que vous avez seulement eu de la chance."
+
+msgid "Leave It Out"
+msgstr "Le laisser de côté"
+
+msgid "Play It Anyway"
+msgstr "Le jouer quand même"
+
+msgid "Too Many Tournaments?"
+msgstr "Trop de tournois ?"
+
+msgid "{member} shakes their head at your calendar: you should leave out the next tournament and work instead."
+msgstr "{member} secoue la tête devant ton calendrier : laisse de côté le prochain tournoi et travaille."
+
+msgid "Give It a Rest"
+msgstr "La reposer"
+
+msgid "Play Through It"
+msgstr "Jouer malgré la douleur"
+
+msgid "A Sore Shoulder"
+msgstr "Une épaule douloureuse"
+
+msgid "Your shoulder has been hurting since the last practice."
+msgstr "Votre épaule vous fait mal depuis le dernier entraînement."
+
+msgid "Take the Money"
+msgstr "Accepter l'argent"
+
+msgid "Take the Day Off"
+msgstr "Prendre un jour de repos"
+
+msgid "Tennis in the Garden"
+msgstr "Tennis au jardin"
+
+msgid "A rich fan offers good money for a match on his private court."
+msgstr "Un riche fan offre une belle somme pour un match sur son court privé."
+
+msgid "Change the Strings"
+msgstr "Changer de cordage"
+
+msgid "Keep the Old Ones"
+msgstr "Garder l'ancien"
+
+msgid "New Strings"
+msgstr "Nouveau cordage"
+
+msgid "Your stringer has something new: more power, but less feeling."
+msgstr "Votre cordeur a du nouveau : plus de puissance, mais moins de toucher."
+
+msgid "Tell the Truth"
+msgstr "Dire la vérité"
+
+msgid "Change the Subject"
+msgstr "Changer de sujet"
+
+msgid "A Long Talk"
+msgstr "Une longue discussion"
+
+msgid "{member} asks how you really are."
+msgstr "{member} demande comment tu vas vraiment."
+
+msgid "Study Them"
+msgstr "Les étudier"
+
+msgid "Enjoy the Evenings"
+msgstr "Profiter des soirées"
+
+msgid "Watching Videos"
+msgstr "Séance vidéo"
+
+msgid "There are hours of videos of the best servers. Watching them takes your evenings."
+msgstr "Il existe des heures de vidéos des meilleurs serveurs. Les regarder prend vos soirées."
+
+msgid "Ambitious"
+msgstr "Plein d'ambition"
+
+msgid "Wants to win, and to win now. Bad weeks are not forgotten."
+msgstr "Veut gagner, et tout de suite. Les mauvaises semaines ne s'oublient pas."
+
+msgid "We are going to the very top, you and I."
+msgstr "On va aller tout en haut, toi et moi."
+
+msgid "Good. But good is not what I came for."
+msgstr "Bien. Mais je ne suis pas là pour du bien."
+
+msgid "I did not come here to lose in the first round."
+msgstr "Je ne suis pas là pour perdre au premier tour."
+
+msgid "Caring"
+msgstr "Aux petits soins"
+
+msgid "Looks after you. Hates to see you play hurt or worn out."
+msgstr "Prend soin de toi. Déteste te voir jouer blessé ou épuisé."
+
+msgid "You listen to your body. That is how careers get long."
+msgstr "Tu écoutes ton corps. C'est ainsi que les carrières durent."
+
+msgid "Do not forget to rest now and then."
+msgstr "N'oublie pas de te reposer de temps en temps."
+
+msgid "You are ruining yourself, and you do not listen to me."
+msgstr "Tu te détruis, et tu ne m'écoutes pas."
+
+msgid "Demanding"
+msgstr "Exigeant"
+
+msgid "Wants to see work. Rests are for tired people."
+msgstr "Veut voir du travail. Le repos, c'est pour les gens fatigués."
+
+msgid "I have never seen anybody work like this. Keep going!"
+msgstr "Je n'ai jamais vu personne travailler comme ça. Continue !"
+
+msgid "You can do more. I will tell you when it is enough."
+msgstr "Tu peux faire plus. Je te dirai quand ça suffit."
+
+msgid "I am here to work. Are you?"
+msgstr "Je suis là pour travailler. Et toi ?"
+
+msgid "Loyal"
+msgstr "Loyal"
+
+msgid "Stays by your side in bad times, too."
+msgstr "Reste à tes côtés, même dans les mauvais moments."
+
+msgid "I would not want to work with anybody else."
+msgstr "Je ne voudrais travailler avec personne d'autre."
+
+msgid "We will get there, step by step."
+msgstr "On y arrivera, pas à pas."
+
+msgid "Hard times. I am not going anywhere, but let us talk."
+msgstr "Des temps difficiles. Je ne pars pas, mais parlons."
+
+msgid "Control"
+msgstr "Contrôle"
+
+msgid "Endurance"
+msgstr "Endurance"
+
+msgid "Mental Strength"
+msgstr "Force mentale"
+
+msgid "Movement"
+msgstr "Déplacement"
+
+msgid "Net Game"
+msgstr "Jeu au filet"
+
+msgid "Return"
+msgstr "Retour"
+
+msgid "Come to the Net"
+msgstr "Monter au filet"
+
+msgid "Come forward behind a good ball and play at the net."
+msgstr "Avance derrière une bonne balle et joue au filet."
+
+msgid "Against players who do not pass well"
+msgstr "Contre ceux qui passent mal"
+
+msgid "Drop Shots"
+msgstr "Amorties"
+
+msgid "Bring your opponent forward with a drop shot."
+msgstr "Fais avancer ton adversaire avec une amortie."
+
+msgid "Against players who are slow to the front"
+msgstr "Contre ceux qui sont lents vers l'avant"
+
+msgid "Make Them Run"
+msgstr "Le faire courir"
+
+msgid "Change the corner with every ball you hit."
+msgstr "Change de coin à chaque balle."
+
+msgid "Against players who tire or lose patience"
+msgstr "Contre ceux qui fatiguent ou s'impatientent"
+
+msgid "Play the Backhand"
+msgstr "Sur le revers"
+
+msgid "Send at least half of your shots to the backhand."
+msgstr "Joue au moins la moitié de tes balles sur le revers."
+
+msgid "Against a weak backhand"
+msgstr "Contre un revers faible"
+
+msgid "Play the Forehand"
+msgstr "Sur le coup droit"
+
+msgid "Send at least half of your shots to the forehand."
+msgstr "Joue au moins la moitié de tes balles sur le coup droit."
+
+msgid "Against a weak forehand"
+msgstr "Contre un coup droit faible"
+
+msgid "Serve Down the T"
+msgstr "Servir sur le T"
+
+msgid "Serve down the middle, so that no angle comes back."
+msgstr "Sers au centre, pour qu'aucun angle ne revienne."
+
+msgid "Against players who do not return well"
+msgstr "Contre ceux qui retournent mal"
+
+msgid "Serve Wide and Attack"
+msgstr "Service extérieur et attaque"
+
+msgid "Serve wide and play the next ball into the open court."
+msgstr "Sers à l'extérieur et joue la balle suivante dans le court ouvert."
+
+msgid "Against players who are slow to the corner"
+msgstr "Contre ceux qui sont lents vers le coin"
+
+msgid "Short Points"
+msgstr "Points courts"
+
+msgid "Attack early: the point is over after three shots of yours."
+msgstr "Attaque tôt : le point est fini après trois coups de ta part."
+
+msgid "Against players who need time to get going"
+msgstr "Contre ceux qui ont besoin de temps pour entrer dans le point"
+
+msgid "%s  |  %s  |  %d teams, %d singles each time"
+msgstr "%s  |  %s  |  %d équipes, %d simples à chaque fois"
+
+msgid "%s wins the %s!"
+msgstr "%s gagne : %s !"
+
+msgid "%s: you play against %s"
+msgstr "%s : tu joues contre %s"
+
+msgid "Your team is out."
+msgstr "Ton équipe est éliminée."
+
+msgid "Nations Cup"
+msgstr "Coupe des Nations"
+
+msgid "To be decided"
+msgstr "À déterminer"
+
+msgid "%s beats %s %s"
+msgstr "%s bat %s %s"
+
+msgid "%s against %s"
+msgstr "%s contre %s"
+
+msgid "CALENDAR"
+msgstr "CALENDRIER"
+
+msgid "Pick a week to plan it."
+msgstr "Choisissez une semaine pour la planifier."
+
+msgid "Earlier"
+msgstr "Plus tôt"
+
+msgid "Later"
+msgstr "Plus tard"
+
+msgid "Age: %d  ·  Best ranking: %d  ·  Titles: %d"
+msgstr "Âge : %d  ·  Meilleur classement : %d  ·  Titres : %d"
+
+msgid "Season"
+msgstr "Saison"
+
+msgid "Ranking"
+msgstr "Classement"
+
+msgid "Matches"
+msgstr "Matchs"
+
+msgid "Titles"
+msgstr "Titres"
+
+msgid "Prize money"
+msgstr "Gains"
+
+msgid "%s, season %d"
+msgstr "%s, saison %d"
+
+msgid "Close"
+msgstr "Fermer"
+
+msgid "WORLD RANKING"
+msgstr "CLASSEMENT MONDIAL"
+
+msgid "SEASONS"
+msgstr "SAISONS"
+
+msgid "GOALS OF THE SEASON"
+msgstr "OBJECTIFS DE LA SAISON"
+
+msgid "Reputation"
+msgstr "Réputation"
+
+msgid "TROPHIES"
+msgstr "TROPHÉES"
+
+msgid "The cabinet is still empty."
+msgstr "La vitrine est encore vide."
+
+msgid "%s a week, bonus: %s"
+msgstr "%s par semaine, prime : %s"
+
+msgid "Goal reached!"
+msgstr "Objectif atteint !"
+
+msgid "So far: %d"
+msgstr "Pour l'instant : %d"
+
+msgid "Sign"
+msgstr "Signer"
+
+msgid "For the title: %d points, %s"
+msgstr "Pour le titre : %d points, %s"
+
+msgid "For your country: no points and no prize money"
+msgstr "Pour ton pays : ni points ni gains"
+
 msgid "  |  %d points to defend"
 msgstr "  |  %d points à défendre"
+
+msgid "Being played"
+msgstr "En cours"
+
+msgid "Entered"
+msgstr "Inscrit"
+
+msgid "Wild card"
+msgstr "Wild card"
+
+msgid "Through the qualifying"
+msgstr "Par les qualifications"
+
+msgid "Withdraw"
+msgstr "Se retirer"
+
+msgid "Enter"
+msgstr "S'inscrire"
+
+msgid "Nothing changes"
+msgstr "Rien ne change"
+
+msgid "FINANCES"
+msgstr "FINANCES"
+
+msgid "Earned this season"
+msgstr "Gains de la saison"
+
+msgid "Spent this season"
+msgstr "Dépenses de la saison"
+
+msgid "Sponsors and wages per week"
+msgstr "Sponsors et salaires/semaine"
+
+msgid "Sponsors"
+msgstr "Sponsors"
+
+msgid "All Bookings"
+msgstr "Opérations"
+
+msgid "This season"
+msgstr "Cette saison"
+
+msgid "Last season"
+msgstr "Saison dernière"
+
+msgid "Total"
+msgstr "Total"
+
+msgid "Balance"
+msgstr "Solde"
+
+msgid "Finances"
+msgstr "Finances"
+
+msgid "BY KIND"
+msgstr "PAR TYPE"
+
+msgid "LATEST BOOKINGS"
+msgstr "DERNIÈRES OPÉRATIONS"
+
+msgid "Reputation for each: %+d reached, %+d missed"
+msgstr "Réputation pour chacun : %+d atteint, %+d manqué"
+
+msgid "Agree"
+msgstr "D'accord"
+
+msgid "What do you want to reach this season? Sponsors and people who may work for you remember it."
+msgstr "Que veux-tu atteindre cette saison ? Les sponsors et ceux qui pourraient travailler pour toi s'en souviendront."
+
+msgid "%s wants to agree on this season's goals with you. Sponsors will remember them."
+msgstr "%s veut fixer avec toi les objectifs de cette saison. Les sponsors s'en souviendront."
+
+msgid "Goals of the Season"
+msgstr "Objectifs de la saison"
+
+msgid "Season %d"
+msgstr "Saison %d"
+
+msgid "News"
+msgstr "Actualités"
+
+msgid "Read the whole newspaper"
+msgstr "Lire tout le journal"
+
+msgid "Will gladly come"
+msgstr "Viendra volontiers"
+
+msgid "Might come"
+msgstr "Viendra peut-être"
+
+msgid "Will hardly come"
+msgstr "Ne viendra sans doute pas"
+
+msgid "Who shall train with you? The number is how good they are: %s."
+msgstr "Qui doit s'entraîner avec vous ? Le chiffre indique leur niveau : %s."
+
+msgid "Invite a Training Partner"
+msgstr "Inviter un partenaire"
+
+msgid "How do you want to beat %s? You play better the more you follow the plan."
+msgstr "Comment veux-tu battre %s ? Plus tu suis le plan, mieux tu joues."
+
+msgid "A coach would know which one suits best."
+msgstr "Un entraîneur saurait lequel convient le mieux."
+
+msgid "Match Plan"
+msgstr "Plan de match"
+
+msgid "Play Without a Plan"
+msgstr "Jouer sans plan"
 
 msgid "You are level at %d-%d"
 msgstr "Vous êtes à égalité %d-%d"
@@ -1868,18 +2951,6 @@ msgstr "Vous menez %d-%d"
 
 msgid "You trail %d-%d"
 msgstr "Vous êtes mené %d-%d"
-
-msgid "Simulate It"
-msgstr "Le simuler"
-
-msgid "Start the Next Season"
-msgstr "Commencer la saison suivante"
-
-msgid "Main Menu"
-msgstr "Menu principal"
-
-msgid "WORLD RANKING"
-msgstr "CLASSEMENT MONDIAL"
 
 msgid "FORM"
 msgstr "FORME"
@@ -1893,14 +2964,104 @@ msgstr "RIVAL"
 msgid "Nobody yet. Whoever you meet most becomes your rival."
 msgstr "Personne pour l'instant. Celui que vous croiserez le plus souvent deviendra votre rival."
 
-msgid "Quarterfinals"
-msgstr "Quarts de finale"
+msgid "SKILLS"
+msgstr "QUALITÉS"
 
-msgid "Semifinals"
-msgstr "Demi-finales"
+msgid "this season"
+msgstr "cette saison"
 
-msgid "Final"
-msgstr "Finale"
+msgid "One contract per product, for this season. Offers are open until: %s."
+msgstr "Un contrat par produit, pour cette saison. Offres valables jusqu'à : %s."
+
+msgid "New offers come with the next season."
+msgstr "De nouvelles offres arrivent la saison prochaine."
+
+msgid "Best at: %s"
+msgstr "Point fort : %s"
+
+msgid "%s a week"
+msgstr "%s par semaine"
+
+msgid "Let Go"
+msgstr "Se séparer"
+
+msgid "Hire"
+msgstr "Engager"
+
+msgid "Trained: %d%%"
+msgstr "Travaillé : %d%%"
+
+msgid "Coach's choice"
+msgstr "Choix de l'entraîneur"
+
+msgid "TEAM"
+msgstr "ÉQUIPE"
+
+msgid "Build Your Team"
+msgstr "Bâtir votre équipe"
+
+msgid "Balance: %s  ·  Wages per week: %s  ·  Signing costs %d weeks of wages."
+msgstr "Solde : %s  ·  Salaires par semaine : %s  ·  Engager coûte %d semaines de salaire."
+
+msgid "Your Team"
+msgstr "Votre équipe"
+
+msgid "Rest It"
+msgstr "Se reposer"
+
+msgid "Season break"
+msgstr "Intersaison"
+
+msgid "You play with the injury. It does not heal, and may get worse: %s"
+msgstr "Tu joues avec la blessure. Elle ne guérit pas et peut s'aggraver : %s"
+
+msgid "Weeks until you are fit: %d"
+msgstr "Semaines avant le retour : %d"
+
+msgid "The drill on court has made it better."
+msgstr "L'exercice sur le court l'a amélioré."
+
+msgid "Play its drill on court: a medal makes it better."
+msgstr "Jouez l'exercice sur le court : une médaille l'améliore."
+
+msgid "Energy %d per match"
+msgstr "Énergie %d par match"
+
+msgid "TRAINING"
+msgstr "ENTRAÎNEMENT"
+
+msgid "Plan This Week"
+msgstr "Planifier"
+
+msgid "Train on Court"
+msgstr "Sur le court"
+
+msgid "Second week"
+msgstr "Deuxième semaine"
+
+msgid "INJURED"
+msgstr "BLESSÉ"
+
+msgid "OR USE THE WEEK FOR"
+msgstr "OU UTILISEZ LA SEMAINE POUR"
+
+msgid "%s trains with you."
+msgstr "%s s'entraîne avec vous."
+
+msgid "You train alone. A good partner makes it better."
+msgstr "Vous vous entraînez en solo. Un bon partenaire apporte plus."
+
+msgid "Done"
+msgstr "Terminé"
+
+msgid "TOURNAMENTS"
+msgstr "TOURNOIS"
+
+msgid "No tournaments this week."
+msgstr "Pas de tournoi cette semaine."
+
+msgid "OR LEARN A TACTIC"
+msgstr "OU APPRENDRE UNE TACTIQUE"
 
 msgid "QF"
 msgstr "QF"
@@ -1908,11 +3069,44 @@ msgstr "QF"
 msgid "SF"
 msgstr "DF"
 
-msgid "%s  |  %s  |  Men's Singles  |  %d players"
-msgstr "%s  |  %s  |  Simple messieurs  |  Tableau de %d"
-
 msgid "Your matches: best of %d sets"
 msgstr "Vos matchs : en %d sets"
+
+msgid "Play every point"
+msgstr "Jouer chaque point"
+
+msgid "Play the key moments only"
+msgstr "Jouer seulement les moments clés"
+
+msgid "Continue the %s (%s)"
+msgstr "Reprendre : %s (%s)"
+
+msgid "Play the %s"
+msgstr "Jouer : %s"
+
+msgid "Match plan: %s"
+msgstr "Plan de match : %s"
+
+msgid "none"
+msgstr "aucun"
+
+msgid "Length of your matches"
+msgstr "Longueur de tes matchs"
+
+msgid "Which points of your matches you play"
+msgstr "Quels points de tes matchs tu joues"
+
+msgid "Scout Opponent"
+msgstr "Étudier l'adversaire"
+
+msgid "Simulate My Match"
+msgstr "Simuler mon match"
+
+msgid "Simulate to the Final"
+msgstr "Simuler jusqu'à la finale"
+
+msgid "%s  |  %s  |  Men's Singles  |  %d players"
+msgstr "%s  |  %s  |  Simple messieurs  |  Tableau de %d"
 
 msgid "FINISHED"
 msgstr "TERMINÉ"
@@ -1920,11 +3114,11 @@ msgstr "TERMINÉ"
 msgid "LIVE"
 msgstr "EN DIRECT"
 
-msgid "Continue the %s (%s)"
-msgstr "Reprendre : %s (%s)"
+msgid "You have won the qualifying: the main draw is next!"
+msgstr "Tu as gagné les qualifications : place au tableau principal !"
 
-msgid "Play the %s"
-msgstr "Jouer : %s"
+msgid "%s wins the qualifying"
+msgstr "%s gagne les qualifications"
 
 msgid "You are the %s champion!"
 msgstr "%s : vous êtes le champion !"
@@ -1934,6 +3128,9 @@ msgstr "Ensuite : %s contre %s"
 
 msgid "You lost to %s in the %s %s"
 msgstr "Vous avez perdu contre %s (%s) %s"
+
+msgid "Main Draw"
+msgstr "Tableau principal"
 
 msgid "Champion"
 msgstr "Champion"
@@ -1956,20 +3153,20 @@ msgstr "2e tour"
 msgid "3rd Round"
 msgstr "3e tour"
 
-msgid "Simulate My Match"
-msgstr "Simuler mon match"
-
-msgid "Simulate to the Final"
-msgstr "Simuler jusqu'à la finale"
-
 msgid "NEWS"
 msgstr "ACTUALITÉS"
 
 msgid "The draw is out. Play your first match!"
 msgstr "Le tableau est prêt. Jouez votre premier match !"
 
+msgid "Challenger"
+msgstr "Challenger"
+
 msgid "Cup"
 msgstr "Coupe"
+
+msgid "Qualifying"
+msgstr "Qualifications"
 
 msgid "Season Finals"
 msgstr "Finales de la saison"
@@ -1980,8 +3177,20 @@ msgstr "Grand Chelem"
 msgid "Masters"
 msgstr "Masters"
 
+msgid "National Teams"
+msgstr "Équipes nationales"
+
+msgid "Olympics"
+msgstr "Jeux olympiques"
+
+msgid "Trophy"
+msgstr "Trophy"
+
 msgid "%s CHAMPION"
 msgstr "CHAMPION : %s"
+
+msgid "IN THE MAIN DRAW"
+msgstr "DANS LE TABLEAU PRINCIPAL"
 
 msgid "TBD"
 msgstr "À définir"
@@ -2007,17 +3216,8 @@ msgstr "VS"
 msgid "Win chance"
 msgstr "Chances de gagner"
 
-msgid "Ranking"
-msgstr "Classement"
-
-msgid "Height"
-msgstr "Taille"
-
 msgid "Plays"
 msgstr "Main"
-
-msgid "Return"
-msgstr "Retour"
 
 msgid "Rally"
 msgstr "Échange"
@@ -2070,14 +3270,23 @@ msgstr "%s bat %s de justesse dans un tie-break à %d-%d"
 msgid "%s serves up a bagel to %s, %s"
 msgstr "%s inflige une roue de bicyclette à %s, %s"
 
+msgid "Adelaide Trophy"
+msgstr "Adelaide Trophy"
+
+msgid "Adelaide, Australia"
+msgstr "Adélaïde, Australie"
+
+msgid "Atlanta Trophy"
+msgstr "Atlanta Trophy"
+
+msgid "Atlanta, USA"
+msgstr "Atlanta, États-Unis"
+
 msgid "Barcelona Cup"
 msgstr "Barcelona Cup"
 
 msgid "Barcelona, Spain"
 msgstr "Barcelone, Espagne"
-
-msgid "Apr"
-msgstr "Avr."
 
 msgid "Berlin Cup"
 msgstr "Berlin Cup"
@@ -2085,8 +3294,11 @@ msgstr "Berlin Cup"
 msgid "Berlin, Germany"
 msgstr "Berlin, Allemagne"
 
-msgid "Jun"
-msgstr "Juin"
+msgid "Bratislava Challenger"
+msgstr "Bratislava Challenger"
+
+msgid "Bratislava, Slovakia"
+msgstr "Bratislava, Slovaquie"
 
 msgid "Buenos Aires Cup"
 msgstr "Buenos Aires Cup"
@@ -2094,8 +3306,47 @@ msgstr "Buenos Aires Cup"
 msgid "Buenos Aires, Argentina"
 msgstr "Buenos Aires, Argentine"
 
-msgid "Feb"
-msgstr "Févr."
+msgid "Canberra Challenger"
+msgstr "Canberra Challenger"
+
+msgid "Canberra, Australia"
+msgstr "Canberra, Australie"
+
+msgid "Chengdu Trophy"
+msgstr "Chengdu Trophy"
+
+msgid "Chengdu, China"
+msgstr "Chengdu, Chine"
+
+msgid "Concepción Challenger"
+msgstr "Concepción Challenger"
+
+msgid "Concepción, Chile"
+msgstr "Concepción, Chili"
+
+msgid "Dallas Trophy"
+msgstr "Dallas Trophy"
+
+msgid "Dallas, USA"
+msgstr "Dallas, États-Unis"
+
+msgid "Estoril Trophy"
+msgstr "Estoril Trophy"
+
+msgid "Estoril, Portugal"
+msgstr "Estoril, Portugal"
+
+msgid "Geneva Trophy"
+msgstr "Geneva Trophy"
+
+msgid "Geneva, Switzerland"
+msgstr "Genève, Suisse"
+
+msgid "Gstaad Trophy"
+msgstr "Gstaad Trophy"
+
+msgid "Gstaad, Switzerland"
+msgstr "Gstaad, Suisse"
 
 msgid "Wimbledon"
 msgstr "Wimbledon"
@@ -2103,8 +3354,11 @@ msgstr "Wimbledon"
 msgid "London, Great Britain"
 msgstr "Londres, Grande-Bretagne"
 
-msgid "Jul"
-msgstr "Juil."
+msgid "Lyon Challenger"
+msgstr "Lyon Challenger"
+
+msgid "Lyon, France"
+msgstr "Lyon, France"
 
 msgid "Madrid Masters"
 msgstr "Madrid Masters"
@@ -2112,8 +3366,14 @@ msgstr "Madrid Masters"
 msgid "Madrid, Spain"
 msgstr "Madrid, Espagne"
 
-msgid "May"
-msgstr "Mai"
+msgid "Mallorca Trophy"
+msgstr "Mallorca Trophy"
+
+msgid "Mallorca, Spain"
+msgstr "Majorque, Espagne"
+
+msgid "Australian Open"
+msgstr "Open d'Australie"
 
 msgid "Melbourne, Australia"
 msgstr "Melbourne, Australie"
@@ -2124,8 +3384,32 @@ msgstr "Miami Masters"
 msgid "Miami, USA"
 msgstr "Miami, États-Unis"
 
-msgid "Mar"
-msgstr "Mars"
+msgid "Montpellier Trophy"
+msgstr "Montpellier Trophy"
+
+msgid "Montpellier, France"
+msgstr "Montpellier, France"
+
+msgid "Munich Challenger"
+msgstr "Munich Challenger"
+
+msgid "Munich, Germany"
+msgstr "Munich, Allemagne"
+
+msgid "Valencia, Spain"
+msgstr "Valence, Espagne"
+
+msgid "Nottingham Challenger"
+msgstr "Nottingham Challenger"
+
+msgid "Nottingham, Great Britain"
+msgstr "Nottingham, Grande-Bretagne"
+
+msgid "Olympic Tournament"
+msgstr "Tournoi olympique"
+
+msgid "Olympic Park"
+msgstr "Parc olympique"
 
 msgid "Roland-Garros"
 msgstr "Roland-Garros"
@@ -2133,11 +3417,26 @@ msgstr "Roland-Garros"
 msgid "Paris, France"
 msgstr "Paris, France"
 
+msgid "Phoenix Challenger"
+msgstr "Phoenix Challenger"
+
+msgid "Phoenix, USA"
+msgstr "Phoenix, États-Unis"
+
+msgid "Prague Challenger"
+msgstr "Prague Challenger"
+
+msgid "Prague, Czechia"
+msgstr "Prague, Tchéquie"
+
+msgid "Rotterdam Cup"
+msgstr "Rotterdam Cup"
+
+msgid "Rotterdam, Netherlands"
+msgstr "Rotterdam, Pays-Bas"
+
 msgid "Turin, Italy"
 msgstr "Turin, Italie"
-
-msgid "Nov"
-msgstr "Nov."
 
 msgid "Shanghai Masters"
 msgstr "Shanghai Masters"
@@ -2145,8 +3444,17 @@ msgstr "Shanghai Masters"
 msgid "Shanghai, China"
 msgstr "Shanghai, Chine"
 
-msgid "Oct"
-msgstr "Oct."
+msgid "Split Challenger"
+msgstr "Split Challenger"
+
+msgid "Split, Croatia"
+msgstr "Split, Croatie"
+
+msgid "Tokyo Cup"
+msgstr "Tokyo Cup"
+
+msgid "Tokyo, Japan"
+msgstr "Tokyo, Japon"
 
 msgid "Toronto Masters"
 msgstr "Toronto Masters"
@@ -2154,17 +3462,29 @@ msgstr "Toronto Masters"
 msgid "Toronto, Canada"
 msgstr "Toronto, Canada"
 
-msgid "Aug"
-msgstr "Août"
-
 msgid "New York, USA"
 msgstr "New York, États-Unis"
 
-msgid "Sep"
-msgstr "Sept."
+msgid "Vienna Trophy"
+msgstr "Vienna Trophy"
+
+msgid "Vienna, Austria"
+msgstr "Vienne, Autriche"
+
+msgid "Winnipeg Challenger"
+msgstr "Winnipeg Challenger"
+
+msgid "Winnipeg, Canada"
+msgstr "Winnipeg, Canada"
 
 msgid "E / RT  request a ball      T / View  drills      Esc / Start  menu"
 msgstr "E / RT  demander une balle      T / View  exercices      Esc / Start  menu"
+
+msgid "IN"
+msgstr "BONNE"
+
+msgid "OUT"
+msgstr "FAUTE"
 
 msgid "NET"
 msgstr "FILET"
@@ -2216,9 +3536,6 @@ msgstr "Conseil"
 
 msgid "New best result!"
 msgstr "Nouveau meilleur résultat !"
-
-msgid "Gold medal!"
-msgstr "Médaille d'or !"
 
 msgid "%s to %s"
 msgstr "%s pour : %s"
@@ -2445,6 +3762,12 @@ msgstr "Continuer"
 msgid "B / Esc: back"
 msgstr "B / Esc : retour"
 
+msgid "To plan: %+.1f"
+msgstr "Selon le plan : %+.1f"
+
+msgid "Off the plan: %+.1f"
+msgstr "Hors du plan : %+.1f"
+
 msgid "Pressure"
 msgstr "Pression"
 
@@ -2454,6 +3777,9 @@ msgstr "Confiance"
 msgid "Resume"
 msgstr "Reprendre"
 
+msgid "REPLAY"
+msgstr "RALENTI"
+
 msgid "Stop"
 msgstr "Arrêter"
 
@@ -2462,12 +3788,6 @@ msgstr "Passer"
 
 msgid "CHAMPIONSHIP POINT"
 msgstr "BALLE DE TITRE"
-
-msgid "SET POINT"
-msgstr "BALLE DE SET"
-
-msgid "BREAK POINT"
-msgstr "BALLE DE BREAK"
 
 msgid "DEUCE"
 msgstr "ÉGALITÉ"
@@ -2493,12 +3813,6 @@ msgstr "FAUTES DIRECTES"
 msgid "LAST %d POINTS"
 msgstr "%d DERNIERS POINTS"
 
-msgid "One-handed"
-msgstr "À une main"
-
-msgid "Two-handed"
-msgstr "À deux mains"
-
 msgid "Net play"
 msgstr "Jeu au filet"
 
@@ -2508,14 +3822,14 @@ msgstr "Sang-froid"
 msgid "World ranking"
 msgstr "Classement mondial"
 
-msgid "Racket"
-msgstr "Raquette"
-
 msgid "Strengths"
 msgstr "Points forts"
 
 msgid "DID YOU KNOW?"
 msgstr "LE SAVIEZ-VOUS ?"
+
+msgid "THE RIVALRY"
+msgstr "LA RIVALITÉ"
 
 msgid "HEAD TO HEAD"
 msgstr "FACE À FACE"
@@ -2523,14 +3837,29 @@ msgstr "FACE À FACE"
 msgid "NOW PLAYING"
 msgstr "EN ÉCOUTE"
 
+msgid "SCOUTING REPORT"
+msgstr "RAPPORT SUR L'ADVERSAIRE"
+
+msgid "WHAT TO EXPECT"
+msgstr "À QUOI S'ATTENDRE"
+
+msgid "WHERE TO ATTACK"
+msgstr "OÙ ATTAQUER"
+
+msgid "THIS MATCH SO FAR"
+msgstr "DANS CE MATCH JUSQU'ICI"
+
+msgid "YOU TODAY"
+msgstr "VOUS AUJOURD'HUI"
+
+msgid "Scouting"
+msgstr "Analyse de l'adversaire"
+
 msgid "Move a controller left or right to play that side. A side without one is played by the CPU."
 msgstr "Poussez une manette à gauche ou à droite pour jouer de ce côté. Un côté sans manette est joué par l'ordinateur."
 
 msgid "Move a controller left to play with it."
 msgstr "Poussez une manette à gauche pour jouer avec."
-
-msgid "Done"
-msgstr "Terminé"
 
 msgid "Controllers"
 msgstr "Manettes"
@@ -2540,6 +3869,12 @@ msgstr "En pause"
 
 msgid "Match Stats"
 msgstr "Statistiques"
+
+msgid "The physio treats your injury: it bothers you less for the rest of the match."
+msgstr "Le kiné soigne ta blessure : elle te gêne moins pour le reste du match."
+
+msgid "Medical Timeout"
+msgstr "Temps mort médical"
 
 msgid "Restart"
 msgstr "Recommencer"
@@ -2568,6 +3903,42 @@ msgstr "Quitter le jeu ?"
 msgid "Camera :"
 msgstr "Caméra :"
 
+msgid "Jan"
+msgstr "Janv."
+
+msgid "Feb"
+msgstr "Févr."
+
+msgid "Mar"
+msgstr "Mars"
+
+msgid "Apr"
+msgstr "Avr."
+
+msgid "May"
+msgstr "Mai"
+
+msgid "Jun"
+msgstr "Juin"
+
+msgid "Jul"
+msgstr "Juil."
+
+msgid "Aug"
+msgstr "Août"
+
+msgid "Sep"
+msgstr "Sept."
+
+msgid "Oct"
+msgstr "Oct."
+
+msgid "Nov"
+msgstr "Nov."
+
+msgid "Dec"
+msgstr "Déc."
+
 msgid "Unstoppable"
 msgstr "En feu"
 
@@ -2580,8 +3951,263 @@ msgstr "En difficulté"
 msgid "Out of form"
 msgstr "Hors de forme"
 
+msgid "Coach"
+msgstr "Entraîneur"
+
+msgid "Fitness Trainer"
+msgstr "Préparateur physique"
+
+msgid "Physio"
+msgstr "Kiné"
+
+msgid "Mental Coach"
+msgstr "Coach mental"
+
+msgid "Manager"
+msgstr "Manager"
+
+msgid "Your strokes improve faster in training."
+msgstr "Vos coups progressent plus vite à l'entraînement."
+
+msgid "Fitness training and health work bring more."
+msgstr "Le travail physique et les soins apportent plus."
+
+msgid "You recover faster and get injured less."
+msgstr "Vous récupérez plus vite et vous blessez moins."
+
+msgid "Mental training brings more, and you play in better form."
+msgstr "Le travail mental apporte plus et vous jouez en meilleure forme."
+
+msgid "Sponsors pay more, and players rather train with you."
+msgstr "Les sponsors paient plus et on s'entraîne plus volontiers avec vous."
+
+msgid "Team"
+msgstr "Équipe"
+
+msgid "Travel"
+msgstr "Voyages"
+
+msgid "Season %d Begins"
+msgstr "La saison %d commence"
+
+msgid "%s starts it as world no. %d. Who will be on top at the end of the year?"
+msgstr "%s la commence au %de rang mondial. Qui sera en tête à la fin de l'année ?"
+
+msgid "%s Is the Player of the Year"
+msgstr "%s, joueur de l'année"
+
+msgid "World no. 1 at the end of the season. %s finishes it as no. %d."
+msgstr "N° 1 mondial à la fin de la saison. %s la termine à la place n° %d."
+
+msgid "%s Wins the %s!"
+msgstr "%s gagne : %s !"
+
+msgid "%s is beaten %s in the final. The champion takes home %s."
+msgstr "%s perd la finale %s. Le vainqueur empoche %s."
+
+msgid "%s Out at the %s"
+msgstr "%s éliminé : %s"
+
+msgid "Matches won: %d. Then %s was too good: %s. Prize money: %s."
+msgstr "Matchs gagnés : %d. Puis %s était trop fort : %s. Gains : %s."
+
+msgid "%s Wins the %s"
+msgstr "%s gagne : %s"
+
+msgid "%s is beaten %s in the final. Points for the ranking: %d."
+msgstr "%s perd la finale %s. Points au classement : %d."
+
+msgid "%s Is the New World No. 1"
+msgstr "%s, nouveau n° 1 mondial"
+
+msgid "The change at the top of the ranking: %s is no longer first."
+msgstr "Changement en tête du classement : %s n'est plus premier."
+
+msgid "%s Reaches the Top %d"
+msgstr "%s entre dans le top %d"
+
+msgid "World no. %d is the best ranking of the career so far."
+msgstr "La place n° %d mondiale est la meilleure de sa carrière à ce jour."
+
+msgid "Injury Worries for %s"
+msgstr "Inquiétude pour la blessure de %s"
+
+msgid "Diagnosis: %s. Weeks without tennis: %d."
+msgstr "Diagnostic : %s. Semaines sans tennis : %d."
+
+msgid "%s Is Fit Again"
+msgstr "%s est de nouveau en forme"
+
+msgid "The injury has healed. The training goes on."
+msgstr "La blessure est guérie. L'entraînement reprend."
+
+msgid "%s and %s Train Together"
+msgstr "%s et %s s'entraînent ensemble"
+
+msgid "They worked on one thing above all: %s."
+msgstr "Ils ont surtout travaillé une chose : %s."
+
+msgid "%s Joins the Team of %s"
+msgstr "%s rejoint l'équipe de %s"
+
+msgid "The new job: %s."
+msgstr "Le nouveau poste : %s."
+
+msgid "%s Quits"
+msgstr "%s s'en va"
+
+msgid "There was no money left for the wages in the team of %s."
+msgstr "Il n'y avait plus d'argent pour les salaires dans l'équipe de %s."
+
+msgid "%s Pays a Bonus to %s"
+msgstr "%s verse une prime à %s"
+
+msgid "The goal of the contract is reached. The bonus: %s."
+msgstr "L'objectif du contrat est atteint. La prime : %s."
+
+msgid "This Week: %s"
+msgstr "Cette semaine : %s"
+
+msgid "%s expects the players. The champion gets %d points and %s."
+msgstr "%s attend les joueurs. Le champion reçoit %d points et %s."
+
+msgid "%s Pays the Price"
+msgstr "%s en paie le prix"
+
+msgid "Playing with the injury has made it worse. %s: %d more weeks without tennis."
+msgstr "Jouer avec la blessure l'a aggravée. %s : encore %d semaines sans tennis."
+
+msgid "Promise Kept: What a Year for %s"
+msgstr "Promesse tenue : quelle année pour %s"
+
+msgid "Goals reached this season: %d of %d. The sponsors notice."
+msgstr "Objectifs atteints cette saison : %d sur %d. Les sponsors le remarquent."
+
+msgid "%s Falls Short"
+msgstr "%s loin du compte"
+
+msgid "Goals reached this season: %d of %d. The questions are getting louder."
+msgstr "Objectifs atteints cette saison : %d sur %d. Les questions se multiplient."
+
+msgid "%s Leaves %s"
+msgstr "%s quitte %s"
+
+msgid "\"There was no trust left.\" The next job: the team of %s."
+msgstr "« Il n'y avait plus de confiance. » Prochain poste : l'équipe de %s."
+
+msgid "%s and %s on Collision Course"
+msgstr "%s et %s vont se croiser"
+
+msgid "They can meet at the %s: %s. The record so far: %d-%d."
+msgstr "Ils peuvent se rencontrer ici : %s, %s. Le bilan jusqu'ici : %d-%d."
+
+msgid "%s Wins the Big Duel"
+msgstr "%s gagne le grand duel"
+
+msgid "%s is beaten %s at the %s. The record is now %d-%d."
+msgstr "%s s'incline %s (%s). Le bilan est maintenant de %d-%d."
+
+msgid "%s Has the Last Word"
+msgstr "%s a le dernier mot"
+
+msgid "%s Qualifies for the %s"
+msgstr "%s se qualifie : %s"
+
+msgid "The qualifying is won. The main draw begins this week."
+msgstr "Les qualifications sont gagnées. Le tableau principal commence cette semaine."
+
+msgid "%s Gets In as a Lucky Loser"
+msgstr "%s repêché comme lucky loser"
+
+msgid "Somebody is injured, and a place in the main draw of the %s is free."
+msgstr "Quelqu'un est blessé, et une place du tableau principal est libre : %s."
+
+msgid "%s Retires"
+msgstr "%s prend sa retraite"
+
+msgid "The career ends at the age of %d. The last world ranking: no. %d."
+msgstr "La carrière s'arrête à %d ans. Dernier classement mondial : n° %d."
+
+msgid "Remember the Name: %s"
+msgstr "Retenez ce nom : %s"
+
+msgid "Aged %d, from this country: %s. A new face on the tour."
+msgstr "%d ans, de ce pays : %s. Un nouveau visage sur le circuit."
+
+msgid "Olympic Gold for %s"
+msgstr "L'or olympique pour %s"
+
+msgid "%s is beaten in the final and takes silver. Bronze goes to %s."
+msgstr "%s perd la finale et prend l'argent. Le bronze va à %s."
+
+msgid "%s Wins an Olympic Medal"
+msgstr "%s gagne une médaille olympique"
+
+msgid "It is %s. The whole country celebrates: %s."
+msgstr "C'est celle-ci : %s. Tout le pays fait la fête : %s."
+
+msgid "%s Wins the Nations Cup"
+msgstr "%s gagne la Coupe des Nations"
+
+msgid "The team is celebrated at home. The final ends %s."
+msgstr "L'équipe est fêtée à la maison. La finale se termine sur %s."
+
+msgid "%s expects the best of every country. They play for honor, not for money."
+msgstr "%s attend les meilleurs de chaque pays. Ils jouent pour l'honneur, pas pour l'argent."
+
+msgid "One Step at a Time"
+msgstr "Pas à pas"
+
+msgid "Aim High"
+msgstr "Viser haut"
+
+msgid "All or Nothing"
+msgstr "Tout ou rien"
+
+msgid "Black"
+msgstr "Noir"
+
+msgid "Dark Brown"
+msgstr "Brun foncé"
+
+msgid "Brown"
+msgstr "Brun"
+
+msgid "Light Brown"
+msgstr "Brun clair"
+
+msgid "Blond"
+msgstr "Blond"
+
+msgid "Red"
+msgstr "Roux"
+
+msgid "Blue"
+msgstr "Bleu"
+
+msgid "Light Blue"
+msgstr "Bleu clair"
+
+msgid "Green"
+msgstr "Vert"
+
+msgid "Gray"
+msgstr "Gris"
+
+msgid "Blue-Green"
+msgstr "Bleu-vert"
+
 msgid "4th Round"
 msgstr "4e tour"
+
+msgid "Quarterfinals"
+msgstr "Quarts de finale"
+
+msgid "Semifinals"
+msgstr "Demi-finales"
+
+msgid "Final"
+msgstr "Finale"
 
 msgid "CHANGED DIRECTION"
 msgstr "CHANGEMENT DE DIRECTION"
@@ -2636,9 +4262,6 @@ msgstr "Son"
 
 msgid "Cancel"
 msgstr "Annuler"
-
-msgid "Close"
-msgstr "Fermer"
 
 msgid "Confirm"
 msgstr "Confirmer"

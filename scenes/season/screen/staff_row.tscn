@@ -1,0 +1,49 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/season/screen/staff_row.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/season/screen/staff_card.tscn" id="2"]
+
+[node name="StaffRow" type="HBoxContainer"]
+script = ExtResource("1")
+theme_override_constants/separation = 20
+card_scene = ExtResource("2")
+
+[node name="Texts" type="VBoxContainer" parent="."]
+layout_mode = 2
+custom_minimum_size = Vector2(330, 0)
+alignment = 1
+
+[node name="RoleLabel" type="Label" parent="Texts"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Title"
+theme_type_variation = &"CardTitleLabel"
+
+[node name="EffectLabel" type="Label" parent="Texts"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Description"
+theme_type_variation = &"MutedLabel"
+theme_override_font_sizes/font_size = 17
+autowrap_mode = 3
+
+[node name="TrustBar" type="ProgressBar" parent="Texts"]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Trust"
+theme_type_variation = &"RatingBar"
+custom_minimum_size = Vector2(0, 12)
+show_percentage = false
+
+[node name="WordsLabel" type="Label" parent="Texts"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Text"
+theme_override_font_sizes/font_size = 16
+autowrap_mode = 3
+
+[node name="Cards" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 12
+size_flags_horizontal = 3

@@ -1,6 +1,7 @@
 ## The players' warm-up before the match: they rally through the middle, while the TV graphics
-## compare them (see HeadToHeadCard) and tell about each one in close-up (see PlayerFactsCard).
-## Balls out of play are replaced from the net, like a ball kid does.
+## compare them (see HeadToHeadCard), tell about each one in close-up (see PlayerFactsCard) and say
+## how to beat a CPU opponent (see ScoutingCard). Balls out of play are replaced from the net, like
+## a ball kid does.
 class_name WarmUp
 extends Node
 
@@ -15,8 +16,13 @@ const RALLY_DEPTH: float = 13.0
 @export var match_manager: MatchManager
 @export var head_to_head: HeadToHeadCard
 @export var player_facts: PlayerFactsCard
+@export var scouting_card: ScoutingCard
+@export var scout: MatchScout
+@export var rivalry_card: RivalryCard
 ## Seconds the players rally; then they let the ball go
 @export_range(0.0, 120.0, 1.0, "suffix:s") var rally_time: float = 40.0
+## Seconds the rivalry is shown before the players are compared
+@export_range(0.0, 20.0, 0.5, "suffix:s") var rivalry_time: float = 5.0
 ## Seconds the graphics take to fade in
 @export_range(0.0, 2.0, 0.05, "suffix:s") var graphics_fade_time: float = 0.3
 ## Seconds a ball lies dead before the next one is played
@@ -76,7 +82,7 @@ func end() -> void:
 
 
 ## Shows the graphic that goes with the picture: the comparison over the first shot of the court,
-## the facts about a player over the player's close-up.
+## the facts about a player over the player's close-up, and the scouting card over the last shot.
 func _on_shot_shown(shot: MatchCameras.Shot, player: Player) -> void:
 	_hide_graphics()
 	if not is_running():
@@ -86,7 +92,24 @@ func _on_shot_shown(shot: MatchCameras.Shot, player: Player) -> void:
 		_fade_in(player_facts)
 	elif shot == MatchCameras.Shot.PICKED and not _compared:
 		_compared = true
-		_fade_in(head_to_head)
+		_compare_players()
+	elif shot == MatchCameras.Shot.PICKED and scout.scouted_player():
+		scouting_card.show_player(scout.scouted_player().player_data)
+		_fade_in(scouting_card)
+
+
+## Shows the comparison, against the rival of a career after the story of the two.
+func _compare_players() -> void:
+	var season: Season = GlobalGameData.season
+	var rival: SeasonEntry = season.rival() if season else null
+	if rival and rival.player == match_manager.player1.player_data and rival.history:
+		rivalry_card.show_rivalry(season.player, rival)
+		_fade_in(rivalry_card)
+		await get_tree().create_timer(rivalry_time, false).timeout
+		if not rivalry_card.visible:
+			return
+		rivalry_card.hide()
+	_fade_in(head_to_head)
 
 
 func _fade_in(graphic: Control) -> void:
@@ -98,6 +121,8 @@ func _fade_in(graphic: Control) -> void:
 func _hide_graphics() -> void:
 	head_to_head.hide()
 	player_facts.hide()
+	scouting_card.hide()
+	rivalry_card.hide()
 
 
 func is_running() -> bool:

@@ -18,9 +18,16 @@
 [ext_resource type="PackedScene" uid="uid://dwg7xu576cxge" path="res://scenes/ui/hud/match_stats_panel.tscn" id="23_stats_panel"]
 [ext_resource type="PackedScene" path="res://scenes/match/commentary/commentary.tscn" id="24_commentary"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud/skip_prompt.tscn" id="25_skip_prompt"]
+[ext_resource type="PackedScene" path="res://scenes/ui/scouting/scouting_card.tscn" id="36_scouting"]
+[ext_resource type="Script" path="res://scenes/match/match_scout.gd" id="37_scout"]
 [ext_resource type="Script" path="res://scenes/match/warm_up.gd" id="26_warm_up"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud/player_graphics/tv_head_to_head_card.tscn" id="27_head_to_head"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud/player_graphics/player_facts_card.tscn" id="28_player_facts"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud/player_graphics/rivalry_card.tscn" id="40_rivalry"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud/key_moment_card.tscn" id="41_moment_card"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud/plan_note.tscn" id="42_plan_note"]
+[ext_resource type="Script" path="res://scenes/match/key_moments.gd" id="43_key_moments"]
+[ext_resource type="Script" path="res://scenes/match/plan_watch.gd" id="44_plan_watch"]
 [ext_resource type="Script" path="res://scenes/match/crowd_director.gd" id="29_crowd_director"]
 [ext_resource type="PackedScene" path="res://scenes/match/rituals/match_ceremony.tscn" id="34_ceremony"]
 [ext_resource type="PackedScene" path="res://scenes/match/ball_kids/ball_kids.tscn" id="35_ball_kids"]
@@ -108,6 +115,11 @@ offset_right = -16.0
 grow_horizontal = 0
 name_color = Color(0.843, 0.459, 0.447, 1)
 
+[node name="PlanNote" parent="PlayerStatus" instance=ExtResource("42_plan_note")]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 176.0
+
 [node name="MatchStatsPanel" parent="." unique_id=1844470918 node_paths=PackedStringArray("match_manager") instance=ExtResource("23_stats_panel")]
 match_manager = NodePath("../MatchManager")
 
@@ -156,15 +168,58 @@ offset_left = 104.0
 offset_right = 704.0
 grow_vertical = 2
 
-[node name="WarmUp" type="Node" parent="." node_paths=PackedStringArray("match_manager", "head_to_head", "player_facts")]
+[node name="ScoutingCard" parent="." instance=ExtResource("36_scouting")]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -490.0
+offset_right = 490.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RivalryCard" parent="." instance=ExtResource("40_rivalry")]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -430.0
+offset_right = 430.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="KeyMomentCard" parent="." instance=ExtResource("41_moment_card")]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -320.0
+offset_right = 320.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MatchScout" type="Node" parent="." node_paths=PackedStringArray("match_manager")]
+script = ExtResource("37_scout")
+match_manager = NodePath("../MatchManager")
+
+[node name="WarmUp" type="Node" parent="." node_paths=PackedStringArray("match_manager", "head_to_head", "player_facts", "scouting_card", "scout", "rivalry_card")]
 script = ExtResource("26_warm_up")
 match_manager = NodePath("../MatchManager")
 head_to_head = NodePath("../HeadToHeadCard")
 player_facts = NodePath("../PlayerFactsCard")
+scouting_card = NodePath("../ScoutingCard")
+scout = NodePath("../MatchScout")
+rivalry_card = NodePath("../RivalryCard")
 
 [node name="SkipPrompt" parent="." instance=ExtResource("25_skip_prompt")]
 
-[node name="MatchManager" parent="." unique_id=1993417814 node_paths=PackedStringArray("court", "stadium", "television_hud", "umpire", "crowd", "cameras", "commentary", "skip_prompt", "warm_up", "ceremony") instance=ExtResource("8_2s2ac")]
+[node name="MatchManager" parent="." unique_id=1993417814 node_paths=PackedStringArray("court", "stadium", "television_hud", "umpire", "crowd", "cameras", "commentary", "skip_prompt", "warm_up", "ceremony", "key_moments") instance=ExtResource("8_2s2ac")]
 court = NodePath("../Stadium/Court")
 stadium = NodePath("../Stadium")
 television_hud = NodePath("../TelevisionHUD")
@@ -175,6 +230,17 @@ commentary = NodePath("../Commentary")
 skip_prompt = NodePath("../SkipPrompt")
 warm_up = NodePath("../WarmUp")
 ceremony = NodePath("../MatchCeremony")
+key_moments = NodePath("../KeyMoments")
+
+[node name="KeyMoments" type="Node" parent="." node_paths=PackedStringArray("match_manager", "card")]
+script = ExtResource("43_key_moments")
+match_manager = NodePath("../MatchManager")
+card = NodePath("../KeyMomentCard")
+
+[node name="PlanWatch" type="Node" parent="." node_paths=PackedStringArray("match_manager", "note")]
+script = ExtResource("44_plan_watch")
+match_manager = NodePath("../MatchManager")
+note = NodePath("../PlayerStatus/PlanNote")
 
 [node name="MatchReplay" type="Node" parent="." unique_id=1093746211 node_paths=PackedStringArray("match_manager")]
 process_mode = 3
@@ -187,6 +253,7 @@ replay = NodePath("../MatchReplay")
 [node name="PauseMenu" parent="." unique_id=156357199 instance=ExtResource("18_fevwx")]
 visible = false
 match_stats_panel_path = NodePath("../MatchStatsPanel")
+match_scout_path = NodePath("../MatchScout")
 opponent_controllable = true
 
 [node name="MatchStatsButton" parent="PauseMenu/ContentContainer/BoxContainer/MenuButtonsMargin/MenuButtons" parent_id_path=PackedInt32Array(156357199, 1371114575) index="3" unique_id=1846291537]

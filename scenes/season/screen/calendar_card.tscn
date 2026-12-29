@@ -1,0 +1,95 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/season/screen/calendar_card.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/season/screen/week_cell.tscn" id="2"]
+
+[node name="CalendarCard" type="PanelContainer"]
+script = ExtResource("1")
+theme_type_variation = &"SideCard"
+
+[node name="Box" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Head" type="HBoxContainer" parent="Box"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="TitleLabel" type="Label" parent="Box/Head"]
+layout_mode = 2
+text = "CALENDAR"
+theme_type_variation = &"CardTitleLabel"
+size_flags_horizontal = 3
+
+[node name="HintLabel" type="Label" parent="Box/Head"]
+layout_mode = 2
+text = "Pick a week to plan it."
+theme_type_variation = &"MutedLabel"
+theme_override_font_sizes/font_size = 17
+
+[node name="EarlierButton" type="Button" parent="Box/Head"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "<"
+tooltip_text = "Earlier"
+custom_minimum_size = Vector2(48, 0)
+
+[node name="MonthsLabel" type="Label" parent="Box/Head"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Text"
+theme_type_variation = &"BoldLabel"
+theme_override_font_sizes/font_size = 20
+custom_minimum_size = Vector2(130, 0)
+horizontal_alignment = 1
+
+[node name="LaterButton" type="Button" parent="Box/Head"]
+unique_name_in_owner = true
+layout_mode = 2
+text = ">"
+tooltip_text = "Later"
+custom_minimum_size = Vector2(48, 0)
+
+[node name="Grid" type="GridContainer" parent="Box"]
+unique_name_in_owner = true
+layout_mode = 2
+columns = 4
+size_flags_vertical = 3
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+
+[node name="Week1" parent="Box/Grid" instance=ExtResource("2")]
+layout_mode = 2
+
+[node name="Week2" parent="Box/Grid" instance=ExtResource("2")]
+layout_mode = 2
+
+[node name="Week3" parent="Box/Grid" instance=ExtResource("2")]
+layout_mode = 2
+
+[node name="Week4" parent="Box/Grid" instance=ExtResource("2")]
+layout_mode = 2
+
+[node name="Week5" parent="Box/Grid" instance=ExtResource("2")]
+layout_mode = 2
+
+[node name="Week6" parent="Box/Grid" instance=ExtResource("2")]
+layout_mode = 2
+
+[node name="Week7" parent="Box/Grid" instance=ExtResource("2")]
+layout_mode = 2
+
+[node name="Week8" parent="Box/Grid" instance=ExtResource("2")]
+layout_mode = 2
+
+[node name="Week9" parent="Box/Grid" instance=ExtResource("2")]
+layout_mode = 2
+
+[node name="Week10" parent="Box/Grid" instance=ExtResource("2")]
+layout_mode = 2
+
+[node name="Week11" parent="Box/Grid" instance=ExtResource("2")]
+layout_mode = 2
+
+[node name="Week12" parent="Box/Grid" instance=ExtResource("2")]
+layout_mode = 2

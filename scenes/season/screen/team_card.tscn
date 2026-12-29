@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/season/screen/team_card.gd" id="1"]
+
+[node name="TeamCard" type="PanelContainer"]
+script = ExtResource("1")
+theme_type_variation = &"SideCard"
+
+[node name="Box" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="TitleLabel" type="Label" parent="Box"]
+layout_mode = 2
+text = "TEAM"
+theme_type_variation = &"CardTitleLabel"
+
+[node name="Rows" type="GridContainer" parent="Box"]
+unique_name_in_owner = true
+layout_mode = 2
+columns = 2
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 2
+size_flags_vertical = 3
+
+[node name="TeamButton" type="Button" parent="Box"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Build Your Team"

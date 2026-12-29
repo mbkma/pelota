@@ -12,7 +12,8 @@
 [ext_resource type="Texture2D" uid="uid://c62f2lf7du1ci" path="res://assets/textures/players/skin/light.png" id="6_2xnak"]
 [ext_resource type="PackedScene" uid="uid://b27t3i1o3277l" path="res://assets/models/players/tien/tien.glb" id="6_c1rxn"]
 [ext_resource type="Resource" path="res://scenes/player/resources/return_styles/sway.tres" id="return_style"]
-[ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/cobolli.tres" id="stroke_style"]
+[ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/tien.tres" id="stroke_style"]
+[ext_resource type="Texture2D" path="res://assets/textures/players/faces/tien.png" id="face"]
 
 [sub_resource type="Resource" id="Resource_80nmw"]
 script = ExtResource("2_vev1s")
@@ -32,6 +33,7 @@ accessory_color = Color(0.24, 0.2, 0.3, 1)
 
 [sub_resource type="Resource" id="Resource_2xnak"]
 script = ExtResource("1_kold2")
+face_texture = ExtResource("face")
 hair_color = Color(0.13, 0.1, 0.09, 1)
 skin_tint = Color(0.98, 0.93, 0.87, 1)
 skin_texture = ExtResource("6_2xnak")

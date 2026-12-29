@@ -1,18 +1,11 @@
 ## The draw of the running tournament (GlobalGameData.tournament), laid out like a tournament
 ## website: the header with the tournament and the player's next match, the round buttons (R128 to
 ## F), the bracket of the shown round and the next one, and beside it the head to head and the
-## profile of the picked player and the tournament's news. Below are the length of the player's
-## matches and buttons to play or simulate the next match, to simulate the rest of the tournament
-## once the player is out, and back to the main menu, or to the season the tournament belongs to.
+## profile of the picked player and the tournament's news. Below is what the player can do (see
+## TournamentActions).
 class_name TournamentScreen
 extends Control
 
-## Sets of the player's matches the player can choose
-const BEST_OF_SETS_CHOICES: Array[int] = [3, 5]
-
-@export_file("*.tscn") var match_scene_path: String
-## The season a tournament of one goes back to
-@export_file("*.tscn") var season_scene_path: String
 @export var news_item_scene: PackedScene
 ## Headlines shown in the news
 @export var news_count: int = 8
@@ -43,11 +36,7 @@ var _selected_player: PlayerData
 @onready var _profile: PlayerProfileCard = %PlayerProfileCard
 @onready var _no_news_label: Label = %NoNewsLabel
 @onready var _news_list: VBoxContainer = %NewsList
-@onready var _sets_option: OptionButton = %SetsOption
-@onready var _play_button: Button = %PlayButton
-@onready var _simulate_match_button: Button = %SimulateMatchButton
-@onready var _simulate_button: Button = %SimulateButton
-@onready var _main_menu_button: Button = %MainMenuButton
+@onready var _actions: TournamentActions = %Actions
 
 
 func _ready() -> void:
@@ -75,20 +64,13 @@ func _ready() -> void:
 		button.text = _tournament.round_short_name(round_index)
 		button.tooltip_text = _tournament.round_name(round_index)
 		button.pressed.connect(_show_round.bind(round_index))
-	for sets in BEST_OF_SETS_CHOICES:
-		_sets_option.add_item(tr("Your matches: best of %d sets") % sets)
-	_sets_option.select(BEST_OF_SETS_CHOICES.find(_tournament.best_of_sets))
-	_sets_option.item_selected.connect(_on_sets_selected)
 	_bracket.player_picked.connect(_select)
 	_prev_round_button.pressed.connect(func() -> void: _show_round(_shown_round - 1))
 	_next_round_button.pressed.connect(func() -> void: _show_round(_shown_round + 1))
 	_my_match_button.pressed.connect(_on_my_match_pressed)
-	_play_button.pressed.connect(_on_play_pressed)
-	_simulate_match_button.pressed.connect(_on_simulate_match_pressed)
-	_simulate_button.pressed.connect(_on_simulate_pressed)
-	if GlobalGameData.season:
-		_main_menu_button.text = tr("Season")
-	_main_menu_button.pressed.connect(_on_leave_pressed)
+	_actions.simulated.connect(_refresh)
+	_actions.sets_changed.connect(_on_sets_changed)
+	_actions.setup(%ScoutingWindow, %PlanWindow)
 	_refresh()
 
 
@@ -109,36 +91,22 @@ func _refresh() -> void:
 	_state_label.text = tr("FINISHED") if over else tr("LIVE")
 	_state_badge.theme_type_variation = &"BadgeTeal" if over else &"BadgeRed"
 	_status_label.text = _status()
-	var own_match: TournamentMatch = _tournament.player_match()
-	var saved_match: SavedMatch = GlobalGameData.saved_tournament_match()
-	_play_button.visible = own_match != null
-	_simulate_match_button.visible = own_match != null
-	# A started match keeps its sets.
-	_sets_option.visible = own_match != null and saved_match == null
-	_simulate_button.visible = own_match == null and not over
 	for round_index in _round_buttons.size():
 		_round_buttons[round_index].modulate.a = (
 			1.0 if round_index <= _tournament.current_round else undrawn_round_alpha
 		)
 	_show_news()
 	_show_my_match()
-	if own_match:
-		var round_name: String = _tournament.round_name(_tournament.current_round)
-		_play_button.text = (
-			tr("Continue the %s (%s)") % [round_name, saved_match.score_text()]
-			if saved_match
-			else tr("Play the %s") % round_name
-		)
-		_play_button.grab_focus()
-	elif _simulate_button.visible:
-		_simulate_button.grab_focus()
-	else:
-		_main_menu_button.grab_focus()
+	_actions.refresh()
 
 
 func _status() -> String:
 	if _tournament.is_over():
 		var champion: PlayerData = _tournament.champion()
+		if _tournament.is_qualifying():
+			if champion == _tournament.player:
+				return tr("You have won the qualifying: the main draw is next!")
+			return tr("%s wins the qualifying") % champion.full_name()
 		if champion == _tournament.player:
 			return tr("You are the %s champion!") % tr(_tournament.info.display_name)
 		return tr("Champion: %s") % champion.full_name()
@@ -182,7 +150,7 @@ func _show_round(round_index: int) -> void:
 		if head_round < _tournament.round_count():
 			head.text = _tournament.round_name(head_round)
 		else:
-			head.text = tr("Champion")
+			head.text = tr("Main Draw") if _tournament.is_qualifying() else tr("Champion")
 	_prev_round_button.disabled = _shown_round == 0
 	_next_round_button.disabled = _shown_round == _tournament.round_count() - 1
 	_round_buttons[_shown_round].button_pressed = true
@@ -250,34 +218,7 @@ func _on_my_match_pressed() -> void:
 	card.line_of(_tournament.player).grab_focus()
 
 
-func _on_sets_selected(index: int) -> void:
-	_tournament.best_of_sets = BEST_OF_SETS_CHOICES[index]
-	GlobalGameData.save_tournament()
+func _on_sets_changed() -> void:
 	# The win chances of the player's match depend on its length.
 	_selected_match = null
 	_select(_my_match(), _selected_player)
-
-
-func _on_leave_pressed() -> void:
-	SceneLoader.load_scene(
-		season_scene_path if GlobalGameData.season else AppConfig.main_menu_scene_path
-	)
-
-
-func _on_play_pressed() -> void:
-	GlobalGameData.prepare_tournament_match()
-	SceneLoader.load_scene(match_scene_path)
-
-
-func _on_simulate_match_pressed() -> void:
-	_tournament.simulate_player_match()
-	GlobalGameData.save_tournament()
-	# A started match of it is simulated too, from the start.
-	SavedMatch.delete_saved(GlobalGameData.saved_match_slot())
-	_refresh()
-
-
-func _on_simulate_pressed() -> void:
-	_tournament.finish()
-	GlobalGameData.save_tournament()
-	_refresh()

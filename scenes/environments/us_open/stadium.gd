@@ -39,6 +39,11 @@ const TOWEL_MATERIAL: ShaderMaterial = preload(
 	"res://scenes/environments/us_open/materials/towel.tres"
 )
 
+## How far (m) from where it points a floodlight lights the ground, and how far from the
+## net that is
+const FLOODLIGHT_REACH: float = 28.0
+const FLOODLIGHT_AIM: float = 3.0
+
 ## Seconds the server has between points
 const SERVE_CLOCK_SECONDS: float = 25.0
 
@@ -78,9 +83,19 @@ const SERVE_CLOCK_SECONDS: float = 25.0
 @onready var _floodlights: Node3D = $Floodlights
 @onready var _baked_light: LightmapGI = $BakedLight
 @onready var _court_reflections: ReflectionProbe = $CourtReflections
+@onready var _cameras: MatchCameras = $Cameras
 @onready var _crowd_camera: CrowdShotCamera = $Cameras/CrowdShot
 @onready var _court_model: MeshInstance3D = $Court/CourtModel
 @onready var _bowl: Node3D = $ArthurAshe
+@onready var _broadcast_props: Array[Node3D] = [
+	$PlatformCameras, $ServeClocks, $ServeSpeedPanel, $ServeSpeedPanel2, $RolexClock
+]
+## Photographers beside the court, and the operators of the TV cameras there, in the cameras' order
+@onready var _photographers: PropRow = $Courtside/Photographers
+@onready var _camera_operators: PropRow = $Courtside/CameraOperators
+@onready var _courtside_cameras: Array[TargetTracker] = [
+	_back_player_camera, _ball_camera, _front_player_camera
+]
 @onready var _benches: Array[Node3D] = [$Courtside/Player1Bench, $Courtside/Player2Bench]
 
 
@@ -109,14 +124,95 @@ func _move_to(venue: Venue) -> void:
 	_bowl.queue_free()
 	_bowl = (load(venue.stadium_path) as PackedScene).instantiate()
 	_bowl.name = "Venue"
+	_paint_stadium(_bowl, venue.paint())
+	_show_court_on_boards(_bowl, venue)
 	add_child(_bowl)
 	move_child(_bowl, place)
-	day_light = load(venue.day_light_path)
-	night_light = load(venue.night_light_path)
+	day_light = load(venue.day_light_path) if venue.day_light_path else null
+	night_light = load(venue.night_light_path) if venue.night_light_path else null
 	_crowd_camera.seating = venue.seating()
+	_place_floodlights(venue.floodlight_position)
+	_cameras.has_aerial_shots = not venue.is_indoor
+	for props in _broadcast_props:
+		props.visible = not venue.is_practice
+	_photographers.used_share = venue.press_share
+	_camera_operators.used_share = venue.press_share
+	for i in _courtside_cameras.size():
+		_courtside_cameras[i].visible = _camera_operators.is_used(i)
 	if venue.prop_color.a > 0.0:
 		for props: Node in [$Courtside, $PlatformCameras]:
 			color_props(props, venue.prop_color)
+
+
+## Paints the materials of `stadium` in `colors` (see Venue.paint), its seats before they are drawn.
+static func _paint_stadium(stadium: Node, colors: Dictionary[StringName, Color]) -> void:
+	if colors.is_empty():
+		return
+	var painted: Dictionary[Material, Material] = {}
+	for node: Node in stadium.find_children("*"):
+		if node is StadiumSeats:
+			var seats := node as StadiumSeats
+			seats.seat_mesh = seats.seat_mesh.duplicate()
+			for i in seats.seat_mesh.get_surface_count():
+				var plain: Material = seats.seat_mesh.surface_get_material(i)
+				(seats.seat_mesh as ArrayMesh).surface_set_material(
+					i, _paint(plain, colors, painted)
+				)
+		elif node is MeshInstance3D and (node as MeshInstance3D).mesh is ArrayMesh:
+			var model := node as MeshInstance3D
+			for i in model.mesh.get_surface_count():
+				var plain: Material = model.mesh.surface_get_material(i)
+				var paint: Material = _paint(plain, colors, painted)
+				if paint != plain:
+					model.set_surface_override_material(i, paint)
+
+
+## Shows the court of `venue` on the video boards of `stadium`.
+static func _show_court_on_boards(stadium: Node, venue: Venue) -> void:
+	var boards: Array[Node] = stadium.find_children("Screen*", "MeshInstance3D")
+	if boards.is_empty():
+		return
+	var picture: ShaderMaterial = (
+		((boards[0] as MeshInstance3D).mesh as QuadMesh).material.duplicate()
+	)
+	picture.set_shader_parameter(&"court_color", _rgb(venue.drawn_court_color))
+	picture.set_shader_parameter(&"field_color", _rgb(venue.drawn_surround_color))
+	picture.set_shader_parameter(&"wall_color", _rgb(venue.drawn_wall_color))
+	for board: MeshInstance3D in boards:
+		board.material_override = picture
+
+
+static func _rgb(color: Color) -> Vector3:
+	return Vector3(color.r, color.g, color.b)
+
+
+## `material` in its color of `colors`; itself if it has none. `painted` keeps those made before.
+static func _paint(
+	material: Material,
+	colors: Dictionary[StringName, Color],
+	painted: Dictionary[Material, Material]
+) -> Material:
+	var built := material as BaseMaterial3D
+	if not built or StringName(built.resource_name) not in colors:
+		return material
+	if not painted.has(built):
+		var paint: BaseMaterial3D = built.duplicate()
+		paint.albedo_color = colors[StringName(built.resource_name)]
+		if paint.emission_enabled:
+			paint.emission = paint.albedo_color
+		painted[built] = paint
+	return painted[built]
+
+
+## Puts the four floodlights where the lamps of the stadium are, `at` and mirrored, pointing at the
+## court's halves. From closer by, they shine wider.
+func _place_floodlights(at: Vector3) -> void:
+	for light: SpotLight3D in _floodlights.get_children():
+		var side := Vector3(signf(light.position.x), 1.0, signf(light.position.z))
+		var aim := Vector3(0.0, 0.0, FLOODLIGHT_AIM * side.z)
+		light.look_at_from_position(at * side, aim)
+		var distance: float = (at * side).distance_to(aim)
+		light.spot_angle = rad_to_deg(atan(FLOODLIGHT_REACH / distance))
 
 
 ## Gives the blue props in `parent` and below it (see PROP_MATERIALS) the color `color`.
@@ -143,13 +239,29 @@ func _lay_surface(surface: CourtSurface, venue: Venue) -> void:
 	if venue.surface == surface.type and venue.court_material:
 		court_material = venue.court_material
 		surround_material = venue.surround_material
+	elif surface.type == CourtSurface.Type.HARD and venue.is_court_painted:
+		court_material = _court_paint(court_material, venue.drawn_court_color)
+		surround_material = _court_paint(surround_material, venue.drawn_surround_color)
 	var court_materials: Dictionary[StringName, Material] = {
 		COURT_MATERIAL: court_material, LINE_MATERIAL: surface.line_material
 	}
 	if not surface.shows_paint:
 		court_materials[PAINT_MATERIAL] = NO_PAINT
 	_replace_materials(_court_model, court_materials)
+	court_materials[SURROUND_MATERIAL] = surround_material
 	_replace_materials(_bowl.get_node(^"Courtside"), {SURROUND_MATERIAL: surround_material})
+	# The other courts of a small tournament or a training ground
+	if venue.is_practice:
+		_replace_materials(_bowl.get_node(^"Courtside"), court_materials)
+	elif _bowl.has_node(^"Grounds"):
+		_replace_materials(_bowl.get_node(^"Grounds"), court_materials)
+
+
+## `paint` in `color` (see Venue.drawn_court_color).
+static func _court_paint(paint: Material, color: Color) -> Material:
+	var painted: ShaderMaterial = paint.duplicate()
+	painted.set_shader_parameter(&"paint_color", Color(color * Venue.COURT_PAINT_SHARE, 1.0))
+	return painted
 
 
 ## Shows the surfaces of `model` whose material has one of the names with that material instead.
@@ -161,11 +273,12 @@ func _replace_materials(model: MeshInstance3D, materials: Dictionary[StringName,
 
 
 func _light_session() -> void:
-	_world_environment.environment = night_environment if night_session else day_environment
+	var is_lit: bool = night_session or GlobalGameData.venue().is_indoor
+	_world_environment.environment = night_environment if is_lit else day_environment
 	GraphicsSettings.apply_to(_world_environment)
-	_sun.visible = not night_session
-	_floodlights.visible = night_session
-	_baked_light.light_data = night_light if night_session else day_light
+	_sun.visible = not is_lit
+	_floodlights.visible = is_lit
+	_baked_light.light_data = night_light if is_lit else day_light
 	# Being moved makes the probe, which is rendered once only, show the new light.
 	_court_reflections.position.y += 0.01
 

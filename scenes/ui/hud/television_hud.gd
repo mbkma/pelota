@@ -36,7 +36,7 @@ var _points_since_statistic: int = 0
 func _ready() -> void:
 	UiSettings.changed.connect(_apply_ui_settings)
 	_apply_ui_settings()
-	_paint_cards(GlobalGameData.venue() if GlobalGameData.has_venue_boards() else Venue.us_open())
+	_paint_cards(GlobalGameData.venue())
 
 
 ## Gives the cards about the players the colors of `venue`, like the score panel.
@@ -63,14 +63,13 @@ func set_player(player_index: int, player_data: PlayerData) -> void:
 	_score_display.set_player(player_index, player_data)
 
 
-## Brings the score panel in and names the stadium, or the tournament elsewhere.
+## Brings the score panel in and names the stadium, or the tournament if its court has no name.
 func start_broadcast(score: Score) -> void:
 	_score_display.set_score(score)
 	_score_display.play_intro()
 	await get_tree().create_timer(ScoreDisplay.INTRO_TIME).timeout
-	var place: String = GlobalGameData.venue().court_name
-	if not GlobalGameData.has_venue_boards():
-		place = tr(GlobalGameData.tournament.info.display_name)
+	var venue: Venue = GlobalGameData.venue()
+	var place: String = venue.court_name if venue.court_name else tr(venue.display_name)
 	_score_display.show_caption(place.to_upper(), CAPTION_SECONDS)
 
 

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="TournamentInfo" format=3]
+
+[ext_resource type="Script" path="res://scenes/tournament/tournament_info.gd" id="info"]
+[ext_resource type="Resource" path="res://scenes/tournament/categories/olympics.tres" id="category"]
+[ext_resource type="Resource" path="res://scenes/environments/venues/tour/olympic_tournament.tres" id="venue"]
+
+[resource]
+script = ExtResource("info")
+display_name = "Olympic Tournament"
+location = "Olympic Park"
+country_code = "USA"
+week = 29
+first_season = 3
+every_seasons = 4
+category = ExtResource("category")
+surface = 0
+venue = ExtResource("venue")

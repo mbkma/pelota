@@ -2,15 +2,14 @@
 
 [ext_resource type="Script" path="res://scenes/tournament/tournament_info.gd" id="info"]
 [ext_resource type="Resource" path="res://scenes/tournament/categories/masters.tres" id="category"]
-[ext_resource type="Resource" path="res://scenes/environments/venues/us_open.tres" id="venue"]
+[ext_resource type="Resource" path="res://scenes/environments/venues/tour/toronto_masters.tres" id="venue"]
 
 [resource]
 script = ExtResource("info")
 display_name = "Toronto Masters"
 location = "Toronto, Canada"
 country_code = "CAN"
-month = "Aug"
+week = 30
 category = ExtResource("category")
 surface = 0
 venue = ExtResource("venue")
-has_venue_boards = false

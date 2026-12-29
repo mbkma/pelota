@@ -14,6 +14,8 @@ extends Resource
 const FILE_NAME: String = "us_open.tres"
 ## Rounds before the quarterfinals
 const EARLY_ROUND_NAMES: PackedStringArray = ["1st Round", "2nd Round", "3rd Round", "4th Round"]
+## The last rounds, by the players left
+const LATE_ROUND_NAMES: Dictionary[int, String] = {8: "Quarterfinals", 4: "Semifinals", 2: "Final"}
 
 ## What is played, and where
 @export var info: TournamentInfo
@@ -21,6 +23,8 @@ const EARLY_ROUND_NAMES: PackedStringArray = ["1st Round", "2nd Round", "3rd Rou
 @export var player: PlayerData
 ## Sets of the player's own matches
 @export var best_of_sets: int = 3
+## Whether the player only plays the key moments of their matches (see KeyMoments)
+@export var key_moments_only: bool = false
 ## Seeded players, the first seed first
 @export var seeds: Array[PlayerData] = []
 ## All matches played or drawn so far, round by round, each round in draw order
@@ -30,6 +34,14 @@ const EARLY_ROUND_NAMES: PackedStringArray = ["1st Round", "2nd Round", "3rd Rou
 ## Stat points the players play better (or worse) than usual (see SeasonEntry); empty outside a
 ## season
 @export var forms: Dictionary[PlayerData, float] = {}
+## Stat points the player plays better in the next match by the plan for it (see Playbook), if it is
+## followed; only counts in a simulated match and for the chances shown
+@export var plan_bonus: float = 0.0
+## Ratings of the players who have others than those of their data: the user's in a season
+@export var stats: Dictionary[PlayerData, PlayerStatsProfile] = {}
+
+## Kept, as loading it for every match takes longer than the match
+var _surface: CourtSurface
 
 
 ## A new tournament `event` of the best ranked `entrants` (at least the size of the draw, best
@@ -71,6 +83,11 @@ func save() -> void:
 	SaveFiles.save_resource(self, FILE_NAME)
 
 
+## Whether it is played for a place in the main draw (see Qualifying): without a trophy.
+func is_qualifying() -> bool:
+	return not info.category.has_champion
+
+
 func round_count() -> int:
 	return info.category.round_count()
 
@@ -81,18 +98,40 @@ func is_night_session() -> bool:
 
 
 func round_name(round_index: int) -> String:
-	match _players_left(round_index):
-		8:
-			return tr("Quarterfinals")
-		4:
-			return tr("Semifinals")
-		2:
-			return tr("Final")
-	return tr(EARLY_ROUND_NAMES[round_index])
+	return tr(round_key(round_index))
+
+
+## The English name of a round, for texts that are translated later.
+func round_key(round_index: int) -> String:
+	if is_qualifying():
+		return EARLY_ROUND_NAMES[round_index]
+	var players_left: int = _players_left(round_index)
+	if LATE_ROUND_NAMES.has(players_left):
+		return LATE_ROUND_NAMES[players_left]
+	return EARLY_ROUND_NAMES[round_index]
+
+
+## The round in which `a` and `b` can meet, by their places in the draw.
+func meeting_round(a: PlayerData, b: PlayerData) -> int:
+	var first_round: Array[TournamentMatch] = round_matches(0)
+	var place_a: int = first_round.find_custom(
+		func(m: TournamentMatch) -> bool: return m.has_player(a)
+	)
+	var place_b: int = first_round.find_custom(
+		func(m: TournamentMatch) -> bool: return m.has_player(b)
+	)
+	place_a = floori(float(place_a) / matches_per_tie())
+	place_b = floori(float(place_b) / matches_per_tie())
+	var round_index: int = 0
+	while place_a >> round_index != place_b >> round_index:
+		round_index += 1
+	return round_index
 
 
 ## Short name of a round as on a draw: R128, R64, R32, R16, QF, SF, F.
 func round_short_name(round_index: int) -> String:
+	if is_qualifying():
+		return tr("Q%d") % (round_index + 1)
 	var players_left: int = _players_left(round_index)
 	match players_left:
 		8:
@@ -130,6 +169,29 @@ func has_entrant(entrant: PlayerData) -> bool:
 
 func champion() -> PlayerData:
 	return final_match().get_winner()
+
+
+func finalist() -> PlayerData:
+	return final_match().get_loser()
+
+
+func final_score() -> String:
+	return final_match().score
+
+
+## Whether `entrant` has won the tournament, alone or with a team.
+func has_won_title(entrant: PlayerData) -> bool:
+	return is_over() and rounds_won(entrant) == round_count()
+
+
+## Rounds `entrant` got through; all of them are the title.
+func rounds_won(entrant: PlayerData) -> int:
+	return win_loss(entrant).x
+
+
+## Matches two entrants of a round's draw have to play against each other
+func matches_per_tie() -> int:
+	return 1
 
 
 ## The player's match of the current round, null once the player is out or the tournament over.
@@ -196,8 +258,12 @@ func finish_round() -> void:
 		if not m.is_played():
 			var final_score: Score = _simulate(m, info.category.best_of_sets)
 			m.record(0 if final_score.sets[0] > final_score.sets[1] else 1, final_score)
-	if current_round == round_count() - 1:
-		return
+	plan_bonus = 0.0
+	if current_round < round_count() - 1:
+		_draw_next_round()
+
+
+func _draw_next_round() -> void:
 	var winners: Array[PlayerData] = []
 	for m in round_matches(current_round):
 		winners.append(m.get_winner())
@@ -217,11 +283,23 @@ func finish() -> void:
 
 ## The forms of the players of `m`, in its order.
 func forms_of(m: TournamentMatch) -> Array[float]:
-	return [forms.get(m.players[0], 0.0), forms.get(m.players[1], 0.0)]
+	var match_forms: Array[float] = [forms.get(m.players[0], 0.0), forms.get(m.players[1], 0.0)]
+	if player and m.has_player(player) and not m.is_played():
+		match_forms[m.players.find(player)] += plan_bonus
+	return match_forms
+
+
+## The ratings `entrant` plays with.
+func stats_of(entrant: PlayerData) -> PlayerStatsProfile:
+	return stats.get(entrant, entrant.stats)
 
 
 func _simulate(m: TournamentMatch, sets: int) -> Score:
-	return MatchSimulator.play(m.players, sets, info.court_surface(), forms_of(m))
+	if not _surface:
+		_surface = info.court_surface()
+	return MatchSimulator.play(
+		m.players, sets, _surface, forms_of(m), [stats_of(m.players[0]), stats_of(m.players[1])]
+	)
 
 
 func _players_left(round_index: int) -> int:

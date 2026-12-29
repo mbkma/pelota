@@ -13,6 +13,8 @@ var _player: Player
 ## Side of the opponent's court the last shot opened for the next one (see
 ## AiPointContext.planned_side)
 var _planned_side: float = 0.0
+## Shots hit in the rally (see AiPointContext.shots_played)
+var _shots_played: int = 0
 ## Situation the pending stroke was planned in
 var _context: AiPointContext
 
@@ -25,6 +27,9 @@ func _init(player: Player) -> void:
 func compute_stroke(step: TrajectoryStep) -> Stroke:
 	_context = AiPointContext.new(_player, step, memory)
 	_context.planned_side = _planned_side
+	if _context.is_serve:
+		_shots_played = 0
+	_context.shots_played = _shots_played
 	ShotPlanner.plan(_context)
 	_log("AI", _context)
 	return ShotExecutor.build_stroke(_context, ShotExecutor.choose_stroke_type(_context))
@@ -44,6 +49,7 @@ func reaim(stroke: Stroke) -> void:
 func stroke_hit(target: Vector3) -> void:
 	if not _context:
 		return
+	_shots_played += 1
 	var side: float = signf(target.x)
 	var pattern: StringName = (
 		_context.serve_pattern(_context.serve_spot)
@@ -57,6 +63,7 @@ func stroke_hit(target: Vector3) -> void:
 
 func point_played(won: bool) -> void:
 	memory.note_point(won)
+	_shots_played = 0
 	_planned_side = 0.0
 
 

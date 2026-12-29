@@ -26,7 +26,7 @@ func test_exchanges_fit_the_tournament() -> void:
 	GlobalGameData.tournament = Tournament.create(
 		SeasonCalendar.load_calendar().events[0], GlobalGameData.get_ranked_players(), null, 3
 	)
-	check(not GlobalGameData.is_at_us_open(), "the first tournament is another one")
+	check(not GlobalGameData.venue().is_us_open(), "the first tournament is another one")
 	for event in commentary.library.events:
 		var choices: Array[CommentaryExchange] = commentary.library.events[event].exchanges.filter(
 			commentary._can_say

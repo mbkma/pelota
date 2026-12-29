@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+
+[node name="PlanButton" type="Button"]
+theme_type_variation = &"CalendarCell"
+toggle_mode = true
+text = "Text"
+custom_minimum_size = Vector2(0, 46)
+size_flags_horizontal = 3

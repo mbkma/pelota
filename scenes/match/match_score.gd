@@ -69,6 +69,11 @@ func add_point(player_index: int) -> void:
 		_add_game_point(player_index)
 
 
+## Gives the game being played, before its first point and not a tiebreak, to `player_index`.
+func add_game(player_index: int) -> void:
+	_win_game(player_index)
+
+
 ## What winning the next point would decide for `player_index`.
 func point_importance(player_index: int) -> PointImportance:
 	var after: Score = _copy()

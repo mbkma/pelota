@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Tactic" format=3]
+
+[ext_resource type="Script" path="res://scenes/season/career/tactics/tactic.gd" id="script"]
+
+[resource]
+script = ExtResource("script")
+kind = 1
+display_name = "Serve Down the T"
+description = "Serve down the middle, so that no angle comes back."
+advice = "Against players who do not return well"
+full_share = 0.55
+own_ratings = Array[StringName]([&"serve_power", &"serve_accuracy"])
+their_ratings = Array[StringName]([&"return_skill", &"timing"])

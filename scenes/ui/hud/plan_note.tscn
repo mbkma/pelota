@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/hud/plan_note.gd" id="1"]
+
+[node name="PlanNote" type="PanelContainer"]
+script = ExtResource("1")
+theme_type_variation = &"SideCard"
+mouse_filter = 2
+custom_minimum_size = Vector2(240, 0)
+
+[node name="Box" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 6
+mouse_filter = 2
+
+[node name="NameLabel" type="Label" parent="Box"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Title"
+theme_type_variation = &"BoldLabel"
+theme_override_font_sizes/font_size = 17
+mouse_filter = 2
+
+[node name="Bar" type="ProgressBar" parent="Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"RatingBar"
+max_value = 1.0
+step = 0.01
+show_percentage = false
+custom_minimum_size = Vector2(0, 10)
+self_modulate = Color(0.349, 0.675, 0.725, 1)
+
+[node name="StateLabel" type="Label" parent="Box"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Text"
+theme_override_font_sizes/font_size = 16
+mouse_filter = 2

@@ -61,6 +61,14 @@ func show_result(drill: Drill, points: int, is_record: bool, next_drill: Drill) 
 	(_next_button if next_drill and medal != Drill.Medal.NONE else _again_button).grab_focus()
 
 
+## Shows the result of the drill of a season's training week: it is not repeated.
+func show_season_result(drill: Drill, points: int, is_record: bool) -> void:
+	_again_button.hide()
+	close_button_text = tr("Career")
+	await show_result(drill, points, is_record, null)
+	close_button.grab_focus()
+
+
 func _leave(chosen: Signal) -> void:
 	_chosen = true
 	close()

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="GamePattern" format=3]
+
+[ext_resource type="Script" path="res://scenes/player/ai/scouting/game_pattern.gd" id="script"]
+
+[resource]
+script = ExtResource("script")
+kind = 2
+description = "Second serves come to your backhand."
+tip = "Wait for it: step around it, or take it early."

@@ -663,9 +663,11 @@ func _build_rally_stroke(step: TrajectoryStep) -> Stroke:
 	var stamina: float = player.get_stamina_ratio()
 	if stroke.is_drop():
 		_shot_skill = player.stats.spin_control01(stroke.stroke_type, stamina)
+	elif _is_volley_shot:
+		_shot_skill = player.stats.rally_precision01(stamina, player.is_returning_serve(), true)
 	else:
-		_shot_skill = player.stats.rally_precision01(
-			stamina, player.is_returning_serve(), _is_volley_shot
+		_shot_skill = player.stats.side_precision01(
+			stamina, player.is_returning_serve(), not _forehand_side
 		)
 	# A volley has no backswing to charge.
 	if not _is_volley_shot:

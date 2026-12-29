@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="TournamentCategory" format=3]
+
+[ext_resource type="Script" path="res://scenes/tournament/tournament_category.gd" id="category"]
+
+[resource]
+script = ExtResource("category")
+display_name = "National Teams"
+draw_size = 8
+seed_count = 2
+best_of_sets = 3
+points = Array[int]([0, 0, 0, 0])
+prize_money = Array[int]([0, 0, 0, 0])
+players_per_country = 3
+is_team_event = true
+glory = 9.0
+screen_path = "res://scenes/season/national/team_cup_screen.tscn"

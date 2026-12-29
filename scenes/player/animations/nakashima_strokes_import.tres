@@ -1,0 +1,136 @@
+[gd_resource type="Resource" script_class="AnimationSetImport" format=3]
+
+[ext_resource type="Script" uid="uid://b8hbrkn7o3y3c" path="res://scenes/player/rig/animation_set_import.gd" id="1_set"]
+[ext_resource type="Script" uid="uid://l46m2y770xo0" path="res://scenes/player/rig/animation_clip_import.gd" id="2_clip"]
+
+[sub_resource type="Resource" id="nakashima_forehand"]
+script = ExtResource("2_clip")
+source = &"nakashima_forehand_built"
+name = &"nakashima_forehand"
+markers = Dictionary[StringName, float]({
+&"hit": 1.108,
+&"swing": 0.975
+})
+
+[sub_resource type="Resource" id="nakashima_forehand_down"]
+script = ExtResource("2_clip")
+source = &"nakashima_forehand_down_built"
+name = &"nakashima_forehand_down"
+markers = Dictionary[StringName, float]({
+&"hit": 1.108,
+&"swing": 0.975
+})
+
+[sub_resource type="Resource" id="nakashima_forehand_up"]
+script = ExtResource("2_clip")
+source = &"nakashima_forehand_up_built"
+name = &"nakashima_forehand_up"
+markers = Dictionary[StringName, float]({
+&"hit": 1.108,
+&"swing": 0.975
+})
+
+[sub_resource type="Resource" id="nakashima_forehand_2"]
+script = ExtResource("2_clip")
+source = &"nakashima_forehand_2_built"
+name = &"nakashima_forehand_2"
+markers = Dictionary[StringName, float]({
+&"hit": 1.108,
+&"swing": 0.975
+})
+
+[sub_resource type="Resource" id="nakashima_forehand_2_down"]
+script = ExtResource("2_clip")
+source = &"nakashima_forehand_2_down_built"
+name = &"nakashima_forehand_2_down"
+markers = Dictionary[StringName, float]({
+&"hit": 1.108,
+&"swing": 0.975
+})
+
+[sub_resource type="Resource" id="nakashima_forehand_2_up"]
+script = ExtResource("2_clip")
+source = &"nakashima_forehand_2_up_built"
+name = &"nakashima_forehand_2_up"
+markers = Dictionary[StringName, float]({
+&"hit": 1.108,
+&"swing": 0.975
+})
+
+[sub_resource type="Resource" id="nakashima_backhand"]
+script = ExtResource("2_clip")
+source = &"nakashima_backhand_built"
+name = &"nakashima_backhand"
+markers = Dictionary[StringName, float]({
+&"hit": 1.163,
+&"swing": 1.03
+})
+
+[sub_resource type="Resource" id="nakashima_backhand_down"]
+script = ExtResource("2_clip")
+source = &"nakashima_backhand_down_built"
+name = &"nakashima_backhand_down"
+markers = Dictionary[StringName, float]({
+&"hit": 1.163,
+&"swing": 1.03
+})
+
+[sub_resource type="Resource" id="nakashima_backhand_up"]
+script = ExtResource("2_clip")
+source = &"nakashima_backhand_up_built"
+name = &"nakashima_backhand_up"
+markers = Dictionary[StringName, float]({
+&"hit": 1.163,
+&"swing": 1.03
+})
+
+[sub_resource type="Resource" id="nakashima_backhand_2"]
+script = ExtResource("2_clip")
+source = &"nakashima_backhand_2_built"
+name = &"nakashima_backhand_2"
+markers = Dictionary[StringName, float]({
+&"hit": 0.9,
+&"swing": 0.767
+})
+
+[sub_resource type="Resource" id="nakashima_backhand_2_down"]
+script = ExtResource("2_clip")
+source = &"nakashima_backhand_2_down_built"
+name = &"nakashima_backhand_2_down"
+markers = Dictionary[StringName, float]({
+&"hit": 0.9,
+&"swing": 0.767
+})
+
+[sub_resource type="Resource" id="nakashima_backhand_2_up"]
+script = ExtResource("2_clip")
+source = &"nakashima_backhand_2_up_built"
+name = &"nakashima_backhand_2_up"
+markers = Dictionary[StringName, float]({
+&"hit": 0.9,
+&"swing": 0.767
+})
+
+[sub_resource type="Resource" id="nakashima_serve"]
+script = ExtResource("2_clip")
+source = &"nakashima_serve_built"
+name = &"nakashima_serve"
+markers = Dictionary[StringName, float]({
+&"hit": 1.287,
+&"swing": 1.192,
+&"toss": 0.217
+})
+
+[sub_resource type="Resource" id="nakashima_serve_bounce"]
+script = ExtResource("2_clip")
+source = &"nakashima_serve_bounce_built"
+name = &"nakashima_serve_bounce"
+markers = Dictionary[StringName, float]({
+&"catch": 0.502,
+&"drop": 0.167
+})
+
+[resource]
+script = ExtResource("1_set")
+output_dir = "res://scenes/player/animations"
+clips = Array[ExtResource("2_clip")]([SubResource("nakashima_forehand"), SubResource("nakashima_forehand_down"), SubResource("nakashima_forehand_up"), SubResource("nakashima_forehand_2"), SubResource("nakashima_forehand_2_down"), SubResource("nakashima_forehand_2_up"), SubResource("nakashima_backhand"), SubResource("nakashima_backhand_down"), SubResource("nakashima_backhand_up"), SubResource("nakashima_backhand_2"), SubResource("nakashima_backhand_2_down"), SubResource("nakashima_backhand_2_up"), SubResource("nakashima_serve"), SubResource("nakashima_serve_bounce")])

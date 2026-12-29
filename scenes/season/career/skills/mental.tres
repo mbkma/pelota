@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Skill" format=3]
+
+[ext_resource type="Script" path="res://scenes/season/career/skill.gd" id="skill"]
+
+[resource]
+script = ExtResource("skill")
+display_name = "Mental Strength"
+ratings = Array[StringName]([&"composure", &"focus", &"clutch"])
+trainer = 3
+effort = 10.0

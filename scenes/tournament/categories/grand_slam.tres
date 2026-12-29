@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="TournamentCategory" format=3]
 
 [ext_resource type="Script" path="res://scenes/tournament/tournament_category.gd" id="category"]
+[ext_resource type="Resource" path="res://scenes/tournament/categories/grand_slam_qualifying.tres" id="qualifying"]
 
 [resource]
 script = ExtResource("category")
@@ -10,3 +11,8 @@ seed_count = 32
 best_of_sets = 5
 points = Array[int]([2000, 1300, 800, 400, 200, 100, 50, 10])
 qualified_only = false
+prize_money = Array[int]([3600000, 1800000, 1000000, 540000, 330000, 215000, 138000, 100000])
+weeks = 2
+travel_cost = 8000
+worst_rank = 104
+qualifying = ExtResource("qualifying")

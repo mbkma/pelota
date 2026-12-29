@@ -1,0 +1,189 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/season/national/team_cup_screen.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/season/national/tie_card.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/tournament/tournament_actions.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/tournament/draw/head_to_head_card.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/tournament/draw/player_profile_card.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/ui/scouting/scouting_window.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/season/screen/plan_window.tscn" id="7"]
+
+[node name="TeamCupScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.141, 0.102, 0.188, 1)
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 28
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 28
+
+[node name="Columns" type="HBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 28
+
+[node name="Main" type="VBoxContainer" parent="Margin/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 18
+
+[node name="Header" type="PanelContainer" parent="Margin/Columns/Main"]
+layout_mode = 2
+
+[node name="HeaderRow" type="HBoxContainer" parent="Margin/Columns/Main/Header"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Badge" type="PanelContainer" parent="Margin/Columns/Main/Header/HeaderRow"]
+layout_mode = 2
+theme_type_variation = &"TournamentBadge"
+custom_minimum_size = Vector2(150, 0)
+
+[node name="BadgeText" type="VBoxContainer" parent="Margin/Columns/Main/Header/HeaderRow/Badge"]
+layout_mode = 2
+theme_override_constants/separation = -4
+alignment = 1
+
+[node name="BadgeNameLabel" type="Label" parent="Margin/Columns/Main/Header/HeaderRow/Badge/BadgeText"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "NATIONS CUP"
+theme_type_variation = &"InkLabel"
+theme_override_font_sizes/font_size = 28
+horizontal_alignment = 1
+
+[node name="BadgeCategoryLabel" type="Label" parent="Margin/Columns/Main/Header/HeaderRow/Badge/BadgeText"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "TEAMS"
+theme_type_variation = &"InkLabel"
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 1
+
+[node name="Info" type="VBoxContainer" parent="Margin/Columns/Main/Header/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="Margin/Columns/Main/Header/HeaderRow/Info"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Nations Cup"
+theme_type_variation = &"BoldLabel"
+theme_override_font_sizes/font_size = 34
+
+[node name="InfoLabel" type="Label" parent="Margin/Columns/Main/Header/HeaderRow/Info"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Text"
+theme_type_variation = &"MutedLabel"
+theme_override_font_sizes/font_size = 18
+
+[node name="StatusLabel" type="Label" parent="Margin/Columns/Main/Header/HeaderRow/Info"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Text"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 0.714, 0.196, 1)
+autowrap_mode = 3
+
+[node name="RoundButtons" type="HBoxContainer" parent="Margin/Columns/Main"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="Round1" type="Button" parent="Margin/Columns/Main/RoundButtons"]
+layout_mode = 2
+theme_type_variation = &"RoundButton"
+toggle_mode = true
+custom_minimum_size = Vector2(150, 56)
+
+[node name="Round2" type="Button" parent="Margin/Columns/Main/RoundButtons"]
+layout_mode = 2
+theme_type_variation = &"RoundButton"
+toggle_mode = true
+custom_minimum_size = Vector2(150, 56)
+
+[node name="Round3" type="Button" parent="Margin/Columns/Main/RoundButtons"]
+layout_mode = 2
+theme_type_variation = &"RoundButton"
+toggle_mode = true
+custom_minimum_size = Vector2(150, 56)
+
+[node name="Center" type="CenterContainer" parent="Margin/Columns/Main"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Ties" type="GridContainer" parent="Margin/Columns/Main/Center"]
+unique_name_in_owner = true
+layout_mode = 2
+columns = 2
+theme_override_constants/h_separation = 24
+theme_override_constants/v_separation = 24
+
+[node name="Tie1" parent="Margin/Columns/Main/Center/Ties" instance=ExtResource("2")]
+layout_mode = 2
+
+[node name="Tie2" parent="Margin/Columns/Main/Center/Ties" instance=ExtResource("2")]
+layout_mode = 2
+
+[node name="Tie3" parent="Margin/Columns/Main/Center/Ties" instance=ExtResource("2")]
+layout_mode = 2
+
+[node name="Tie4" parent="Margin/Columns/Main/Center/Ties" instance=ExtResource("2")]
+layout_mode = 2
+
+[node name="Actions" parent="Margin/Columns/Main" instance=ExtResource("3")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="SideScroll" type="ScrollContainer" parent="Margin/Columns"]
+layout_mode = 2
+custom_minimum_size = Vector2(460, 0)
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="SideColumn" type="VBoxContainer" parent="Margin/Columns/SideScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 20
+
+[node name="HeadToHeadCard" parent="Margin/Columns/SideScroll/SideColumn" instance=ExtResource("4")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="PlayerProfileCard" parent="Margin/Columns/SideScroll/SideColumn" instance=ExtResource("5")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ScoutingWindow" parent="." instance=ExtResource("6")]
+unique_name_in_owner = true
+layout_mode = 2
+visible = false
+
+[node name="PlanWindow" parent="." instance=ExtResource("7")]
+unique_name_in_owner = true
+layout_mode = 2
+visible = false

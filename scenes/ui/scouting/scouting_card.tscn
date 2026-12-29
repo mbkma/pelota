@@ -1,0 +1,131 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://resources/themes/us_open_tv.tres" id="theme"]
+[ext_resource type="Script" path="res://scenes/ui/scouting/scouting_card.gd" id="card"]
+[ext_resource type="PackedScene" uid="uid://3sd6kfiu4wcd" path="res://scenes/tournament/draw/country_flag.tscn" id="flag"]
+[ext_resource type="PackedScene" path="res://scenes/ui/scouting/scouting_note.tscn" id="note"]
+
+[node name="ScoutingCard" type="PanelContainer"]
+custom_minimum_size = Vector2(980, 0)
+mouse_filter = 2
+theme = ExtResource("theme")
+script = ExtResource("card")
+note_scene = ExtResource("note")
+
+[node name="Rows" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Band" type="PanelContainer" parent="Rows"]
+layout_mode = 2
+theme_type_variation = &"YellowBand"
+
+[node name="Title" type="HBoxContainer" parent="Rows/Band"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="TitleLabel" type="Label" parent="Rows/Band/Title"]
+layout_mode = 2
+theme_type_variation = &"BandLabel"
+theme_override_font_sizes/font_size = 28
+size_flags_horizontal = 3
+text = "SCOUTING REPORT"
+
+[node name="NameLabel" type="Label" parent="Rows/Band/Title"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"BandLabel"
+theme_override_font_sizes/font_size = 28
+text = "Jannik Sinner"
+
+[node name="CountryFlag" parent="Rows/Band/Title" instance=ExtResource("flag")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(44, 33)
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="Rows"]
+layout_mode = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 24
+
+[node name="Content" type="VBoxContainer" parent="Rows/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Report" type="HBoxContainer" parent="Rows/Margin/Content"]
+layout_mode = 2
+theme_override_constants/separation = 36
+
+[node name="PatternPart" type="VBoxContainer" parent="Rows/Margin/Content/Report"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="Rows/Margin/Content/Report/PatternPart"]
+layout_mode = 2
+theme_type_variation = &"BoldLabel"
+theme_override_colors/font_color = Color(0.97, 0.8, 0.24, 1)
+theme_override_font_sizes/font_size = 22
+text = "WHAT TO EXPECT"
+
+[node name="Patterns" type="VBoxContainer" parent="Rows/Margin/Content/Report/PatternPart"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="WeakPart" type="VBoxContainer" parent="Rows/Margin/Content/Report"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="Rows/Margin/Content/Report/WeakPart"]
+layout_mode = 2
+theme_type_variation = &"BoldLabel"
+theme_override_colors/font_color = Color(0.97, 0.8, 0.24, 1)
+theme_override_font_sizes/font_size = 22
+text = "WHERE TO ATTACK"
+
+[node name="WeakSpots" type="VBoxContainer" parent="Rows/Margin/Content/Report/WeakPart"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="MatchPart" type="VBoxContainer" parent="Rows/Margin/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="Rows/Margin/Content/MatchPart"]
+layout_mode = 2
+theme_type_variation = &"BoldLabel"
+theme_override_colors/font_color = Color(0.97, 0.8, 0.24, 1)
+theme_override_font_sizes/font_size = 22
+text = "THIS MATCH SO FAR"
+
+[node name="Findings" type="VBoxContainer" parent="Rows/Margin/Content/MatchPart"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="OwnPart" type="VBoxContainer" parent="Rows/Margin/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="Rows/Margin/Content/OwnPart"]
+layout_mode = 2
+theme_type_variation = &"BoldLabel"
+theme_override_colors/font_color = Color(0.97, 0.8, 0.24, 1)
+theme_override_font_sizes/font_size = 22
+text = "YOU TODAY"
+
+[node name="OwnNotes" type="VBoxContainer" parent="Rows/Margin/Content/OwnPart"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 2

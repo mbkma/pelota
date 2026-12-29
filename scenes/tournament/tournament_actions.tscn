@@ -1,0 +1,58 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/tournament/tournament_actions.gd" id="1"]
+
+[node name="TournamentActions" type="VBoxContainer"]
+script = ExtResource("1")
+match_scene_path = "res://scenes/match/tennis_match.tscn"
+season_scene_path = "res://scenes/season/season_screen.tscn"
+theme_override_constants/separation = 12
+
+[node name="Options" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="SetsOption" type="OptionButton" parent="Options"]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Length of your matches"
+
+[node name="PointsOption" type="OptionButton" parent="Options"]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Which points of your matches you play"
+
+[node name="PlanButton" type="Button" parent="Options"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Match Plan"
+
+[node name="Buttons" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="PlayButton" type="Button" parent="Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ScoutingButton" type="Button" parent="Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Scout Opponent"
+
+[node name="SimulateMatchButton" type="Button" parent="Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Simulate My Match"
+
+[node name="SimulateButton" type="Button" parent="Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Simulate to the Final"
+
+[node name="LeaveButton" type="Button" parent="Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Main Menu"

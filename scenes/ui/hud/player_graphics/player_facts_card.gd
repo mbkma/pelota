@@ -28,12 +28,12 @@ func show_player(player: PlayerData) -> void:
 	_flag.country_code = player.country_code
 	var rank: int = GlobalGameData.rank_of(player)
 	_ranking_label.text = "#%d" % rank if rank > 0 else "-"
-	_age_label.text = str(player.age)
+	_age_label.text = str(GlobalGameData.age_of(player))
 	_height_label.text = "%d cm" % player.height
 	_plays_label.text = tr("Left-handed") if player.hand == "L" else tr("Right-handed")
 	_backhand_label.text = tr("One-handed") if player.backhand == 1 else tr("Two-handed")
 	_racket_label.text = _racket_name(player.racket)
-	_strengths_label.text = " · ".join(_strengths(player.stats))
+	_strengths_label.text = " · ".join(_strengths(GlobalGameData.stats_of(player)))
 	_fact.visible = not player.fact.is_empty()
 	_fact_label.text = player.fact
 

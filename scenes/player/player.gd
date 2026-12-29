@@ -93,6 +93,8 @@ const REACH_BACK_STEP: float = 0.2
 ## Base acceleration in m/s² (pros sprint 5 m in ~1.0 s); the player's stats scale it.
 @export var acceleration: float = 11.0
 
+## What the player knows about the opponent from their matches before, null for nothing
+var study: OpponentStudy
 ## Current active ball this player tracks and can hit, null once it is gone.
 var ball: Ball:
 	get:
@@ -101,6 +103,13 @@ var ball: Ball:
 var stats: PlayerRuntimeStats
 ## How much better (in stat points) the player plays than usual (see SeasonEntry)
 var form: float = 0.0
+## How fresh the player comes on court, in [0, 1] (see PlayerStamina.freshness). Set during a match,
+## it goes on that fresh, as in a match played before (see SavedMatch).
+var start_freshness: float = 1.0:
+	set(value):
+		start_freshness = value
+		if _stamina:
+			_stamina = PlayerStamina.new(stats, value)
 ## Runtime mental state used by tactical and execution systems.
 var mental_state: PlayerMentalState
 ## Stroke waiting for the ball or being swung until racket contact.
@@ -168,9 +177,10 @@ var _controller_change_pending: bool = false
 
 
 func _ready() -> void:
-	mental_state = PlayerMentalState.new(player_data.stats)
-	stats = PlayerRuntimeStats.new(player_data.stats, mental_state, form)
-	_stamina = PlayerStamina.new(stats)
+	var profile: PlayerStatsProfile = GlobalGameData.stats_of(player_data)
+	mental_state = PlayerMentalState.new(profile)
+	stats = PlayerRuntimeStats.new(profile, mental_state, form)
+	_stamina = PlayerStamina.new(stats, start_freshness)
 	label_3d.text = player_data.last_name
 	model.load_body(player_data.body)
 	model.load_appearance(player_data.appearance)
@@ -203,6 +213,8 @@ func _add_controller() -> void:
 	else:
 		controller = AiController.new(self)
 	add_child(controller)
+	if study and controller is AiController:
+		(controller as AiController).recall(study)
 
 
 ## Another device (or the AI) takes over the player: right away between points and while waiting
@@ -221,7 +233,7 @@ func _on_match_input_devices_changed() -> void:
 func set_warming_up(warming_up: bool) -> void:
 	stop()
 	_is_warming_up = warming_up
-	_stamina = PlayerStamina.new(stats)
+	_stamina = PlayerStamina.new(stats, start_freshness)
 	_change_controller()
 
 
@@ -432,7 +444,8 @@ func compute_move_dir(speed_factor: float = 1.0) -> Vector3:
 		get_stamina_ratio(),
 		move_speed,
 		speed_factor,
-		_seconds_to_contact if queued_stroke else INF
+		_seconds_to_contact if queued_stroke else INF,
+		queued_stroke != null and model.get_stroke_blend(queued_stroke).is_running()
 	)
 
 
@@ -748,6 +761,11 @@ func _hit_ball(stroke: Stroke) -> void:
 
 func get_stamina_ratio() -> float:
 	return _stamina.ratio()
+
+
+## Share of its stamina the player still gets back between the points.
+func get_freshness() -> float:
+	return _stamina.freshness
 
 
 ## Drop the queued stroke. A swing already playing finishes its animation.

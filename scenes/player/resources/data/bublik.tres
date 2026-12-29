@@ -13,6 +13,13 @@
 [ext_resource type="PackedScene" uid="uid://2ngc3s2ybtee" path="res://assets/models/players/bublik/bublik.glb" id="7_n7o4e"]
 [ext_resource type="Resource" path="res://scenes/player/resources/return_styles/twirl.tres" id="return_style"]
 [ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/shelton.tres" id="stroke_style"]
+[ext_resource type="Script" path="res://scenes/player/ai/scouting/game_pattern.gd" id="scout_script_p"]
+[ext_resource type="Script" path="res://scenes/player/ai/scouting/weak_spot.gd" id="scout_script_w"]
+[ext_resource type="Resource" path="res://scenes/player/ai/scouting/patterns/drop_shots.tres" id="scout_drop_shots"]
+[ext_resource type="Resource" path="res://scenes/player/ai/scouting/patterns/serve_and_volley.tres" id="scout_serve_and_volley"]
+[ext_resource type="Resource" path="res://scenes/player/ai/scouting/patterns/forehand_attack.tres" id="scout_forehand_attack"]
+[ext_resource type="Resource" path="res://scenes/player/ai/scouting/weak_spots/long_rallies.tres" id="scout_long_rallies"]
+[ext_resource type="Resource" path="res://scenes/player/ai/scouting/weak_spots/big_points.tres" id="scout_big_points"]
 
 [sub_resource type="Resource" id="Resource_2hny4"]
 script = ExtResource("2_wiqjs")
@@ -45,6 +52,8 @@ topspin = 0.45
 court_position = -0.1
 consistency = 0.55
 drop_shots = 1.0
+patterns = Array[ExtResource("scout_script_p")]([ExtResource("scout_drop_shots"), ExtResource("scout_serve_and_volley"), ExtResource("scout_forehand_attack")])
+weak_spots = Array[ExtResource("scout_script_w")]([ExtResource("scout_long_rallies"), ExtResource("scout_big_points")])
 preferred_pattern = 2
 
 [sub_resource type="Resource" id="Resource_5daa3"]

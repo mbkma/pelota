@@ -1,0 +1,122 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://addons/maaacks_game_template/base/nodes/windows/overlaid_window.tscn" id="1"]
+[ext_resource type="Script" path="res://scenes/season/screen/week_window.gd" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/season/screen/event_card.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/season/screen/plan_button.tscn" id="4"]
+
+[node name="WeekWindow" instance=ExtResource("1")]
+script = ExtResource("2")
+custom_minimum_size = Vector2(1240, 920)
+offset_left = -620.0
+offset_top = -460.0
+offset_right = 620.0
+offset_bottom = 460.0
+update_content = true
+close_button_text = "Done"
+title = "Week"
+title_font_size = 26
+event_scene = ExtResource("3")
+option_scene = ExtResource("4")
+
+[node name="BodyMargin" parent="ContentContainer/BoxContainer" index="1"]
+layout_mode = 2
+visible = false
+
+[node name="Week" type="VBoxContainer" parent="ContentContainer/BoxContainer" index="2"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 14
+
+[node name="EventsTitle" type="Label" parent="ContentContainer/BoxContainer/Week"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "TOURNAMENTS"
+theme_type_variation = &"CardTitleLabel"
+
+[node name="NoEventsLabel" type="Label" parent="ContentContainer/BoxContainer/Week"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "No tournaments this week."
+theme_type_variation = &"MutedLabel"
+theme_override_font_sizes/font_size = 18
+
+[node name="Events" type="VBoxContainer" parent="ContentContainer/BoxContainer/Week"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Plan" type="VBoxContainer" parent="ContentContainer/BoxContainer/Week"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="PlanTitle" type="Label" parent="ContentContainer/BoxContainer/Week/Plan"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "OR USE THE WEEK FOR"
+theme_type_variation = &"CardTitleLabel"
+
+[node name="Options" type="GridContainer" parent="ContentContainer/BoxContainer/Week/Plan"]
+unique_name_in_owner = true
+layout_mode = 2
+columns = 4
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+
+[node name="RestButton" type="Button" parent="ContentContainer/BoxContainer/Week/Plan/Options"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"CalendarCell"
+toggle_mode = true
+text = "Rest"
+custom_minimum_size = Vector2(0, 46)
+size_flags_horizontal = 3
+
+[node name="HealthButton" type="Button" parent="ContentContainer/BoxContainer/Week/Plan/Options"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"CalendarCell"
+toggle_mode = true
+text = "Health Work"
+custom_minimum_size = Vector2(0, 46)
+size_flags_horizontal = 3
+
+[node name="TacticsTitle" type="Label" parent="ContentContainer/BoxContainer/Week/Plan"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "OR LEARN A TACTIC"
+theme_type_variation = &"CardTitleLabel"
+
+[node name="Tactics" type="GridContainer" parent="ContentContainer/BoxContainer/Week/Plan"]
+unique_name_in_owner = true
+layout_mode = 2
+columns = 4
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+
+[node name="EffectLabel" type="Label" parent="ContentContainer/BoxContainer/Week/Plan"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Text"
+theme_type_variation = &"BoldLabel"
+theme_override_font_sizes/font_size = 19
+theme_override_colors/font_color = Color(1, 0.714, 0.196, 1)
+
+[node name="PartnerRow" type="HBoxContainer" parent="ContentContainer/BoxContainer/Week/Plan"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="PartnerLabel" type="Label" parent="ContentContainer/BoxContainer/Week/Plan/PartnerRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Text"
+theme_override_font_sizes/font_size = 19
+size_flags_horizontal = 3
+autowrap_mode = 3
+
+[node name="InviteButton" type="Button" parent="ContentContainer/BoxContainer/Week/Plan/PartnerRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Invite a Training Partner"

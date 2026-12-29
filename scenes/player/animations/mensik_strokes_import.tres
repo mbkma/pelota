@@ -1,0 +1,164 @@
+[gd_resource type="Resource" script_class="AnimationSetImport" format=3]
+
+[ext_resource type="Script" uid="uid://b8hbrkn7o3y3c" path="res://scenes/player/rig/animation_set_import.gd" id="1_set"]
+[ext_resource type="Script" uid="uid://l46m2y770xo0" path="res://scenes/player/rig/animation_clip_import.gd" id="2_clip"]
+
+[sub_resource type="Resource" id="mensik_forehand"]
+script = ExtResource("2_clip")
+source = &"mensik_forehand_built"
+name = &"mensik_forehand"
+markers = Dictionary[StringName, float]({
+&"hit": 1.608,
+&"swing": 1.475
+})
+
+[sub_resource type="Resource" id="mensik_forehand_down"]
+script = ExtResource("2_clip")
+source = &"mensik_forehand_down_built"
+name = &"mensik_forehand_down"
+markers = Dictionary[StringName, float]({
+&"hit": 1.608,
+&"swing": 1.475
+})
+
+[sub_resource type="Resource" id="mensik_forehand_up"]
+script = ExtResource("2_clip")
+source = &"mensik_forehand_up_built"
+name = &"mensik_forehand_up"
+markers = Dictionary[StringName, float]({
+&"hit": 1.608,
+&"swing": 1.475
+})
+
+[sub_resource type="Resource" id="mensik_backhand"]
+script = ExtResource("2_clip")
+source = &"mensik_backhand_built"
+name = &"mensik_backhand"
+markers = Dictionary[StringName, float]({
+&"hit": 1.158,
+&"swing": 1.018
+})
+
+[sub_resource type="Resource" id="mensik_backhand_down"]
+script = ExtResource("2_clip")
+source = &"mensik_backhand_down_built"
+name = &"mensik_backhand_down"
+markers = Dictionary[StringName, float]({
+&"hit": 1.158,
+&"swing": 1.018
+})
+
+[sub_resource type="Resource" id="mensik_backhand_up"]
+script = ExtResource("2_clip")
+source = &"mensik_backhand_up_built"
+name = &"mensik_backhand_up"
+markers = Dictionary[StringName, float]({
+&"hit": 1.158,
+&"swing": 1.018
+})
+
+[sub_resource type="Resource" id="mensik_serve"]
+script = ExtResource("2_clip")
+source = &"mensik_serve_built"
+name = &"mensik_serve"
+markers = Dictionary[StringName, float]({
+&"hit": 1.292,
+&"swing": 1.2,
+&"toss": 0.4
+})
+
+[sub_resource type="Resource" id="mensik_serve_bounce"]
+script = ExtResource("2_clip")
+source = &"mensik_serve_bounce_built"
+name = &"mensik_serve_bounce"
+markers = Dictionary[StringName, float]({
+&"catch": 0.502,
+&"drop": 0.167
+})
+
+[sub_resource type="Resource" id="mensik_backhand_slice"]
+script = ExtResource("2_clip")
+source = &"mensik_backhand_slice_built"
+name = &"mensik_backhand_slice"
+markers = Dictionary[StringName, float]({
+&"hit": 0.935,
+&"swing": 0.8
+})
+
+[sub_resource type="Resource" id="mensik_backhand_slice_down"]
+script = ExtResource("2_clip")
+source = &"mensik_backhand_slice_down_built"
+name = &"mensik_backhand_slice_down"
+markers = Dictionary[StringName, float]({
+&"hit": 0.935,
+&"swing": 0.8
+})
+
+[sub_resource type="Resource" id="mensik_backhand_2"]
+script = ExtResource("2_clip")
+source = &"mensik_backhand_2_built"
+name = &"mensik_backhand_2"
+markers = Dictionary[StringName, float]({
+&"hit": 0.917,
+&"swing": 0.783
+})
+
+[sub_resource type="Resource" id="mensik_backhand_2_down"]
+script = ExtResource("2_clip")
+source = &"mensik_backhand_2_down_built"
+name = &"mensik_backhand_2_down"
+markers = Dictionary[StringName, float]({
+&"hit": 0.917,
+&"swing": 0.783
+})
+
+[sub_resource type="Resource" id="mensik_backhand_2_up"]
+script = ExtResource("2_clip")
+source = &"mensik_backhand_2_up_built"
+name = &"mensik_backhand_2_up"
+markers = Dictionary[StringName, float]({
+&"hit": 0.917,
+&"swing": 0.783
+})
+
+[sub_resource type="Resource" id="mensik_serve_2"]
+script = ExtResource("2_clip")
+source = &"mensik_serve_2_built"
+name = &"mensik_serve_2"
+markers = Dictionary[StringName, float]({
+&"hit": 2.033,
+&"swing": 1.94,
+&"toss": 1.15
+})
+
+[sub_resource type="Resource" id="mensik_serve_2_bounce"]
+script = ExtResource("2_clip")
+source = &"mensik_serve_2_bounce_built"
+name = &"mensik_serve_2_bounce"
+markers = Dictionary[StringName, float]({
+&"catch": 0.502,
+&"drop": 0.167
+})
+
+[sub_resource type="Resource" id="mensik_backhand_drop"]
+script = ExtResource("2_clip")
+source = &"mensik_backhand_drop_built"
+name = &"mensik_backhand_drop"
+markers = Dictionary[StringName, float]({
+&"hit": 1.169,
+&"swing": 1.0
+})
+
+[sub_resource type="Resource" id="mensik_backhand_drop_down"]
+script = ExtResource("2_clip")
+source = &"mensik_backhand_drop_down_built"
+name = &"mensik_backhand_drop_down"
+markers = Dictionary[StringName, float]({
+&"hit": 1.169,
+&"swing": 1.0
+})
+
+[resource]
+script = ExtResource("1_set")
+output_dir = "res://scenes/player/animations"
+clips = Array[ExtResource("2_clip")]([SubResource("mensik_forehand"), SubResource("mensik_forehand_down"), SubResource("mensik_forehand_up"), SubResource("mensik_backhand"), SubResource("mensik_backhand_down"), SubResource("mensik_backhand_up"), SubResource("mensik_serve"), SubResource("mensik_serve_bounce"), SubResource("mensik_backhand_slice"), SubResource("mensik_backhand_slice_down"), SubResource("mensik_backhand_2"), SubResource("mensik_backhand_2_down"), SubResource("mensik_backhand_2_up"), SubResource("mensik_serve_2"), SubResource("mensik_serve_2_bounce"), SubResource("mensik_backhand_drop"), SubResource("mensik_backhand_drop_down")])

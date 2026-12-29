@@ -13,7 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://brdfp2ah1p810" path="res://assets/models/players/mensik/mensik.glb" id="7_6oxi4"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/faces/mensik.png" id="face"]
 [ext_resource type="Resource" path="res://scenes/player/resources/return_styles/wide.tres" id="return_style"]
-[ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/zverev.tres" id="stroke_style"]
+[ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/mensik.tres" id="stroke_style"]
 
 [sub_resource type="Resource" id="Resource_86vit"]
 script = ExtResource("2_jpovd")

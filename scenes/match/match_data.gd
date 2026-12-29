@@ -13,8 +13,13 @@ const MAX_GAME_SECONDS: float = 600.0
 @export var longest_rally: int = 0
 ## Statistics per player [player0, player1]
 @export var statistics: Array[MatchStatistics] = [MatchStatistics.new(), MatchStatistics.new()]
+## What the players have shown so far [player0, player1], for the scouting card
+@export var tendencies: Array[MatchTendencies] = [MatchTendencies.new(), MatchTendencies.new()]
 ## Match time (s) shown in the stadium; advances after each game by the length of the game.
 @export var elapsed_seconds: float = 0.0
+## How fresh the players still are [player0, player1] (see PlayerStamina), empty before the first
+## point and in matches saved before there was such a thing
+@export var freshness: Array[float] = []
 @export var _game_seconds: float = 0.0
 
 ## Shots in the current rally, serve included (not saved: a match is saved between points)

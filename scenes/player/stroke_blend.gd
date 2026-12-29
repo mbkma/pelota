@@ -16,6 +16,11 @@ func _init(p_low: StrokeClip, p_high: StrokeClip, p_weight: float) -> void:
 	weight = p_weight
 
 
+## Whether the player hits the ball running on through it.
+func is_running() -> bool:
+	return low.stance == StrokeClip.Stance.RUNNING
+
+
 func is_same_swing(other: StrokeBlend) -> bool:
 	return other != null and other.low == low and other.high == high
 

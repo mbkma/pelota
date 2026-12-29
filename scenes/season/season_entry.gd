@@ -16,12 +16,25 @@ const FORM_PER_ROUND: float = 1.2
 @export var previous_points: Array[int] = []
 @export var points: Array[int] = []
 @export var form: float = 0.0
+## How many stat points the player is better or worse than at the start of the career (not for the
+## user's, see Career)
+@export var level: float = 0.0
 @export var wins: int = 0
 @export var losses: int = 0
 @export var titles: int = 0
 ## Matches the user's player won and lost against this player, over all seasons
 @export var beaten: int = 0
 @export var lost_to: int = 0
+## What the player has learned about the user's, null before the first match
+@export var study: OpponentStudy
+## Those matches, the oldest first (not those of seasons saved before they were noted)
+@export var history: Array[Meeting] = []
+## The season the player was on the tour first
+@export var first_season: int = 1
+## Whether the player was invented for this career, and how good they can become (average rating):
+## their ratings themselves get better (see TourChange)
+@export var is_newcomer: bool = false
+@export var potential: float = 0.0
 
 
 ## Ranking points: each tournament counts with this season's points once it was played, with last
@@ -39,6 +52,11 @@ func season_points() -> int:
 	for event_points in points:
 		total += maxi(event_points, 0)
 	return total
+
+
+## Age in the season `number`.
+func age_in(number: int) -> int:
+	return player.age + number - first_season
 
 
 func meetings() -> int:

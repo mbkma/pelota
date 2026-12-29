@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="StaffMember" format=3]
+
+[ext_resource type="Script" path="res://scenes/season/career/staff_member.gd" id="member"]
+[ext_resource type="Resource" path="res://scenes/season/career/personalities/ambitious.tres" id="personality"]
+
+[resource]
+script = ExtResource("member")
+full_name = "Isabel Cortina"
+country_code = "ESP"
+role = 4
+strength = 0.5
+wage = 3500
+needed_rank = 60
+personality = ExtResource("personality")

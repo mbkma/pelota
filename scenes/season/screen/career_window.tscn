@@ -1,0 +1,132 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://addons/maaacks_game_template/base/nodes/windows/overlaid_window.tscn" id="1"]
+[ext_resource type="Script" path="res://scenes/season/screen/career_window.gd" id="2"]
+[ext_resource type="Script" path="res://scenes/season/screen/rank_chart.gd" id="3"]
+
+[node name="CareerWindow" instance=ExtResource("1")]
+script = ExtResource("2")
+custom_minimum_size = Vector2(1240, 880)
+offset_left = -620.0
+offset_top = -440.0
+offset_right = 620.0
+offset_bottom = 440.0
+update_content = true
+close_button_text = "Close"
+title = "My Career"
+title_font_size = 26
+
+[node name="BodyMargin" parent="ContentContainer/BoxContainer" index="1"]
+layout_mode = 2
+visible = false
+
+[node name="Career" type="HBoxContainer" parent="ContentContainer/BoxContainer" index="2"]
+layout_mode = 2
+theme_override_constants/separation = 40
+size_flags_vertical = 3
+
+[node name="Left" type="VBoxContainer" parent="ContentContainer/BoxContainer/Career"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.0
+theme_override_constants/separation = 10
+
+[node name="SummaryLabel" type="Label" parent="ContentContainer/BoxContainer/Career/Left"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Text"
+theme_type_variation = &"BoldLabel"
+theme_override_font_sizes/font_size = 20
+
+[node name="TitleLabel" type="Label" parent="ContentContainer/BoxContainer/Career/Left"]
+layout_mode = 2
+text = "WORLD RANKING"
+theme_type_variation = &"CardTitleLabel"
+
+[node name="RankChart" type="Control" parent="ContentContainer/BoxContainer/Career/Left"]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("3")
+custom_minimum_size = Vector2(0, 300)
+
+[node name="SeasonsTitle" type="Label" parent="ContentContainer/BoxContainer/Career/Left"]
+layout_mode = 2
+text = "SEASONS"
+theme_type_variation = &"CardTitleLabel"
+
+[node name="Scroll" type="ScrollContainer" parent="ContentContainer/BoxContainer/Career/Left"]
+layout_mode = 2
+follow_focus = true
+horizontal_scroll_mode = 0
+size_flags_vertical = 3
+focus_mode = 2
+
+[node name="Seasons" type="GridContainer" parent="ContentContainer/BoxContainer/Career/Left/Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+columns = 5
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 6
+size_flags_horizontal = 3
+
+[node name="Right" type="VBoxContainer" parent="ContentContainer/BoxContainer/Career"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="GoalsTitle" type="Label" parent="ContentContainer/BoxContainer/Career/Right"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "GOALS OF THE SEASON"
+theme_type_variation = &"CardTitleLabel"
+
+[node name="Goals" type="VBoxContainer" parent="ContentContainer/BoxContainer/Career/Right"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Reputation" type="HBoxContainer" parent="ContentContainer/BoxContainer/Career/Right"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="NameLabel" type="Label" parent="ContentContainer/BoxContainer/Career/Right/Reputation"]
+layout_mode = 2
+text = "Reputation"
+theme_type_variation = &"MutedLabel"
+theme_override_font_sizes/font_size = 18
+
+[node name="ReputationBar" type="ProgressBar" parent="ContentContainer/BoxContainer/Career/Right/Reputation"]
+unique_name_in_owner = true
+layout_mode = 2
+self_modulate = Color(0.349, 0.675, 0.725, 1)
+theme_type_variation = &"RatingBar"
+custom_minimum_size = Vector2(0, 14)
+size_flags_horizontal = 3
+size_flags_vertical = 4
+show_percentage = false
+
+[node name="TitleLabel" type="Label" parent="ContentContainer/BoxContainer/Career/Right"]
+layout_mode = 2
+text = "TROPHIES"
+theme_type_variation = &"CardTitleLabel"
+
+[node name="NoTrophiesLabel" type="Label" parent="ContentContainer/BoxContainer/Career/Right"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "The cabinet is still empty."
+theme_type_variation = &"MutedLabel"
+theme_override_font_sizes/font_size = 18
+autowrap_mode = 3
+
+[node name="Scroll" type="ScrollContainer" parent="ContentContainer/BoxContainer/Career/Right"]
+layout_mode = 2
+follow_focus = true
+horizontal_scroll_mode = 0
+size_flags_vertical = 3
+focus_mode = 2
+
+[node name="Trophies" type="VBoxContainer" parent="ContentContainer/BoxContainer/Career/Right/Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+size_flags_horizontal = 3

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="StaffMember" format=3]
+
+[ext_resource type="Script" path="res://scenes/season/career/staff_member.gd" id="member"]
+[ext_resource type="Resource" path="res://scenes/season/career/personalities/loyal.tres" id="personality"]
+
+[resource]
+script = ExtResource("member")
+full_name = "Tomas Rybar"
+country_code = "SVK"
+role = 4
+strength = 0.25
+wage = 1000
+needed_rank = 0
+personality = ExtResource("personality")

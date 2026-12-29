@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="CareerEvent" format=3]
+
+[ext_resource type="Script" path="res://scenes/season/career/career_event.gd" id="event"]
+[ext_resource type="Script" path="res://scenes/season/career/career_choice.gd" id="choice"]
+
+[sub_resource type="Resource" id="choice_0"]
+script = ExtResource("choice")
+title = "Rest Until It Has Healed"
+
+[sub_resource type="Resource" id="choice_1"]
+script = ExtResource("choice")
+title = "Play With It"
+plays_injured = true
+
+[sub_resource type="Resource" id="choice_2"]
+script = ExtResource("choice")
+title = "Pay for a Special Treatment"
+injury_weeks = -1
+sponsor_weeks = -1.0
+
+[resource]
+script = ExtResource("event")
+title = "Injured"
+description = "{injury}: {weeks} weeks until it has healed. {effect} You can still play tournaments with it, but it does not heal then and may get worse."
+choices = Array[ExtResource("choice")]([SubResource("choice_0"), SubResource("choice_1"), SubResource("choice_2")])

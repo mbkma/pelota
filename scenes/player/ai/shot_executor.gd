@@ -14,6 +14,10 @@ const VOLLEY_DEPTH_NEUTRAL_HIGH_BALL: float = 7.0
 ## Chance that a safe backhand is played as a slice, and the highest ball (m) that is sliced.
 const SAFE_SLICE_CHANCE: float = 0.45
 const SLICE_MAX_HEIGHT: float = 1.3
+## The same for any backhand but an attack of a player who loves the slice (see GamePattern)
+const PATTERN_SLICE_CHANCE: float = 0.6
+## Topspin added by a player who plays with heavy topspin (see GamePattern)
+const PATTERN_TOPSPIN: float = 0.13
 ## Drop shots: the target (normalized: width, depth), away from the opponent; the pace (m/s) of the
 ## least and of the finest touch; the spread (standard deviation, m) of where they land and the
 ## chance they end in the net. From the baseline the net takes DROP_NET_FROM_DEEP times as many as
@@ -131,9 +135,9 @@ static func build_stroke(context: AiPointContext, stroke_type: Stroke.StrokeType
 	if is_miss and not stroke.is_lob() and randf() < NET_MISS_SHARE:
 		stroke.stroke_target = stroke.intended_stroke_target
 		stroke.net_miss = randf_range(NET_MISS_DEPTH.x, NET_MISS_DEPTH.y)
-	stroke.intended_stroke_power = _shot_speed(context, stroke_type)
+	stroke.intended_stroke_power = _shot_speed(context, stroke_type) * context.weak_pace_share()
 	stroke.stroke_power = stroke.intended_stroke_power
-	stroke.attack_power = _attack_power(context, stroke_type)
+	stroke.attack_power = _attack_power(context, stroke_type) * context.weak_pace_share()
 	stroke.stroke_spin = _shot_spin(context, normalized_target.x, stroke_type)
 	stroke.stroke_intent = context.intent
 	if stroke.is_lob():
@@ -303,11 +307,14 @@ static func choose_stroke_type(context: AiPointContext) -> Stroke.StrokeType:
 		)
 	if is_forehand:
 		return Stroke.StrokeType.FOREHAND
-	var can_slice: bool = (
-		context.intent == AiPointContext.ShotIntent.SAFE
-		and context.ball_position.y <= SLICE_MAX_HEIGHT
-	)
-	if can_slice and randf() < SAFE_SLICE_CHANCE:
+	var slice_chance: float = 0.0
+	if context.intent != AiPointContext.ShotIntent.ATTACK:
+		slice_chance = (
+			PATTERN_SLICE_CHANCE * context.habits.strength(GamePattern.Kind.SLICED_BACKHAND)
+		)
+	if context.intent == AiPointContext.ShotIntent.SAFE:
+		slice_chance = maxf(slice_chance, SAFE_SLICE_CHANCE)
+	if context.ball_position.y <= SLICE_MAX_HEIGHT and randf() < slice_chance:
 		return Stroke.StrokeType.BACKHAND_SLICE
 	return Stroke.StrokeType.BACKHAND
 
@@ -433,6 +440,7 @@ static func _shot_spin(
 		AiPointContext.ShotIntent.ATTACK:
 			intent_spin_bonus = 0.08
 	var topspin: float = lerpf(0.4, 0.68, topspin_skill) + style_topspin * intent_spin_bonus
+	topspin += PATTERN_TOPSPIN * context.habits.strength(GamePattern.Kind.HEAVY_TOPSPIN)
 	if context.is_angle:
 		topspin += ANGLE_TOPSPIN
 	return Vector3(0.0, clampf(topspin, -1.0, 1.0), 0.0)
@@ -440,11 +448,12 @@ static func _shot_spin(
 
 ## Misses the intended target by a normally distributed offset: its spread is set by the
 ## player's precision (serve accuracy, or shot control with return and volley skill) and play
-## style, and for a rally shot by the intent and how hard the incoming ball is.
+## style, by whether the shot is one of its weak spots, and for a rally shot by the intent and how
+## hard the incoming ball is.
 static func _apply_consistency_error(intended_target: Vector3, context: AiPointContext) -> Vector3:
 	var stats: PlayerRuntimeStats = context.player.stats
 	var consistency: float = lerpf(1.2, 0.8, context.play_style.consistency)
-	consistency *= context.difficulty.error_factor
+	consistency *= context.difficulty.error_factor * (1.0 + context.weak_error_growth())
 	var offset: Vector2
 	if context.is_serve:
 		var spread_range: Vector2 = (

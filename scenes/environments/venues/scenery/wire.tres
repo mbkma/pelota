@@ -1,0 +1,15 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/scenery/wire.png" id="1"]
+
+[resource]
+resource_name = "wire"
+transparency = 2
+alpha_scissor_threshold = 0.3
+alpha_antialiasing_mode = 0
+cull_mode = 2
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("1")
+roughness = 0.6
+metallic = 0.3
+uv1_scale = Vector3(0.5, 0.5, 0.5)

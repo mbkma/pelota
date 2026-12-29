@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TournamentInfo" format=3]
+
+[ext_resource type="Script" path="res://scenes/tournament/tournament_info.gd" id="info"]
+[ext_resource type="Resource" path="res://scenes/tournament/categories/challenger.tres" id="category"]
+[ext_resource type="Resource" path="res://scenes/environments/venues/tour/lyon_challenger.tres" id="venue"]
+
+[resource]
+script = ExtResource("info")
+display_name = "Lyon Challenger"
+location = "Lyon, France"
+country_code = "FRA"
+week = 37
+category = ExtResource("category")
+surface = 0
+venue = ExtResource("venue")

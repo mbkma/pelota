@@ -19,7 +19,8 @@ const SKIPPED: PackedStringArray = [
 ## Properties of scenes and resources that hold a text, and those that hold a list of them
 const TEXT_PROPERTIES: String = (
 	"text|tooltip_text|title|close_button_text|confirm_button_text|description|goal"
-	+ "|tip|fact|display_name|location|month|country|one_player_text|two_players_text"
+	+ "|tip|fact|product|display_name|location|country|one_player_text|two_players_text"
+	+ "|effect|advice|good_words|usual_words|bad_words"
 )
 ## The names of options are shown with this behind them (see OptionControl.label_suffix).
 const OPTION_PROPERTY: String = "option_name"
@@ -76,11 +77,52 @@ const SAMPLES: PackedStringArray = [
 	"ITA",
 	"PLAYER",
 	"Artist",
+	"Week",
+	"THE BASELINE",
+	"NATIONS CUP",
+	"TEAMS",
 ]
 ## Constants of scripts whose texts are translated where they are shown
 const CONSTANTS: Dictionary[String, Array] = {
-	"res://scenes/season/season_screen.gd": ["FORM_WORDS"],
-	"res://scenes/tournament/tournament.gd": ["EARLY_ROUND_NAMES"],
+	"res://scenes/season/season_calendar.gd": ["MONTHS"],
+	"res://scenes/season/screen/ranking_window.gd": ["FORM_WORDS"],
+	"res://scenes/season/career/staff_member.gd": ["ROLE_NAMES", "ROLE_EFFECTS"],
+	"res://scenes/season/career/ledger_entry.gd": ["KIND_NAMES"],
+	"res://scenes/season/career/career_news.gd":
+	[
+		"SEASON_BEGINS",
+		"SEASON_ENDS",
+		"TITLE",
+		"RUN",
+		"CHAMPION",
+		"NEW_FIRST",
+		"NEW_BEST",
+		"INJURY",
+		"FIT_AGAIN",
+		"TOGETHER",
+		"HIRED",
+		"UNPAID",
+		"GOAL",
+		"PREVIEW",
+		"WORSE",
+		"GOALS_REACHED",
+		"GOALS_MISSED",
+		"LEFT_FOR",
+		"RIVAL_AHEAD",
+		"RIVAL_BEATEN",
+		"RIVAL_WINS",
+		"QUALIFIED",
+		"LUCKY_LOSER",
+		"RETIRED",
+		"NEWCOMER",
+		"MEDALS",
+		"OWN_MEDAL",
+		"TEAM_CUP",
+		"NATIONAL_PREVIEW",
+	],
+	"res://scenes/season/career/season_goals.gd": ["NAMES"],
+	"res://scenes/menus/create_player/create_player_window.gd": ["HAIR_NAMES", "EYE_NAMES"],
+	"res://scenes/tournament/tournament.gd": ["EARLY_ROUND_NAMES", "LATE_ROUND_NAMES"],
 	"res://scenes/player/controllers/shot_feedback.gd": ["MISS_CAUSE_TEXT"],
 	"res://scripts/core/gameplay_settings.gd": ["DIFFICULTY_NAMES"],
 }

@@ -1,17 +1,26 @@
-## Stamina of a player: running and strokes use it up, standing still brings it back.
+## Stamina of a player: running and strokes use it up, standing still brings it back, but over a
+## long match less and less of it (see freshness).
 class_name PlayerStamina
 extends RefCounted
 
 const STROKE_COST_BASE: float = 5.5
 const MOVE_DRAIN_BASE: float = 6.0
+## Freshness the player loses with all of its stamina used up once, and the least that is left
+const WEAR: float = 0.005
+const MIN_FRESHNESS: float = 0.35
+
+## Share in [0, 1] of the stamina that still comes back between the points: it falls with the work
+## of the match.
+var freshness: float = 1.0
 
 var _stats: PlayerRuntimeStats
 var _stamina: float
 
 
-func _init(stats: PlayerRuntimeStats) -> void:
+func _init(stats: PlayerRuntimeStats, start_freshness: float = 1.0) -> void:
 	_stats = stats
-	_stamina = stats.stamina_capacity()
+	freshness = start_freshness
+	_stamina = stats.stamina_capacity() * freshness
 
 
 ## Share in [0, 1] of the stamina left.
@@ -46,4 +55,8 @@ func drain_stroke(stroke: Stroke) -> void:
 
 
 func _change(amount: float) -> void:
-	_stamina = clampf(_stamina + amount, 0.0, _stats.stamina_capacity())
+	var capacity: float = _stats.stamina_capacity()
+	if amount < 0.0:
+		var worn: float = freshness + WEAR * amount / capacity
+		freshness = maxf(worn, minf(freshness, MIN_FRESHNESS))
+	_stamina = clampf(_stamina + amount, 0.0, capacity * freshness)

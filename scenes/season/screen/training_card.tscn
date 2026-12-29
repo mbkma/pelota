@@ -1,0 +1,56 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/season/screen/training_card.gd" id="1"]
+
+[node name="TrainingCard" type="PanelContainer"]
+script = ExtResource("1")
+theme_type_variation = &"SideCard"
+
+[node name="Box" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="TitleLabel" type="Label" parent="Box"]
+layout_mode = 2
+text = "TRAINING"
+theme_type_variation = &"CardTitleLabel"
+
+[node name="PlanLabel" type="Label" parent="Box"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Title"
+theme_type_variation = &"BoldLabel"
+theme_override_font_sizes/font_size = 24
+autowrap_mode = 3
+
+[node name="DetailLabel" type="Label" parent="Box"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Description"
+theme_type_variation = &"MutedLabel"
+theme_override_font_sizes/font_size = 17
+autowrap_mode = 3
+size_flags_vertical = 3
+
+[node name="Buttons" type="HBoxContainer" parent="Box"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="PlanButton" type="Button" parent="Box/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Plan This Week"
+size_flags_horizontal = 3
+
+[node name="InjuryButton" type="Button" parent="Box/Buttons"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+text = "Play With It"
+size_flags_horizontal = 3
+
+[node name="DrillButton" type="Button" parent="Box/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Train on Court"
+size_flags_horizontal = 3

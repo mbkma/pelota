@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Personality" format=3]
+
+[ext_resource type="Script" path="res://scenes/season/career/personality.gd" id="script"]
+
+[resource]
+script = ExtResource("script")
+display_name = "Loyal"
+description = "Stays by your side in bad times, too."
+per_week = 0.5
+training_week = 0.3
+per_win = 0.3
+first_round_loss = -0.3
+played_injured = -2.0
+can_leave = false
+good_words = "I would not want to work with anybody else."
+usual_words = "We will get there, step by step."
+bad_words = "Hard times. I am not going anywhere, but let us talk."

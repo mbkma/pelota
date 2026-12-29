@@ -53,4 +53,5 @@ stroke_types = Array[int]([4])
 script = ExtResource("1_style")
 base = ExtResource("3_base")
 clips = Array[ExtResource("2_clip")]([SubResource("StrokeClip_federer_backhand_one_handed"), SubResource("StrokeClip_federer_backhand_one_handed_down"), SubResource("StrokeClip_federer_backhand_one_handed_up"), SubResource("StrokeClip_federer_forehand"), SubResource("StrokeClip_federer_forehand_down"), SubResource("StrokeClip_federer_forehand_up"), SubResource("StrokeClip_federer_serve"), SubResource("StrokeClip_federer_backhand_slice"), SubResource("StrokeClip_federer_backhand_slice_down")])
+one_handed_backhand = true
 serve_bounce = &"federer_serve_bounce"

@@ -1,5 +1,6 @@
-## Builds the stadium of a tournament from code: what the stadiums in the folders beside this script
-## have in common. Each has a builder of its own (e.g. wimbledon/wimbledon_builder.gd) that plans
+## Builds a stadium from code: what the stadiums in the folders beside this script have in common.
+## The Grand Slam tournaments have one each, the smaller ones share theirs in colors of their own
+## (see Venue). Each has a builder of its own (e.g. wimbledon/wimbledon_builder.gd) that plans
 ## its tiers and builds its roof and facade. The stadiums are designs of their own, not models of
 ## the real buildings. Run a builder after changing it:
 ##
@@ -20,6 +21,8 @@ const CROSS_AISLE_BACK: float = 15.5
 const CROSS_AISLE_HEIGHT: float = 5.65
 ## How far (m) the logos stand off what they are on
 const LOGO_GAP: float = 0.015
+## Materials of what stands around the smaller stadiums (see VenueScenery)
+const SCENERY_MATERIALS: String = "res://scenes/environments/venues/scenery/"
 
 ## Set by the stadium's builder in _plan(): its folder, the root's name, the corners and the tiers
 ## above the first one
@@ -30,6 +33,8 @@ var corner_facets: int = 4
 var shade_seed: int = 1
 var upper_tiers: Array[StadiumTier] = []
 var facade: float = 41.0
+## Materials used in the place of others, by their names, e.g. a lawn for the paved plaza
+var materials_in_place: Dictionary[String, String] = {}
 
 var shape: StadiumShape
 var stands: StadiumStands
@@ -71,7 +76,35 @@ func _video_boards() -> Array[Dictionary]:
 	return []
 
 
-## Middle of the hanging flag's upper edge
+## The first tier of seats: the one of every big stadium, unless the stadium is a small one.
+func _plan_lower_tier() -> StadiumTier:
+	return StadiumTier.new(
+		"lower", ArthurAsheCourtside.PIT_DEPTH, 0.85, 15, 0.55, 0.3, 0.006, CROSS_AISLE_HEIGHT, true
+	)
+
+
+## What is behind the first tier.
+func _build_lower_back(geometry: FlatGeometry) -> void:
+	back_wall(geometry, "concrete", lower, CROSS_AISLE_BACK, CROSS_AISLE_HEIGHT)
+
+
+## The court level, with the seats beside the court.
+func _build_court_level() -> FlatGeometry:
+	var courtside := ArthurAsheCourtside.new(
+		shape, FIELD_CENTER, FIELD_HALF_SIZE, materials, lower.height
+	)
+	_plan_courtside(courtside)
+	var geometry: FlatGeometry = courtside.build()
+	stands.sections["courtside_left"] = courtside.courtside_seats()
+	return geometry
+
+
+## Adds what stands around the stadium: a mesh called "Grounds", trees.
+func _build_surroundings() -> void:
+	pass
+
+
+## Middle of the hanging flag's upper edge, zero for a stadium without one
 func _flag_place() -> Vector3:
 	return Vector3.ZERO
 
@@ -84,28 +117,25 @@ func _plan_courtside(_courtside: ArthurAsheCourtside) -> void:
 func _build() -> void:
 	_plan()
 	materials = ArthurAsheMaterials.make()
+	materials.merge(MaterialLibrary.load_folder(SCENERY_MATERIALS))
 	materials.merge(MaterialLibrary.load_folder(folder + "materials/"), true)
+	for replaced in materials_in_place:
+		materials[replaced] = materials[materials_in_place[replaced]]
 	shape = StadiumShape.new(
 		FIELD_CENTER, FIELD_HALF_SIZE, corner_radius, corner_facets, shade_seed
 	)
 	stands = StadiumStands.new(shape, FIELD_CENTER, FIELD_HALF_SIZE, materials)
-	lower = StadiumTier.new(
-		"lower", ArthurAsheCourtside.PIT_DEPTH, 0.85, 15, 0.55, 0.3, 0.006, CROSS_AISLE_HEIGHT, true
-	)
+	lower = _plan_lower_tier()
 	lower.is_lowest = true
 	_root = Node3D.new()
 	_root.name = stadium_name
 
-	var courtside := ArthurAsheCourtside.new(
-		shape, FIELD_CENTER, FIELD_HALF_SIZE, materials, lower.height
-	)
-	_plan_courtside(courtside)
-	_add_mesh("Courtside", courtside.build())
-	stands.sections["courtside_left"] = courtside.courtside_seats()
+	_add_mesh("Courtside", _build_court_level())
 	var bowl := FlatGeometry.new()
-	stands.build_rows(bowl, lower)
-	stands.build_platforms(bowl)
-	back_wall(bowl, "concrete", lower, CROSS_AISLE_BACK, CROSS_AISLE_HEIGHT)
+	if lower.rows > 0:
+		stands.build_rows(bowl, lower)
+		stands.build_platforms(bowl)
+		_build_lower_back(bowl)
 	for tier in upper_tiers:
 		stands.build_rows(bowl, tier)
 	_build_levels(bowl)
@@ -118,10 +148,12 @@ func _build() -> void:
 	_add_mesh("Facade", facade_geometry)
 	_add_seats()
 	_add_video_boards()
-	_add_flag()
+	if _flag_place() != Vector3.ZERO:
+		_add_flag()
 	var signs := FlatGeometry.new()
 	_build_signs(signs)
 	_add_mesh("Logos", signs)
+	_build_surroundings()
 	_save_scene()
 	quit()
 
@@ -311,6 +343,26 @@ func _add_video_boards() -> void:
 	_add_mesh("VideoBoardFrames", frames)
 
 
+## Plants a tree at every one of `places` (see VenueScenery.tree_places).
+func add_trees(places: PackedVector4Array) -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = shade_seed
+	var trees := SceneryInstances.new()
+	trees.name = "Trees"
+	trees.mesh = VenueScenery.tree_mesh(materials["bark"], materials["leaves"], rng)
+	_save(trees.mesh, folder + "meshes/tree.res")
+	trees.places = places
+	_add(_root, trees)
+
+
+## Four light masts, one off each corner of the court, where the stadium's floodlights are (see
+## Venue.floodlight_position).
+func add_masts(scenery: VenueScenery, at: Vector3, lamps_each: Vector2i) -> void:
+	for x: float in [-1.0, 1.0]:
+		for z: float in [-1.0, 1.0]:
+			scenery.light_mast(Vector2(x * at.x, z * at.z), at.y, lamps_each)
+
+
 func _add_flag() -> void:
 	var mesh := QuadMesh.new()
 	mesh.size = Vector2(6.4, 3.4)
@@ -344,6 +396,8 @@ func _add_seats() -> void:
 
 
 func _add_mesh(mesh_name: String, geometry: FlatGeometry) -> void:
+	if geometry.is_empty():
+		return
 	var instance := MeshInstance3D.new()
 	instance.name = mesh_name
 	instance.mesh = geometry.to_mesh(ArthurAsheBuilder.LIGHTMAP_TEXEL_SIZE)

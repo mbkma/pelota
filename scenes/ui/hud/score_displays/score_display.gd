@@ -64,8 +64,7 @@ var _tween: Tween
 
 func _ready() -> void:
 	(_sponsor_logo.texture as AtlasTexture).atlas = GlobalGameData.boards()
-	if GlobalGameData.has_venue_boards():
-		_paint(GlobalGameData.venue())
+	_paint(GlobalGameData.venue())
 	get_viewport().size_changed.connect(_fit_to_screen)
 	_fit_to_screen()
 	_measure()

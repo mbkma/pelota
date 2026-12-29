@@ -33,6 +33,7 @@ func _enter_tree() -> void:
 	var seating: StadiumSeating = GlobalGameData.venue().seating()
 	if seating:
 		match_manager.crowd.seating = seating
+	match_manager.crowd.density_scale = GlobalGameData.venue().crowd_share
 	match_manager.player0 = player0
 	match_manager.player1 = player1
 	splitscreen.player0 = player0
@@ -59,6 +60,10 @@ func _add_player(team_index: int) -> Player:
 		)
 	if player.player_data:
 		player.form = GlobalGameData.form_of(player.player_data)
+		player.start_freshness = GlobalGameData.freshness_of(player.player_data)
+	if GlobalGameData.season and team_index == 1:
+		var entry: SeasonEntry = GlobalGameData.season.entry_of(player.player_data)
+		player.study = entry.study if entry else null
 	player.position = Vector3(0.0, 0.0, START_Z if team_index == 0 else -START_Z)
 	add_child(player)
 	return player
@@ -66,5 +71,4 @@ func _add_player(team_index: int) -> Player:
 
 ## Records the finished match in the tournament (the player is player 0) and saves it.
 func _record_tournament_match() -> void:
-	GlobalGameData.tournament.record_player_match(match_manager.match_data.score)
-	GlobalGameData.save_tournament()
+	GlobalGameData.finish_tournament_match(match_manager.match_data)

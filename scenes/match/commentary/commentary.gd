@@ -379,7 +379,7 @@ func _clip(line: CommentaryLine) -> AudioStream:
 ## Whether `exchange` fits the place and the names it needs are recorded (not those of players made
 ## by the user).
 func _can_say(exchange: CommentaryExchange) -> bool:
-	if exchange.us_open_only and not GlobalGameData.is_at_us_open():
+	if exchange.us_open_only and not GlobalGameData.venue().is_us_open():
 		return false
 	return exchange.lines.all(
 		func(line: CommentaryLine) -> bool:

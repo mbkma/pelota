@@ -1,0 +1,155 @@
+[gd_resource type="Resource" script_class="AnimationSetImport" format=3]
+
+[ext_resource type="Script" uid="uid://b8hbrkn7o3y3c" path="res://scenes/player/rig/animation_set_import.gd" id="1_set"]
+[ext_resource type="Script" uid="uid://l46m2y770xo0" path="res://scenes/player/rig/animation_clip_import.gd" id="2_clip"]
+
+[sub_resource type="Resource" id="tien_forehand"]
+script = ExtResource("2_clip")
+source = &"tien_forehand_built"
+name = &"tien_forehand"
+markers = Dictionary[StringName, float]({
+&"hit": 1.117,
+&"swing": 0.985
+})
+
+[sub_resource type="Resource" id="tien_forehand_down"]
+script = ExtResource("2_clip")
+source = &"tien_forehand_down_built"
+name = &"tien_forehand_down"
+markers = Dictionary[StringName, float]({
+&"hit": 1.117,
+&"swing": 0.985
+})
+
+[sub_resource type="Resource" id="tien_forehand_up"]
+script = ExtResource("2_clip")
+source = &"tien_forehand_up_built"
+name = &"tien_forehand_up"
+markers = Dictionary[StringName, float]({
+&"hit": 1.117,
+&"swing": 0.985
+})
+
+[sub_resource type="Resource" id="tien_backhand"]
+script = ExtResource("2_clip")
+source = &"tien_backhand_built"
+name = &"tien_backhand"
+markers = Dictionary[StringName, float]({
+&"hit": 1.083,
+&"swing": 0.95
+})
+
+[sub_resource type="Resource" id="tien_backhand_down"]
+script = ExtResource("2_clip")
+source = &"tien_backhand_down_built"
+name = &"tien_backhand_down"
+markers = Dictionary[StringName, float]({
+&"hit": 1.083,
+&"swing": 0.95
+})
+
+[sub_resource type="Resource" id="tien_backhand_up"]
+script = ExtResource("2_clip")
+source = &"tien_backhand_up_built"
+name = &"tien_backhand_up"
+markers = Dictionary[StringName, float]({
+&"hit": 1.083,
+&"swing": 0.95
+})
+
+[sub_resource type="Resource" id="tien_forehand_2"]
+script = ExtResource("2_clip")
+source = &"tien_forehand_2_built"
+name = &"tien_forehand_2"
+markers = Dictionary[StringName, float]({
+&"hit": 1.092,
+&"swing": 0.96
+})
+
+[sub_resource type="Resource" id="tien_forehand_2_down"]
+script = ExtResource("2_clip")
+source = &"tien_forehand_2_down_built"
+name = &"tien_forehand_2_down"
+markers = Dictionary[StringName, float]({
+&"hit": 1.092,
+&"swing": 0.96
+})
+
+[sub_resource type="Resource" id="tien_forehand_2_up"]
+script = ExtResource("2_clip")
+source = &"tien_forehand_2_up_built"
+name = &"tien_forehand_2_up"
+markers = Dictionary[StringName, float]({
+&"hit": 1.092,
+&"swing": 0.96
+})
+
+[sub_resource type="Resource" id="tien_backhand_2"]
+script = ExtResource("2_clip")
+source = &"tien_backhand_2_built"
+name = &"tien_backhand_2"
+markers = Dictionary[StringName, float]({
+&"hit": 1.2,
+&"swing": 1.067
+})
+
+[sub_resource type="Resource" id="tien_backhand_2_down"]
+script = ExtResource("2_clip")
+source = &"tien_backhand_2_down_built"
+name = &"tien_backhand_2_down"
+markers = Dictionary[StringName, float]({
+&"hit": 1.2,
+&"swing": 1.067
+})
+
+[sub_resource type="Resource" id="tien_backhand_2_up"]
+script = ExtResource("2_clip")
+source = &"tien_backhand_2_up_built"
+name = &"tien_backhand_2_up"
+markers = Dictionary[StringName, float]({
+&"hit": 1.2,
+&"swing": 1.067
+})
+
+[sub_resource type="Resource" id="tien_serve"]
+script = ExtResource("2_clip")
+source = &"tien_serve_built"
+name = &"tien_serve"
+markers = Dictionary[StringName, float]({
+&"hit": 1.145,
+&"swing": 1.05,
+&"toss": 0.225
+})
+
+[sub_resource type="Resource" id="tien_serve_bounce"]
+script = ExtResource("2_clip")
+source = &"tien_serve_bounce_built"
+name = &"tien_serve_bounce"
+markers = Dictionary[StringName, float]({
+&"catch": 0.502,
+&"drop": 0.167
+})
+
+[sub_resource type="Resource" id="tien_serve_2"]
+script = ExtResource("2_clip")
+source = &"tien_serve_2_built"
+name = &"tien_serve_2"
+markers = Dictionary[StringName, float]({
+&"hit": 1.075,
+&"swing": 0.98,
+&"toss": 0.117
+})
+
+[sub_resource type="Resource" id="tien_serve_2_bounce"]
+script = ExtResource("2_clip")
+source = &"tien_serve_2_bounce_built"
+name = &"tien_serve_2_bounce"
+markers = Dictionary[StringName, float]({
+&"catch": 0.502,
+&"drop": 0.167
+})
+
+[resource]
+script = ExtResource("1_set")
+output_dir = "res://scenes/player/animations"
+clips = Array[ExtResource("2_clip")]([SubResource("tien_forehand"), SubResource("tien_forehand_down"), SubResource("tien_forehand_up"), SubResource("tien_backhand"), SubResource("tien_backhand_down"), SubResource("tien_backhand_up"), SubResource("tien_forehand_2"), SubResource("tien_forehand_2_down"), SubResource("tien_forehand_2_up"), SubResource("tien_backhand_2"), SubResource("tien_backhand_2_down"), SubResource("tien_backhand_2_up"), SubResource("tien_serve"), SubResource("tien_serve_bounce"), SubResource("tien_serve_2"), SubResource("tien_serve_2_bounce")])

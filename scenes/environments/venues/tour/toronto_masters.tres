@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="Venue" format=3]
+
+[ext_resource type="Script" path="res://scenes/environments/venues/venue.gd" id="venue"]
+[ext_resource type="Texture2D" path="res://scenes/environments/venues/tour/towel.png" id="towel"]
+
+[resource]
+script = ExtResource("venue")
+display_name = "Toronto Masters"
+court_name = ""
+surface = 0
+stadium_path = "res://scenes/environments/venues/arena/stadium.tscn"
+seating_path = "res://scenes/environments/venues/arena/seating.res"
+day_light_path = "res://scenes/environments/venues/arena/light/day.lmbake"
+night_light_path = "res://scenes/environments/venues/arena/light/night.lmbake"
+boards_path = "res://scenes/environments/venues/tour/boards/toronto_masters.png"
+towel = ExtResource("towel")
+crowd_share = 0.95
+floodlight_position = Vector3(24, 32, 31)
+is_court_painted = true
+drawn_court_color = Color(0.16, 0.24, 0.5, 1)
+drawn_surround_color = Color(0.34, 0.26, 0.5, 1)
+drawn_wall_color = Color(0.2, 0.12, 0.34, 1)
+prop_color = Color(0.2, 0.12, 0.34, 1)
+seat_color = Color(0.36, 0.24, 0.54, 1)
+wall_color = Color(0.2, 0.12, 0.34, 1)
+trim_color = Color(0.74, 0.12, 0.16, 1)
+canvas_color = Color(0.94, 0.94, 0.92, 1)
+panel_color = Color(0.11, 0.066, 0.187, 1)
+panel_edge_color = Color(0.74, 0.12, 0.16, 1)
+caption_color = Color(0.883, 0.604, 0.622, 1)

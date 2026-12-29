@@ -71,6 +71,9 @@ const AERIAL_COOLDOWN: int = 6
 @export var crowd_cam: CrowdShotCamera
 @export var aerial_cam: AerialCamera
 
+## Whether the stadium can be seen from above: not one with a closed roof
+var has_aerial_shots: bool = true
+
 ## Camera picked to watch the match with
 var _picked: Camera3D
 ## Human player the view is behind, null if none
@@ -217,6 +220,8 @@ func cover_warm_up(player: Player) -> void:
 	var subjects: Dictionary[Shot, Player] = {
 		Shot.WINNER_CLOSE_UP: player, Shot.LOSER_CLOSE_UP: player.opponent
 	}
+	if not has_aerial_shots:
+		shots.erase(Shot.AERIAL)
 	for shot in shots:
 		_cut_to(shot, player)
 		warm_up_shot_shown.emit(shot, subjects.get(shot))
@@ -248,7 +253,7 @@ func _pick_cutaway(shown: Array[Shot], excitement: float, game_ended: bool) -> S
 		weights[shot] = lerpf(CALM_WEIGHTS[shot], EXCITED_WEIGHTS[shot], excitement)
 	if game_ended:
 		weights[Shot.AERIAL] = AERIAL_WEIGHT_AFTER_GAME
-	if _breaks_since_aerial <= AERIAL_COOLDOWN or Shot.AERIAL in shown:
+	if not has_aerial_shots or _breaks_since_aerial <= AERIAL_COOLDOWN or Shot.AERIAL in shown:
 		weights.erase(Shot.AERIAL)
 	if shown.is_empty() and weights.has(_last_opening):
 		weights[_last_opening] *= REPEAT_FACTOR

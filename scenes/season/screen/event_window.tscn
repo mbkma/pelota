@@ -1,0 +1,98 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://addons/maaacks_game_template/base/nodes/windows/overlaid_window.tscn" id="1"]
+[ext_resource type="Script" path="res://scenes/season/screen/event_window.gd" id="2"]
+
+[node name="EventWindow" instance=ExtResource("1")]
+script = ExtResource("2")
+custom_minimum_size = Vector2(1060, 420)
+offset_left = -530.0
+offset_top = -210.0
+offset_right = 530.0
+offset_bottom = 210.0
+update_content = true
+close_button_text = "Close"
+title = "Title"
+title_font_size = 26
+ui_cancel_closes = false
+
+[node name="BodyMargin" parent="ContentContainer/BoxContainer" index="1"]
+layout_mode = 2
+visible = false
+
+[node name="Event" type="VBoxContainer" parent="ContentContainer/BoxContainer" index="2"]
+layout_mode = 2
+theme_override_constants/separation = 20
+size_flags_vertical = 3
+
+[node name="TextLabel" type="Label" parent="ContentContainer/BoxContainer/Event"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Description"
+theme_override_font_sizes/font_size = 22
+autowrap_mode = 3
+horizontal_alignment = 1
+vertical_alignment = 1
+size_flags_vertical = 3
+
+[node name="Choices" type="HBoxContainer" parent="ContentContainer/BoxContainer/Event"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Choice1" type="VBoxContainer" parent="ContentContainer/BoxContainer/Event/Choices"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="Button" type="Button" parent="ContentContainer/BoxContainer/Event/Choices/Choice1"]
+layout_mode = 2
+text = "Title"
+custom_minimum_size = Vector2(0, 56)
+
+[node name="EffectLabel" type="Label" parent="ContentContainer/BoxContainer/Event/Choices/Choice1"]
+layout_mode = 2
+text = "Text"
+theme_type_variation = &"BoldLabel"
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(1, 0.714, 0.196, 1)
+autowrap_mode = 3
+
+[node name="Choice2" type="VBoxContainer" parent="ContentContainer/BoxContainer/Event/Choices"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="Button" type="Button" parent="ContentContainer/BoxContainer/Event/Choices/Choice2"]
+layout_mode = 2
+text = "Title"
+custom_minimum_size = Vector2(0, 56)
+
+[node name="EffectLabel" type="Label" parent="ContentContainer/BoxContainer/Event/Choices/Choice2"]
+layout_mode = 2
+text = "Text"
+theme_type_variation = &"BoldLabel"
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(1, 0.714, 0.196, 1)
+autowrap_mode = 3
+
+[node name="Choice3" type="VBoxContainer" parent="ContentContainer/BoxContainer/Event/Choices"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="Button" type="Button" parent="ContentContainer/BoxContainer/Event/Choices/Choice3"]
+layout_mode = 2
+text = "Title"
+custom_minimum_size = Vector2(0, 56)
+
+[node name="EffectLabel" type="Label" parent="ContentContainer/BoxContainer/Event/Choices/Choice3"]
+layout_mode = 2
+text = "Text"
+theme_type_variation = &"BoldLabel"
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(1, 0.714, 0.196, 1)
+autowrap_mode = 3

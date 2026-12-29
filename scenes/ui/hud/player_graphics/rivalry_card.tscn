@@ -1,0 +1,75 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://resources/themes/us_open_tv.tres" id="theme"]
+[ext_resource type="Script" path="res://scenes/ui/hud/player_graphics/rivalry_card.gd" id="1"]
+
+[node name="RivalryCard" type="PanelContainer"]
+script = ExtResource("1")
+theme = ExtResource("theme")
+custom_minimum_size = Vector2(860, 0)
+mouse_filter = 2
+
+[node name="Rows" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Band" type="PanelContainer" parent="Rows"]
+layout_mode = 2
+theme_type_variation = &"YellowBand"
+
+[node name="TitleLabel" type="Label" parent="Rows/Band"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "THE RIVALRY"
+theme_type_variation = &"BandLabel"
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+
+[node name="Margin" type="MarginContainer" parent="Rows"]
+layout_mode = 2
+theme_override_constants/margin_left = 36
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 36
+theme_override_constants/margin_bottom = 26
+
+[node name="Content" type="VBoxContainer" parent="Rows/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Faceoff" type="HBoxContainer" parent="Rows/Margin/Content"]
+layout_mode = 2
+theme_override_constants/separation = 36
+
+[node name="OwnNameLabel" type="Label" parent="Rows/Margin/Content/Faceoff"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Sinner"
+theme_type_variation = &"BoldLabel"
+theme_override_font_sizes/font_size = 44
+theme_override_colors/font_color = Color(0.97, 0.8, 0.24, 1)
+size_flags_horizontal = 3
+horizontal_alignment = 2
+
+[node name="RecordLabel" type="Label" parent="Rows/Margin/Content/Faceoff"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "3 : 2"
+theme_type_variation = &"BoldLabel"
+theme_override_font_sizes/font_size = 56
+
+[node name="RivalNameLabel" type="Label" parent="Rows/Margin/Content/Faceoff"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Alcaraz"
+theme_type_variation = &"BoldLabel"
+theme_override_font_sizes/font_size = 44
+theme_override_colors/font_color = Color(0.45, 0.8, 1, 1)
+size_flags_horizontal = 3
+
+[node name="Separator" type="HSeparator" parent="Rows/Margin/Content"]
+layout_mode = 2
+
+[node name="Meetings" type="VBoxContainer" parent="Rows/Margin/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Personality" format=3]
+
+[ext_resource type="Script" path="res://scenes/season/career/personality.gd" id="script"]
+
+[resource]
+script = ExtResource("script")
+display_name = "Ambitious"
+description = "Wants to win, and to win now. Bad weeks are not forgotten."
+per_week = -0.4
+training_week = 0.5
+per_win = 1.6
+first_round_loss = -3.0
+title = 8.0
+good_words = "We are going to the very top, you and I."
+usual_words = "Good. But good is not what I came for."
+bad_words = "I did not come here to lose in the first round."

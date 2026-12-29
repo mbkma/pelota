@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="PlayerArchetype" format=3]
+
+[ext_resource type="Script" path="res://scenes/menus/create_player/player_archetype.gd" id="script"]
+
+[resource]
+script = ExtResource("script")
+style = "big_server"
+display_name = "Big Server"
+description = "The serve wins the points; the return and the legs are slower."

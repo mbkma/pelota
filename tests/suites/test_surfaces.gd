@@ -86,12 +86,24 @@ func test_which_surfaces_keep_marks() -> void:
 
 
 func test_every_venue_is_complete() -> void:
-	for venue in Venue.all():
+	var venues: Array[Venue] = Venue.for_matches()
+	for info in SeasonCalendar.load_calendar().events:
+		if info.venue not in venues:
+			venues.append(info.venue)
+	for type: CourtSurface.Type in Venue.PRACTICE_PATHS:
+		check_equal(Venue.practice(type).surface, type, "surface of the training court")
+		venues.append(Venue.practice(type))
+	for venue in venues:
 		check(venue.boards() != null, "%s has boards" % venue.display_name)
 		check(venue.court_surface() != null, "%s has a surface" % venue.display_name)
 		if venue.is_us_open():
 			continue
-		for path: String in [venue.stadium_path, venue.day_light_path, venue.night_light_path]:
+		var paths: Array[String] = [venue.stadium_path]
+		if not venue.is_indoor:
+			paths.append(venue.day_light_path)
+		if not venue.is_practice:
+			paths.append(venue.night_light_path)
+		for path in paths:
 			check(ResourceLoader.exists(path), "%s has %s" % [venue.display_name, path])
 		check(venue.seating() != null, "%s has seats" % venue.display_name)
 
@@ -101,7 +113,14 @@ func test_grand_slams_are_played_in_their_own_stadium() -> void:
 		var info: TournamentInfo = TournamentInfo.grand_slam(venue)
 		check_equal(info.venue, venue, "stadium of %s" % info.display_name)
 		check_equal(info.surface, venue.surface, "surface of %s" % info.display_name)
-		check(info.has_venue_boards, "%s shows its boards" % info.display_name)
+
+
+func test_every_tournament_has_a_look_of_its_own() -> void:
+	var boards: Array[String] = []
+	for info in SeasonCalendar.load_calendar().events:
+		check_equal(info.venue.surface, info.surface, "surface of %s" % info.display_name)
+		check(info.venue.boards_path not in boards, "%s has its boards" % info.display_name)
+		boards.append(info.venue.boards_path)
 
 
 func _bounce(surface: CourtSurface, velocity: Vector3, spin: Vector3) -> Vector3:

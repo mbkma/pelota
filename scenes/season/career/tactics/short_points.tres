@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Tactic" format=3]
+
+[ext_resource type="Script" path="res://scenes/season/career/tactics/tactic.gd" id="script"]
+
+[resource]
+script = ExtResource("script")
+kind = 7
+display_name = "Short Points"
+description = "Attack early: the point is over after three shots of yours."
+advice = "Against players who need time to get going"
+full_share = 0.7
+own_ratings = Array[StringName]([&"forehand", &"serve_power"])
+their_ratings = Array[StringName]([&"top_speed", &"acceleration"])

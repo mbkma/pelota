@@ -18,6 +18,8 @@ const RALLY_WAIT_ANIMATION: StringName = &"rally_hop"
 ## The player hops as the opponent swings and lands this long after the opponent's contact, seeing
 ## by then where the ball goes.
 @export_range(-0.1, 0.3, 0.01, "suffix:s") var land_delay: float = 0.06
+## Added to it for a player without any stamina left
+@export_range(0.0, 0.4, 0.01, "suffix:s") var tired_land_delay: float = 0.18
 ## A player running faster than this runs on instead; a slower one goes on stepping under it.
 @export_range(0.0, 6.0, 0.1, "suffix:m/s") var split_step_max_speed: float = 2.0
 ## Setting off faster than this after the landing cuts the split step short.
@@ -97,7 +99,8 @@ func _update_split_step() -> void:
 		return
 	if player.opponent == null:
 		return
-	if player.opponent.get_seconds_to_contact() + land_delay > land_time:
+	var delay: float = land_delay + tired_land_delay * (1.0 - player.get_stamina_ratio())
+	if player.opponent.get_seconds_to_contact() + delay > land_time:
 		_split_step_due = true
 	elif _split_step_due:
 		_split_step_due = false

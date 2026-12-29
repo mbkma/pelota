@@ -23,6 +23,8 @@ const RESULT_COLOR_MISS := Palette.RED_LIGHT
 @export var drill_runner: DrillRunner
 @export var drill_menu: DrillMenu
 @export var drill_result_window: DrillResultWindow
+## Where the training of a season goes back to
+@export_file("*.tscn") var season_scene_path: String
 
 ## Ball the player hit last, until it lands or runs into the net
 var _hit_ball: Ball
@@ -54,7 +56,7 @@ func _ready() -> void:
 
 	drill_runner.finished.connect(_on_drill_finished)
 	drill_menu.drill_picked.connect(start_drill)
-	drill_result_window.menu_requested.connect(open_drill_menu)
+	drill_result_window.menu_requested.connect(_on_drill_left)
 	drill_result_window.again_pressed.connect(func() -> void: start_drill(_last_drill()))
 	drill_result_window.next_pressed.connect(
 		func() -> void: start_drill(drill_menu.catalog.next_drill(_last_drill()))
@@ -66,7 +68,7 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
-	if Input.is_action_just_pressed(&"open_drills"):
+	if Input.is_action_just_pressed(&"open_drills") and not GlobalGameData.season:
 		open_drill_menu()
 	# Polled rather than read from input events: a trigger sends a stream of motion events while
 	# it is pulled, each of them "pressed".
@@ -94,7 +96,21 @@ func _last_drill() -> Drill:
 	return GlobalGameData.training_drill
 
 
+## Back to the season after its drill, to the other drills otherwise.
+func _on_drill_left() -> void:
+	if GlobalGameData.season:
+		SceneLoader.load_scene(season_scene_path)
+	else:
+		open_drill_menu()
+
+
+## In a season the first result counts for the training week, and no other drill follows.
 func _on_drill_finished(drill: Drill, points: int, is_record: bool) -> void:
+	if GlobalGameData.season:
+		GlobalGameData.season.career.drill_medal = drill.medal_for(points)
+		GlobalGameData.season.save()
+		drill_result_window.show_season_result(drill, points, is_record)
+		return
 	drill_result_window.show_result(drill, points, is_record, drill_menu.catalog.next_drill(drill))
 
 
@@ -124,6 +140,8 @@ func get_opponent_position(of_player: Player) -> Vector3:
 
 ## Somebody other than the player to train with
 func pick_partner() -> PlayerData:
+	if GlobalGameData.training_partner():
+		return GlobalGameData.training_partner()
 	var others: Array[PlayerData] = GlobalGameData.get_ranked_players().filter(
 		func(data: PlayerData) -> bool: return data != player.player_data
 	)

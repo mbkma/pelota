@@ -1,0 +1,155 @@
+[gd_resource type="Resource" script_class="AnimationSetImport" format=3]
+
+[ext_resource type="Script" uid="uid://b8hbrkn7o3y3c" path="res://scenes/player/rig/animation_set_import.gd" id="1_set"]
+[ext_resource type="Script" uid="uid://l46m2y770xo0" path="res://scenes/player/rig/animation_clip_import.gd" id="2_clip"]
+
+[sub_resource type="Resource" id="vacherot_serve_2"]
+script = ExtResource("2_clip")
+source = &"vacherot_serve_2_built"
+name = &"vacherot_serve_2"
+markers = Dictionary[StringName, float]({
+&"hit": 2.2,
+&"swing": 2.11,
+&"toss": 1.233
+})
+
+[sub_resource type="Resource" id="vacherot_serve_2_bounce"]
+script = ExtResource("2_clip")
+source = &"vacherot_serve_2_bounce_built"
+name = &"vacherot_serve_2_bounce"
+markers = Dictionary[StringName, float]({
+&"catch": 0.502,
+&"drop": 0.167
+})
+
+[sub_resource type="Resource" id="vacherot_forehand"]
+script = ExtResource("2_clip")
+source = &"vacherot_forehand_built"
+name = &"vacherot_forehand"
+markers = Dictionary[StringName, float]({
+&"hit": 0.942,
+&"swing": 0.808
+})
+
+[sub_resource type="Resource" id="vacherot_forehand_down"]
+script = ExtResource("2_clip")
+source = &"vacherot_forehand_down_built"
+name = &"vacherot_forehand_down"
+markers = Dictionary[StringName, float]({
+&"hit": 0.942,
+&"swing": 0.808
+})
+
+[sub_resource type="Resource" id="vacherot_forehand_up"]
+script = ExtResource("2_clip")
+source = &"vacherot_forehand_up_built"
+name = &"vacherot_forehand_up"
+markers = Dictionary[StringName, float]({
+&"hit": 0.942,
+&"swing": 0.808
+})
+
+[sub_resource type="Resource" id="vacherot_forehand_2"]
+script = ExtResource("2_clip")
+source = &"vacherot_forehand_2_built"
+name = &"vacherot_forehand_2"
+markers = Dictionary[StringName, float]({
+&"hit": 0.8,
+&"swing": 0.667
+})
+
+[sub_resource type="Resource" id="vacherot_forehand_2_down"]
+script = ExtResource("2_clip")
+source = &"vacherot_forehand_2_down_built"
+name = &"vacherot_forehand_2_down"
+markers = Dictionary[StringName, float]({
+&"hit": 0.8,
+&"swing": 0.667
+})
+
+[sub_resource type="Resource" id="vacherot_forehand_2_up"]
+script = ExtResource("2_clip")
+source = &"vacherot_forehand_2_up_built"
+name = &"vacherot_forehand_2_up"
+markers = Dictionary[StringName, float]({
+&"hit": 0.8,
+&"swing": 0.667
+})
+
+[sub_resource type="Resource" id="vacherot_backhand"]
+script = ExtResource("2_clip")
+source = &"vacherot_backhand_built"
+name = &"vacherot_backhand"
+markers = Dictionary[StringName, float]({
+&"hit": 1.35,
+&"swing": 1.217
+})
+
+[sub_resource type="Resource" id="vacherot_backhand_down"]
+script = ExtResource("2_clip")
+source = &"vacherot_backhand_down_built"
+name = &"vacherot_backhand_down"
+markers = Dictionary[StringName, float]({
+&"hit": 1.35,
+&"swing": 1.217
+})
+
+[sub_resource type="Resource" id="vacherot_backhand_up"]
+script = ExtResource("2_clip")
+source = &"vacherot_backhand_up_built"
+name = &"vacherot_backhand_up"
+markers = Dictionary[StringName, float]({
+&"hit": 1.35,
+&"swing": 1.217
+})
+
+[sub_resource type="Resource" id="vacherot_backhand_2"]
+script = ExtResource("2_clip")
+source = &"vacherot_backhand_2_built"
+name = &"vacherot_backhand_2"
+markers = Dictionary[StringName, float]({
+&"hit": 1.233,
+&"swing": 1.1
+})
+
+[sub_resource type="Resource" id="vacherot_backhand_2_down"]
+script = ExtResource("2_clip")
+source = &"vacherot_backhand_2_down_built"
+name = &"vacherot_backhand_2_down"
+markers = Dictionary[StringName, float]({
+&"hit": 1.233,
+&"swing": 1.1
+})
+
+[sub_resource type="Resource" id="vacherot_backhand_2_up"]
+script = ExtResource("2_clip")
+source = &"vacherot_backhand_2_up_built"
+name = &"vacherot_backhand_2_up"
+markers = Dictionary[StringName, float]({
+&"hit": 1.233,
+&"swing": 1.1
+})
+
+[sub_resource type="Resource" id="vacherot_serve"]
+script = ExtResource("2_clip")
+source = &"vacherot_serve_built"
+name = &"vacherot_serve"
+markers = Dictionary[StringName, float]({
+&"hit": 1.5,
+&"swing": 1.405,
+&"toss": 0.567
+})
+
+[sub_resource type="Resource" id="vacherot_serve_bounce"]
+script = ExtResource("2_clip")
+source = &"vacherot_serve_bounce_built"
+name = &"vacherot_serve_bounce"
+markers = Dictionary[StringName, float]({
+&"catch": 0.502,
+&"drop": 0.167
+})
+
+[resource]
+script = ExtResource("1_set")
+output_dir = "res://scenes/player/animations"
+clips = Array[ExtResource("2_clip")]([SubResource("vacherot_serve_2"), SubResource("vacherot_serve_2_bounce"), SubResource("vacherot_forehand"), SubResource("vacherot_forehand_down"), SubResource("vacherot_forehand_up"), SubResource("vacherot_forehand_2"), SubResource("vacherot_forehand_2_down"), SubResource("vacherot_forehand_2_up"), SubResource("vacherot_backhand"), SubResource("vacherot_backhand_down"), SubResource("vacherot_backhand_up"), SubResource("vacherot_backhand_2"), SubResource("vacherot_backhand_2_down"), SubResource("vacherot_backhand_2_up"), SubResource("vacherot_serve"), SubResource("vacherot_serve_bounce")])

@@ -91,7 +91,7 @@ func continue_season(saved_season: Season, device_id: int) -> void:
 	set_match_input_devices(device_id, InputDevice.NO_DEVICE_ID)
 
 
-## Draws the next tournament of the season.
+## Draws the tournament the player plays this week of the season.
 func start_season_event() -> void:
 	season.start_event()
 	tournament = season.tournament
@@ -99,11 +99,27 @@ func start_season_event() -> void:
 	save_tournament()
 
 
-## Books the season's tournament once it is over (see Season.finish_event).
-func finish_season_event() -> void:
-	season.finish_event()
-	tournament = null
+## Ends the week of the season, and the tournament played in it; after a qualifying the main draw
+## may follow (see Season.finish_week).
+func finish_season_week() -> void:
+	season.finish_week()
+	tournament = season.tournament
 	season.save()
+
+
+## Records the player's match of the tournament, which has been played with `data`; without it the
+## match is simulated. In a season the opponent learns from it (see Playbook), and an injury needs
+## care again.
+func finish_tournament_match(data: MatchData = null) -> void:
+	var opponent: PlayerData = tournament.player_match().opponent_of(tournament.player)
+	if data:
+		tournament.record_player_match(data.score)
+	else:
+		tournament.simulate_player_match()
+	if season:
+		season.career.playbook.note_match(season, opponent, data.tendencies[0] if data else null)
+		season.career.is_treated = false
+	save_tournament()
 
 
 ## Saves the tournament being played, or the season it belongs to.
@@ -126,9 +142,24 @@ func rank_of(player: PlayerData) -> int:
 	return season.rank_of(player) if season and season.entry_of(player) else player.rank
 
 
+func age_of(player: PlayerData) -> int:
+	return season.age_of(player) if season else player.age
+
+
 ## How much better (in stat points) `player` plays than usual, see SeasonEntry.
 func form_of(player: PlayerData) -> float:
 	return tournament.forms.get(player, 0.0) if tournament else 0.0
+
+
+## How fresh `player` comes on court, in [0, 1]: in a season the user's player may be tired (see
+## Career).
+func freshness_of(player: PlayerData) -> float:
+	return season.career.freshness() if season and season.player == player else 1.0
+
+
+## The ratings of `player`: in a season the user's player trains them (see Career).
+func stats_of(player: PlayerData) -> PlayerStatsProfile:
+	return season.stats_of(player) if season else player.stats
 
 
 ## Where the match is played.
@@ -136,18 +167,9 @@ func venue() -> Venue:
 	return tournament.info.venue if tournament else match_venue
 
 
-## Whether the boards are those of the venue, not the game's own (at the smaller tournaments).
-func has_venue_boards() -> bool:
-	return not tournament or tournament.info.has_venue_boards
-
-
 ## The logos on the boards (see UsOpenLogos).
 func boards() -> Texture2D:
-	return venue().boards() if has_venue_boards() else UsOpenLogos.TOUR_ATLAS
-
-
-func is_at_us_open() -> bool:
-	return venue().is_us_open() and has_venue_boards()
+	return venue().boards()
 
 
 ## Sets up a match outside a tournament at `at_venue`, on its court.
@@ -208,12 +230,28 @@ func saved_tournament_match() -> SavedMatch:
 	return saved
 
 
-## Sets up a training of `player`, beginning with `drill` if there is one.
-func set_training(player: PlayerData, drill: Drill = null) -> void:
+## Sets up a training of `player` on a court of `surface`, beginning with `drill` if there is one.
+func set_training(
+	player: PlayerData, drill: Drill = null, surface: CourtSurface.Type = CourtSurface.Type.HARD
+) -> void:
 	_leave_tournament()
-	set_match_venue(Venue.us_open())
+	set_match_venue(Venue.practice(surface))
 	selected_training_player = player
 	training_drill = drill
+
+
+## Sets up the training of this week of the season: its drill, with the partner invited to it, on
+## the surface of the next tournament.
+func set_season_training() -> void:
+	var plan: WeekPlan = season.career.plan_of(season.week)
+	set_match_venue(Venue.practice(season.next_surface()))
+	selected_training_player = season.player
+	training_drill = plan.skill.drill
+
+
+## The player invited to the season's training, null for none.
+func training_partner() -> PlayerData:
+	return season.career.plan_of(season.week).partner if season else null
 
 
 func _leave_tournament() -> void:

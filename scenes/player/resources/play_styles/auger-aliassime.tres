@@ -1,6 +1,12 @@
 [gd_resource type="Resource" script_class="AiPlayStyle" format=3 uid="uid://b2a62qphmwxnb"]
 
 [ext_resource type="Script" uid="uid://b8ajwhseg4rnn" path="res://scenes/player/resources/ai_play_style.gd" id="1"]
+[ext_resource type="Script" path="res://scenes/player/ai/scouting/game_pattern.gd" id="scout_script_p"]
+[ext_resource type="Script" path="res://scenes/player/ai/scouting/weak_spot.gd" id="scout_script_w"]
+[ext_resource type="Resource" path="res://scenes/player/ai/scouting/patterns/serve_down_the_t.tres" id="scout_serve_down_the_t"]
+[ext_resource type="Resource" path="res://scenes/player/ai/scouting/patterns/forehand_attack.tres" id="scout_forehand_attack"]
+[ext_resource type="Resource" path="res://scenes/player/ai/scouting/patterns/rush_the_net.tres" id="scout_rush_the_net"]
+[ext_resource type="Resource" path="res://scenes/player/ai/scouting/weak_spots/backhand.tres" id="scout_backhand"]
 
 [resource]
 script = ExtResource("1")
@@ -10,4 +16,6 @@ topspin = 0.52
 court_position = 0.1
 consistency = 0.75
 drop_shots = 0.12
+patterns = Array[ExtResource("scout_script_p")]([ExtResource("scout_serve_down_the_t"), ExtResource("scout_forehand_attack"), ExtResource("scout_rush_the_net")])
+weak_spots = Array[ExtResource("scout_script_w")]([ExtResource("scout_backhand")])
 preferred_pattern = 2

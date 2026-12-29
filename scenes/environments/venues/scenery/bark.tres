@@ -1,0 +1,20 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/pbr/concrete_034/concrete_034_color.jpg" id="color"]
+[ext_resource type="Texture2D" path="res://assets/textures/pbr/concrete_034/concrete_034_normalgl.jpg" id="normalgl"]
+[ext_resource type="Texture2D" path="res://assets/textures/pbr/concrete_034/concrete_034_roughness.jpg" id="roughness"]
+
+[resource]
+resource_name = "bark"
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.3, 0.24, 0.18, 1)
+albedo_texture = ExtResource("color")
+roughness = 1.0
+roughness_texture = ExtResource("roughness")
+normal_enabled = true
+normal_scale = 0.6
+normal_texture = ExtResource("normalgl")
+uv1_scale = Vector3(1.5, 1.5, 1.5)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 5

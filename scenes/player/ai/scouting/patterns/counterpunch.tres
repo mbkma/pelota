@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="GamePattern" format=3]
+
+[ext_resource type="Script" path="res://scenes/player/ai/scouting/game_pattern.gd" id="script"]
+
+[resource]
+script = ExtResource("script")
+kind = 13
+description = "Gets everything back from far behind the baseline."
+tip = "Use drop shots and angles, not only power."

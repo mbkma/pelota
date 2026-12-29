@@ -6,7 +6,8 @@
 ## when the opponent stands deep, the more the farther it is inside the court itself. It plays more
 ## to the opponent's weaker side, repeats the shots that have won points (see OpponentMemory),
 ## follows a shot out wide with one into the court it opened, and risks less or more by the score
-## (see PlayerMentalState.boldness).
+## (see PlayerMentalState.boldness). Most of all it follows the patterns of its own (see
+## GamePattern), so that its opponent can learn to expect them.
 class_name ShotPlanner
 extends RefCounted
 
@@ -63,6 +64,15 @@ const WEAK_SIDE_WEIGHT: float = 0.45
 const FIRST_SERVE_CHANCES: Vector3 = Vector3(0.45, 0.09, 0.46)
 const SECOND_SERVE_CHANCES: Vector3 = Vector3(0.36, 0.35, 0.29)
 const WEAK_SIDE_SERVE_WEIGHT: float = 0.3
+## What the player's patterns add (see GamePattern): to the chance of its favorite serve and lane,
+## to that of attacking its favorite ball (taken away from the others) and of a second serve
+const PATTERN_SERVE_WEIGHT: float = 1.0
+const PATTERN_LANE_WEIGHT: float = 1.3
+const PATTERN_ATTACK_CHANCE: float = 0.28
+const PATTERN_PATIENCE: float = 0.12
+const PATTERN_RETURN_CHANCE: float = 0.35
+const PATTERN_ANGLE_OPPORTUNITY: float = 0.25
+const PATTERN_DROP_FACTOR: float = 1.5
 
 
 ## Sets `context.intent`, then aims (see aim).
@@ -104,6 +114,7 @@ static func _choose_intent(context: AiPointContext) -> AiPointContext.ShotIntent
 	attack_probability += BOLD_ATTACK_CHANCE * context.boldness
 	if context.planned_side != 0.0:
 		attack_probability += PLANNED_ATTACK_CHANCE * context.difficulty.adaptation
+	attack_probability += _pattern_attack_chance(context)
 	attack_probability *= context.difficulty.attack_factor * CourtSurface.current.attack_factor
 	attack_probability *= 1.0 - context.depth_pressure
 	attack_probability *= context.attackable
@@ -113,6 +124,21 @@ static func _choose_intent(context: AiPointContext) -> AiPointContext.ShotIntent
 		if randf() < attack_probability
 		else AiPointContext.ShotIntent.NEUTRAL
 	)
+
+
+## What the player's patterns add to the chance to attack.
+static func _pattern_attack_chance(context: AiPointContext) -> float:
+	var habits: ScoutingReport = context.habits
+	var on_forehand: bool = context.ball_side == AiPointContext.BallSide.FOREHAND
+	var chance: float = habits.strength(GamePattern.Kind.FOREHAND_ATTACK)
+	chance *= PATTERN_ATTACK_CHANCE if on_forehand else -PATTERN_PATIENCE
+	chance -= habits.strength(GamePattern.Kind.COUNTERPUNCH) * PATTERN_PATIENCE
+	chance -= habits.strength(GamePattern.Kind.PATIENT_CROSS_COURT) * PATTERN_PATIENCE
+	if context.planned_side != 0.0:
+		chance += habits.strength(GamePattern.Kind.SERVE_WIDE) * PATTERN_ATTACK_CHANCE
+	if context.player.is_returning_serve() and context.player.session.is_second_serve():
+		chance += (habits.strength(GamePattern.Kind.ATTACK_SECOND_SERVES) * PATTERN_RETURN_CHANCE)
+	return chance
 
 
 static func _choose_lane(context: AiPointContext) -> AiPointContext.TargetLane:
@@ -146,6 +172,7 @@ static func _choose_lane(context: AiPointContext) -> AiPointContext.TargetLane:
 			else:
 				weights[AiPointContext.TargetLane.CROSS] += 0.08
 
+	_weigh_by_patterns(context, weights)
 	# The open court: the lane away from the opponent.
 	for lane in weights:
 		weights[lane] = maxf(weights[lane], 0.01)
@@ -162,6 +189,30 @@ static func _choose_lane(context: AiPointContext) -> AiPointContext.TargetLane:
 		if roll < 0.0:
 			return lane
 	return AiPointContext.TargetLane.DOWN_THE_LINE
+
+
+## Adds the lanes the player's patterns ask for.
+static func _weigh_by_patterns(
+	context: AiPointContext, weights: Dictionary[AiPointContext.TargetLane, float]
+) -> void:
+	var habits: ScoutingReport = context.habits
+	var is_attack: bool = context.intent == AiPointContext.ShotIntent.ATTACK
+	if context.ball_side == AiPointContext.BallSide.BACKHAND:
+		if context.intent != AiPointContext.ShotIntent.SAFE:
+			weights[AiPointContext.TargetLane.DOWN_THE_LINE] += (
+				habits.strength(GamePattern.Kind.BACKHAND_DOWN_THE_LINE) * PATTERN_LANE_WEIGHT
+			)
+	if is_attack:
+		return
+	weights[AiPointContext.TargetLane.CROSS] += (
+		habits.strength(GamePattern.Kind.PATIENT_CROSS_COURT) * PATTERN_LANE_WEIGHT
+	)
+	for lane: AiPointContext.TargetLane in weights:
+		var side: float = context.lane_side(lane)
+		if side != 0.0 and context.opponent_side(side) == AiPointContext.BallSide.BACKHAND:
+			weights[lane] += (
+				habits.strength(GamePattern.Kind.PIN_THE_BACKHAND) * PATTERN_LANE_WEIGHT
+			)
 
 
 ## Changes the weight of `lane` by what the player knows about its opponent and has planned.
@@ -198,6 +249,7 @@ static func _choose_serve_spot(context: AiPointContext) -> OpponentMemory.ServeS
 	chances[OpponentMemory.ServeSpot.T] += (
 		WEAK_SIDE_SERVE_WEIGHT * maxf(-wide_weakness, 0.0) * adaptation
 	)
+	chances += _pattern_serve_weights(context, wide_side)
 	var total: float = 0.0
 	for spot: OpponentMemory.ServeSpot in OpponentMemory.ServeSpot.values():
 		chances[spot] *= lerpf(
@@ -210,6 +262,24 @@ static func _choose_serve_spot(context: AiPointContext) -> OpponentMemory.ServeS
 		if roll < 0.0:
 			return spot
 	return OpponentMemory.ServeSpot.WIDE
+
+
+## What the player's patterns add to the chances of a serve down the T, at the body and wide (to
+## `wide_side`).
+static func _pattern_serve_weights(context: AiPointContext, wide_side: float) -> Vector3:
+	var weights := Vector3.ZERO
+	var habits: ScoutingReport = context.habits
+	if context.is_second_serve:
+		var backhand_is_wide: bool = (
+			context.opponent_side(wide_side) == AiPointContext.BallSide.BACKHAND
+		)
+		weights[OpponentMemory.ServeSpot.WIDE if backhand_is_wide else OpponentMemory.ServeSpot.T] = (
+			habits.strength(GamePattern.Kind.KICK_TO_BACKHAND)
+		)
+	else:
+		weights[OpponentMemory.ServeSpot.WIDE] = habits.strength(GamePattern.Kind.SERVE_WIDE)
+		weights[OpponentMemory.ServeSpot.T] = habits.strength(GamePattern.Kind.SERVE_DOWN_THE_T)
+	return weights * PATTERN_SERVE_WEIGHT
 
 
 ## Whether the ball is lobbed: over an opponent at the net, or high and deep to win time.
@@ -250,6 +320,7 @@ static func _plays_drop(context: AiPointContext) -> bool:
 		1.0
 	)
 	var chance: float = lerpf(DROP_CHANCE.x, DROP_CHANCE.y, closeness)
+	chance *= lerpf(1.0, PATTERN_DROP_FACTOR, context.habits.strength(GamePattern.Kind.DROP_SHOTS))
 	chance *= context.play_style.drop_shots * opponent_back * (1.0 - context.depth_pressure)
 	return randf() < chance
 
@@ -261,7 +332,9 @@ static func _plays_angle(context: AiPointContext) -> bool:
 		return false
 	if context.intent != AiPointContext.ShotIntent.ATTACK or context.is_volley():
 		return false
-	if context.opportunity < ANGLE_MIN_OPPORTUNITY or context.opponent_out_of_position > 0.5:
+	var loves_angles: float = context.habits.strength(GamePattern.Kind.SHORT_ANGLES)
+	var needed: float = ANGLE_MIN_OPPORTUNITY - PATTERN_ANGLE_OPPORTUNITY * loves_angles
+	if context.opportunity < needed or context.opponent_out_of_position > 0.5:
 		return false
 	return randf() < lerpf(ANGLE_CHANCE.x, ANGLE_CHANCE.y, context.play_style.aggression)
 

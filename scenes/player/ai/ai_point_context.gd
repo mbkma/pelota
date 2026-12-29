@@ -58,6 +58,10 @@ var boldness: float = 0.0
 ## Side (sign of x) of the opponent's court the last shot was meant to open for this one; 0: none
 var planned_side: float = 0.0
 var play_style: AiPlayStyle
+## The patterns the player follows and its weak spots
+var habits: ScoutingReport
+## Shots the player has hit in this rally, the serve included
+var shots_played: int = 0
 ## Step the ball is met at; null for a serve.
 var closest_step: TrajectoryStep
 var is_serve: bool = false
@@ -109,6 +113,7 @@ func _init(target_player: Player, step: TrajectoryStep, opponent_memory: Opponen
 	difficulty = GameplaySettings.get_ai_difficulty(target_player)
 	boldness = target_player.mental_state.boldness * difficulty.adaptation
 	play_style = target_player.player_data.play_style
+	habits = ScoutingReport.of(target_player.player_data)
 	closest_step = step
 	is_serve = step == null
 	is_second_serve = is_serve and target_player.session.is_second_serve()
@@ -194,6 +199,22 @@ func is_volley() -> bool:
 
 func is_smash() -> bool:
 	return closest_step != null and closest_step.is_smash_contact()
+
+
+## How much the player's weak spots spread the shot (share added), and the share of its pace they
+## leave.
+func weak_error_growth() -> float:
+	var growth: float = 0.0
+	for spot in habits.weak_spots:
+		growth += spot.error_growth * spot.share(self)
+	return growth
+
+
+func weak_pace_share() -> float:
+	var pace: float = 1.0
+	for spot in habits.weak_spots:
+		pace -= spot.pace_loss * spot.share(self)
+	return pace
 
 
 ## Side of the opponent a ball to `side` (sign of x) of its court comes to

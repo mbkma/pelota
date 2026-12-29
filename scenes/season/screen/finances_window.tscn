@@ -1,0 +1,67 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://addons/maaacks_game_template/base/nodes/windows/overlaid_window.tscn" id="1"]
+[ext_resource type="Script" path="res://scenes/season/screen/finances_window.gd" id="2"]
+
+[node name="FinancesWindow" instance=ExtResource("1")]
+script = ExtResource("2")
+custom_minimum_size = Vector2(1060, 760)
+offset_left = -530.0
+offset_top = -380.0
+offset_right = 530.0
+offset_bottom = 380.0
+update_content = true
+close_button_text = "Close"
+title = "Finances"
+title_font_size = 26
+
+[node name="BodyMargin" parent="ContentContainer/BoxContainer" index="1"]
+layout_mode = 2
+visible = false
+
+[node name="Finances" type="HBoxContainer" parent="ContentContainer/BoxContainer" index="2"]
+layout_mode = 2
+theme_override_constants/separation = 40
+size_flags_vertical = 3
+
+[node name="Sums" type="VBoxContainer" parent="ContentContainer/BoxContainer/Finances"]
+layout_mode = 2
+theme_override_constants/separation = 12
+size_flags_horizontal = 3
+
+[node name="TitleLabel" type="Label" parent="ContentContainer/BoxContainer/Finances/Sums"]
+layout_mode = 2
+text = "BY KIND"
+theme_type_variation = &"CardTitleLabel"
+
+[node name="Table" type="GridContainer" parent="ContentContainer/BoxContainer/Finances/Sums"]
+unique_name_in_owner = true
+layout_mode = 2
+columns = 3
+theme_override_constants/h_separation = 28
+theme_override_constants/v_separation = 8
+
+[node name="Latest" type="VBoxContainer" parent="ContentContainer/BoxContainer/Finances"]
+layout_mode = 2
+theme_override_constants/separation = 12
+size_flags_horizontal = 3
+
+[node name="TitleLabel" type="Label" parent="ContentContainer/BoxContainer/Finances/Latest"]
+layout_mode = 2
+text = "LATEST BOOKINGS"
+theme_type_variation = &"CardTitleLabel"
+
+[node name="Scroll" type="ScrollContainer" parent="ContentContainer/BoxContainer/Finances/Latest"]
+layout_mode = 2
+follow_focus = true
+horizontal_scroll_mode = 0
+size_flags_vertical = 3
+focus_mode = 2
+
+[node name="Bookings" type="GridContainer" parent="ContentContainer/BoxContainer/Finances/Latest/Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+columns = 3
+theme_override_constants/h_separation = 18
+theme_override_constants/v_separation = 6
+size_flags_horizontal = 3

@@ -98,7 +98,61 @@ script = ExtResource("2_clip")
 animation = &"fils_backhand_drop_down"
 stroke_types = Array[int]([5])
 
+[sub_resource type="Resource" id="StrokeClip_fils_forehand_2"]
+script = ExtResource("2_clip")
+animation = &"fils_forehand_2"
+stroke_types = Array[int]([0])
+version = 1
+
+[sub_resource type="Resource" id="StrokeClip_fils_forehand_2_down"]
+script = ExtResource("2_clip")
+animation = &"fils_forehand_2_down"
+stroke_types = Array[int]([0])
+version = 1
+
+[sub_resource type="Resource" id="StrokeClip_fils_forehand_2_up"]
+script = ExtResource("2_clip")
+animation = &"fils_forehand_2_up"
+stroke_types = Array[int]([0])
+version = 1
+
+[sub_resource type="Resource" id="StrokeClip_fils_forehand_3"]
+script = ExtResource("2_clip")
+animation = &"fils_forehand_3"
+stroke_types = Array[int]([0])
+version = 2
+
+[sub_resource type="Resource" id="StrokeClip_fils_forehand_3_down"]
+script = ExtResource("2_clip")
+animation = &"fils_forehand_3_down"
+stroke_types = Array[int]([0])
+version = 2
+
+[sub_resource type="Resource" id="StrokeClip_fils_forehand_3_up"]
+script = ExtResource("2_clip")
+animation = &"fils_forehand_3_up"
+stroke_types = Array[int]([0])
+version = 2
+
+[sub_resource type="Resource" id="StrokeClip_fils_backhand_2"]
+script = ExtResource("2_clip")
+animation = &"fils_backhand_2"
+stroke_types = Array[int]([2])
+version = 1
+
+[sub_resource type="Resource" id="StrokeClip_fils_backhand_2_down"]
+script = ExtResource("2_clip")
+animation = &"fils_backhand_2_down"
+stroke_types = Array[int]([2])
+version = 1
+
+[sub_resource type="Resource" id="StrokeClip_fils_backhand_2_up"]
+script = ExtResource("2_clip")
+animation = &"fils_backhand_2_up"
+stroke_types = Array[int]([2])
+version = 1
+
 [resource]
 script = ExtResource("1_style")
-clips = Array[ExtResource("2_clip")]([SubResource("StrokeClip_fils_forehand"), SubResource("StrokeClip_fils_forehand_down"), SubResource("StrokeClip_fils_forehand_up"), SubResource("StrokeClip_fils_backhand"), SubResource("StrokeClip_fils_backhand_down"), SubResource("StrokeClip_fils_backhand_up"), SubResource("StrokeClip_fils_serve"), SubResource("StrokeClip_sinner_forehand_volley"), SubResource("StrokeClip_sinner_forehand_volley_down"), SubResource("StrokeClip_sinner_forehand_volley_up"), SubResource("StrokeClip_sinner_backhand_volley"), SubResource("StrokeClip_sinner_backhand_volley_down"), SubResource("StrokeClip_sinner_backhand_volley_up"), SubResource("StrokeClip_fils_backhand_slice"), SubResource("StrokeClip_fils_backhand_slice_down"), SubResource("StrokeClip_sinner_forehand_drop"), SubResource("StrokeClip_sinner_forehand_drop_down"), SubResource("StrokeClip_fils_backhand_drop"), SubResource("StrokeClip_fils_backhand_drop_down")])
+clips = Array[ExtResource("2_clip")]([SubResource("StrokeClip_fils_forehand"), SubResource("StrokeClip_fils_forehand_down"), SubResource("StrokeClip_fils_forehand_up"), SubResource("StrokeClip_fils_backhand"), SubResource("StrokeClip_fils_backhand_down"), SubResource("StrokeClip_fils_backhand_up"), SubResource("StrokeClip_fils_serve"), SubResource("StrokeClip_sinner_forehand_volley"), SubResource("StrokeClip_sinner_forehand_volley_down"), SubResource("StrokeClip_sinner_forehand_volley_up"), SubResource("StrokeClip_sinner_backhand_volley"), SubResource("StrokeClip_sinner_backhand_volley_down"), SubResource("StrokeClip_sinner_backhand_volley_up"), SubResource("StrokeClip_fils_backhand_slice"), SubResource("StrokeClip_fils_backhand_slice_down"), SubResource("StrokeClip_sinner_forehand_drop"), SubResource("StrokeClip_sinner_forehand_drop_down"), SubResource("StrokeClip_fils_backhand_drop"), SubResource("StrokeClip_fils_backhand_drop_down"), SubResource("StrokeClip_fils_forehand_2"), SubResource("StrokeClip_fils_forehand_2_down"), SubResource("StrokeClip_fils_forehand_2_up"), SubResource("StrokeClip_fils_forehand_3"), SubResource("StrokeClip_fils_forehand_3_down"), SubResource("StrokeClip_fils_forehand_3_up"), SubResource("StrokeClip_fils_backhand_2"), SubResource("StrokeClip_fils_backhand_2_down"), SubResource("StrokeClip_fils_backhand_2_up")])
 serve_bounce = &"fils_serve_bounce"

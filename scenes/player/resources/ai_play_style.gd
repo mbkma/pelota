@@ -20,5 +20,9 @@ enum PreferredPattern {
 ## How often it plays drop shots when the opponent stands deep: hardly ever at 0, whenever there is
 ## a good chance for one at 1.
 @export_range(0.0, 1.0, 0.01) var drop_shots: float = 0.3
+## What the player does again and again, and where it is weak; empty: what fits its ratings (see
+## ScoutingReport)
+@export var patterns: Array[GamePattern] = []
+@export var weak_spots: Array[WeakSpot] = []
 ## Hidden tactical pattern preference to make players recognizable.
 @export_storage var preferred_pattern: PreferredPattern = PreferredPattern.RANDOM

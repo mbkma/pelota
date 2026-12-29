@@ -72,7 +72,7 @@ func test_match_on_grass() -> void:
 func test_net_play() -> void:
 	get_tree().physics_frame.connect(_watch_swings)
 	get_tree().node_added.connect(_watch_player)
-	await _play(8, "alcaraz", "federer", NET_PLAY_POINTS)
+	await _play(2, "alcaraz", "federer", NET_PLAY_POINTS)
 	get_tree().physics_frame.disconnect(_watch_swings)
 	get_tree().node_added.disconnect(_watch_player)
 	print(
@@ -93,7 +93,9 @@ func test_season_match_counts() -> void:
 	seed(4)
 	var players: Array[PlayerData] = GlobalGameData.get_ranked_players()
 	GlobalGameData.start_season(players[0])
-	GlobalGameData.season.event_index = 6
+	var berlin: TournamentInfo = load("res://scenes/tournament/events/berlin_cup.tres")
+	GlobalGameData.season.week = berlin.week
+	GlobalGameData.season.enter(berlin)
 	GlobalGameData.start_season_event()
 	var own_match: TournamentMatch = GlobalGameData.tournament.player_match()
 	var opponent: PlayerData = own_match.opponent_of(players[0])
@@ -122,6 +124,36 @@ func test_season_match_counts() -> void:
 	check(own_match.is_played(), "the tournament has the result")
 	check(not SavedMatch.load_saved(SavedMatch.Slot.SEASON), "nothing left to continue")
 	check_equal(Season.load_saved().tournament.current_round, 1, "the round is saved")
+
+
+## Only the key moments of a match are played: the statistics have the points in between, too, and
+## the opponent learns from the match.
+func test_key_moments() -> void:
+	seed(6)
+	var draft := PlayerDraft.new()
+	draft.country = NamePools.load_pools().of_country("GER")
+	draft.archetype = load("res://scenes/menus/create_player/archetypes/all_court.tres")
+	draft.racket = PlayerGenerator.racket_names()[0]
+	draft.pick_name([])
+	var player: PlayerData = draft.build()
+	GlobalGameData.start_season(player)
+	var season: Season = GlobalGameData.season
+	var info: TournamentInfo = load("res://scenes/tournament/events/adelaide_trophy.tres")
+	season.key_moments_only = true
+	season.enter(info)
+	GlobalGameData.start_season_event()
+	GlobalGameData.tournament.best_of_sets = 1
+	var opponent: PlayerData = GlobalGameData.tournament.player_match().opponent_of(player)
+	season.career.playbook.pick(season, season.career.rules.tactics[-1], opponent)
+	GlobalGameData.prepare_tournament_match()
+	await _play_on(1000)
+	var data: MatchData = _manager.match_data
+	check(data.score.is_match_over(), "the match is over")
+	var won: int = data.statistics[0].total_points_won + data.statistics[1].total_points_won
+	check(won > _points.size(), "%d of %d points were played" % [_points.size(), won])
+	var study: OpponentStudy = season.entry_of(opponent).study
+	check(study != null and study.plans.size() == 1, "the opponent has seen the plan")
+	check(season.career.playbook.plan == null, "the next match needs a new plan")
 
 
 ## Plays a match of one set, at most `max_points` of it; `random_seed` repeats it.

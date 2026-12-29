@@ -12,6 +12,11 @@ enum ServeType {
 ## Share of a stroke's spin a player without and with full spin skill gets on the ball
 const SPIN_SKILL_SHARE: Vector2 = Vector2(0.6, 1.1)
 
+## How much more the difference between a skill and that of an average professional counts than the
+## skill itself: training shows in the pace of the strokes.
+const SKILL_CONTRAST: float = 2.4
+const AVERAGE_SKILL: float = 0.78
+
 # Rally speed, before the timing share: Hawk-Eye tracking of the Australian Open has rally balls
 # cross the net ~0.55 m above the cord and peak at ~1.7 m, which takes ~125-130 km/h off the
 # racket with moderate topspin.
@@ -78,12 +83,25 @@ func create_rally_stroke(
 	return stroke
 
 
+## Speed (km/h) of a well-timed rally stroke with full charge, forehand or backhand, by `skill01`
+func full_stroke_speed(is_backhand: bool, skill01: float) -> float:
+	var rally: Vector2 = backhand_speed if is_backhand else forehand_speed
+	var attack: Vector2 = backhand_attack if is_backhand else forehand_attack
+	return (_pace_by_skill(rally, skill01) + _pace_by_skill(attack, skill01)) * 3.6
+
+
+## Speed (km/h) of a well-timed flat first serve by `skill01`
+func full_serve_speed(skill01: float) -> float:
+	return _pace_by_skill(GameConstants.SERVE_SPEED, skill01) * 3.6
+
+
 ## The perfectly timed serve of `player`; the second serve is slower.
 func create_serve(player: Player, type: ServeType) -> Stroke:
 	var stroke := Stroke.new()
 	stroke.stroke_type = Stroke.StrokeType.SERVE
 	stroke.stroke_power = (
-		_by_skill(GameConstants.SERVE_SPEED, player.stats.serve_power01()) * serve_speed_share[type]
+		_pace_by_skill(GameConstants.SERVE_SPEED, player.stats.serve_power01())
+		* serve_speed_share[type]
 	)
 	if player.session.is_second_serve():
 		stroke.stroke_power *= second_serve_speed_factor
@@ -106,7 +124,7 @@ func _set_volley(stroke: Stroke, stats: PlayerRuntimeStats, is_forehand: bool) -
 	stroke.stroke_type = (
 		Stroke.StrokeType.FOREHAND_VOLLEY if is_forehand else Stroke.StrokeType.BACKHAND_VOLLEY
 	)
-	stroke.stroke_power = _by_skill(GameConstants.VOLLEY_PUNCH_SPEED, stats.volley01())
+	stroke.stroke_power = _pace_by_skill(GameConstants.VOLLEY_PUNCH_SPEED, stats.volley01())
 	stroke.attack_power = GameConstants.VOLLEY_PUT_AWAY_PACE
 	stroke.stroke_spin = GameConstants.VOLLEY_SPIN
 
@@ -114,8 +132,8 @@ func _set_volley(stroke: Stroke, stats: PlayerRuntimeStats, is_forehand: bool) -
 ## A smash is hit like a serve; how well the ball is met decides what comes of its pace.
 func _set_smash(stroke: Stroke, stats: PlayerRuntimeStats) -> void:
 	stroke.stroke_type = Stroke.StrokeType.SMASH
-	stroke.stroke_power = _by_skill(GameConstants.SMASH_SPEED, stats.volley01())
-	stroke.attack_power = _by_skill(GameConstants.SMASH_ATTACK, stats.serve_power01())
+	stroke.stroke_power = _pace_by_skill(GameConstants.SMASH_SPEED, stats.volley01())
+	stroke.attack_power = _pace_by_skill(GameConstants.SMASH_ATTACK, stats.serve_power01())
 	stroke.stroke_spin = GameConstants.SMASH_SPIN
 
 
@@ -154,22 +172,22 @@ func _set_drop_shot(stroke: Stroke, player: Player, is_forehand: bool) -> void:
 func _set_forehand(stroke: Stroke, stats: PlayerRuntimeStats) -> void:
 	var skill: float = stats.shot_side_skill01(false)
 	stroke.stroke_type = Stroke.StrokeType.FOREHAND
-	stroke.stroke_power = _by_skill(forehand_speed, skill)
-	stroke.attack_power = _by_skill(forehand_attack, skill)
+	stroke.stroke_power = _pace_by_skill(forehand_speed, skill)
+	stroke.attack_power = _pace_by_skill(forehand_attack, skill)
 	stroke.stroke_spin = GameConstants.FOREHAND_SPIN
 
 
 func _set_backhand(stroke: Stroke, stats: PlayerRuntimeStats) -> void:
 	var skill: float = stats.shot_side_skill01(true)
 	stroke.stroke_type = Stroke.StrokeType.BACKHAND
-	stroke.stroke_power = _by_skill(backhand_speed, skill)
-	stroke.attack_power = _by_skill(backhand_attack, skill)
+	stroke.stroke_power = _pace_by_skill(backhand_speed, skill)
+	stroke.attack_power = _pace_by_skill(backhand_attack, skill)
 	stroke.stroke_spin = GameConstants.BACKHAND_SPIN
 
 
 func _set_slice(stroke: Stroke, stats: PlayerRuntimeStats) -> void:
 	stroke.stroke_type = Stroke.StrokeType.BACKHAND_SLICE
-	stroke.stroke_power = _by_skill(slice_speed, stats.shot_side_skill01(true))
+	stroke.stroke_power = _pace_by_skill(slice_speed, stats.shot_side_skill01(true))
 	stroke.attack_power = slice_attack
 	stroke.stroke_spin = GameConstants.BACKHAND_SLICE_SPIN
 
@@ -183,3 +201,9 @@ static func _spin_share(player: Player, stroke_type: Stroke.StrokeType) -> float
 
 static func _by_skill(speed_range: Vector2, skill: float) -> float:
 	return lerpf(speed_range.x, speed_range.y, skill)
+
+
+## The pace of `speed_range` a stroke of `skill` has (see SKILL_CONTRAST).
+static func _pace_by_skill(speed_range: Vector2, skill: float) -> float:
+	var contrast: float = AVERAGE_SKILL + (skill - AVERAGE_SKILL) * SKILL_CONTRAST
+	return _by_skill(speed_range, clampf(contrast, 0.0, 1.15))

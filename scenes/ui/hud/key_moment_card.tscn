@@ -1,0 +1,53 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://resources/themes/us_open_tv.tres" id="theme"]
+[ext_resource type="Script" path="res://scenes/ui/hud/key_moment_card.gd" id="1"]
+
+[node name="KeyMomentCard" type="PanelContainer"]
+script = ExtResource("1")
+theme = ExtResource("theme")
+custom_minimum_size = Vector2(640, 0)
+mouse_filter = 2
+
+[node name="Rows" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Band" type="PanelContainer" parent="Rows"]
+layout_mode = 2
+theme_type_variation = &"YellowBand"
+
+[node name="TitleLabel" type="Label" parent="Rows/Band"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "BREAK POINT"
+theme_type_variation = &"BandLabel"
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+
+[node name="Margin" type="MarginContainer" parent="Rows"]
+layout_mode = 2
+theme_override_constants/margin_left = 36
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 36
+theme_override_constants/margin_bottom = 26
+
+[node name="Content" type="VBoxContainer" parent="Rows/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="SituationLabel" type="Label" parent="Rows/Margin/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Text"
+theme_type_variation = &"BoldLabel"
+theme_override_font_sizes/font_size = 34
+horizontal_alignment = 1
+
+[node name="NoteLabel" type="Label" parent="Rows/Margin/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Text"
+theme_type_variation = &"MutedLabel"
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1

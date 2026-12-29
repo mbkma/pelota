@@ -1,0 +1,65 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/season/screen/staff_card.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/tournament/draw/country_flag.tscn" id="2"]
+
+[node name="StaffCard" type="PanelContainer"]
+script = ExtResource("1")
+theme_type_variation = &"DrawCard"
+size_flags_horizontal = 3
+
+[node name="Box" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Head" type="HBoxContainer" parent="Box"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Flag" parent="Box/Head" instance=ExtResource("2")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="NameLabel" type="Label" parent="Box/Head"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "C. Alcaraz"
+theme_type_variation = &"BoldLabel"
+theme_override_font_sizes/font_size = 20
+size_flags_horizontal = 3
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="Facts" type="HBoxContainer" parent="Box"]
+layout_mode = 2
+
+[node name="StrengthLabel" type="Label" parent="Box/Facts"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "+25%"
+theme_type_variation = &"BoldLabel"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.349, 0.675, 0.725, 1)
+size_flags_horizontal = 3
+
+[node name="WageLabel" type="Label" parent="Box/Facts"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "$1,000"
+theme_type_variation = &"MutedLabel"
+theme_override_font_sizes/font_size = 17
+
+[node name="CharacterLabel" type="Label" parent="Box"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Demanding"
+theme_type_variation = &"MutedLabel"
+theme_override_font_sizes/font_size = 16
+clip_text = true
+text_overrun_behavior = 3
+mouse_filter = 0
+
+[node name="HireButton" type="Button" parent="Box"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Hire"

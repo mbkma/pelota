@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Skill" format=3]
+
+[ext_resource type="Script" path="res://scenes/season/career/skill.gd" id="skill"]
+[ext_resource type="Resource" path="res://scenes/training/drills/lessons/aiming.tres" id="drill"]
+
+[resource]
+script = ExtResource("skill")
+display_name = "Forehand"
+ratings = Array[StringName]([&"forehand", &"topspin_skill"])
+trainer = 0
+effort = 18.0
+drill = ExtResource("drill")

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="WeakSpot" format=3]
+
+[ext_resource type="Script" path="res://scenes/player/ai/scouting/weak_spot.gd" id="script"]
+
+[resource]
+script = ExtResource("script")
+kind = 2
+description = "High balls to the backhand are trouble."
+tip = "Loop the ball high to the backhand, or serve with kick."
+error_growth = 0.75
+pace_loss = 0.1

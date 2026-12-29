@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Personality" format=3]
+
+[ext_resource type="Script" path="res://scenes/season/career/personality.gd" id="script"]
+
+[resource]
+script = ExtResource("script")
+display_name = "Caring"
+description = "Looks after you. Hates to see you play hurt or worn out."
+per_week = 0.3
+health_week = 2.0
+needed_rest = 2.0
+per_win = 0.3
+exhausted = -4.0
+played_injured = -8.0
+good_words = "You listen to your body. That is how careers get long."
+usual_words = "Do not forget to rest now and then."
+bad_words = "You are ruining yourself, and you do not listen to me."

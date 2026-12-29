@@ -10,3 +10,5 @@ seed_count = 8
 best_of_sets = 3
 points = Array[int]([1500, 1000, 600, 300])
 qualified_only = true
+prize_money = Array[int]([3000000, 1500000, 700000, 350000])
+travel_cost = 6000

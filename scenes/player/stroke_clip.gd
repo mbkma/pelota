@@ -6,7 +6,8 @@ extends Resource
 
 ## How the feet stand to the net at contact: OPEN side by side, the chest turned against the hips,
 ## CLOSED the front foot stepped in toward the ball, the hips turned along. ANY plays for both.
-enum Stance { ANY, OPEN, CLOSED }
+## RUNNING is hit at full speed, far out to the side, the player running on through the ball.
+enum Stance { ANY, OPEN, CLOSED, RUNNING }
 
 ## Animation in the player AnimationLibrary. Must have a `hit` marker
 ## and must be an input of the StrokeSelect transition in the player AnimationTree.
@@ -26,10 +27,10 @@ func supports(stroke_type: Stroke.StrokeType) -> bool:
 
 
 func has_stance(wanted: Stance) -> bool:
-	return stance == Stance.ANY or stance == wanted
+	return stance == wanted or stance == Stance.ANY and wanted != Stance.RUNNING
 
 
 ## Whether this clip plays in the same situations as `other`, so that a player's own one replaces it
 ## (at whatever contact height).
 func replaces(other: StrokeClip) -> bool:
-	return (stance == Stance.ANY or stance == other.stance) and other.stroke_types.all(supports)
+	return has_stance(other.stance) and other.stroke_types.all(supports)

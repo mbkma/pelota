@@ -1,6 +1,12 @@
 [gd_resource type="Resource" script_class="AiPlayStyle" format=3 uid="uid://cxki0cdlem2gd"]
 
 [ext_resource type="Script" uid="uid://b8ajwhseg4rnn" path="res://scenes/player/resources/ai_play_style.gd" id="1"]
+[ext_resource type="Script" path="res://scenes/player/ai/scouting/game_pattern.gd" id="scout_script_p"]
+[ext_resource type="Script" path="res://scenes/player/ai/scouting/weak_spot.gd" id="scout_script_w"]
+[ext_resource type="Resource" path="res://scenes/player/ai/scouting/patterns/heavy_topspin.tres" id="scout_heavy_topspin"]
+[ext_resource type="Resource" path="res://scenes/player/ai/scouting/patterns/pin_the_backhand.tres" id="scout_pin_the_backhand"]
+[ext_resource type="Resource" path="res://scenes/player/ai/scouting/patterns/serve_wide.tres" id="scout_serve_wide"]
+[ext_resource type="Resource" path="res://scenes/player/ai/scouting/weak_spots/second_serve.tres" id="scout_second_serve"]
 
 [resource]
 script = ExtResource("1")
@@ -10,4 +16,6 @@ topspin = 0.98
 court_position = 0.72
 consistency = 0.9
 drop_shots = 0.4
+patterns = Array[ExtResource("scout_script_p")]([ExtResource("scout_heavy_topspin"), ExtResource("scout_pin_the_backhand"), ExtResource("scout_serve_wide")])
+weak_spots = Array[ExtResource("scout_script_w")]([ExtResource("scout_second_serve")])
 preferred_pattern = 1

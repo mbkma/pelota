@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="WeakSpot" format=3]
+
+[ext_resource type="Script" path="res://scenes/player/ai/scouting/weak_spot.gd" id="script"]
+
+[resource]
+script = ExtResource("script")
+kind = 5
+description = "Uncomfortable moving forward."
+tip = "Lure them in with drop shots and short slices."
+error_growth = 0.75
+pace_loss = 0.08

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="StaffMember" format=3]
+
+[ext_resource type="Script" path="res://scenes/season/career/staff_member.gd" id="member"]
+[ext_resource type="Resource" path="res://scenes/season/career/personalities/caring.tres" id="personality"]
+
+[resource]
+script = ExtResource("member")
+full_name = "Lena Hofer"
+country_code = "AUT"
+role = 2
+strength = 0.25
+wage = 1500
+needed_rank = 0
+personality = ExtResource("personality")

@@ -3,6 +3,13 @@
 class_name PlayerRuntimeStats
 extends RefCounted
 
+## Side skill that leaves the precision as it is, and the precision a better or worse one adds
+const AVERAGE_SIDE_SKILL: float = 0.78
+const SIDE_PRECISION: float = 0.7
+
+## Stat points the player plays better in this match, e.g. by following the plan for it
+var extra_form: float = 0.0
+
 var _base: PlayerStatsProfile
 var _mental_state: PlayerMentalState
 ## Added to the precision, in [-1, 1]
@@ -13,6 +20,11 @@ func _init(profile: PlayerStatsProfile, mental_state: PlayerMentalState, form: f
 	_base = profile
 	_mental_state = mental_state
 	_form01 = form / 100.0
+
+
+## Goes on with the ratings of `profile`.
+func change_profile(profile: PlayerStatsProfile) -> void:
+	_base = profile
 
 
 func stamina_capacity() -> float:
@@ -74,6 +86,14 @@ func rally_precision01(stamina01: float, is_return: bool, is_volley: bool) -> fl
 	return precision
 
 
+## The same for a groundstroke on one side: a player whose forehand is better than its backhand hits
+## it closer to where it aims, too.
+func side_precision01(stamina01: float, is_return: bool, is_backhand: bool) -> float:
+	var side: float = shot_side_skill01(is_backhand) - AVERAGE_SIDE_SKILL
+	var precision: float = rally_precision01(stamina01, is_return, false)
+	return clampf(precision + side * SIDE_PRECISION, 0.0, 1.0)
+
+
 ## Volley technique: sets the pace of volleys.
 func volley01() -> float:
 	return _base.volley01()
@@ -91,4 +111,4 @@ func tactical_net_play01() -> float:
 
 
 func _in_form(skill01: float) -> float:
-	return clampf(skill01 + _form01, 0.0, 1.0)
+	return clampf(skill01 + _form01 + extra_form / 100.0, 0.0, 1.0)

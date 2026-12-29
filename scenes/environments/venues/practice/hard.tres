@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="Venue" format=3]
+
+[ext_resource type="Script" path="res://scenes/environments/venues/venue.gd" id="venue"]
+[ext_resource type="Texture2D" path="res://scenes/environments/venues/tour/towel.png" id="towel"]
+
+[resource]
+script = ExtResource("venue")
+display_name = "Training Ground"
+court_name = ""
+surface = 0
+stadium_path = "res://scenes/environments/venues/practice/stadium.tscn"
+seating_path = "res://scenes/environments/venues/practice/seating.res"
+day_light_path = "res://scenes/environments/venues/practice/light/day.lmbake"
+boards_path = "res://scenes/environments/us_open/tour_logos.png"
+towel = ExtResource("towel")
+press_share = 0.0
+is_practice = true
+is_court_painted = true
+drawn_court_color = Color(0.13, 0.3, 0.6, 1)
+drawn_surround_color = Color(0.2, 0.44, 0.33, 1)
+drawn_wall_color = Color(0.06, 0.2, 0.15, 1)
+prop_color = Color(0.06, 0.2, 0.15, 1)
+seat_color = Color(0.5, 0.5, 0.5, 1)
+wall_color = Color(0.06, 0.2, 0.15, 1)
+trim_color = Color(0.06, 0.2, 0.15, 1)
+canvas_color = Color(0.94, 0.94, 0.92, 1)
+panel_color = Color(0.033, 0.11, 0.083, 1)
+panel_edge_color = Color(0.13, 0.3, 0.6, 1)
+caption_color = Color(0.609, 0.685, 0.82, 1)

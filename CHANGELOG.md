@@ -11,7 +11,34 @@
   and get dirty on clay and grass.
 - **Clay and grass courts.** Each surface has its own bounce, speed, sliding, sounds and tactics of
   the CPU. Pick a stadium in the player selection.
-- **Season.** Twelve tournaments in a year, with ranking points to defend, form and a rival.
+- **Career.** Plan every week of the year in the calendar: choose which of 36 tournaments you enter,
+  train nine skills, look after your health or rest. Invite other players to train with you, who say
+  no more often the better they are ranked. Hire a coach, fitness trainer, physio, mental coach and
+  manager, sign sponsors with goals to reach, take decisions, and read about it all in the newspaper.
+  There are ranking points to defend, form and a rival. Seasons saved before go on as a career.
+- **A player of your own.** Create one with name, country, playing style, strokes and look, and start at
+  the age of 17 outside the top 100, with qualifying for the bigger tournaments and lucky losers.
+- **A tour that changes.** Players retire and invented young talents arrive. A rivalry has its history,
+  in the newspaper and before the match. At the end of the season there is a Nations Cup for teams, and
+  every four years an Olympic tournament.
+- **Match plans.** Learn eight tactics, take one into the match and play better the more you follow it.
+  Opponents remember what you showed them.
+- **Key moments only.** Step in for break, set and match points, close sets, tiebreaks and the deciding
+  set; the points in between are simulated.
+- **Goals, team and injuries.** Agree on goals for every season, win the trust of a team with
+  characters of their own, and decide whether to play with an injury, with a medical timeout in the match.
+- **Opponents with patterns and weak spots.** Every CPU player repeats what it likes, such as the serve
+  out wide, the backhand down the line or the way to the net, and struggles somewhere: with high balls,
+  on the run, in long rallies. A scouting report before the match, in the draw and in the pause menu
+  tells you what to expect and where to attack, and what the match has shown so far.
+- **Your career on court.** Stamina wears down over a long match, and a player who comes with little
+  energy starts tired: slower feet, later reactions, wilder shots. Trained strokes are faster and more
+  precise, and the skills show their pace in km/h.
+- **Smaller tournaments of their own.** Thirty tournaments with their own colors, boards and crowds, in
+  five new stadiums: a club court for Challengers, a stand in the middle of a town, a ring, an arena for
+  the Masters and an indoor hall. Ten of them can be picked for a single match.
+- **Training courts.** Training takes place on a ground with fenced courts among trees, on hard court,
+  clay or grass; in a career on the surface of your next tournament.
 - **Roger Federer.** With his own face, one-handed backhand, forehand, slice and serve. He and Rafael
   Nadal are listed as retired players at the end of the player selection.
 - **Net play.** CPU players follow short balls to the net and volley there, and some serve and
@@ -21,6 +48,11 @@
 - **No more swings at nothing.** Players run through a ball they are late for and stretch for it, and
   do not swing at one they cannot reach. They no longer lob without need.
 - **Eyes on the ball.** The ball kids and the whole stand follow the ball with their heads.
+- **The whole top 20 with their own strokes.** Forehands, backhands and serves of all twenty are
+  captured from the real players, most of them in several versions, and all their faces but
+  Vacherot's are painted. Medvedev has two more forehands.
+- **Strokes on the run.** A ball reached only at full speed is hit running, with a forehand and a
+  two-handed backhand of their own, and the player runs on through it.
 - **Full strokes.** Every stroke now has its whole follow-through: the racket swings out, the weight
   goes over onto the front foot and the player recovers. Hit on the run, too, it has its own legs and
   stance. The rackets of the backhands follow the path seen in slow-motion videos.

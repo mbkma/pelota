@@ -1,0 +1,54 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/environments/venues/hall/meshes/courtside.res" id="1_cqlns"]
+[ext_resource type="ArrayMesh" path="res://scenes/environments/venues/hall/meshes/bowl.res" id="2_lt2an"]
+[ext_resource type="ArrayMesh" path="res://scenes/environments/venues/hall/meshes/roof.res" id="3_qbppc"]
+[ext_resource type="ArrayMesh" path="res://scenes/environments/venues/hall/meshes/facade.res" id="4_cp5p0"]
+[ext_resource type="Script" path="res://scenes/environments/stadium_seats.gd" id="5_y2mc2"]
+[ext_resource type="Resource" path="res://scenes/environments/venues/hall/seating.res" id="6_cojxp"]
+[ext_resource type="ArrayMesh" path="res://scenes/environments/venues/hall/meshes/seat.res" id="7_3lb4d"]
+[ext_resource type="Material" path="res://scenes/environments/venues/hall/materials/video_board.tres" id="8_0nbi2"]
+[ext_resource type="ArrayMesh" path="res://scenes/environments/venues/hall/meshes/video_board_frames.res" id="9_mbbf2"]
+[ext_resource type="ArrayMesh" path="res://scenes/environments/venues/hall/meshes/logos.res" id="10_xj4ov"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_njb7r"]
+material = ExtResource("8_0nbi2")
+
+[node name="Hall" type="Node3D" unique_id=296566678]
+
+[node name="Courtside" type="MeshInstance3D" parent="." unique_id=1483118757]
+mesh = ExtResource("1_cqlns")
+
+[node name="Bowl" type="MeshInstance3D" parent="." unique_id=120504537]
+mesh = ExtResource("2_lt2an")
+
+[node name="Roof" type="MeshInstance3D" parent="." unique_id=1674640645]
+mesh = ExtResource("3_qbppc")
+
+[node name="Facade" type="MeshInstance3D" parent="." unique_id=232099730]
+mesh = ExtResource("4_cp5p0")
+
+[node name="Seats" type="Node3D" parent="." unique_id=327531147]
+script = ExtResource("5_y2mc2")
+seating = ExtResource("6_cojxp")
+seat_mesh = ExtResource("7_3lb4d")
+
+[node name="VideoBoards" type="Node3D" parent="." unique_id=788512918]
+
+[node name="Screen0" type="MeshInstance3D" parent="VideoBoards" unique_id=963649924]
+transform = Transform3D(-8.6, 0, 0, 0, 4.8, 0, 0, 0, -1, -0.75, 17.4, 32.460003)
+cast_shadow = 0
+instance_shader_parameters/aspect = 1.7916666749450891
+mesh = SubResource("QuadMesh_njb7r")
+
+[node name="Screen1" type="MeshInstance3D" parent="VideoBoards" unique_id=1791112815]
+transform = Transform3D(8.6, 0, 0, 0, 4.8, 0, 0, 0, 1, -0.75, 17.4, -32.460003)
+cast_shadow = 0
+instance_shader_parameters/aspect = 1.7916666749450891
+mesh = SubResource("QuadMesh_njb7r")
+
+[node name="VideoBoardFrames" type="MeshInstance3D" parent="." unique_id=1193241074]
+mesh = ExtResource("9_mbbf2")
+
+[node name="Logos" type="MeshInstance3D" parent="." unique_id=1031884674]
+mesh = ExtResource("10_xj4ov")

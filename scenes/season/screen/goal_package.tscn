@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/season/screen/goal_package.gd" id="1"]
+
+[node name="GoalPackage" type="PanelContainer"]
+script = ExtResource("1")
+theme_type_variation = &"DrawCard"
+size_flags_horizontal = 3
+
+[node name="Box" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="NameLabel" type="Label" parent="Box"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Title"
+theme_type_variation = &"BoldLabel"
+theme_override_font_sizes/font_size = 26
+horizontal_alignment = 1
+
+[node name="Line" type="HSeparator" parent="Box"]
+layout_mode = 2
+
+[node name="Goals" type="VBoxContainer" parent="Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 10
+size_flags_vertical = 3
+
+[node name="WorthLabel" type="Label" parent="Box"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Text"
+theme_type_variation = &"MutedLabel"
+theme_override_font_sizes/font_size = 18
+autowrap_mode = 3
+horizontal_alignment = 1
+
+[node name="AgreeButton" type="Button" parent="Box"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Agree"
+custom_minimum_size = Vector2(0, 52)

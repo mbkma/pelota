@@ -38,6 +38,10 @@ const SWEAT_DROP_BURST_TIME: float = 0.3
 const OPEN_FOREHAND_RUN: float = 1.8
 const OPEN_FOREHAND_TIME: float = 0.95
 const OPEN_BACKHAND_TIME: float = 0.7
+## A ball farther than this (m) to the side of where the player reaches standing, which it only gets
+## to at this average speed (m/s) or faster, is hit on the run
+const RUNNING_STROKE_RUN: float = 2.2
+const RUNNING_STROKE_SPEED: float = 3.2
 ## Distance (m) to the side a ball is met at without a step
 const STANDING_REACH: float = 0.8
 ## Seconds the body takes to turn
@@ -261,7 +265,7 @@ func load_stroke_style(style: StrokeStyle) -> void:
 
 ## Chooses the stance and the version of the stroke once for every `ball` coming in (null: none in
 ## play), as soon as the opponent has hit it. The stance is chosen by how far and how soon it passes
-## the player (see OPEN_FOREHAND_RUN).
+## the player (see OPEN_FOREHAND_RUN and RUNNING_STROKE_RUN).
 func update_stance(ball: Ball) -> void:
 	var incoming: bool = (
 		is_instance_valid(ball) and ball.velocity.z * signf(global_position.z) > 0.0
@@ -278,7 +282,7 @@ func _choose_stance(ball: Ball) -> void:
 		if step.bounces > 1:
 			break
 		passing = step
-		if absf(step.point.z) >= absf(global_position.z):
+		if step.point.z * signf(global_position.z) >= absf(global_position.z):
 			break
 	if not passing:
 		return
@@ -287,6 +291,9 @@ func _choose_stance(ball: Ball) -> void:
 	if side > 0.0:
 		is_open = side - STANDING_REACH > OPEN_FOREHAND_RUN or passing.time < OPEN_FOREHAND_TIME
 	stance = StrokeClip.Stance.OPEN if is_open else StrokeClip.Stance.CLOSED
+	var run: float = absf(side) - STANDING_REACH
+	if run > RUNNING_STROKE_RUN and run > RUNNING_STROKE_SPEED * passing.time:
+		stance = StrokeClip.Stance.RUNNING
 
 
 ## Picks the versions the player hits its strokes in: those of the rally for the ball coming in, and
@@ -430,7 +437,7 @@ func get_stroke_blend(stroke: Stroke) -> StrokeBlend:
 	var clips: Array[StrokeClip] = _swung_clips.filter(
 		func(clip: StrokeClip) -> bool: return clip.supports(stroke.swung_type())
 	)
-	clips = clips.filter(func(clip: StrokeClip) -> bool: return clip.has_stance(stance))
+	clips = _of_stance(clips)
 	assert(not clips.is_empty(), "Model: no StrokeClip for stroke type %d" % stroke.stroke_type)
 	clips = _of_one_version(clips, stroke)
 	if not stroke.step:
@@ -448,6 +455,19 @@ func get_stroke_blend(stroke: Stroke) -> StrokeBlend:
 			var weight: float = inverse_lerp(low_height, high_height, height)
 			return StrokeBlend.new(clips[i - 1], clips[i], weight)
 	return StrokeBlend.new(clips[-1], clips[-1], 0.0)
+
+
+## Those of the `clips` of one kind of stroke that are hit in the player's stance. A stroke there is
+## no running clip for (e.g. a slice) is hit on the run like one in an open stance.
+func _of_stance(clips: Array[StrokeClip]) -> Array[StrokeClip]:
+	var fitting: Array[StrokeClip] = clips.filter(
+		func(clip: StrokeClip) -> bool: return clip.has_stance(stance)
+	)
+	if fitting.is_empty() and stance == StrokeClip.Stance.RUNNING:
+		return clips.filter(
+			func(clip: StrokeClip) -> bool: return clip.has_stance(StrokeClip.Stance.OPEN)
+		)
+	return fitting
 
 
 ## Those of the `clips` of one kind of stroke that are of the version the player swings now.

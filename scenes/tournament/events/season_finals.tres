@@ -2,15 +2,14 @@
 
 [ext_resource type="Script" path="res://scenes/tournament/tournament_info.gd" id="info"]
 [ext_resource type="Resource" path="res://scenes/tournament/categories/finals.tres" id="category"]
-[ext_resource type="Resource" path="res://scenes/environments/venues/us_open.tres" id="venue"]
+[ext_resource type="Resource" path="res://scenes/environments/venues/tour/season_finals.tres" id="venue"]
 
 [resource]
 script = ExtResource("info")
 display_name = "Season Finals"
 location = "Turin, Italy"
 country_code = "ITA"
-month = "Nov"
+week = 43
 category = ExtResource("category")
 surface = 0
 venue = ExtResource("venue")
-has_venue_boards = false

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Tactic" format=3]
+
+[ext_resource type="Script" path="res://scenes/season/career/tactics/tactic.gd" id="script"]
+
+[resource]
+script = ExtResource("script")
+kind = 4
+display_name = "Come to the Net"
+description = "Come forward behind a good ball and play at the net."
+advice = "Against players who do not pass well"
+full_share = 0.4
+own_ratings = Array[StringName]([&"volley_skill", &"net_play"])
+their_ratings = Array[StringName]([&"accuracy", &"timing"])

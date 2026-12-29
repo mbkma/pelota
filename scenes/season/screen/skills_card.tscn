@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/season/screen/skills_card.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/season/screen/skill_row.tscn" id="2"]
+
+[node name="SkillsCard" type="PanelContainer"]
+script = ExtResource("1")
+theme_type_variation = &"SideCard"
+row_scene = ExtResource("2")
+
+[node name="Box" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Head" type="HBoxContainer" parent="Box"]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="Box/Head"]
+layout_mode = 2
+text = "SKILLS"
+theme_type_variation = &"CardTitleLabel"
+size_flags_horizontal = 3
+
+[node name="ChangeTitle" type="Label" parent="Box/Head"]
+layout_mode = 2
+text = "this season"
+theme_type_variation = &"MutedLabel"
+
+[node name="Rows" type="VBoxContainer" parent="Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 1

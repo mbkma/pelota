@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="CareerEvent" format=3]
+
+[ext_resource type="Script" path="res://scenes/season/career/career_event.gd" id="event"]
+[ext_resource type="Script" path="res://scenes/season/career/career_choice.gd" id="choice"]
+
+[sub_resource type="Resource" id="choice_0"]
+script = ExtResource("choice")
+title = "Open It Yourself"
+popularity = 5.0
+energy = -8.0
+
+[sub_resource type="Resource" id="choice_1"]
+script = ExtResource("choice")
+title = "Send Your Greetings"
+popularity = 1.0
+
+[resource]
+script = ExtResource("event")
+title = "Your Own Centre Court"
+description = "The club where you learned to play names its centre court after you."
+choices = Array[ExtResource("choice")]([SubResource("choice_0"), SubResource("choice_1")])
+lowest_popularity = 35.0

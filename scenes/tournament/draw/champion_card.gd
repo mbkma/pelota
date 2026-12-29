@@ -13,6 +13,8 @@ func show_champion(tournament: Tournament) -> void:
 	var champion: PlayerData = tournament.champion()
 	_avatar.show_player(champion)
 	_title_label.text = tr("%s CHAMPION") % tr(tournament.info.display_name).to_upper()
+	if tournament.is_qualifying():
+		_title_label.text = tr("IN THE MAIN DRAW")
 	_name_label.text = champion.full_name()
 	_flag.country_code = champion.country_code
 	_country_label.text = champion.country

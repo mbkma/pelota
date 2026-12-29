@@ -85,7 +85,8 @@ func _on_set_break_started(set_number: int) -> void:
 
 func _on_continue_pressed() -> void:
 	if match_manager.current_state == MatchManager.MatchState.GAME_OVER:
-		SceneLoader.load_scene(tournament_scene_path)
+		var category: TournamentCategory = GlobalGameData.tournament.info.category
+		SceneLoader.load_scene(category.screen(tournament_scene_path))
 		return
 	_continue_button.visible = false
 	_title_label.text = tr("Match Statistics")

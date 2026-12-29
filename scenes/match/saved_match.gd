@@ -63,7 +63,12 @@ func save() -> void:
 
 ## Whether this is the match of `player` against `opponent`.
 func is_between(player: PlayerData, opponent: PlayerData) -> bool:
-	return players.size() == 2 and players[0] == player and players[1] == opponent
+	return players.size() == 2 and _is_same(players[0], player) and _is_same(players[1], opponent)
+
+
+## A player invented for a career is saved with the match and with the season: two copies.
+static func _is_same(saved: PlayerData, player: PlayerData) -> bool:
+	return saved == player or saved.full_name() == player.full_name()
 
 
 ## The score as on a scoreboard, from player 1's side (e.g. "6-4 2-3").

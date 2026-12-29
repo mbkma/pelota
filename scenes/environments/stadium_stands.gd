@@ -68,7 +68,7 @@ func build_rows(geometry: FlatGeometry, tier: StadiumTier) -> void:
 				true,
 				0.03
 			)
-	for edge in _shape.edge_count():
+	for edge in range(_shape.edge_count()).filter(_shape.builds):
 		var aisles: PackedFloat32Array = _aisles(tier, edge)
 		for t in aisles:
 			if t > 0.0:
@@ -77,6 +77,25 @@ func build_rows(geometry: FlatGeometry, tier: StadiumTier) -> void:
 			_build_aisle(geometry, tier, edge, 0.0)
 		for row in tier.rows:
 			add_row_seats(tier, edge, row, aisles)
+
+
+## Closes the ends of a tier built along the sides only (see StadiumShape.sides_only) with walls
+## down to the ground.
+func close_ends(geometry: FlatGeometry, tier: StadiumTier, material: String) -> void:
+	for edge in range(_shape.edge_count()).filter(_shape.builds):
+		for end in 2:
+			var facing: Vector2 = _shape.directions[edge] * (1.0 if end == 1 else -1.0)
+			for row in tier.rows:
+				var front: float = tier.row_front(row)
+				var height: float = tier.row_height(row)
+				geometry.quad(
+					_materials[material],
+					_shape.point(edge + end, front, 0.0),
+					_shape.point(edge + end, front + tier.depth, 0.0),
+					_shape.point(edge + end, front + tier.depth, height),
+					_shape.point(edge + end, front, height),
+					Vector3(facing.x, 0.0, facing.y)
+				)
 
 
 ## Interior aisles of `edge` in `tier`, as shares along the edge (0 to 1).

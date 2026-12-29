@@ -16,6 +16,12 @@
 [ext_resource type="Resource" path="res://scenes/player/resources/return_styles/twirl.tres" id="return_style"]
 [ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/federer.tres" id="stroke_style"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/faces/federer.png" id="face"]
+[ext_resource type="Script" path="res://scenes/player/ai/scouting/game_pattern.gd" id="scout_script_p"]
+[ext_resource type="Script" path="res://scenes/player/ai/scouting/weak_spot.gd" id="scout_script_w"]
+[ext_resource type="Resource" path="res://scenes/player/ai/scouting/patterns/sliced_backhand.tres" id="scout_sliced_backhand"]
+[ext_resource type="Resource" path="res://scenes/player/ai/scouting/patterns/rush_the_net.tres" id="scout_rush_the_net"]
+[ext_resource type="Resource" path="res://scenes/player/ai/scouting/patterns/serve_wide.tres" id="scout_serve_wide"]
+[ext_resource type="Resource" path="res://scenes/player/ai/scouting/weak_spots/high_balls.tres" id="scout_high_balls"]
 
 [sub_resource type="Resource" id="KitLogo_chest_left"]
 script = ExtResource("logo_script")
@@ -67,6 +73,8 @@ topspin = 0.66
 court_position = -0.35
 consistency = 0.84
 drop_shots = 0.6
+patterns = Array[ExtResource("scout_script_p")]([ExtResource("scout_sliced_backhand"), ExtResource("scout_rush_the_net"), ExtResource("scout_serve_wide")])
+weak_spots = Array[ExtResource("scout_script_w")]([ExtResource("scout_high_balls")])
 
 [sub_resource type="Resource" id="Resource_b8k06"]
 script = ExtResource("4_txhwo")

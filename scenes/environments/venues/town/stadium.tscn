@@ -1,0 +1,65 @@
+[gd_scene format=4]
+
+[ext_resource type="ArrayMesh" path="res://scenes/environments/venues/town/meshes/courtside.res" id="1_gnkxo"]
+[ext_resource type="ArrayMesh" path="res://scenes/environments/venues/town/meshes/bowl.res" id="2_ey7wj"]
+[ext_resource type="ArrayMesh" path="res://scenes/environments/venues/town/meshes/roof.res" id="3_rylg3"]
+[ext_resource type="ArrayMesh" path="res://scenes/environments/venues/town/meshes/facade.res" id="4_2au5o"]
+[ext_resource type="Script" path="res://scenes/environments/stadium_seats.gd" id="5_e70b6"]
+[ext_resource type="Resource" path="res://scenes/environments/venues/town/seating.res" id="6_sqgw8"]
+[ext_resource type="ArrayMesh" path="res://scenes/environments/venues/town/meshes/seat.res" id="7_rybjy"]
+[ext_resource type="Material" path="res://scenes/environments/venues/town/materials/video_board.tres" id="8_gy3fp"]
+[ext_resource type="ArrayMesh" path="res://scenes/environments/venues/town/meshes/video_board_frames.res" id="9_y5nmu"]
+[ext_resource type="ArrayMesh" path="res://scenes/environments/venues/town/meshes/logos.res" id="10_e10bn"]
+[ext_resource type="ArrayMesh" path="res://scenes/environments/venues/town/meshes/grounds.res" id="11_2agcd"]
+[ext_resource type="Script" path="res://scenes/environments/venues/scenery_instances.gd" id="12_vycds"]
+[ext_resource type="ArrayMesh" path="res://scenes/environments/venues/town/meshes/tree.res" id="13_d6vib"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_412lt"]
+material = ExtResource("8_gy3fp")
+
+[node name="Town" type="Node3D" unique_id=1578937296]
+
+[node name="Courtside" type="MeshInstance3D" parent="." unique_id=913704397]
+mesh = ExtResource("1_gnkxo")
+
+[node name="Bowl" type="MeshInstance3D" parent="." unique_id=1199355799]
+mesh = ExtResource("2_ey7wj")
+
+[node name="Roof" type="MeshInstance3D" parent="." unique_id=1744469095]
+mesh = ExtResource("3_rylg3")
+
+[node name="Facade" type="MeshInstance3D" parent="." unique_id=901475904]
+mesh = ExtResource("4_2au5o")
+
+[node name="Seats" type="Node3D" parent="." unique_id=1986220385]
+script = ExtResource("5_e70b6")
+seating = ExtResource("6_sqgw8")
+seat_mesh = ExtResource("7_rybjy")
+
+[node name="VideoBoards" type="Node3D" parent="." unique_id=375116467]
+
+[node name="Screen0" type="MeshInstance3D" parent="VideoBoards" unique_id=1010198976]
+transform = Transform3D(-4.4651103, 0, -0.66797364, 0, 3.4, 0, 4.007842, 0, -0.74418503, 23.990028, 9.6, 26.72713)
+cast_shadow = 0
+instance_shader_parameters/aspect = 1.7647058328542755
+mesh = SubResource("QuadMesh_412lt")
+
+[node name="Screen1" type="MeshInstance3D" parent="VideoBoards" unique_id=2070880180]
+transform = Transform3D(4.3419704, 0, 0.69015473, 0, 3.4, 0, -4.1409283, 0, 0.7236617, -25.489807, 9.6, -26.727337)
+cast_shadow = 0
+instance_shader_parameters/aspect = 1.7647058328542755
+mesh = SubResource("QuadMesh_412lt")
+
+[node name="VideoBoardFrames" type="MeshInstance3D" parent="." unique_id=1374558742]
+mesh = ExtResource("9_y5nmu")
+
+[node name="Logos" type="MeshInstance3D" parent="." unique_id=1103945310]
+mesh = ExtResource("10_e10bn")
+
+[node name="Grounds" type="MeshInstance3D" parent="." unique_id=1470101882]
+mesh = ExtResource("11_2agcd")
+
+[node name="Trees" type="Node3D" parent="." unique_id=854677015]
+script = ExtResource("12_vycds")
+mesh = ExtResource("13_d6vib")
+places = PackedVector4Array(-16.542763, 59.24173, 0.861076, 3.4945345, -40.696312, -19.717281, 0.94714767, 6.229558, -49.925056, 10.887505, 0.8233228, 5.6692348, -48.605774, -3.4567451, 0.8578593, 5.3439837, -17.726044, -53.280487, 1.0073546, 5.432781, -47.3863, 43.40573, 1.2987041, 1.6434503, -48.21647, -18.958202, 0.76186365, 3.6832943, -7.7683144, 44.513542, 0.8313501, 2.5461414, 35.707314, 24.798416, 1.2833326, 3.6651077, -25.462553, -60.82405, 0.92907643, 3.2178063, 45.37188, 49.76336, 1.2187753, 4.575957, 38.94066, -22.532467, 1.210729, 5.5990634, -37.143604, 2.1960602, 1.146249, 6.246558, 41.46144, -60.093124, 1.2426562, 1.0166692, 30.020576, 58.421463, 1.3304551, 1.509147, 45.259712, 46.26956, 1.153892, 5.24879, 12.488106, 42.980484, 0.95707417, 5.9863043, 40.883865, 50.857567, 1.0917509, 3.3807192, 39.3722, -41.909252, 1.0132536, 6.0798006, -13.097561, -58.325863, 1.1651778, 4.1435285, 40.866974, 57.447502, 1.0690883, 1.1756213, -35.71286, 24.384003, 1.1701071, 2.3616545, -40.99783, 2.5193825, 0.82825184, 5.9712634, -41.733685, 21.802048, 0.7597334, 6.0966954, -21.220955, 58.155815, 0.7814021, 4.1133513, -37.669827, 44.725983, 1.0849054, 6.152831, -42.841923, -14.595787, 0.9315938, 3.3174942, 46.670967, 52.774582, 1.2452267, 2.6663773, -45.964546, 27.687325, 0.906517, 0.7288515, 27.233429, 52.759575, 1.2996452, 4.242284, -24.384447, 52.818092, 0.7955673, 4.4795427, 32.202644, 47.91696, 0.8587171, 5.5265975, -33.05947, -3.6438866, 1.3031056, 4.7371697, -42.336723, -36.28544, 0.8679422, 0.30350116, -44.51449, 25.571411, 0.9857811, 5.231368, -47.445557, 23.500992, 1.1592271, 0.77121145, -50.585423, -37.358063, 0.8434205, 5.2397714, 35.006958, 12.47422, 1.1134655, 1.8965203, -2.745018, 59.09813, 1.1110947, 2.3091705, 14.3265, 42.522903, 1.3442595, 0.9594431, 36.26976, 48.523438, 0.8514665, 1.443575, 32.715263, -13.711929, 0.776898, 1.6861684, 41.48008, 27.113312, 1.0442345, 3.9508188, -39.598816, 58.08493, 0.9341066, 1.2243804, -41.952797, -7.3228607, 1.2842147, 4.20786, -25.60391, -53.40224, 1.1866391, 3.5860186, 42.289955, -9.447308, 1.1427318, 2.2969892, 2.2971573, -49.026577, 1.2012717, 1.0023508, -19.95679, 60.115532, 1.1237752, 1.4753219, -10.457241, 44.519196, 1.1891106, 3.9863083, -49.030926, 43.68374, 1.1417532, 6.0943694, 9.633736, 59.45543, 1.3433363, 3.239086, -34.80183, 28.68612, 0.8919022, 4.07948, 21.111984, -47.884743, 0.9840334, 0.119783126, -12.071228, 49.5632, 1.1302807, 2.1040092, -49.553593, -18.594585, 1.0450764, 0.5170464, -21.494865, 51.495056, 0.97325873, 4.9710813, -8.589363, -52.86767, 0.99832714, 3.4124186, -44.617764, -19.924301, 1.135736, 0.2575843, 46.61203, -60.704445, 1.2206712, 5.6135497, -11.863789, -49.76364, 1.113131, 4.3349338, -32.807274, 9.324944, 1.2649994, 1.8950211, 10.612854, -58.882904, 1.1734943, 4.7611313, 42.541214, -44.672268, 0.8476788, 5.5286493, 20.244377, -58.931587, 0.79706633, 0.53889936, -16.28048, -59.962555, 1.0926862, 5.0709414, -44.715595, 3.523903, 1.3270202, 0.55593276, -48.739117, 26.790176, 1.1215837, 1.2108015, 51.689537, -51.437782, 0.7672743, 6.2243366, -22.194565, 42.717392, 0.9707589, 4.783476, -29.244732, 47.40393, 0.87916964, 2.6885376, 37.839653, 20.343147, 0.7555019, 1.3581977, 47.970116, -59.51743, 0.94020414, 0.58629507, -12.23365, 52.749786, 1.3142056, 0.42348343, -34.341393, 3.0791168, 0.76854575, 6.0836782, 44.87329, 9.407188, 0.92156607, 4.461436, 10.795654, 46.16575, 1.1316366, 1.7717446, -38.025978, -24.499199, 0.9747833, 4.3685265, 46.94374, 3.426834, 0.913023, 2.798647, -38.674213, 6.3820114, 1.1897434, 0.33785248)

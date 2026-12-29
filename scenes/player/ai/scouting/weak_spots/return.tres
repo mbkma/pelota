@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="WeakSpot" format=3]
+
+[ext_resource type="Script" path="res://scenes/player/ai/scouting/weak_spot.gd" id="script"]
+
+[resource]
+script = ExtResource("script")
+kind = 8
+description = "Returns are often weak."
+tip = "Serve boldly, and look for the short return."
+error_growth = 0.5
+pace_loss = 0.08

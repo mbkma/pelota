@@ -1,0 +1,18 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/pbr/grass_005/grass_005_color.jpg" id="color"]
+[ext_resource type="Texture2D" path="res://assets/textures/pbr/grass_005/grass_005_normalgl.jpg" id="normalgl"]
+
+[resource]
+resource_name = "lawn"
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.6, 0.56, 0.46, 1)
+albedo_texture = ExtResource("color")
+roughness = 0.95
+normal_enabled = true
+normal_scale = 0.6
+normal_texture = ExtResource("normalgl")
+uv1_scale = Vector3(0.35, 0.35, 0.35)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 5

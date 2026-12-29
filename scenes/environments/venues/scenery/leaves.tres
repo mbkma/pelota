@@ -1,0 +1,16 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/scenery/leaves.png" id="1"]
+
+[resource]
+resource_name = "leaves"
+transparency = 2
+alpha_scissor_threshold = 0.45
+alpha_antialiasing_mode = 0
+cull_mode = 2
+vertex_color_use_as_albedo = true
+albedo_color = Color(1.5, 1.45, 1.3, 1)
+albedo_texture = ExtResource("1")
+backlight_enabled = true
+backlight = Color(0.16, 0.24, 0.06, 1)
+roughness = 0.75

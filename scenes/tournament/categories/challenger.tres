@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TournamentCategory" format=3]
+
+[ext_resource type="Script" path="res://scenes/tournament/tournament_category.gd" id="category"]
+
+[resource]
+script = ExtResource("category")
+display_name = "Challenger"
+draw_size = 32
+seed_count = 8
+best_of_sets = 3
+points = Array[int]([125, 75, 45, 22, 10, 0])
+is_small = true
+prize_money = Array[int]([35000, 20000, 12000, 7000, 4000, 2000])
+travel_cost = 2500
+best_rank = 51

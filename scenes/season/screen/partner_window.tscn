@@ -1,0 +1,57 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://addons/maaacks_game_template/base/nodes/windows/overlaid_window.tscn" id="1"]
+[ext_resource type="Script" path="res://scenes/season/screen/partner_window.gd" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/season/screen/partner_row.tscn" id="3"]
+
+[node name="PartnerWindow" instance=ExtResource("1")]
+script = ExtResource("2")
+custom_minimum_size = Vector2(920, 900)
+offset_left = -460.0
+offset_top = -450.0
+offset_right = 460.0
+offset_bottom = 450.0
+update_content = true
+close_button_text = "Back"
+title = "Invite a Training Partner"
+title_font_size = 26
+row_scene = ExtResource("3")
+
+[node name="BodyMargin" parent="ContentContainer/BoxContainer" index="1"]
+layout_mode = 2
+visible = false
+
+[node name="Partners" type="VBoxContainer" parent="ContentContainer/BoxContainer" index="2"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+
+[node name="AnswerLabel" type="Label" parent="ContentContainer/BoxContainer/Partners"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Description"
+theme_override_font_sizes/font_size = 19
+autowrap_mode = 3
+theme_override_colors/font_color = Color(1, 0.714, 0.196, 1)
+custom_minimum_size = Vector2(0, 54)
+
+[node name="Scroll" type="ScrollContainer" parent="ContentContainer/BoxContainer/Partners"]
+unique_name_in_owner = true
+layout_mode = 2
+follow_focus = true
+horizontal_scroll_mode = 0
+size_flags_vertical = 3
+
+[node name="ListMargin" type="MarginContainer" parent="ContentContainer/BoxContainer/Partners/Scroll"]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 4
+size_flags_horizontal = 3
+
+[node name="List" type="VBoxContainer" parent="ContentContainer/BoxContainer/Partners/Scroll/ListMargin"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+size_flags_horizontal = 3

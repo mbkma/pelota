@@ -1,0 +1,91 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/season/screen/finances_card.gd" id="1"]
+
+[node name="FinancesCard" type="PanelContainer"]
+script = ExtResource("1")
+theme_type_variation = &"SideCard"
+
+[node name="Box" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="TitleLabel" type="Label" parent="Box"]
+layout_mode = 2
+text = "FINANCES"
+theme_type_variation = &"CardTitleLabel"
+
+[node name="BalanceLabel" type="Label" parent="Box"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "$0"
+theme_type_variation = &"BoldLabel"
+theme_override_font_sizes/font_size = 32
+
+[node name="IncomeRow" type="HBoxContainer" parent="Box"]
+layout_mode = 2
+
+[node name="NameLabel" type="Label" parent="Box/IncomeRow"]
+layout_mode = 2
+text = "Earned this season"
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 17
+
+[node name="IncomeLabel" type="Label" parent="Box/IncomeRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "$0"
+theme_type_variation = &"BoldLabel"
+theme_override_font_sizes/font_size = 17
+
+[node name="SpentRow" type="HBoxContainer" parent="Box"]
+layout_mode = 2
+
+[node name="NameLabel" type="Label" parent="Box/SpentRow"]
+layout_mode = 2
+text = "Spent this season"
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 17
+
+[node name="SpentLabel" type="Label" parent="Box/SpentRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "$0"
+theme_type_variation = &"BoldLabel"
+theme_override_font_sizes/font_size = 17
+
+[node name="WeeklyRow" type="HBoxContainer" parent="Box"]
+layout_mode = 2
+
+[node name="NameLabel" type="Label" parent="Box/WeeklyRow"]
+layout_mode = 2
+text = "Sponsors and wages per week"
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 17
+
+[node name="WeeklyLabel" type="Label" parent="Box/WeeklyRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "$0"
+theme_type_variation = &"BoldLabel"
+theme_override_font_sizes/font_size = 17
+
+[node name="Space" type="Control" parent="Box"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Buttons" type="HBoxContainer" parent="Box"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="SponsorsButton" type="Button" parent="Box/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Sponsors"
+size_flags_horizontal = 3
+
+[node name="DetailsButton" type="Button" parent="Box/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "All Bookings"
+size_flags_horizontal = 3

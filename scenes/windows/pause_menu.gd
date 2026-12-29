@@ -12,6 +12,8 @@ extends OverlaidWindow
 @export var menu_container_node_path: NodePath = ^".."
 ## The match statistics shown by the Match Stats button; the button is hidden without them.
 @export_node_path(&"MatchStatsPanel") var match_stats_panel_path: NodePath
+## Who there is to scout for the Scouting button; the button is hidden without anybody.
+@export_node_path(&"MatchScout") var match_scout_path: NodePath
 ## Whether the Controllers window can hand player 2 to a device (not in training, nor in a
 ## tournament, where the opponent is always the CPU)
 @export var opponent_controllable: bool = true
@@ -31,6 +33,10 @@ var main_menu_confirmation: ConfirmationOverlaidWindow = get_node(main_menu_conf
 @onready var match_stats_button = %MatchStatsButton
 @onready var camera_view_control: ListOptionControl = %CameraViewControl
 @onready var match_stats_panel: MatchStatsPanel = get_node_or_null(match_stats_panel_path)
+@onready var match_scout: MatchScout = get_node_or_null(match_scout_path)
+@onready var scouting_button: Button = %ScoutingButton
+@onready var medical_button: Button = %MedicalButton
+@onready var scouting_window: ScoutingWindow = %ScoutingWindow
 @onready var main_menu_button = %MainMenuButton
 @onready var controllers_window: ControllersWindow = %ControllersWindow
 @onready var exit_button = %ExitButton
@@ -134,6 +140,22 @@ func _refresh_match_stats_button() -> void:
 	match_stats_button.visible = match_stats_panel != null and not match_stats_panel.visible
 
 
+## Devices change during a match: there is a CPU opponent to scout or there is none.
+func _refresh_scouting_button() -> void:
+	scouting_button.visible = match_scout != null and match_scout.scouted_player() != null
+
+
+## In a match of a career played with an injury, once.
+func _refresh_medical_button() -> void:
+	var season: Season = GlobalGameData.season
+	medical_button.visible = (
+		match_scout != null
+		and season != null
+		and season.tournament != null
+		and InjuryCare.can_be_treated(season.career)
+	)
+
+
 func _ready() -> void:
 	_refresh_exit_button()
 	_refresh_options_button()
@@ -145,6 +167,10 @@ func _ready() -> void:
 	exit_confirmation.confirmed.connect(_on_exit_confirmation_confirmed)
 	if Engine.is_editor_hint():
 		return
+	_refresh_scouting_button()
+	visibility_changed.connect(_refresh_scouting_button)
+	_refresh_medical_button()
+	visibility_changed.connect(_refresh_medical_button)
 	# The camera view is also set in the options, which open from this menu.
 	camera_view_control.setting_changed.connect(UiSettings.set_camera_view)
 	UiSettings.changed.connect(_refresh_camera_view)
@@ -165,6 +191,20 @@ func _on_match_stats_button_pressed() -> void:
 	await _show_window(match_stats_panel)
 	# The statistics take no focus, so none returns on its own (after _enable_focus).
 	match_stats_button.grab_focus.call_deferred()
+
+
+func _on_scouting_button_pressed() -> void:
+	var scouted: Player = match_scout.scouted_player()
+	scouting_window.open(scouted.player_data, match_scout.findings(scouted))
+	_show_window(scouting_window)
+
+
+func _on_medical_button_pressed() -> void:
+	var season: Season = GlobalGameData.season
+	season.career.is_treated = true
+	season.save()
+	match_scout.match_manager.player0.stats.change_profile(season.stats_of(season.player))
+	close()
 
 
 func _on_options_button_pressed() -> void:

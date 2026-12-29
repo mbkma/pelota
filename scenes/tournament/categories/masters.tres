@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="TournamentCategory" format=3]
 
 [ext_resource type="Script" path="res://scenes/tournament/tournament_category.gd" id="category"]
+[ext_resource type="Resource" path="res://scenes/tournament/categories/masters_qualifying.tres" id="qualifying"]
 
 [resource]
 script = ExtResource("category")
@@ -10,3 +11,8 @@ seed_count = 16
 best_of_sets = 3
 points = Array[int]([1000, 650, 400, 200, 100, 50, 10])
 qualified_only = false
+prize_money = Array[int]([1100000, 600000, 330000, 190000, 100000, 60000, 30000])
+travel_cost = 6000
+worst_rank = 64
+qualifying = ExtResource("qualifying")
+qualifying_rank = 150

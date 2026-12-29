@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Tactic" format=3]
+
+[ext_resource type="Script" path="res://scenes/season/career/tactics/tactic.gd" id="script"]
+
+[resource]
+script = ExtResource("script")
+kind = 3
+display_name = "Play the Forehand"
+description = "Send at least half of your shots to the forehand."
+advice = "Against a weak forehand"
+own_ratings = Array[StringName]([&"accuracy", &"consistency"])
+their_ratings = Array[StringName]([&"forehand"])

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="StaffMember" format=3]
+
+[ext_resource type="Script" path="res://scenes/season/career/staff_member.gd" id="member"]
+[ext_resource type="Resource" path="res://scenes/season/career/personalities/loyal.tres" id="personality"]
+[ext_resource type="Resource" path="res://scenes/season/career/skills/mental.tres" id="specialty"]
+
+[resource]
+script = ExtResource("member")
+full_name = "Andre Beaumont"
+country_code = "BEL"
+role = 3
+strength = 0.5
+wage = 4000
+needed_rank = 60
+personality = ExtResource("personality")
+specialty = ExtResource("specialty")

@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://igxs5vig1duc" path="res://assets/models/players/nakashima/nakashima.glb" id="7_h6yr6"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/faces/nakashima.png" id="face"]
 [ext_resource type="Resource" path="res://scenes/player/resources/return_styles/wide.tres" id="return_style"]
+[ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/nakashima.tres" id="stroke_style"]
 
 [sub_resource type="Resource" id="Resource_qsx7f"]
 script = ExtResource("2_w4yx0")
@@ -88,3 +89,4 @@ first_return_depth = 1.7
 second_return_depth = 0.9
 racket = ExtResource("3_aalhy")
 name_call = ExtResource("2_eg47a")
+stroke_style = ExtResource("stroke_style")

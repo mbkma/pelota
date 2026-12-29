@@ -9,21 +9,26 @@ const US_OPEN_PATH: String = "res://scenes/tournament/events/us_open.tres"
 @export var location: String = ""
 ## Three-letter code of the country, whose players the crowd is for
 @export var country_code: String = ""
-## Month it is played in, as on a calendar (e.g. "Aug")
-@export var month: String = ""
+## Week of the year in which it begins (see SeasonCalendar)
+@export_range(1, 48) var week: int = 1
+## The season it is held in first, and how many seasons go by until the next time
+@export var first_season: int = 1
+@export var every_seasons: int = 1
 @export var category: TournamentCategory
 @export var surface: CourtSurface.Type = CourtSurface.Type.HARD
 ## The stadium it is played in
 @export var venue: Venue
-## Whether the stadium shows its own boards; it shows the game's own at the tournaments that are
-## only guests there
-@export var has_venue_boards: bool = false
+
+
+## Whether it is held in the season `number`.
+func is_held_in(number: int) -> bool:
+	return number >= first_season and (number - first_season) % every_seasons == 0
 
 
 ## The Grand Slam tournament of `at_venue`.
 static func grand_slam(at_venue: Venue) -> TournamentInfo:
 	for info in SeasonCalendar.load_calendar().events:
-		if info.has_venue_boards and info.venue == at_venue:
+		if info.venue == at_venue:
 			return info
 	return us_open()
 

@@ -1,0 +1,93 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/season/national/tie_card.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/tournament/draw/country_flag.tscn" id="2"]
+
+[node name="TieCard" type="PanelContainer"]
+script = ExtResource("1")
+theme_type_variation = &"DrawCard"
+custom_minimum_size = Vector2(560, 220)
+size_flags_horizontal = 3
+
+[node name="Box" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="UpperRow" type="HBoxContainer" parent="Box"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="UpperFlag" parent="Box/UpperRow" instance=ExtResource("2")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="UpperNameLabel" type="Label" parent="Box/UpperRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Italy"
+theme_type_variation = &"BoldLabel"
+theme_override_font_sizes/font_size = 24
+size_flags_horizontal = 3
+
+[node name="UpperScoreLabel" type="Label" parent="Box/UpperRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "2"
+theme_type_variation = &"BoldLabel"
+theme_override_font_sizes/font_size = 26
+
+[node name="LowerRow" type="HBoxContainer" parent="Box"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="LowerFlag" parent="Box/LowerRow" instance=ExtResource("2")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="LowerNameLabel" type="Label" parent="Box/LowerRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Italy"
+theme_type_variation = &"BoldLabel"
+theme_override_font_sizes/font_size = 24
+size_flags_horizontal = 3
+
+[node name="LowerScoreLabel" type="Label" parent="Box/LowerRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "2"
+theme_type_variation = &"BoldLabel"
+theme_override_font_sizes/font_size = 26
+
+[node name="Line" type="HSeparator" parent="Box"]
+layout_mode = 2
+
+[node name="Singles" type="VBoxContainer" parent="Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Single1" type="Label" parent="Box/Singles"]
+layout_mode = 2
+text = "Text"
+theme_type_variation = &"MutedLabel"
+theme_override_font_sizes/font_size = 17
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="Single2" type="Label" parent="Box/Singles"]
+layout_mode = 2
+text = "Text"
+theme_type_variation = &"MutedLabel"
+theme_override_font_sizes/font_size = 17
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="Single3" type="Label" parent="Box/Singles"]
+layout_mode = 2
+text = "Text"
+theme_type_variation = &"MutedLabel"
+theme_override_font_sizes/font_size = 17
+clip_text = true
+text_overrun_behavior = 3

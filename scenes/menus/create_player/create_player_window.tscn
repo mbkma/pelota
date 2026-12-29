@@ -1,0 +1,316 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://addons/maaacks_game_template/base/nodes/windows/overlaid_window.tscn" id="1"]
+[ext_resource type="Script" path="res://scenes/menus/create_player/create_player_window.gd" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/menus/player_select_menu/player_preview.tscn" id="3"]
+[ext_resource type="Resource" path="res://scenes/menus/create_player/archetypes/aggressive.tres" id="aggressive"]
+[ext_resource type="Resource" path="res://scenes/menus/create_player/archetypes/baseliner.tres" id="baseliner"]
+[ext_resource type="Resource" path="res://scenes/menus/create_player/archetypes/counterpuncher.tres" id="counterpuncher"]
+[ext_resource type="Resource" path="res://scenes/menus/create_player/archetypes/big_server.tres" id="big_server"]
+[ext_resource type="Resource" path="res://scenes/menus/create_player/archetypes/all_court.tres" id="all_court"]
+[ext_resource type="Script" path="res://scenes/menus/create_player/player_archetype.gd" id="archetype"]
+
+[node name="CreatePlayerWindow" instance=ExtResource("1")]
+script = ExtResource("2")
+custom_minimum_size = Vector2(1500, 820)
+offset_left = -750.0
+offset_top = -410.0
+offset_right = 750.0
+offset_bottom = 410.0
+update_content = true
+close_button_text = "Back"
+title = "Create Your Own Player"
+title_font_size = 26
+archetypes = Array[ExtResource("archetype")]([ExtResource("aggressive"), ExtResource("baseliner"), ExtResource("counterpuncher"), ExtResource("big_server"), ExtResource("all_court")])
+
+[node name="BodyMargin" parent="ContentContainer/BoxContainer" index="1"]
+layout_mode = 2
+visible = false
+
+[node name="Page" type="VBoxContainer" parent="ContentContainer/BoxContainer" index="2"]
+layout_mode = 2
+theme_override_constants/separation = 8
+size_flags_vertical = 3
+
+[node name="Create" type="HBoxContainer" parent="ContentContainer/BoxContainer/Page"]
+layout_mode = 2
+theme_override_constants/separation = 36
+size_flags_vertical = 3
+
+[node name="Choices" type="VBoxContainer" parent="ContentContainer/BoxContainer/Page/Create"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="PlayerTitle" type="Label" parent="ContentContainer/BoxContainer/Page/Create/Choices"]
+layout_mode = 2
+text = "WHO YOU ARE"
+theme_type_variation = &"CardTitleLabel"
+
+[node name="Player" type="GridContainer" parent="ContentContainer/BoxContainer/Page/Create/Choices"]
+layout_mode = 2
+columns = 2
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 10
+
+[node name="FirstNameTitle" type="Label" parent="ContentContainer/BoxContainer/Page/Create/Choices/Player"]
+layout_mode = 2
+text = "First name"
+theme_type_variation = &"MutedLabel"
+theme_override_font_sizes/font_size = 18
+custom_minimum_size = Vector2(170, 0)
+
+[node name="FirstNameEdit" type="LineEdit" parent="ContentContainer/BoxContainer/Page/Create/Choices/Player"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+max_length = 20
+
+[node name="LastNameTitle" type="Label" parent="ContentContainer/BoxContainer/Page/Create/Choices/Player"]
+layout_mode = 2
+text = "Last name"
+theme_type_variation = &"MutedLabel"
+theme_override_font_sizes/font_size = 18
+custom_minimum_size = Vector2(170, 0)
+
+[node name="LastNameEdit" type="LineEdit" parent="ContentContainer/BoxContainer/Page/Create/Choices/Player"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+max_length = 20
+
+[node name="CountryTitle" type="Label" parent="ContentContainer/BoxContainer/Page/Create/Choices/Player"]
+layout_mode = 2
+text = "Country"
+theme_type_variation = &"MutedLabel"
+theme_override_font_sizes/font_size = 18
+custom_minimum_size = Vector2(170, 0)
+
+[node name="CountryButton" type="OptionButton" parent="ContentContainer/BoxContainer/Page/Create/Choices/Player"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+fit_to_longest_item = false
+
+[node name="RandomNameTitle" type="Label" parent="ContentContainer/BoxContainer/Page/Create/Choices/Player"]
+layout_mode = 2
+text = ""
+theme_type_variation = &"MutedLabel"
+theme_override_font_sizes/font_size = 18
+custom_minimum_size = Vector2(170, 0)
+
+[node name="RandomNameButton" type="Button" parent="ContentContainer/BoxContainer/Page/Create/Choices/Player"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Pick a Name From There"
+
+[node name="GameTitle" type="Label" parent="ContentContainer/BoxContainer/Page/Create/Choices"]
+layout_mode = 2
+text = "HOW YOU PLAY"
+theme_type_variation = &"CardTitleLabel"
+
+[node name="Game" type="GridContainer" parent="ContentContainer/BoxContainer/Page/Create/Choices"]
+layout_mode = 2
+columns = 2
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 10
+
+[node name="HandTitle" type="Label" parent="ContentContainer/BoxContainer/Page/Create/Choices/Game"]
+layout_mode = 2
+text = "Hand"
+theme_type_variation = &"MutedLabel"
+theme_override_font_sizes/font_size = 18
+custom_minimum_size = Vector2(170, 0)
+
+[node name="HandButton" type="OptionButton" parent="ContentContainer/BoxContainer/Page/Create/Choices/Game"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+fit_to_longest_item = false
+
+[node name="BackhandTitle" type="Label" parent="ContentContainer/BoxContainer/Page/Create/Choices/Game"]
+layout_mode = 2
+text = "Backhand"
+theme_type_variation = &"MutedLabel"
+theme_override_font_sizes/font_size = 18
+custom_minimum_size = Vector2(170, 0)
+
+[node name="BackhandButton" type="OptionButton" parent="ContentContainer/BoxContainer/Page/Create/Choices/Game"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+fit_to_longest_item = false
+
+[node name="StyleTitle" type="Label" parent="ContentContainer/BoxContainer/Page/Create/Choices/Game"]
+layout_mode = 2
+text = "Style"
+theme_type_variation = &"MutedLabel"
+theme_override_font_sizes/font_size = 18
+custom_minimum_size = Vector2(170, 0)
+
+[node name="StyleButton" type="OptionButton" parent="ContentContainer/BoxContainer/Page/Create/Choices/Game"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+fit_to_longest_item = false
+
+[node name="StrokesTitle" type="Label" parent="ContentContainer/BoxContainer/Page/Create/Choices/Game"]
+layout_mode = 2
+text = "Strokes"
+theme_type_variation = &"MutedLabel"
+theme_override_font_sizes/font_size = 18
+custom_minimum_size = Vector2(170, 0)
+
+[node name="StrokesButton" type="OptionButton" parent="ContentContainer/BoxContainer/Page/Create/Choices/Game"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+fit_to_longest_item = false
+
+[node name="RacketTitle" type="Label" parent="ContentContainer/BoxContainer/Page/Create/Choices/Game"]
+layout_mode = 2
+text = "Racket"
+theme_type_variation = &"MutedLabel"
+theme_override_font_sizes/font_size = 18
+custom_minimum_size = Vector2(170, 0)
+
+[node name="RacketButton" type="OptionButton" parent="ContentContainer/BoxContainer/Page/Create/Choices/Game"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+fit_to_longest_item = false
+
+[node name="StyleLabel" type="Label" parent="ContentContainer/BoxContainer/Page/Create/Choices"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Description"
+theme_override_font_sizes/font_size = 18
+autowrap_mode = 3
+custom_minimum_size = Vector2(0, 54)
+theme_override_colors/font_color = Color(1, 0.714, 0.196, 1)
+
+[node name="Looks" type="VBoxContainer" parent="ContentContainer/BoxContainer/Page/Create"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="LookTitle" type="Label" parent="ContentContainer/BoxContainer/Page/Create/Looks"]
+layout_mode = 2
+text = "HOW YOU LOOK"
+theme_type_variation = &"CardTitleLabel"
+
+[node name="Look" type="GridContainer" parent="ContentContainer/BoxContainer/Page/Create/Looks"]
+layout_mode = 2
+columns = 2
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 10
+
+[node name="BodyTitle" type="Label" parent="ContentContainer/BoxContainer/Page/Create/Looks/Look"]
+layout_mode = 2
+text = "Height"
+theme_type_variation = &"MutedLabel"
+theme_override_font_sizes/font_size = 18
+custom_minimum_size = Vector2(170, 0)
+
+[node name="BodyButton" type="OptionButton" parent="ContentContainer/BoxContainer/Page/Create/Looks/Look"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+fit_to_longest_item = false
+
+[node name="SkinTitle" type="Label" parent="ContentContainer/BoxContainer/Page/Create/Looks/Look"]
+layout_mode = 2
+text = "Skin"
+theme_type_variation = &"MutedLabel"
+theme_override_font_sizes/font_size = 18
+custom_minimum_size = Vector2(170, 0)
+
+[node name="SkinButton" type="OptionButton" parent="ContentContainer/BoxContainer/Page/Create/Looks/Look"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+fit_to_longest_item = false
+
+[node name="HairTitle" type="Label" parent="ContentContainer/BoxContainer/Page/Create/Looks/Look"]
+layout_mode = 2
+text = "Hair"
+theme_type_variation = &"MutedLabel"
+theme_override_font_sizes/font_size = 18
+custom_minimum_size = Vector2(170, 0)
+
+[node name="HairButton" type="OptionButton" parent="ContentContainer/BoxContainer/Page/Create/Looks/Look"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+fit_to_longest_item = false
+
+[node name="EyesTitle" type="Label" parent="ContentContainer/BoxContainer/Page/Create/Looks/Look"]
+layout_mode = 2
+text = "Eyes"
+theme_type_variation = &"MutedLabel"
+theme_override_font_sizes/font_size = 18
+custom_minimum_size = Vector2(170, 0)
+
+[node name="EyesButton" type="OptionButton" parent="ContentContainer/BoxContainer/Page/Create/Looks/Look"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+fit_to_longest_item = false
+
+[node name="KitTitle" type="Label" parent="ContentContainer/BoxContainer/Page/Create/Looks/Look"]
+layout_mode = 2
+text = "Outfit"
+theme_type_variation = &"MutedLabel"
+theme_override_font_sizes/font_size = 18
+custom_minimum_size = Vector2(170, 0)
+
+[node name="KitButton" type="OptionButton" parent="ContentContainer/BoxContainer/Page/Create/Looks/Look"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+fit_to_longest_item = false
+
+[node name="WristbandsTitle" type="Label" parent="ContentContainer/BoxContainer/Page/Create/Looks/Look"]
+layout_mode = 2
+text = "Wristbands"
+theme_type_variation = &"MutedLabel"
+theme_override_font_sizes/font_size = 18
+custom_minimum_size = Vector2(170, 0)
+
+[node name="WristbandsButton" type="CheckButton" parent="ContentContainer/BoxContainer/Page/Create/Looks/Look"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="RandomLookButton" type="Button" parent="ContentContainer/BoxContainer/Page/Create/Looks"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Random Look"
+
+[node name="Space" type="Control" parent="ContentContainer/BoxContainer/Page/Create/Looks"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="StartLabel" type="Label" parent="ContentContainer/BoxContainer/Page/Create/Looks"]
+layout_mode = 2
+text = "You start at the age of 17, far down the world ranking: small tournaments and qualifying first."
+theme_type_variation = &"MutedLabel"
+theme_override_font_sizes/font_size = 18
+autowrap_mode = 3
+
+[node name="PlayerPreview" parent="ContentContainer/BoxContainer/Page/Create" instance=ExtResource("3")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_stretch_ratio = 1.0
+
+[node name="ErrorLabel" type="Label" parent="ContentContainer/BoxContainer/Page"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Text"
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.843, 0.459, 0.447, 1)
+
+[node name="CreateButton" type="Button" parent="ContentContainer/BoxContainer/MenuButtonsMargin/MenuButtons" index="0"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Take This Player"

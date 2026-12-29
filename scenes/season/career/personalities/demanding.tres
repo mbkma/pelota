@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Personality" format=3]
+
+[ext_resource type="Script" path="res://scenes/season/career/personality.gd" id="script"]
+
+[resource]
+script = ExtResource("script")
+display_name = "Demanding"
+description = "Wants to see work. Rests are for tired people."
+training_week = 2.0
+needed_rest = 0.5
+idle_rest = -3.0
+per_win = 0.7
+first_round_loss = -2.0
+good_words = "I have never seen anybody work like this. Keep going!"
+usual_words = "You can do more. I will tell you when it is enough."
+bad_words = "I am here to work. Are you?"

@@ -612,6 +612,105 @@ shadow_color = Color(0.141, 0.102, 0.188, 1)
 shadow_size = 1
 shadow_offset = Vector2(0, 5)
 
+[sub_resource type="StyleBoxFlat" id="calendar_cell"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.141, 0.102, 0.188, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.294, 0.22, 0.369, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="calendar_cell_now"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.141, 0.102, 0.188, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.714, 0.196, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="calendar_cell_hover"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.294, 0.22, 0.369, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.294, 0.22, 0.369, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="calendar_cell_focus"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.933, 0.843, 0.553, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="calendar_cell_pressed"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0, 0.498, 0.58, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.349, 0.675, 0.725, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="newspaper"]
+content_margin_left = 20.0
+content_margin_top = 20.0
+content_margin_right = 20.0
+content_margin_bottom = 20.0
+bg_color = Color(0.957, 0.929, 0.851, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.141, 0.102, 0.188, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+shadow_color = Color(0.141, 0.102, 0.188, 1)
+shadow_size = 1
+shadow_offset = Vector2(0, 5)
+
 [resource]
 default_font = ExtResource("1_font")
 default_font_size = 20
@@ -643,6 +742,20 @@ Button/styles/hover = SubResource("button_hover")
 Button/styles/hover_pressed = SubResource("button_pressed")
 Button/styles/normal = SubResource("button_normal")
 Button/styles/pressed = SubResource("button_pressed")
+CalendarCell/base_type = &"Button"
+CalendarCell/styles/disabled = SubResource("calendar_cell")
+CalendarCell/styles/focus = SubResource("calendar_cell_focus")
+CalendarCell/styles/hover = SubResource("calendar_cell_hover")
+CalendarCell/styles/hover_pressed = SubResource("calendar_cell_pressed")
+CalendarCell/styles/normal = SubResource("calendar_cell")
+CalendarCell/styles/pressed = SubResource("calendar_cell_pressed")
+CalendarCellNow/base_type = &"Button"
+CalendarCellNow/styles/disabled = SubResource("calendar_cell_now")
+CalendarCellNow/styles/focus = SubResource("calendar_cell_focus")
+CalendarCellNow/styles/hover = SubResource("calendar_cell_hover")
+CalendarCellNow/styles/hover_pressed = SubResource("calendar_cell_pressed")
+CalendarCellNow/styles/normal = SubResource("calendar_cell_now")
+CalendarCellNow/styles/pressed = SubResource("calendar_cell_pressed")
 CardTitleLabel/base_type = &"Label"
 CardTitleLabel/colors/font_color = Color(1, 0.714, 0.196, 1)
 CardTitleLabel/font_sizes/font_size = 22
@@ -708,6 +821,17 @@ MenuButton/styles/pressed = SubResource("button_pressed")
 MutedLabel/base_type = &"Label"
 MutedLabel/colors/font_color = Color(0.933, 0.843, 0.553, 0.6)
 MutedLabel/font_sizes/font_size = 16
+NewsHeadline/base_type = &"Label"
+NewsHeadline/colors/font_color = Color(0.141, 0.102, 0.188, 1)
+NewsHeadline/colors/font_shadow_color = Color(0, 0, 0, 0)
+NewsHeadline/font_sizes/font_size = 24
+NewsHeadline/fonts/font = ExtResource("2_font")
+NewsText/base_type = &"Label"
+NewsText/colors/font_color = Color(0.294, 0.22, 0.369, 1)
+NewsText/colors/font_shadow_color = Color(0, 0, 0, 0)
+NewsText/font_sizes/font_size = 17
+Newspaper/base_type = &"PanelContainer"
+Newspaper/styles/panel = SubResource("newspaper")
 OptionButton/colors/font_color = Color(0.933, 0.843, 0.553, 1)
 OptionButton/colors/font_disabled_color = Color(0.933, 0.843, 0.553, 0.4)
 OptionButton/colors/font_focus_color = Color(0.933, 0.843, 0.553, 1)
