@@ -239,15 +239,17 @@ rings = 4
 
 [sub_resource type="Resource" id="ClothHang_shirt"]
 script = ExtResource("48_hang")
-stiffness = 1.4
-gravity = 1.0
-joint_radius = 0.008
+stiffness = 20.0
+gravity = 0.4
+drag = 0.88
+joint_radius = 0.016
 
 [sub_resource type="Resource" id="ClothHang_shorts"]
 script = ExtResource("48_hang")
-stiffness = 1.6
-gravity = 1.0
-joint_radius = 0.005
+stiffness = 2.2
+gravity = 0.8
+drag = 0.4
+joint_radius = 0.010
 
 [sub_resource type="Resource" id="ClothHang_sleeves"]
 script = ExtResource("48_hang")
@@ -370,24 +372,25 @@ model = NodePath("..")
 [node name="FinalPose" type="SkeletonModifier3D" parent="."]
 script = ExtResource("34_final_pose")
 
-[node name="ClothBones" type="SpringBoneSimulator3D" parent="." node_paths=PackedStringArray("hips_shape", "left_hip_shape", "right_hip_shape", "left_thigh_shape", "right_thigh_shape", "left_arm_shape", "right_arm_shape")]
+[node name="ClothBones" type="SpringBoneSimulator3D" parent="." node_paths=PackedStringArray("under_shirt", "under_shorts", "under_left_sleeve", "under_right_sleeve")]
 script = ExtResource("47_bones")
 shirt = SubResource("ClothHang_shirt")
 shorts = SubResource("ClothHang_shorts")
 sleeves = SubResource("ClothHang_sleeves")
-hips_shape = NodePath("Hips")
-left_hip_shape = NodePath("LeftHip")
-right_hip_shape = NodePath("RightHip")
-left_thigh_shape = NodePath("LeftThigh")
-right_thigh_shape = NodePath("RightThigh")
-left_arm_shape = NodePath("LeftArm")
-right_arm_shape = NodePath("RightArm")
+under_shirt = [NodePath("Hips"), NodePath("Belly"), NodePath("Waist"), NodePath("LeftSeat"), NodePath("RightSeat"), NodePath("LeftThigh"), NodePath("RightThigh")]
+under_shorts = [NodePath("LeftSeat"), NodePath("RightSeat"), NodePath("LeftThigh"), NodePath("RightThigh")]
+under_left_sleeve = [NodePath("LeftArm")]
+under_right_sleeve = [NodePath("RightArm")]
 
 [node name="Hips" type="SpringBoneCollisionCapsule3D" parent="ClothBones"]
 
-[node name="LeftHip" type="SpringBoneCollisionCapsule3D" parent="ClothBones"]
+[node name="Belly" type="SpringBoneCollisionCapsule3D" parent="ClothBones"]
 
-[node name="RightHip" type="SpringBoneCollisionCapsule3D" parent="ClothBones"]
+[node name="Waist" type="SpringBoneCollisionCapsule3D" parent="ClothBones"]
+
+[node name="LeftSeat" type="SpringBoneCollisionCapsule3D" parent="ClothBones"]
+
+[node name="RightSeat" type="SpringBoneCollisionCapsule3D" parent="ClothBones"]
 
 [node name="LeftThigh" type="SpringBoneCollisionCapsule3D" parent="ClothBones"]
 

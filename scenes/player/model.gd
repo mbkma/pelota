@@ -13,6 +13,8 @@ extends Node3D
 const DRY_MATCH_TIME: float = 60.0
 const SWEAT_TIME: float = 480.0
 const DIRT_TIME: float = 800.0
+## A shirt as soaked as this is changed at the next change of ends (see MatchManager)
+const SOAKED_SHIRT: float = 0.92
 ## How each garment gets wet and dirty (see garment in kit.gdshader)
 const GARMENTS: Dictionary[StringName, int] = {
 	&"Shirt": 1,
@@ -117,8 +119,20 @@ const BOUNCE_STEADY_SHARE: float = 0.55
 ## How far (m) the serve toss falls from its highest point before the racket meets it
 @export_range(0.0, 1.0, 0.01, "suffix:m") var toss_drop: float = 0.6
 
+## Whether the player wears the shirt: the body under it is whole
+@export var wears_shirt: bool = true:
+	set(value):
+		wears_shirt = value
+		if is_node_ready():
+			_show_shirt()
+
 ## Whether the player plays left-handed (see load_handedness)
 var left_handed: bool = false
+## Whether the held ball is on its way to the ground and back
+var is_ball_bouncing: bool:
+	get:
+		var flight: float = _bounce_flight()
+		return held_ball.visible and flight > 0.0 and flight < 1.0
 ## The gesture bouncing the ball before the player's serve (see StrokeStyle.serve_bounce)
 var serve_bounce: StringName = DEFAULT_SERVE_BOUNCE
 ## Stance the player hits its groundstrokes in, where there are clips for both
@@ -127,6 +141,8 @@ var stance: StrokeClip.Stance = StrokeClip.Stance.CLOSED
 var appearance: PlayerAppearance
 ## How much the player sweats, in [0, 1]
 var sweat: float = 0.0
+## How soaked the shirt is, in [0, 1]: less than the player after changing it
+var shirt_sweat: float = 0.0
 ## How dirty the player is, in [0, 1]
 var dirt: float = 0.0
 ## How exhausted the player is, in [0, 1]: it breathes through the mouth (see FaceModifier)
@@ -544,19 +560,25 @@ func hold_ball(holding: bool) -> void:
 	held_ball.visible = holding
 
 
-## Puts the held ball into the tossing hand, or on its way to the ground and back during a bounce.
-func _place_held_ball() -> void:
-	held_ball.transform = _held_ball_grip
+## How far the held ball is on its way to the ground and back: up to 0 it is still in the hand,
+## from 1 on it is back there.
+func _bounce_flight() -> float:
 	if animator.get_gesture().is_empty():
-		return
+		return 0.0
 	var bounce: Animation = animator.get_animation(animator.get_gesture())
 	if not bounce.has_marker(BOUNCE_DROP_MARKER):
-		return
-	var flight: float = inverse_lerp(
+		return 0.0
+	return inverse_lerp(
 		bounce.get_marker_time(BOUNCE_DROP_MARKER),
 		bounce.get_marker_time(BOUNCE_CATCH_MARKER),
 		animator.get_gesture_time()
 	)
+
+
+## Puts the held ball into the tossing hand, or on its way to the ground and back during a bounce.
+func _place_held_ball() -> void:
+	held_ball.transform = _held_ball_grip
+	var flight: float = _bounce_flight()
 	var rises: bool = flight >= BOUNCE_DOWN_SHARE and flight < 1.0
 	if rises and not _held_ball_rises:
 		held_ball_bounce.play()
@@ -679,7 +701,15 @@ func load_appearance(player_appearance: PlayerAppearance) -> void:
 	if _has_slot(&"Cap"):
 		_dress(&"Cap", cloth_material, {"pattern": null, "main_color": kit.accessory_color})
 	if _has_slot(&"Collar"):
-		_dress(&"Collar", cloth_material, {"pattern": null, "main_color": collar_color(kit)})
+		_dress(
+			&"Collar",
+			cloth_material,
+			{
+				"pattern": null,
+				"main_color": collar_color(kit),
+				"sticking": 0.0,
+			}
+		)
 	if _has_slot(&"Necklace"):
 		_slot_mesh(&"Necklace").material_override = necklace_material
 	_dress(
@@ -734,27 +764,51 @@ func load_appearance(player_appearance: PlayerAppearance) -> void:
 			var garment: ShaderMaterial = _slot_mesh(slot).material_override
 			garment.set_shader_parameter("garment", GARMENTS[slot])
 			_exerted_materials.append(garment)
-	set_exertion(sweat, dirt)
+	set_exertion(sweat, dirt, shirt_sweat)
+	_show_shirt()
 
 
-## Sweats and gets dirty as after `seconds` of match time on the court played on.
-func exert_after_match_time(seconds: float) -> void:
-	var surface: CourtSurface = CourtSurface.current
-	var sweating_seconds: float = seconds * MatchConditions.current.sweating()
+## Sweats and gets dirty as after `seconds` of match time on the court played on, the shirt as after
+## `shirt_seconds` of it.
+func exert_after_match_time(seconds: float, shirt_seconds: float = seconds) -> void:
 	set_exertion(
-		1.0 - exp(-maxf(sweating_seconds - DRY_MATCH_TIME, 0.0) / SWEAT_TIME),
-		surface.dirtiness * (1.0 - exp(-seconds / DIRT_TIME))
+		_sweat_after(seconds),
+		CourtSurface.current.dirtiness * (1.0 - exp(-seconds / DIRT_TIME)),
+		_sweat_after(shirt_seconds)
 	)
 
 
-## Sets how much the player sweats and how dirty it is, both in [0, 1].
-func set_exertion(sweat_level: float, dirt_level: float) -> void:
+## Sets how much the player sweats, how dirty it is and how soaked the shirt is, all in [0, 1].
+func set_exertion(sweat_level: float, dirt_level: float, shirt_level: float = sweat_level) -> void:
 	sweat = sweat_level
 	dirt = dirt_level
+	shirt_sweat = shirt_level
 	for material in _exerted_materials:
 		material.set_shader_parameter("sweat", sweat)
 		material.set_shader_parameter("dirt", dirt)
 		material.set_shader_parameter("dirt_color", CourtSurface.current.dirt_color)
+	for slot: StringName in [&"Shirt", &"Collar"]:
+		if _has_slot(slot) and _slot_mesh(slot).material_override:
+			var material: ShaderMaterial = _slot_mesh(slot).material_override
+			material.set_shader_parameter("sweat", shirt_sweat)
+			# A fresh shirt is clean, too
+			material.set_shader_parameter("dirt", dirt * shirt_sweat / maxf(sweat, 0.001))
+
+
+## How much one sweats after `seconds` of match time in the weather played in.
+func _sweat_after(seconds: float) -> float:
+	var sweating_seconds: float = seconds * MatchConditions.current.sweating()
+	return 1.0 - exp(-maxf(sweating_seconds - DRY_MATCH_TIME, 0.0) / SWEAT_TIME)
+
+
+func _show_shirt() -> void:
+	_slot_mesh(&"Shirt").visible = wears_shirt
+	if _has_slot(&"Collar"):
+		_slot_mesh(&"Collar").visible = wears_shirt
+	if _skin_material:
+		_skin_material.set_shader_parameter("shirt_worn", wears_shirt)
+		var shorts: ShaderMaterial = _slot_mesh(&"Shorts").material_override
+		shorts.set_shader_parameter("under_shirt", wears_shirt)
 
 
 ## Now and then sheds a burst of sweat drops while running at `speed` (m/s) tired

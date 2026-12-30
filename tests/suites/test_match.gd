@@ -149,13 +149,16 @@ func _state() -> String:
 			parts
 			. append(
 				(
-					"%s at %s, target %s, phase %s, stroke %s"
+					"%s at %s, target %s, phase %s, stroke %s, decided %s, processing %s, gesture %s"
 					% [
 						player.name,
 						player.global_position.snappedf(0.1),
 						player.get_movement_target(),
 						MatchLifecycleBus.Phase.keys()[player.get_lifecycle_bus().get_phase()],
 						player.queued_stroke != null,
+						player.controller.get_stroke() != null,
+						player.is_processing() and player.can_process(),
+						player.model.animator.get_gesture(),
 					]
 				)
 			)

@@ -401,7 +401,7 @@ func apply_movement(direction: Vector3, delta: float) -> void:
 	if direction.length_squared() > 0.001:
 		_stamina.drain_running(_movement.get_velocity().length() / move_speed, delta)
 	else:
-		_stamina.recover(delta)
+		_stamina.recover(delta, _lifecycle_bus.get_phase() != MatchLifecycleBus.Phase.RALLY)
 
 
 ## How far (m) the player still has to go to its movement target, 0 without one (steered by hand).
@@ -524,11 +524,7 @@ func _update_stroke_timing() -> void:
 		_reach_for_ball()
 		return
 	if queued_stroke and queued_stroke.stroke_type == Stroke.StrokeType.SERVE:
-		_seconds_to_contact = _swing_timer.update_serve(get_physics_process_delta_time())
-		if _seconds_to_contact == INF:
-			_seconds_to_contact = model.get_serve_seconds_to_contact()
-		elif _swing_timer.is_released():
-			_on_swing_released()
+		_update_serve_timing()
 		return
 	if not queued_stroke or not is_instance_valid(ball):
 		_seconds_to_contact = INF
@@ -779,14 +775,33 @@ func cancel_stroke() -> void:
 
 
 ## Execute a serve with given stroke. The serve animation's `toss` marker spawns the ball,
-## its `hit` marker hits it.
+## its `hit` marker hits it. A ball being bounced comes back to the hand first.
 func serve(stroke: Stroke) -> void:
 	queued_stroke = stroke
 	# The last stroke's would show after contact.
 	_shown_reach = Vector3.ZERO
+	_seconds_to_contact = INF
 	_lifecycle_bus.start_serving()
-	_swing_timer.prepare_serve(model.get_stroke_blend(stroke))
 	_set_state(PlayerStateMachine.State.STROKING)
+	_start_serve()
+
+
+## Times the queued serve by its toss.
+func _update_serve_timing() -> void:
+	if not _swing_timer.is_swinging():
+		_start_serve()
+		return
+	_seconds_to_contact = _swing_timer.update_serve(get_physics_process_delta_time())
+	if _seconds_to_contact == INF:
+		_seconds_to_contact = model.get_serve_seconds_to_contact()
+	elif _swing_timer.is_released():
+		_on_swing_released()
+
+
+## Starts the swing of the queued serve, once the hand has the ball.
+func _start_serve() -> void:
+	if not model.is_ball_bouncing:
+		_swing_timer.prepare_serve(model.get_stroke_blend(queued_stroke))
 
 
 func _spawn_serve_ball() -> void:

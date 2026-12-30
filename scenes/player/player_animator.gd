@@ -168,6 +168,8 @@ var _gesture_time: float = 0.0
 var _gesture_plays_left: int = 0
 ## Whether the gesture stays in its last pose
 var _gesture_holds: bool = false
+## Whether the gesture stands still in the pose it was stopped in
+var _gesture_frozen: bool = false
 ## Whether the legs walk on under the gesture
 var _gesture_walks: bool = false
 var _gesture_fade_in: float = 0.0
@@ -300,6 +302,7 @@ func play_gesture(
 	if _gesture_weight > 0.0 and fade_in_time > 0.0 and animation != _gesture:
 		pose_changing.emit(fade_in_time)
 	_gesture_holds = hold
+	_gesture_frozen = false
 	_gesture_walks = walking
 	_gesture_fade_in = fade_in_time
 	_gesture = animation
@@ -321,8 +324,10 @@ func finish_gesture() -> void:
 	_gesture_plays_left = mini(_gesture_plays_left, 1)
 
 
-## Fades the gesture out right away.
-func stop_gesture() -> void:
+## Fades the gesture out right away; `freeze` keeps it in the pose it is in, for a stroke to take
+## over from there.
+func stop_gesture(freeze: bool = false) -> void:
+	_gesture_frozen = freeze
 	_gesture_holds = false
 	_gesture_plays_left = 0
 
@@ -385,6 +390,9 @@ func play_stroke(
 	_set_stroke_keys()
 	_stroke_time = start_time
 	_stroke_fade_in = _until_contact(stroke_fade_in_time)
+	if has_marker(stroke, TOSS_MARKER):
+		# From wherever the hand holds the ball it swings up evenly, without dropping first.
+		_stroke_fade_in = maxf(_stroke_fade_in, _key_time(TOSS_MARKER))
 	if _stroke_weight > 0.0:
 		pose_changing.emit(_until_contact(stroke_change_time))
 	set(_LOW_SELECT, String(stroke.low.animation))
@@ -652,7 +660,8 @@ func _advance_gesture(delta: float) -> void:
 	if _gesture.is_empty():
 		return
 	var length: float = get_animation(_gesture).length
-	_gesture_time += delta
+	if not _gesture_frozen:
+		_gesture_time += delta
 	if _gesture_holds and _gesture_plays_left == 1:
 		_gesture_time = minf(_gesture_time, length)
 	elif _gesture_plays_left > 0 and _gesture_time >= length:

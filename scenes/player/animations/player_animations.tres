@@ -320,9 +320,6 @@
 [ext_resource type="Animation" path="res://scenes/player/animations/federer_forehand_up.tres" id="226_federer_forehand_up"]
 [ext_resource type="Animation" path="res://scenes/player/animations/federer_backhand_slice.tres" id="229_federer_backhand_slice"]
 [ext_resource type="Animation" path="res://scenes/player/animations/federer_backhand_slice_down.tres" id="230_federer_backhand_slice_down"]
-[ext_resource type="Animation" path="res://scenes/player/animations/medvedev_forehand_3.tres" id="231_medvedev_forehand_3"]
-[ext_resource type="Animation" path="res://scenes/player/animations/medvedev_forehand_3_down.tres" id="232_medvedev_forehand_3_down"]
-[ext_resource type="Animation" path="res://scenes/player/animations/medvedev_forehand_3_up.tres" id="233_medvedev_forehand_3_up"]
 [ext_resource type="Animation" path="res://scenes/player/animations/medvedev_forehand_4.tres" id="234_medvedev_forehand_4"]
 [ext_resource type="Animation" path="res://scenes/player/animations/medvedev_forehand_4_down.tres" id="235_medvedev_forehand_4_down"]
 [ext_resource type="Animation" path="res://scenes/player/animations/medvedev_forehand_4_up.tres" id="236_medvedev_forehand_4_up"]
@@ -607,9 +604,6 @@ _data = {
 &"lehecka_forehand": ExtResource("255_lehecka_forehand"),
 &"lehecka_forehand_down": ExtResource("256_lehecka_forehand_down"),
 &"lehecka_forehand_up": ExtResource("257_lehecka_forehand_up"),
-&"medvedev_forehand_3": ExtResource("231_medvedev_forehand_3"),
-&"medvedev_forehand_3_down": ExtResource("232_medvedev_forehand_3_down"),
-&"medvedev_forehand_3_up": ExtResource("233_medvedev_forehand_3_up"),
 &"medvedev_forehand_4": ExtResource("234_medvedev_forehand_4"),
 &"medvedev_forehand_4_down": ExtResource("235_medvedev_forehand_4_down"),
 &"medvedev_forehand_4_up": ExtResource("236_medvedev_forehand_4_up"),

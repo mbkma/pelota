@@ -38,7 +38,7 @@ static var _told_stories: Array[CommentaryExchange] = []
 ## said. 0 for no stories between the points of a game.
 @export_range(0.0, 40.0, 0.5, "suffix:s") var talk_time: float = 0.0
 ## The same after a point that ended a game
-@export_range(0.0, 40.0, 0.5, "suffix:s") var talk_time_after_game: float = 20.0
+@export_range(0.0, 40.0, 0.5, "suffix:s") var talk_time_after_game: float = 8.0
 ## The same from the start of the warm-up
 @export_range(0.0, 120.0, 0.5, "suffix:s") var talk_time_in_warm_up: float = 38.0
 ## Points at least between the end of a story and the next one
@@ -63,6 +63,8 @@ static var _told_stories: Array[CommentaryExchange] = []
 var _topic: int = 0
 ## Whether they are talking or about to
 var _is_busy: bool = false
+## Whether they end with the sentence they are in, as play goes on
+var _is_finishing: bool = false
 ## Seconds since the last point, and for how many of them a sentence of a story may begin
 var _break_seconds: float = 0.0
 var _talk_time: float = 0.0
@@ -108,6 +110,11 @@ func skip() -> void:
 	_fall_silent()
 	_story = null
 	_points_since_story = 0
+
+
+## Play goes on: they say no more than the sentence they are in.
+func finish_sentence() -> void:
+	_is_finishing = true
 
 
 func _on_match_started() -> void:
@@ -255,14 +262,19 @@ func _say_event(event: StringName, topic: int) -> void:
 			await _pause_after(exchange.lines[i - 1])
 			while topic == _topic and umpire.is_speaking():
 				await get_tree().process_frame
-		if topic != _topic or match_manager.is_ball_in_play():
+		# A name is never left without what is said about the player.
+		var is_mid_sentence: bool = (
+			i > 0 and exchange.lines[i - 1].name_of != CommentaryLine.NameOf.NONE
+		)
+		var is_time_up: bool = match_manager.is_ball_in_play() or _is_finishing
+		if topic != _topic or (is_time_up and not is_mid_sentence):
 			return
 		await _say(exchange.lines[i], topic)
 
 
 ## Goes on with the story, or begins one if it is time for it, for as long as the break allows.
 func _tell_story(topic: int) -> void:
-	if _break_seconds >= _talk_time:
+	if _break_seconds >= _talk_time or _is_finishing:
 		return
 	if not _story:
 		if _points_since_story < points_between_stories or randf() >= story_chance:
@@ -343,6 +355,7 @@ func _wait(seconds: float) -> void:
 ## _end_topic().
 func _change_topic() -> int:
 	_fall_silent()
+	_is_finishing = false
 	_is_busy = true
 	return _topic
 

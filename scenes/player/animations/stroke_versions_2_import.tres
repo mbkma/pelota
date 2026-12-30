@@ -3,33 +3,6 @@
 [ext_resource type="Script" uid="uid://b8hbrkn7o3y3c" path="res://scenes/player/rig/animation_set_import.gd" id="1_set"]
 [ext_resource type="Script" uid="uid://l46m2y770xo0" path="res://scenes/player/rig/animation_clip_import.gd" id="2_clip"]
 
-[sub_resource type="Resource" id="medvedev_forehand_3"]
-script = ExtResource("2_clip")
-source = &"medvedev_forehand_3_built"
-name = &"medvedev_forehand_3"
-markers = Dictionary[StringName, float]({
-&"hit": 0.55,
-&"swing": 0.417
-})
-
-[sub_resource type="Resource" id="medvedev_forehand_3_down"]
-script = ExtResource("2_clip")
-source = &"medvedev_forehand_3_down_built"
-name = &"medvedev_forehand_3_down"
-markers = Dictionary[StringName, float]({
-&"hit": 0.55,
-&"swing": 0.417
-})
-
-[sub_resource type="Resource" id="medvedev_forehand_3_up"]
-script = ExtResource("2_clip")
-source = &"medvedev_forehand_3_up_built"
-name = &"medvedev_forehand_3_up"
-markers = Dictionary[StringName, float]({
-&"hit": 0.55,
-&"swing": 0.417
-})
-
 [sub_resource type="Resource" id="fils_forehand_2"]
 script = ExtResource("2_clip")
 source = &"fils_forehand_2_built"
@@ -195,4 +168,4 @@ markers = Dictionary[StringName, float]({
 [resource]
 script = ExtResource("1_set")
 output_dir = "res://scenes/player/animations"
-clips = Array[ExtResource("2_clip")]([SubResource("medvedev_forehand_3"), SubResource("medvedev_forehand_3_down"), SubResource("medvedev_forehand_3_up"), SubResource("fils_forehand_2"), SubResource("fils_forehand_2_down"), SubResource("fils_forehand_2_up"), SubResource("fritz_backhand_2"), SubResource("fritz_backhand_2_down"), SubResource("fritz_backhand_2_up"), SubResource("fils_forehand_3"), SubResource("fils_forehand_3_down"), SubResource("fils_forehand_3_up"), SubResource("fritz_backhand_3"), SubResource("fritz_backhand_3_down"), SubResource("fritz_backhand_3_up"), SubResource("fils_backhand_2"), SubResource("fils_backhand_2_down"), SubResource("fils_backhand_2_up"), SubResource("fritz_forehand_2"), SubResource("fritz_forehand_2_down"), SubResource("fritz_forehand_2_up")])
+clips = Array[ExtResource("2_clip")]([SubResource("fils_forehand_2"), SubResource("fils_forehand_2_down"), SubResource("fils_forehand_2_up"), SubResource("fritz_backhand_2"), SubResource("fritz_backhand_2_down"), SubResource("fritz_backhand_2_up"), SubResource("fils_forehand_3"), SubResource("fils_forehand_3_down"), SubResource("fils_forehand_3_up"), SubResource("fritz_backhand_3"), SubResource("fritz_backhand_3_down"), SubResource("fritz_backhand_3_up"), SubResource("fils_backhand_2"), SubResource("fils_backhand_2_down"), SubResource("fils_backhand_2_up"), SubResource("fritz_forehand_2"), SubResource("fritz_forehand_2_down"), SubResource("fritz_forehand_2_up")])

@@ -13,7 +13,7 @@ enum Phase {
 }
 
 ## Seconds the AI waits before it serves: it bounces the ball meanwhile (see PlayerGestures)
-const SERVE_DELAY: float = 2.9
+const SERVE_DELAY: float = 2.1
 ## Seconds the AI needs to react to the opponent's shot before it moves to meet the ball (a pro
 ## returner's first step comes ~0.25-0.3 s after the serve is hit); a fast serve away from the
 ## returner is an ace. A disguised drop shot adds to it (see Ball.reaction_delay).

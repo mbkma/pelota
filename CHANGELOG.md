@@ -13,10 +13,20 @@
   legs are lean, slim, athletic or powerful, as the player's are.
 - **Real rackets and bags.** Twenty rackets in the paint of today's models with three head shapes,
   grommets, wound grips and woven strings, and on the bench the racket bag that goes with each.
-- **Real cloth.** Shirts and shorts are draped over the body and fall in folds. Their hems and sleeves
-  swing, hang down and lie on the legs and the arms, and the skin no longer shows through.
+- **Real cloth.** Shirts and shorts are thin sports fabric with fine creases that the sun shines through,
+  cut as in films of the players' practice: shirts lie close to the shoulders and narrow to the waist,
+  shorts rest on the seat and end in the middle of the thigh. Both swing and lie on the hips, the legs and
+  the arms, and the skin does not show through.
+- **Whole bodies.** The body goes on under the clothes, with a trunk, and a seat as big as the player's. Running and
+  waiting, players keep the pelvis under a straight back.
+- **New caps.** Round crowns of six stitched panels with a curved brim.
+- **Smooth toss.** From the bounces the ball goes up with the hand. A serve started while the ball is on its way
+  to the ground waits until the hand has it again.
+- **Shorter breaks.** The next serve comes about four seconds sooner: the umpire calls the score at once and
+  the commentators no longer hold up play.
 - **Sweat and dirt.** Players sweat visibly after two or three games, on the skin and the clothes,
-  and get dirty on clay and grass.
+  and get dirty on clay and grass. Soaked shirts stick to the back and the chest; when the ends are changed
+  the players put on a dry one.
 - **Clay and grass courts.** Each surface has its own bounce, speed, sliding, sounds and tactics of
   the CPU. Pick a stadium in the player selection.
 - **Career.** Plan every week of the year in the calendar: choose which of 36 tournaments you enter,
@@ -79,6 +89,8 @@
   returns of serve are full strokes.
 - **Round swings.** The racket goes through every stroke in one round movement, without hooks or sudden
   turns of the wrist, and one movement flows into the next: running, stroke and recovery.
+- **Finishes as filmed.** The fully filmed strokes of Federer, Dimitrov, Sinner, Medvedev, Jodar and others end
+  the way they do in the videos, with the racket over the shoulder or high up.
 - **Medvedev's own forehand.** He finishes it high over the head again, as he really does.
 - **Serves that go on.** Servers land in the court and go on from there, instead of gliding back.
 - **More running.** Players cross over and run sooner instead of shuffling, with their arms swinging.

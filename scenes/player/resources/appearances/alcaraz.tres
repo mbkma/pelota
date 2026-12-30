@@ -13,38 +13,38 @@
 script = ExtResource("logo_script")
 texture = ExtResource("logo_swoosh")
 place = 0
-color = Color(0.949, 0.949, 0.949, 1)
+color = Color(0.8, 0.94, 0.12, 1)
 width = 0.045
 
 [sub_resource type="Resource" id="KitLogo_shorts_left"]
 script = ExtResource("logo_script")
 texture = ExtResource("logo_swoosh")
 place = 6
-color = Color(0.949, 0.949, 0.949, 1)
+color = Color(0.13, 0.11, 0.25, 1)
 width = 0.04
 
 [sub_resource type="Resource" id="KitLogo_shoe_outsides"]
 script = ExtResource("logo_script")
 texture = ExtResource("logo_swoosh")
 place = 9
-color = Color(0.11, 0.11, 0.118, 1)
+color = Color(0.8, 0.94, 0.12, 1)
 width = 0.11
 
 [sub_resource type="Resource" id="Resource_kit"]
 script = ExtResource("2_kit")
 shirt_pattern = ExtResource("kit_shirt_collar")
-shirt_color = Color(0.36, 0.62, 0.58, 1)
-shirt_second_color = Color(0.95, 0.95, 0.95, 1)
-shirt_trim_color = Color(0.95, 0.95, 0.95, 1)
-shorts_color = Color(0.24, 0.25, 0.28, 1)
-shorts_second_color = Color(0.95, 0.95, 0.95, 1)
-shorts_trim_color = Color(0.36, 0.62, 0.58, 1)
-socks_color = Color(0.95, 0.95, 0.95, 1)
-socks_stripe_color = Color(0.62, 0.65, 0.69, 1)
-shoes_color = Color(0.95, 0.95, 0.95, 1)
-shoes_sole_color = Color(0.95, 0.95, 0.95, 1)
-shoes_trim_color = Color(0.24, 0.25, 0.28, 1)
-accessory_color = Color(0.95, 0.95, 0.95, 1)
+shirt_color = Color(0.13, 0.11, 0.25, 1)
+shirt_second_color = Color(0.8, 0.94, 0.12, 1)
+shirt_trim_color = Color(0.8, 0.94, 0.12, 1)
+shorts_color = Color(0.8, 0.94, 0.12, 1)
+shorts_second_color = Color(0.13, 0.11, 0.25, 1)
+shorts_trim_color = Color(0.13, 0.11, 0.25, 1)
+socks_color = Color(0.07, 0.07, 0.08, 1)
+socks_stripe_color = Color(0.07, 0.07, 0.08, 1)
+shoes_color = Color(0.27, 0.2, 0.52, 1)
+shoes_sole_color = Color(0.8, 0.94, 0.12, 1)
+shoes_trim_color = Color(0.8, 0.94, 0.12, 1)
+accessory_color = Color(0.07, 0.07, 0.08, 1)
 wristbands = true
 logos = Array[ExtResource("logo_script")]([SubResource("KitLogo_chest_left"), SubResource("KitLogo_shorts_left"), SubResource("KitLogo_shoe_outsides")])
 
@@ -56,5 +56,5 @@ skin_texture = ExtResource("3_skin")
 skin_tint = Color(0.930, 0.880, 0.860, 1)
 face_texture = ExtResource("face")
 eye_texture = ExtResource("4_eyes")
-hair_color = Color(0.18, 0.13, 0.105, 1)
+hair_color = Color(0.19, 0.145, 0.12, 1)
 kit = SubResource("Resource_kit")

@@ -41,7 +41,7 @@ const POSITIONS: Dictionary[Place, Vector3] = {
 	Place.SLEEVE_RIGHT: Vector3(-0.293, 1.395, 0.0),
 	Place.SHORTS_LEFT: Vector3(0.133, 0.76, 0.1),
 	Place.SHORTS_RIGHT: Vector3(-0.133, 0.76, 0.1),
-	Place.CAP_FRONT: Vector3(0.0, 1.905, 0.1),
+	Place.CAP_FRONT: Vector3(0.0, 1.831, 0.1),
 	Place.SHOE_OUTSIDES: Vector3(0.0, 0.052, 0.075),
 }
 ## Direction each place faces; the logo shows on the cloth turned toward it

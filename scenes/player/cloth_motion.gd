@@ -18,8 +18,8 @@ const MAX_JUMP: float = 0.5
 }
 @export var cloth_bones: ClothBones
 ## Pull on the hems (see ClothBones) for each meter they swing, and the farthest swing (m)
-@export_range(0.0, 60.0, 0.5) var hem_pull: float = 12.0
-@export_range(0.0, 0.2, 0.005) var hem_swing: float = 0.06
+@export_range(0.0, 60.0, 0.5) var hem_pull: float = 0.7
+@export_range(0.0, 0.2, 0.005) var hem_swing: float = 0.045
 ## How stiff the cloth is (1/s²) and how fast its swinging dies down (1/s)
 @export_range(10.0, 1000.0, 5.0) var stiffness: float = 190.0
 @export_range(0.5, 40.0, 0.5) var damping: float = 9.0

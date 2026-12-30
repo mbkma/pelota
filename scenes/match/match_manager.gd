@@ -24,13 +24,16 @@ signal set_break_ended
 enum MatchState { NOT_STARTED, IDLE, SERVE, SECOND_SERVE, PLAY, FAULT, GAME_OVER }
 
 ## Seconds the ball flies on after a first serve fault or a let before the serve is taken again
-const SERVE_AGAIN_BREAK: float = 2.0
+const SERVE_AGAIN_BREAK: float = 1.2
 ## Seconds at least between the end of a point and the cut to the players in position for the next,
 ## after the calmest and the most exciting point: time for the crowd to react. A point ending
-## a game adds GAME_BREAK_BONUS. The break goes on until the umpire and the commentators have
-## finished; a story of theirs is a cutscene that can be skipped (see _hold_break).
-const POINT_BREAK: Vector2 = Vector2(3.5, 5.0)
-const GAME_BREAK_BONUS: float = 2.0
+## a game adds GAME_BREAK_BONUS. The break goes on until the umpire has finished, and the
+## commentators, for whom it waits COMMENTARY_PATIENCE at most: then they finish their sentence
+## while the server gets ready. A story of theirs is a cutscene that can be skipped (see
+## _hold_break).
+const POINT_BREAK: Vector2 = Vector2(2.2, 3.4)
+const GAME_BREAK_BONUS: float = 1.0
+const COMMENTARY_PATIENCE: float = 1.0
 ## Seconds the winner of the match celebrates before the handshake
 const VICTORY_TIME: float = 3.5
 
@@ -239,6 +242,7 @@ func add_point(winner: int) -> void:
 	var score: Score = match_data.score
 	var completed_sets_before: int = score.completed_sets.size()
 	var games_before: int = score.games_played
+	var ends_switched_before: bool = score.are_ends_switched()
 	var report: PointReport = _report_point(winner)
 	match_data.add_point(winner)
 	var game_ended: bool = score.games_played > games_before
@@ -273,6 +277,8 @@ func add_point(winner: int) -> void:
 	)
 	if report.set_ended:
 		await _hold_set_break()
+	if report.set_ended or (game_ended and score.are_ends_switched() != ends_switched_before):
+		_change_soaked_shirts()
 	await _skip_to_key_moment()
 	await place_players()
 	_start_point()
@@ -357,8 +363,7 @@ func _serve_again_after_break() -> void:
 	_end_point_for_players()
 	_retire_ball()
 	await get_tree().create_timer(SERVE_AGAIN_BREAK, false).timeout
-	while commentary.is_busy():
-		await get_tree().process_frame
+	commentary.finish_sentence()
 	_request_serve()
 
 
@@ -559,6 +564,7 @@ func _hold_break(seconds: float, cover_story: Callable) -> void:
 		func() -> bool: return commentary.is_telling_story() or _is_break_over(seconds)
 	)
 	if not commentary.is_telling_story():
+		commentary.finish_sentence()
 		return
 	cover_story.call()
 	skip_prompt.open()
@@ -578,7 +584,12 @@ func _wait_in_break(is_over: Callable) -> void:
 
 
 func _is_break_over(seconds: float) -> bool:
-	return _break_seconds >= seconds and not umpire.is_calling() and not commentary.is_busy()
+	if _break_seconds < seconds or umpire.is_calling():
+		return false
+	var is_patient: bool = (
+		commentary.is_telling_story() or _break_seconds < seconds + COMMENTARY_PATIENCE
+	)
+	return not (is_patient and commentary.is_busy())
 
 
 func _on_break_skipped() -> void:
@@ -661,8 +672,24 @@ func _update_players_for_next_point() -> void:
 	for i in 2:
 		var player: Player = get_player(i)
 		player.mental_state.before_point(match_data.score, i)
-		player.model.exert_after_match_time(match_data.elapsed_seconds)
+		_show_exertion(i)
 	court.wear_down(match_data.elapsed_seconds)
+
+
+## At the bench, out of the picture, the players put on a fresh shirt for a soaked one.
+func _change_soaked_shirts() -> void:
+	for i in 2:
+		if get_player(i).model.shirt_sweat >= Model.SOAKED_SHIRT:
+			match_data.shirts_since[i] = match_data.elapsed_seconds
+			_show_exertion(i)
+
+
+## Lets the player `index` be as sweaty and dirty as the match time makes it.
+func _show_exertion(index: int) -> void:
+	var seconds: float = match_data.elapsed_seconds
+	get_player(index).model.exert_after_match_time(
+		seconds, seconds - match_data.shirts_since[index]
+	)
 
 
 ## Ends the ball's part in the point: it no longer counts but stays on court until the next

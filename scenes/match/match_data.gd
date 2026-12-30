@@ -20,6 +20,8 @@ const MAX_GAME_SECONDS: float = 600.0
 ## How fresh the players still are [player0, player1] (see PlayerStamina), empty before the first
 ## point and in matches saved before there was such a thing
 @export var freshness: Array[float] = []
+## Match time (s) each player put on the shirt it wears [player0, player1]
+@export var shirts_since: Array[float] = [0.0, 0.0]
 @export var _game_seconds: float = 0.0
 
 ## Shots in the current rally, serve included (not saved: a match is saved between points)

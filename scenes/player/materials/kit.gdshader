@@ -3,7 +3,9 @@
 // and a normal map (folds, seams) and a detail texture (the shade in the folds, stitching, wear:
 // brightness around 0.5) add the garment's own shape. Logos lie on it where the body in its rest pose
 // has them (CUSTOM0, see player_body_import.gd). Inside faces (seen through hems and collars) are
-// darker.
+// darker. Where the shirt and the shorts are soaked they stick to the skin, whose shape they then have:
+// their vertex colors say where it is (red, green: its direction in tangent space, blue: how far), and
+// alpha how far the shorts are tucked in under the shirt (see pelota-files/tools/blender/cloth_fit.py).
 shader_type spatial;
 render_mode cull_disabled;
 
@@ -26,6 +28,8 @@ uniform float knit_strength : hint_range(0.0, 1.0) = 0.3;
 uniform float roughness : hint_range(0.0, 1.0) = 0.85;
 // Sheen of the fibers at grazing angles
 uniform float sheen : hint_range(0.0, 1.0) = 0.3;
+// Light that comes through the cloth: the thinner it is, the brighter its shaded side
+uniform float thinness : hint_range(0.0, 1.0) = 0.0;
 // The logos on this garment (see KitLogo): shape (alpha), linear color and where they lie
 uniform int logo_count : hint_range(0, 4) = 0;
 uniform sampler2D logo_textures[MAX_LOGOS] : filter_linear_mipmap, repeat_disable;
@@ -42,10 +46,37 @@ uniform vec3 dirt_color : source_color = vec3(0.55, 0.23, 0.12);
 // 5 a headband, wristband or cap
 uniform int garment : hint_range(0, 5) = 0;
 
+// Whether the player wears the shirt over the shorts
+uniform bool under_shirt = true;
+// How close soaked cloth gets to the skin (1: all the way), and how much it takes on its shape
+uniform float sticking : hint_range(0.0, 1.0) = 0.85;
+uniform float skin_shape : hint_range(0.0, 1.0) = 0.7;
+
+// The distance (m) to the skin that is a full vertex color, and how far (m) the shorts are drawn in
+// under the shirt
+const float FULL_GAP = 0.03;
+const float TUCKED_IN = 0.016;
+
 varying vec3 rest_position;
+// How much the cloth sticks to the skin here
+varying float stuck;
 
 void vertex() {
 	rest_position = CUSTOM0.xyz;
+	stuck = 0.0;
+	if (garment == 1 || garment == 2) {
+		stuck = garment == 1 ? soaked_shirt(rest_position, sweat) : soaked_shorts(rest_position, sweat);
+		vec2 across = COLOR.rg * 2.0 - 1.0;
+		vec3 away = normalize(
+			TANGENT * across.x + BINORMAL * across.y
+			+ NORMAL * sqrt(max(1.0 - dot(across, across), 0.0))
+		);
+		VERTEX -= away * COLOR.b * FULL_GAP * stuck * sticking;
+		if (garment == 2 && under_shirt) {
+			VERTEX -= NORMAL * TUCKED_IN * COLOR.a;
+		}
+		NORMAL = normalize(mix(NORMAL, away, stuck * skin_shape));
+	}
 }
 
 void fragment() {
@@ -105,6 +136,7 @@ void fragment() {
 	ALBEDO = FRONT_FACING ? color : color * 0.55;
 	ROUGHNESS = mix(mix(mix(roughness, 0.55, print), 0.6, wet), 0.95, dirty);
 	SPECULAR = mix(0.5, 0.42, wet);
+	BACKLIGHT = color * thinness;
 	RIM = sheen * (1.0 - wet * 0.8);
 	RIM_TINT = 0.6;
 }

@@ -1,8 +1,8 @@
 ## Post-import script of the player bodies (see pelota-files/tools/blender/generate_players.py): a
 ## rig retargeted to the Pelota skeleton profile (see mpfb_bone_map.tres) with its meshes named by
 ## slot. Adds the attachments the player model hangs the racket, the sweat drops and the ball held
-## for the serve on, and gives the garments their rest positions for the logos and the sweat
-## patches.
+## for the serve on, gives the garments their rest positions for the logos and the sweat patches,
+## and measures the body the cloth lies on (see BodyCapsule).
 @tool
 extends EditorScenePostImport
 
@@ -30,6 +30,8 @@ const REST_POSITION_SLOTS: Array[StringName] = [
 	&"Shoes",
 	&"Cap",
 ]
+## The garments whose vertex colors say where the skin is under them (see cloth_fit.py)
+const CLOTH_SLOTS: Array[StringName] = [&"Shirt", &"Shorts"]
 ## Height (m) of the head bone of the default body: the rest positions of every body are scaled to
 ## it, so the logos and the sweat patches lie on the same parts of every garment
 const REFERENCE_HEAD_HEIGHT: float = 1.683
@@ -58,7 +60,11 @@ func _post_import(scene: Node) -> Object:
 	for slot in REST_POSITION_SLOTS:
 		var garment: MeshInstance3D = _find_mesh(scene, slot)
 		if garment:
-			garment.mesh = _with_rest_positions(garment.mesh, REFERENCE_HEAD_HEIGHT / head_height)
+			garment.mesh = _with_rest_positions(
+				garment.mesh, REFERENCE_HEAD_HEIGHT / head_height, slot in CLOTH_SLOTS
+			)
+	var skin: Array = _find_mesh(scene, &"Body").mesh.surface_get_arrays(0)
+	skeleton.set_meta(BodyCapsule.META, BodyCapsule.measured(skeleton, skin[Mesh.ARRAY_VERTEX]))
 	return scene
 
 
@@ -68,8 +74,9 @@ func _find_mesh(scene: Node, slot: StringName) -> MeshInstance3D:
 
 ## `mesh` with each vertex's rest position, scaled by `scale`, also in CUSTOM0, for the logos (see
 ## kit.gdshader) and the sweat and dirt on it (see exertion.gdshaderinc), which have to follow the
-## cloth when the player moves.
-func _with_rest_positions(mesh: ArrayMesh, scale: float) -> ArrayMesh:
+## cloth when the player moves. With `is_cloth`, the directions away from the skin in its colors are
+## turned into the tangent space of the cloth, so that they move along, too.
+func _with_rest_positions(mesh: ArrayMesh, scale: float, is_cloth: bool) -> ArrayMesh:
 	var result := ArrayMesh.new()
 	result.resource_name = mesh.resource_name
 	for surface in mesh.get_surface_count():
@@ -82,6 +89,8 @@ func _with_rest_positions(mesh: ArrayMesh, scale: float) -> ArrayMesh:
 			rest[i * 4 + 1] = positions[i].y * scale
 			rest[i * 4 + 2] = positions[i].z * scale
 		arrays[Mesh.ARRAY_CUSTOM0] = rest
+		if is_cloth:
+			_turn_into_tangent_space(arrays)
 		var flags: int = (
 			(mesh.surface_get_format(surface) & Mesh.ARRAY_FLAG_USE_8_BONE_WEIGHTS)
 			| (Mesh.ARRAY_CUSTOM_RGBA_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT)
@@ -91,3 +100,20 @@ func _with_rest_positions(mesh: ArrayMesh, scale: float) -> ArrayMesh:
 		)
 		result.surface_set_material(surface, mesh.surface_get_material(surface))
 	return result
+
+
+## Red and green of the colors of the surface `arrays`: from an octahedral map of a direction to its
+## share along the tangent and the binormal.
+func _turn_into_tangent_space(arrays: Array) -> void:
+	var colors: PackedColorArray = arrays[Mesh.ARRAY_COLOR]
+	var normals: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
+	var tangents: PackedFloat32Array = arrays[Mesh.ARRAY_TANGENT]
+	for i in colors.size():
+		var color: Color = colors[i]
+		var away: Vector3 = Vector3.octahedron_decode(Vector2(color.r, color.g))
+		var tangent := Vector3(tangents[i * 4], tangents[i * 4 + 1], tangents[i * 4 + 2])
+		var binormal: Vector3 = normals[i].cross(tangent) * tangents[i * 4 + 3]
+		colors[i] = Color(
+			away.dot(tangent) * 0.5 + 0.5, away.dot(binormal) * 0.5 + 0.5, color.b, color.a
+		)
+	arrays[Mesh.ARRAY_COLOR] = colors

@@ -142,8 +142,11 @@ func _on_phase_changed(phase: MatchLifecycleBus.Phase) -> void:
 			_bounce_wait = bounce_delay
 			_next_ball_due = false
 		MatchLifecycleBus.Phase.SERVING:
-			# A ball still bouncing is back in the hand before the toss.
-			_animator.finish_gesture()
+			# The ball stays in the hand; one off it comes back first (see Player.serve).
+			if model.is_ball_bouncing:
+				_animator.finish_gesture()
+			else:
+				_animator.stop_gesture(true)
 		MatchLifecycleBus.Phase.POINT_ENDED:
 			_animator.stop_gesture()
 			_next_ball_due = player.session.is_serving_again(player)

@@ -3,7 +3,7 @@ class_name ClothHang
 extends Resource
 
 ## How strongly the cloth goes back to the shape it is sewn in, and how strongly it falls down
-@export_range(0.0, 10.0, 0.05) var stiffness: float = 1.5
+@export_range(0.0, 40.0, 0.05) var stiffness: float = 1.5
 @export_range(0.0, 10.0, 0.05) var gravity: float = 0.8
 ## Share of its swing the cloth loses each frame
 @export_range(0.0, 1.0, 0.01) var drag: float = 0.45

@@ -11,7 +11,7 @@ class_name Umpire
 extends Node3D
 
 ## Seconds after a point before the umpire calls the score (shortest, longest)
-const SCORE_CALL_DELAY: Vector2 = Vector2(3.0, 5.0)
+const SCORE_CALL_DELAY: Vector2 = Vector2(0.9, 1.5)
 ## Where the umpire looks without a ball in play: the middle of the court
 const COURT_LOOK_TARGET: Vector3 = Vector3(0.0, 1.0, 0.0)
 ## How fast (1/s) the head catches up with the ball

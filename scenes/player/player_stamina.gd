@@ -8,6 +8,9 @@ const MOVE_DRAIN_BASE: float = 6.0
 ## Freshness the player loses with all of its stamina used up once, and the least that is left
 const WEAR: float = 0.005
 const MIN_FRESHNESS: float = 0.35
+## How much faster stamina comes back between the points than in a rally: the breaks are much
+## shorter than on the tour
+const BREAK_RECOVERY: float = 1.7
 
 ## Share in [0, 1] of the stamina that still comes back between the points: it falls with the work
 ## of the match.
@@ -38,12 +41,13 @@ func drain_running(speed_share: float, delta: float) -> void:
 	_change(-drain_rate * delta)
 
 
-func recover(delta: float) -> void:
+func recover(delta: float, is_break: bool = false) -> void:
 	_change(
 		(
 			_stats.stamina_recovery_rate()
 			* lerpf(0.8, 1.2, ratio())
 			* MatchConditions.current.stamina_recovery()
+			* (BREAK_RECOVERY if is_break else 1.0)
 			* delta
 		)
 	)

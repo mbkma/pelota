@@ -2,7 +2,9 @@
 // (red: their density; green: the lips), fine pores from a tiling normal map, and sweat that makes
 // it wet and shiny, with the muscles, veins, body hair and tan of an athlete's arms and legs (maps by
 // pelota-files/tools/skin/make_body_details.py), and with the dirt of the court on the shins (see
-// Model.exert_after_match_time). No subsurface scattering: Godot's screen-space blur pulls what is
+// Model.exert_after_match_time). The body is whole: where it lies under clothes (blue: how deep under
+// the shirt, alpha: under the shorts, see pelota-files/tools/blender/cloth_fit.py) it is drawn in while
+// they are worn, and hidden deep under the shorts. Under the shirt it stays, as its hem swings up. No subsurface scattering: Godot's screen-space blur pulls what is
 // behind thin limbs (e.g. a court line behind the legs) into the skin.
 shader_type spatial;
 
@@ -70,11 +72,37 @@ uniform float bead_scale = 210.0;
 uniform float dirt : hint_range(0.0, 1.0) = 0.0;
 uniform vec3 dirt_color : source_color = vec3(0.55, 0.23, 0.12);
 
+// Whether the player wears the shirt (the shorts always)
+uniform bool shirt_worn = true;
+uniform vec3 underwear_color : source_color = vec3(0.03, 0.03, 0.035);
+
+// Depth (m) under a garment that is a full vertex color, from which on the skin is hidden under the
+// shorts, as the legs pass each other, and where the underwear begins
+const float FULL_DEPTH = 0.1;
+const float HIDDEN_UNDER_SHORTS = 0.055;
+const float UNDERWEAR_DEPTH = 0.04;
+// How far (m) the skin is drawn in under the cloth, all the way so deep under it
+const float DRAWN_IN = 0.014;
+const float DRAWN_IN_DEPTH = 0.025;
+// How far (m) covered skin steps back from the camera, along its view: cloth that a bend of the body presses
+// a little into it is still drawn over it, and where the cloth gapes the body shows in its place
+const float BEHIND_CLOTH = 0.06;
+
 // Where the skin is on the body in its rest pose (see player_body_import.gd)
 varying vec3 rest_position;
+// Above 1 the shorts hide it
+varying float hidden;
 
 void vertex() {
 	rest_position = CUSTOM0.xyz;
+	vec2 depth = vec2(shirt_worn ? COLOR.b : 0.0, COLOR.a) * FULL_DEPTH;
+	hidden = depth.y / HIDDEN_UNDER_SHORTS;
+	float covered = smoothstep(0.0, DRAWN_IN_DEPTH, max(depth.x, depth.y));
+	VERTEX -= NORMAL * DRAWN_IN * covered;
+	if (!IN_SHADOW_PASS) {
+		vec3 camera = (inverse(MODEL_MATRIX) * vec4(CAMERA_POSITION_WORLD, 1.0)).xyz;
+		VERTEX += normalize(VERTEX - camera) * BEHIND_CLOTH * covered;
+	}
 }
 
 // A bead of sweat at `at`: which way it bends the normal, and how much there is one
@@ -106,6 +134,9 @@ float lightness(vec2 at) {
 }
 
 void fragment() {
+	if (hidden > 1.0) {
+		discard;
+	}
 	vec3 skin = texture(skin_texture, UV).rgb * tint;
 	vec4 marks = texture(body_marks_texture, UV);
 	skin *= mix(vec3(1.0), pale_color, tan_strength * clamp(1.0 - 2.0 * marks.a, 0.0, 1.0));
@@ -156,6 +187,9 @@ void fragment() {
 	float dirty = splashed(rest_position.y, rest_position * vec3(34.0, 22.0, 34.0), dirt) * 0.75;
 	ALBEDO = mix(ALBEDO, dirt_color, dirty);
 	film *= 1.0 - dirty;
+	float underwear = smoothstep(UNDERWEAR_DEPTH, UNDERWEAR_DEPTH + 0.002, COLOR.a * FULL_DEPTH);
+	ALBEDO = mix(ALBEDO, underwear_color, underwear);
+	film *= 1.0 - underwear;
 	// Oilier where it is lighter and drier in the creases
 	float sheen = clamp((here - 0.5) * 0.25, -0.08, 0.08);
 	ROUGHNESS = mix(roughness - COLOR.g * 0.2 - sheen, wet_roughness, max(film, drop.z));
