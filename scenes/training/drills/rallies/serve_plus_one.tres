@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="Drill" format=3]
+[gd_resource type="Resource" script_class="Drill" format=3 uid="uid://drixditxu3pn3"]
 
-[ext_resource type="Script" path="res://scenes/training/drills/drill.gd" id="1_drill"]
-[ext_resource type="Script" path="res://scenes/training/drills/drill_step.gd" id="2_step"]
+[ext_resource type="Script" uid="uid://bypwjb0gkpv72" path="res://scenes/training/drills/drill.gd" id="1_drill"]
+[ext_resource type="Script" uid="uid://c5rpjvkwm0yad" path="res://scenes/training/drills/drill_step.gd" id="2_step"]
 
 [sub_resource type="Resource" id="serve"]
 script = ExtResource("2_step")
@@ -25,5 +25,6 @@ tip = "A serve out wide pulls the returner off the court. Get back into balance 
 kind = 5
 balls = 8
 machine = Vector2(-7.5, 15)
-medals = Vector3i(22, 44, 66)
+bounces = null
 steps = Array[ExtResource("2_step")]([SubResource("serve"), SubResource("strike")])
+medals = Vector3i(22, 44, 66)

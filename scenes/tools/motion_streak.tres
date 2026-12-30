@@ -1,6 +1,6 @@
-[gd_resource type="ShaderMaterial" format=3]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://obmmvqnfi72w"]
 
-[ext_resource type="Shader" path="res://scenes/tools/motion_streak.gdshader" id="1_shader"]
+[ext_resource type="Shader" uid="uid://du4ix57une057" path="res://scenes/tools/motion_streak.gdshader" id="1_shader"]
 
 [resource]
 render_priority = 1

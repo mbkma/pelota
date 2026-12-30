@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="Drill" format=3]
+[gd_resource type="Resource" script_class="Drill" format=3 uid="uid://b7ogx6wd6ss62"]
 
-[ext_resource type="Script" path="res://scenes/training/drills/drill.gd" id="1_drill"]
-[ext_resource type="Script" path="res://scenes/training/drills/drill_step.gd" id="2_step"]
+[ext_resource type="Script" uid="uid://bypwjb0gkpv72" path="res://scenes/training/drills/drill.gd" id="1_drill"]
+[ext_resource type="Script" uid="uid://c5rpjvkwm0yad" path="res://scenes/training/drills/drill_step.gd" id="2_step"]
 
 [sub_resource type="Resource" id="cross"]
 script = ExtResource("2_step")
@@ -29,6 +29,6 @@ machine = Vector2(-1.2, 14.5)
 bounces = PackedVector2Array(2.4, 8.6)
 scatter = 0.3
 speed = Vector2(21, 23)
+steps = Array[ExtResource("2_step")]([SubResource("cross"), SubResource("cross"), SubResource("cross"), SubResource("cross"), SubResource("line")])
 zone_points = 2
 medals = Vector3i(25, 50, 78)
-steps = Array[ExtResource("2_step")]([SubResource("cross"), SubResource("cross"), SubResource("cross"), SubResource("cross"), SubResource("line")])
