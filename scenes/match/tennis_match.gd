@@ -31,7 +31,9 @@ func _enter_tree() -> void:
 	get_tree().call_group(MusicDirector.GROUP, &"stop")
 
 	var resumed: SavedMatch = GlobalGameData.resumed_match
-	if resumed and resumed.conditions:
+	if OnlinePlay.is_playing():
+		MatchConditions.current = OnlinePlay.conditions
+	elif resumed and resumed.conditions:
 		MatchConditions.current = resumed.conditions
 	else:
 		MatchConditions.current = MatchConditions.drawn_for(
@@ -47,6 +49,11 @@ func _enter_tree() -> void:
 	splitscreen.player1 = player1
 	status_panels[0].player = player0
 	status_panels[1].player = player1
+
+
+## Leaving an online match ends it for both.
+func _exit_tree() -> void:
+	OnlinePlay.leave()
 
 
 func _ready() -> void:

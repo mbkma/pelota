@@ -40,6 +40,8 @@ var main_menu_confirmation: ConfirmationOverlaidWindow = get_node(main_menu_conf
 @onready var main_menu_button = %MainMenuButton
 @onready var controllers_window: ControllersWindow = %ControllersWindow
 @onready var exit_button = %ExitButton
+@onready var restart_button: Button = %MenuButtons.get_node(^"RestartButton")
+@onready var controllers_button: Button = %MenuButtons.get_node(^"ControllersButton")
 
 
 func get_main_menu_scene_path() -> String:
@@ -74,6 +76,8 @@ func _load_scene(scene_path: String) -> void:
 
 func _show_window(window: Control) -> void:
 	_disable_focus.call_deferred()
+	if OnlinePlay.is_playing() and window is OverlaidWindow:
+		(window as OverlaidWindow).pauses_game = false
 	window.show()
 	open_window = window
 	await window.hidden
@@ -175,6 +179,19 @@ func _ready() -> void:
 	camera_view_control.setting_changed.connect(UiSettings.set_camera_view)
 	UiSettings.changed.connect(_refresh_camera_view)
 	_refresh_camera_view()
+	if OnlinePlay.is_playing():
+		_prepare_for_online_match()
+
+
+## An online match goes on under the menu, cannot be started anew, and leaving it ends it for both.
+func _prepare_for_online_match() -> void:
+	pauses_game = false
+	title_label.text = tr("The match goes on")
+	restart_button.hide()
+	controllers_button.hide()
+	main_menu_confirmation.text = tr("Leave the match? It ends for your opponent, too.")
+	exit_confirmation.text = tr("Leave the match? It ends for your opponent, too.")
+	visibility_changed.connect(func() -> void: OnlinePlay.is_menu_open = visible)
 
 
 func _on_restart_button_pressed() -> void:

@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" path="res://scenes/menus/player_select_menu/training_select_menu.tscn" id="11_training_select"]
 [ext_resource type="PackedScene" path="res://scenes/menus/player_select_menu/tournament_select_menu.tscn" id="12_tournament_select"]
 [ext_resource type="PackedScene" path="res://scenes/menus/modes_menu/modes_menu.tscn" id="13_modes"]
+[ext_resource type="PackedScene" path="res://scenes/menus/online_menu/online_menu.tscn" id="15_online"]
 
 [sub_resource type="Animation" id="1"]
 resource_name = "Intro"
@@ -327,6 +328,7 @@ script = ExtResource("2_ixa71")
 player_select_packed_scene = ExtResource("6_psel")
 music_director_scene = ExtResource("8_music")
 modes_packed_scene = ExtResource("13_modes")
+online_packed_scene = ExtResource("15_online")
 tutorial_packed_scene = ExtResource("10_tutorial")
 training_select_packed_scene = ExtResource("11_training_select")
 training_scene_path = "res://scenes/training/training.tscn"
@@ -387,15 +389,19 @@ visible = false
 layout_mode = 2
 text = "Continue Match"
 
-[node name="ModesButton" type="Button" parent="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer" index="2" unique_id=1161548077]
+[node name="OnlineButton" type="Button" parent="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer" index="2"]
+layout_mode = 2
+text = "Play Online"
+
+[node name="ModesButton" type="Button" parent="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer" index="3" unique_id=1161548077]
 layout_mode = 2
 text = "Modes"
 
-[node name="HowToPlayButton" type="Button" parent="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer" index="3" unique_id=1846290378]
+[node name="HowToPlayButton" type="Button" parent="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer" index="4" unique_id=1846290378]
 layout_mode = 2
 text = "How to Play"
 
-[node name="UpdateButton" type="Button" parent="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer" index="6"]
+[node name="UpdateButton" type="Button" parent="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer" index="7"]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
@@ -418,6 +424,7 @@ metadata/_edit_lock_ = true
 [node name="MenuBackground" parent="." index="9" unique_id=1977320418 instance=ExtResource("9_background")]
 
 [connection signal="pressed" from="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer/ContinueMatchButton" to="." method="_on_continue_match_button_pressed"]
+[connection signal="pressed" from="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer/OnlineButton" to="." method="_on_online_button_pressed"]
 [connection signal="pressed" from="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer/ModesButton" to="." method="_on_modes_button_pressed"]
 [connection signal="pressed" from="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer/HowToPlayButton" to="." method="_on_how_to_play_button_pressed"]
 [connection signal="pressed" from="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer/UpdateButton" to="." method="_on_update_button_pressed"]

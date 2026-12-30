@@ -1,0 +1,332 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/menus/online_menu/online_menu.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/ui/game_logo.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/menus/player_select_menu/player_preview.tscn" id="3"]
+
+[node name="OnlineMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.141, 0.102, 0.188, 0.7)
+
+[node name="ConnectPage" type="CenterContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Box" type="VBoxContainer" parent="ConnectPage"]
+layout_mode = 2
+custom_minimum_size = Vector2(640, 0)
+theme_override_constants/separation = 16
+
+[node name="GameLogo" parent="ConnectPage/Box" instance=ExtResource("2")]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 120)
+
+[node name="Title" type="Label" parent="ConnectPage/Box"]
+layout_mode = 2
+text = "Play Online"
+theme_override_font_sizes/font_size = 30
+horizontal_alignment = 1
+
+[node name="Hint" type="Label" parent="ConnectPage/Box"]
+layout_mode = 2
+text = "Play against a friend at another computer. One of you hosts the match and tells the other the code."
+theme_type_variation = &"MutedLabel"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="HostButton" type="Button" parent="ConnectPage/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Host a Match"
+
+[node name="JoinRow" type="HBoxContainer" parent="ConnectPage/Box"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="CodeEdit" type="LineEdit" parent="ConnectPage/Box/JoinRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Your friend's code"
+max_length = 80
+
+[node name="JoinButton" type="Button" parent="ConnectPage/Box/JoinRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Join"
+custom_minimum_size = Vector2(170, 0)
+
+[node name="ConnectStatusLabel" type="Label" parent="ConnectPage/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Text"
+theme_override_colors/font_color = Color(1, 0.714, 0.196, 1)
+horizontal_alignment = 1
+autowrap_mode = 3
+custom_minimum_size = Vector2(0, 60)
+
+[node name="BackButton" type="Button" parent="ConnectPage/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Back"
+
+[node name="LobbyPage" type="MarginContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+visible = false
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 32
+
+[node name="Box" type="VBoxContainer" parent="LobbyPage"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="LobbyPage/Box"]
+layout_mode = 2
+text = "Online Match"
+theme_override_font_sizes/font_size = 26
+horizontal_alignment = 1
+
+[node name="CodesCard" type="PanelContainer" parent="LobbyPage/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SideCard"
+size_flags_horizontal = 4
+custom_minimum_size = Vector2(860, 0)
+
+[node name="Codes" type="VBoxContainer" parent="LobbyPage/Box/CodesCard"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="CodesHint" type="Label" parent="LobbyPage/Box/CodesCard/Codes"]
+layout_mode = 2
+text = "Tell your friend the code to join:"
+theme_type_variation = &"MutedLabel"
+
+[node name="InternetCodeRow" type="HBoxContainer" parent="LobbyPage/Box/CodesCard/Codes"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="InternetCodeTitle" type="Label" parent="LobbyPage/Box/CodesCard/Codes/InternetCodeRow"]
+layout_mode = 2
+text = "Over the internet"
+custom_minimum_size = Vector2(330, 0)
+theme_override_font_sizes/font_size = 20
+
+[node name="InternetCodeLabel" type="Label" parent="LobbyPage/Box/CodesCard/Codes/InternetCodeRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "7Q2M-0XKD-9F3A"
+theme_type_variation = &"BoldLabel"
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(1, 0.714, 0.196, 1)
+size_flags_horizontal = 3
+
+[node name="InternetCodeCopyButton" type="Button" parent="LobbyPage/Box/CodesCard/Codes/InternetCodeRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Copy"
+custom_minimum_size = Vector2(130, 0)
+
+[node name="RouterLabel" type="Label" parent="LobbyPage/Box/CodesCard/Codes"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Text"
+theme_type_variation = &"MutedLabel"
+autowrap_mode = 3
+
+[node name="NetworkCodeRow" type="HBoxContainer" parent="LobbyPage/Box/CodesCard/Codes"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="NetworkCodeTitle" type="Label" parent="LobbyPage/Box/CodesCard/Codes/NetworkCodeRow"]
+layout_mode = 2
+text = "In the same network"
+custom_minimum_size = Vector2(330, 0)
+theme_override_font_sizes/font_size = 20
+
+[node name="NetworkCodeLabel" type="Label" parent="LobbyPage/Box/CodesCard/Codes/NetworkCodeRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "7Q2M-0XKD-9F3A"
+theme_type_variation = &"BoldLabel"
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(1, 0.714, 0.196, 1)
+size_flags_horizontal = 3
+
+[node name="NetworkCodeCopyButton" type="Button" parent="LobbyPage/Box/CodesCard/Codes/NetworkCodeRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Copy"
+custom_minimum_size = Vector2(130, 0)
+
+[node name="Players" type="HBoxContainer" parent="LobbyPage/Box"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 24
+
+[node name="OwnColumn" type="VBoxContainer" parent="LobbyPage/Box/Players"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="OwnTitle" type="Label" parent="LobbyPage/Box/Players/OwnColumn"]
+layout_mode = 2
+text = "You"
+theme_override_colors/font_color = Color(0.349, 0.675, 0.725, 1)
+horizontal_alignment = 0
+
+[node name="CharacterButton" type="OptionButton" parent="LobbyPage/Box/Players/OwnColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="OwnPreview" parent="LobbyPage/Box/Players/OwnColumn" instance=ExtResource("3")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Match" type="VBoxContainer" parent="LobbyPage/Box/Players"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="VenueRow" type="HBoxContainer" parent="LobbyPage/Box/Players/Match"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="VenueTitle" type="Label" parent="LobbyPage/Box/Players/Match/VenueRow"]
+layout_mode = 2
+text = "Tournament"
+size_flags_horizontal = 3
+
+[node name="VenueButton" type="OptionButton" parent="LobbyPage/Box/Players/Match/VenueRow"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(270, 0)
+clip_text = true
+
+[node name="VenuePlayLabel" type="Label" parent="LobbyPage/Box/Players/Match"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Text"
+theme_type_variation = &"MutedLabel"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="SetsRow" type="HBoxContainer" parent="LobbyPage/Box/Players/Match"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="SetsTitle" type="Label" parent="LobbyPage/Box/Players/Match/SetsRow"]
+layout_mode = 2
+text = "Sets"
+size_flags_horizontal = 3
+
+[node name="SetsButton" type="OptionButton" parent="LobbyPage/Box/Players/Match/SetsRow"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(270, 0)
+clip_text = true
+
+[node name="NightSessionButton" type="CheckButton" parent="LobbyPage/Box/Players/Match"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Night Session"
+
+[node name="DeviceRow" type="HBoxContainer" parent="LobbyPage/Box/Players/Match"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="DeviceTitle" type="Label" parent="LobbyPage/Box/Players/Match/DeviceRow"]
+layout_mode = 2
+text = "Play with"
+size_flags_horizontal = 3
+
+[node name="DeviceButton" type="OptionButton" parent="LobbyPage/Box/Players/Match/DeviceRow"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(270, 0)
+clip_text = true
+
+[node name="OpponentColumn" type="VBoxContainer" parent="LobbyPage/Box/Players"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="OpponentTitle" type="Label" parent="LobbyPage/Box/Players/OpponentColumn"]
+layout_mode = 2
+text = "Your opponent"
+theme_override_colors/font_color = Color(0.843, 0.459, 0.447, 1)
+horizontal_alignment = 2
+
+[node name="OpponentLabel" type="Label" parent="LobbyPage/Box/Players/OpponentColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "C. Alcaraz"
+horizontal_alignment = 2
+custom_minimum_size = Vector2(0, 40)
+
+[node name="OpponentPreview" parent="LobbyPage/Box/Players/OpponentColumn" instance=ExtResource("3")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="StatusLabel" type="Label" parent="LobbyPage/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Text"
+theme_override_colors/font_color = Color(1, 0.714, 0.196, 1)
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Buttons" type="HBoxContainer" parent="LobbyPage/Box"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 20
+
+[node name="StartButton" type="Button" parent="LobbyPage/Box/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Start Match"
+custom_minimum_size = Vector2(320, 0)
+
+[node name="ReadyButton" type="Button" parent="LobbyPage/Box/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+toggle_mode = true
+text = "Ready"
+custom_minimum_size = Vector2(320, 0)
+
+[node name="LeaveButton" type="Button" parent="LobbyPage/Box/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Leave"
+custom_minimum_size = Vector2(200, 0)

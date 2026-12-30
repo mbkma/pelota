@@ -31,6 +31,11 @@ func ratio() -> float:
 	return _stamina / _stats.stamina_capacity()
 
 
+## Sets the share in [0, 1] of the stamina left.
+func set_ratio(share: float) -> void:
+	_stamina = _stats.stamina_capacity() * share
+
+
 ## Runs for `delta` seconds at `speed_share` of the player's base top speed.
 func drain_running(speed_share: float, delta: float) -> void:
 	var drain_rate: float = (

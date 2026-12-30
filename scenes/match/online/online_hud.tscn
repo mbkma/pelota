@@ -1,0 +1,49 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/match/online/online_hud.gd" id="1"]
+[ext_resource type="PackedScene" path="res://addons/maaacks_game_template/base/nodes/windows/overlaid_window.tscn" id="2"]
+
+[node name="OnlineHud" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+mouse_filter = 2
+
+[node name="WaitingLabel" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -120.0
+offset_bottom = -80.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.6)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 2
+text = "Waiting for your opponent..."
+visible = false
+theme_override_font_sizes/font_size = 28
+horizontal_alignment = 1
+mouse_filter = 2
+
+[node name="OpponentLeftWindow" parent="." instance=ExtResource("2")]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(520, 220)
+layout_mode = 1
+offset_left = -260.0
+offset_top = -110.0
+offset_right = 260.0
+offset_bottom = 110.0
+pauses_game = true
+update_content = true
+text = "Text"
+close_button_text = "Main Menu"
+title = "The match has ended"

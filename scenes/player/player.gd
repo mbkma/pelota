@@ -10,6 +10,8 @@ signal stroke_finished
 
 ## Emitted when the ball is tossed for a serve
 signal ball_spawned(ball: Ball)
+## Emitted when the swing of a serve begins
+signal serve_begun(stroke: Stroke)
 ## Emitted when another controller took over the player (another device or the AI)
 signal controller_changed
 ## Emitted with the rating of the ball just hit and its quality in [0, 1] (see ShotFeedback)
@@ -208,6 +210,8 @@ func _add_controller() -> void:
 	_controller_device_id = GlobalGameData.get_match_input_device(team_index)
 	if _is_warming_up:
 		controller = WarmUpController.new(self)
+	elif OnlinePlay.is_remote(team_index):
+		controller = RemoteController.new(self)
 	elif GlobalGameData.is_human_controlled(team_index):
 		controller = HumanController.new(self)
 	else:
@@ -277,7 +281,7 @@ func _consume_controller_stroke() -> void:
 
 ## The engine shows the player between its physics steps, so it runs evenly at any frame rate.
 func _physics_process(delta: float) -> void:
-	apply_movement(controller.get_move_direction(), delta)
+	_apply_movement(controller.get_move_direction(), delta)
 	_update_readiness(delta)
 	_update_stroke_timing()
 	_stretch_for_ball(delta)
@@ -301,11 +305,12 @@ func stop() -> void:
 	_lifecycle_bus.end_point(self)
 
 
-## Ends the point for this player. A human player with a stroke queued for the ball still plays
-## it (the ball no longer counts), as a player hits back a ball that just went out; everybody
-## else stops.
+## Ends the point for this player. A human player (here or online) with a stroke queued for the ball
+## still plays it (the ball no longer counts), as a player hits back a ball that just went out;
+## everybody else stops.
 func end_point() -> void:
-	if queued_stroke and controller is HumanController and is_instance_valid(ball):
+	var is_human: bool = controller is HumanController or controller is RemoteController
+	if queued_stroke and is_human and is_instance_valid(ball):
 		_playing_out = true
 		_lifecycle_bus.end_point(self)
 		return
@@ -365,18 +370,23 @@ func _halt() -> void:
 
 
 ## Moves in `direction` for `delta` seconds.
-func apply_movement(direction: Vector3, delta: float) -> void:
+func _apply_movement(direction: Vector3, delta: float) -> void:
 	_leg_turn.update(global_basis.inverse() * velocity, _state_machine.is_stroke_in_progress())
-	velocity = _movement.tick(
-		delta,
-		direction,
-		_running_facing(),
-		stats,
-		get_stamina_ratio(),
-		move_speed,
-		STROLL_ACCELERATION if controller.is_strolling() else acceleration,
-		run_out_friction if controller.is_strolling() else friction
-	)
+	var given_velocity: Variant = controller.get_given_velocity(delta)
+	if given_velocity != null:
+		velocity = given_velocity
+		_stamina.set_ratio((controller as RemoteController).stamina)
+	else:
+		velocity = _movement.tick(
+			delta,
+			direction,
+			_running_facing(),
+			stats,
+			get_stamina_ratio(),
+			move_speed,
+			STROLL_ACCELERATION if controller.is_strolling() else acceleration,
+			run_out_friction if controller.is_strolling() else friction
+		)
 	move_and_slide()
 	global_position += model.animator.carried_way
 	model.animator.carried_way = Vector3.ZERO
@@ -687,7 +697,9 @@ func _on_stroke_marker_reached(marker: StringName) -> void:
 			if queued_stroke:
 				_spawn_serve_ball()
 		PlayerAnimator.HIT_MARKER:
-			_on_stroke_contact()
+			# The opponent's computer says whether an online opponent hits (see take_over_hit).
+			if controller is not RemoteController:
+				_on_stroke_contact()
 
 
 ## Racket reaches the contact point of the swinging stroke.
@@ -748,11 +760,37 @@ func _hit_ball(stroke: Stroke) -> void:
 
 	ball.apply_stroke(stroke_velocity, spin, stroke.disguise_time)
 	_stamina.drain_stroke(stroke)
+	_finish_hit(stroke)
+
+
+## The ball leaves the racket: everybody hears and gets to know it.
+func _finish_hit(stroke: Stroke) -> void:
 	_stroke_sounds.play_hit(
 		stroke, player_data.sounds.grunt_flat, player_data.sounds.grunt_frequency
 	)
 	ball_hit.emit()
 	cancel_stroke()
+
+
+## Hits the ball as the opponent of an online match did on its own computer.
+func take_over_hit(hit: OnlineHit) -> void:
+	var is_serve: bool = hit.stroke.stroke_type == Stroke.StrokeType.SERVE
+	if not ball and is_serve:
+		# The toss was still to come here.
+		var serve_ball: Ball = ball_scene.instantiate()
+		serve_ball.initial_position = hit.ball_position
+		model.hold_ball(false)
+		get_parent().add_child(serve_ball)
+		ball_spawned.emit(serve_ball)
+	if not ball:
+		return
+	queued_stroke = hit.stroke
+	last_positioning_quality = hit.positioning_quality
+	ball.global_position = hit.ball_position
+	ball.apply_stroke(hit.ball_velocity, hit.ball_spin, hit.stroke.disguise_time)
+	_finish_hit(hit.stroke)
+	if is_serve:
+		_lifecycle_bus.complete_serve(self)
 
 
 func get_stamina_ratio() -> float:
@@ -802,6 +840,7 @@ func _update_serve_timing() -> void:
 func _start_serve() -> void:
 	if not model.is_ball_bouncing:
 		_swing_timer.prepare_serve(model.get_stroke_blend(queued_stroke))
+		serve_begun.emit(queued_stroke)
 
 
 func _spawn_serve_ball() -> void:

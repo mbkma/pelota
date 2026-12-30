@@ -10,6 +10,8 @@ extends MainMenu
 @export var music_director_scene: PackedScene
 ## Modes menu opened by the 'Modes' button.
 @export var modes_packed_scene: PackedScene
+## Lobby for a match against a friend at another computer, opened by the 'Play Online' button
+@export var online_packed_scene: PackedScene
 ## How-to-play screen opened by the 'How to Play' button.
 @export var tutorial_packed_scene: PackedScene
 ## Player select opened by the modes menu's 'Training'; confirming it starts the training.
@@ -140,6 +142,10 @@ func _on_update_button_pressed() -> void:
 
 func _on_how_to_play_button_pressed() -> void:
 	_open_sub_menu(tutorial_packed_scene).drill_requested.connect(_start_drill)
+
+
+func _on_online_button_pressed() -> void:
+	_open_sub_menu(online_packed_scene).match_started.connect(load_game_scene)
 
 
 func _on_modes_button_pressed() -> void:

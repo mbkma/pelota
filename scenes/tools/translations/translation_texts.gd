@@ -82,6 +82,7 @@ const SAMPLES: PackedStringArray = [
 	"THE BASELINE",
 	"NATIONS CUP",
 	"TEAMS",
+	"7Q2M-0XKD-9F3A",
 ]
 ## Constants of scripts whose texts are translated where they are shown
 const CONSTANTS: Dictionary[String, Array] = {
@@ -126,6 +127,9 @@ const CONSTANTS: Dictionary[String, Array] = {
 	"res://scenes/tournament/tournament.gd": ["EARLY_ROUND_NAMES", "LATE_ROUND_NAMES"],
 	"res://scenes/player/controllers/shot_feedback.gd": ["MISS_CAUSE_TEXT"],
 	"res://scripts/core/gameplay_settings.gd": ["DIFFICULTY_NAMES"],
+	"res://scripts/core/online/online_play.gd":
+	["NOBODY_ANSWERED", "OPPONENT_LEFT", "VERSIONS_DIFFER"],
+	"res://scenes/menus/online_menu/online_menu.gd": ["ROUTER_CLOSED"],
 	"res://scenes/court/surfaces/court_surface.gd": ["SPEED_NAMES", "BOUNCE_NAMES"],
 	"res://scenes/environments/venues/venue.gd": ["WIND_NAMES"],
 }
@@ -133,6 +137,7 @@ const CONSTANTS: Dictionary[String, Array] = {
 const OTHERS: PackedStringArray = [
 	"%d m above the sea",
 	"Indoors",
+	"Your friend's code",
 	"Bronze",
 	"Silver",
 	"Gold",

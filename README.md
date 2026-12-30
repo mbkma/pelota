@@ -27,7 +27,7 @@
 | --- | --- |
 | **Genre** | Sports · Tennis simulation |
 | **Price** | Free, forever |
-| **Players** | 1–2 on one computer, with keyboard and gamepads |
+| **Players** | 1–2 on one computer, with keyboard and gamepads, or 2 online |
 | **Platforms** | Windows 10/11 · Linux (64-bit) |
 | **Release** | Early alpha, [![latest release](https://img.shields.io/github/v/release/mbkma/pelota?label=latest&color=ffb632&labelColor=241a30)](https://github.com/mbkma/pelota/releases/latest) |
 | **Developer** | [mbkma](https://github.com/mbkma) |
@@ -40,7 +40,7 @@
 - **Easy to learn, hard to master.** Four shot buttons and a direction. Then it is all about timing.
 - **Matches that feel like a broadcast.** A packed stadium, a chair umpire calling the score, two commentators with stories to tell, TV graphics and camera cuts between points.
 - **Play your way.** Quick match, a full 128-player tournament draw, or drills with medals to win.
-- **Play with friends.** Share a keyboard and a gamepad, or plug in several gamepads. Split screen included.
+- **Play with friends.** Share a keyboard and a gamepad, or plug in several gamepads. Split screen included. Or play online: one hosts, the other joins with a code, without an account.
 - **Scales to your PC.** Graphics presets from low to ultra, and a crowd you can thin out with a slider.
 - **Yours to keep and change.** Open source: read the code, mod it, or help build it.
 

@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **Play online.** Play a match against a friend at another computer: one hosts, the other joins with a
+  code, without an account or a server in between. Your own player reacts at once whatever the
+  connection, and the ball comes to you as fast as in a match at home.
 - **Four Grand Slams.** The Australian Open, Roland-Garros and Wimbledon join the US Open, each with
   its own stadium, court, boards, score panel and light by day and by night. Play them as a
   tournament, in the season or in a single match.

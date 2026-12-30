@@ -28,6 +28,9 @@ const NO_DEVICE_ID: int = -1
 ## Direction lengths below this are treated as neutral.
 const DEADZONE: float = 0.2
 
+## Whether nothing the device does counts, as while a menu is open over an online match
+var is_muted: bool = false
+
 var _held: Array[bool] = []
 var _previously_held: Array[bool] = []
 var _accept_held: bool = false
@@ -59,10 +62,12 @@ static func get_connected_device_ids() -> Array[int]:
 func poll() -> void:
 	for action in Action.values():
 		_previously_held[action] = _held[action]
-		_held[action] = _is_action_held(action)
+		_held[action] = not is_muted and _is_action_held(action)
 	_accept_previously_held = _accept_held
 	_accept_held = _is_accept_held()
 	_pointer_motion = _take_pointer_motion()
+	if is_muted:
+		_pointer_motion = Vector2.ZERO
 
 
 ## Reads the input events the device needs beyond the polled state (e.g. mouse motion).
@@ -96,7 +101,7 @@ func is_accept_just_pressed() -> bool:
 ## Direction with x = right and y = forward (up on the stick), length in [0, 1].
 ## The deadzone is removed so small deflections start at zero.
 func get_direction() -> Vector2:
-	var raw: Vector2 = _read_direction()
+	var raw: Vector2 = Vector2.ZERO if is_muted else _read_direction()
 	var strength: float = raw.length()
 	if strength < DEADZONE:
 		return Vector2.ZERO

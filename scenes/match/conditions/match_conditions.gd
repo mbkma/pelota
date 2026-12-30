@@ -69,10 +69,15 @@ static func drawn_for(venue: Venue, at_night: bool) -> MatchConditions:
 	return drawn
 
 
-## The wind blows anew, for the next point.
-func blow() -> void:
-	_gust = randf_range(POINT_WIND.x, POINT_WIND.y)
-	_turn = randfn(0.0, POINT_TURN)
+## The wind blows anew, for the next point; with `gusts` as they say (the same on both computers of
+## an online match).
+func blow(gusts: RandomNumberGenerator = null) -> void:
+	if gusts:
+		_gust = gusts.randf_range(POINT_WIND.x, POINT_WIND.y)
+		_turn = gusts.randfn(0.0, POINT_TURN)
+	else:
+		_gust = randf_range(POINT_WIND.x, POINT_WIND.y)
+		_turn = randfn(0.0, POINT_TURN)
 	emit_changed()
 
 

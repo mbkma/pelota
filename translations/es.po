@@ -1140,6 +1140,15 @@ msgstr "Y además, revés a una mano."
 msgid "I would stand somewhere up in the seats."
 msgstr "Yo me pondría en algún sitio de la grada."
 
+msgid "Waiting for your opponent..."
+msgstr "Esperando a tu rival..."
+
+msgid "Main Menu"
+msgstr "Menú principal"
+
+msgid "The match has ended"
+msgstr "El partido ha terminado"
+
 msgid "Right-handed"
 msgstr "Diestro"
 
@@ -1287,6 +1296,9 @@ msgstr "Tenis"
 msgid "Continue Match"
 msgstr "Continuar partido"
 
+msgid "Play Online"
+msgstr "Jugar en línea"
+
 msgid "Modes"
 msgstr "Modos"
 
@@ -1316,6 +1328,96 @@ msgstr "Empezar una nueva carrera"
 
 msgid "Your saved career will be lost."
 msgstr "Se perderá tu carrera guardada."
+
+msgid "Retired"
+msgstr "Retirados"
+
+msgid "Best of %d"
+msgstr "Al mejor de %d"
+
+msgid "One set"
+msgstr "Un set"
+
+msgid "Connecting..."
+msgstr "Conectando..."
+
+msgid "Asking your router to let your friend in..."
+msgstr "Pidiendo a tu router que deje entrar a tu amigo..."
+
+msgid "Waiting for your friend to join..."
+msgstr "Esperando a que tu amigo se una..."
+
+msgid "Pick different players."
+msgstr "Elegid jugadores distintos."
+
+msgid "Your friend is ready."
+msgstr "Tu amigo está listo."
+
+msgid "Your friend is not ready yet."
+msgstr "Tu amigo aún no está listo."
+
+msgid "Your friend starts the match."
+msgstr "Tu amigo empieza el partido."
+
+msgid "Press Ready when you want to play."
+msgstr "Pulsa «Listo» cuando quieras jugar."
+
+msgid "The match cannot be hosted on this computer."
+msgstr "No se puede crear el partido en este ordenador."
+
+msgid "This code is not complete or has a typing mistake."
+msgstr "El código está incompleto o tiene un error."
+
+msgid "Play against a friend at another computer. One of you hosts the match and tells the other the code."
+msgstr "Juega contra un amigo en otro ordenador. Uno de los dos crea el partido y le dice el código al otro."
+
+msgid "Host a Match"
+msgstr "Crear un partido"
+
+msgid "Join"
+msgstr "Unirse"
+
+msgid "Online Match"
+msgstr "Partido en línea"
+
+msgid "Tell your friend the code to join:"
+msgstr "Dile a tu amigo el código para unirse:"
+
+msgid "Over the internet"
+msgstr "Por internet"
+
+msgid "Copy"
+msgstr "Copiar"
+
+msgid "In the same network"
+msgstr "En la misma red"
+
+msgid "You"
+msgstr "Tú"
+
+msgid "Tournament"
+msgstr "Torneo"
+
+msgid "Sets"
+msgstr "Sets"
+
+msgid "Night Session"
+msgstr "Sesión nocturna"
+
+msgid "Play with"
+msgstr "Jugar con"
+
+msgid "Your opponent"
+msgstr "Tu rival"
+
+msgid "Start Match"
+msgstr "Empezar partido"
+
+msgid "Ready"
+msgstr "Listo"
+
+msgid "Leave"
+msgstr "Salir"
 
 msgid "Input Device :"
 msgstr "Dispositivo de entrada:"
@@ -1536,9 +1638,6 @@ msgstr "Mínimo"
 msgid "None"
 msgstr "Ninguno"
 
-msgid "Retired"
-msgstr "Retirados"
-
 msgid "Start %s"
 msgstr "Empezar %s"
 
@@ -1604,15 +1703,6 @@ msgstr "Jugador 2"
 
 msgid "Difficulty"
 msgstr "Dificultad"
-
-msgid "Tournament"
-msgstr "Torneo"
-
-msgid "Night Session"
-msgstr "Sesión nocturna"
-
-msgid "Start Match"
-msgstr "Empezar partido"
 
 msgid "Try It: %s"
 msgstr "Pruébalo: %s"
@@ -2273,9 +2363,6 @@ msgstr "Ranking mundial"
 
 msgid "My Career"
 msgstr "Mi carrera"
-
-msgid "Main Menu"
-msgstr "Menú principal"
 
 msgid "Too expensive"
 msgstr "Demasiado caro"
@@ -3954,6 +4041,12 @@ msgstr "Mueve un mando a la izquierda para jugar con él."
 msgid "Controllers"
 msgstr "Mandos"
 
+msgid "The match goes on"
+msgstr "El partido continúa"
+
+msgid "Leave the match? It ends for your opponent, too."
+msgstr "¿Salir del partido? También termina para tu rival."
+
 msgid "Paused"
 msgstr "En pausa"
 
@@ -4314,6 +4407,18 @@ msgstr "DEJADA DESDE MUY ATRÁS"
 msgid "DROP SHOT OFF PACE"
 msgstr "DEJADA A UNA BOLA RÁPIDA"
 
+msgid "Nobody answered. Check the code and try again."
+msgstr "Nadie ha respondido. Comprueba el código e inténtalo de nuevo."
+
+msgid "Your opponent has left."
+msgstr "Tu rival se ha ido."
+
+msgid "Your game is version %s, your friend's is version %s."
+msgstr "Tu juego es la versión %s; el de tu amigo, la versión %s."
+
+msgid "Your router does not let your friend in by itself. Let your friend host, or forward the UDP port %d to this computer and tell your friend your IP address."
+msgstr "Tu router no deja entrar a tu amigo por sí solo. Deja que tu amigo cree el partido, o redirige el puerto UDP %d a este ordenador y dile a tu amigo tu dirección IP."
+
 msgid "Slow court"
 msgstr "Pista lenta"
 
@@ -4352,6 +4457,9 @@ msgstr "%d m sobre el mar"
 
 msgid "Indoors"
 msgstr "Bajo techo"
+
+msgid "Your friend's code"
+msgstr "Código de tu amigo"
 
 msgid "Bronze"
 msgstr "Bronce"

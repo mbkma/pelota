@@ -18,6 +18,8 @@ func _ready() -> void:
 
 ## The player worth a scouting report, null in a match without exactly one human.
 func scouted_player() -> Player:
+	if match_manager.online.is_active:
+		return null
 	var is_first_human: bool = GlobalGameData.is_human_controlled(0)
 	if is_first_human == GlobalGameData.is_human_controlled(1):
 		return null

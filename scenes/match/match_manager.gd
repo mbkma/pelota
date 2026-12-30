@@ -50,6 +50,7 @@ const VICTORY_TIME: float = 3.5
 @export var warm_up: WarmUp
 @export var ceremony: MatchCeremony
 @export var key_moments: KeyMoments
+@export var online: OnlineLink
 
 ## Ball in play, null between points
 var ball: Ball
@@ -105,7 +106,7 @@ func _ready() -> void:
 	else:
 		match_data = MatchData.new()
 		match_data.score.best_of_sets = GlobalGameData.best_of_sets
-		SavedMatch.delete_saved(GlobalGameData.saved_match_slot())
+		_delete_saved_match()
 
 	var players: Array[Player] = [player0, player1]
 	for i in players.size():
@@ -148,6 +149,8 @@ func _ready() -> void:
 
 ## Handle debug input (T key to add point for testing)
 func _unhandled_key_input(event: InputEvent) -> void:
+	if online.is_active:
+		return
 	if OS.is_debug_build() and event.is_pressed() and event.keycode == KEY_T:
 		add_point(randi() % 2)
 
@@ -263,7 +266,7 @@ func add_point(winner: int) -> void:
 	get_player(winner).reactions.react_to(report, true)
 	get_player(1 - winner).reactions.react_to(report, false)
 	if score.is_match_over():
-		SavedMatch.delete_saved(GlobalGameData.saved_match_slot())
+		_delete_saved_match()
 		_end_match(report)
 		return
 	_save_match()
@@ -297,6 +300,7 @@ func _skip_to_key_moment() -> void:
 
 ## Position players based on current server and game state
 func place_players() -> void:
+	online.count_placement()
 	var score: Score = match_data.score
 	var server_index: int = match_data.get_server()
 	var deuce_side: bool = score.is_deuce_court()
@@ -329,7 +333,7 @@ func _place_player(
 ## Starts a point with the first serve. The serve must land on the far half, and the rally
 ## zone flips from there with every valid bounce.
 func _start_point() -> void:
-	MatchConditions.current.blow()
+	MatchConditions.current.blow(online.gusts())
 	valid_serve_zone = (
 		Court.CourtRegion.BACK_SINGLES_BOX
 		if get_server().position.z > 0
@@ -343,8 +347,8 @@ func _start_point() -> void:
 	_request_serve()
 
 
-## Puts the players in position and lets the server serve (first or second serve, or a let); the
-## light bars of a fault go out.
+## Puts the players in position and lets the server serve (first or second serve, or a let), online
+## once both computers are ready; the light bars of a fault go out.
 func _request_serve() -> void:
 	court.clear_fault()
 	match_data.rally_length = 0
@@ -352,6 +356,8 @@ func _request_serve() -> void:
 	_stop_players()
 	_remove_balls()
 	await place_players()
+	if online.is_active:
+		await OnlinePlay.meet_opponent()
 	_serves_again = false
 	get_server().request_serve()
 
@@ -406,8 +412,27 @@ func _swap_valid_rally_zone() -> void:
 	)
 
 
-## Handle ball landing on ground (serve, rally, or fault detection)
+## The ball landed. Online the computer of the player it flew to judges it for both.
 func _on_ball_on_ground() -> void:
+	if online.is_active:
+		if match_data.rally_length == 0 or last_hitter == online.local_player():
+			return
+		OnlinePlay.send_bounce(ball.last_bounce_position, ball.impact, _serve_clipped_net)
+	_judge_bounce()
+
+
+## Judges a ball the online opponent saw land `at` a point with the velocity `impact`.
+func judge_opponent_bounce(at: Vector3, impact: Vector3, clipped_net: bool) -> void:
+	if not is_instance_valid(ball):
+		return
+	ball.last_bounce_position = at
+	ball.impact = impact
+	_serve_clipped_net = clipped_net
+	_judge_bounce()
+
+
+## Handle ball landing on ground (serve, rally, or fault detection)
+func _judge_bounce() -> void:
 	match current_state:
 		MatchState.SERVE, MatchState.SECOND_SERVE:
 			_process_serve_ground_contact()
@@ -466,7 +491,7 @@ func _process_rally_ground_contact() -> void:
 ## Notes where the ball landed and returns whether that is in `region`.
 func _judge_landing(region: Court.CourtRegion) -> bool:
 	_landing = ball.last_bounce_position
-	_landing_margin = court.line_margin(ball.position, ball.impact, region)
+	_landing_margin = court.line_margin(_landing, ball.impact, region)
 	return _landing_margin >= 0.0
 
 
@@ -479,7 +504,7 @@ func _call_fault() -> void:
 
 ## Whether the ball landed on the other side of the net than the last hitter's.
 func _ball_crossed_net() -> bool:
-	return signf(ball.position.z) != signf(last_hitter.position.z)
+	return signf(ball.last_bounce_position.z) != signf(last_hitter.position.z)
 
 
 ## Ends the point: the last hitter wins it if the ball bounced in, otherwise loses it.
@@ -729,8 +754,16 @@ func _get_valid_service_box() -> Court.CourtRegion:
 	)
 
 
-## Saves the match to continue it from the next point.
+## An online match leaves the saved one alone.
+func _delete_saved_match() -> void:
+	if not online.is_active:
+		SavedMatch.delete_saved(GlobalGameData.saved_match_slot())
+
+
+## Saves the match to continue it from the next point; an online match cannot be continued.
 func _save_match() -> void:
+	if online.is_active:
+		return
 	var players: Array[PlayerData] = [player0.player_data, player1.player_data]
 	var devices: Array[int] = [
 		GlobalGameData.get_match_input_device(0), GlobalGameData.get_match_input_device(1)
@@ -829,9 +862,14 @@ func _on_player_serve_completed(serving_player: Player) -> void:
 func _on_player_ball_hit(player_index: int) -> void:
 	var player: Player = get_player(player_index)
 	# Neither a ball in the warm-up nor one hit back after the point ended counts.
-	if current_state == MatchState.NOT_STARTED or player.ball != ball:
+	if current_state == MatchState.NOT_STARTED:
 		return
-	_judge_shot(player)
+	var counts: bool = player.ball == ball
+	if counts:
+		_judge_shot(player)
+	_last_shot_forced = online.share_hit(player, _last_shot_forced)
+	if not counts:
+		return
 	match_data.rally_length += 1
 	if player.queued_stroke.is_volley():
 		_point_volleyed[player_index] = true

@@ -62,6 +62,13 @@ func _init(controlled_player: Player) -> void:
 ## Desired movement direction; its length is the share of the top speed.
 @abstract func get_move_direction() -> Vector3
 
+
+## Velocity (m/s) the player moves at whatever it can do itself, null to run in the direction of
+## get_move_direction() (see RemoteController).
+func get_given_velocity(_delta: float) -> Variant:
+	return null
+
+
 ## Stroke the controller wants to play, null if none.
 @abstract func get_stroke() -> Stroke
 

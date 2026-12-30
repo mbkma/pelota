@@ -146,6 +146,9 @@ var last_bounce_position: Vector3 = Vector3.ZERO
 var impact: Vector3 = Vector3.ZERO
 ## Seconds the AI reacts late to the last stroke (a disguised drop shot)
 var reaction_delay: float = 0.0
+## How fast time passes for the ball since the last stroke: below 1 it flies the same way more
+## slowly (to the opponent of an online match, see OnlineLink)
+var flight_rate: float = 1.0
 var _rolling: bool = false
 var _air_density: float = conditions.air_density()
 ## What the last trajectory was predicted from: everybody on court asks for it, often several times
@@ -167,6 +170,7 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	delta *= flight_rate
 	var state := State.new(global_position, velocity, spin, _rolling, conditions.wind_now())
 	var velocity_before: Vector3 = velocity
 	var event: StepEvent = _simulate_step(state, delta)
@@ -200,6 +204,7 @@ func _physics_process(delta: float) -> void:
 ## to it.
 func apply_stroke(stroke_velocity: Vector3, spin_amount: Vector3, delay: float) -> void:
 	reaction_delay = delay
+	flight_rate = 1.0
 	spin = spin_amount.clamp(-Vector3.ONE, Vector3.ONE)
 	velocity = stroke_velocity
 	_rolling = false
@@ -283,11 +288,11 @@ func _advance_velocity(
 	next_velocity.y -= GRAVITY * delta
 	if spin_value != Vector3.ZERO:
 		var grip: float = minf(base_velocity.length() / 40.0, 1.0) * _air_density * delta
-		next_velocity += _sidespin_direction(base_velocity) * (
-			spin_value.x * SIDESPIN_ACCEL_MAX * grip
+		next_velocity += (
+			_sidespin_direction(base_velocity) * (spin_value.x * SIDESPIN_ACCEL_MAX * grip)
 		)
-		next_velocity.y -= spin_value.y * grip * (
-			TOPSPIN_ACCEL_MAX if spin_value.y > 0.0 else BACKSPIN_ACCEL_MAX
+		next_velocity.y -= (
+			spin_value.y * grip * (TOPSPIN_ACCEL_MAX if spin_value.y > 0.0 else BACKSPIN_ACCEL_MAX)
 		)
 	var through_air: Vector3 = next_velocity - wind
 	return wind + through_air / (1.0 + AIR_DRAG * _air_density * through_air.length() * delta)
@@ -378,7 +383,10 @@ func calculate_velocity(
 	for attempt in NET_CLEARANCE_MAX_ATTEMPTS + 1:
 		if attempt > 0:
 			shot_velocity = _guess_from(
-				flight, start_position, target_position, shot_velocity.z * NET_CLEARANCE_SPEED_FACTOR
+				flight,
+				start_position,
+				target_position,
+				shot_velocity.z * NET_CLEARANCE_SPEED_FACTOR
 			)
 		flight = _solve_velocity(start_position, target_position, shot_velocity, spin_value)
 		shot_velocity = flight.start_velocity
@@ -429,9 +437,7 @@ static func _first_guess(
 ) -> Vector3:
 	var travel: Vector3 = target_position - start_position
 	var seconds: float = maxf(absf(travel.z), 0.1) / absf(velocity_z)
-	return Vector3(
-		travel.x / seconds, travel.y / seconds + 0.5 * GRAVITY * seconds, velocity_z
-	)
+	return Vector3(travel.x / seconds, travel.y / seconds + 0.5 * GRAVITY * seconds, velocity_z)
 
 
 ## The same with another forward speed than `solved`, which reaches the target already: the
@@ -537,8 +543,16 @@ func predict_trajectory(
 ) -> Array[TrajectoryStep]:
 	var wind: Vector3 = conditions.wind_now()
 	var predicted_from: Array = [
-		global_position, velocity, spin, _rolling, bounces_since_stroke, wind, surface,
-		steps, time_step
+		global_position,
+		velocity,
+		spin,
+		_rolling,
+		bounces_since_stroke,
+		wind,
+		surface,
+		steps,
+		time_step,
+		flight_rate
 	]
 	if predicted_from != _predicted_from:
 		_predicted_from = predicted_from
@@ -601,7 +615,8 @@ func _simulate(state: State, steps: int, time_step: float) -> Array[TrajectorySt
 		var event: StepEvent = _simulate_step(state, time_step)
 		if event == StepEvent.BOUNCED or event == StepEvent.ROLLING_STARTED:
 			bounces += 1
-		simulated.append(TrajectoryStep.new(state.position, (step_index + 1) * time_step, bounces))
+		var seconds: float = (step_index + 1) * time_step / flight_rate
+		simulated.append(TrajectoryStep.new(state.position, seconds, bounces))
 		if bounces >= last_bounce:
 			break
 		if state.velocity.length() < GameConstants.TRAJECTORY_STOP_VELOCITY_THRESHOLD:

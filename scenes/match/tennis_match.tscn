@@ -30,6 +30,8 @@
 [ext_resource type="Script" path="res://scenes/match/crowd_director.gd" id="29_crowd_director"]
 [ext_resource type="PackedScene" path="res://scenes/match/rituals/match_ceremony.tscn" id="34_ceremony"]
 [ext_resource type="PackedScene" path="res://scenes/match/ball_kids/ball_kids.tscn" id="35_ball_kids"]
+[ext_resource type="Script" path="res://scenes/match/online/online_link.gd" id="46_online_link"]
+[ext_resource type="PackedScene" path="res://scenes/match/online/online_hud.tscn" id="47_online_hud"]
 
 [node name="TennisMatch" type="Node" unique_id=1484614295 node_paths=PackedStringArray("match_manager", "splitscreen", "status_panels")]
 process_mode = 1
@@ -176,7 +178,7 @@ rivalry_card = NodePath("../RivalryCard")
 
 [node name="SkipPrompt" parent="." instance=ExtResource("25_skip_prompt")]
 
-[node name="MatchManager" parent="." unique_id=1993417814 node_paths=PackedStringArray("court", "stadium", "television_hud", "umpire", "crowd", "cameras", "commentary", "skip_prompt", "warm_up", "ceremony", "key_moments") instance=ExtResource("8_2s2ac")]
+[node name="MatchManager" parent="." unique_id=1993417814 node_paths=PackedStringArray("court", "stadium", "television_hud", "umpire", "crowd", "cameras", "commentary", "skip_prompt", "warm_up", "ceremony", "key_moments", "online") instance=ExtResource("8_2s2ac")]
 court = NodePath("../Stadium/Court")
 stadium = NodePath("../Stadium")
 television_hud = NodePath("../TelevisionHUD")
@@ -188,6 +190,11 @@ skip_prompt = NodePath("../SkipPrompt")
 warm_up = NodePath("../WarmUp")
 ceremony = NodePath("../MatchCeremony")
 key_moments = NodePath("../KeyMoments")
+online = NodePath("../OnlineLink")
+
+[node name="OnlineLink" type="Node" parent="." node_paths=PackedStringArray("match_manager")]
+script = ExtResource("46_online_link")
+match_manager = NodePath("../MatchManager")
 
 [node name="KeyMoments" type="Node" parent="." node_paths=PackedStringArray("match_manager", "card")]
 script = ExtResource("43_key_moments")
@@ -222,6 +229,9 @@ The match is saved and can be continued from this point."
 
 [node name="ControllersWindow" parent="PauseMenu" index="4"]
 one_player = false
+
+[node name="OnlineHud" parent="." node_paths=PackedStringArray("match_manager") instance=ExtResource("47_online_hud")]
+match_manager = NodePath("../MatchManager")
 
 [node name="Crowd" parent="." unique_id=1204219689 node_paths=PackedStringArray("crew") instance=ExtResource("16_4veo4")]
 crew = [NodePath("../Stadium/Courtside/Photographers"), NodePath("../Stadium/Courtside/CameraOperators")]

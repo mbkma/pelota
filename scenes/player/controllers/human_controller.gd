@@ -217,6 +217,7 @@ func _input(event: InputEvent) -> void:
 
 ## Update controller state - called by Player each frame
 func update(delta: float) -> void:
+	_device.is_muted = OnlinePlay.is_menu_open
 	_device.poll()
 	if _is_ball_incoming():
 		_meeting.place(self)

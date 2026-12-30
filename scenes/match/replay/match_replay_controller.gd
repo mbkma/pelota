@@ -32,6 +32,8 @@ func _ready() -> void:
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
+	if match_manager.online.is_active:
+		return
 	if OS.is_debug_build() and event.is_pressed() and event.keycode == KEY_R:
 		toggle_playback()
 
