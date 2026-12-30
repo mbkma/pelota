@@ -75,8 +75,10 @@ func _find_mesh(scene: Node, slot: StringName) -> MeshInstance3D:
 ## `mesh` with each vertex's rest position, scaled by `scale`, also in CUSTOM0, for the logos (see
 ## kit.gdshader) and the sweat and dirt on it (see exertion.gdshaderinc), which have to follow the
 ## cloth when the player moves. With `is_cloth`, the directions away from the skin in its colors are
-## turned into the tangent space of the cloth, so that they move along, too.
+## turned into the tangent space of the cloth, so that they move along, too. Keeps the less detailed
+## levels of the import: a player far away, like a ball kid, is drawn with a tenth of the triangles.
 func _with_rest_positions(mesh: ArrayMesh, scale: float, is_cloth: bool) -> ArrayMesh:
+	var levels: ImporterMesh = ImporterMesh.from_mesh(mesh)
 	var result := ArrayMesh.new()
 	result.resource_name = mesh.resource_name
 	for surface in mesh.get_surface_count():
@@ -95,8 +97,12 @@ func _with_rest_positions(mesh: ArrayMesh, scale: float, is_cloth: bool) -> Arra
 			(mesh.surface_get_format(surface) & Mesh.ARRAY_FLAG_USE_8_BONE_WEIGHTS)
 			| (Mesh.ARRAY_CUSTOM_RGBA_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT)
 		)
+		var less_detailed: Dictionary[float, PackedInt32Array] = {}
+		for level in levels.get_surface_lod_count(surface):
+			var size: float = levels.get_surface_lod_size(surface, level)
+			less_detailed[size] = levels.get_surface_lod_indices(surface, level)
 		result.add_surface_from_arrays(
-			mesh.surface_get_primitive_type(surface), arrays, [], {}, flags
+			mesh.surface_get_primitive_type(surface), arrays, [], less_detailed, flags
 		)
 		result.surface_set_material(surface, mesh.surface_get_material(surface))
 	return result

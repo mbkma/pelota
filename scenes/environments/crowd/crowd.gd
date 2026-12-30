@@ -24,13 +24,14 @@ enum Detail { LOW, MEDIUM, HIGH, ULTRA }
 ## distance (m) from the camera they are animated in full detail (see crowd.gdshader) and up to
 ## which they follow the ball with their heads: from the TV cameras most stands are 30-100 m away.
 ## The levels are made for the crowd (see CrowdRefiner): people keep their shape down to the lowest.
-const DETAIL_MAX_TRIANGLES: Array[int] = [3200, 6300, 0, 0]
-const DETAIL_LOD_BIAS: Array[float] = [1.0, 1.0, 1.0, 1.0]
+const DETAIL_MAX_TRIANGLES: Array[int] = [3200, 6300, 6300, 0]
+const DETAIL_LOD_BIAS: Array[float] = [0.4, 0.6, 0.6, 1.0]
 const DETAIL_FULL_DISTANCE: Array[float] = [15.0, 25.0, 40.0, 80.0]
 const DETAIL_FOLLOW_DISTANCE: Array[float] = [60.0, 100.0, 200.0, 200.0]
 ## Whether the hair and lashes are smoothed per Detail (see crowd.gdshader): smoothing them costs
-## an extra pass over the crowd, a third of all draw calls at the lower details.
-const DETAIL_SMOOTH_HAIR: Array[bool] = [false, false, true, true]
+## an extra pass over the crowd, a third of all draw calls at the lower details and a fifth of the
+## frame at the high one.
+const DETAIL_SMOOTH_HAIR: Array[bool] = [false, false, false, true]
 const SMOOTH_HAIR_SHADER: Shader = preload("res://scenes/environments/crowd/crowd.gdshader")
 const HARD_HAIR_SHADER: Shader = preload(
 	"res://scenes/environments/crowd/crowd_hard_edges.gdshader"
@@ -64,6 +65,9 @@ const TENSION_TIME: float = 1.5
 const CHEER_FADE_OUT: float = 2.0
 ## Volume (dB) a fade-out ends at, and silent
 const SILENT_DB: float = -60.0
+## The blocks join in a cheer over this many frames, in any order: all at once would hold up the
+## picture
+const CHEER_FRAMES: int = 8
 ## Share of spectators that cheer for the least and the most exciting point
 const CHEER_SHARE_CALM: float = 0.15
 const CHEER_SHARE_EXCITED: float = 1.0
@@ -146,6 +150,9 @@ var _duck_tween: Tween
 ## Number of cheers so far; only the latest cheer turns the idle sound back up. The cheer players
 ## take turns, so that applause still playing can fade out under the next.
 var _cheer_count: int = 0
+## Blocks that have yet to join in the latest cheer, and the share of their spectators that do
+var _still_to_cheer: Array[CrowdBlock] = []
+var _cheer_share: float = 0.0
 
 @onready var _ambience_players: Array[AudioStreamPlayer] = [$AmbiencePlayer1, $AmbiencePlayer2]
 @onready var _cheer_players: Array[AudioStreamPlayer] = [$CheerPlayer1, $CheerPlayer2]
@@ -168,11 +175,21 @@ func _process(delta: float) -> void:
 	for material in _materials:
 		material.set_shader_parameter(&"crowd_time", _time)
 		material.set_shader_parameter(&"look_target", _look_target)
+	if not _still_to_cheer.is_empty():
+		_cheer_some_blocks()
 
 
 ## Makes the spectators follow `ball` with their heads; null when no ball is in play.
 func follow_ball(ball: Ball) -> void:
 	_ball = ball
+
+
+## Lets the next blocks cheer, all of them within CHEER_FRAMES frames.
+func _cheer_some_blocks() -> void:
+	for _block in ceili(float(_blocks.size()) / CHEER_FRAMES):
+		if _still_to_cheer.is_empty():
+			return
+		_still_to_cheer.pop_back().cheer(_cheer_share, _time)
 
 
 ## Cheers after a point. `excitement` in [0, 1] sets the applause, its volume and how many
@@ -204,9 +221,9 @@ func cheer(excitement: float) -> void:
 					_applauding = false
 					_duck_ambience(_rest_level, DUCK_UP_TIME)
 		)
-	var share: float = lerpf(CHEER_SHARE_CALM, CHEER_SHARE_EXCITED, excitement)
-	for block in _blocks:
-		block.cheer(share, _time)
+	_cheer_share = lerpf(CHEER_SHARE_CALM, CHEER_SHARE_EXCITED, excitement)
+	_still_to_cheer = _blocks.duplicate()
+	_still_to_cheer.shuffle()
 
 
 ## Gasps at a surprise, as loud as `strength` (0 to 1).
@@ -271,6 +288,7 @@ func _seat_spectators() -> void:
 	for block in _blocks:
 		block.free()
 	_blocks.clear()
+	_still_to_cheer.clear()
 	var occupancy: float = spectators.occupancy * count * density_scale
 	for i in seating.sections.size():
 		var blocks: Array[PackedVector4Array] = _split_into_blocks(seating.sections[i])

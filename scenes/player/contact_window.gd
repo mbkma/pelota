@@ -33,18 +33,17 @@ static func create(
 	trajectory: Array[TrajectoryStep], side: float, within_retreat: Callable
 ) -> ContactWindow:
 	var bounced: Array[TrajectoryStep] = []
-	var within: int = 1
 	for step in trajectory:
 		if step.bounces > 1:
 			break
 		if step.bounces != 1 or signf(step.point.z) != side:
 			continue
 		bounced.append(step)
-		if within_retreat.call(step):
-			within = bounced.size()
 	if bounced.is_empty():
 		return null
-	bounced.resize(within)
+	# From the end: asking whether the player gets there takes long.
+	while bounced.size() > 1 and not within_retreat.call(bounced[-1]):
+		bounced.pop_back()
 
 	var apex: int = 0
 	for i in bounced.size():

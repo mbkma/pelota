@@ -16,32 +16,31 @@ static func bone_pose(
 	return bone_pose(animation, skeleton, parent, time) * local
 
 
-## Pose of `bone` relative to the skeleton with `low` at `low_time` and `high` at `high_time`
+## Poses at `time` (s) of `animation` of `bone` and all it hangs on up to the root, each relative to
+## its parent.
+static func bone_chain(
+	animation: Animation, skeleton: Skeleton3D, bone: int, time: float
+) -> Array[Transform3D]:
+	var chain: Array[Transform3D] = []
+	while bone != -1:
+		chain.append(_local_pose(animation, skeleton, bone, time))
+		bone = skeleton.get_bone_parent(bone)
+	return chain
+
+
+## Pose relative to the skeleton of the bone the chains `low` and `high` lead to (see bone_chain),
 ## blended by `weight` (0: `low`), as the AnimationTree blends them: rotations slerped, positions
 ## lerped.
-static func blended_bone_pose(
-	low: Animation,
-	low_time: float,
-	high: Animation,
-	high_time: float,
-	weight: float,
-	skeleton: Skeleton3D,
-	bone: int
+static func blended_pose(
+	low: Array[Transform3D], high: Array[Transform3D], weight: float
 ) -> Transform3D:
-	var low_local: Transform3D = _local_pose(low, skeleton, bone, low_time)
-	var high_local: Transform3D = _local_pose(high, skeleton, bone, high_time)
-	var local := Transform3D(
-		Basis(
-			low_local.basis.get_rotation_quaternion().slerp(
-				high_local.basis.get_rotation_quaternion(), weight
-			)
-		),
-		low_local.origin.lerp(high_local.origin, weight)
-	)
-	var parent: int = skeleton.get_bone_parent(bone)
-	if parent == -1:
-		return local
-	return blended_bone_pose(low, low_time, high, high_time, weight, skeleton, parent) * local
+	var pose := Transform3D.IDENTITY
+	for i in low.size():
+		var rotation: Quaternion = low[i].basis.get_rotation_quaternion().slerp(
+			high[i].basis.get_rotation_quaternion(), weight
+		)
+		pose = Transform3D(Basis(rotation), low[i].origin.lerp(high[i].origin, weight)) * pose
+	return pose
 
 
 ## Pose of `bone` relative to its parent at `time` (s) of `animation`.

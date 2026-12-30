@@ -15,6 +15,11 @@ uniform sampler2D grain_roughness : hint_roughness_gray, filter_linear_mipmap_an
 uniform float grain_size = 0.6;
 uniform float grain_strength : hint_range(0.0, 1.0) = 0.35;
 uniform float grain_roughness_variation : hint_range(0.0, 1.0) = 0.12;
+// Distance (m) from the camera the grain fades out over: beyond it is finer than a pixel, and its
+// four texture reads are left out
+uniform vec2 grain_distance = vec2(12.0, 18.0);
+// Mean of the grain's roughness map, less a half
+const float GRAIN_MEAN = 0.079;
 // Uneven paint: a seamless noise (0 to 1), the size (m) of its large and small blotches, and
 // how much they vary the paint's brightness
 uniform sampler2D tone_noise : filter_linear_mipmap, repeat_enable;
@@ -60,16 +65,23 @@ void fragment() {
 	vec3 scuffed = mix(color, gray, scuff_desaturation) + vec3(scuff_lift);
 	ALBEDO = mix(color, max(scuffed, vec3(0.0)), marks * scuff_strength);
 
-	vec2 grain_uv = p / grain_size;
-	vec2 grain_uv2 = q / (grain_size * 0.83);
-	float grain = (texture(grain_roughness, grain_uv).r + texture(grain_roughness, grain_uv2).r) * 0.5 - 0.5;
+	float grain = 0.0;
+	vec2 bend = vec2(0.0);
+	float grain_share = 1.0 - smoothstep(grain_distance.x, grain_distance.y, length(VERTEX));
+	if (grain_share > 0.0) {
+		vec2 grain_uv = p / grain_size;
+		vec2 grain_uv2 = q / (grain_size * 0.83);
+		grain = (texture(grain_roughness, grain_uv).r + texture(grain_roughness, grain_uv2).r) * 0.5 - 0.5;
+		// The grain's normal maps lie in the xz plane: bend the up axis by them. The second one is
+		// turned, so its bend turns back.
+		vec2 bend_a = texture(grain_normal, grain_uv).rg * 2.0 - 1.0;
+		vec2 bend_b = turned(texture(grain_normal, grain_uv2).rg * 2.0 - 1.0, -0.71);
+		bend = (bend_a + bend_b) * 0.5 * grain_strength * grain_share;
+	}
+	grain = mix(GRAIN_MEAN, grain, grain_share);
 	ROUGHNESS = clamp(roughness + grain * grain_roughness_variation - marks * scuff_polish, 0.05, 1.0);
 
-	// The grain's normal maps lie in the xz plane: bend the up axis by them. The second one is
-	// turned, so its bend turns back.
-	vec2 bend_a = texture(grain_normal, grain_uv).rg * 2.0 - 1.0;
-	vec2 bend_b = turned(texture(grain_normal, grain_uv2).rg * 2.0 - 1.0, -0.71);
-	vec2 bend = (bend_a + bend_b) * 0.5 * grain_strength * (1.0 - marks * 0.6);
+	bend *= 1.0 - marks * 0.6;
 	vec3 world_normal = normalize(vec3(bend.x, 1.0, -bend.y));
 	NORMAL = normalize((VIEW_MATRIX * vec4(world_normal, 0.0)).xyz);
 }

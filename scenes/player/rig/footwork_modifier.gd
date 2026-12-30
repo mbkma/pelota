@@ -117,6 +117,8 @@ class Leg:
 	## The animated foot, relative to the skeleton, and its height above standing flat (m)
 	var foot_pose: Transform3D
 	var toes_from_foot: Vector3
+	## The tip of the shoe on the ground, relative to the foot
+	var shoe_tip: Vector3
 	var height: float
 	## How fast (m/s) the animation moves the foot over the ground
 	var speed: float = 0.0
@@ -130,7 +132,10 @@ class Leg:
 		foot = skeleton.find_bone(side + "Foot")
 		toes = skeleton.find_bone(side + "Toes")
 		foot_height = skeleton.get_bone_global_rest(foot).origin.y
-		toes_height = skeleton.get_bone_global_rest(toes).origin.y
+		var toes_rest: Transform3D = skeleton.get_bone_global_rest(toes)
+		toes_height = toes_rest.origin.y
+		var front: Vector3 = toes_rest * (Model.SHOE_FRONT * 2.0)
+		shoe_tip = skeleton.get_bone_global_rest(foot).affine_inverse() * front
 
 
 func _process_modification_with_delta(delta: float) -> void:
@@ -357,7 +362,7 @@ func _solve(skeleton: Skeleton3D) -> void:
 
 
 ## Bends the leg so that its ankle is at `ankle`, the knee pointing the way it does in the
-## animation, and keeps the foot's rotation.
+## animation, and keeps the foot's rotation but for the shoe's tip (see _on_ground).
 func _reach(skeleton: Skeleton3D, leg: Leg, ankle: Vector3) -> void:
 	var hip_pose: Transform3D = skeleton.get_bone_global_pose(leg.upper)
 	var hip: Vector3 = hip_pose.origin
@@ -392,5 +397,17 @@ func _reach(skeleton: Skeleton3D, leg: Leg, ankle: Vector3) -> void:
 	knee_pose.basis = Basis(turn) * knee_pose.basis
 	skeleton.set_bone_global_pose(leg.lower, knee_pose)
 	var foot_pose: Transform3D = skeleton.get_bone_global_pose(leg.foot)
-	foot_pose.basis = leg.foot_pose.basis
+	foot_pose.basis = _on_ground(leg, foot_pose.origin.y) * leg.foot_pose.basis
 	skeleton.set_bone_global_pose(leg.foot, foot_pose)
+
+
+## Turn of the foot of `leg` about its ankle, `height` above the ground, that lifts the tip of the
+## shoe out of the ground: with the heel up a stiff shoe stands on its tip.
+func _on_ground(leg: Leg, height: float) -> Basis:
+	var tip: Vector3 = leg.foot_pose.basis * leg.shoe_tip
+	if height + tip.y >= 0.0:
+		return Basis.IDENTITY
+	var length: float = tip.length()
+	var down: float = clampf(height, 0.0, length)
+	var ahead: Vector3 = Vector3(tip.x, 0.0, tip.z).normalized() * sqrt(length ** 2 - down ** 2)
+	return Basis(Quaternion(tip / length, (ahead + Vector3.DOWN * down).normalized()))

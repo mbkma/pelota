@@ -3,7 +3,6 @@
 ## it, seen from the court rather than from the hips, so a stroke prepared or finished on the run
 ## looks like the captured one whatever the legs do. Without a stroke the chest stays half turned to
 ## the net while the legs run sideways, leans into starts and stops, and the head follows the ball.
-## The gaits tip the pelvis forward under a straight back: it is tucked in, or the seat sticks out.
 class_name TorsoModifier
 extends SkeletonModifier3D
 
@@ -14,10 +13,6 @@ const GRAVITY: float = 9.8
 @export var spine_bones: Array[StringName] = [&"Spine", &"LowerChest", &"Chest", &"spine02"]
 @export var chest_bone: StringName = &"UpperChest"
 @export var neck_bones: Array[StringName] = [&"Neck", &"neck02", &"neck03", &"Head"]
-@export var hips_bone: StringName = &"Hips"
-@export var thigh_bones: Array[StringName] = [&"LeftUpperLeg", &"RightUpperLeg"]
-## How far the pelvis may tip forward against the lower back, from the rest pose
-@export_range(0.0, 45.0, 1.0, "radians_as_degrees") var max_hollow_back: float = deg_to_rad(2.0)
 @export_group("Running")
 ## Share of the legs' turn away from the net the chest turns back, at most by max_counter_turn
 @export_range(0.0, 1.0, 0.05) var counter_turn: float = 0.35
@@ -53,7 +48,6 @@ func _process_modification_with_delta(delta: float) -> void:
 	var skeleton: Skeleton3D = get_skeleton()
 	var stroke_share: float = model.animator.get_stroke_share()
 	var chest: int = skeleton.find_bone(chest_bone)
-	_tuck_pelvis(skeleton)
 	_turn_chain(
 		skeleton, spine_bones, _running_turn(delta).slerp(Quaternion.IDENTITY, stroke_share)
 	)
@@ -63,36 +57,6 @@ func _process_modification_with_delta(delta: float) -> void:
 		_stroke_inertia.reset()
 		_is_chest_turned = false
 	_turn_head(skeleton, delta, 1.0 - stroke_share)
-
-
-## Tips the pelvis back about the hip joints where it leans forward more than max_hollow_back
-## against the lower back. The legs stay where they are and the back keeps its direction.
-func _tuck_pelvis(skeleton: Skeleton3D) -> void:
-	var hips: int = skeleton.find_bone(hips_bone)
-	var spine: int = skeleton.find_bone(spine_bones[0])
-	var hips_turn: Quaternion = (
-		_rotation(skeleton, hips) * _rest_rotation(skeleton, hips).inverse()
-	)
-	var spine_rotation: Quaternion = _rotation(skeleton, spine)
-	var spine_turn: Quaternion = spine_rotation * _rest_rotation(skeleton, spine).inverse()
-	var up: Vector3 = spine_turn.inverse() * hips_turn * Vector3.UP
-	var excess: float = atan2(up.z, up.y) - max_hollow_back
-	if excess <= 0.0:
-		return
-	var thighs: Array[Transform3D] = []
-	var center := Vector3.ZERO
-	for thigh in thigh_bones:
-		thighs.append(skeleton.get_bone_global_pose(skeleton.find_bone(thigh)))
-		center += thighs[-1].origin / thigh_bones.size()
-	var tuck := Basis(Quaternion(hips_turn * Vector3.RIGHT, -excess))
-	var pose: Transform3D = skeleton.get_bone_global_pose(hips)
-	skeleton.set_bone_global_pose(
-		hips, Transform3D(tuck * pose.basis, center + tuck * (pose.origin - center))
-	)
-	for i in thigh_bones.size():
-		skeleton.set_bone_global_pose(skeleton.find_bone(thigh_bones[i]), thighs[i])
-	var back: Transform3D = skeleton.get_bone_global_pose(spine)
-	skeleton.set_bone_global_pose(spine, Transform3D(Basis(spine_rotation), back.origin))
 
 
 ## Rotation (in the skeleton's space) the stroke has the chest in. To another stroke's it turns

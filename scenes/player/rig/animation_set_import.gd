@@ -3,6 +3,6 @@
 class_name AnimationSetImport
 extends Resource
 
-## Folder the animations are saved in, each as <name>.tres
+## Folder the animations are saved in, each as <name>.res
 @export_dir var output_dir: String
 @export var clips: Array[AnimationClipImport] = []

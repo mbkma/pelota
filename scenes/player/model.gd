@@ -74,6 +74,9 @@ const BOUNCE_CATCH_MARKER: StringName = &"catch"
 ## constant speed (the rest is gravity's)
 const BOUNCE_DOWN_SHARE: float = 0.45
 const BOUNCE_STEADY_SHARE: float = 0.55
+## The version of the strokes is drawn from this many: any number of versions up to 6 divides it, so
+## that all are as likely
+const VERSION_DRAWS: int = 60
 
 ## Appearance every player's appearance builds on
 @export var base_appearance: PlayerAppearance
@@ -187,6 +190,11 @@ var _swung_clips: Array[StrokeClip] = []
 ## Where the racket's sweet spot meets the ball in the stroke clips asked for so far, in model space
 ## with the body facing the player's facing (see _contact_point)
 var _contact_points: Dictionary[StrokeClip, Vector3] = {}
+## Poses of the racket hand and all it hangs on at contact, by the animation (see
+## ClipPose.bone_chain)
+var _contact_chains: Dictionary[StringName, Array] = {}
+## Clips a stroke is swung with, found once (see _fitting_clips)
+var _found_clips: Dictionary[Vector4i, Array] = {}
 ## Skeleton in model space with the body facing the player's facing, and the racket's sweet spot
 ## relative to the racket grip bone
 var _skeleton_in_model: Transform3D
@@ -266,6 +274,7 @@ func forehand_direction() -> Vector3:
 ## Swings the strokes of `style` in place of the model's; none swings the model's.
 func load_stroke_style(style: StrokeStyle) -> void:
 	_swung_clips = style.applied_to(stroke_clips) if style else stroke_clips
+	_found_clips.clear()
 	_serve_bounces.clear()
 	_serve_bounces.append(style.serve_bounce if style else DEFAULT_SERVE_BOUNCE)
 	if style:
@@ -319,7 +328,7 @@ func _choose_stance(ball: Ball) -> void:
 ## Picks the versions the player hits its strokes in: those of the rally for the ball coming in, and
 ## that of its next serve already here, as a server takes its place by it before the point.
 func _choose_versions() -> void:
-	_version = randi()
+	_version = randi() % VERSION_DRAWS
 	_serve_version = randi() % _serve_bounces.size()
 	serve_bounce = _serve_bounces[_serve_version]
 
@@ -428,6 +437,8 @@ func _measure_body() -> void:
 	set_body_yaw(yaw)
 	_racket_sweet_spot = racket.transform * racket.sweet_spot.position
 	_contact_points.clear()
+	_contact_chains.clear()
+	_found_clips.clear()
 
 
 ## Where the racket's sweet spot is at the `hit` marker of `clip`, in model space.
@@ -446,6 +457,19 @@ func _contact_point(clip: StrokeClip) -> Vector3:
 	return _contact_points[clip]
 
 
+## Poses of the racket hand and all it hangs on at the `hit` marker of `clip`.
+func _contact_chain(clip: StrokeClip) -> Array[Transform3D]:
+	if clip.animation not in _contact_chains:
+		var animation: Animation = animator.get_animation(clip.animation)
+		_contact_chains[clip.animation] = ClipPose.bone_chain(
+			animation,
+			_skeleton,
+			_skeleton.find_bone(RACKET_GRIP_BONE),
+			animation.get_marker_time(PlayerAnimator.HIT_MARKER)
+		)
+	return _contact_chains[clip.animation]
+
+
 ## `point` of a clip, in model space, where a left-handed player has it.
 func _on_racket_side(point: Vector3) -> Vector3:
 	return MirrorModifier.MIRROR * point if left_handed else point
@@ -455,17 +479,9 @@ func _on_racket_side(point: Vector3) -> Vector3:
 ## type without one): the two clips of its type whose contact heights lie around it, blended, or
 ## the lowest or highest clip for a ball below or above all of them.
 func get_stroke_blend(stroke: Stroke) -> StrokeBlend:
-	var clips: Array[StrokeClip] = _swung_clips.filter(
-		func(clip: StrokeClip) -> bool: return clip.supports(stroke.swung_type())
-	)
-	clips = _of_stance(clips)
-	assert(not clips.is_empty(), "Model: no StrokeClip for stroke type %d" % stroke.stroke_type)
-	clips = _of_one_version(clips, stroke)
+	var clips: Array[StrokeClip] = _fitting_clips(stroke)
 	if not stroke.step:
 		return StrokeBlend.new(clips[0], clips[0], 0.0)
-	clips.sort_custom(
-		func(a: StrokeClip, b: StrokeClip) -> bool: return _contact_point(a).y < _contact_point(b).y
-	)
 	var height: float = stroke.step.point.y - global_position.y
 	if height <= _contact_point(clips[0]).y:
 		return StrokeBlend.new(clips[0], clips[0], 0.0)
@@ -476,6 +492,31 @@ func get_stroke_blend(stroke: Stroke) -> StrokeBlend:
 			var weight: float = inverse_lerp(low_height, high_height, height)
 			return StrokeBlend.new(clips[i - 1], clips[i], weight)
 	return StrokeBlend.new(clips[-1], clips[-1], 0.0)
+
+
+## Clips to swing `stroke` with in the player's stance and version: for a ball to meet, from the
+## lowest contact to the highest.
+func _fitting_clips(stroke: Stroke) -> Array[StrokeClip]:
+	var is_serve: bool = stroke.stroke_type == Stroke.StrokeType.SERVE
+	var has_step: bool = stroke.step != null
+	var key := Vector4i(
+		stroke.stroke_type, stance, _serve_version if is_serve else _version, int(has_step)
+	)
+	if key in _found_clips:
+		return _found_clips[key]
+	var clips: Array[StrokeClip] = _swung_clips.filter(
+		func(clip: StrokeClip) -> bool: return clip.supports(stroke.swung_type())
+	)
+	clips = _of_stance(clips)
+	assert(not clips.is_empty(), "Model: no StrokeClip for stroke type %d" % stroke.stroke_type)
+	clips = _of_one_version(clips, key.z)
+	if has_step:
+		clips.sort_custom(
+			func(a: StrokeClip, b: StrokeClip) -> bool:
+				return _contact_point(a).y < _contact_point(b).y
+		)
+	_found_clips[key] = clips
+	return clips
 
 
 ## Those of the `clips` of one kind of stroke that are hit in the player's stance. A stroke there is
@@ -491,15 +532,14 @@ func _of_stance(clips: Array[StrokeClip]) -> Array[StrokeClip]:
 	return fitting
 
 
-## Those of the `clips` of one kind of stroke that are of the version the player swings now.
-func _of_one_version(clips: Array[StrokeClip], stroke: Stroke) -> Array[StrokeClip]:
+## Those of the `clips` of one kind of stroke that are of the version `number`.
+func _of_one_version(clips: Array[StrokeClip], number: int) -> Array[StrokeClip]:
 	var versions: Array[int] = []
 	for clip in clips:
 		if clip.version not in versions:
 			versions.append(clip.version)
 	versions.sort()
-	var is_serve: bool = stroke.stroke_type == Stroke.StrokeType.SERVE
-	var version: int = versions[(_serve_version if is_serve else _version) % versions.size()]
+	var version: int = versions[number % versions.size()]
 	return clips.filter(func(clip: StrokeClip) -> bool: return clip.version == version)
 
 
@@ -510,16 +550,8 @@ func get_contact_point(swing: StrokeBlend) -> Vector3:
 		return global_transform * _contact_point(swing.low)
 	if swing.weight == 1.0:
 		return global_transform * _contact_point(swing.high)
-	var low: Animation = animator.get_animation(swing.low.animation)
-	var high: Animation = animator.get_animation(swing.high.animation)
-	var grip: Transform3D = ClipPose.blended_bone_pose(
-		low,
-		low.get_marker_time(PlayerAnimator.HIT_MARKER),
-		high,
-		high.get_marker_time(PlayerAnimator.HIT_MARKER),
-		swing.weight,
-		_skeleton,
-		_skeleton.find_bone(RACKET_GRIP_BONE)
+	var grip: Transform3D = ClipPose.blended_pose(
+		_contact_chain(swing.low), _contact_chain(swing.high), swing.weight
 	)
 	return global_transform * _on_racket_side(_skeleton_in_model * grip * _racket_sweet_spot)
 

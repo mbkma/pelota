@@ -395,6 +395,9 @@ func _on_net_clipped() -> void:
 
 
 func _on_ball_landed() -> void:
+	# The rating of the shot, which the same bounce ends, may have judged the ball already.
+	if not _ball:
+		return
 	if _hitter == _player:
 		# In a rally the ball was in when it bounces again: the partner did not reach it.
 		if _ball.bounces_since_stroke == 1:

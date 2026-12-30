@@ -72,10 +72,10 @@ const MAX_VISUAL_ROTATION_PER_FRAME: float = PI * 0.4
 
 const TRAJECTORY_MAX_TIME: float = 5.0
 const TRAJECTORY_SIMULATION_DT: float = 1.0 / 240.0
-# Velocity solver: landing tolerance (m), vertical speed probe and step limit (m/s)
+const TRAJECTORY_MAX_STEPS: int = int(TRAJECTORY_MAX_TIME / TRAJECTORY_SIMULATION_DT)
+# Velocity solver: landing tolerance (m) and step limit of the vertical speed (m/s)
 const VELOCITY_SOLVER_MAX_ITERATIONS: int = 12
 const VELOCITY_SOLVER_TOLERANCE: float = 0.03
-const VELOCITY_SOLVER_PROBE: float = 0.5
 const VELOCITY_SOLVER_MAX_STEP: float = 6.0
 # Net clearance: a shot that would pass the cord lower than the requested clearance is hit
 # slower (with a higher arc) by this factor, up to this many times.
@@ -83,8 +83,7 @@ const NET_CLEARANCE_SPEED_FACTOR: float = 0.9
 const NET_CLEARANCE_MAX_ATTEMPTS: int = 8
 # Steps that lower a shot meant to hit the net (see lowered_into_net).
 const NET_MISS_ITERATIONS: int = 3
-## Solving the pace of a lob for its height, and how far (m) off that it may be
-const LOB_SOLVER_ITERATIONS: int = 6
+## How far (m) off its height a lob may be
 const LOB_APEX_TOLERANCE: float = 0.1
 ## A trajectory prediction ends after this many bounces since the last stroke
 const PREDICTED_BOUNCES: int = 3
@@ -113,6 +112,21 @@ class State:
 		wind = p_wind
 
 
+## Flight of an aimed ball until it first lands (see _fly).
+class Flight:
+	## Where the ball lands, after how many seconds and with which velocity
+	var landing: Vector3
+	var time: float = 0.0
+	var velocity: Vector3
+	## Velocity it was hit with
+	var start_velocity: Vector3
+	## Highest point (m)
+	var apex: float
+	## How far above the net cord (m) the ball passes: INF if it lands before the net, negative if
+	## it would hit the net
+	var net_clearance: float = INF
+
+
 ## What the ball bounces on
 var surface: CourtSurface = CourtSurface.current
 ## The weather it flies in: the wind and the thinner or thicker air
@@ -134,6 +148,9 @@ var impact: Vector3 = Vector3.ZERO
 var reaction_delay: float = 0.0
 var _rolling: bool = false
 var _air_density: float = conditions.air_density()
+## What the last trajectory was predicted from: everybody on court asks for it, often several times
+## in the same frame
+var _predicted_from: Array = []
 ## How the ball turns (rad/s, world axis), for its look only
 var _angular_velocity: Vector3 = Vector3.ZERO
 
@@ -238,7 +255,7 @@ static func net_height(x: float) -> float:
 
 ## Advances `state` by `delta`: flight with gravity, spin and drag, ground bounces and
 ## rolling, and the net. Shared by the ball and its trajectory prediction.
-func _simulate_step(state: State, delta: float, with_net: bool = true) -> StepEvent:
+func _simulate_step(state: State, delta: float) -> StepEvent:
 	if state.rolling:
 		_roll(state, delta)
 		return StepEvent.NONE
@@ -247,10 +264,9 @@ func _simulate_step(state: State, delta: float, with_net: bool = true) -> StepEv
 	state.velocity = _advance_velocity(state.velocity, state.spin, state.wind, delta)
 	state.position += state.velocity * delta
 
-	if with_net:
-		var net_event: StepEvent = _collide_with_net(state, previous_position)
-		if net_event != StepEvent.NONE:
-			return net_event
+	var net_event: StepEvent = _collide_with_net(state, previous_position)
+	if net_event != StepEvent.NONE:
+		return net_event
 
 	if state.position.y < RADIUS:
 		return _touch_ground(state)
@@ -258,26 +274,23 @@ func _simulate_step(state: State, delta: float, with_net: bool = true) -> StepEv
 
 
 ## The air slows the ball toward the speed of the wind. In thin air it does so less, and the spin
-## grips it less.
+## grips it less. Spin acts more on fast balls. Runs hundreds of times to aim a shot, so it does
+## its sums itself rather than calling others.
 func _advance_velocity(
 	base_velocity: Vector3, spin_value: Vector3, wind: Vector3, delta: float
 ) -> Vector3:
-	var next_velocity: Vector3 = (
-		base_velocity + _compute_spin_force(base_velocity, spin_value) * _air_density * delta
-	)
+	var next_velocity: Vector3 = base_velocity
 	next_velocity.y -= GRAVITY * delta
+	if spin_value != Vector3.ZERO:
+		var grip: float = minf(base_velocity.length() / 40.0, 1.0) * _air_density * delta
+		next_velocity += _sidespin_direction(base_velocity) * (
+			spin_value.x * SIDESPIN_ACCEL_MAX * grip
+		)
+		next_velocity.y -= spin_value.y * grip * (
+			TOPSPIN_ACCEL_MAX if spin_value.y > 0.0 else BACKSPIN_ACCEL_MAX
+		)
 	var through_air: Vector3 = next_velocity - wind
 	return wind + through_air / (1.0 + AIR_DRAG * _air_density * through_air.length() * delta)
-
-
-func _compute_spin_force(base_velocity: Vector3, spin_value: Vector3) -> Vector3:
-	# Spin acts more on fast balls.
-	var speed_factor: float = minf(base_velocity.length() / 40.0, 1.0)
-	var vertical_accel: float = TOPSPIN_ACCEL_MAX if spin_value.y > 0.0 else BACKSPIN_ACCEL_MAX
-	return (
-		_sidespin_direction(base_velocity) * (spin_value.x * SIDESPIN_ACCEL_MAX * speed_factor)
-		+ Vector3(0.0, -spin_value.y * vertical_accel * speed_factor, 0.0)
-	)
 
 
 ## Horizontal direction a positive sidespin pushes the ball (to the hitter's left).
@@ -285,7 +298,7 @@ func _sidespin_direction(base_velocity: Vector3) -> Vector3:
 	var horizontal := Vector3(base_velocity.x, 0.0, base_velocity.z)
 	if horizontal.length_squared() <= 0.0001:
 		return Vector3.RIGHT
-	return Vector3.UP.cross(horizontal.normalized()).normalized()
+	return Vector3(horizontal.z, 0.0, -horizontal.x).normalized()
 
 
 func _touch_ground(state: State) -> StepEvent:
@@ -349,14 +362,6 @@ func _collide_with_net(state: State, previous_position: Vector3) -> StepEvent:
 	return StepEvent.HIT_NET
 
 
-## Where and when a ball hit from `start_position` with `start_velocity` first lands,
-## ignoring the net (the aim of a shot; the net may still stop it).
-func _simulate_landing(
-	start_position: Vector3, start_velocity: Vector3, spin_value: Vector3
-) -> TrajectoryStep:
-	return _simulate_flight(start_position, start_velocity, spin_value)[-1]
-
-
 ## Velocity that makes a ball with the given spin land on `target_position`, passing over the
 ## net cord with at least `net_clearance` meters to spare: the forward speed starts at
 ## `velocity_z0` and is lowered (for a higher arc) until the ball clears the net, like a player
@@ -368,37 +373,39 @@ func calculate_velocity(
 	spin_value: Vector3,
 	net_clearance: float
 ) -> Vector3:
-	var forward_speed: float = velocity_z0
-	var shot_velocity: Vector3 = _solve_velocity(
-		start_position, target_position, forward_speed, spin_value
-	)
-	for _attempt in range(NET_CLEARANCE_MAX_ATTEMPTS):
-		if _net_clearance(start_position, shot_velocity, spin_value) >= net_clearance:
+	var shot_velocity: Vector3 = _first_guess(start_position, target_position, velocity_z0)
+	var flight: Flight = null
+	for attempt in NET_CLEARANCE_MAX_ATTEMPTS + 1:
+		if attempt > 0:
+			shot_velocity = _guess_from(
+				flight, start_position, target_position, shot_velocity.z * NET_CLEARANCE_SPEED_FACTOR
+			)
+		flight = _solve_velocity(start_position, target_position, shot_velocity, spin_value)
+		shot_velocity = flight.start_velocity
+		if flight.net_clearance >= net_clearance:
 			break
-		forward_speed *= NET_CLEARANCE_SPEED_FACTOR
-		shot_velocity = _solve_velocity(start_position, target_position, forward_speed, spin_value)
 	return shot_velocity
 
 
-## Velocity of a lob that rises to `apex_height` (m) and lands on `target_position`.
+## Velocity of a lob that rises to `apex_height` (m) and lands on `target_position`: the speed
+## upward is corrected by the height it reaches, the speed along the court by where it lands.
 func calculate_lob_velocity(
 	start_position: Vector3, target_position: Vector3, apex_height: float, spin_value: Vector3
 ) -> Vector3:
-	var distance: float = target_position.z - start_position.z
+	var travel: Vector3 = target_position - start_position
 	var rise: float = maxf(apex_height - start_position.y, 0.5)
-	var forward_speed: float = (
-		distance / (sqrt(2.0 * rise / GRAVITY) + sqrt(2.0 * apex_height / GRAVITY))
-	)
-	var lob_velocity: Vector3 = Vector3.ZERO
-	for _iteration in LOB_SOLVER_ITERATIONS:
-		lob_velocity = _solve_velocity(start_position, target_position, forward_speed, spin_value)
-		var apex: float = start_position.y
-		for step in _simulate_flight(start_position, lob_velocity, spin_value):
-			apex = maxf(apex, step.point.y)
-		if absf(apex - apex_height) < LOB_APEX_TOLERANCE:
+	var seconds: float = sqrt(2.0 * rise / GRAVITY) + sqrt(2.0 * apex_height / GRAVITY)
+	var lob_velocity := Vector3(travel.x / seconds, sqrt(2.0 * GRAVITY * rise), travel.z / seconds)
+	for _iteration in VELOCITY_SOLVER_MAX_ITERATIONS:
+		var flight: Flight = _fly(start_position, lob_velocity, spin_value)
+		var risen: float = maxf(flight.apex - start_position.y, 0.1)
+		var error: Vector3 = target_position - flight.landing
+		error.y = 0.0
+		if absf(risen - rise) < LOB_APEX_TOLERANCE and error.length() < VELOCITY_SOLVER_TOLERANCE:
 			break
-		# The rise goes with the square of the time in the air.
-		forward_speed *= sqrt(maxf(apex - start_position.y, 0.1) / rise)
+		lob_velocity += error / flight.time
+		# The height goes with the square of the speed.
+		lob_velocity.y *= sqrt(rise / risen)
 	return lob_velocity
 
 
@@ -408,57 +415,61 @@ func lowered_into_net(shot_velocity: Vector3, spin_value: Vector3, depth: float)
 	var lowered: Vector3 = shot_velocity
 	var seconds_to_net: float = absf(position.z / shot_velocity.z)
 	for _iteration in range(NET_MISS_ITERATIONS):
-		var clearance: float = _net_clearance(position, lowered, spin_value)
+		var clearance: float = _fly(position, lowered, spin_value).net_clearance
 		if clearance == INF:
 			break
 		lowered.y -= (clearance + depth) / seconds_to_net
 	return lowered
 
 
-## How far above the net cord (m) a ball hit with `start_velocity` passes; INF if it does not
-## cross the net before landing, negative if it would hit the net.
-func _net_clearance(start_position: Vector3, start_velocity: Vector3, spin_value: Vector3) -> float:
-	var previous: Vector3 = start_position
-	for trajectory_step in _simulate_flight(start_position, start_velocity, spin_value):
-		var point: Vector3 = trajectory_step.point
-		if previous.z * point.z <= 0.0 and previous.z != 0.0:
-			var crossing: Vector3 = previous.lerp(point, previous.z / (previous.z - point.z))
-			return crossing.y - RADIUS - net_height(crossing.x)
-		previous = point
-	return INF
-
-
-## Velocity with the given forward speed that lands on `target_position`. The sideways speed is
-## corrected by the landing error over the flight time; the vertical speed by the landing depth
-## error over the measured depth change per m/s of vertical speed.
-func _solve_velocity(
-	start_position: Vector3, target_position: Vector3, velocity_z0: float, spin_value: Vector3
+## Velocity that takes a ball from `start_position` to `target_position` with the forward speed
+## `velocity_z`, without air and spin.
+static func _first_guess(
+	start_position: Vector3, target_position: Vector3, velocity_z: float
 ) -> Vector3:
-	var distance_z: float = maxf(absf(target_position.z - start_position.z), 0.1)
-	var vx0: float = (target_position.x - start_position.x) * absf(velocity_z0) / distance_z
-	var vy0: float = 0.0
+	var travel: Vector3 = target_position - start_position
+	var seconds: float = maxf(absf(travel.z), 0.1) / absf(velocity_z)
+	return Vector3(
+		travel.x / seconds, travel.y / seconds + 0.5 * GRAVITY * seconds, velocity_z
+	)
 
-	for _iteration in range(VELOCITY_SOLVER_MAX_ITERATIONS):
-		var landing: TrajectoryStep = _simulate_landing(
-			start_position, Vector3(vx0, vy0, velocity_z0), spin_value
-		)
-		var error_x: float = target_position.x - landing.point.x
-		var error_z: float = target_position.z - landing.point.z
+
+## The same with another forward speed than `solved`, which reaches the target already: the
+## corrections it needed for the air and the spin fit the new speed too.
+static func _guess_from(
+	solved: Flight, start_position: Vector3, target_position: Vector3, velocity_z: float
+) -> Vector3:
+	var solved_velocity: Vector3 = solved.start_velocity
+	return (
+		_first_guess(start_position, target_position, velocity_z)
+		+ solved_velocity
+		- _first_guess(start_position, target_position, solved_velocity.z)
+	)
+
+
+## Flight that lands on `target_position` with the forward speed of `first_guess`. The sideways
+## speed is corrected by the landing error over the flight time; the vertical speed by the landing
+## depth error over the depth gained per m/s of it: the longer the flight and the flatter the ball
+## comes down, the more.
+func _solve_velocity(
+	start_position: Vector3, target_position: Vector3, first_guess: Vector3, spin_value: Vector3
+) -> Flight:
+	var start_velocity: Vector3 = first_guess
+	var flight: Flight = null
+	for _iteration in VELOCITY_SOLVER_MAX_ITERATIONS:
+		flight = _fly(start_position, start_velocity, spin_value)
+		var error_x: float = target_position.x - flight.landing.x
+		var error_z: float = target_position.z - flight.landing.z
 		if absf(error_x) < VELOCITY_SOLVER_TOLERANCE and absf(error_z) < VELOCITY_SOLVER_TOLERANCE:
 			break
 
-		vx0 += error_x / maxf(landing.time, 0.05)
-
-		var probe: TrajectoryStep = _simulate_landing(
-			start_position, Vector3(vx0, vy0 + VELOCITY_SOLVER_PROBE, velocity_z0), spin_value
-		)
-		var depth_per_vy: float = (probe.point.z - landing.point.z) / VELOCITY_SOLVER_PROBE
+		start_velocity.x += error_x / maxf(flight.time, 0.05)
+		var depth_per_vy: float = flight.velocity.z * flight.time / maxf(-flight.velocity.y, 0.5)
 		if absf(depth_per_vy) > 0.01:
-			vy0 += clampf(
+			start_velocity.y += clampf(
 				error_z / depth_per_vy, -VELOCITY_SOLVER_MAX_STEP, VELOCITY_SOLVER_MAX_STEP
 			)
-
-	return Vector3(vx0, vy0, velocity_z0)
+	return flight
 
 
 ## Velocity that takes a ball without spin from `start_position` to `target_position` in
@@ -524,8 +535,15 @@ func predict_trajectory(
 	steps: int = GameConstants.TRAJECTORY_PREDICTION_STEPS,
 	time_step: float = GameConstants.TRAJECTORY_TIME_STEP
 ) -> Array[TrajectoryStep]:
-	var state := State.new(global_position, velocity, spin, _rolling, conditions.wind_now())
-	trajectory = _simulate(state, steps, time_step, true, bounces_since_stroke, false)
+	var wind: Vector3 = conditions.wind_now()
+	var predicted_from: Array = [
+		global_position, velocity, spin, _rolling, bounces_since_stroke, wind, surface,
+		steps, time_step
+	]
+	if predicted_from != _predicted_from:
+		_predicted_from = predicted_from
+		var state := State.new(global_position, velocity, spin, _rolling, wind)
+		trajectory = _simulate(state, steps, time_step)
 	return trajectory
 
 
@@ -538,37 +556,53 @@ func landing_point() -> Variant:
 
 
 ## Flight of a ball launched from `start_position` until it first lands, ignoring the net, as the
-## player who aims it expects it: they allow for the wind only in part (see MatchConditions).
-func _simulate_flight(
-	start_position: Vector3, start_velocity: Vector3, spin_value: Vector3
-) -> Array[TrajectoryStep]:
-	var state := State.new(
-		start_position, start_velocity, spin_value, false, conditions.judged_wind()
-	)
-	var steps: int = ceili(TRAJECTORY_MAX_TIME / TRAJECTORY_SIMULATION_DT)
-	return _simulate(state, steps, TRAJECTORY_SIMULATION_DT, false, 0, true)
+## player who aims it expects it: they allow for the wind only in part (see MatchConditions). Flies
+## like the ball itself (see _simulate_step), but keeps only what aiming needs.
+func _fly(start_position: Vector3, start_velocity: Vector3, spin_value: Vector3) -> Flight:
+	var flight := Flight.new()
+	flight.start_velocity = start_velocity
+	flight.apex = start_position.y
+	var wind: Vector3 = conditions.judged_wind()
+	var point: Vector3 = start_position
+	var previous: Vector3 = point
+	var current: Vector3 = start_velocity
+	var steps: int = 0
+	while steps < TRAJECTORY_MAX_STEPS:
+		steps += 1
+		previous = point
+		current = _advance_velocity(current, spin_value, wind, TRAJECTORY_SIMULATION_DT)
+		point += current * TRAJECTORY_SIMULATION_DT
+		if point.y > flight.apex:
+			flight.apex = point.y
+		if previous.z * point.z <= 0.0 and previous.z != 0.0 and flight.net_clearance == INF:
+			var crossing: Vector3 = previous.lerp(point, previous.z / (previous.z - point.z))
+			flight.net_clearance = crossing.y - RADIUS - net_height(crossing.x)
+		if point.y < RADIUS:
+			break
+	flight.velocity = current
+	flight.landing = point
+	flight.time = steps * TRAJECTORY_SIMULATION_DT
+	if point.y < RADIUS and previous.y > point.y:
+		# The ball bounces at the end of the step in which it comes down, half a step after it
+		# touches the ground on average. Landing exactly there makes the landing change smoothly
+		# with the velocity, so aiming finds the target at once.
+		var touch: float = clampf(inverse_lerp(previous.y, point.y, RADIUS), 0.0, 1.0)
+		flight.landing = previous.lerp(point, touch + 0.5)
+	return flight
 
 
-## Runs the simulation from `state` for up to `steps` steps; stops when the ball comes to rest
-## (or at its first bounce if `stop_at_first_bounce`).
-func _simulate(
-	state: State,
-	steps: int,
-	time_step: float,
-	with_net: bool,
-	bounces: int,
-	stop_at_first_bounce: bool
-) -> Array[TrajectoryStep]:
+## Runs the simulation from `state` for up to `steps` steps; stops when the ball comes to rest or
+## has bounced PREDICTED_BOUNCES times since the last stroke, at least once from now.
+func _simulate(state: State, steps: int, time_step: float) -> Array[TrajectoryStep]:
 	var simulated: Array[TrajectoryStep] = []
-	var landed_bounces: int = bounces + 1
+	var bounces: int = bounces_since_stroke
+	var last_bounce: int = maxi(PREDICTED_BOUNCES, bounces + 1)
 	for step_index in steps:
-		var event: StepEvent = _simulate_step(state, time_step, with_net)
+		var event: StepEvent = _simulate_step(state, time_step)
 		if event == StepEvent.BOUNCED or event == StepEvent.ROLLING_STARTED:
 			bounces += 1
 		simulated.append(TrajectoryStep.new(state.position, (step_index + 1) * time_step, bounces))
-		if stop_at_first_bounce and bounces >= landed_bounces:
-			break
-		if not stop_at_first_bounce and bounces >= maxi(PREDICTED_BOUNCES, landed_bounces):
+		if bounces >= last_bounce:
 			break
 		if state.velocity.length() < GameConstants.TRAJECTORY_STOP_VELOCITY_THRESHOLD:
 			break

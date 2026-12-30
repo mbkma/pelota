@@ -42,11 +42,13 @@ const PRESET_VALUES: Dictionary[StringName, Array] = {
 		Viewport.SCREEN_SPACE_AA_SMAA,
 	],
 	SHADOWS: [Shadows.LOW, Shadows.MEDIUM, Shadows.HIGH, Shadows.ULTRA],
+	# The stadium's light is baked with its dark corners: what little it adds costs a quarter of the
+	# frame at the high preset.
 	AMBIENT_OCCLUSION:
 	[
 		AmbientOcclusion.OFF,
 		AmbientOcclusion.OFF,
-		AmbientOcclusion.MEDIUM,
+		AmbientOcclusion.OFF,
 		AmbientOcclusion.HIGH,
 	],
 	GLOW: [false, true, true, true],

@@ -483,15 +483,7 @@ func get_stroke_rotation(skeleton: Skeleton3D, bone: int) -> Quaternion:
 	if not _stroke:
 		return _last_stroke_rotation
 	var times: Vector2 = get_stroke_clip_times()
-	var pose: Transform3D = ClipPose.blended_bone_pose(
-		get_animation(_stroke.low.animation),
-		times.x,
-		get_animation(_stroke.high.animation),
-		times.y,
-		_stroke.weight,
-		skeleton,
-		bone
-	)
+	var pose: Transform3D = _stroke_pose(skeleton, bone, times)
 	_last_stroke_rotation = pose.basis.get_rotation_quaternion()
 	if left_handed:
 		_last_stroke_rotation = MirrorModifier.mirrored_rotation(
@@ -630,16 +622,16 @@ func _carry_on(left: float) -> void:
 
 ## Where the hips are in the stroke's clips at `times`.
 func _stroke_hips(skeleton: Skeleton3D, times: Vector2) -> Vector3:
-	var pose: Transform3D = ClipPose.blended_bone_pose(
-		get_animation(_stroke.low.animation),
-		times.x,
-		get_animation(_stroke.high.animation),
-		times.y,
-		_stroke.weight,
-		skeleton,
-		skeleton.find_bone(FootworkModifier.HIPS_BONE)
+	return _stroke_pose(skeleton, skeleton.find_bone(FootworkModifier.HIPS_BONE), times).origin
+
+
+## Pose of `bone` relative to the skeleton in the stroke's clips at `times`.
+func _stroke_pose(skeleton: Skeleton3D, bone: int, times: Vector2) -> Transform3D:
+	return ClipPose.blended_pose(
+		ClipPose.bone_chain(get_animation(_stroke.low.animation), skeleton, bone, times.x),
+		ClipPose.bone_chain(get_animation(_stroke.high.animation), skeleton, bone, times.y),
+		_stroke.weight
 	)
-	return pose.origin
 
 
 ## `seconds`, or less when the racket meets the ball soon.

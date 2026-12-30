@@ -19,11 +19,16 @@
   the arms, and the skin does not show through.
 - **Whole bodies.** The body goes on under the clothes, with a trunk, and a seat as big as the player's. Running and
   waiting, players keep the pelvis under a straight back.
+- **Straight backs and stiff shoes.** In all strokes and steps the back is one natural curve, without a kink above
+  the seat, and the shoes no longer bend.
 - **New caps.** Round crowns of six stitched panels with a curved brim.
 - **Smooth toss.** From the bounces the ball goes up with the hand. A serve started while the ball is on its way
   to the ground waits until the hand has it again.
 - **Shorter breaks.** The next serve comes about four seconds sooner: the umpire calls the score at once and
   the commentators no longer hold up play.
+- **Faster and smoother.** A match loads in about a third of the time and runs at higher frame rates, most of all
+  on High. The picture no longer stalls when a ball is struck, when the opponent chooses a shot or when the crowd
+  cheers.
 - **Sweat and dirt.** Players sweat visibly after two or three games, on the skin and the clothes,
   and get dirty on clay and grass. Soaked shirts stick to the back and the chest; when the ends are changed
   the players put on a dry one.

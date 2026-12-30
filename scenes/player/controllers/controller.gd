@@ -220,23 +220,28 @@ func groundstroke_contact_step(
 			preferred_index = i
 			break
 
-	var best: TrajectoryStep = null
-	var best_offset: int = 0
+	# From the preferred step outward, so that the first one the player gets to is the nearest.
+	var order: Array = range(candidates.size())
+	order.sort_custom(
+		func(a: int, b: int) -> bool:
+			var offset_a: int = absi(a - preferred_index)
+			var offset_b: int = absi(b - preferred_index)
+			return a < b if offset_a == offset_b else offset_a < offset_b
+	)
 	var least_late: TrajectoryStep = null
 	var least_lateness: float = INF
-	for i in candidates.size():
+	for i: int in order:
 		var step: TrajectoryStep = candidates[i]
 		if step.point.y > MAX_GROUNDSTROKE_HEIGHT and i < candidates.size() - 1:
 			continue
 		var reach_time: float = player.time_to_reach(ideal_position_for_step(step))
 		var lateness: float = reach_time - (step.time - GROUNDSTROKE_SETUP_TIME)
-		if lateness <= 0.0 and (not best or absi(i - preferred_index) < best_offset):
-			best = step
-			best_offset = absi(i - preferred_index)
+		if lateness <= 0.0:
+			return step
 		if lateness < least_lateness:
 			least_late = step
 			least_lateness = lateness
-	return best if best else least_late
+	return least_late
 
 
 ## Where the player should stand to meet the ball at `step` with a forehand or backhand
