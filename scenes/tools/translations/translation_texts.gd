@@ -30,6 +30,7 @@ const LITERAL: String = '"((?:[^"\\\\]|\\\\.)*)"'
 ## Texts only seen in the editor: the game shows others in their place, or they are names
 const SAMPLES: PackedStringArray = [
 	"12 mm",
+	"12 km/h",
 	"Continue US Open",
 	"US Open",
 	"FXAA",
@@ -125,9 +126,13 @@ const CONSTANTS: Dictionary[String, Array] = {
 	"res://scenes/tournament/tournament.gd": ["EARLY_ROUND_NAMES", "LATE_ROUND_NAMES"],
 	"res://scenes/player/controllers/shot_feedback.gd": ["MISS_CAUSE_TEXT"],
 	"res://scripts/core/gameplay_settings.gd": ["DIFFICULTY_NAMES"],
+	"res://scenes/court/surfaces/court_surface.gd": ["SPEED_NAMES", "BOUNCE_NAMES"],
+	"res://scenes/environments/venues/venue.gd": ["WIND_NAMES"],
 }
 ## Texts of the menu template, and those made from names in scripts (medals, misses)
 const OTHERS: PackedStringArray = [
+	"%d m above the sea",
+	"Indoors",
 	"Bronze",
 	"Silver",
 	"Gold",

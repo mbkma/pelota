@@ -1278,6 +1278,9 @@ msgstr "Schnell und bringt jeden Ball zurück; der Aufschlag bringt wenige freie
 msgid "Continue Match (%s)"
 msgstr "Match fortsetzen (%s)"
 
+msgid "Get Version %s"
+msgstr "Version %s holen"
+
 msgid "Tennis"
 msgstr "Tennis"
 
@@ -1289,6 +1292,9 @@ msgstr "Spielmodi"
 
 msgid "How to Play"
 msgstr "So wird gespielt"
+
+msgid "Opens the download page in your browser."
+msgstr "Öffnet die Download-Seite in deinem Browser."
 
 msgid "Continue %s"
 msgstr "%s fortsetzen"
@@ -1323,6 +1329,9 @@ msgstr "Gibt dir mehr Zeit, einen Schlag oder Aufschlag perfekt auszulösen."
 msgid "Your player runs faster to the ball on its own while you play a stroke. With full help it runs there without a stroke button too."
 msgstr "Dein Spieler läuft von selbst schneller zum Ball, während du einen Schlag spielst. Mit voller Hilfe läuft er auch ohne Schlagtaste hin."
 
+msgid "Wind carries the ball off its target, heat tires the players and thin mountain air makes the ball faster. Counts from the next match on."
+msgstr "Wind trägt den Ball vom Ziel weg, Hitze ermüdet die Spieler und dünne Bergluft macht den Ball schneller. Gilt ab dem nächsten Match."
+
 msgid "Difficulty :"
 msgstr "Schwierigkeit:"
 
@@ -1331,6 +1340,9 @@ msgstr "Timing-Hilfe:"
 
 msgid "Positioning Help :"
 msgstr "Laufhilfe:"
+
+msgid "Weather :"
+msgstr "Wetter:"
 
 msgid "Beginner"
 msgstr "Anfänger"
@@ -1455,6 +1467,9 @@ msgstr "Tastatur & Maus"
 msgid "Keyboard Only"
 msgstr "Nur Tastatur"
 
+msgid "At every start the game gets the current ATP ranking and looks for a new version. Nothing about you is sent."
+msgstr "Bei jedem Start holt das Spiel die aktuelle ATP-Rangliste und sucht nach einer neuen Version. Über dich wird nichts gesendet."
+
 msgid "Language :"
 msgstr "Sprache:"
 
@@ -1484,6 +1499,9 @@ msgstr "Spielerstatus:"
 
 msgid "AI Player Status :"
 msgstr "Status der CPU-Spieler:"
+
+msgid "Internet Access :"
+msgstr "Internetzugriff:"
 
 msgid "System Language"
 msgstr "Systemsprache"
@@ -1838,6 +1856,9 @@ msgstr "Lock mit Stopps und kurzen Slices nach vorn."
 
 msgid "PERFECT!"
 msgstr "PERFEKT!"
+
+msgid "WIND"
+msgstr "WIND"
 
 msgid "REFLEX"
 msgstr "REFLEX"
@@ -3495,11 +3516,23 @@ msgstr "1 Punkt"
 msgid "%d points"
 msgstr "%d Punkte"
 
+msgid "%d rallies, at most %d points"
+msgstr "%d Ballwechsel, höchstens %d Punkte"
+
+msgid "%d balls, at most %d points"
+msgstr "%d Bälle, höchstens %d Punkte"
+
 msgid "First Lessons"
 msgstr "Erste Lektionen"
 
 msgid "Drills"
 msgstr "Übungen"
+
+msgid "Rallies"
+msgstr "Ballwechsel"
+
+msgid "Rally %d / %d"
+msgstr "Ballwechsel %d / %d"
 
 msgid "Ball %d / %d"
 msgstr "Ball %d / %d"
@@ -3518,9 +3551,6 @@ msgstr "Übung"
 
 msgid "Goal"
 msgstr "Ziel"
-
-msgid "%d balls, at most %d points"
-msgstr "%d Bälle, höchstens %d Punkte"
 
 msgid "Best result: %s"
 msgstr "Bestes Ergebnis: %s"
@@ -3561,6 +3591,12 @@ msgstr "ABGEFANGEN"
 msgid "Your partner reached the ball"
 msgstr "Dein Partner hat den Ball erreicht"
 
+msgid "TOO GOOD"
+msgstr "ZU GUT"
+
+msgid "Your partner did not reach the ball"
+msgstr "Dein Partner hat den Ball nicht erreicht"
+
 msgid "You did not reach the ball"
 msgstr "Du hast den Ball nicht erreicht"
 
@@ -3569,6 +3605,9 @@ msgstr "ZU SPÄT"
 
 msgid "Take the ball before it bounces"
 msgstr "Nimm den Ball, bevor er aufspringt"
+
+msgid "PARTNER'S MISTAKE"
+msgstr "FEHLER DES PARTNERS"
 
 msgid "LET"
 msgstr "NETZAUFSCHLAG"
@@ -3585,6 +3624,9 @@ msgstr "%.1f m neben dem Ziel  -  %s"
 msgid "IN  %s"
 msgstr "IN  %s"
 
+msgid "RALLY COMPLETE"
+msgstr "BALLWECHSEL GESCHAFFT"
+
 msgid "%s TIMING - %s"
 msgstr "TIMING: %s - %s"
 
@@ -3596,6 +3638,9 @@ msgstr "Nur Schmetterbälle zählen"
 
 msgid "Only lobs count"
 msgstr "Nur Lobs zählen"
+
+msgid "Only slices count"
+msgstr "Nur Slices zählen"
 
 msgid "Changing Direction"
 msgstr "Richtung wechseln"
@@ -3692,6 +3737,51 @@ msgstr "Spiel die Bälle als Lob lang auf die Matte, über einen Gegner am Netz.
 
 msgid "Play the ball with the lob button: F, I with the keyboard alone, or B. The longer you hold it, the lower and faster the lob gets."
 msgstr "Spiel den Ball mit der Lob-Taste: F, nur mit der Tastatur I, oder B. Je länger du sie hältst, desto flacher und schneller wird der Lob."
+
+msgid "Approach down the line and go to the net"
+msgstr "Greif die Linie entlang an und geh ans Netz"
+
+msgid "Volley into the open court"
+msgstr "Volley ins freie Feld"
+
+msgid "Approach and Volley"
+msgstr "Angriff und Volley"
+
+msgid "Attack the short ball down the line, follow it to the net and volley into the open court."
+msgstr "Greif den kurzen Ball die Linie entlang an, geh ihm ans Netz nach und spiel den Volley ins freie Feld."
+
+msgid "Play the approach deep rather than hard: it gives you the time to get to the net. Stop and get set as your partner hits, then step in to the volley."
+msgstr "Spiel den Angriffsball lieber lang als hart: So hast du Zeit, ans Netz zu kommen. Bleib stehen, wenn dein Partner schlägt, und geh dann in den Volley hinein."
+
+msgid "Cross court"
+msgstr "Cross"
+
+msgid "Down the line!"
+msgstr "Die Linie entlang!"
+
+msgid "Cross Court, Then the Line"
+msgstr "Cross, dann longline"
+
+msgid "Rally cross court with your partner. After four balls there, play the fifth down the line."
+msgstr "Spiel mit deinem Partner cross. Nach vier Bällen dorthin spielst du den fünften die Linie entlang."
+
+msgid "Cross court you have the longer court and the lower net: rally there with patience and height, and change the direction only with a ball you are well set for."
+msgstr "Cross ist das Feld länger und das Netz niedriger: Spiel dort geduldig und hoch genug und wechsle die Richtung erst mit einem Ball, zu dem du gut stehst."
+
+msgid "Serve wide"
+msgstr "Aufschlag nach außen"
+
+msgid "Into the open court"
+msgstr "Ins freie Feld"
+
+msgid "Serve and First Strike"
+msgstr "Aufschlag und erster Angriff"
+
+msgid "Serve wide, and play the return into the open court with your next stroke. You have one serve only."
+msgstr "Schlag nach außen auf und spiel den Return mit dem nächsten Schlag ins freie Feld. Du hast nur einen Aufschlag."
+
+msgid "A serve out wide pulls the returner off the court. Get back into balance quickly after it: the short return comes to the middle."
+msgstr "Ein Aufschlag nach außen zieht den Rückschläger aus dem Feld. Komm danach schnell wieder ins Gleichgewicht: Der kurze Return kommt in die Mitte."
 
 msgid "READY"
 msgstr "BEREIT"
@@ -4223,6 +4313,45 @@ msgstr "STOPP VON WEIT HINTEN"
 
 msgid "DROP SHOT OFF PACE"
 msgstr "STOPP AUS HOHEM TEMPO"
+
+msgid "Slow court"
+msgstr "Langsamer Platz"
+
+msgid "Medium slow court"
+msgstr "Eher langsamer Platz"
+
+msgid "Medium pace court"
+msgstr "Mittelschneller Platz"
+
+msgid "Medium fast court"
+msgstr "Eher schneller Platz"
+
+msgid "Fast court"
+msgstr "Schneller Platz"
+
+msgid "Low bounce"
+msgstr "Niedriger Absprung"
+
+msgid "Medium bounce"
+msgstr "Mittlerer Absprung"
+
+msgid "High bounce"
+msgstr "Hoher Absprung"
+
+msgid "Calm"
+msgstr "Windstill"
+
+msgid "Light wind"
+msgstr "Leichter Wind"
+
+msgid "Windy"
+msgstr "Windig"
+
+msgid "%d m above the sea"
+msgstr "%d m über dem Meer"
+
+msgid "Indoors"
+msgstr "In der Halle"
 
 msgid "Bronze"
 msgstr "Bronze"

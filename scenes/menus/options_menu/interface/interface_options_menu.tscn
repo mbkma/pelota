@@ -108,3 +108,18 @@ option_name = "AI Player Status"
 option_section = 4
 key = "ShowAiPlayerStatus"
 section = "GameSettings"
+
+[node name="InternetAccessControl" parent="VBoxContainer" instance=ExtResource("3_toggle")]
+unique_name_in_owner = true
+layout_mode = 2
+option_name = "Internet Access"
+option_section = 4
+key = "InternetAccess"
+section = "GameSettings"
+
+[node name="InternetAccessHint" type="Label" parent="VBoxContainer"]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "At every start the game gets the current ATP ranking and looks for a new version. Nothing about you is sent."
+autowrap_mode = 3

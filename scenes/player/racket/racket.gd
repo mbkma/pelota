@@ -13,15 +13,16 @@ const FRAME_SURFACE: int = 1
 @export var butt: Marker3D
 ## Material of the frame, which a design sets the textures of
 @export var frame_material: ShaderMaterial
+## Material of the strings, likewise
+@export var strings_material: StandardMaterial3D
 
 
 ## Shows the frame and strings of `design`.
 func show_design(design: RacketDesign) -> void:
+	mesh = design.mesh
 	var frame: ShaderMaterial = frame_material.duplicate()
-	frame.set_shader_parameter("front_texture", design.frame_texture)
-	frame.set_shader_parameter("back_texture", design.frame_back_texture)
+	frame.set_shader_parameter("paint_texture", design.frame_texture)
 	set_surface_override_material(FRAME_SURFACE, frame)
-	var strings: StandardMaterial3D = mesh.surface_get_material(STRINGS_SURFACE).duplicate()
+	var strings: StandardMaterial3D = strings_material.duplicate()
 	strings.albedo_texture = design.strings_texture
-	strings.albedo_color = Color.WHITE
 	set_surface_override_material(STRINGS_SURFACE, strings)

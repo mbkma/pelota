@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="Drill" format=3]
+
+[ext_resource type="Script" path="res://scenes/training/drills/drill.gd" id="1_drill"]
+[ext_resource type="Script" path="res://scenes/training/drills/drill_step.gd" id="2_step"]
+
+[sub_resource type="Resource" id="cross"]
+script = ExtResource("2_step")
+text = "Cross court"
+zone = Rect2(-4.1, 6, 3, 5.8)
+reply = Vector2(2.6, 8.8)
+reply_speed = 22.0
+reply_clearance = 0.8
+
+[sub_resource type="Resource" id="line"]
+script = ExtResource("2_step")
+text = "Down the line!"
+zone = Rect2(1.4, 6, 2.7, 5.8)
+
+[resource]
+script = ExtResource("1_drill")
+id = &"cross_court_rally"
+title = "Cross Court, Then the Line"
+goal = "Rally cross court with your partner. After four balls there, play the fifth down the line."
+tip = "Cross court you have the longer court and the lower net: rally there with patience and height, and change the direction only with a ball you are well set for."
+kind = 4
+balls = 6
+start = Vector2(1.8, 12.8)
+machine = Vector2(-1.2, 14.5)
+bounces = PackedVector2Array(2.4, 8.6)
+scatter = 0.3
+speed = Vector2(21, 23)
+zone_points = 2
+medals = Vector3i(25, 50, 78)
+steps = Array[ExtResource("2_step")]([SubResource("cross"), SubResource("cross"), SubResource("cross"), SubResource("cross"), SubResource("line")])

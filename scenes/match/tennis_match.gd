@@ -30,6 +30,13 @@ func _enter_tree() -> void:
 	# directly).
 	get_tree().call_group(MusicDirector.GROUP, &"stop")
 
+	var resumed: SavedMatch = GlobalGameData.resumed_match
+	if resumed and resumed.conditions:
+		MatchConditions.current = resumed.conditions
+	else:
+		MatchConditions.current = MatchConditions.drawn_for(
+			GlobalGameData.venue(), GlobalGameData.night_session
+		)
 	var seating: StadiumSeating = GlobalGameData.venue().seating()
 	if seating:
 		match_manager.crowd.seating = seating

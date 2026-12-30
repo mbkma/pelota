@@ -26,6 +26,8 @@ const FILE_NAMES: Dictionary[Slot, String] = {
 @export var surface: CourtSurface.Type = CourtSurface.Type.HARD
 ## Where the match is played, null in matches saved before there were other venues
 @export var venue: Venue
+## The weather, null in matches saved before there was any
+@export var conditions: MatchConditions
 @export var match_data: MatchData
 
 
@@ -44,6 +46,7 @@ static func create(
 	saved.night_session = at_night
 	saved.surface = played_at.surface
 	saved.venue = played_at
+	saved.conditions = MatchConditions.current
 	saved.match_data = data
 	return saved
 

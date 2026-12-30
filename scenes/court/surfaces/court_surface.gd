@@ -11,6 +11,26 @@ const PATHS: Dictionary[Type, String] = {
 	Type.CLAY: "res://scenes/court/surfaces/clay.tres",
 	Type.GRASS: "res://scenes/court/surfaces/grass.tres",
 }
+## What a faster court of the same kind does to the tactics, for each share it is faster by: how
+## much more the CPU attacks, and how many more points the server wins in simulated matches. How
+## much farther (m) back players wait for a serve for each share it bounces higher by. All follow
+## from the differences between hard court, clay and grass.
+const FAST_ATTACK: float = 1.5
+const FAST_SERVE_POINTS: float = 0.16
+const HIGH_BOUNCE_DEPTH: float = 5.0
+## What courts are called up to a share of the speed kept, and up to a bounce of a fast ball
+const SPEED_NAMES: Dictionary[float, String] = {
+	0.495: "Slow court",
+	0.56: "Medium slow court",
+	0.625: "Medium pace court",
+	0.68: "Medium fast court",
+	1.0: "Fast court",
+}
+const BOUNCE_NAMES: Dictionary[float, String] = {
+	0.575: "Low bounce",
+	0.622: "Medium bounce",
+	1.0: "High bounce",
+}
 
 ## The surface being played on, a hard court unless set
 static var current: CourtSurface:
@@ -98,6 +118,34 @@ static func all() -> Array[CourtSurface]:
 	for surface_type in PATHS:
 		surfaces.append(of_type(surface_type))
 	return surfaces
+
+
+## A court of this surface that is `speed` times as fast and bounces `bounce` times as high (see
+## Venue).
+func tuned(speed: float, bounce: float) -> CourtSurface:
+	var court: CourtSurface = duplicate()
+	court.speed_retention *= speed
+	court.restitution_soft *= bounce
+	court.restitution_hard *= bounce
+	court.attack_factor *= 1.0 + FAST_ATTACK * (speed - 1.0)
+	court.serve_point_chance += FAST_SERVE_POINTS * (speed - 1.0)
+	court.return_depth += HIGH_BOUNCE_DEPTH * (bounce - 1.0)
+	return court
+
+
+## How fast it is and how high it bounces, in words ("Slow court  |  High bounce")
+func play_text() -> String:
+	return (
+		"%s  |  %s"
+		% [_name_of(speed_retention, SPEED_NAMES), _name_of(restitution_hard, BOUNCE_NAMES)]
+	)
+
+
+static func _name_of(value: float, names: Dictionary[float, String]) -> String:
+	for limit in names:
+		if value <= limit:
+			return TranslationServer.translate(names[limit])
+	return ""
 
 
 ## Share of the vertical speed kept by a bounce at `impact_speed` (m/s, downward) with the vertical

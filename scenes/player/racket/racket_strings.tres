@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/models/racket/textures/designs/head_speed_strings.png" id="1_strings"]
+
+[resource]
+resource_name = "strings"
+transparency = 4
+cull_mode = 2
+albedo_texture = ExtResource("1_strings")
+roughness = 0.4
+texture_filter = 5

@@ -3,9 +3,11 @@
 [ext_resource type="Script" uid="uid://dg7ef54pw6mxq" path="res://scenes/player/player_appearance.gd" id="1_script"]
 [ext_resource type="Resource" path="res://scenes/match/ball_kids/ball_kid_kit.tres" id="2_kit"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/skin/olive.png" id="3_skin"]
+[ext_resource type="Texture2D" path="res://assets/textures/players/faces/plain/generic_g.png" id="plain_face"]
 
 [resource]
 script = ExtResource("1_script")
+plain_face_texture = ExtResource("plain_face")
 skin_texture = ExtResource("3_skin")
 hair_color = Color(0.28, 0.17, 0.08, 1)
 kit = ExtResource("2_kit")

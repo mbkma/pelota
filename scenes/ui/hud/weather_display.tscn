@@ -1,0 +1,58 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/hud/weather_display.gd" id="1_weather"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+content_margin_left = 12.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
+bg_color = Color(0.141, 0.102, 0.188, 0.85)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="WeatherDisplay" type="PanelContainer"]
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+script = ExtResource("1_weather")
+
+[node name="Row" type="HBoxContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 14
+
+[node name="WindRow" type="HBoxContainer" parent="Row"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="ArrowPlace" type="Control" parent="Row/WindRow"]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="Arrow" type="Control" parent="Row/WindRow/ArrowPlace"]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_right = 28.0
+offset_bottom = 28.0
+pivot_offset = Vector2(14, 14)
+mouse_filter = 2
+
+[node name="Shape" type="Polygon2D" parent="Row/WindRow/ArrowPlace/Arrow"]
+color = Color(1, 0.714, 0.196, 1)
+polygon = PackedVector2Array(1, 11, 15, 11, 15, 4, 27, 14, 15, 24, 15, 17, 1, 17)
+
+[node name="WindLabel" type="Label" parent="Row/WindRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "12 km/h"
+
+[node name="TemperatureLabel" type="Label" parent="Row"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "24 °C"

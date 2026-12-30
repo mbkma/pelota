@@ -29,6 +29,8 @@ func _ready() -> void:
 	runner.started.connect(_on_started)
 	runner.ball_started.connect(_show_ball)
 	runner.ball_judged.connect(_on_ball_judged)
+	runner.step_judged.connect(_on_ball_judged)
+	runner.step_started.connect(func(step: DrillStep) -> void: _goal.text = step.text)
 	runner.ball_repeated.connect(_on_ball_repeated)
 	runner.stopped.connect(hide)
 
@@ -43,9 +45,8 @@ func _on_started(drill: Drill) -> void:
 
 
 func _show_ball(index: int) -> void:
-	_ball_count.text = (
-		tr("Ball %d / %d") % [mini(index + 1, runner.drill.balls), runner.drill.balls]
-	)
+	var text: String = tr("Rally %d / %d") if runner.drill.is_rally() else tr("Ball %d / %d")
+	_ball_count.text = text % [mini(index + 1, runner.drill.balls), runner.drill.balls]
 
 
 func _show_points() -> void:
@@ -73,6 +74,7 @@ func _on_ball_judged(gained: int, headline: String, detail: String) -> void:
 
 
 func _on_ball_repeated(reason: String) -> void:
+	_show_points()
 	_show_result(reason, tr("The ball is played again"), Palette.CREAM)
 
 

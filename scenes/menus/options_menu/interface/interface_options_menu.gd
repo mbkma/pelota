@@ -1,5 +1,5 @@
-## Options tab of the UI settings (see UiSettings): the language, the camera view and one toggle
-## per UI element of the match.
+## Options tab of the UI settings (see UiSettings): the language, the camera view, one toggle
+## per UI element of the match, and whether the game may go online (see OnlineUpdates).
 class_name InterfaceOptionsMenu
 extends MarginContainer
 
@@ -15,6 +15,7 @@ extends MarginContainer
 }
 @onready var _language_control: ListOptionControl = %LanguageControl
 @onready var _camera_view_control: ListOptionControl = %CameraViewControl
+@onready var _internet_access_control: OptionControl = %InternetAccessControl
 
 
 func _ready() -> void:
@@ -26,6 +27,8 @@ func _ready() -> void:
 		control.setting_changed.connect(_on_setting_changed.bind(element))
 	_camera_view_control.value = UiSettings.get_camera_view()
 	_camera_view_control.setting_changed.connect(UiSettings.set_camera_view)
+	_internet_access_control.value = OnlineUpdates.is_internet_allowed()
+	_internet_access_control.setting_changed.connect(OnlineUpdates.set_internet_allowed)
 
 
 func _on_setting_changed(shown: bool, element: UiSettings.Element) -> void:

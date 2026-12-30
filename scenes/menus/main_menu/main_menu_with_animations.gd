@@ -48,11 +48,15 @@ func _ready() -> void:
 	_saved_season = Season.load_saved()
 	_saved_match = SavedMatch.load_saved(SavedMatch.Slot.MATCH)
 	_show_saved_match()
+	OnlineUpdates.new_version_found.connect(_show_new_version)
+	OnlineUpdates.start()
+	_show_new_version()
 
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready():
 		_show_saved_match()
+		_show_new_version()
 
 
 func _show_saved_match() -> void:
@@ -60,6 +64,12 @@ func _show_saved_match() -> void:
 	continue_button.visible = _saved_match != null
 	if _saved_match:
 		continue_button.text = tr("Continue Match (%s)") % _saved_match.score_text()
+
+
+func _show_new_version() -> void:
+	var update_button: Button = %UpdateButton
+	update_button.visible = not OnlineUpdates.new_version.is_empty()
+	update_button.text = tr("Get Version %s") % OnlineUpdates.new_version
 
 
 func _input(event: InputEvent) -> void:
@@ -122,6 +132,10 @@ func _start_music_once() -> void:
 func _on_continue_match_button_pressed() -> void:
 	GlobalGameData.continue_match(_saved_match)
 	load_game_scene()
+
+
+func _on_update_button_pressed() -> void:
+	OnlineUpdates.open_download_page()
 
 
 func _on_how_to_play_button_pressed() -> void:

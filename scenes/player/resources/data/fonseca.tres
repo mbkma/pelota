@@ -9,12 +9,14 @@
 [ext_resource type="Script" uid="uid://lol13m6x68fn" path="res://scenes/player/player_data.gd" id="3_4af6x"]
 [ext_resource type="Resource" uid="uid://0khqjpgwik3h" path="res://scenes/player/racket/designs/yonex_vcore.tres" id="3_rb0ht"]
 [ext_resource type="Script" uid="uid://cm16m50fsryb1" path="res://scenes/player/player_stats_profile.gd" id="4_wol2c"]
-[ext_resource type="PackedScene" uid="uid://ce7knfhsmmi48" path="res://assets/models/players/fonseca/fonseca.glb" id="6_2alxu"]
+[ext_resource type="PackedScene" path="res://assets/models/players/fonseca/fonseca.glb" id="6_2alxu"]
 [ext_resource type="Texture2D" uid="uid://c62f2lf7du1ci" path="res://assets/textures/players/skin/light.png" id="6_ma4ac"]
 [ext_resource type="Script" path="res://scenes/player/kit/kit_logo.gd" id="logo_script"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/kit/logos/cloud.png" id="logo_cloud"]
 [ext_resource type="Resource" path="res://scenes/player/resources/return_styles/wide.tres" id="return_style"]
 [ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/sinner.tres" id="stroke_style"]
+[ext_resource type="Texture2D" path="res://assets/textures/players/faces/fonseca.png" id="face"]
+[ext_resource type="Texture2D" path="res://assets/textures/players/eyes/brown.png" id="eyes"]
 
 [sub_resource type="Resource" id="KitLogo_chest_left"]
 script = ExtResource("logo_script")
@@ -56,10 +58,13 @@ logos = Array[ExtResource("logo_script")]([SubResource("KitLogo_chest_left"), Su
 
 [sub_resource type="Resource" id="Resource_ma4ac"]
 script = ExtResource("1_rw2yi")
-hair_color = Color(0.27, 0.19, 0.14, 1)
-skin_tint = Color(0.98, 0.93, 0.87, 1)
+body_hair = 0.35
+muscle_definition = 0.95
+face_texture = ExtResource("face")
+hair_color = Color(0.200, 0.130, 0.090, 1)
+skin_tint = Color(0.949, 0.913, 0.940, 1)
 skin_texture = ExtResource("6_ma4ac")
-eye_texture = ExtResource("1_cbwvi")
+eye_texture = ExtResource("eyes")
 kit = SubResource("Resource_aud26")
 
 [sub_resource type="Resource" id="Resource_p4wvq"]

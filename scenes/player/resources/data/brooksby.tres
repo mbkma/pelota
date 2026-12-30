@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://nny05gg36eqf" path="res://assets/textures/players/skin/olive.png" id="6_5nkgo"]
 [ext_resource type="PackedScene" uid="uid://bsgknp5b7w8gh" path="res://assets/models/players/generic_k/generic_k.glb" id="7_llebs"]
 [ext_resource type="Resource" path="res://scenes/player/resources/return_styles/tall.tres" id="return_style"]
+[ext_resource type="Texture2D" path="res://assets/textures/players/faces/plain/generic_k.png" id="plain_face"]
 
 [sub_resource type="Resource" id="Resource_vktuy"]
 script = ExtResource("2_h7qj5")
@@ -32,6 +33,7 @@ headband = true
 
 [sub_resource type="Resource" id="Resource_3mqkh"]
 script = ExtResource("1_b5v1s")
+plain_face_texture = ExtResource("plain_face")
 hair_color = Color(0.36, 0.26, 0.19, 1)
 skin_texture = ExtResource("6_5nkgo")
 eye_texture = ExtResource("1_00x6m")

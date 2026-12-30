@@ -10,12 +10,13 @@
 [ext_resource type="Resource" uid="uid://cqcnoeccdv3ua" path="res://scenes/player/racket/designs/head_boom.tres" id="3_yvh2n"]
 [ext_resource type="Script" uid="uid://cm16m50fsryb1" path="res://scenes/player/player_stats_profile.gd" id="4_0p0ss"]
 [ext_resource type="Texture2D" uid="uid://c62f2lf7du1ci" path="res://assets/textures/players/skin/light.png" id="5_iwuhu"]
-[ext_resource type="PackedScene" uid="uid://dxqvx0lu20ee8" path="res://assets/models/players/musetti/musetti.glb" id="6_0vn44"]
+[ext_resource type="PackedScene" path="res://assets/models/players/musetti/musetti.glb" id="6_0vn44"]
 [ext_resource type="Script" path="res://scenes/player/kit/kit_logo.gd" id="logo_script"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/kit/logos/asics.png" id="logo_asics"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/kit/logos/crossed_stripes.png" id="logo_crossed_stripes"]
 [ext_resource type="Resource" path="res://scenes/player/resources/return_styles/twirl.tres" id="return_style"]
 [ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/one_handed_all_court.tres" id="stroke_style"]
+[ext_resource type="Texture2D" path="res://assets/textures/players/faces/musetti.png" id="face"]
 
 [sub_resource type="Resource" id="KitLogo_chest_left"]
 script = ExtResource("logo_script")
@@ -58,8 +59,11 @@ logos = Array[ExtResource("logo_script")]([SubResource("KitLogo_chest_left"), Su
 
 [sub_resource type="Resource" id="Resource_y0o6c"]
 script = ExtResource("1_06bd4")
+body_hair = 0.6
+muscle_definition = 0.75
+face_texture = ExtResource("face")
 hair_color = Color(0.17, 0.12, 0.1, 1)
-skin_tint = Color(0.98, 0.93, 0.87, 1)
+skin_tint = Color(0.935, 0.927, 0.935, 1)
 skin_texture = ExtResource("5_iwuhu")
 eye_texture = ExtResource("1_i7i07")
 kit = SubResource("Resource_j3jio")

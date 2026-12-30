@@ -14,6 +14,10 @@ enum Kind {
 	RETURN,
 	## The ball machine feeds balls and a partner at the net cuts off what it reaches
 	PASSING,
+	## The ball machine feeds a ball and a partner rallies with the player: see `steps`
+	RALLY,
+	## The player serves, from both sides in turn, and a partner returns: see `steps`
+	SERVE_RALLY,
 }
 
 ## The stroke that counts
@@ -22,6 +26,7 @@ enum Shot {
 	VOLLEY,
 	SMASH,
 	LOB,
+	SLICE,
 }
 
 enum Medal { NONE, BRONZE, SILVER, GOLD }
@@ -35,6 +40,7 @@ enum Medal { NONE, BRONZE, SILVER, GOLD }
 @export_multiline var tip: String
 @export var kind: Kind = Kind.MACHINE
 @export var shot: Shot = Shot.ANY
+## Balls, or rallies of a rally drill
 @export_range(1, 30) var balls: int = 10
 
 @export_group("Feed")
@@ -60,6 +66,13 @@ enum Medal { NONE, BRONZE, SILVER, GOLD }
 @export var zones: Array[Rect2] = []
 ## Whether one zone counts after the other instead of all of them
 @export var zones_in_turn: bool = false
+
+@export_group("Rally")
+## The strokes of a rally, one after the other, each with a zone of its own; the rally ends with the
+## last one or with a mistake
+@export var steps: Array[DrillStep] = []
+## Points on top for a rally played to its end
+@export_range(0, 10) var finish_points: int = 3
 
 @export_group("Points")
 @export var in_points: int = 1
@@ -96,7 +109,32 @@ static func points_text(points: int) -> String:
 
 
 func max_points() -> int:
+	if is_rally():
+		return balls * (steps.size() * (zone_points + perfect_points) + finish_points)
 	return balls * ((zone_points if zones else in_points) + perfect_points)
+
+
+## Whether the player and a partner play rallies
+func is_rally() -> bool:
+	return kind == Kind.RALLY or kind == Kind.SERVE_RALLY
+
+
+## Stroke `step_index` of rally `index`
+func step(index: int, step_index: int) -> DrillStep:
+	var asked: DrillStep = steps[step_index]
+	if kind == Kind.SERVE_RALLY and not is_from_right(index):
+		return asked.mirrored()
+	return asked
+
+
+## "8 balls" or "8 rallies", and what they can bring
+func size_text() -> String:
+	var text: String = (
+		TranslationServer.translate("%d rallies, at most %d points")
+		if is_rally()
+		else TranslationServer.translate("%d balls, at most %d points")
+	)
+	return text % [balls, max_points()]
 
 
 ## Whether ball `index` is played from the right side

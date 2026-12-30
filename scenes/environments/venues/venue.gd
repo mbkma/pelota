@@ -39,6 +39,9 @@ const PRACTICE_PATHS: Dictionary[CourtSurface.Type, String] = {
 ## What the paint colors of a hard court are multiplied with: drawn colors are how it looks in the
 ## sun.
 const COURT_PAINT_SHARE: float = 0.72
+## Altitude (m) from which it is worth a word, and the usual wind (m/s) up to which it is called so
+const HIGH_ALTITUDE: float = 300.0
+const WIND_NAMES: Dictionary[float, String] = {1.3: "Calm", 2.3: "Light wind", 5.0: "Windy"}
 
 ## The tournament, and the name of its court as on TV, empty for a court without one
 @export var display_name: String = ""
@@ -57,6 +60,19 @@ const COURT_PAINT_SHARE: float = 0.72
 ## Paint of a hard court and of the surround; empty for the surface's own
 @export var court_material: Material
 @export var surround_material: Material
+
+@export_group("Court")
+## How much faster this court is than others of its surface, and how much higher the ball bounces
+@export_range(0.8, 1.2, 0.01) var court_speed: float = 1.0
+@export_range(0.9, 1.1, 0.01) var court_bounce: float = 1.0
+
+@export_group("Weather")
+## Height above the sea: the ball flies faster through thin air.
+@export_range(0.0, 3000.0, 10.0, "suffix:m") var altitude: float = 0.0
+## Usual temperature by day in the week of the tournament
+@export_range(0.0, 45.0, 1.0, "suffix:°C") var temperature: float = 22.0
+## Usual wind down on the court; none indoors
+@export_range(0.0, 5.0, 0.1, "suffix:m/s") var wind: float = 1.5
 
 @export_group("Stadium")
 ## Share of the seats that are taken when a big stadium is full
@@ -89,6 +105,9 @@ const COURT_PAINT_SHARE: float = 0.72
 @export var panel_color: Color = Color(0.06, 0.07, 0.22)
 @export var panel_edge_color: Color = Color(0.26, 0.3, 0.78)
 @export var caption_color: Color = Color(0.97, 0.8, 0.24)
+
+## Its court, made once: the chances of simulated matches are kept by it.
+var _court: CourtSurface
 
 
 static func us_open() -> Venue:
@@ -129,7 +148,27 @@ func is_us_open() -> bool:
 
 
 func court_surface() -> CourtSurface:
-	return CourtSurface.of_type(surface)
+	if not _court:
+		_court = CourtSurface.of_type(surface).tuned(court_speed, court_bounce)
+	return _court
+
+
+## How its court plays and the weather to expect ("Fast court  |  Low bounce  |  24 °C  |  Windy")
+func play_text() -> String:
+	var parts: PackedStringArray = [court_surface().play_text()]
+	if not GameplaySettings.has_weather():
+		return parts[0]
+	if altitude >= HIGH_ALTITUDE:
+		parts.append(TranslationServer.translate("%d m above the sea") % roundi(altitude))
+	if is_indoor:
+		parts.append(TranslationServer.translate("Indoors"))
+		return "  |  ".join(parts)
+	parts.append("%d °C" % roundi(temperature))
+	for limit in WIND_NAMES:
+		if wind <= limit:
+			parts.append(TranslationServer.translate(WIND_NAMES[limit]))
+			break
+	return "  |  ".join(parts)
 
 
 ## The paint of the stadium's materials, by their names; without those that stay as they are.

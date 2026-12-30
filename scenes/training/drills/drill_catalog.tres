@@ -14,6 +14,9 @@
 [ext_resource type="Resource" uid="uid://clksr1msr4y4k" path="res://scenes/training/drills/drills/smashes.tres" id="smashes"]
 [ext_resource type="Resource" uid="uid://cyemb4ehdvhoh" path="res://scenes/training/drills/drills/passing_shots.tres" id="passing_shots"]
 [ext_resource type="Resource" uid="uid://bvctuv8r2xs7i" path="res://scenes/training/drills/drills/changing_direction.tres" id="changing_direction"]
+[ext_resource type="Resource" path="res://scenes/training/drills/rallies/cross_court_rally.tres" id="cross_court_rally"]
+[ext_resource type="Resource" path="res://scenes/training/drills/rallies/approach_and_volley.tres" id="approach_and_volley"]
+[ext_resource type="Resource" path="res://scenes/training/drills/rallies/serve_plus_one.tres" id="serve_plus_one"]
 
 [sub_resource type="Resource" id="lessons"]
 script = ExtResource("2_set")
@@ -25,6 +28,11 @@ script = ExtResource("2_set")
 title = "Drills"
 drills = Array[ExtResource("3_drill")]([ExtResource("serve_targets"), ExtResource("returns"), ExtResource("volleys"), ExtResource("smashes"), ExtResource("passing_shots"), ExtResource("changing_direction")])
 
+[sub_resource type="Resource" id="rallies"]
+script = ExtResource("2_set")
+title = "Rallies"
+drills = Array[ExtResource("3_drill")]([ExtResource("cross_court_rally"), ExtResource("approach_and_volley"), ExtResource("serve_plus_one")])
+
 [resource]
 script = ExtResource("1_catalog")
-sets = Array[ExtResource("2_set")]([SubResource("lessons"), SubResource("drills")])
+sets = Array[ExtResource("2_set")]([SubResource("lessons"), SubResource("drills"), SubResource("rallies")])

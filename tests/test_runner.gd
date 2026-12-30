@@ -3,7 +3,7 @@
 ##     godot --headless --fixed-fps 60 --path . res://tests/test_runner.tscn -- score ball
 ##
 ## The names after "--" pick suites (test_score.gd, test_ball.gd) or single tests of them
-## ("match.full_match"); without any all are run. With
+## ("match.match_on_clay"); without any all are run. With
 ## --fixed-fps the matches are played as fast as the computer can.
 class_name TestRunner
 extends Node
@@ -49,7 +49,7 @@ func _ready() -> void:
 	get_tree().quit(0 if failed == 0 and passed > 0 else 1)
 
 
-## Whether `picked` names the suite or one of its tests ("score", "match.full_match").
+## Whether `picked` names the suite or one of its tests ("score", "match.match_on_clay").
 static func _is_picked(suite_name: String, picked: PackedStringArray) -> bool:
 	if picked.is_empty():
 		return true

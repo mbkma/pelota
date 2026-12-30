@@ -73,10 +73,10 @@ func create_rally_stroke(
 		_set_drop_shot(stroke, player, is_forehand)
 	elif action == InputDevice.Action.LOB:
 		_set_lob(stroke, is_forehand)
+	elif action == InputDevice.Action.SLICE:
+		_set_slice(stroke, player.stats, is_forehand)
 	elif is_forehand:
 		_set_forehand(stroke, player.stats)
-	elif action == InputDevice.Action.SLICE:
-		_set_slice(stroke, player.stats)
 	else:
 		_set_backhand(stroke, player.stats)
 	stroke.stroke_spin.y *= _spin_share(player, stroke.stroke_type)
@@ -185,11 +185,17 @@ func _set_backhand(stroke: Stroke, stats: PlayerRuntimeStats) -> void:
 	stroke.stroke_spin = GameConstants.BACKHAND_SPIN
 
 
-func _set_slice(stroke: Stroke, stats: PlayerRuntimeStats) -> void:
-	stroke.stroke_type = Stroke.StrokeType.BACKHAND_SLICE
-	stroke.stroke_power = _pace_by_skill(slice_speed, stats.shot_side_skill01(true))
+## A slice stays low and flies slowly, which wins time; on the forehand it is the shot for a ball
+## barely reached, or for blocking back a hard serve.
+func _set_slice(stroke: Stroke, stats: PlayerRuntimeStats, is_forehand: bool) -> void:
+	stroke.stroke_type = (
+		Stroke.StrokeType.FOREHAND_SLICE if is_forehand else Stroke.StrokeType.BACKHAND_SLICE
+	)
+	stroke.stroke_power = _pace_by_skill(slice_speed, stats.shot_side_skill01(not is_forehand))
 	stroke.attack_power = slice_attack
-	stroke.stroke_spin = GameConstants.BACKHAND_SLICE_SPIN
+	stroke.stroke_spin = (
+		GameConstants.FOREHAND_SLICE_SPIN if is_forehand else GameConstants.BACKHAND_SLICE_SPIN
+	)
 
 
 ## Share of the spin of a stroke of `stroke_type` `player` gets on the ball by its spin skill.

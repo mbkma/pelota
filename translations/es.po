@@ -1278,6 +1278,9 @@ msgstr "Veloz, y lo devuelve todo; el saque da pocos puntos gratis."
 msgid "Continue Match (%s)"
 msgstr "Continuar partido (%s)"
 
+msgid "Get Version %s"
+msgstr "Obtener la versión %s"
+
 msgid "Tennis"
 msgstr "Tenis"
 
@@ -1289,6 +1292,9 @@ msgstr "Modos"
 
 msgid "How to Play"
 msgstr "Cómo jugar"
+
+msgid "Opens the download page in your browser."
+msgstr "Abre la página de descarga en tu navegador."
 
 msgid "Continue %s"
 msgstr "Continuar %s"
@@ -1323,6 +1329,9 @@ msgstr "Te deja más tiempo para soltar un golpe o un saque perfecto."
 msgid "Your player runs faster to the ball on its own while you play a stroke. With full help it runs there without a stroke button too."
 msgstr "Tu jugador corre más rápido hacia la bola por su cuenta mientras juegas un golpe. Con la ayuda completa corre también sin botón de golpe."
 
+msgid "Wind carries the ball off its target, heat tires the players and thin mountain air makes the ball faster. Counts from the next match on."
+msgstr "El viento desvía la bola de su objetivo, el calor cansa a los jugadores y el aire fino de la montaña acelera la bola. Se aplica desde el próximo partido."
+
 msgid "Difficulty :"
 msgstr "Dificultad:"
 
@@ -1331,6 +1340,9 @@ msgstr "Ayuda de timing:"
 
 msgid "Positioning Help :"
 msgstr "Ayuda de colocación:"
+
+msgid "Weather :"
+msgstr "Tiempo:"
 
 msgid "Beginner"
 msgstr "Principiante"
@@ -1455,6 +1467,9 @@ msgstr "Teclado y ratón"
 msgid "Keyboard Only"
 msgstr "Solo teclado"
 
+msgid "At every start the game gets the current ATP ranking and looks for a new version. Nothing about you is sent."
+msgstr "En cada inicio el juego obtiene la clasificación ATP actual y busca una versión nueva. No se envía nada sobre ti."
+
 msgid "Language :"
 msgstr "Idioma:"
 
@@ -1484,6 +1499,9 @@ msgstr "Estado del jugador:"
 
 msgid "AI Player Status :"
 msgstr "Estado de la CPU:"
+
+msgid "Internet Access :"
+msgstr "Acceso a Internet:"
 
 msgid "System Language"
 msgstr "Idioma del sistema"
@@ -1838,6 +1856,9 @@ msgstr "Atráelo con dejadas y cortados cortos."
 
 msgid "PERFECT!"
 msgstr "¡PERFECTO!"
+
+msgid "WIND"
+msgstr "VIENTO"
 
 msgid "REFLEX"
 msgstr "REFLEJO"
@@ -3495,11 +3516,23 @@ msgstr "1 punto"
 msgid "%d points"
 msgstr "%d puntos"
 
+msgid "%d rallies, at most %d points"
+msgstr "%d peloteos, %d puntos como máximo"
+
+msgid "%d balls, at most %d points"
+msgstr "%d bolas, %d puntos como máximo"
+
 msgid "First Lessons"
 msgstr "Primeras lecciones"
 
 msgid "Drills"
 msgstr "Ejercicios"
+
+msgid "Rallies"
+msgstr "Peloteos"
+
+msgid "Rally %d / %d"
+msgstr "Peloteo %d / %d"
 
 msgid "Ball %d / %d"
 msgstr "Bola %d / %d"
@@ -3518,9 +3551,6 @@ msgstr "Ejercicio"
 
 msgid "Goal"
 msgstr "Objetivo"
-
-msgid "%d balls, at most %d points"
-msgstr "%d bolas, %d puntos como máximo"
 
 msgid "Best result: %s"
 msgstr "Mejor resultado: %s"
@@ -3561,6 +3591,12 @@ msgstr "CORTADA"
 msgid "Your partner reached the ball"
 msgstr "Tu compañero ha llegado a la bola"
 
+msgid "TOO GOOD"
+msgstr "IMPARABLE"
+
+msgid "Your partner did not reach the ball"
+msgstr "Tu compañero no llegó a la bola"
+
 msgid "You did not reach the ball"
 msgstr "No has llegado a la bola"
 
@@ -3569,6 +3605,9 @@ msgstr "TARDE"
 
 msgid "Take the ball before it bounces"
 msgstr "Toma la bola antes de que bote"
+
+msgid "PARTNER'S MISTAKE"
+msgstr "FALLO DEL COMPAÑERO"
 
 msgid "LET"
 msgstr "LET"
@@ -3585,6 +3624,9 @@ msgstr "a %.1f m de la diana  -  %s"
 msgid "IN  %s"
 msgstr "DENTRO  %s"
 
+msgid "RALLY COMPLETE"
+msgstr "PELOTEO COMPLETADO"
+
 msgid "%s TIMING - %s"
 msgstr "TIMING: %s - %s"
 
@@ -3596,6 +3638,9 @@ msgstr "Solo cuentan los remates"
 
 msgid "Only lobs count"
 msgstr "Solo cuentan los globos"
+
+msgid "Only slices count"
+msgstr "Solo cuentan los cortados"
 
 msgid "Changing Direction"
 msgstr "Cambiar de dirección"
@@ -3692,6 +3737,51 @@ msgstr "Haz globos largos a la alfombrilla, por encima de un rival en la red."
 
 msgid "Play the ball with the lob button: F, I with the keyboard alone, or B. The longer you hold it, the lower and faster the lob gets."
 msgstr "Juega la bola con el botón de globo: F, I si usas solo el teclado, o B. Cuanto más lo mantengas, más bajo y rápido va el globo."
+
+msgid "Approach down the line and go to the net"
+msgstr "Ataca paralelo y sube a la red"
+
+msgid "Volley into the open court"
+msgstr "Volea a la pista abierta"
+
+msgid "Approach and Volley"
+msgstr "Subida y volea"
+
+msgid "Attack the short ball down the line, follow it to the net and volley into the open court."
+msgstr "Ataca la bola corta en paralelo, síguela a la red y volea a la pista abierta."
+
+msgid "Play the approach deep rather than hard: it gives you the time to get to the net. Stop and get set as your partner hits, then step in to the volley."
+msgstr "Juega la bola de aproximación profunda más que fuerte: así tienes tiempo de llegar a la red. Detente cuando golpee tu compañero y luego entra en la volea."
+
+msgid "Cross court"
+msgstr "Cruzado"
+
+msgid "Down the line!"
+msgstr "¡Paralelo!"
+
+msgid "Cross Court, Then the Line"
+msgstr "Cruzado y luego paralelo"
+
+msgid "Rally cross court with your partner. After four balls there, play the fifth down the line."
+msgstr "Pelotea cruzado con tu compañero. Tras cuatro bolas allí, juega la quinta en paralelo."
+
+msgid "Cross court you have the longer court and the lower net: rally there with patience and height, and change the direction only with a ball you are well set for."
+msgstr "En cruzado la pista es más larga y la red más baja: pelotea ahí con paciencia y altura, y cambia de dirección solo con una bola para la que estés bien colocado."
+
+msgid "Serve wide"
+msgstr "Saque abierto"
+
+msgid "Into the open court"
+msgstr "A la pista abierta"
+
+msgid "Serve and First Strike"
+msgstr "Saque y primer golpe"
+
+msgid "Serve wide, and play the return into the open court with your next stroke. You have one serve only."
+msgstr "Saca abierto y juega el resto a la pista abierta con tu siguiente golpe. Solo tienes un saque."
+
+msgid "A serve out wide pulls the returner off the court. Get back into balance quickly after it: the short return comes to the middle."
+msgstr "Un saque abierto saca al restador de la pista. Recupera pronto el equilibrio: el resto corto viene al centro."
 
 msgid "READY"
 msgstr "LISTO"
@@ -4223,6 +4313,45 @@ msgstr "DEJADA DESDE MUY ATRÁS"
 
 msgid "DROP SHOT OFF PACE"
 msgstr "DEJADA A UNA BOLA RÁPIDA"
+
+msgid "Slow court"
+msgstr "Pista lenta"
+
+msgid "Medium slow court"
+msgstr "Pista algo lenta"
+
+msgid "Medium pace court"
+msgstr "Pista de velocidad media"
+
+msgid "Medium fast court"
+msgstr "Pista algo rápida"
+
+msgid "Fast court"
+msgstr "Pista rápida"
+
+msgid "Low bounce"
+msgstr "Bote bajo"
+
+msgid "Medium bounce"
+msgstr "Bote medio"
+
+msgid "High bounce"
+msgstr "Bote alto"
+
+msgid "Calm"
+msgstr "Sin viento"
+
+msgid "Light wind"
+msgstr "Viento suave"
+
+msgid "Windy"
+msgstr "Ventoso"
+
+msgid "%d m above the sea"
+msgstr "%d m sobre el mar"
+
+msgid "Indoors"
+msgstr "Bajo techo"
 
 msgid "Bronze"
 msgstr "Bronce"

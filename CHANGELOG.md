@@ -7,6 +7,14 @@
   tournament, in the season or in a single match.
 - **Clay and grass up close.** Both have a real relief, balls, slides and steps leave marks pressed
   into the ground, clay throws up dust, and the lawn has standing blades and wears off.
+- **Every player with a face of their own.** 112 players have a head and a painted face after photos;
+  the others, invented players and the ball kids have faces mixed from many, in every skin tone.
+- **Real skin.** Arms and legs have muscles, kneecaps, veins, hair and a tan that ends at the kit, and
+  legs are lean, slim, athletic or powerful, as the player's are.
+- **Real rackets and bags.** Twenty rackets in the paint of today's models with three head shapes,
+  grommets, wound grips and woven strings, and on the bench the racket bag that goes with each.
+- **Real cloth.** Shirts and shorts are draped over the body and fall in folds. Their hems and sleeves
+  swing, hang down and lie on the legs and the arms, and the skin no longer shows through.
 - **Sweat and dirt.** Players sweat visibly after two or three games, on the skin and the clothes,
   and get dirty on clay and grass.
 - **Clay and grass courts.** Each surface has its own bounce, speed, sliding, sounds and tactics of
@@ -76,9 +84,20 @@
 - **More running.** Players cross over and run sooner instead of shuffling, with their arms swinging.
 - **Second serves from the pocket.** After a fault the server stays at the line and takes the next
   ball out of the pocket.
+- **Courts of their own.** All 36 tournaments have a court with its own speed and bounce, such as fast in
+  Shanghai and slow in Miami. The calendar, the draw and the player selection tell how it plays.
+- **Wind, heat and altitude.** Wind carries the ball away and changes from point to point, heat tires
+  the players, and in the thin air of Gstaad or Madrid the ball flies faster. An arrow on the court view
+  shows the wind. Turn it off with **Weather** in the gameplay options.
+- **Drills with rallies.** Hit cross-court with a partner and then go down the line, approach and
+  volley, or serve and attack the return, each with medals to win.
+- **Forehand slice.** The slice button works on the forehand side too.
 - **German, Spanish and French.** Pick the language in the interface options. The menus have a
   new font, Figtree, with the letters of all languages.
-- **Automated tests** of the rules, the ball, saved games, seasons, translations and whole CPU
+- **The real ranking, and news of updates.** At every start the game gets the current ATP ranking, and
+  the main menu tells when there is a new version to download. Turn off **Internet Access** in the
+  interface options to stay offline; the game keeps the last ranking it got.
+- **Automated tests** of the rules, the ball, saved games, seasons, translations and CPU
   matches; GitHub runs the quick ones for every change.
 
 ## Pelota 0.3.0-alpha

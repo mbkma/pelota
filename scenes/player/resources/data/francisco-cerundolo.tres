@@ -33,6 +33,8 @@ accessory_color = Color(0.95, 0.95, 0.95, 1)
 
 [sub_resource type="Resource" id="Resource_br760"]
 script = ExtResource("1_ghe4h")
+sun_tan = 0.6
+muscle_definition = 1
 skin_tint = Color(0.831, 0.862, 0.879, 1)
 face_texture = ExtResource("face")
 hair_color = Color(0.13, 0.1, 0.09, 1)

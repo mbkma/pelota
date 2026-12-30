@@ -4,6 +4,7 @@ extends Resource
 
 ## Strokes played with backspin (slice skill) and touch strokes (slice and topspin skill)
 const BACKSPIN_STROKES: Array[Stroke.StrokeType] = [
+	Stroke.StrokeType.FOREHAND_SLICE,
 	Stroke.StrokeType.BACKHAND_SLICE,
 	Stroke.StrokeType.FOREHAND_VOLLEY,
 	Stroke.StrokeType.BACKHAND_VOLLEY,

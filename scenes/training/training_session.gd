@@ -38,6 +38,8 @@ func _enter_tree() -> void:
 	# The menu music stops when the training begins (no music director when run directly).
 	get_tree().call_group(MusicDirector.GROUP, &"stop")
 
+	# The drills are as hard every day.
+	MatchConditions.current = MatchConditions.new()
 	if GlobalGameData.selected_training_player:
 		player.player_data = GlobalGameData.selected_training_player
 	player.session = self

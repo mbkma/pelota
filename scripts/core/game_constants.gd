@@ -8,6 +8,7 @@ const GRAVITY: float = 9.81
 ## (moderate topspin: with the rally pace it gives the arcs of Hawk-Eye tracked rally balls)
 const FOREHAND_SPIN: Vector3 = Vector3(0.2, 0.65, 0.0)
 const BACKHAND_SPIN: Vector3 = Vector3(-0.2, 0.6, 0.0)
+const FOREHAND_SLICE_SPIN: Vector3 = Vector3(0.3, -0.8, 0.0)
 const BACKHAND_SLICE_SPIN: Vector3 = Vector3(-0.3, -0.85, 0.0)
 const DROP_SHOT_SPIN: Vector3 = Vector3(0.1, -0.85, 0.0)
 const VOLLEY_SPIN: Vector3 = Vector3(0.0, -0.15, 0.0)

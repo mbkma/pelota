@@ -34,6 +34,13 @@ layout_mode = 2
 text = "Text"
 theme_override_font_sizes/font_size = 18
 
+[node name="PlayLabel" type="Label" parent="Row/Texts"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Text"
+theme_type_variation = &"MutedLabel"
+theme_override_font_sizes/font_size = 17
+
 [node name="PrizeLabel" type="Label" parent="Row/Texts"]
 unique_name_in_owner = true
 layout_mode = 2

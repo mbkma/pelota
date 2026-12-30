@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://nny05gg36eqf" path="res://assets/textures/players/skin/olive.png" id="6_nxv8d"]
 [ext_resource type="PackedScene" uid="uid://dr3bkrpj220hh" path="res://assets/models/players/generic_b/generic_b.glb" id="7_3o0xa"]
 [ext_resource type="Resource" path="res://scenes/player/resources/return_styles/sway.tres" id="return_style"]
+[ext_resource type="Texture2D" path="res://assets/textures/players/faces/plain/generic_b.png" id="plain_face"]
 
 [sub_resource type="Resource" id="Resource_bqa7c"]
 script = ExtResource("2_wf53u")
@@ -32,6 +33,7 @@ wristbands = true
 
 [sub_resource type="Resource" id="Resource_rmj85"]
 script = ExtResource("1_mm7oj")
+plain_face_texture = ExtResource("plain_face")
 hair_color = Color(0.36, 0.26, 0.19, 1)
 skin_texture = ExtResource("6_nxv8d")
 eye_texture = ExtResource("1_1807c")

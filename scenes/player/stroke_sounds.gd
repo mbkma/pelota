@@ -85,4 +85,4 @@ func _play(sound: AudioStream, from_position: float = 0.0, db_offset: float = 0.
 
 
 func _is_slice(stroke: Stroke) -> bool:
-	return stroke.stroke_type == Stroke.StrokeType.BACKHAND_SLICE or stroke.is_drop()
+	return stroke.is_slice() or stroke.is_drop()

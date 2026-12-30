@@ -68,16 +68,6 @@ script = ExtResource("2_clip")
 animation = &"zverev_backhand_volley_up"
 stroke_types = Array[int]([7, 9])
 
-[sub_resource type="Resource" id="StrokeClip_medvedev_backhand_slice"]
-script = ExtResource("2_clip")
-animation = &"medvedev_backhand_slice"
-stroke_types = Array[int]([4])
-
-[sub_resource type="Resource" id="StrokeClip_medvedev_backhand_slice_down"]
-script = ExtResource("2_clip")
-animation = &"medvedev_backhand_slice_down"
-stroke_types = Array[int]([4])
-
 [sub_resource type="Resource" id="StrokeClip_medvedev_forehand_drop"]
 script = ExtResource("2_clip")
 animation = &"medvedev_forehand_drop"
@@ -122,8 +112,18 @@ animation = &"jodar_serve_2"
 stroke_types = Array[int]([3])
 version = 1
 
+[sub_resource type="Resource" id="StrokeClip_jodar_backhand_slice"]
+script = ExtResource("2_clip")
+animation = &"jodar_backhand_slice"
+stroke_types = Array[int]([4])
+
+[sub_resource type="Resource" id="StrokeClip_jodar_backhand_slice_down"]
+script = ExtResource("2_clip")
+animation = &"jodar_backhand_slice_down"
+stroke_types = Array[int]([4])
+
 [resource]
 script = ExtResource("1_style")
-clips = Array[ExtResource("2_clip")]([SubResource("StrokeClip_jodar_forehand"), SubResource("StrokeClip_jodar_forehand_down"), SubResource("StrokeClip_jodar_forehand_up"), SubResource("StrokeClip_jodar_backhand"), SubResource("StrokeClip_jodar_backhand_down"), SubResource("StrokeClip_jodar_backhand_up"), SubResource("StrokeClip_jodar_serve"), SubResource("StrokeClip_zverev_forehand_volley"), SubResource("StrokeClip_zverev_forehand_volley_down"), SubResource("StrokeClip_zverev_forehand_volley_up"), SubResource("StrokeClip_zverev_backhand_volley"), SubResource("StrokeClip_zverev_backhand_volley_down"), SubResource("StrokeClip_zverev_backhand_volley_up"), SubResource("StrokeClip_medvedev_backhand_slice"), SubResource("StrokeClip_medvedev_backhand_slice_down"), SubResource("StrokeClip_medvedev_forehand_drop"), SubResource("StrokeClip_medvedev_forehand_drop_down"), SubResource("StrokeClip_medvedev_backhand_drop"), SubResource("StrokeClip_medvedev_backhand_drop_down"), SubResource("StrokeClip_jodar_forehand_2"), SubResource("StrokeClip_jodar_forehand_2_down"), SubResource("StrokeClip_jodar_forehand_2_up"), SubResource("StrokeClip_jodar_serve_2")])
+clips = Array[ExtResource("2_clip")]([SubResource("StrokeClip_jodar_forehand"), SubResource("StrokeClip_jodar_forehand_down"), SubResource("StrokeClip_jodar_forehand_up"), SubResource("StrokeClip_jodar_backhand"), SubResource("StrokeClip_jodar_backhand_down"), SubResource("StrokeClip_jodar_backhand_up"), SubResource("StrokeClip_jodar_serve"), SubResource("StrokeClip_zverev_forehand_volley"), SubResource("StrokeClip_zverev_forehand_volley_down"), SubResource("StrokeClip_zverev_forehand_volley_up"), SubResource("StrokeClip_zverev_backhand_volley"), SubResource("StrokeClip_zverev_backhand_volley_down"), SubResource("StrokeClip_zverev_backhand_volley_up"), SubResource("StrokeClip_medvedev_forehand_drop"), SubResource("StrokeClip_medvedev_forehand_drop_down"), SubResource("StrokeClip_medvedev_backhand_drop"), SubResource("StrokeClip_medvedev_backhand_drop_down"), SubResource("StrokeClip_jodar_forehand_2"), SubResource("StrokeClip_jodar_forehand_2_down"), SubResource("StrokeClip_jodar_forehand_2_up"), SubResource("StrokeClip_jodar_serve_2"), SubResource("StrokeClip_jodar_backhand_slice"), SubResource("StrokeClip_jodar_backhand_slice_down")])
 serve_bounce = &"jodar_serve_bounce"
 version_bounces = Array[StringName]([&"jodar_serve_2_bounce"])

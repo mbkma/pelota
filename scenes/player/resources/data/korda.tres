@@ -10,9 +10,10 @@
 [ext_resource type="Resource" uid="uid://dbtn74tkabak4" path="res://scenes/player/racket/designs/wilson_defyer.tres" id="3_uso4n"]
 [ext_resource type="Script" uid="uid://cm16m50fsryb1" path="res://scenes/player/player_stats_profile.gd" id="4_faovg"]
 [ext_resource type="Texture2D" uid="uid://c62f2lf7du1ci" path="res://assets/textures/players/skin/light.png" id="6_bj8p1"]
-[ext_resource type="PackedScene" uid="uid://chh8gaoqll5m0" path="res://assets/models/players/korda/korda.glb" id="7_72xv0"]
+[ext_resource type="PackedScene" path="res://assets/models/players/korda/korda.glb" id="7_72xv0"]
 [ext_resource type="Resource" path="res://scenes/player/resources/return_styles/tall.tres" id="return_style"]
 [ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/fils.tres" id="stroke_style"]
+[ext_resource type="Texture2D" path="res://assets/textures/players/faces/korda.png" id="face"]
 
 [sub_resource type="Resource" id="Resource_c0ojd"]
 script = ExtResource("2_yp3f0")
@@ -32,6 +33,9 @@ accessory_color = Color(0.95, 0.95, 0.95, 1)
 
 [sub_resource type="Resource" id="Resource_hjg2x"]
 script = ExtResource("1_ymq2d")
+muscle_definition = 0.6
+skin_tint = Color(0.951, 0.899, 0.926, 1)
+face_texture = ExtResource("face")
 hair_color = Color(0.66, 0.5, 0.32, 1)
 skin_texture = ExtResource("6_bj8p1")
 eye_texture = ExtResource("1_yp3f0")

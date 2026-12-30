@@ -119,6 +119,7 @@ func _appearance() -> PlayerAppearance:
 	var appearance := PlayerAppearance.new()
 	appearance.skin_texture = load(PlayerGenerator.SKIN_DIR + SKINS[skin][0] + ".png")
 	appearance.skin_tint = SKINS[skin][1]
+	appearance.plain_face_texture = PlayerGenerator.plain_face_of(body)
 	appearance.eye_texture = load(
 		PlayerGenerator.EYE_DIR + PlayerGenerator.EYE_COLORS[eyes] + ".png"
 	)

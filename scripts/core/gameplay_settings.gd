@@ -11,6 +11,7 @@ const SECTION: StringName = AppSettings.GAME_SECTION
 const DIFFICULTY_KEY: StringName = &"Difficulty"
 const TIMING_HELP_KEY: StringName = &"TimingHelp"
 const POSITIONING_HELP_KEY: StringName = &"PositioningHelp"
+const WEATHER_KEY: StringName = &"Weather"
 
 const DIFFICULTY_NAMES: Dictionary[Difficulty, String] = {
 	Difficulty.BEGINNER: "Beginner",
@@ -70,6 +71,11 @@ static func get_positioning_speed() -> float:
 ## button.
 static func runs_to_ball() -> bool:
 	return _get_positioning_help() == Help.FULL
+
+
+## Whether matches are played in wind, heat and thin air (see MatchConditions).
+static func has_weather() -> bool:
+	return PlayerConfig.get_config(SECTION, WEATHER_KEY, true)
 
 
 static func _get_positioning_help() -> Help:

@@ -21,8 +21,8 @@ enum StepEvent { NONE, BOUNCED, ROLLING_STARTED, HIT_NET, CLIPPED_NET_CORD }
 const RADIUS: float = 0.033
 const GRAVITY: float = GameConstants.GRAVITY
 
-# Air: quadratic drag (1/m), 0.5 * air density * drag coefficient (~0.6 for a fuzzy ball) * area
-# / mass
+# Air as dense as usual (see MatchConditions.air_density): quadratic drag (1/m), 0.5 * air density
+# * drag coefficient (~0.6 for a fuzzy ball) * area / mass
 const AIR_DRAG: float = 0.022
 ## Vertical spin acceleration (m/s²) at full spin on a fast ball: topspin dips the ball, backspin
 ## lifts it. The lift carries a slow slice: hit above the net it flies almost straight, hit below
@@ -96,16 +96,27 @@ class State:
 	var velocity: Vector3
 	var spin: Vector3
 	var rolling: bool = false
+	## Wind (m/s) the ball flies through
+	var wind: Vector3 = Vector3.ZERO
 
-	func _init(p_position: Vector3, p_velocity: Vector3, p_spin: Vector3, p_rolling: bool) -> void:
+	func _init(
+		p_position: Vector3,
+		p_velocity: Vector3,
+		p_spin: Vector3,
+		p_rolling: bool,
+		p_wind: Vector3 = Vector3.ZERO
+	) -> void:
 		position = p_position
 		velocity = p_velocity
 		spin = p_spin
 		rolling = p_rolling
+		wind = p_wind
 
 
 ## What the ball bounces on
 var surface: CourtSurface = CourtSurface.current
+## The weather it flies in: the wind and the thinner or thicker air
+var conditions: MatchConditions = MatchConditions.current
 var initial_position: Vector3
 var initial_velocity: Vector3
 ## Last predicted trajectory of the ball itself (see predict_trajectory)
@@ -122,6 +133,7 @@ var impact: Vector3 = Vector3.ZERO
 ## Seconds the AI reacts late to the last stroke (a disguised drop shot)
 var reaction_delay: float = 0.0
 var _rolling: bool = false
+var _air_density: float = conditions.air_density()
 ## How the ball turns (rad/s, world axis), for its look only
 var _angular_velocity: Vector3 = Vector3.ZERO
 
@@ -138,7 +150,7 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	var state := State.new(global_position, velocity, spin, _rolling)
+	var state := State.new(global_position, velocity, spin, _rolling, conditions.wind_now())
 	var velocity_before: Vector3 = velocity
 	var event: StepEvent = _simulate_step(state, delta)
 	if event != StepEvent.NONE:
@@ -232,7 +244,7 @@ func _simulate_step(state: State, delta: float, with_net: bool = true) -> StepEv
 		return StepEvent.NONE
 
 	var previous_position: Vector3 = state.position
-	state.velocity = _advance_velocity(state.velocity, state.spin, delta)
+	state.velocity = _advance_velocity(state.velocity, state.spin, state.wind, delta)
 	state.position += state.velocity * delta
 
 	if with_net:
@@ -245,12 +257,17 @@ func _simulate_step(state: State, delta: float, with_net: bool = true) -> StepEv
 	return StepEvent.NONE
 
 
-func _advance_velocity(base_velocity: Vector3, spin_value: Vector3, delta: float) -> Vector3:
+## The air slows the ball toward the speed of the wind. In thin air it does so less, and the spin
+## grips it less.
+func _advance_velocity(
+	base_velocity: Vector3, spin_value: Vector3, wind: Vector3, delta: float
+) -> Vector3:
 	var next_velocity: Vector3 = (
-		base_velocity + _compute_spin_force(base_velocity, spin_value) * delta
+		base_velocity + _compute_spin_force(base_velocity, spin_value) * _air_density * delta
 	)
 	next_velocity.y -= GRAVITY * delta
-	return next_velocity / (1.0 + AIR_DRAG * next_velocity.length() * delta)
+	var through_air: Vector3 = next_velocity - wind
+	return wind + through_air / (1.0 + AIR_DRAG * _air_density * through_air.length() * delta)
 
 
 func _compute_spin_force(base_velocity: Vector3, spin_value: Vector3) -> Vector3:
@@ -457,9 +474,11 @@ func velocity_to_reach(
 		(target_position - start_position) / flight_time + Vector3.UP * 0.5 * GRAVITY * flight_time
 	)
 	for _iteration in range(VELOCITY_SOLVER_MAX_ITERATIONS):
-		var state := State.new(start_position, start_velocity, Vector3.ZERO, false)
+		var state := State.new(
+			start_position, start_velocity, Vector3.ZERO, false, conditions.judged_wind()
+		)
 		for _step in steps:
-			state.velocity = _advance_velocity(state.velocity, state.spin, time_step)
+			state.velocity = _advance_velocity(state.velocity, state.spin, state.wind, time_step)
 			state.position += state.velocity * time_step
 		var miss: Vector3 = target_position - state.position
 		if miss.length() < VELOCITY_SOLVER_TOLERANCE * 0.1:
@@ -505,7 +524,7 @@ func predict_trajectory(
 	steps: int = GameConstants.TRAJECTORY_PREDICTION_STEPS,
 	time_step: float = GameConstants.TRAJECTORY_TIME_STEP
 ) -> Array[TrajectoryStep]:
-	var state := State.new(global_position, velocity, spin, _rolling)
+	var state := State.new(global_position, velocity, spin, _rolling, conditions.wind_now())
 	trajectory = _simulate(state, steps, time_step, true, bounces_since_stroke, false)
 	return trajectory
 
@@ -518,11 +537,14 @@ func landing_point() -> Variant:
 	return null
 
 
-## Flight of a ball launched from `start_position` until it first lands, ignoring the net.
+## Flight of a ball launched from `start_position` until it first lands, ignoring the net, as the
+## player who aims it expects it: they allow for the wind only in part (see MatchConditions).
 func _simulate_flight(
 	start_position: Vector3, start_velocity: Vector3, spin_value: Vector3
 ) -> Array[TrajectoryStep]:
-	var state := State.new(start_position, start_velocity, spin_value, false)
+	var state := State.new(
+		start_position, start_velocity, spin_value, false, conditions.judged_wind()
+	)
 	var steps: int = ceili(TRAJECTORY_MAX_TIME / TRAJECTORY_SIMULATION_DT)
 	return _simulate(state, steps, TRAJECTORY_SIMULATION_DT, false, 0, true)
 

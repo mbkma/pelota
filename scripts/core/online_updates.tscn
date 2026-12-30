@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/core/online_updates.gd" id="1_script"]
+
+[node name="OnlineUpdates" type="Node"]
+script = ExtResource("1_script")
+ranking_url = "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/rankings"
+release_url = "https://api.github.com/repos/mbkma/pelota/releases/latest"
+download_page = "https://github.com/mbkma/pelota/releases/latest"
+
+[node name="RankingRequest" type="HTTPRequest" parent="."]
+use_threads = true
+body_size_limit = 8388608
+timeout = 20.0
+
+[node name="ReleaseRequest" type="HTTPRequest" parent="."]
+use_threads = true
+body_size_limit = 1048576
+timeout = 20.0
+
+[connection signal="request_completed" from="RankingRequest" to="." method="_on_ranking_request_completed"]
+[connection signal="request_completed" from="ReleaseRequest" to="." method="_on_release_request_completed"]

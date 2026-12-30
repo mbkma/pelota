@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://dr3bkrpj220hh" path="res://assets/models/players/generic_b/generic_b.glb" id="7_qx6eh"]
 [ext_resource type="Resource" path="res://scenes/player/resources/return_styles/tall.tres" id="return_style"]
 [ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/cobolli.tres" id="stroke_style"]
+[ext_resource type="Texture2D" path="res://assets/textures/players/faces/plain/generic_b.png" id="plain_face"]
 
 [sub_resource type="Resource" id="Resource_n1nas"]
 script = ExtResource("2_lo3lc")
@@ -32,6 +33,7 @@ accessory_color = Color(0.95, 0.95, 0.95, 1)
 
 [sub_resource type="Resource" id="Resource_jch17"]
 script = ExtResource("1_2xmhl")
+plain_face_texture = ExtResource("plain_face")
 hair_color = Color(0.76, 0.6, 0.38, 1)
 skin_texture = ExtResource("6_log5f")
 eye_texture = ExtResource("1_54x17")

@@ -10,9 +10,10 @@
 [ext_resource type="Resource" uid="uid://0khqjpgwik3h" path="res://scenes/player/racket/designs/yonex_vcore.tres" id="3_v3jc2"]
 [ext_resource type="Script" uid="uid://cm16m50fsryb1" path="res://scenes/player/player_stats_profile.gd" id="4_kqb4h"]
 [ext_resource type="Texture2D" uid="uid://c62f2lf7du1ci" path="res://assets/textures/players/skin/light.png" id="6_7ao3t"]
-[ext_resource type="PackedScene" uid="uid://cqqiivx631l5s" path="res://assets/models/players/tabilo/tabilo.glb" id="7_34aeo"]
+[ext_resource type="PackedScene" path="res://assets/models/players/tabilo/tabilo.glb" id="7_34aeo"]
 [ext_resource type="Resource" path="res://scenes/player/resources/return_styles/tall.tres" id="return_style"]
 [ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/cobolli.tres" id="stroke_style"]
+[ext_resource type="Texture2D" path="res://assets/textures/players/faces/tabilo.png" id="face"]
 
 [sub_resource type="Resource" id="Resource_jqgbu"]
 script = ExtResource("2_sy81l")
@@ -33,8 +34,10 @@ wristbands = true
 
 [sub_resource type="Resource" id="Resource_t60dr"]
 script = ExtResource("1_a510u")
+muscle_definition = 0.75
+face_texture = ExtResource("face")
 hair_color = Color(0.13, 0.1, 0.09, 1)
-skin_tint = Color(0.97, 0.9, 0.83, 1)
+skin_tint = Color(0.947, 0.940, 0.947, 1)
 skin_texture = ExtResource("6_7ao3t")
 eye_texture = ExtResource("1_jfymj")
 kit = SubResource("Resource_jqgbu")

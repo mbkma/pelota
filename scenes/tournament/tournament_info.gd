@@ -38,4 +38,4 @@ static func us_open() -> TournamentInfo:
 
 
 func court_surface() -> CourtSurface:
-	return CourtSurface.of_type(surface)
+	return venue.court_surface() if venue else CourtSurface.of_type(surface)

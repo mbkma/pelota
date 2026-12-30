@@ -10,13 +10,16 @@
 [ext_resource type="Script" uid="uid://lol13m6x68fn" path="res://scenes/player/player_data.gd" id="3_imkxm"]
 [ext_resource type="Script" uid="uid://cm16m50fsryb1" path="res://scenes/player/player_stats_profile.gd" id="4_6j41p"]
 [ext_resource type="Texture2D" uid="uid://bflvdevgxobnc" path="res://assets/textures/players/skin/olive_mature.png" id="6_ir82v"]
-[ext_resource type="PackedScene" uid="uid://gx62enfvovh8" path="res://assets/models/players/generic_c/generic_c.glb" id="7_dct0b"]
+[ext_resource type="PackedScene" path="res://assets/models/players/comesana/comesana.glb" id="7_dct0b"]
 [ext_resource type="Resource" path="res://scenes/player/resources/return_styles/tall.tres" id="return_style"]
 [ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/cobolli.tres" id="stroke_style"]
+[ext_resource type="Texture2D" path="res://assets/textures/players/faces/comesana.png" id="face"]
+[ext_resource type="Texture2D" path="res://assets/textures/players/eyes/brown.png" id="eyes"]
 
 [sub_resource type="Resource" id="Resource_odb7k"]
 script = ExtResource("2_8n45m")
 shirt_pattern = ExtResource("kit_shirt_collar")
+headband = true
 shirt_color = Color(0.95, 0.95, 0.95, 1)
 shirt_second_color = Color(0.08, 0.11, 0.22, 1)
 shirt_trim_color = Color(0.08, 0.11, 0.22, 1)
@@ -33,9 +36,13 @@ wristbands = true
 
 [sub_resource type="Resource" id="Resource_oyoil"]
 script = ExtResource("1_wa014")
-hair_color = Color(0.2, 0.145, 0.115, 1)
+skin_tint = Color(0.860, 0.800, 0.810, 1)
+face_texture = ExtResource("face")
+body_hair = 0.4
+muscle_definition = 0.7
+hair_color = Color(0.220, 0.150, 0.110, 1)
 skin_texture = ExtResource("6_ir82v")
-eye_texture = ExtResource("1_0beq1")
+eye_texture = ExtResource("eyes")
 kit = SubResource("Resource_odb7k")
 
 [sub_resource type="Resource" id="Resource_htinf"]

@@ -33,6 +33,7 @@ accessory_color = Color(0.95, 0.95, 0.95, 1)
 
 [sub_resource type="Resource" id="Resource_kmrp5"]
 script = ExtResource("1_1bttg")
+muscle_definition = 1
 face_texture = ExtResource("face")
 hair_color = Color(0.12, 0.1, 0.09, 1)
 skin_tint = Color(1.000, 1.000, 1.000, 1)

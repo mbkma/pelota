@@ -10,9 +10,10 @@
 [ext_resource type="Script" uid="uid://lol13m6x68fn" path="res://scenes/player/player_data.gd" id="3_teb8m"]
 [ext_resource type="Script" uid="uid://cm16m50fsryb1" path="res://scenes/player/player_stats_profile.gd" id="4_55yb3"]
 [ext_resource type="Texture2D" uid="uid://c62f2lf7du1ci" path="res://assets/textures/players/skin/light.png" id="6_2wu28"]
-[ext_resource type="PackedScene" uid="uid://c855bp2eod7y5" path="res://assets/models/players/humbert/humbert.glb" id="7_2wu28"]
+[ext_resource type="PackedScene" path="res://assets/models/players/humbert/humbert.glb" id="7_2wu28"]
 [ext_resource type="Resource" path="res://scenes/player/resources/return_styles/sway.tres" id="return_style"]
 [ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/alcaraz.tres" id="stroke_style"]
+[ext_resource type="Texture2D" path="res://assets/textures/players/faces/humbert.png" id="face"]
 
 [sub_resource type="Resource" id="Resource_kl5xn"]
 script = ExtResource("2_u1v6b")
@@ -32,6 +33,9 @@ accessory_color = Color(0.95, 0.95, 0.95, 1)
 
 [sub_resource type="Resource" id="Resource_fum3d"]
 script = ExtResource("1_5xeyr")
+muscle_definition = 1
+skin_tint = Color(0.880, 0.897, 0.880, 1)
+face_texture = ExtResource("face")
 hair_color = Color(0.21, 0.15, 0.12, 1)
 skin_texture = ExtResource("6_2wu28")
 eye_texture = ExtResource("1_u1v6b")

@@ -33,6 +33,8 @@ accessory_color = Color(0.07, 0.07, 0.08, 1)
 
 [sub_resource type="Resource" id="Resource_d3bap"]
 script = ExtResource("1_ffv76")
+body_hair = 0.35
+muscle_definition = 1
 skin_tint = Color(0.982, 0.966, 0.985, 1)
 face_texture = ExtResource("face")
 hair_color = Color(0.36, 0.26, 0.19, 1)

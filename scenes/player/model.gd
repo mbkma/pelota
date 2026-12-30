@@ -50,6 +50,8 @@ const BODY_TURN_TIME: float = 0.36
 const EYEBROW_DARKENING: float = 0.15
 ## Garments logos are printed on (see KitLogo)
 const LOGO_SLOTS: Array[StringName] = [&"Shirt", &"Shorts", &"Shoes", &"Cap"]
+## Hair on the arms and legs is nearer to this than that on the head
+const BODY_HAIR_COLOR := Color(0.24, 0.16, 0.10)
 const EYELASH_COLOR := Color(0.05, 0.035, 0.03)
 ## Bone the racket is held by (see the body's RacketAttachment)
 const RACKET_GRIP_BONE: StringName = &"RacketGrip"
@@ -97,6 +99,8 @@ const BOUNCE_STEADY_SHARE: float = 0.55
 ## Sweat drops flying off the head: moved onto the body's HeadAttachment
 @export var sweat_drops: GPUParticles3D
 @export var cloth_motion: ClothMotion
+## The last of the modifiers: the loose hems lying on the body
+@export var cloth_bones: ClothBones
 ## The stroke animations a player swings, unless it has its own (see load_stroke_style)
 @export var stroke_clips: Array[StrokeClip] = []
 ## Ball held in the tossing hand before the serve: moved onto the body's TossAttachment
@@ -316,6 +320,7 @@ func _attach_to(body: Node3D) -> void:
 	var skeleton: Skeleton3D = body.get_node("%GeneralSkeleton")
 	for modifier in modifiers:
 		modifier.reparent(skeleton, false)
+	cloth_bones.hang_on(skeleton)
 	_choose_toss_hand()
 
 
@@ -647,6 +652,11 @@ func load_appearance(player_appearance: PlayerAppearance) -> void:
 			"beard_color": beard_color,
 			"hair_color": appearance.hair_color,
 			"face_texture": appearance.face_texture,
+			"plain_face_texture": appearance.plain_face_texture,
+			"muscle_definition": appearance.muscle_definition,
+			"body_hair": appearance.body_hair,
+			"body_hair_color": appearance.hair_color.lerp(BODY_HAIR_COLOR, 0.35),
+			"tan_strength": appearance.sun_tan,
 		}
 	)
 	var eyes: StandardMaterial3D = eye_material.duplicate()
@@ -730,8 +740,9 @@ func load_appearance(player_appearance: PlayerAppearance) -> void:
 ## Sweats and gets dirty as after `seconds` of match time on the court played on.
 func exert_after_match_time(seconds: float) -> void:
 	var surface: CourtSurface = CourtSurface.current
+	var sweating_seconds: float = seconds * MatchConditions.current.sweating()
 	set_exertion(
-		1.0 - exp(-maxf(seconds - DRY_MATCH_TIME, 0.0) / SWEAT_TIME),
+		1.0 - exp(-maxf(sweating_seconds - DRY_MATCH_TIME, 0.0) / SWEAT_TIME),
 		surface.dirtiness * (1.0 - exp(-seconds / DIRT_TIME))
 	)
 

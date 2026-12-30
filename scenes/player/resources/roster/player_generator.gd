@@ -271,6 +271,7 @@ const GENERIC_HEADBAND_BODIES: Dictionary[String, int] = {
 	"generic_k": 190,
 }
 const HEADBAND_SHARE: float = 0.15
+const PLAIN_FACE_DIR: String = "res://assets/textures/players/faces/plain/"
 ## Skin tones, eye colors and hair colors of the generated players
 const SKIN_DIR: String = "res://assets/textures/players/skin/"
 const SKINS: Array[String] = ["light", "light_2", "light_mature", "olive", "olive_mature"]
@@ -411,10 +412,16 @@ static func _set_look(player: PlayerData, height: int, rng: RandomNumberGenerato
 	var body: String = bodies[0] if headband else bodies[rng.randi() % 3]
 	player.body = body_of(body)
 	player.appearance = _appearance(headband, rng)
+	player.appearance.plain_face_texture = plain_face_of(body)
 
 
 static func body_of(body_name: String) -> PackedScene:
 	return load(BODY_DIR + body_name + "/" + body_name + ".glb")
+
+
+## The face that goes with the generic body `body_name`.
+static func plain_face_of(body_name: String) -> Texture2D:
+	return load(PLAIN_FACE_DIR + body_name + ".png")
 
 
 static func _appearance(headband: bool, rng: RandomNumberGenerator) -> PlayerAppearance:

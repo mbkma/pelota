@@ -121,24 +121,6 @@ markers = Dictionary[StringName, float]({
 &"swing": 0.64
 })
 
-[sub_resource type="Resource" id="zverev_backhand_slice"]
-script = ExtResource("2_clip")
-source = &"zverev_backhand_slice_built"
-name = &"zverev_backhand_slice"
-markers = Dictionary[StringName, float]({
-&"hit": 0.745,
-&"swing": 0.64
-})
-
-[sub_resource type="Resource" id="zverev_backhand_slice_down"]
-script = ExtResource("2_clip")
-source = &"zverev_backhand_slice_down_built"
-name = &"zverev_backhand_slice_down"
-markers = Dictionary[StringName, float]({
-&"hit": 0.745,
-&"swing": 0.64
-})
-
 [sub_resource type="Resource" id="zverev_forehand_drop"]
 script = ExtResource("2_clip")
 source = &"zverev_forehand_drop_built"
@@ -188,4 +170,4 @@ markers = Dictionary[StringName, float]({
 [resource]
 script = ExtResource("1_set")
 output_dir = "res://scenes/player/animations"
-clips = Array[ExtResource("2_clip")]([SubResource("zverev_forehand"), SubResource("zverev_forehand_down"), SubResource("zverev_forehand_up"), SubResource("zverev_backhand"), SubResource("zverev_backhand_down"), SubResource("zverev_backhand_up"), SubResource("zverev_serve"), SubResource("zverev_forehand_volley"), SubResource("zverev_forehand_volley_down"), SubResource("zverev_forehand_volley_up"), SubResource("zverev_backhand_volley"), SubResource("zverev_backhand_volley_down"), SubResource("zverev_backhand_volley_up"), SubResource("zverev_backhand_slice"), SubResource("zverev_backhand_slice_down"), SubResource("zverev_forehand_drop"), SubResource("zverev_forehand_drop_down"), SubResource("zverev_backhand_drop"), SubResource("zverev_backhand_drop_down"), SubResource("zverev_serve_bounce")])
+clips = Array[ExtResource("2_clip")]([SubResource("zverev_forehand"), SubResource("zverev_forehand_down"), SubResource("zverev_forehand_up"), SubResource("zverev_backhand"), SubResource("zverev_backhand_down"), SubResource("zverev_backhand_up"), SubResource("zverev_serve"), SubResource("zverev_forehand_volley"), SubResource("zverev_forehand_volley_down"), SubResource("zverev_forehand_volley_up"), SubResource("zverev_backhand_volley"), SubResource("zverev_backhand_volley_down"), SubResource("zverev_backhand_volley_up"), SubResource("zverev_forehand_drop"), SubResource("zverev_forehand_drop_down"), SubResource("zverev_backhand_drop"), SubResource("zverev_backhand_drop_down"), SubResource("zverev_serve_bounce")])

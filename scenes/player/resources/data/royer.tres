@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://bh5jau03o336v" path="res://assets/models/players/generic_d/generic_d.glb" id="6_sauwk"]
 [ext_resource type="Resource" path="res://scenes/player/resources/return_styles/sway.tres" id="return_style"]
 [ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/alcaraz.tres" id="stroke_style"]
+[ext_resource type="Texture2D" path="res://assets/textures/players/faces/plain/generic_d.png" id="plain_face"]
 
 [sub_resource type="Resource" id="Resource_egtj5"]
 script = ExtResource("2_bn5wk")
@@ -32,6 +33,7 @@ accessory_color = Color(0.95, 0.95, 0.95, 1)
 
 [sub_resource type="Resource" id="Resource_8k6kk"]
 script = ExtResource("1_bdgrx")
+plain_face_texture = ExtResource("plain_face")
 hair_color = Color(0.5, 0.38, 0.26, 1)
 skin_texture = ExtResource("5_6t4eb")
 eye_texture = ExtResource("1_bn5wk")

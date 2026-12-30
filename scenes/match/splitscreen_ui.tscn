@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://vvty7qbogxbc" path="res://scenes/match/splitscreen_manager.gd" id="1_88sxd"]
 [ext_resource type="Script" uid="uid://bdfrtwoesym7i" path="res://scenes/match/physical_viewport_rect.gd" id="2_pvr"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud/weather_display.tscn" id="3_weather"]
 
 [node name="SplitscreenUI" type="Control" unique_id=82629459]
 layout_mode = 3
@@ -36,6 +37,17 @@ render_target_update_mode = 4
 [node name="Camera" type="Camera3D" parent="HBoxContainer/LeftView/LeftViewport"]
 fov = 60.0
 
+[node name="WeatherDisplay" parent="HBoxContainer/LeftView" node_paths=PackedStringArray("view_camera") instance=ExtResource("3_weather")]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -196.0
+offset_top = 16.0
+offset_right = -16.0
+grow_horizontal = 0
+view_camera = NodePath("../LeftViewport/Camera")
+
 
 [node name="RightView" type="TextureRect" parent="HBoxContainer" unique_id=348418839]
 layout_mode = 2
@@ -51,6 +63,17 @@ render_target_update_mode = 4
 
 [node name="Camera" type="Camera3D" parent="HBoxContainer/RightView/RightViewport"]
 fov = 60.0
+
+[node name="WeatherDisplay" parent="HBoxContainer/RightView" node_paths=PackedStringArray("view_camera") instance=ExtResource("3_weather")]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -196.0
+offset_top = 132.0
+offset_right = -16.0
+grow_horizontal = 0
+view_camera = NodePath("../RightViewport/Camera")
 
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1094283819]
@@ -77,6 +100,17 @@ render_target_update_mode = 4
 [node name="Camera" type="Camera3D" parent="VBoxContainer/TopView/TopViewport"]
 fov = 60.0
 
+[node name="WeatherDisplay" parent="VBoxContainer/TopView" node_paths=PackedStringArray("view_camera") instance=ExtResource("3_weather")]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -196.0
+offset_top = 132.0
+offset_right = -16.0
+grow_horizontal = 0
+view_camera = NodePath("../TopViewport/Camera")
+
 
 [node name="BottomView" type="TextureRect" parent="VBoxContainer" unique_id=89981103]
 layout_mode = 2
@@ -92,3 +126,14 @@ render_target_update_mode = 4
 
 [node name="Camera" type="Camera3D" parent="VBoxContainer/BottomView/BottomViewport"]
 fov = 60.0
+
+[node name="WeatherDisplay" parent="VBoxContainer/BottomView" node_paths=PackedStringArray("view_camera") instance=ExtResource("3_weather")]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -196.0
+offset_top = 16.0
+offset_right = -16.0
+grow_horizontal = 0
+view_camera = NodePath("../BottomViewport/Camera")

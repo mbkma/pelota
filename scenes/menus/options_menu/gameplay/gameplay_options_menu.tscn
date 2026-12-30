@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://1nf36h0gms3q" path="res://addons/maaacks_game_template/base/nodes/utilities/capture_focus.gd" id="1_focus"]
 [ext_resource type="PackedScene" uid="uid://b6bl3n5mp3m1e" path="res://addons/maaacks_game_template/base/nodes/menus/options_menu/option_control/list_option_control.tscn" id="2_list"]
+[ext_resource type="PackedScene" uid="uid://bsxh6v7j0257h" path="res://addons/maaacks_game_template/base/nodes/menus/options_menu/option_control/toggle_option_control.tscn" id="3_toggle"]
 
 [node name="Gameplay" type="MarginContainer"]
 anchors_preset = 15
@@ -74,4 +75,19 @@ custom_minimum_size = Vector2(520, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 14
 text = "Your player runs faster to the ball on its own while you play a stroke. With full help it runs there without a stroke button too."
+autowrap_mode = 3
+
+[node name="WeatherControl" parent="VBoxContainer" instance=ExtResource("3_toggle")]
+layout_mode = 2
+option_name = "Weather"
+option_section = 4
+key = "Weather"
+section = "GameSettings"
+default_value = true
+
+[node name="WeatherHint" type="Label" parent="VBoxContainer"]
+custom_minimum_size = Vector2(520, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Wind carries the ball off its target, heat tires the players and thin mountain air makes the ball faster. Counts from the next match on."
 autowrap_mode = 3

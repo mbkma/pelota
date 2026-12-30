@@ -1,4 +1,5 @@
-## Shot selection in the warm-up: easy strokes through the middle, safely in.
+## Shot selection in the warm-up: easy strokes through the middle, safely in, or in a drill
+## where the player is to get the ball (see DrillRunner).
 class_name WarmUpStrategy
 extends PointStrategy
 
@@ -9,6 +10,12 @@ const NET_CLEARANCE: float = 0.6
 const RALLY_WIDTH: float = 0.8
 const RALLY_DEPTH: float = 8.2
 const RALLY_TOPSPIN: float = 0.5
+
+## Where on the court the next stroke lands, null for the middle; how fast (m/s) it is and how high
+## (m) it passes the net cord
+var target: Variant = null
+var speed: float = RALLY_SPEED
+var net_clearance: float = NET_CLEARANCE
 
 
 func compute_stroke(step: TrajectoryStep) -> Stroke:
@@ -24,11 +31,13 @@ func compute_stroke(step: TrajectoryStep) -> Stroke:
 	if stroke.stroke_type == Stroke.StrokeType.BACKHAND_SLICE:
 		stroke.stroke_type = Stroke.StrokeType.BACKHAND
 		stroke.stroke_spin.y = absf(stroke.stroke_spin.y)
-	stroke.stroke_power = RALLY_SPEED
-	stroke.net_clearance = NET_CLEARANCE
+	stroke.stroke_power = speed
+	stroke.net_clearance = net_clearance
 	stroke.stroke_target = Vector3(
 		randf_range(-RALLY_WIDTH, RALLY_WIDTH), 0.0, far_side * RALLY_DEPTH
 	)
+	if target != null:
+		stroke.stroke_target = target
 	stroke.intended_stroke_power = stroke.stroke_power
 	stroke.intended_stroke_target = stroke.stroke_target
 	return stroke

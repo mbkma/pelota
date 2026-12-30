@@ -10,9 +10,11 @@
 [ext_resource type="Resource" uid="uid://dk10jc5tgbj5i" path="res://scenes/player/racket/designs/head_extreme.tres" id="3_75h41"]
 [ext_resource type="Script" uid="uid://cm16m50fsryb1" path="res://scenes/player/player_stats_profile.gd" id="4_ruxrm"]
 [ext_resource type="Texture2D" uid="uid://nskneqkrfngh" path="res://assets/textures/players/skin/light_2.png" id="5_yv5bn"]
-[ext_resource type="PackedScene" uid="uid://ccwbnygmf5ial" path="res://assets/models/players/generic_i/generic_i.glb" id="6_he1h6"]
+[ext_resource type="PackedScene" path="res://assets/models/players/juan-manuel-cerundolo/juan-manuel-cerundolo.glb" id="6_he1h6"]
 [ext_resource type="Resource" path="res://scenes/player/resources/return_styles/sway.tres" id="return_style"]
 [ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/cobolli.tres" id="stroke_style"]
+[ext_resource type="Texture2D" path="res://assets/textures/players/faces/juan-manuel-cerundolo.png" id="face"]
+[ext_resource type="Texture2D" path="res://assets/textures/players/eyes/brown.png" id="eyes"]
 
 [sub_resource type="Resource" id="Resource_aabp1"]
 script = ExtResource("2_eftbj")
@@ -33,9 +35,12 @@ headband = true
 
 [sub_resource type="Resource" id="Resource_bvuy3"]
 script = ExtResource("1_liqr8")
-hair_color = Color(0.36, 0.26, 0.19, 1)
+muscle_definition = 0.75
+skin_tint = Color(0.929, 0.937, 0.929, 1)
+face_texture = ExtResource("face")
+hair_color = Color(0.140, 0.100, 0.080, 1)
 skin_texture = ExtResource("5_yv5bn")
-eye_texture = ExtResource("1_eftbj")
+eye_texture = ExtResource("eyes")
 kit = SubResource("Resource_aabp1")
 
 [sub_resource type="Resource" id="Resource_etuac"]

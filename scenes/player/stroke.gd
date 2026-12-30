@@ -16,12 +16,15 @@ enum StrokeType {
 	FOREHAND_LOB,
 	BACKHAND_LOB,
 	SMASH,
+	FOREHAND_SLICE,
 }
 
-## The strokes without a swing of their own, and those whose clips they are swung with
+## The strokes without a swing of their own, and those whose clips they are swung with: a sliced
+## forehand is carved like a drop shot, only harder.
 const SWUNG_AS: Dictionary[StrokeType, StrokeType] = {
 	StrokeType.FOREHAND_LOB: StrokeType.FOREHAND,
 	StrokeType.BACKHAND_LOB: StrokeType.BACKHAND,
+	StrokeType.FOREHAND_SLICE: StrokeType.FOREHAND_DROP_SHOT,
 }
 
 # Variables for stroke properties
@@ -79,6 +82,7 @@ func is_forehand() -> bool:
 			StrokeType.FOREHAND_VOLLEY,
 			StrokeType.FOREHAND_DROP_VOLLEY,
 			StrokeType.FOREHAND_LOB,
+			StrokeType.FOREHAND_SLICE,
 			StrokeType.SMASH,
 		]
 	)
@@ -109,6 +113,10 @@ func is_drop() -> bool:
 			StrokeType.BACKHAND_DROP_VOLLEY,
 		]
 	)
+
+
+func is_slice() -> bool:
+	return stroke_type in [StrokeType.FOREHAND_SLICE, StrokeType.BACKHAND_SLICE]
 
 
 func is_lob() -> bool:

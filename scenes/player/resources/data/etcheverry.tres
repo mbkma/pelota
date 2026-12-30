@@ -10,9 +10,11 @@
 [ext_resource type="Script" uid="uid://lol13m6x68fn" path="res://scenes/player/player_data.gd" id="3_teop7"]
 [ext_resource type="Script" uid="uid://cm16m50fsryb1" path="res://scenes/player/player_stats_profile.gd" id="4_7edcb"]
 [ext_resource type="Texture2D" uid="uid://c62f2lf7du1ci" path="res://assets/textures/players/skin/light.png" id="5_77grh"]
-[ext_resource type="PackedScene" uid="uid://cgcfd1h03a012" path="res://assets/models/players/generic_l/generic_l.glb" id="6_2ndo8"]
+[ext_resource type="PackedScene" path="res://assets/models/players/etcheverry/etcheverry.glb" id="6_2ndo8"]
 [ext_resource type="Resource" path="res://scenes/player/resources/return_styles/sway.tres" id="return_style"]
 [ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/jodar.tres" id="stroke_style"]
+[ext_resource type="Texture2D" path="res://assets/textures/players/faces/etcheverry.png" id="face"]
+[ext_resource type="Texture2D" path="res://assets/textures/players/eyes/brownlight.png" id="eyes"]
 
 [sub_resource type="Resource" id="Resource_5tkuh"]
 script = ExtResource("2_77grh")
@@ -33,9 +35,14 @@ wristbands = true
 
 [sub_resource type="Resource" id="Resource_xfsy3"]
 script = ExtResource("1_6ia57")
-hair_color = Color(0.13, 0.1, 0.09, 1)
+sun_tan = 0.65
+body_hair = 0.6
+muscle_definition = 1
+skin_tint = Color(0.804, 0.763, 0.754, 1)
+face_texture = ExtResource("face")
+hair_color = Color(0.170, 0.120, 0.090, 1)
 skin_texture = ExtResource("5_77grh")
-eye_texture = ExtResource("1_6nxgb")
+eye_texture = ExtResource("eyes")
 kit = SubResource("Resource_5tkuh")
 
 [sub_resource type="Resource" id="Resource_8cv4e"]

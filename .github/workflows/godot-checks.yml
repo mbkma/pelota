@@ -109,11 +109,11 @@ jobs:
       - name: Import the project
         run: ~/godot/godot --headless --path . --import
 
-      # Only the quick tests, and one short match and season. The whole matches and seasons take
-      # minutes: run all tests before committing (without the names after "--").
+      # Only the quick tests, and one short match and season. The other matches and seasons
+      # take longer: run all tests before committing (without the names after "--").
       - name: Run the smoke tests
         run: >
           ~/godot/godot --headless --audio-driver Dummy --fixed-fps 60 --path .
           res://tests/test_runner.tscn --
-          ball career commentary saves score scouting surfaces translations
+          ball career commentary saves score scouting surfaces translations updates
           season.season_is_saved_with_its_tournament match.season_match_counts

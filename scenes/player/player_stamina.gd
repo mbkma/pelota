@@ -1,5 +1,5 @@
 ## Stamina of a player: running and strokes use it up, standing still brings it back, but over a
-## long match less and less of it (see freshness).
+## long match less and less of it (see freshness). Heat makes it all harder (see MatchConditions).
 class_name PlayerStamina
 extends RefCounted
 
@@ -39,7 +39,14 @@ func drain_running(speed_share: float, delta: float) -> void:
 
 
 func recover(delta: float) -> void:
-	_change(_stats.stamina_recovery_rate() * lerpf(0.8, 1.2, ratio()) * delta)
+	_change(
+		(
+			_stats.stamina_recovery_rate()
+			* lerpf(0.8, 1.2, ratio())
+			* MatchConditions.current.stamina_recovery()
+			* delta
+		)
+	)
 
 
 func drain_stroke(stroke: Stroke) -> void:
@@ -57,6 +64,7 @@ func drain_stroke(stroke: Stroke) -> void:
 func _change(amount: float) -> void:
 	var capacity: float = _stats.stamina_capacity()
 	if amount < 0.0:
+		amount *= MatchConditions.current.stamina_drain()
 		var worn: float = freshness + WEAR * amount / capacity
 		freshness = maxf(worn, minf(freshness, MIN_FRESHNESS))
 	_stamina = clampf(_stamina + amount, 0.0, capacity * freshness)

@@ -12,7 +12,7 @@ config_version=5
 
 config/name="Pelota"
 config/description="A tennis simulation game."
-config/version="0.0.1"
+config/version="0.3.0-alpha"
 run/main_scene="res://scenes/opening/opening.tscn"
 config/features=PackedStringArray("4.8")
 boot_splash/bg_color=Color(0.141, 0.102, 0.188, 1)
@@ -29,6 +29,7 @@ DebugLogger="*res://scripts/core/debug_logger.gd"
 GraphicsSettings="*res://scripts/core/graphics_settings.gd"
 UiSettings="*res://scripts/core/ui_settings.gd"
 MouseBlocker="*res://scripts/core/mouse_blocker.gd"
+OnlineUpdates="*res://scripts/core/online_updates.tscn"
 AppConfig="*uid://cjke6crjg14a0"
 SceneLoader="*uid://cbwmrnp0af35y"
 ProjectMusicController="*uid://r5t485lr3p7t"

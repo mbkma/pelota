@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://scenes/environments/us_open/props/tennis_bag.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" path="res://assets/models/bag/bag_normal.png" id="2_normal"]
+[ext_resource type="Texture2D" path="res://assets/models/bag/head_tour.png" id="3_paint"]
+[ext_resource type="Texture2D" path="res://assets/models/bag/bag_shade.png" id="4_shade"]
+
+[resource]
+resource_local_to_scene = true
+shader = ExtResource("1_shader")
+shader_parameter/paint_texture = ExtResource("3_paint")
+shader_parameter/normal_texture = ExtResource("2_normal")
+shader_parameter/shade_texture = ExtResource("4_shade")
+shader_parameter/normal_strength = 1.0
+shader_parameter/roughness = 0.62
+shader_parameter/specular = 0.4

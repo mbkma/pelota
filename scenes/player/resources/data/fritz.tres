@@ -54,6 +54,7 @@ logos = Array[ExtResource("logo_script")]([SubResource("KitLogo_chest_left"), Su
 
 [sub_resource type="Resource" id="Resource_lo8ud"]
 script = ExtResource("1_nl22o")
+muscle_definition = 1
 face_texture = ExtResource("face")
 hair_color = Color(0.27, 0.19, 0.15, 1)
 skin_tint = Color(0.895, 0.932, 0.951, 1)

@@ -234,6 +234,13 @@ visible = false
 layout_mode = 2
 text = "Create Your Own Player"
 
+[node name="VenuePlayLabel" type="Label" parent="MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "Text"
+horizontal_alignment = 1
+
 [node name="StartButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1464888804]
 unique_name_in_owner = true
 layout_mode = 2

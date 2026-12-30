@@ -7,8 +7,7 @@
 ## copied in the editor; this only makes their meshes, and running it again keeps where they are.
 ## Every prop faces the court along its +Z and stands on the floor at its origin:
 ## - the players' benches: a mat with the Polo pony, a navy Polo box, a white chair;
-## - the tournament's towels, folded and hanging over a chair's back, water bottles, tennis bags
-##   (colored per brand, see TennisBag);
+## - the tournament's towels, folded and hanging over a chair's back, water bottles;
 ## - an evian cooler and a bin next to the umpire's chair;
 ## - a photographer's place (a stool and a camera with a long white lens on a monopod) and a TV
 ##   camera operator's stool; the photographers and operators themselves are crowd people.
@@ -16,11 +15,6 @@ class_name CourtsidePropsBuilder
 extends SceneTree
 
 const MESH_DIR: String = "res://scenes/environments/us_open/props/meshes/"
-## Tennis bag: length, width and height (m)
-const BAG_SIZE: Vector3 = Vector3(0.78, 0.33, 0.3)
-## Rings the bag is made of along its length, and points of each around it
-const BAG_RINGS: int = 44
-const BAG_SIDES: int = 40
 ## Width (m) of a towel, and thickness of one of its folded layers
 const TOWEL_WIDTH: float = 0.48
 const TOWEL_LAYER: float = 0.02
@@ -42,7 +36,6 @@ func _build() -> void:
 	_save("towel", _towel())
 	_save("hanging_towel", _hanging_towel())
 	_save("water_bottle", _water_bottle())
-	_save("tennis_bag", _tennis_bag())
 	_save("cooler", _cooler())
 	_save("bin", _bin())
 	_save("photographer", _photographer())
@@ -306,107 +299,6 @@ func _water_bottle() -> FlatGeometry:
 			_materials["bottle_label"], Vector3.ZERO, PackedVector2Array(band), ROUND_SIDES
 		)
 	return geometry
-
-
-## A racket bag lying along x, soft and round at its ends. The upper part is the body, the end panel
-## and a slanted stripe are in the accent color, the bottom is black; with zips along both sides,
-## a pocket on each side, two handles held together by a grip, and the straps to carry it.
-## The surfaces are the body, the accent and the black trim, in this order (see TennisBag).
-func _tennis_bag() -> FlatGeometry:
-	var geometry := FlatGeometry.new()
-	var body: Material = _materials["bag_body"]
-	var accent: Material = _materials["bag_accent"]
-	var trim: Material = _materials["black"]
-	var rows: Array[PackedVector3Array] = []
-	for i in BAG_RINGS + 1:
-		var row := PackedVector3Array()
-		for j in BAG_SIDES + 1:
-			row.append(_bag_point(lerpf(-1.0, 1.0, float(i) / BAG_RINGS), TAU * j / BAG_SIDES, 1.0))
-		rows.append(row)
-	# So that the surfaces come in the right order
-	geometry.sheet(
-		body, [rows[BAG_RINGS / 2], rows[BAG_RINGS / 2 + 1]] as Array[PackedVector3Array]
-	)
-	geometry.sheet(
-		body,
-		rows,
-		[],
-		func(ring: int, side: int) -> Material:
-			var x: float = lerpf(-1.0, 1.0, (ring + 0.5) / BAG_RINGS)
-			var height: float = sin(TAU * (side + 0.5) / BAG_SIDES)
-			if height < -0.6:
-				return trim
-			var slant: float = x + height * 0.09
-			return accent if slant > 0.76 or (slant > 0.6 and slant < 0.68) else body
-	)
-	# Zips along both sides and over the pockets
-	for side: float in [1.0, -1.0]:
-		for zip: Array in [[0.62, -0.93, 0.93], [0.13, -0.5, 0.42]]:
-			var path := PackedVector3Array()
-			for i in 31:
-				var angle: float = zip[0] if side > 0.0 else PI - zip[0]
-				path.append(_bag_point(lerpf(zip[1], zip[2], i / 30.0), angle, 1.004))
-			geometry.tube(trim, path, 0.0045, 6)
-	# Handles from both sides over the top, and the grip around them
-	for side: float in [1.0, -1.0]:
-		var handle := PackedVector3Array()
-		for i in 17:
-			var t: float = lerpf(-1.0, 1.0, i / 16.0)
-			var rise: float = 0.075 * pow(maxf(cos(t * PI * 0.5), 0.0), 0.55)
-			var foot: Vector3 = _bag_point(0.34 * t, PI * 0.5 - side * 0.42, 1.0)
-			var top := Vector3(foot.x, BAG_SIZE.z + rise - 0.01, side * 0.012)
-			handle.append(foot.lerp(top, smoothstep(0.0, 0.05, rise)))
-		geometry.tube(trim, handle, 0.009, 8)
-	geometry.rounded_box(
-		accent,
-		Transform3D(Basis(), Vector3(0.0, BAG_SIZE.z + 0.063, 0.0)),
-		Vector3(0.11, 0.03, 0.05),
-		0.012
-	)
-	# Shoulder strap lying over the bag's far side
-	var strap: Array[PackedVector3Array] = []
-	for i in 25:
-		var t: float = i / 24.0
-		var x: float = lerpf(-0.8, 0.5, t)
-		var angle: float = PI * 0.5 + 0.35 + 0.75 * sin(t * PI)
-		(
-			strap
-			. append(
-				PackedVector3Array(
-					[
-						_bag_point(x, angle - 0.11, 1.012),
-						_bag_point(x, angle, 1.05),
-						_bag_point(x, angle + 0.11, 1.012),
-					]
-				)
-			)
-		)
-	geometry.sheet(trim, strap)
-	return geometry
-
-
-## A point on the bag: `along` its length (-1 to 1) and at `angle` around it (0 to the front, a
-## quarter turn up), `scale` times as far out.
-func _bag_point(along: float, angle: float, scale: float) -> Vector3:
-	var end: float = absf(along)
-	# Full in the middle, a little lower towards the ends, which are round
-	var fill: float = pow(maxf(1.0 - pow(end, 7.0), 0.0), 0.42) * (1.0 - 0.1 * end * end)
-	var direction := Vector2(cos(angle), sin(angle))
-	var reach: float = pow(pow(absf(direction.x), 3.2) + pow(absf(direction.y), 3.2), -1.0 / 3.2)
-	var pocket: float = (
-		0.016
-		* smoothstep(0.62, 0.5, absf(along + 0.04))
-		* smoothstep(0.35, 0.15, absf(direction.y + 0.22))
-		* signf(direction.x)
-	)
-	# The cloth gives between the rackets inside
-	var sag: float = 1.0 - 0.018 * maxf(direction.y, 0.0) * (1.0 + sin(along * 8.0))
-	var across: float = direction.x * reach * BAG_SIZE.y * 0.5 * fill * scale + pocket * fill
-	var up: float = direction.y * reach * BAG_SIZE.z * 0.5 * fill * scale * sag
-	# Lies on its flat bottom
-	return Vector3(
-		along * BAG_SIZE.x * 0.5, maxf(up, -BAG_SIZE.z * 0.47 * fill) + BAG_SIZE.z * 0.5, across
-	)
 
 
 ## A photographer's place: a stool, and a camera with a long white lens held at chest height

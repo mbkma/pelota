@@ -3,9 +3,7 @@
 [ext_resource type="Script" uid="uid://b0ns3sergm4r5" path="res://scenes/match/tennis_match.gd" id="1_3pywv"]
 [ext_resource type="PackedScene" uid="uid://r13b2pnjirfc" path="res://scenes/ui/hud/television_hud.tscn" id="4_upnw7"]
 [ext_resource type="PackedScene" uid="uid://d237t32p1sgei" path="res://scenes/environments/us_open/stadium.tscn" id="6_4vere"]
-[ext_resource type="Texture2D" uid="uid://d3h0hp1e1rjmg" path="res://assets/textures/pbr/fabric_082a/fabric_082a_normalgl.jpg" id="7_qro3u"]
 [ext_resource type="PackedScene" uid="uid://c7717agxjy34d" path="res://scenes/match/match_manager.tscn" id="8_2s2ac"]
-[ext_resource type="Texture2D" uid="uid://cnqr0ba5j6sg4" path="res://assets/textures/pbr/fabric_082a/fabric_082a_roughness.jpg" id="8_fevwx"]
 [ext_resource type="PackedScene" uid="uid://b7nclbgkw6veg" path="res://scenes/ui/hud/debug_hud.tscn" id="11_7qdcc"]
 [ext_resource type="PackedScene" uid="uid://brw673es8wnx2" path="res://scenes/tools/debug_drawer.tscn" id="11_324nl"]
 [ext_resource type="PackedScene" uid="uid://dnkjfx5fk78c1" path="res://scenes/match/umpire/umpire.tscn" id="12_ard7f"]
@@ -26,55 +24,12 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/hud/player_graphics/rivalry_card.tscn" id="40_rivalry"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud/key_moment_card.tscn" id="41_moment_card"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud/plan_note.tscn" id="42_plan_note"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud/weather_display.tscn" id="45_weather"]
 [ext_resource type="Script" path="res://scenes/match/key_moments.gd" id="43_key_moments"]
 [ext_resource type="Script" path="res://scenes/match/plan_watch.gd" id="44_plan_watch"]
 [ext_resource type="Script" path="res://scenes/match/crowd_director.gd" id="29_crowd_director"]
 [ext_resource type="PackedScene" path="res://scenes/match/rituals/match_ceremony.tscn" id="34_ceremony"]
 [ext_resource type="PackedScene" path="res://scenes/match/ball_kids/ball_kids.tscn" id="35_ball_kids"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4veo4"]
-resource_name = "bag_body"
-vertex_color_use_as_albedo = true
-albedo_color = Color(0.07, 0.07, 0.08, 1)
-roughness_texture = ExtResource("8_fevwx")
-normal_enabled = true
-normal_texture = ExtResource("7_qro3u")
-uv1_scale = Vector3(4, 4, 4)
-uv1_triplanar = true
-texture_filter = 5
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qro3u"]
-resource_name = "bag_accent"
-vertex_color_use_as_albedo = true
-albedo_color = Color(0.92, 0.92, 0.92, 1)
-roughness_texture = ExtResource("8_fevwx")
-normal_enabled = true
-normal_texture = ExtResource("7_qro3u")
-uv1_scale = Vector3(4, 4, 4)
-uv1_triplanar = true
-texture_filter = 5
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fevwx"]
-resource_name = "bag_body"
-vertex_color_use_as_albedo = true
-albedo_color = Color(0.78, 0.07, 0.1, 1)
-roughness_texture = ExtResource("8_fevwx")
-normal_enabled = true
-normal_texture = ExtResource("7_qro3u")
-uv1_scale = Vector3(4, 4, 4)
-uv1_triplanar = true
-texture_filter = 5
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rxyny"]
-resource_name = "bag_accent"
-vertex_color_use_as_albedo = true
-albedo_color = Color(0.92, 0.92, 0.92, 1)
-roughness_texture = ExtResource("8_fevwx")
-normal_enabled = true
-normal_texture = ExtResource("7_qro3u")
-uv1_scale = Vector3(4, 4, 4)
-uv1_triplanar = true
-texture_filter = 5
 
 [node name="TennisMatch" type="Node" unique_id=1484614295 node_paths=PackedStringArray("match_manager", "splitscreen", "status_panels")]
 process_mode = 1
@@ -120,18 +75,20 @@ layout_mode = 0
 offset_left = 16.0
 offset_top = 176.0
 
+[node name="WeatherDisplay" parent="PlayerStatus" instance=ExtResource("45_weather")]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -196.0
+offset_top = 132.0
+offset_right = -16.0
+grow_horizontal = 0
+
 [node name="MatchStatsPanel" parent="." unique_id=1844470918 node_paths=PackedStringArray("match_manager") instance=ExtResource("23_stats_panel")]
 match_manager = NodePath("../MatchManager")
 
 [node name="Stadium" parent="." unique_id=1694125535 instance=ExtResource("6_4vere")]
-
-[node name="TennisBag" parent="Stadium/Courtside/Player1Bench" parent_id_path=PackedInt32Array(1694125535, 1847627363) index="9" unique_id=882284073]
-surface_material_override/0 = SubResource("StandardMaterial3D_4veo4")
-surface_material_override/1 = SubResource("StandardMaterial3D_qro3u")
-
-[node name="TennisBag" parent="Stadium/Courtside/Player2Bench" parent_id_path=PackedInt32Array(1694125535, 1279010953) index="9" unique_id=1319553045]
-surface_material_override/0 = SubResource("StandardMaterial3D_fevwx")
-surface_material_override/1 = SubResource("StandardMaterial3D_rxyny")
 
 [node name="TrajectoryDrawer" parent="." unique_id=1508546488 node_paths=PackedStringArray("match_manager") instance=ExtResource("11_324nl")]
 match_manager = NodePath("../MatchManager")

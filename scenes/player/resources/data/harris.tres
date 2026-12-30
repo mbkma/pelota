@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://cgcfd1h03a012" path="res://assets/models/players/generic_l/generic_l.glb" id="8_vaut2"]
 [ext_resource type="Resource" path="res://scenes/player/resources/return_styles/sway.tres" id="return_style"]
 [ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/shelton.tres" id="stroke_style"]
+[ext_resource type="Texture2D" path="res://assets/textures/players/faces/plain/generic_l.png" id="plain_face"]
 
 [sub_resource type="Resource" id="Resource_v1qtq"]
 script = ExtResource("2_r32q7")
@@ -32,6 +33,7 @@ accessory_color = Color(0.1, 0.27, 0.22, 1)
 
 [sub_resource type="Resource" id="Resource_55isa"]
 script = ExtResource("1_54g7f")
+plain_face_texture = ExtResource("plain_face")
 hair_color = Color(0.36, 0.26, 0.19, 1)
 skin_texture = ExtResource("7_uj6op")
 eye_texture = ExtResource("1_r68kd")

@@ -48,25 +48,68 @@ License: [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
 
 #### Player Faces painted from Wikimedia Commons photos
 The photos were fitted to the players' heads and evened out in light and color (`assets/textures/players/faces/`); these textures
-are under the license of their photo.  
+are under the license of their photo. The faces in `plain/` are mixed from several of the players' faces.  
 - alcaraz: [Damir Džumhur vs Carlos Alcaraz, 2025 Roland Garros, 2025-05-30 (237) (cropped).jpg](https://commons.wikimedia.org/wiki/File:Damir_D%C5%BEumhur_vs_Carlos_Alcaraz,_2025_Roland_Garros,_2025-05-30_(237)_(cropped).jpg) by Like tears in rain, CC BY-SA 4.0
 - alcaraz: [Damir Džumhur vs Carlos Alcaraz, 2025 Roland Garros, 2025-05-30 (2) (cropped).jpg](https://commons.wikimedia.org/wiki/File:Damir_D%C5%BEumhur_vs_Carlos_Alcaraz,_2025_Roland_Garros,_2025-05-30_(2)_(cropped).jpg) by Like tears in rain, CC BY-SA 4.0
 - auger-aliassime: [Félix Auger-Aliassime (2023 DC Open) 01 (cropped).jpg](https://commons.wikimedia.org/wiki/File:F%C3%A9lix_Auger-Aliassime_(2023_DC_Open)_01_(cropped).jpg) by Hameltion, CC BY-SA 4.0
+- basilashvili: [Nikoloz Basilashvili, looking like he's never seen a tennis ball before (49986400117).jpg](https://commons.wikimedia.org/wiki/File:Nikoloz_Basilashvili,_looking_like_he%27s_never_seen_a_tennis_ball_before_(49986400117).jpg) by Carine06 from UK, CC BY-SA 2.0
+- burruchaga: [Román Andrés Burruchaga Road 2 Australia 2025 (cropped).jpg](https://commons.wikimedia.org/wiki/File:Rom%C3%A1n_Andr%C3%A9s_Burruchaga_Road_2_Australia_2025_(cropped).jpg) by BugWarp
+
+derivative work: Kacir, CC BY-SA 4.0
+- cilic: [Marin Čilić (16239963717).jpg](https://commons.wikimedia.org/wiki/File:Marin_%C4%8Cili%C4%87_(16239963717).jpg) by Tatiana from Moscow, Russia, CC BY-SA 2.0
+- comesana: [Francisco Comesaña (2023 US Open) 04.jpg](https://commons.wikimedia.org/wiki/File:Francisco_Comesa%C3%B1a_(2023_US_Open)_04.jpg) by Hameltion, CC BY-SA 4.0
+- damm: [Martin Damm (2023 US Open) 02.jpg](https://commons.wikimedia.org/wiki/File:Martin_Damm_(2023_US_Open)_02.jpg) by Hameltion, CC BY-SA 4.0
+- de-jong: [Jesper de Jong (2023 US Open) 06.jpg](https://commons.wikimedia.org/wiki/File:Jesper_de_Jong_(2023_US_Open)_06.jpg) by Hameltion, CC BY-SA 4.0
+- dimitrov: [Grigor Dimitrov (49989440046).jpg](https://commons.wikimedia.org/wiki/File:Grigor_Dimitrov_(49989440046).jpg) by Carine06 from UK, CC BY-SA 2.0
 - djokovic: [Novak Djokovic Eastbourne tennis 2017-12-2 (35456277672) (cropped) 2.jpg](https://commons.wikimedia.org/wiki/File:Novak_Djokovic_Eastbourne_tennis_2017-12-2_(35456277672)_(cropped)_2.jpg) by James Boyes from UK, CC BY 2.0
 - djokovic: [Paris-FR-75-open de tennis-31-5-17-Roland Garros-Novak Djokovic-03.jpg](https://commons.wikimedia.org/wiki/File:Paris-FR-75-open_de_tennis-31-5-17-Roland_Garros-Novak_Djokovic-03.jpg) by François GOGLINS, CC BY-SA 4.0
+- droguet: [Titouan Droguet (2026 US Open) 01 (cropped).jpg](https://commons.wikimedia.org/wiki/File:Titouan_Droguet_(2026_US_Open)_01_(cropped).jpg) by Hameltion, CC BY-SA 4.0
+- duckworth: [2016 Citi Open James Duckworth (28301439222).jpg](https://commons.wikimedia.org/wiki/File:2016_Citi_Open_James_Duckworth_(28301439222).jpg) by Keith Allison from Hanover, MD, USA, CC BY-SA 2.0
+- dzumhur: [Damir Dzumhur Nice 2016.JPG](https://commons.wikimedia.org/wiki/File:Damir_Dzumhur_Nice_2016.JPG) by Dacoucou, CC BY-SA 4.0
+- fearnley: [Jacob Fearnley (2026 US Open) 03 (cropped).jpg](https://commons.wikimedia.org/wiki/File:Jacob_Fearnley_(2026_US_Open)_03_(cropped).jpg) by Hameltion, CC BY-SA 4.0
+- fonseca: [João Fonseca (2024 Cary) 05.jpg](https://commons.wikimedia.org/wiki/File:Jo%C3%A3o_Fonseca_(2024_Cary)_05.jpg) by Hameltion, CC BY-SA 4.0
+- fonseca: [João Fonseca (2024 Cary) 08 (cropped).jpg](https://commons.wikimedia.org/wiki/File:Jo%C3%A3o_Fonseca_(2024_Cary)_08_(cropped).jpg) by Hameltion, CC BY-SA 4.0
 - fritz: [Taylor Fritz (2025 DC Open) 01.jpg](https://commons.wikimedia.org/wiki/File:Taylor_Fritz_(2025_DC_Open)_01.jpg) by Hameltion, CC BY-SA 4.0
+- gaston: [Hugo Gaston y su medalla de oro 2018 YOG 02.jpg](https://commons.wikimedia.org/wiki/File:Hugo_Gaston_y_su_medalla_de_oro_2018_YOG_02.jpg) by BugWarp, CC BY-SA 4.0
+- giron: [Marcos Giron (2025 DC Open) 01.jpg](https://commons.wikimedia.org/wiki/File:Marcos_Giron_(2025_DC_Open)_01.jpg) by Hameltion, CC BY-SA 4.0
+- heide: [Gustavo Heide (2026 US Open) 02.jpg](https://commons.wikimedia.org/wiki/File:Gustavo_Heide_(2026_US_Open)_02.jpg) by Hameltion, CC BY-SA 4.0
+- jacquet: [Kyrian Jacquet (2026 US Open) 01.jpg](https://commons.wikimedia.org/wiki/File:Kyrian_Jacquet_(2026_US_Open)_01.jpg) by Hameltion, CC BY-SA 4.0
 - jodar: [Rafael Jódar at the Swiss Indoors Basel 2026 media conference. DSC00031.jpg](https://commons.wikimedia.org/wiki/File:Rafael_J%C3%B3dar_at_the_Swiss_Indoors_Basel_2026_media_conference._DSC00031.jpg) by Skyscraper2010, CC BY-SA 4.0
 - jodar: [Rafael Jódar at the Swiss Indoors Basel 2026 media conference. DSC00115.jpg](https://commons.wikimedia.org/wiki/File:Rafael_J%C3%B3dar_at_the_Swiss_Indoors_Basel_2026_media_conference._DSC00115.jpg) by Skyscraper2010, CC BY-SA 4.0
+- korda: [Sebastian Korda (2024 US Open) 01.jpg](https://commons.wikimedia.org/wiki/File:Sebastian_Korda_(2024_US_Open)_01.jpg) by Hameltion, CC BY-SA 4.0
+- korda: [Sebastian Korda (2024 US Open) 01 (cropped).jpg](https://commons.wikimedia.org/wiki/File:Sebastian_Korda_(2024_US_Open)_01_(cropped).jpg) by Hameltion, CC BY-SA 4.0
+- kovacevic: [Aleksandar Kovacevic (Roland Garros 2023) 01 (cropped).jpg](https://commons.wikimedia.org/wiki/File:Aleksandar_Kovacevic_(Roland_Garros_2023)_01_(cropped).jpg) by Hameltion, CC BY-SA 4.0
+- kypson: [Patrick Kypson (2023 US Open) 03 (cropped).jpg](https://commons.wikimedia.org/wiki/File:Patrick_Kypson_(2023_US_Open)_03_(cropped).jpg) by Hameltion, CC BY-SA 4.0
 - lehecka: [Jiří Lehečka (2023 US Open) 05.jpg](https://commons.wikimedia.org/wiki/File:Ji%C5%99%C3%AD_Lehe%C4%8Dka_(2023_US_Open)_05.jpg) by Hameltion, CC BY-SA 4.0
+- medjedovic: [Hamad Medjedovic (2024 US Open) 02.jpg](https://commons.wikimedia.org/wiki/File:Hamad_Medjedovic_(2024_US_Open)_02.jpg) by Hameltion, CC BY-SA 4.0
 - medvedev: [Daniil Medvedev (2025 DC Open) 02.jpg](https://commons.wikimedia.org/wiki/File:Daniil_Medvedev_(2025_DC_Open)_02.jpg) by Hameltion, CC BY-SA 4.0
 - medvedev: [Daniil Medvedev (2025 DC Open) 03.jpg](https://commons.wikimedia.org/wiki/File:Daniil_Medvedev_(2025_DC_Open)_03.jpg) by Hameltion, CC BY-SA 4.0
+- mejia: [Mejia RGQ23 (52944044703).jpg](https://commons.wikimedia.org/wiki/File:Mejia_RGQ23_(52944044703).jpg) by si.robi, CC BY-SA 2.0
 - mensik: [Jakub Menšík (2023 US Open) 22.jpg](https://commons.wikimedia.org/wiki/File:Jakub_Men%C5%A1%C3%ADk_(2023_US_Open)_22.jpg) by Hameltion, CC BY-SA 4.0
 - mensik: [Jakub Menšík (2023 US Open) 21.jpg](https://commons.wikimedia.org/wiki/File:Jakub_Men%C5%A1%C3%ADk_(2023_US_Open)_21.jpg) by Hameltion, CC BY-SA 4.0
+- michelsen: [Alex Michelsen (2023 Cary 2) 01.jpg](https://commons.wikimedia.org/wiki/File:Alex_Michelsen_(2023_Cary_2)_01.jpg) by Hameltion, CC BY-SA 4.0
+- michelsen: [Alex Michelsen (2023 US Open) 19.jpg](https://commons.wikimedia.org/wiki/File:Alex_Michelsen_(2023_US_Open)_19.jpg) by Hameltion, CC BY-SA 4.0
+- moutet: [Corentin Moutet (2025 DC Open) 01 (cropped).jpg](https://commons.wikimedia.org/wiki/File:Corentin_Moutet_(2025_DC_Open)_01_(cropped).jpg) by Hameltion, CC BY-SA 4.0
+- mpetshi-perricard: [Giovanni Mpetshi Perricard (2023 US Open) 05.jpg](https://commons.wikimedia.org/wiki/File:Giovanni_Mpetshi_Perricard_(2023_US_Open)_05.jpg) by Hameltion, CC BY-SA 4.0
+- mpetshi-perricard: [Mpetshi Perricard BOR22 (52084462855).jpg](https://commons.wikimedia.org/wiki/File:Mpetshi_Perricard_BOR22_(52084462855).jpg) by si.robi, CC BY-SA 2.0
+- nadal: [Rafael Nadal (12054444625).jpg](https://commons.wikimedia.org/wiki/File:Rafael_Nadal_(12054444625).jpg) by Doha Stadium Plus Qatar/ Vinod Divakaran, CC BY 2.0
 - nakashima: [Brandon Nakashima (2024 DC Open) 01 (cropped).jpg](https://commons.wikimedia.org/wiki/File:Brandon_Nakashima_(2024_DC_Open)_01_(cropped).jpg) by Hameltion, CC BY-SA 4.0
+- nava: [Nava BLO22 (24) (52157277484).jpg](https://commons.wikimedia.org/wiki/File:Nava_BLO22_(24)_(52157277484).jpg) by si.robi, CC BY-SA 2.0
+- oconnell: [Christopher O'Connell (2025 DC Open) 01.jpg](https://commons.wikimedia.org/wiki/File:Christopher_O%27Connell_(2025_DC_Open)_01.jpg) by Hameltion, CC BY-SA 4.0
+- piros: [Piros WMQ26 (1) (55467159994).jpg](https://commons.wikimedia.org/wiki/File:Piros_WMQ26_(1)_(55467159994).jpg) by si.robi, CC BY-SA 4.0
+- prizmic: [Dino Prižmić (2023 French Open) 06 (cropped).jpg](https://commons.wikimedia.org/wiki/File:Dino_Pri%C5%BEmi%C4%87_(2023_French_Open)_06_(cropped).jpg) by Hameltion, CC BY-SA 4.0
 - shelton: [Ben Shelton (2023 DC Open) 08.jpg](https://commons.wikimedia.org/wiki/File:Ben_Shelton_(2023_DC_Open)_08.jpg) by Hameltion, CC BY-SA 4.0
+- shimabukuro: [Sho Shimabukuro (2023 Cary) 01.jpg](https://commons.wikimedia.org/wiki/File:Sho_Shimabukuro_(2023_Cary)_01.jpg) by Hameltion, CC BY-SA 4.0
 - sinner: [Jannik Sinner (2024 US Open) 01.jpg](https://commons.wikimedia.org/wiki/File:Jannik_Sinner_(2024_US_Open)_01.jpg) by Hameltion, CC BY-SA 4.0
+- sonego: [Lorenzo Sonego (2025 DC Open) 02.jpg](https://commons.wikimedia.org/wiki/File:Lorenzo_Sonego_(2025_DC_Open)_02.jpg) by Hameltion, CC BY-SA 4.0
 - tiafoe: [Frances Tiafoe (2025 DC Open) 04.jpg](https://commons.wikimedia.org/wiki/File:Frances_Tiafoe_(2025_DC_Open)_04.jpg) by Hameltion, CC BY-SA 4.0
 - tien: [Learner Tien (2025 DC Open) 01.jpg](https://commons.wikimedia.org/wiki/File:Learner_Tien_(2025_DC_Open)_01.jpg) by Hameltion, CC BY-SA 4.0
+- trungelliti: [Marco Trungelliti (2023 US Open) 04.jpg](https://commons.wikimedia.org/wiki/File:Marco_Trungelliti_(2023_US_Open)_04.jpg) by Hameltion, CC BY-SA 4.0
+- virtanen: [Virtanen WMQ23 (53061681146).jpg](https://commons.wikimedia.org/wiki/File:Virtanen_WMQ23_(53061681146).jpg) by si.robi, CC BY-SA 2.0
+- walton: [Adam Walton (2023 Cary) 03 (cropped).jpg](https://commons.wikimedia.org/wiki/File:Adam_Walton_(2023_Cary)_03_(cropped).jpg) by Hameltion, CC BY-SA 4.0
+- wong: [Coleman Wong (2026 US Open) 01 (cropped).jpg](https://commons.wikimedia.org/wiki/File:Coleman_Wong_(2026_US_Open)_01_(cropped).jpg) by Hameltion, CC BY-SA 4.0
+- wu: [Wu Yibing (Roland Garros 2023) 01 (cropped).jpg](https://commons.wikimedia.org/wiki/File:Wu_Yibing_(Roland_Garros_2023)_01_(cropped).jpg) by Hameltion, CC BY-SA 4.0
+- zheng: [Michael Zheng (2023 US Open) 09.jpg](https://commons.wikimedia.org/wiki/File:Michael_Zheng_(2023_US_Open)_09.jpg) by Hameltion, CC BY-SA 4.0
 - zverev: [Alexander Zverev in Miami.jpg](https://commons.wikimedia.org/wiki/File:Alexander_Zverev_in_Miami.jpg) by Rick Munroe, CC BY-SA 4.0
 
 #### Player Shorts (mindfront_male_swimming_trunks_01)

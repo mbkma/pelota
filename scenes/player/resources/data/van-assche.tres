@@ -10,8 +10,10 @@
 [ext_resource type="Resource" uid="uid://b6gdxyikoqwjj" path="res://scenes/player/racket/designs/wilson_blade.tres" id="3_8qyvt"]
 [ext_resource type="Script" uid="uid://cm16m50fsryb1" path="res://scenes/player/player_stats_profile.gd" id="4_ttlv2"]
 [ext_resource type="Texture2D" uid="uid://nskneqkrfngh" path="res://assets/textures/players/skin/light_2.png" id="6_3ns1u"]
-[ext_resource type="PackedScene" uid="uid://b1qtls62aq13q" path="res://assets/models/players/generic_a/generic_a.glb" id="7_ihicn"]
+[ext_resource type="PackedScene" path="res://assets/models/players/van-assche/van-assche.glb" id="7_ihicn"]
 [ext_resource type="Resource" path="res://scenes/player/resources/return_styles/sway.tres" id="return_style"]
+[ext_resource type="Texture2D" path="res://assets/textures/players/faces/van-assche.png" id="face"]
+[ext_resource type="Texture2D" path="res://assets/textures/players/eyes/green.png" id="eyes"]
 
 [sub_resource type="Resource" id="Resource_52dvn"]
 script = ExtResource("2_lx0w5")
@@ -31,9 +33,12 @@ accessory_color = Color(0.95, 0.95, 0.95, 1)
 
 [sub_resource type="Resource" id="Resource_jiwf1"]
 script = ExtResource("1_o62lv")
-hair_color = Color(0.13, 0.1, 0.09, 1)
+muscle_definition = 1
+skin_tint = Color(0.936, 0.877, 0.894, 1)
+face_texture = ExtResource("face")
+hair_color = Color(0.420, 0.290, 0.170, 1)
 skin_texture = ExtResource("6_3ns1u")
-eye_texture = ExtResource("1_lx0w5")
+eye_texture = ExtResource("eyes")
 kit = SubResource("Resource_52dvn")
 
 [sub_resource type="Resource" id="Resource_grj2j"]

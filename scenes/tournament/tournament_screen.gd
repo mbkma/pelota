@@ -23,6 +23,7 @@ var _selected_player: PlayerData
 @onready var _state_label: Label = %StateLabel
 @onready var _title_label: Label = %TitleLabel
 @onready var _info_label: Label = %InfoLabel
+@onready var _play_label: Label = %PlayLabel
 @onready var _status_label: Label = %StatusLabel
 @onready var _prev_round_button: Button = %PrevRoundButton
 @onready var _next_round_button: Button = %NextRoundButton
@@ -54,6 +55,7 @@ func _ready() -> void:
 			_tournament.info.category.draw_size,
 		]
 	)
+	_play_label.text = _tournament.info.venue.play_text()
 	_draw_scroll.get_h_scroll_bar().value_changed.connect(_place_column_heads.unbind(1))
 	_place_column_heads()
 	for round_index in _round_buttons.size():

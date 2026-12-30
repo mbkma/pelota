@@ -48,6 +48,7 @@ var _own_player: PlayerData
 @onready var venue_row: Control = %VenueRow
 @onready var venue_label: Label = %VenueLabel
 @onready var venue_button: OptionButton = %VenueButton
+@onready var venue_play_label: Label = %VenuePlayLabel
 @onready var difficulty_row: Control = %DifficultyRow
 @onready var difficulty_button: OptionButton = %DifficultyButton
 @onready var create_player_button: Button = %CreatePlayerButton
@@ -147,6 +148,8 @@ func _refresh_venue() -> void:
 	else:
 		tournament_logo.texture = UsOpenLogos.emblem(venue.boards())
 	tournament_logo.modulate.a = 0.0 if mode == Mode.SEASON else 1.0
+	venue_play_label.visible = mode in [Mode.MATCH, Mode.TOURNAMENT]
+	venue_play_label.text = venue.play_text()
 	if mode == Mode.TOURNAMENT:
 		title_label.text = tr(venue.display_name)
 		start_button.text = tr("Start %s") % tr(venue.display_name)

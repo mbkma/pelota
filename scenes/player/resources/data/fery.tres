@@ -10,9 +10,11 @@
 [ext_resource type="Resource" uid="uid://dbtn74tkabak4" path="res://scenes/player/racket/designs/wilson_defyer.tres" id="3_8p5fp"]
 [ext_resource type="Script" uid="uid://cm16m50fsryb1" path="res://scenes/player/player_stats_profile.gd" id="4_erfna"]
 [ext_resource type="Texture2D" uid="uid://nskneqkrfngh" path="res://assets/textures/players/skin/light_2.png" id="6_8v7lm"]
-[ext_resource type="PackedScene" uid="uid://bsgknp5b7w8gh" path="res://assets/models/players/generic_k/generic_k.glb" id="7_g3esq"]
+[ext_resource type="PackedScene" path="res://assets/models/players/fery/fery.glb" id="7_g3esq"]
 [ext_resource type="Resource" path="res://scenes/player/resources/return_styles/sway.tres" id="return_style"]
 [ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/sinner.tres" id="stroke_style"]
+[ext_resource type="Texture2D" path="res://assets/textures/players/faces/fery.png" id="face"]
+[ext_resource type="Texture2D" path="res://assets/textures/players/eyes/green.png" id="eyes"]
 
 [sub_resource type="Resource" id="Resource_jtvso"]
 script = ExtResource("2_dj0bn")
@@ -34,9 +36,12 @@ headband = true
 
 [sub_resource type="Resource" id="Resource_rktjb"]
 script = ExtResource("1_qws0l")
-hair_color = Color(0.36, 0.26, 0.19, 1)
+muscle_definition = 1
+skin_tint = Color(0.928, 0.941, 0.928, 1)
+face_texture = ExtResource("face")
+hair_color = Color(0.320, 0.210, 0.140, 1)
 skin_texture = ExtResource("6_8v7lm")
-eye_texture = ExtResource("1_blq4d")
+eye_texture = ExtResource("eyes")
 kit = SubResource("Resource_jtvso")
 
 [sub_resource type="Resource" id="Resource_p1tvc"]

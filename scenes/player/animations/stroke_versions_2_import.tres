@@ -30,33 +30,6 @@ markers = Dictionary[StringName, float]({
 &"swing": 0.417
 })
 
-[sub_resource type="Resource" id="medvedev_forehand_4"]
-script = ExtResource("2_clip")
-source = &"medvedev_forehand_4_built"
-name = &"medvedev_forehand_4"
-markers = Dictionary[StringName, float]({
-&"hit": 0.55,
-&"swing": 0.417
-})
-
-[sub_resource type="Resource" id="medvedev_forehand_4_down"]
-script = ExtResource("2_clip")
-source = &"medvedev_forehand_4_down_built"
-name = &"medvedev_forehand_4_down"
-markers = Dictionary[StringName, float]({
-&"hit": 0.55,
-&"swing": 0.417
-})
-
-[sub_resource type="Resource" id="medvedev_forehand_4_up"]
-script = ExtResource("2_clip")
-source = &"medvedev_forehand_4_up_built"
-name = &"medvedev_forehand_4_up"
-markers = Dictionary[StringName, float]({
-&"hit": 0.55,
-&"swing": 0.417
-})
-
 [sub_resource type="Resource" id="fils_forehand_2"]
 script = ExtResource("2_clip")
 source = &"fils_forehand_2_built"
@@ -109,25 +82,6 @@ name = &"fritz_backhand_2_up"
 markers = Dictionary[StringName, float]({
 &"hit": 1.063,
 &"swing": 0.93
-})
-
-[sub_resource type="Resource" id="fritz_serve_2"]
-script = ExtResource("2_clip")
-source = &"fritz_serve_2_built"
-name = &"fritz_serve_2"
-markers = Dictionary[StringName, float]({
-&"hit": 0.985,
-&"swing": 0.89,
-&"toss": 0.175
-})
-
-[sub_resource type="Resource" id="fritz_serve_2_bounce"]
-script = ExtResource("2_clip")
-source = &"fritz_serve_2_bounce_built"
-name = &"fritz_serve_2_bounce"
-markers = Dictionary[StringName, float]({
-&"catch": 0.502,
-&"drop": 0.167
 })
 
 [sub_resource type="Resource" id="fils_forehand_3"]
@@ -211,33 +165,6 @@ markers = Dictionary[StringName, float]({
 &"swing": 1.06
 })
 
-[sub_resource type="Resource" id="jodar_forehand_2"]
-script = ExtResource("2_clip")
-source = &"jodar_forehand_2_built"
-name = &"jodar_forehand_2"
-markers = Dictionary[StringName, float]({
-&"hit": 0.867,
-&"swing": 0.733
-})
-
-[sub_resource type="Resource" id="jodar_forehand_2_down"]
-script = ExtResource("2_clip")
-source = &"jodar_forehand_2_down_built"
-name = &"jodar_forehand_2_down"
-markers = Dictionary[StringName, float]({
-&"hit": 0.867,
-&"swing": 0.733
-})
-
-[sub_resource type="Resource" id="jodar_forehand_2_up"]
-script = ExtResource("2_clip")
-source = &"jodar_forehand_2_up_built"
-name = &"jodar_forehand_2_up"
-markers = Dictionary[StringName, float]({
-&"hit": 0.867,
-&"swing": 0.733
-})
-
 [sub_resource type="Resource" id="fritz_forehand_2"]
 script = ExtResource("2_clip")
 source = &"fritz_forehand_2_built"
@@ -265,26 +192,7 @@ markers = Dictionary[StringName, float]({
 &"swing": 0.957
 })
 
-[sub_resource type="Resource" id="jodar_serve_2"]
-script = ExtResource("2_clip")
-source = &"jodar_serve_2_built"
-name = &"jodar_serve_2"
-markers = Dictionary[StringName, float]({
-&"hit": 1.633,
-&"swing": 1.538,
-&"toss": 0.7
-})
-
-[sub_resource type="Resource" id="jodar_serve_2_bounce"]
-script = ExtResource("2_clip")
-source = &"jodar_serve_2_bounce_built"
-name = &"jodar_serve_2_bounce"
-markers = Dictionary[StringName, float]({
-&"catch": 0.502,
-&"drop": 0.167
-})
-
 [resource]
 script = ExtResource("1_set")
 output_dir = "res://scenes/player/animations"
-clips = Array[ExtResource("2_clip")]([SubResource("medvedev_forehand_3"), SubResource("medvedev_forehand_3_down"), SubResource("medvedev_forehand_3_up"), SubResource("medvedev_forehand_4"), SubResource("medvedev_forehand_4_down"), SubResource("medvedev_forehand_4_up"), SubResource("fils_forehand_2"), SubResource("fils_forehand_2_down"), SubResource("fils_forehand_2_up"), SubResource("fritz_backhand_2"), SubResource("fritz_backhand_2_down"), SubResource("fritz_backhand_2_up"), SubResource("fritz_serve_2"), SubResource("fritz_serve_2_bounce"), SubResource("fils_forehand_3"), SubResource("fils_forehand_3_down"), SubResource("fils_forehand_3_up"), SubResource("fritz_backhand_3"), SubResource("fritz_backhand_3_down"), SubResource("fritz_backhand_3_up"), SubResource("fils_backhand_2"), SubResource("fils_backhand_2_down"), SubResource("fils_backhand_2_up"), SubResource("jodar_forehand_2"), SubResource("jodar_forehand_2_down"), SubResource("jodar_forehand_2_up"), SubResource("fritz_forehand_2"), SubResource("fritz_forehand_2_down"), SubResource("fritz_forehand_2_up"), SubResource("jodar_serve_2"), SubResource("jodar_serve_2_bounce")])
+clips = Array[ExtResource("2_clip")]([SubResource("medvedev_forehand_3"), SubResource("medvedev_forehand_3_down"), SubResource("medvedev_forehand_3_up"), SubResource("fils_forehand_2"), SubResource("fils_forehand_2_down"), SubResource("fils_forehand_2_up"), SubResource("fritz_backhand_2"), SubResource("fritz_backhand_2_down"), SubResource("fritz_backhand_2_up"), SubResource("fils_forehand_3"), SubResource("fils_forehand_3_down"), SubResource("fils_forehand_3_up"), SubResource("fritz_backhand_3"), SubResource("fritz_backhand_3_down"), SubResource("fritz_backhand_3_up"), SubResource("fils_backhand_2"), SubResource("fils_backhand_2_down"), SubResource("fils_backhand_2_up"), SubResource("fritz_forehand_2"), SubResource("fritz_forehand_2_down"), SubResource("fritz_forehand_2_up")])

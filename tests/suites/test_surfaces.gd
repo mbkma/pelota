@@ -123,6 +123,27 @@ func test_every_tournament_has_a_look_of_its_own() -> void:
 		boards.append(info.venue.boards_path)
 
 
+## The same kind of court plays differently from tournament to tournament, but stays of its kind.
+func test_tournaments_have_courts_of_their_own() -> void:
+	var speeds: Dictionary[CourtSurface.Type, Vector2] = {}
+	var courts: Dictionary[Vector3, bool] = {}
+	for info in SeasonCalendar.load_calendar().events:
+		var court: CourtSurface = info.court_surface()
+		check_equal(court.type, info.surface, "%s: kind of court" % info.display_name)
+		check(court == info.court_surface(), "%s: the court is made once" % info.display_name)
+		courts[Vector3(court.speed_retention, court.restitution_hard, court.type)] = true
+		var speed: Vector2 = speeds.get(court.type, Vector2(INF, -INF))
+		speeds[court.type] = Vector2(
+			minf(speed.x, court.speed_retention), maxf(speed.y, court.speed_retention)
+		)
+	check(courts.size() >= 30, "%d different courts" % courts.size())
+	var clay: Vector2 = speeds[CourtSurface.Type.CLAY]
+	var hard: Vector2 = speeds[CourtSurface.Type.HARD]
+	var grass: Vector2 = speeds[CourtSurface.Type.GRASS]
+	check(clay.y < hard.x, "the fastest clay is slower than the slowest hard court")
+	check(hard.x < grass.x and hard.y < grass.y, "grass is faster than hard courts")
+
+
 func _bounce(surface: CourtSurface, velocity: Vector3, spin: Vector3) -> Vector3:
 	var ball: Ball = BALL_SCENE.instantiate()
 	ball.surface = surface

@@ -10,9 +10,11 @@
 [ext_resource type="Resource" uid="uid://8qpgsde8obog" path="res://scenes/player/racket/designs/babolat_pure_aero.tres" id="3_6ut4i"]
 [ext_resource type="Script" uid="uid://cm16m50fsryb1" path="res://scenes/player/player_stats_profile.gd" id="4_d64l8"]
 [ext_resource type="Texture2D" uid="uid://nny05gg36eqf" path="res://assets/textures/players/skin/olive.png" id="6_js0fl"]
-[ext_resource type="PackedScene" uid="uid://gx62enfvovh8" path="res://assets/models/players/generic_c/generic_c.glb" id="7_4cdmw"]
+[ext_resource type="PackedScene" path="res://assets/models/players/prizmic/prizmic.glb" id="7_4cdmw"]
 [ext_resource type="Resource" path="res://scenes/player/resources/return_styles/sway.tres" id="return_style"]
 [ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/jodar.tres" id="stroke_style"]
+[ext_resource type="Texture2D" path="res://assets/textures/players/faces/prizmic.png" id="face"]
+[ext_resource type="Texture2D" path="res://assets/textures/players/eyes/brown.png" id="eyes"]
 
 [sub_resource type="Resource" id="Resource_usnyc"]
 script = ExtResource("2_w1bjn")
@@ -32,9 +34,13 @@ accessory_color = Color(0.95, 0.95, 0.95, 1)
 
 [sub_resource type="Resource" id="Resource_ikc4o"]
 script = ExtResource("1_e3y85")
-hair_color = Color(0.2, 0.145, 0.115, 1)
+skin_tint = Color(0.840, 0.750, 0.740, 1)
+face_texture = ExtResource("face")
+body_hair = 0.4
+muscle_definition = 0.8
+hair_color = Color(0.220, 0.150, 0.110, 1)
 skin_texture = ExtResource("6_js0fl")
-eye_texture = ExtResource("1_46i47")
+eye_texture = ExtResource("eyes")
 kit = SubResource("Resource_usnyc")
 
 [sub_resource type="Resource" id="Resource_kasvp"]

@@ -10,6 +10,7 @@ var _info: TournamentInfo
 @onready var _surface_chip: ColorRect = %SurfaceChip
 @onready var _name_label: Label = %NameLabel
 @onready var _info_label: Label = %InfoLabel
+@onready var _play_label: Label = %PlayLabel
 @onready var _prize_label: Label = %PrizeLabel
 @onready var _state_label: Label = %StateLabel
 @onready var _enter_button: Button = %EnterButton
@@ -30,6 +31,7 @@ func show_event(season: Season, index: int) -> void:
 		"%s  |  %s  |  %s"
 		% [tr(category.display_name), tr(_info.court_surface().display_name), tr(_info.location)]
 	)
+	_play_label.text = _info.venue.play_text()
 	var defended: int = season.own_entry().previous_points[index]
 	_prize_label.text = (
 		tr("For the title: %d points, %s")

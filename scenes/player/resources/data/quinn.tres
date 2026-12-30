@@ -10,9 +10,11 @@
 [ext_resource type="Script" uid="uid://lol13m6x68fn" path="res://scenes/player/player_data.gd" id="3_pgtx3"]
 [ext_resource type="Script" uid="uid://cm16m50fsryb1" path="res://scenes/player/player_stats_profile.gd" id="4_8pilc"]
 [ext_resource type="Texture2D" uid="uid://bflvdevgxobnc" path="res://assets/textures/players/skin/olive_mature.png" id="6_farim"]
-[ext_resource type="PackedScene" uid="uid://cgcfd1h03a012" path="res://assets/models/players/generic_l/generic_l.glb" id="7_26oia"]
+[ext_resource type="PackedScene" path="res://assets/models/players/quinn/quinn.glb" id="7_26oia"]
 [ext_resource type="Resource" path="res://scenes/player/resources/return_styles/tall.tres" id="return_style"]
 [ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/fritz.tres" id="stroke_style"]
+[ext_resource type="Texture2D" path="res://assets/textures/players/faces/quinn.png" id="face"]
+[ext_resource type="Texture2D" path="res://assets/textures/players/eyes/blue.png" id="eyes"]
 
 [sub_resource type="Resource" id="Resource_qpbuu"]
 script = ExtResource("2_vcj5o")
@@ -32,9 +34,13 @@ accessory_color = Color(0.95, 0.95, 0.95, 1)
 
 [sub_resource type="Resource" id="Resource_tymr4"]
 script = ExtResource("1_l77qg")
-hair_color = Color(0.2, 0.145, 0.115, 1)
+body_hair = 0.25
+muscle_definition = 0.6
+skin_tint = Color(0.935, 0.929, 0.935, 1)
+face_texture = ExtResource("face")
+hair_color = Color(0.660, 0.500, 0.330, 1)
 skin_texture = ExtResource("6_farim")
-eye_texture = ExtResource("1_ygqlh")
+eye_texture = ExtResource("eyes")
 kit = SubResource("Resource_qpbuu")
 
 [sub_resource type="Resource" id="Resource_85y0n"]

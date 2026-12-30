@@ -27,6 +27,7 @@ wristbands = true
 
 [resource]
 script = ExtResource("1_script")
+muscle_definition = 0.75
 skin_texture = ExtResource("3_skin")
 skin_tint = Color(1.000, 1.000, 1.000, 1)
 face_texture = ExtResource("face")

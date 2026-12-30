@@ -99,6 +99,7 @@ With two people playing, press `X` on the keyboard during a match to switch betw
 - **Surfaces:** clay is slow and high and makes for long rallies, grass is fast and low. Balls and shoes leave marks, and clothes get sweaty and dirty.
 - **Training:** lessons for the first strokes and drills for serve targets, returns, volleys, smashes, passing shots and changing direction. Score points, win bronze, silver and gold, and beat your best result. Or let the ball machine feed you and practice in peace.
 - **Difficulty:** four levels of CPU opponents, from beginner to hard. They learn where you like to serve and hit, and go after your weaker side. Extra help with timing and positioning is in the gameplay options.
+- **The real ranking:** with an internet connection the game gets the current ATP ranking at every start, and tells you about new versions. Turn it off in the interface options; the game plays just as well offline.
 - **Languages:** English, German, Spanish and French.
 
 <br>

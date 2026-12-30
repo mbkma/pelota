@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://nskneqkrfngh" path="res://assets/textures/players/skin/light_2.png" id="5_u47fk"]
 [ext_resource type="Resource" path="res://scenes/player/resources/return_styles/wide.tres" id="return_style"]
 [ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/cobolli.tres" id="stroke_style"]
+[ext_resource type="Texture2D" path="res://assets/textures/players/faces/plain/generic_i.png" id="plain_face"]
 
 [sub_resource type="Resource" id="Resource_gf2j6"]
 script = ExtResource("2_s4g54")
@@ -34,6 +35,7 @@ headband = true
 
 [sub_resource type="Resource" id="Resource_u47fk"]
 script = ExtResource("1_t5qg2")
+plain_face_texture = ExtResource("plain_face")
 hair_color = Color(0.2, 0.145, 0.115, 1)
 skin_texture = ExtResource("5_u47fk")
 eye_texture = ExtResource("1_vxrpb")

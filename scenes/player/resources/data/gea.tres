@@ -10,9 +10,11 @@
 [ext_resource type="Resource" uid="uid://dqu5whex5485l" path="res://scenes/player/racket/designs/yonex_ezone.tres" id="3_f55ya"]
 [ext_resource type="Script" uid="uid://cm16m50fsryb1" path="res://scenes/player/player_stats_profile.gd" id="4_odaw3"]
 [ext_resource type="Texture2D" uid="uid://bflvdevgxobnc" path="res://assets/textures/players/skin/olive_mature.png" id="6_j18rs"]
-[ext_resource type="PackedScene" uid="uid://bh5jau03o336v" path="res://assets/models/players/generic_d/generic_d.glb" id="7_x0l40"]
+[ext_resource type="PackedScene" path="res://assets/models/players/gea/gea.glb" id="7_x0l40"]
 [ext_resource type="Resource" path="res://scenes/player/resources/return_styles/wide.tres" id="return_style"]
 [ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/fils.tres" id="stroke_style"]
+[ext_resource type="Texture2D" path="res://assets/textures/players/faces/gea.png" id="face"]
+[ext_resource type="Texture2D" path="res://assets/textures/players/eyes/green.png" id="eyes"]
 
 [sub_resource type="Resource" id="Resource_xalbk"]
 script = ExtResource("2_jauj5")
@@ -32,9 +34,12 @@ accessory_color = Color(0.95, 0.95, 0.95, 1)
 
 [sub_resource type="Resource" id="Resource_afnj1"]
 script = ExtResource("1_75b2o")
-hair_color = Color(0.13, 0.1, 0.09, 1)
+muscle_definition = 0.75
+skin_tint = Color(1.000, 0.886, 0.877, 1)
+face_texture = ExtResource("face")
+hair_color = Color(0.130, 0.090, 0.070, 1)
 skin_texture = ExtResource("6_j18rs")
-eye_texture = ExtResource("1_jauj5")
+eye_texture = ExtResource("eyes")
 kit = SubResource("Resource_xalbk")
 
 [sub_resource type="Resource" id="Resource_fdd55"]

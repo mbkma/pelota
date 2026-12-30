@@ -310,8 +310,6 @@
 [ext_resource type="Animation" path="res://scenes/player/animations/deminaur_serve_bounce.tres" id="210_deminaur_serve_bounce"]
 [ext_resource type="Animation" path="res://scenes/player/animations/deminaur_serve_2.tres" id="211_deminaur_serve_2"]
 [ext_resource type="Animation" path="res://scenes/player/animations/deminaur_serve_2_bounce.tres" id="212_deminaur_serve_2_bounce"]
-[ext_resource type="Animation" path="res://scenes/player/animations/shelton_backhand_slice_2.tres" id="213_shelton_backhand_slice_2"]
-[ext_resource type="Animation" path="res://scenes/player/animations/shelton_backhand_slice_2_down.tres" id="214_shelton_backhand_slice_2_down"]
 [ext_resource type="Animation" path="res://scenes/player/animations/federer_backhand_one_handed.tres" id="215_federer_backhand_one_handed"]
 [ext_resource type="Animation" path="res://scenes/player/animations/federer_forehand.tres" id="217_federer_forehand"]
 [ext_resource type="Animation" path="res://scenes/player/animations/federer_serve.tres" id="219_federer_serve"]
@@ -468,9 +466,13 @@
 [ext_resource type="Animation" path="res://scenes/player/animations/nakashima_serve_bounce.tres" id="374_nakashima_serve_bounce"]
 [ext_resource type="Animation" path="res://scenes/player/animations/vacherot_serve.tres" id="375_vacherot_serve"]
 [ext_resource type="Animation" path="res://scenes/player/animations/vacherot_serve_bounce.tres" id="376_vacherot_serve_bounce"]
+[ext_resource type="Animation" path="res://scenes/player/animations/jodar_backhand_slice.tres" id="377_jodar_backhand_slice"]
+[ext_resource type="Animation" path="res://scenes/player/animations/jodar_backhand_slice_down.tres" id="378_jodar_backhand_slice_down"]
 
 [resource]
 _data = {
+&"jodar_backhand_slice": ExtResource("377_jodar_backhand_slice"),
+&"jodar_backhand_slice_down": ExtResource("378_jodar_backhand_slice_down"),
 &"jodar_serve_2": ExtResource("369_jodar_serve_2"),
 &"jodar_serve_2_bounce": ExtResource("370_jodar_serve_2_bounce"),
 &"tien_serve_2": ExtResource("371_tien_serve_2"),
@@ -732,8 +734,6 @@ _data = {
 &"deminaur_serve_bounce": ExtResource("210_deminaur_serve_bounce"),
 &"deminaur_serve_2": ExtResource("211_deminaur_serve_2"),
 &"deminaur_serve_2_bounce": ExtResource("212_deminaur_serve_2_bounce"),
-&"shelton_backhand_slice_2": ExtResource("213_shelton_backhand_slice_2"),
-&"shelton_backhand_slice_2_down": ExtResource("214_shelton_backhand_slice_2_down"),
 &"backhand": ExtResource("15_backhand"),
 &"backhand_down": ExtResource("16_backhand_down"),
 &"backhand_slice": ExtResource("18_backhand_slice"),

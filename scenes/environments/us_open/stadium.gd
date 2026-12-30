@@ -307,7 +307,7 @@ func aim_ball_camera(target: Node3D) -> void:
 
 
 ## Gives each player's bench the player's equipment (`players` in team order): the spare rackets
-## show the player's racket, the bag is of its brand.
+## show the player's racket, the bag is the one that goes with it.
 func show_bench_equipment(players: Array[Player]) -> void:
 	for i in players.size():
 		_equip_bench(_benches[i], players[i].player_data.racket)
@@ -323,13 +323,13 @@ func show_random_bench_equipment() -> void:
 		_equip_bench(bench, designs.pick_random())
 
 
-## Shows `design` on the spare rackets of `bench` and the brand of it on its bag.
+## Shows `design` on the spare rackets of `bench` and its bag.
 func _equip_bench(bench: Node3D, design: RacketDesign) -> void:
 	for prop in bench.get_children():
 		if prop is Racket:
 			(prop as Racket).show_design(design)
 		elif prop is TennisBag:
-			(prop as TennisBag).brand = design.brand
+			(prop as TennisBag).design = design
 
 
 func start_serve_clocks() -> void:

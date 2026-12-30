@@ -49,7 +49,11 @@ static func show(player: Player, kind: Kind, timing: Variant, spread: ShotRisk.S
 			"%s\n%s"
 			% [
 				TranslationServer.translate(miss),
-				_miss_cause(miss, kind, timed, positioning, spread)
+				(
+					TranslationServer.translate("WIND")
+					if _is_blown_out(player)
+					else _miss_cause(miss, kind, timed, positioning, spread)
+				)
 			]
 		)
 		color = RATING_COLOR_BAD
@@ -100,6 +104,16 @@ static func predicted_miss(player: Player) -> String:
 			return "LONG"
 		return ""
 	return ""
+
+
+## Whether the ball `player` just hit, which misses, would have been in without the wind.
+static func _is_blown_out(player: Player) -> bool:
+	var target: Vector3 = player.queued_stroke.stroke_target
+	return (
+		not MatchConditions.current.is_calm()
+		and predicted_miss(player) != "NET"
+		and not MissMargin.is_out(target, player.global_position, false)
+	)
 
 
 ## What made a shot `miss` (see predicted_miss).

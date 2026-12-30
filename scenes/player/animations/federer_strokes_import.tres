@@ -3,33 +3,6 @@
 [ext_resource type="Script" uid="uid://b8hbrkn7o3y3c" path="res://scenes/player/rig/animation_set_import.gd" id="1_set"]
 [ext_resource type="Script" uid="uid://l46m2y770xo0" path="res://scenes/player/rig/animation_clip_import.gd" id="2_clip"]
 
-[sub_resource type="Resource" id="federer_backhand_one_handed"]
-script = ExtResource("2_clip")
-source = &"federer_backhand_one_handed_built"
-name = &"federer_backhand_one_handed"
-markers = Dictionary[StringName, float]({
-&"hit": 1.589,
-&"swing": 1.423
-})
-
-[sub_resource type="Resource" id="federer_backhand_one_handed_down"]
-script = ExtResource("2_clip")
-source = &"federer_backhand_one_handed_down_built"
-name = &"federer_backhand_one_handed_down"
-markers = Dictionary[StringName, float]({
-&"hit": 1.589,
-&"swing": 1.423
-})
-
-[sub_resource type="Resource" id="federer_backhand_one_handed_up"]
-script = ExtResource("2_clip")
-source = &"federer_backhand_one_handed_up_built"
-name = &"federer_backhand_one_handed_up"
-markers = Dictionary[StringName, float]({
-&"hit": 1.589,
-&"swing": 1.423
-})
-
 [sub_resource type="Resource" id="federer_forehand"]
 script = ExtResource("2_clip")
 source = &"federer_forehand_built"
@@ -76,25 +49,7 @@ markers = Dictionary[StringName, float]({
 &"drop": 0.167
 })
 
-[sub_resource type="Resource" id="federer_backhand_slice"]
-script = ExtResource("2_clip")
-source = &"federer_backhand_slice_built"
-name = &"federer_backhand_slice"
-markers = Dictionary[StringName, float]({
-&"hit": 1.3,
-&"swing": 1.2
-})
-
-[sub_resource type="Resource" id="federer_backhand_slice_down"]
-script = ExtResource("2_clip")
-source = &"federer_backhand_slice_down_built"
-name = &"federer_backhand_slice_down"
-markers = Dictionary[StringName, float]({
-&"hit": 1.3,
-&"swing": 1.2
-})
-
 [resource]
 script = ExtResource("1_set")
 output_dir = "res://scenes/player/animations"
-clips = Array[ExtResource("2_clip")]([SubResource("federer_backhand_one_handed"), SubResource("federer_backhand_one_handed_down"), SubResource("federer_backhand_one_handed_up"), SubResource("federer_forehand"), SubResource("federer_forehand_down"), SubResource("federer_forehand_up"), SubResource("federer_serve"), SubResource("federer_serve_bounce"), SubResource("federer_backhand_slice"), SubResource("federer_backhand_slice_down")])
+clips = Array[ExtResource("2_clip")]([SubResource("federer_forehand"), SubResource("federer_forehand_down"), SubResource("federer_forehand_up"), SubResource("federer_serve"), SubResource("federer_serve_bounce")])

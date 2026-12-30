@@ -395,6 +395,13 @@ text = "Modes"
 layout_mode = 2
 text = "How to Play"
 
+[node name="UpdateButton" type="Button" parent="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer" index="6"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+tooltip_text = "Opens the download page in your browser."
+text = "Get Version %s"
+
 [node name="VersionContainer" parent="VersionMargin" parent_id_path=PackedInt32Array(1732528471) index="0" unique_id=1603969262]
 modulate = Color(1, 1, 1, 0)
 
@@ -413,3 +420,4 @@ metadata/_edit_lock_ = true
 [connection signal="pressed" from="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer/ContinueMatchButton" to="." method="_on_continue_match_button_pressed"]
 [connection signal="pressed" from="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer/ModesButton" to="." method="_on_modes_button_pressed"]
 [connection signal="pressed" from="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer/HowToPlayButton" to="." method="_on_how_to_play_button_pressed"]
+[connection signal="pressed" from="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer/UpdateButton" to="." method="_on_update_button_pressed"]

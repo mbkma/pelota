@@ -30,7 +30,7 @@ var season: Season
 var resumed_match: SavedMatch
 ## Input device id per team; InputDevice.NO_DEVICE_ID means the team is AI controlled.
 var _match_input_devices: Array[int] = [InputDevice.NO_DEVICE_ID, InputDevice.NO_DEVICE_ID]
-## All players, best ranked first, unranked players last
+## All players (see get_players)
 var _players: Array[PlayerData] = []
 
 
@@ -38,16 +38,18 @@ func _ready() -> void:
 	for file_name in ResourceLoader.list_directory(CHARACTER_DATA_DIR):
 		if file_name.get_extension() == "tres":
 			_players.append(load(CHARACTER_DATA_DIR.path_join(file_name)))
-	_players.sort_custom(_ranked_before)
 
 
+## All players, best ranked first, unranked players last. The ranks change when the game gets the
+## real ranking (see OnlineUpdates).
 func get_players() -> Array[PlayerData]:
+	_players.sort_custom(_ranked_before)
 	return _players.duplicate()
 
 
 ## The players with an ATP ranking, best ranked first
 func get_ranked_players() -> Array[PlayerData]:
-	return _players.filter(func(p: PlayerData) -> bool: return p.rank > 0)
+	return get_players().filter(func(p: PlayerData) -> bool: return p.rank > 0)
 
 
 static func _ranked_before(a: PlayerData, b: PlayerData) -> bool:

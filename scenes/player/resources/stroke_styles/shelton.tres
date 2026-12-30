@@ -140,20 +140,8 @@ animation = &"shelton_serve_2"
 stroke_types = Array[int]([3])
 version = 1
 
-[sub_resource type="Resource" id="StrokeClip_shelton_backhand_slice_2"]
-script = ExtResource("2_clip")
-animation = &"shelton_backhand_slice_2"
-stroke_types = Array[int]([4])
-version = 1
-
-[sub_resource type="Resource" id="StrokeClip_shelton_backhand_slice_2_down"]
-script = ExtResource("2_clip")
-animation = &"shelton_backhand_slice_2_down"
-stroke_types = Array[int]([4])
-version = 1
-
 [resource]
 script = ExtResource("1_style")
-clips = Array[ExtResource("2_clip")]([SubResource("StrokeClip_shelton_forehand"), SubResource("StrokeClip_shelton_forehand_down"), SubResource("StrokeClip_shelton_forehand_up"), SubResource("StrokeClip_shelton_backhand"), SubResource("StrokeClip_shelton_backhand_down"), SubResource("StrokeClip_shelton_backhand_up"), SubResource("StrokeClip_shelton_serve"), SubResource("StrokeClip_shelton_forehand_volley"), SubResource("StrokeClip_shelton_forehand_volley_down"), SubResource("StrokeClip_shelton_forehand_volley_up"), SubResource("StrokeClip_shelton_backhand_volley"), SubResource("StrokeClip_shelton_backhand_volley_down"), SubResource("StrokeClip_shelton_backhand_volley_up"), SubResource("StrokeClip_shelton_backhand_slice"), SubResource("StrokeClip_shelton_backhand_slice_down"), SubResource("StrokeClip_shelton_forehand_drop"), SubResource("StrokeClip_shelton_forehand_drop_down"), SubResource("StrokeClip_shelton_backhand_drop"), SubResource("StrokeClip_shelton_backhand_drop_down"), SubResource("StrokeClip_shelton_forehand_2"), SubResource("StrokeClip_shelton_forehand_2_up"), SubResource("StrokeClip_shelton_forehand_2_down"), SubResource("StrokeClip_shelton_backhand_2"), SubResource("StrokeClip_shelton_backhand_2_up"), SubResource("StrokeClip_shelton_backhand_2_down"), SubResource("StrokeClip_shelton_serve_2"), SubResource("StrokeClip_shelton_backhand_slice_2"), SubResource("StrokeClip_shelton_backhand_slice_2_down")])
+clips = Array[ExtResource("2_clip")]([SubResource("StrokeClip_shelton_forehand"), SubResource("StrokeClip_shelton_forehand_down"), SubResource("StrokeClip_shelton_forehand_up"), SubResource("StrokeClip_shelton_backhand"), SubResource("StrokeClip_shelton_backhand_down"), SubResource("StrokeClip_shelton_backhand_up"), SubResource("StrokeClip_shelton_serve"), SubResource("StrokeClip_shelton_forehand_volley"), SubResource("StrokeClip_shelton_forehand_volley_down"), SubResource("StrokeClip_shelton_forehand_volley_up"), SubResource("StrokeClip_shelton_backhand_volley"), SubResource("StrokeClip_shelton_backhand_volley_down"), SubResource("StrokeClip_shelton_backhand_volley_up"), SubResource("StrokeClip_shelton_backhand_slice"), SubResource("StrokeClip_shelton_backhand_slice_down"), SubResource("StrokeClip_shelton_forehand_drop"), SubResource("StrokeClip_shelton_forehand_drop_down"), SubResource("StrokeClip_shelton_backhand_drop"), SubResource("StrokeClip_shelton_backhand_drop_down"), SubResource("StrokeClip_shelton_forehand_2"), SubResource("StrokeClip_shelton_forehand_2_up"), SubResource("StrokeClip_shelton_forehand_2_down"), SubResource("StrokeClip_shelton_backhand_2"), SubResource("StrokeClip_shelton_backhand_2_up"), SubResource("StrokeClip_shelton_backhand_2_down"), SubResource("StrokeClip_shelton_serve_2")])
 serve_bounce = &"shelton_serve_bounce"
 version_bounces = Array[StringName]([&"shelton_serve_2_bounce"])

@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://bh5jau03o336v" path="res://assets/models/players/generic_d/generic_d.glb" id="8_dx4w7"]
 [ext_resource type="Resource" path="res://scenes/player/resources/return_styles/sway.tres" id="return_style"]
 [ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/shelton.tres" id="stroke_style"]
+[ext_resource type="Texture2D" path="res://assets/textures/players/faces/plain/generic_d.png" id="plain_face"]
 
 [sub_resource type="Resource" id="Resource_phxkj"]
 script = ExtResource("2_la6q0")
@@ -33,6 +34,7 @@ wristbands = true
 
 [sub_resource type="Resource" id="Resource_khl8w"]
 script = ExtResource("1_24a2h")
+plain_face_texture = ExtResource("plain_face")
 hair_color = Color(0.13, 0.1, 0.09, 1)
 skin_texture = ExtResource("7_tymvw")
 eye_texture = ExtResource("1_o7vwa")

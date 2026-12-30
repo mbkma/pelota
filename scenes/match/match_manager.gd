@@ -323,6 +323,7 @@ func _place_player(
 ## Starts a point with the first serve. The serve must land on the far half, and the rally
 ## zone flips from there with every valid bounce.
 func _start_point() -> void:
+	MatchConditions.current.blow()
 	valid_serve_zone = (
 		Court.CourtRegion.BACK_SINGLES_BOX
 		if get_server().position.z > 0

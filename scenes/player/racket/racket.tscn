@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://wbct30tn41mu"]
 
 [ext_resource type="Script" uid="uid://dsp7ykchk1iae" path="res://scenes/player/racket/racket.gd" id="1_racket"]
-[ext_resource type="ArrayMesh" path="res://scenes/player/racket/racket_mesh.res" id="2_mesh"]
+[ext_resource type="ArrayMesh" path="res://assets/models/racket/box.obj" id="2_mesh"]
 [ext_resource type="Material" path="res://scenes/player/racket/racket_frame.tres" id="3_frame"]
+[ext_resource type="Material" path="res://scenes/player/racket/racket_strings.tres" id="6_strings"]
 
 [ext_resource type="Script" path="res://scenes/player/racket/racket_streak.gd" id="4_streak"]
 [ext_resource type="Material" path="res://scenes/tools/motion_streak.tres" id="5_streak"]
@@ -10,8 +11,11 @@
 [node name="Racket" type="MeshInstance3D" unique_id=1015481159 node_paths=PackedStringArray("sweet_spot", "butt")]
 gi_mode = 2
 mesh = ExtResource("2_mesh")
+surface_material_override/0 = ExtResource("6_strings")
+surface_material_override/1 = ExtResource("3_frame")
 script = ExtResource("1_racket")
 frame_material = ExtResource("3_frame")
+strings_material = ExtResource("6_strings")
 sweet_spot = NodePath("SweetSpot")
 butt = NodePath("Butt")
 

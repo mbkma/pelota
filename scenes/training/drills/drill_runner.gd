@@ -1,6 +1,8 @@
 ## Plays a drill (see Drill): gives the player one ball after the other, judges where the player
 ## hits them and counts the points. The balls come from the ball machine or from a partner played by
-## the CPU, who is on court only while a drill needs one.
+## the CPU, who is on court only while a drill needs one. In a rally drill the player and the
+## partner play on: every stroke of the player has a zone of its own (see DrillStep) and is judged
+## as it lands, and the rally goes on until its last stroke or a mistake.
 class_name DrillRunner
 extends Node
 
@@ -10,6 +12,10 @@ signal started(drill: Drill)
 signal ball_started(index: int)
 ## A ball is over and brought `gained` points: `headline` says how it went and `detail` why
 signal ball_judged(gained: int, headline: String, detail: String)
+## The player is to play `step` of a rally next
+signal step_started(step: DrillStep)
+## A stroke in a rally that goes on brought `gained` points (see ball_judged)
+signal step_judged(gained: int, headline: String, detail: String)
 ## A ball does not count and is played again
 signal ball_repeated(reason: String)
 ## All balls are played
@@ -33,6 +39,10 @@ const ZONE_TOLERANCE: float = 0.08
 ## Farthest (m) beside a zone a ball is told by how much it missed it
 const NEAR_MISS: float = 3.0
 const PARTNER_NET_DEPTH: float = 3.5
+## Distance (m) behind the baseline the partner of a rally waits at, and how far it goes to the side
+## the next ball is meant for, as a share of its distance from the middle
+const PARTNER_BASELINE_GAP: float = 1.2
+const PARTNER_LEAN: float = 0.75
 
 @export var session: TrainingSession
 @export var zone_scene: PackedScene
@@ -42,7 +52,7 @@ var points: int = 0
 ## Balls played
 var ball_index: int = 0
 
-## Plays with the player in return and passing drills, null otherwise
+## Plays with the player in return, passing and rally drills, null otherwise
 var _partner: Player = null
 var _ball: Ball = null
 ## Balls that are over; they fly on until the next one comes
@@ -58,6 +68,9 @@ var _is_right_shot: bool = false
 var _rating: String = ""
 var _quality: float = 0.0
 var _zones: Array[DrillZone] = []
+## Stroke of the rally the player is to play, and the points the rally has brought so far
+var _step_index: int = 0
+var _rally_points: int = 0
 
 @onready var _delay: Timer = $Delay
 @onready var _player: Player = session.player
@@ -89,11 +102,14 @@ func start(new_drill: Drill) -> void:
 	points = 0
 	ball_index = 0
 	session.place_ball_machine(Vector3(drill.machine.x, 0.0, -drill.machine.y) * _side())
-	if drill.kind == Drill.Kind.RETURN or drill.kind == Drill.Kind.PASSING:
+	_step_index = 0
+	if drill.is_rally() or drill.kind in [Drill.Kind.RETURN, Drill.Kind.PASSING]:
 		_add_partner()
 	_take_places()
 	_show_zones()
 	started.emit(drill)
+	if drill.is_rally():
+		step_started.emit(_step())
 	_delay.start(START_DELAY)
 
 
@@ -136,6 +152,9 @@ func get_opponent_position() -> Vector3:
 ## The zones of the ball played, on the court (x, z)
 func get_zone_areas() -> Array[Rect2]:
 	var areas: Array[Rect2] = []
+	if drill.is_rally():
+		areas.append(_to_court(_step().zone))
+		return areas
 	for zone in drill.active_zones(ball_index):
 		areas.append(_to_court(zone))
 	return areas
@@ -151,6 +170,8 @@ func _add_partner() -> void:
 	_partner.position = Vector3(0.0, 0.0, -GameConstants.COURT_LENGTH_HALF * _side())
 	session.add_child(_partner)
 	_player.opponent = _partner
+	if drill.is_rally():
+		_partner.set_warming_up(true)
 	_partner.ball_hit.connect(_on_partner_hit)
 	_partner.ball_spawned.connect(_on_ball_tossed)
 	_partner.get_lifecycle_bus().serve_completed.connect(_on_partner_served)
@@ -160,6 +181,9 @@ func _add_partner() -> void:
 func _partner_spot() -> Vector3:
 	if drill.kind == Drill.Kind.RETURN:
 		return _partner.get_serve_spot(session.get_serve_marker(_is_from_right(), -_side()))
+	if drill.is_rally():
+		var depth: float = GameConstants.COURT_LENGTH_HALF + PARTNER_BASELINE_GAP
+		return Vector3(_partner_home(), 0.0, -depth * _side())
 	return Vector3(0.0, 0.0, -PARTNER_NET_DEPTH * _side())
 
 
@@ -171,9 +195,32 @@ func _is_partner_walking() -> bool:
 	)
 
 
+## Where (m, along x) the partner of a rally waits for the ball of the step being played
+func _partner_home() -> float:
+	return _to_court(_step().zone).get_center().x * PARTNER_LEAN
+
+
+## Tells the partner of a rally where to play the ball after the step being played, and where to
+## wait for the one after it.
+func _instruct_partner() -> void:
+	var step: DrillStep = _step()
+	var partner := _partner.controller as WarmUpController
+	partner.aim_next(
+		Vector3(step.reply.x, 0.0, step.reply.y) * _side(), step.reply_speed, step.reply_clearance
+	)
+	if _step_index + 1 < drill.steps.size():
+		var next: DrillStep = drill.step(ball_index, _step_index + 1)
+		partner.home_x = _to_court(next.zone).get_center().x * PARTNER_LEAN
+
+
+## The stroke of the rally the player is to play
+func _step() -> DrillStep:
+	return drill.step(ball_index, _step_index)
+
+
 ## Sends everybody to where the next ball finds them; to serve and return they are put there.
 func _walk_to_places() -> void:
-	if drill.kind in [Drill.Kind.SERVE, Drill.Kind.RETURN]:
+	if drill.kind in [Drill.Kind.SERVE, Drill.Kind.RETURN, Drill.Kind.SERVE_RALLY]:
 		return
 	if _partner:
 		_partner.request_move_to(_partner_spot())
@@ -185,7 +232,7 @@ func _take_places() -> void:
 	if _partner:
 		_partner.place_at(_partner_spot())
 	match drill.kind:
-		Drill.Kind.SERVE:
+		Drill.Kind.SERVE, Drill.Kind.SERVE_RALLY:
 			_player.stop()
 			_player.place_to_serve(session.get_serve_marker(true, _side()))
 			_player.get_lifecycle_bus().set_phase(MatchLifecycleBus.Phase.IDLE)
@@ -208,10 +255,20 @@ func _next_ball() -> void:
 	_rating = ""
 	_quality = 0.0
 	_is_right_shot = false
+	_step_index = 0
+	_rally_points = 0
 	_show_zones()
 	ball_started.emit(ball_index)
+	if drill.is_rally():
+		step_started.emit(_step())
+		_partner.get_lifecycle_bus().set_phase(MatchLifecycleBus.Phase.RALLY)
 	match drill.kind:
 		Drill.Kind.SERVE:
+			_player.stop()
+			_player.place_to_serve(session.get_serve_marker(_is_from_right(), _side()))
+			_player.request_serve()
+		Drill.Kind.SERVE_RALLY:
+			_partner.place_at(_partner_spot())
 			_player.stop()
 			_player.place_to_serve(session.get_serve_marker(_is_from_right(), _side()))
 			_player.request_serve()
@@ -265,7 +322,8 @@ func _on_ball_tossed(ball: Ball) -> void:
 		return
 	_play(ball)
 	_player.set_active_ball(ball)
-	if _partner:
+	# The partner of a rally only watches the serve, until it is hit.
+	if _partner and not drill.is_rally():
 		_partner.set_active_ball(ball)
 
 
@@ -279,7 +337,10 @@ func _on_partner_hit() -> void:
 		return
 	var is_reply: bool = _hitter == _player
 	_hitter = _partner
-	if is_reply:
+	if drill.is_rally():
+		_ball_seconds = 0.0
+		_has_clipped_net = false
+	elif is_reply:
 		_judge(0, tr("CUT OFF"), tr("Your partner reached the ball"))
 
 
@@ -290,20 +351,37 @@ func _on_player_hit() -> void:
 	_ball_seconds = 0.0
 	_hit_speed_kmh = _ball.velocity.length() * 3.6
 	_is_right_shot = _matches(_player.queued_stroke)
-	if drill.kind == Drill.Kind.PASSING:
+	if drill.is_rally():
+		_instruct_partner()
+	if drill.kind == Drill.Kind.PASSING or drill.is_rally():
 		_partner.set_active_ball(_ball)
-	elif drill.kind == Drill.Kind.SERVE:
+	if _is_serving():
 		session.stadium.show_serve_speed(_ball)
 
 
+## Whether the player's stroke being played is a serve
+func _is_serving() -> bool:
+	return (
+		drill.kind == Drill.Kind.SERVE
+		or (drill.kind == Drill.Kind.SERVE_RALLY and _step_index == 0)
+	)
+
+
+## The stroke that counts now
+func _asked_shot() -> Drill.Shot:
+	return _step().shot if drill.is_rally() else drill.shot
+
+
 func _matches(stroke: Stroke) -> bool:
-	match drill.shot:
+	match _asked_shot():
 		Drill.Shot.VOLLEY:
 			return stroke.is_volley()
 		Drill.Shot.SMASH:
 			return stroke.is_smash()
 		Drill.Shot.LOB:
 			return stroke.is_lob()
+		Drill.Shot.SLICE:
+			return stroke.is_slice()
 	return true
 
 
@@ -318,13 +396,34 @@ func _on_net_clipped() -> void:
 
 func _on_ball_landed() -> void:
 	if _hitter == _player:
-		_judge_landing()
+		# In a rally the ball was in when it bounces again: the partner did not reach it.
+		if _ball.bounces_since_stroke == 1:
+			_judge_landing()
+		else:
+			_judge(drill.finish_points, tr("TOO GOOD"), tr("Your partner did not reach the ball"))
+	elif drill.is_rally() and _hitter == _partner and _ball.bounces_since_stroke == 1:
+		_check_partner_ball()
 	elif _hitter == _partner and _partner and _ball.bounces_since_stroke == 1:
 		_check_partner_serve()
 	elif _ball.bounces_since_stroke >= 2:
 		_judge(0, tr("MISSED"), tr("You did not reach the ball"))
-	elif drill.shot == Drill.Shot.VOLLEY or drill.shot == Drill.Shot.SMASH:
+	else:
+		_check_taken_early()
+
+
+## A ball to be volleyed or smashed must not bounce.
+func _check_taken_early() -> void:
+	if _asked_shot() in [Drill.Shot.VOLLEY, Drill.Shot.SMASH]:
 		_judge(0, tr("TOO LATE"), tr("Take the ball before it bounces"))
+
+
+## The rally is played again if the partner's ball is out.
+func _check_partner_ball() -> void:
+	var own_half: Court.CourtRegion = session.get_far_half(-_side())
+	if session.court.line_margin(_ball.position, _ball.impact, own_half) < 0.0:
+		_repeat(tr("PARTNER'S MISTAKE"))
+	else:
+		_check_taken_early()
 
 
 ## A serve of the partner that is not in is played again.
@@ -338,7 +437,7 @@ func _check_partner_serve() -> void:
 ## The first bounce of the player's ball decides.
 func _judge_landing() -> void:
 	var landing: Vector3 = _ball.last_bounce_position
-	var is_serve: bool = drill.kind == Drill.Kind.SERVE
+	var is_serve: bool = _is_serving()
 	var region: Court.CourtRegion = (
 		session.get_service_box(_is_from_right(), _side())
 		if is_serve
@@ -364,12 +463,28 @@ func _judge_landing() -> void:
 		var to_zone: float = _distance(areas[i], Vector2(landing.x, landing.z))
 		if to_zone <= ZONE_TOLERANCE:
 			_zones[i].flash()
-			_judge(drill.zone_points + bonus, tr("TARGET  %s") % speed, timing)
+			_judge_hit(drill.zone_points + bonus, tr("TARGET  %s") % speed, timing)
 			return
 		distance = minf(distance, to_zone)
 	if distance < NEAR_MISS:
 		timing = tr("%.1f m beside the target  -  %s") % [distance, timing]
-	_judge(drill.in_points + bonus, tr("IN  %s") % speed, timing)
+	_judge_hit(drill.in_points + bonus, tr("IN  %s") % speed, timing)
+
+
+## A ball that is in and counts: the end of it, or in a rally of one stroke, and the next follows.
+func _judge_hit(gained: int, headline: String, detail: String) -> void:
+	if not drill.is_rally():
+		_judge(gained, headline, detail)
+		return
+	if _step_index + 1 == drill.steps.size():
+		_judge(gained + drill.finish_points, tr("RALLY COMPLETE"), headline + "  -  " + detail)
+		return
+	points += gained
+	_rally_points += gained
+	step_judged.emit(gained, headline, detail)
+	_step_index += 1
+	_show_zones()
+	step_started.emit(_step())
 
 
 ## Tells how and why the player's ball missed the court.
@@ -393,13 +508,15 @@ func _judge_miss(landing: Vector3, is_serve: bool) -> void:
 
 
 func _wrong_shot_text() -> String:
-	match drill.shot:
+	match _asked_shot():
 		Drill.Shot.VOLLEY:
 			return tr("Only volleys count")
 		Drill.Shot.SMASH:
 			return tr("Only smashes count")
 		Drill.Shot.LOB:
 			return tr("Only lobs count")
+		Drill.Shot.SLICE:
+			return tr("Only slices count")
 	return ""
 
 
@@ -407,6 +524,7 @@ func _judge(gained: int, headline: String, detail: String) -> void:
 	_drop_ball()
 	points += gained
 	ball_index += 1
+	_step_index = 0
 	ball_judged.emit(gained, headline, detail)
 	if ball_index >= drill.balls:
 		_finish()
@@ -417,6 +535,9 @@ func _judge(gained: int, headline: String, detail: String) -> void:
 
 func _repeat(reason: String) -> void:
 	_drop_ball()
+	points -= _rally_points
+	_rally_points = 0
+	_step_index = 0
 	ball_repeated.emit(reason)
 	_delay.start(BALL_DELAY)
 	_walk_to_places()

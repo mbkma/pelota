@@ -31,6 +31,8 @@
 [ext_resource type="Script" path="res://scenes/player/rig/reach_modifier.gd" id="44_reach"]
 [ext_resource type="Script" path="res://scenes/player/rig/face_modifier.gd" id="45_face"]
 [ext_resource type="Script" path="res://scenes/player/cloth_motion.gd" id="46_cloth"]
+[ext_resource type="Script" path="res://scenes/player/cloth_bones.gd" id="47_bones"]
+[ext_resource type="Script" path="res://scenes/player/cloth_hang.gd" id="48_hang"]
 [ext_resource type="AudioStream" path="res://scenes/ball/sounds/bounce.tres" id="33_bounce"]
 [ext_resource type="Script" path="res://scenes/player/rig/final_pose.gd" id="34_final_pose"]
 [ext_resource type="PackedScene" uid="uid://bhlw3odyuyvhn" path="res://assets/models/props/teeth.glb" id="35_teeth"]
@@ -235,7 +237,25 @@ height = 0.016
 radial_segments = 8
 rings = 4
 
-[node name="Model" type="Node3D" unique_id=1656989274 node_paths=PackedStringArray("animator", "racket", "sweat_drops", "held_ball", "held_ball_bounce", "modifiers", "mirror_modifier", "final_pose", "cloth_motion")]
+[sub_resource type="Resource" id="ClothHang_shirt"]
+script = ExtResource("48_hang")
+stiffness = 1.4
+gravity = 1.0
+joint_radius = 0.008
+
+[sub_resource type="Resource" id="ClothHang_shorts"]
+script = ExtResource("48_hang")
+stiffness = 1.6
+gravity = 1.0
+joint_radius = 0.005
+
+[sub_resource type="Resource" id="ClothHang_sleeves"]
+script = ExtResource("48_hang")
+stiffness = 1.8
+gravity = 0.9
+joint_radius = 0.006
+
+[node name="Model" type="Node3D" unique_id=1656989274 node_paths=PackedStringArray("animator", "racket", "sweat_drops", "held_ball", "held_ball_bounce", "modifiers", "mirror_modifier", "final_pose", "cloth_motion", "cloth_bones")]
 physics_interpolation_mode = 2
 script = ExtResource("1_model")
 base_appearance = ExtResource("4_base")
@@ -259,6 +279,7 @@ modifiers = [NodePath("PoseTransitionModifier"), NodePath("RacketGripModifier"),
 mirror_modifier = NodePath("MirrorModifier")
 final_pose = NodePath("FinalPose")
 cloth_motion = NodePath("ClothMotion")
+cloth_bones = NodePath("ClothBones")
 
 [node name="Body" parent="." unique_id=833081922 instance=ExtResource("2_body")]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, 0)
@@ -349,12 +370,40 @@ model = NodePath("..")
 [node name="FinalPose" type="SkeletonModifier3D" parent="."]
 script = ExtResource("34_final_pose")
 
+[node name="ClothBones" type="SpringBoneSimulator3D" parent="." node_paths=PackedStringArray("hips_shape", "left_hip_shape", "right_hip_shape", "left_thigh_shape", "right_thigh_shape", "left_arm_shape", "right_arm_shape")]
+script = ExtResource("47_bones")
+shirt = SubResource("ClothHang_shirt")
+shorts = SubResource("ClothHang_shorts")
+sleeves = SubResource("ClothHang_sleeves")
+hips_shape = NodePath("Hips")
+left_hip_shape = NodePath("LeftHip")
+right_hip_shape = NodePath("RightHip")
+left_thigh_shape = NodePath("LeftThigh")
+right_thigh_shape = NodePath("RightThigh")
+left_arm_shape = NodePath("LeftArm")
+right_arm_shape = NodePath("RightArm")
+
+[node name="Hips" type="SpringBoneCollisionCapsule3D" parent="ClothBones"]
+
+[node name="LeftHip" type="SpringBoneCollisionCapsule3D" parent="ClothBones"]
+
+[node name="RightHip" type="SpringBoneCollisionCapsule3D" parent="ClothBones"]
+
+[node name="LeftThigh" type="SpringBoneCollisionCapsule3D" parent="ClothBones"]
+
+[node name="RightThigh" type="SpringBoneCollisionCapsule3D" parent="ClothBones"]
+
+[node name="LeftArm" type="SpringBoneCollisionCapsule3D" parent="ClothBones"]
+
+[node name="RightArm" type="SpringBoneCollisionCapsule3D" parent="ClothBones"]
+
 [node name="Teeth" parent="." node_paths=PackedStringArray("final_pose") instance=ExtResource("35_teeth")]
 script = ExtResource("36_teeth")
 final_pose = NodePath("../FinalPose")
 
-[node name="ClothMotion" type="Node" parent="." node_paths=PackedStringArray("model")]
+[node name="ClothMotion" type="Node" parent="." node_paths=PackedStringArray("model", "cloth_bones")]
 script = ExtResource("46_cloth")
+cloth_bones = NodePath("../ClothBones")
 model = NodePath("..")
 
 [connection signal="pose_changing" from="AnimationTree" to="PoseTransitionModifier" method="begin"]

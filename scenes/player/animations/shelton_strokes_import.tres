@@ -121,24 +121,6 @@ markers = Dictionary[StringName, float]({
 &"swing": 0.617
 })
 
-[sub_resource type="Resource" id="shelton_backhand_slice"]
-script = ExtResource("2_clip")
-source = &"shelton_backhand_slice_built"
-name = &"shelton_backhand_slice"
-markers = Dictionary[StringName, float]({
-&"hit": 0.7,
-&"swing": 0.617
-})
-
-[sub_resource type="Resource" id="shelton_backhand_slice_down"]
-script = ExtResource("2_clip")
-source = &"shelton_backhand_slice_down_built"
-name = &"shelton_backhand_slice_down"
-markers = Dictionary[StringName, float]({
-&"hit": 0.7,
-&"swing": 0.617
-})
-
 [sub_resource type="Resource" id="shelton_forehand_drop"]
 script = ExtResource("2_clip")
 source = &"shelton_forehand_drop_built"
@@ -188,4 +170,4 @@ markers = Dictionary[StringName, float]({
 [resource]
 script = ExtResource("1_set")
 output_dir = "res://scenes/player/animations"
-clips = Array[ExtResource("2_clip")]([SubResource("shelton_forehand"), SubResource("shelton_forehand_down"), SubResource("shelton_forehand_up"), SubResource("shelton_backhand"), SubResource("shelton_backhand_down"), SubResource("shelton_backhand_up"), SubResource("shelton_serve"), SubResource("shelton_serve_bounce"), SubResource("shelton_forehand_volley"), SubResource("shelton_forehand_volley_down"), SubResource("shelton_forehand_volley_up"), SubResource("shelton_backhand_volley"), SubResource("shelton_backhand_volley_down"), SubResource("shelton_backhand_volley_up"), SubResource("shelton_backhand_slice"), SubResource("shelton_backhand_slice_down"), SubResource("shelton_forehand_drop"), SubResource("shelton_forehand_drop_down"), SubResource("shelton_backhand_drop"), SubResource("shelton_backhand_drop_down")])
+clips = Array[ExtResource("2_clip")]([SubResource("shelton_forehand"), SubResource("shelton_forehand_down"), SubResource("shelton_forehand_up"), SubResource("shelton_backhand"), SubResource("shelton_backhand_down"), SubResource("shelton_backhand_up"), SubResource("shelton_serve"), SubResource("shelton_serve_bounce"), SubResource("shelton_forehand_volley"), SubResource("shelton_forehand_volley_down"), SubResource("shelton_forehand_volley_up"), SubResource("shelton_backhand_volley"), SubResource("shelton_backhand_volley_down"), SubResource("shelton_backhand_volley_up"), SubResource("shelton_forehand_drop"), SubResource("shelton_forehand_drop_down"), SubResource("shelton_backhand_drop"), SubResource("shelton_backhand_drop_down")])

@@ -10,9 +10,11 @@
 [ext_resource type="Script" uid="uid://lol13m6x68fn" path="res://scenes/player/player_data.gd" id="3_wo3sy"]
 [ext_resource type="Script" uid="uid://cm16m50fsryb1" path="res://scenes/player/player_stats_profile.gd" id="4_yh7o5"]
 [ext_resource type="Texture2D" uid="uid://c62f2lf7du1ci" path="res://assets/textures/players/skin/light.png" id="6_rqjsu"]
-[ext_resource type="PackedScene" uid="uid://risasfsh6kff" path="res://assets/models/players/griekspoor/griekspoor.glb" id="7_csxkl"]
+[ext_resource type="PackedScene" path="res://assets/models/players/griekspoor/griekspoor.glb" id="7_csxkl"]
 [ext_resource type="Resource" path="res://scenes/player/resources/return_styles/sway.tres" id="return_style"]
 [ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/fritz.tres" id="stroke_style"]
+[ext_resource type="Texture2D" path="res://assets/textures/players/faces/griekspoor.png" id="face"]
+[ext_resource type="Texture2D" path="res://assets/textures/players/eyes/bluegreen.png" id="eyes"]
 
 [sub_resource type="Resource" id="Resource_40utd"]
 script = ExtResource("2_o0ym0")
@@ -33,9 +35,12 @@ wristbands = true
 
 [sub_resource type="Resource" id="Resource_xdojk"]
 script = ExtResource("1_kp8ef")
-hair_color = Color(0.5, 0.38, 0.27, 1)
+muscle_definition = 0.75
+skin_tint = Color(0.860, 0.825, 0.840, 1)
+face_texture = ExtResource("face")
+hair_color = Color(0.420, 0.290, 0.190, 1)
 skin_texture = ExtResource("6_rqjsu")
-eye_texture = ExtResource("1_o0ym0")
+eye_texture = ExtResource("eyes")
 kit = SubResource("Resource_40utd")
 
 [sub_resource type="Resource" id="Resource_16f10"]

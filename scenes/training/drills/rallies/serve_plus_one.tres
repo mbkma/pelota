@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="Drill" format=3]
+
+[ext_resource type="Script" path="res://scenes/training/drills/drill.gd" id="1_drill"]
+[ext_resource type="Script" path="res://scenes/training/drills/drill_step.gd" id="2_step"]
+
+[sub_resource type="Resource" id="serve"]
+script = ExtResource("2_step")
+text = "Serve wide"
+zone = Rect2(-4.1, 3.4, 2.3, 3)
+reply = Vector2(0.3, 7.6)
+reply_speed = 19.0
+reply_clearance = 0.9
+
+[sub_resource type="Resource" id="strike"]
+script = ExtResource("2_step")
+text = "Into the open court"
+zone = Rect2(0.9, 5, 3.2, 6.8)
+
+[resource]
+script = ExtResource("1_drill")
+id = &"serve_plus_one"
+title = "Serve and First Strike"
+goal = "Serve wide, and play the return into the open court with your next stroke. You have one serve only."
+tip = "A serve out wide pulls the returner off the court. Get back into balance quickly after it: the short return comes to the middle."
+kind = 5
+balls = 8
+machine = Vector2(-7.5, 15)
+medals = Vector3i(22, 44, 66)
+steps = Array[ExtResource("2_step")]([SubResource("serve"), SubResource("strike")])

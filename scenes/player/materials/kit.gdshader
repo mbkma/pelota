@@ -7,7 +7,6 @@
 shader_type spatial;
 render_mode cull_disabled;
 
-#include "res://scenes/player/cloth_sway.gdshaderinc"
 #include "res://scenes/player/exertion.gdshaderinc"
 
 const int MAX_LOGOS = 4;
@@ -27,8 +26,6 @@ uniform float knit_strength : hint_range(0.0, 1.0) = 0.3;
 uniform float roughness : hint_range(0.0, 1.0) = 0.85;
 // Sheen of the fibers at grazing angles
 uniform float sheen : hint_range(0.0, 1.0) = 0.3;
-// Height (m, in the rest pose) the garment hangs loose from, and where its hem is; the same: not at all
-uniform vec2 loose_heights = vec2(0.0);
 // The logos on this garment (see KitLogo): shape (alpha), linear color and where they lie
 uniform int logo_count : hint_range(0, 4) = 0;
 uniform sampler2D logo_textures[MAX_LOGOS] : filter_linear_mipmap, repeat_disable;
@@ -49,10 +46,6 @@ varying vec3 rest_position;
 
 void vertex() {
 	rest_position = CUSTOM0.xyz;
-	if (loose_heights.x != loose_heights.y) {
-		float looseness = clamp((loose_heights.x - rest_position.y) / (loose_heights.x - loose_heights.y), 0.0, 1.0);
-		VERTEX = swayed(VERTEX, NORMAL, looseness * looseness);
-	}
 }
 
 void fragment() {
