@@ -17,6 +17,13 @@
 [ext_resource type="Resource" uid="uid://buhl2614pxm2h" path="res://scenes/training/drills/drills/serve_targets.tres" id="serve_targets"]
 [ext_resource type="Resource" uid="uid://clksr1msr4y4k" path="res://scenes/training/drills/drills/smashes.tres" id="smashes"]
 [ext_resource type="Resource" uid="uid://bs65pkyfsgayj" path="res://scenes/training/drills/drills/volleys.tres" id="volleys"]
+[ext_resource type="Resource" path="res://scenes/training/drills/reading/sit_up_balls.tres" id="sit_up_balls"]
+[ext_resource type="Resource" path="res://scenes/training/drills/reading/deep_balls.tres" id="deep_balls"]
+[ext_resource type="Resource" path="res://scenes/training/drills/reading/kicking_balls.tres" id="kicking_balls"]
+[ext_resource type="Resource" path="res://scenes/training/drills/reading/low_slices.tres" id="low_slices"]
+[ext_resource type="Resource" path="res://scenes/training/drills/reading/wide_balls.tres" id="wide_balls"]
+[ext_resource type="Resource" path="res://scenes/training/drills/reading/patience.tres" id="patience"]
+[ext_resource type="Resource" path="res://scenes/training/drills/reading/read_the_ball.tres" id="read_the_ball"]
 
 [sub_resource type="Resource" id="lessons"]
 script = ExtResource("2_set")
@@ -33,6 +40,11 @@ script = ExtResource("2_set")
 title = "Rallies"
 drills = Array[ExtResource("3_drill")]([ExtResource("cross_court_rally"), ExtResource("approach_and_volley"), ExtResource("serve_plus_one")])
 
+[sub_resource type="Resource" id="reading"]
+script = ExtResource("2_set")
+title = "Reading the Ball"
+drills = Array[ExtResource("3_drill")]([ExtResource("sit_up_balls"), ExtResource("deep_balls"), ExtResource("kicking_balls"), ExtResource("low_slices"), ExtResource("wide_balls"), ExtResource("patience"), ExtResource("read_the_ball")])
+
 [resource]
 script = ExtResource("1_catalog")
-sets = Array[ExtResource("2_set")]([SubResource("lessons"), SubResource("drills"), SubResource("rallies")])
+sets = Array[ExtResource("2_set")]([SubResource("lessons"), SubResource("reading"), SubResource("drills"), SubResource("rallies")])

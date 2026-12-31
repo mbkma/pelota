@@ -15,7 +15,7 @@
 [ext_resource type="Texture2D" path="res://assets/textures/players/kit/logos/asics.png" id="logo_asics"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/kit/logos/crossed_stripes.png" id="logo_crossed_stripes"]
 [ext_resource type="Resource" path="res://scenes/player/resources/return_styles/twirl.tres" id="return_style"]
-[ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/one_handed_all_court.tres" id="stroke_style"]
+[ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/musetti.tres" id="stroke_style"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/faces/musetti.png" id="face"]
 
 [sub_resource type="Resource" id="KitLogo_chest_left"]
@@ -118,5 +118,6 @@ return_style = ExtResource("return_style")
 first_return_depth = 4.0
 second_return_depth = 2.8
 racket = ExtResource("3_yvh2n")
+grip_color = Color(0.42, 0.63, 0.81, 1)
 name_call = ExtResource("2_2fntj")
 fact = "He won the bronze medal at the Paris Olympics in 2024."

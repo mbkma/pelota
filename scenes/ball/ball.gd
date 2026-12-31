@@ -57,10 +57,11 @@ const NET_REBOUND: float = 0.1
 const WALL_BOUNCE_RETENTION: float = 0.3
 
 # Look of the turning ball (visual only, the flight uses `spin`): rate at full spin on a fast
-# ball (a heavy topspin forehand turns at about 3000 rpm), share of it a slow ball keeps, and the
+# ball (a tracked ATP forehand turns at ~2800 rpm, a backhand at ~1950, which is about 0.6 and
+# 0.42 of full spin), share of it a slow ball keeps, and the
 # ball speed (m/s) for the full rate. On a bounce the felt grips the court and pulls the ball
 # toward rolling by BOUNCE_ROLL_GRIP; in the air the spin slowly decays (share lost per second).
-const SPIN_RATE_MAX: float = 3000.0 * TAU / 60.0
+const SPIN_RATE_MAX: float = 5000.0 * TAU / 60.0
 const SPIN_RATE_SLOW_SHARE: float = 0.4
 const SPIN_RATE_FULL_SPEED: float = 40.0
 const BOUNCE_ROLL_GRIP: float = 0.6

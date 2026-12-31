@@ -224,6 +224,7 @@ func watch_shot(is_serve: bool) -> void:
 		if stroke.is_forehand()
 		else AiPointContext.BallSide.BACKHAND
 	)
+	_strategy.memory.see_height(stroke.choice == Stroke.Choice.HIGH)
 	if absf(landing.x) > MIDDLE_WIDTH:
 		_strategy.memory.see_shot(
 			ball_side, signf(landing.x) != signf(player.ball.global_position.x)
@@ -361,13 +362,15 @@ func _commit() -> void:
 	_log_stroke("Committed", _pending_stroke)
 
 
-## How early the AI takes the ball in `window`: by its play style, and early for a short ball.
+## How early the AI takes the ball in `window`: by its play style, and early for a short
+## ball or a high one it waited for.
 func _choose_earliness(window: ContactWindow) -> float:
 	var earliness: float = lerpf(EARLINESS.x, EARLINESS.y, player.player_data.play_style.aggression)
 	earliness += randf_range(-EARLINESS_VARIATION, EARLINESS_VARIATION)
 	var short_ball: float = clampf(
 		inverse_lerp(SHORT_BALL_DEPTH.x, SHORT_BALL_DEPTH.y, window.early_depth), 0.0, 1.0
 	)
+	short_ball = maxf(short_ball, _strategy.memory.expected_high_ball())
 	earliness = lerpf(earliness, SHORT_BALL_EARLINESS, short_ball)
 	return clampf(earliness, 0.0, 1.0)
 

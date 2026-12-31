@@ -15,6 +15,7 @@ enum Place {
 	SHORTS_RIGHT,
 	CAP_FRONT,
 	SHOE_OUTSIDES,
+	HEADBAND_FRONT,
 }
 
 ## Garment (mesh slot of the body) of each place
@@ -29,6 +30,7 @@ const SLOTS: Dictionary[Place, StringName] = {
 	Place.SHORTS_RIGHT: &"Shorts",
 	Place.CAP_FRONT: &"Cap",
 	Place.SHOE_OUTSIDES: &"Shoes",
+	Place.HEADBAND_FRONT: &"Headband",
 }
 ## Middle of each place (m) in the rest positions of the garments, which are those of the default
 ## body (see player_body_import.gd; x to its left, y up, z ahead)
@@ -43,6 +45,7 @@ const POSITIONS: Dictionary[Place, Vector3] = {
 	Place.SHORTS_RIGHT: Vector3(-0.133, 0.76, 0.1),
 	Place.CAP_FRONT: Vector3(0.0, 1.831, 0.1),
 	Place.SHOE_OUTSIDES: Vector3(0.0, 0.052, 0.075),
+	Place.HEADBAND_FRONT: Vector3(0.0, 1.837, 0.14),
 }
 ## Direction each place faces; the logo shows on the cloth turned toward it
 const FACINGS: Dictionary[Place, Vector3] = {
@@ -56,6 +59,7 @@ const FACINGS: Dictionary[Place, Vector3] = {
 	Place.SHORTS_RIGHT: Vector3(0, 0, 1),
 	Place.CAP_FRONT: Vector3(0, 0, 1),
 	Place.SHOE_OUTSIDES: Vector3(1, 0, 0),
+	Place.HEADBAND_FRONT: Vector3(0, 0, 1),
 }
 
 @export var texture: Texture2D

@@ -14,7 +14,7 @@
 [ext_resource type="Script" path="res://scenes/player/kit/kit_logo.gd" id="logo_script"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/kit/logos/swoosh.png" id="logo_swoosh"]
 [ext_resource type="Resource" path="res://scenes/player/resources/return_styles/sway.tres" id="return_style"]
-[ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/zverev.tres" id="stroke_style"]
+[ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/khachanov.tres" id="stroke_style"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/faces/khachanov.png" id="face"]
 
 [sub_resource type="Resource" id="KitLogo_chest_left"]

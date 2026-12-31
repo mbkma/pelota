@@ -27,6 +27,11 @@ enum Shot {
 	SMASH,
 	LOB,
 	SLICE,
+	## High and heavy over the net
+	HIGH,
+	## Any topspin shot but an attack
+	RALLY,
+	ATTACK,
 }
 
 enum Medal { NONE, BRONZE, SILVER, GOLD }
@@ -74,6 +79,14 @@ enum Medal { NONE, BRONZE, SILVER, GOLD }
 ## Points on top for a rally played to its end
 @export_range(0, 10) var finish_points: int = 3
 
+@export_group("Reading the ball")
+## The good answers to the balls; only they bring the points of a zone
+@export var choices: Array[DrillChoice] = []
+## Why the other answers are none
+@export_multiline var wrong_choice: String
+## Drills whose balls come mixed up, in place of own ones: where to hit is not shown then
+@export var mix: Array[Drill] = []
+
 @export_group("Points")
 @export var in_points: int = 1
 @export var zone_points: int = 3
@@ -111,7 +124,29 @@ static func points_text(points: int) -> String:
 func max_points() -> int:
 	if is_rally():
 		return balls * (steps.size() * (zone_points + perfect_points) + finish_points)
-	return balls * ((zone_points if zones else in_points) + perfect_points)
+	var has_targets: bool = zones or choices or mix
+	return balls * ((zone_points if has_targets else in_points) + perfect_points)
+
+
+## Whether `stroke` is a `shot`
+static func is_shot(shot_asked: Shot, stroke: Stroke) -> bool:
+	var is_topspin: bool = not (
+		stroke.is_volley() or stroke.is_slice() or stroke.is_drop() or stroke.is_lob()
+	)
+	match shot_asked:
+		Shot.VOLLEY:
+			return stroke.is_volley()
+		Shot.SMASH:
+			return stroke.is_smash()
+		Shot.LOB:
+			return stroke.is_lob()
+		Shot.SLICE:
+			return stroke.is_slice()
+		Shot.HIGH:
+			return is_topspin and stroke.choice == Stroke.Choice.HIGH
+		Shot.RALLY:
+			return is_topspin and stroke.choice != Stroke.Choice.ATTACK
+	return shot_asked == Shot.ANY or (is_topspin and stroke.choice == Stroke.Choice.ATTACK)
 
 
 ## Whether the player and a partner play rallies

@@ -112,5 +112,6 @@ return_style = ExtResource("return_style")
 first_return_depth = 1.6
 second_return_depth = 0.8
 racket = ExtResource("3_t3q1t")
+grip_color = Color(0.42, 0.63, 0.81, 1)
 name_call = ExtResource("2_31lfd")
 fact = "His mother, Kathy May, was a top ten player herself."

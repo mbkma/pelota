@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" path="res://assets/models/players/moutet/moutet.glb" id="7_tc3h2"]
 [ext_resource type="Resource" path="res://scenes/player/resources/return_styles/tall.tres" id="return_style"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/faces/moutet.png" id="face"]
+[ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/moutet.tres" id="stroke_style"]
 
 [sub_resource type="Resource" id="Resource_wqsc6"]
 script = ExtResource("2_cs1nq")
@@ -89,3 +90,4 @@ first_return_depth = 1.3
 second_return_depth = 0.4
 racket = ExtResource("3_f53tn")
 name_call = ExtResource("2_is3tx")
+stroke_style = ExtResource("stroke_style")

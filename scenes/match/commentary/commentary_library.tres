@@ -575,14 +575,16 @@
 [ext_resource type="AudioStream" path="res://assets/sounds/commentary/names/vukic_excited.ogg" id="clip_568"]
 [ext_resource type="AudioStream" path="res://assets/sounds/commentary/names/walton_normal.ogg" id="clip_569"]
 [ext_resource type="AudioStream" path="res://assets/sounds/commentary/names/walton_excited.ogg" id="clip_570"]
-[ext_resource type="AudioStream" path="res://assets/sounds/commentary/names/wong_normal.ogg" id="clip_571"]
-[ext_resource type="AudioStream" path="res://assets/sounds/commentary/names/wong_excited.ogg" id="clip_572"]
-[ext_resource type="AudioStream" path="res://assets/sounds/commentary/names/wu_normal.ogg" id="clip_573"]
-[ext_resource type="AudioStream" path="res://assets/sounds/commentary/names/wu_excited.ogg" id="clip_574"]
-[ext_resource type="AudioStream" path="res://assets/sounds/commentary/names/zheng_normal.ogg" id="clip_575"]
-[ext_resource type="AudioStream" path="res://assets/sounds/commentary/names/zheng_excited.ogg" id="clip_576"]
-[ext_resource type="AudioStream" path="res://assets/sounds/commentary/names/zverev_normal.ogg" id="clip_577"]
-[ext_resource type="AudioStream" path="res://assets/sounds/commentary/names/zverev_excited.ogg" id="clip_578"]
+[ext_resource type="AudioStream" path="res://assets/sounds/commentary/names/wawrinka_normal.ogg" id="clip_571"]
+[ext_resource type="AudioStream" path="res://assets/sounds/commentary/names/wawrinka_excited.ogg" id="clip_572"]
+[ext_resource type="AudioStream" path="res://assets/sounds/commentary/names/wong_normal.ogg" id="clip_573"]
+[ext_resource type="AudioStream" path="res://assets/sounds/commentary/names/wong_excited.ogg" id="clip_574"]
+[ext_resource type="AudioStream" path="res://assets/sounds/commentary/names/wu_normal.ogg" id="clip_575"]
+[ext_resource type="AudioStream" path="res://assets/sounds/commentary/names/wu_excited.ogg" id="clip_576"]
+[ext_resource type="AudioStream" path="res://assets/sounds/commentary/names/zheng_normal.ogg" id="clip_577"]
+[ext_resource type="AudioStream" path="res://assets/sounds/commentary/names/zheng_excited.ogg" id="clip_578"]
+[ext_resource type="AudioStream" path="res://assets/sounds/commentary/names/zverev_normal.ogg" id="clip_579"]
+[ext_resource type="AudioStream" path="res://assets/sounds/commentary/names/zverev_excited.ogg" id="clip_580"]
 
 [sub_resource type="Resource" id="line_1"]
 script = ExtResource("line")
@@ -4108,6 +4110,11 @@ script = ExtResource("name")
 normal = ExtResource("clip_577")
 excited = ExtResource("clip_578")
 
+[sub_resource type="Resource" id="name_131"]
+script = ExtResource("name")
+normal = ExtResource("clip_579")
+excited = ExtResource("clip_580")
+
 [resource]
 script = ExtResource("library")
 events = Dictionary[StringName, ExtResource("set")]({
@@ -4313,8 +4320,9 @@ names = Dictionary[String, ExtResource("name")]({
 "Otto Virtanen": SubResource("name_124"),
 "Aleksandar Vukic": SubResource("name_125"),
 "Adam Walton": SubResource("name_126"),
-"Coleman Wong": SubResource("name_127"),
-"Yibing Wu": SubResource("name_128"),
-"Michael Zheng": SubResource("name_129"),
-"Alexander Zverev": SubResource("name_130")
+"Stan Wawrinka": SubResource("name_127"),
+"Coleman Wong": SubResource("name_128"),
+"Yibing Wu": SubResource("name_129"),
+"Michael Zheng": SubResource("name_130"),
+"Alexander Zverev": SubResource("name_131")
 })

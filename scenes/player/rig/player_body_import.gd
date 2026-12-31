@@ -29,6 +29,7 @@ const REST_POSITION_SLOTS: Array[StringName] = [
 	&"Socks",
 	&"Shoes",
 	&"Cap",
+	&"Headband",
 ]
 ## The garments whose vertex colors say where the skin is under them (see cloth_fit.py)
 const CLOTH_SLOTS: Array[StringName] = [&"Shirt", &"Shorts"]

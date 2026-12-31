@@ -8,6 +8,7 @@
 [ext_resource type="Script" path="res://scenes/player/kit/kit_logo.gd" id="logo_script"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/kit/logos/swoosh.png" id="logo_swoosh"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/faces/alcaraz.png" id="face"]
+[ext_resource type="Resource" path="res://scenes/player/resources/kits/alcaraz_coral.tres" id="kit_coral"]
 
 [sub_resource type="Resource" id="KitLogo_chest_left"]
 script = ExtResource("logo_script")
@@ -32,6 +33,7 @@ width = 0.11
 
 [sub_resource type="Resource" id="Resource_kit"]
 script = ExtResource("2_kit")
+display_name = "Violet and Lime"
 shirt_pattern = ExtResource("kit_shirt_collar")
 shirt_color = Color(0.13, 0.11, 0.25, 1)
 shirt_second_color = Color(0.8, 0.94, 0.12, 1)
@@ -58,3 +60,4 @@ face_texture = ExtResource("face")
 eye_texture = ExtResource("4_eyes")
 hair_color = Color(0.19, 0.145, 0.12, 1)
 kit = SubResource("Resource_kit")
+other_kits = Array[ExtResource("2_kit")]([ExtResource("kit_coral")])

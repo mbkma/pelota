@@ -56,6 +56,8 @@ const FAST_BALL_SPEED: Vector2 = Vector2(13.0, 20.0)
 const FAST_BALL_CONTROL_LOSS: Vector2 = Vector2(0.7, 0.35)
 ## Share of the control a deep, fast or early taken ball takes away that a lob gets back
 const LOB_RELIEF: float = 0.6
+## Share of the control a shot loses that asks for a lot more than the ball allows (see ReadShot)
+const STRAIN_CONTROL_LOSS: float = 0.7
 ## Above 1 the control of a smash falls faster than its positioning
 const SMASH_CONTROL_EXPONENT: float = 1.5
 ## Share of its pace a smash from deep in the court keeps
@@ -79,6 +81,14 @@ static func apply(
 		var put_away_share: float = volley_put_away_share(ball.global_position.y)
 		_apply_volley_contact(stroke, ball)
 		_apply_control(stroke, ball, positioning_quality, put_away_share)
+		return
+
+	if stroke.is_read:
+		# The ball has had its say (see BallLimits): an attack keeps its pace and misses instead.
+		var loss: float = 0.0
+		if stroke.choice != Stroke.Choice.ATTACK:
+			loss = STRAIN_CONTROL_LOSS * stroke.strain
+		_apply_control(stroke, ball, positioning_quality * (1.0 - loss), 1.0)
 		return
 
 	var stamina: float = player.get_stamina_ratio()

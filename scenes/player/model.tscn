@@ -361,9 +361,10 @@ model = NodePath("..")
 right_grip = ExtResource("41_right")
 left_grip = ExtResource("42_left")
 
-[node name="ReachModifier" type="SkeletonModifier3D" parent="." node_paths=PackedStringArray("model")]
+[node name="ReachModifier" type="SkeletonModifier3D" parent="." node_paths=PackedStringArray("model", "grip")]
 script = ExtResource("44_reach")
 model = NodePath("..")
+grip = NodePath("../RacketGripModifier")
 
 [node name="FaceModifier" type="SkeletonModifier3D" parent="." node_paths=PackedStringArray("model")]
 script = ExtResource("45_face")

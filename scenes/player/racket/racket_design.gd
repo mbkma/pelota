@@ -10,7 +10,7 @@ enum Brand { HEAD, TECNIFIBRE, WILSON, BABOLAT, YONEX, DUNLOP, DIADEM }
 @export var model: String = ""
 ## The racket's shape: a box beam, a round (aero) one, or a head with a square top (isometric)
 @export var mesh: ArrayMesh
-## The paint of the frame and the grip; its alpha is how metallic they are (see
+## The paint of the frame and the white overgrip; its alpha is how metallic they are (see
 ## pelota-files/racket/make_rackets.py)
 @export var frame_texture: Texture2D
 @export var strings_texture: Texture2D

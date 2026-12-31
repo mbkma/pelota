@@ -16,6 +16,8 @@
 [ext_resource type="Texture2D" path="res://assets/textures/players/faces/shelton.png" id="face"]
 [ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/shelton.tres" id="shelton_style"]
 [ext_resource type="Resource" path="res://scenes/player/resources/return_styles/sway.tres" id="return_style"]
+[ext_resource type="Resource" path="res://scenes/player/resources/kits/shelton_yellow.tres" id="kit_yellow"]
+[ext_resource type="Resource" path="res://scenes/player/resources/kits/shelton_red.tres" id="kit_red"]
 
 [sub_resource type="Resource" id="KitLogo_chest_left"]
 script = ExtResource("logo_script")
@@ -40,6 +42,7 @@ width = 0.05
 
 [sub_resource type="Resource" id="Resource_q866s"]
 script = ExtResource("2_s0nh3")
+display_name = "White and Lavender"
 shirt_pattern = ExtResource("kit_shirt_collar")
 shirt_color = Color(0.95, 0.95, 0.95, 1)
 shirt_second_color = Color(0.72, 0.76, 0.92, 1)
@@ -65,6 +68,7 @@ skin_tint = Color(0.845, 0.832, 0.843, 1)
 skin_texture = ExtResource("7_w3qm7")
 eye_texture = ExtResource("1_bsx1l")
 kit = SubResource("Resource_q866s")
+other_kits = Array[ExtResource("2_s0nh3")]([ExtResource("kit_yellow"), ExtResource("kit_red")])
 
 [sub_resource type="Resource" id="Resource_eas61"]
 script = ExtResource("2_q40ml")

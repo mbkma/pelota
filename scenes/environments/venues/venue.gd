@@ -81,8 +81,13 @@ const WIND_NAMES: Dictionary[float, String] = {1.3: "Calm", 2.3: "Light wind", 5
 @export_range(0.0, 1.0, 0.05) var press_share: float = 1.0
 ## Whether there is a closed roof: the lamps are always on
 @export var is_indoor: bool = false
+## Whether the players have to wear white here
+@export var is_all_white: bool = false
 ## Whether it is a training ground: without clocks, panels and TV cameras
 @export var is_practice: bool = false
+## Where the cameras behind the baselines stand (see MatchCameras.set_up); null for the places in
+## the stadium scene, which are in the stands of a big stadium
+@export var camera_places: PackedScene
 ## Where the floodlight in the corner towards +x and +z is; the other three mirror it.
 @export_custom(PROPERTY_HINT_NONE, "suffix:m") var floodlight_position := Vector3(27, 37.5, 33)
 

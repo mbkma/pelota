@@ -12,17 +12,26 @@ var position: Variant = null
 var position_range := PackedVector3Array()
 ## Whether the ball lands behind the player: a lob it has to run after
 var lands_behind: bool = false
+## Side the player turns to for the ball (see expected_stroke), null until it does
+var _forehand_side: Variant = null
 var _placed: bool = false
 
 
-## Places it for the ball coming in to the player of `controller`, unless it already is.
-func place(controller: Controller) -> void:
+## Places it for the ball coming in to the player of `controller`, unless it already is. A player
+## who hits by reading the ball (`by_reading`) may take it higher on the rise or give more ground.
+func place(controller: Controller, by_reading: bool = false) -> void:
 	if _placed:
 		return
 	clear()
 	_placed = true
 	var trajectory: Array[TrajectoryStep] = controller.player.ball.predict_trajectory()
 	window = controller.contact_window(trajectory)
+	if by_reading and window:
+		window = controller.contact_window(
+			trajectory, Controller.MAX_RETREAT, ReadShot.STEP_IN_HEIGHT, false
+		)
+		var farther: ContactWindow = controller.contact_window(trajectory, ReadShot.GIVE_GROUND)
+		window.late_depth = maxf(window.late_depth, farther.late_depth)
 	for landing in trajectory:
 		if landing.bounces == 1:
 			lands_behind = absf(landing.point.z) > absf(controller.player.global_position.z)
@@ -42,4 +51,48 @@ func clear() -> void:
 	position = null
 	position_range = PackedVector3Array()
 	lands_behind = false
+	_forehand_side = null
 	_placed = false
+
+
+## The groundstroke `player` turns for before it has decided how to play the ball met at `step`
+## (null if it cannot be met); null for a volley, which has no turn.
+func expected_stroke(player: Player, step: TrajectoryStep) -> Stroke:
+	if not step or step.is_volley_contact():
+		return null
+	var side: float = (step.point - player.global_position).dot(player.model.forehand_direction())
+	if _forehand_side == null or absf(side) > HumanController.SIDE_SWITCH_MARGIN:
+		_forehand_side = side > 0.0
+	return HumanController.STROKES.create_rally_stroke(
+		player, step, InputDevice.Action.STRIKE, _forehand_side
+	)
+
+
+## Whether the ball moves toward the baseline of `player` and has not passed the player yet.
+func is_incoming(player: Player) -> bool:
+	var ball: Ball = player.ball
+	if not is_instance_valid(ball):
+		return false
+	var own_side: float = signf(player.global_position.z)
+	var ball_in_front: bool = (ball.global_position.z - player.global_position.z) * own_side < 0.0
+	return ball.velocity.z * own_side > 0.0 and (ball_in_front or _flies_overhead(ball))
+
+
+## Whether the ball is between `player` and its own baseline: it got past the player.
+func has_passed(player: Player) -> bool:
+	var ball: Ball = player.ball
+	if not is_instance_valid(ball):
+		return true
+	var own_side: float = signf(player.global_position.z)
+	var is_behind: bool = (ball.global_position.z - player.global_position.z) * own_side > 0.0
+	return is_behind and not _flies_overhead(ball)
+
+
+## Whether a ball behind the player can still be played farther back (a lob it runs after).
+func _flies_overhead(ball: Ball) -> bool:
+	return (
+		window != null
+		and lands_behind
+		and ball.bounces_since_stroke <= 1
+		and absf(ball.global_position.z) < window.late_depth
+	)

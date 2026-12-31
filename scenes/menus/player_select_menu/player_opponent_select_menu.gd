@@ -33,6 +33,8 @@ var _own_player: PlayerData
 
 @onready var player_option_button: OptionButton = %PlayerOptionButton
 @onready var opponent_option_button: OptionButton = %OpponentOptionButton
+@onready var player_outfit_button: OptionButton = %PlayerOutfitButton
+@onready var opponent_outfit_button: OptionButton = %OpponentOutfitButton
 @onready var player1_header_label: Label = %Player1HeaderLabel
 @onready var player2_header_label: Label = %Player2HeaderLabel
 @onready var player1_control_label: Label = %Player1ControlLabel
@@ -79,8 +81,14 @@ func _ready() -> void:
 	device_lanes.character_step_requested.connect(_cycle_character)
 	player_option_button.item_selected.connect(_on_player_selected.unbind(1))
 	opponent_option_button.item_selected.connect(_on_opponent_selected.unbind(1))
-	player_option_button.get_popup().popup_hide.connect(_update_start_focus)
-	opponent_option_button.get_popup().popup_hide.connect(_update_start_focus)
+	player_outfit_button.item_selected.connect(_on_outfit_selected.bind(player_option_button))
+	opponent_outfit_button.item_selected.connect(_on_outfit_selected.bind(opponent_option_button))
+	night_session_button.toggled.connect(_refresh_previews.unbind(1))
+	venue_button.item_selected.connect(_refresh_previews.unbind(1))
+	for button: OptionButton in [
+		player_option_button, opponent_option_button, player_outfit_button, opponent_outfit_button
+	]:
+		button.get_popup().popup_hide.connect(_update_start_focus)
 	_refresh_view()
 	_refresh_control_labels()
 
@@ -285,10 +293,40 @@ func _refresh_view() -> void:
 
 	selected_player_label.text = _player_summary(player)
 	selected_opponent_label.text = _player_summary(opponent)
-	player_preview.show_player(player)
-	if not _picks_one_player():
-		opponent_preview.show_player(opponent)
+	_populate_outfits(player_outfit_button, player)
+	_populate_outfits(opponent_outfit_button, opponent)
+	_refresh_previews()
 	_plot_stats(player, opponent)
+
+
+func _refresh_previews() -> void:
+	_refresh_preview(player_preview, player_option_button)
+	if not _picks_one_player():
+		_refresh_preview(opponent_preview, opponent_option_button)
+
+
+## Shows the player picked in `button` as dressed for the match.
+func _refresh_preview(preview: PlayerPreview, button: OptionButton) -> void:
+	var player: PlayerData = _players[button.get_selected_id()]
+	var is_night: bool = mode == Mode.MATCH and night_session_button.button_pressed
+	preview.show_player(player, Outfits.worn_by(player, _selected_venue(), is_night))
+
+
+## Lists the outfits of `player` in `button`; a player with a single one has none to pick.
+func _populate_outfits(button: OptionButton, player: PlayerData) -> void:
+	var kits: Array[KitDesign] = player.appearance.kits()
+	button.visible = kits.size() > 1
+	button.clear()
+	button.add_item(tr("Outfit: Automatic"))
+	for kit in kits:
+		button.add_item(tr("Outfit: %s") % tr(kit.display_name))
+	button.select(Outfits.get_pick(player) + 1)
+
+
+## The first item is the automatic pick (see Outfits).
+func _on_outfit_selected(item: int, player_button: OptionButton) -> void:
+	Outfits.set_pick(_players[player_button.get_selected_id()], item - 1)
+	_refresh_previews()
 
 
 func _player_summary(player_data: PlayerData) -> String:

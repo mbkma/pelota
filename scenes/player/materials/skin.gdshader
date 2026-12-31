@@ -9,6 +9,7 @@
 shader_type spatial;
 
 #include "res://scenes/player/exertion.gdshaderinc"
+#include "res://scenes/player/materials/own_eyes.gdshaderinc"
 
 uniform sampler2D skin_texture : source_color, filter_linear_mipmap_anisotropic;
 uniform vec3 tint : source_color = vec3(1.0);
@@ -75,6 +76,9 @@ uniform vec3 dirt_color : source_color = vec3(0.55, 0.23, 0.12);
 // Whether the player wears the shirt (the shorts always)
 uniform bool shirt_worn = true;
 uniform vec3 underwear_color : source_color = vec3(0.03, 0.03, 0.035);
+// The head and the neck, which the own eyes do not see, in the rest pose: above this height (m) and this close to the middle
+const float NECK_HEIGHT = 1.47;
+const float NECK_HALF_WIDTH = 0.12;
 
 // Depth (m) under a garment that is a full vertex color, from which on the skin is hidden under the
 // shorts, as the legs pass each other, and where the underwear begins
@@ -136,6 +140,13 @@ float lightness(vec2 at) {
 void fragment() {
 	if (hidden > 1.0) {
 		discard;
+	}
+	if (!IN_SHADOW_PASS && in_own_eyes(CAMERA_VISIBLE_LAYERS)) {
+		bool is_head = rest_position.y > NECK_HEIGHT && abs(rest_position.x) < NECK_HALF_WIDTH;
+		bool is_clothed = shirt_worn && COLOR.b > 0.0;
+		if (is_head || (is_clothed && is_too_close(length(VERTEX), rest_position.x, FRAGCOORD.xy))) {
+			discard;
+		}
 	}
 	vec3 skin = texture(skin_texture, UV).rgb * tint;
 	vec4 marks = texture(body_marks_texture, UV);

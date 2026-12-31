@@ -99,6 +99,19 @@ func _process(delta: float) -> void:
 	_shot_seconds += delta
 
 
+## Puts the cameras of the front end where those of the same names in `places` are, and their twins
+## at the mirrored places on the back end: for a venue where they would stand in a fence or a tree.
+func set_up(places: PackedScene) -> void:
+	var root: Node = places.instantiate()
+	for i in front_end_cams.size():
+		var place := root.get_node_or_null(NodePath(front_end_cams[i].name)) as Camera3D
+		if place:
+			var turned := Transform3D(Basis(Vector3.UP, PI)) * place.transform
+			front_end_cams[i].call(&"set_up", place.transform, place.fov)
+			back_end_cams[i].call(&"set_up", turned, place.fov)
+	root.free()
+
+
 ## Adds `player`'s own view to the cameras. A match or a training adds its players: from then on
 ## the camera view setting is followed (the stadium behind the menus has a camera of its own).
 func register_player_view(player: Player) -> void:
@@ -147,12 +160,17 @@ func open_match() -> void:
 		(active_cam as TvCamera).open_shot()
 
 
-## Points the courtside cameras at the player on their end of the court.
+## Points the courtside cameras at the player on their end of the court, null for nobody there. The
+## TV cameras look out for the high balls of the rally.
 func track_players(front_player: Player, back_player: Player) -> void:
 	for camera in cams:
 		if camera is CourtsideCamera:
 			var front: bool = camera.global_position.z > 0.0
-			(camera as CourtsideCamera).follow(front_player if front else back_player)
+			var player: Player = front_player if front else back_player
+			if player:
+				(camera as CourtsideCamera).follow(player)
+		elif camera is TvCamera:
+			(camera as TvCamera).watch_ball_of(front_player)
 
 
 ## Between points the TV cameras now and then reframe slightly.

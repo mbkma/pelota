@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="Drill" format=3]
+
+[ext_resource type="Script" uid="uid://bypwjb0gkpv72" path="res://scenes/training/drills/drill.gd" id="1_drill"]
+[ext_resource type="Script" uid="uid://c5rpjvkwm0yad" path="res://scenes/training/drills/drill_step.gd" id="2_step"]
+
+[sub_resource type="Resource" id="wait"]
+script = ExtResource("2_step")
+text = "Cross court, and wait"
+shot = 6
+zone = Rect2(-4.1, 5.5, 3.7, 6.3)
+reply = Vector2(2.2, 8.4)
+reply_speed = 24.0
+reply_clearance = 0.7
+
+[sub_resource type="Resource" id="last_wait"]
+script = ExtResource("2_step")
+text = "Cross court, and wait"
+shot = 6
+zone = Rect2(-4.1, 5.5, 3.7, 6.3)
+reply = Vector2(1.4, 5.8)
+reply_speed = 15.0
+reply_clearance = 1.8
+
+[sub_resource type="Resource" id="attack"]
+script = ExtResource("2_step")
+text = "Short: attack the open court!"
+shot = 7
+zone = Rect2(0.4, 5, 3.7, 6.8)
+
+[resource]
+script = ExtResource("1_drill")
+id = &"patience"
+title = "Patience"
+goal = "Rally cross court with your partner and force nothing. When the short ball comes, attack the open court."
+tip = "Neither of you can hurt the other with a neutral ball from the baseline. Keep it cross court and high enough, and let the short ball come to you."
+kind = 4
+balls = 6
+start = Vector2(1.6, 12.8)
+machine = Vector2(-1.2, 14.5)
+bounces = PackedVector2Array(2.2, 8.4)
+scatter = 0.3
+speed = Vector2(22, 24)
+steps = Array[ExtResource("2_step")]([SubResource("wait"), SubResource("wait"), SubResource("last_wait"), SubResource("attack")])
+zone_points = 2
+medals = Vector3i(18, 40, 66)

@@ -1,6 +1,6 @@
 ## Root of a training: one human player on court and a ball machine on the far baseline. In the
 ## drills, picked in a menu (see DrillMenu), the player scores points for medals; otherwise the
-## player moves and plays freely and `request_ball` (E / right trigger) shoots the next ball. The
+## player moves and plays freely and `request_ball` (E / right bumper) shoots the next ball. The
 ## HUD shows where the player's last shot went and how fast it was. Run directly, the player set
 ## in the scene trains with the keyboard.
 class_name TrainingSession
@@ -56,6 +56,8 @@ func _ready() -> void:
 	cameras.show_from_behind(player)
 	shot_result_label.text = ""
 
+	cameras.track_players(player, null)
+	drill_runner.started.connect(_on_drill_started)
 	drill_runner.finished.connect(_on_drill_finished)
 	drill_menu.drill_picked.connect(start_drill)
 	drill_result_window.menu_requested.connect(_on_drill_left)
@@ -92,6 +94,12 @@ func start_drill(drill: Drill) -> void:
 		_remove_ball(player.ball)
 	_show_free_training(false)
 	drill_runner.start(drill)
+
+
+## The cameras cut to where the drill puts the player.
+func _on_drill_started(_drill: Drill) -> void:
+	cameras.track_players(player, null)
+	cameras.settle_after_serve()
 
 
 func _last_drill() -> Drill:
@@ -132,6 +140,11 @@ func is_second_serve() -> bool:
 
 ## A drill is as hard for everybody: its medals would mean nothing otherwise.
 func uses_difficulty() -> bool:
+	return false
+
+
+## The player waits for the ball machine standing ready.
+func hops_in_rallies() -> bool:
 	return false
 
 

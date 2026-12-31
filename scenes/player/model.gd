@@ -51,7 +51,7 @@ const BODY_TURN_TIME: float = 0.36
 ## Eyebrows are this much darker than the hair, so light ones still show
 const EYEBROW_DARKENING: float = 0.15
 ## Garments logos are printed on (see KitLogo)
-const LOGO_SLOTS: Array[StringName] = [&"Shirt", &"Shorts", &"Shoes", &"Cap"]
+const LOGO_SLOTS: Array[StringName] = [&"Shirt", &"Shorts", &"Shoes", &"Cap", &"Headband"]
 ## Hair on the arms and legs is nearer to this than that on the head
 const BODY_HAIR_COLOR := Color(0.24, 0.16, 0.10)
 const EYELASH_COLOR := Color(0.05, 0.035, 0.03)
@@ -477,7 +477,8 @@ func _on_racket_side(point: Vector3) -> Vector3:
 
 ## Swing that meets the ball of `stroke` at its contact height (or plays the first clip of its
 ## type without one): the two clips of its type whose contact heights lie around it, blended, or
-## the lowest or highest clip for a ball below or above all of them.
+## the lowest or highest clip for a ball below or above all of them. A groundstroke above its middle
+## clip is prepared like that one.
 func get_stroke_blend(stroke: Stroke) -> StrokeBlend:
 	var clips: Array[StrokeClip] = _fitting_clips(stroke)
 	if not stroke.step:
@@ -490,8 +491,23 @@ func get_stroke_blend(stroke: Stroke) -> StrokeBlend:
 		if height <= high_height:
 			var low_height: float = _contact_point(clips[i - 1]).y
 			var weight: float = inverse_lerp(low_height, high_height, height)
-			return StrokeBlend.new(clips[i - 1], clips[i], weight)
+			return StrokeBlend.new(clips[i - 1], clips[i], weight, _is_rising(clips, i))
+	if _is_rising(clips, clips.size() - 1):
+		return StrokeBlend.new(clips[-2], clips[-1], 1.0, true)
 	return StrokeBlend.new(clips[-1], clips[-1], 0.0)
+
+
+## Whether a stroke up to the clip `index` of `clips` rises to the ball from the preparation of the
+## clip below: the highest one of a groundstroke does.
+func _is_rising(clips: Array[StrokeClip], index: int) -> bool:
+	return (
+		index == clips.size() - 1
+		and index > 1
+		and (
+			clips[index].supports(Stroke.StrokeType.FOREHAND)
+			or clips[index].supports(Stroke.StrokeType.BACKHAND)
+		)
+	)
 
 
 ## Clips to swing `stroke` with in the player's stance and version: for a ball to meet, from the
@@ -690,9 +706,12 @@ func _toss_flight_time(release: Vector3, contact: Vector3) -> float:
 	return sqrt(2.0 * rise / Ball.GRAVITY) + sqrt(2.0 * toss_drop / Ball.GRAVITY)
 
 
-## Shows the player's appearance on top of the base appearance.
-func load_appearance(player_appearance: PlayerAppearance) -> void:
+## Shows the player's appearance on top of the base appearance, in the outfit `worn` or else in its
+## usual one.
+func load_appearance(player_appearance: PlayerAppearance, worn: KitDesign = null) -> void:
 	appearance = player_appearance.merged_onto(base_appearance)
+	if worn:
+		appearance.kit = worn
 	var kit: KitDesign = appearance.kit
 	var beard_color: Color = appearance.beard_color
 	if beard_color == PlayerAppearance.UNSET_COLOR:

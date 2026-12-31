@@ -19,39 +19,39 @@ const AVERAGE_SKILL: float = 0.78
 
 # Rally speed, before the timing share: Hawk-Eye tracking of the Australian Open has rally balls
 # cross the net ~0.55 m above the cord and peak at ~1.7 m, which takes ~125-130 km/h off the
-# racket with moderate topspin.
+# racket with moderate topspin. A backhand is slower, ~108 km/h in ATP tracking.
 @export_group("Rally speed")
 @export_custom(PROPERTY_HINT_NONE, "suffix:m/s") var forehand_speed := Vector2(33.0, 38.0)
-@export_custom(PROPERTY_HINT_NONE, "suffix:m/s") var backhand_speed := Vector2(31.5, 36.0)
+@export_custom(PROPERTY_HINT_NONE, "suffix:m/s") var backhand_speed := Vector2(29.0, 33.5)
 @export_custom(PROPERTY_HINT_NONE, "suffix:m/s") var slice_speed := Vector2(22.0, 26.0)
 @export_custom(PROPERTY_HINT_NONE, "suffix:m/s") var drop_shot_speed := Vector2(9.0, 13.0)
 
 ## Counts for the stamina a lob takes: how fast it flies follows from its height.
 @export_custom(PROPERTY_HINT_NONE, "suffix:m/s") var lob_speed: float = 16.0
 
-# Attack pace on top: a perfect forehand of the best player reaches 52 m/s (~187 km/h). Touch
+# Attack pace on top: a perfect forehand of the best player reaches 48 m/s (~173 km/h). Touch
 # shots have none.
 @export_group("Attack pace")
-@export_custom(PROPERTY_HINT_NONE, "suffix:m/s") var forehand_attack := Vector2(10.0, 14.0)
-@export_custom(PROPERTY_HINT_NONE, "suffix:m/s") var backhand_attack := Vector2(8.0, 12.0)
+@export_custom(PROPERTY_HINT_NONE, "suffix:m/s") var forehand_attack := Vector2(7.0, 10.0)
+@export_custom(PROPERTY_HINT_NONE, "suffix:m/s") var backhand_attack := Vector2(6.0, 9.0)
 @export_custom(PROPERTY_HINT_NONE, "suffix:m/s") var slice_attack: float = 4.0
 
 @export_group("Serve")
 ## Share of the perfectly timed flat serve speed (GameConstants.SERVE_SPEED) per serve type:
-## flat 103-121 mph, slice 90-106 mph, kick 79-92 mph.
+## on average ~187 km/h flat, 168 km/h slice and 153 km/h kick.
 @export var serve_speed_share: Dictionary[ServeType, float] = {
 	ServeType.FLAT: 1.0,
-	ServeType.SLICE: 0.875,
-	ServeType.KICK: 0.76,
+	ServeType.SLICE: 0.9,
+	ServeType.KICK: 0.82,
 }
 ## Spin per serve type for a right-handed player (x: sidespin, y: topspin).
 @export var serve_spin: Dictionary[ServeType, Vector3] = {
-	ServeType.FLAT: Vector3(0.0, 0.2, 0.0),
-	ServeType.SLICE: Vector3(0.75, 0.15, 0.0),
-	ServeType.KICK: Vector3(-0.3, 1.0, 0.0),
+	ServeType.FLAT: Vector3(0.15, 0.38, 0.0),
+	ServeType.SLICE: Vector3(0.58, 0.22, 0.0),
+	ServeType.KICK: Vector3(-0.3, 0.8, 0.0),
 }
 ## Speed factor of a second serve
-@export_range(0.5, 1.0, 0.01) var second_serve_speed_factor: float = 0.9
+@export_range(0.5, 1.0, 0.01) var second_serve_speed_factor: float = 0.94
 
 
 ## The stroke `player` meets the ball with at `step` after pressing `action`. A ball taken before
@@ -92,7 +92,7 @@ func full_stroke_speed(is_backhand: bool, skill01: float) -> float:
 
 ## Speed (km/h) of a well-timed flat first serve by `skill01`
 func full_serve_speed(skill01: float) -> float:
-	return _pace_by_skill(GameConstants.SERVE_SPEED, skill01) * 3.6
+	return _by_skill(GameConstants.SERVE_SPEED, skill01) * 3.6
 
 
 ## The perfectly timed serve of `player`; the second serve is slower.
@@ -100,8 +100,7 @@ func create_serve(player: Player, type: ServeType) -> Stroke:
 	var stroke := Stroke.new()
 	stroke.stroke_type = Stroke.StrokeType.SERVE
 	stroke.stroke_power = (
-		_pace_by_skill(GameConstants.SERVE_SPEED, player.stats.serve_power01())
-		* serve_speed_share[type]
+		_by_skill(GameConstants.SERVE_SPEED, player.stats.serve_power01()) * serve_speed_share[type]
 	)
 	if player.session.is_second_serve():
 		stroke.stroke_power *= second_serve_speed_factor

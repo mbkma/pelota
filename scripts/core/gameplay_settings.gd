@@ -4,11 +4,19 @@
 class_name GameplaySettings
 extends RefCounted
 
+## How a human player hits the ball
+enum Hitting {
+	## By reading the ball: what the player chooses to do with it decides (see ReadShot)
+	READING,
+	## By holding the stroke button and releasing it at the right moment (see HumanController)
+	TIMING,
+}
 enum Difficulty { BEGINNER, EASY, NORMAL, HARD }
 enum Help { OFF, SOME, FULL }
 
 const SECTION: StringName = AppSettings.GAME_SECTION
 const DIFFICULTY_KEY: StringName = &"Difficulty"
+const HITTING_KEY: StringName = &"Hitting"
 const TIMING_HELP_KEY: StringName = &"TimingHelp"
 const POSITIONING_HELP_KEY: StringName = &"PositioningHelp"
 const WEATHER_KEY: StringName = &"Weather"
@@ -57,6 +65,11 @@ static func get_ai_difficulty(player: Player) -> AiDifficulty:
 	if is_against_human and player.session.uses_difficulty():
 		return DIFFICULTIES[get_difficulty()]
 	return DIFFICULTIES[Difficulty.NORMAL]
+
+
+## Whether human players hit by reading the ball instead of timing the stroke button.
+static func reads_ball() -> bool:
+	return PlayerConfig.get_config(SECTION, HITTING_KEY, Hitting.READING) == Hitting.READING
 
 
 static func get_timing_window_scale() -> float:

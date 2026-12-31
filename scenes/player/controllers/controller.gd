@@ -39,6 +39,11 @@ const SPOT_RADIUS: float = 0.6
 ## Share of the top speed a human direction still gets passing the ideal position.
 const PASSING_SPEED_FACTOR: float = 0.3
 
+## How far ahead (m) the slide target along the baseline lies; sets the slide speed.
+const SERVE_SLIDE_LOOKAHEAD: float = 1.1
+## Closest the server may stand to the center mark (m).
+const SERVE_CENTER_MARGIN: float = 0.3
+
 const STROKE_STATES: Array[PlayerStateMachine.State] = [
 	PlayerStateMachine.State.PREPARING_STROKE, PlayerStateMachine.State.STROKING
 ]
@@ -71,6 +76,12 @@ func get_given_velocity(_delta: float) -> Variant:
 
 ## Stroke the controller wants to play, null if none.
 @abstract func get_stroke() -> Stroke
+
+
+## Stroke the ball coming in will most likely be played with while there is none yet (null: none
+## to be seen): the player turns for it early.
+func get_expected_stroke() -> Stroke:
+	return null
 
 
 func ball_changed(_ball: Ball) -> void:
@@ -186,9 +197,15 @@ func get_ideal_contact_step(
 
 
 ## Where the player can meet the ball flying along `trajectory` with a groundstroke, moving back
-## at most MAX_RETREAT from where it stands (see ContactWindow); null if the ball does not bounce
-## on this side.
-func contact_window(trajectory: Array[TrajectoryStep]) -> ContactWindow:
+## at most `retreat` from where it stands, and taking a rising ball at `early_height` at the
+## earliest (see ContactWindow). Unless `backs_off` it does not back off farther from a ball
+## bouncing up high either. Null if the ball does not bounce on this side.
+func contact_window(
+	trajectory: Array[TrajectoryStep],
+	retreat: float = MAX_RETREAT,
+	early_height: float = ContactWindow.EARLY_HEIGHT,
+	backs_off: bool = true
+) -> ContactWindow:
 	var depth: float = absf(player.global_position.z)
 	var lands_behind: bool = false
 	for step in trajectory:
@@ -202,12 +219,14 @@ func contact_window(trajectory: Array[TrajectoryStep]) -> ContactWindow:
 			if lands_behind:
 				return true
 			var spot: Vector3 = ideal_position_for_step(step)
-			if absf(spot.z) <= depth + MAX_RETREAT:
+			if absf(spot.z) <= depth + retreat:
 				return true
 			return (
-				step.point.y > HIGH_BOUNCE
+				backs_off
+				and step.point.y > HIGH_BOUNCE
 				and player.time_to_reach(spot) <= step.time - GROUNDSTROKE_SETUP_TIME
-			)
+			),
+		early_height
 	)
 
 
@@ -445,3 +464,22 @@ func _own_move_direction(speed_factor: float) -> Vector3:
 		return player.compute_move_dir(speed_factor)
 	player.return_position.step_in()
 	return player.compute_move_dir(RETURN_STEP_FACTOR)
+
+
+## Slides the server along the baseline by `slide` in [-1, 1] (to its right), staying between the
+## center mark and the sideline on the side `serve_side` (sign of x). Moves toward a clamped target
+## so the server slows down at the limits instead of overshooting.
+func _serve_slide_direction(slide: float, serve_side: float) -> Vector3:
+	if is_zero_approx(slide):
+		player.cancel_movement()
+		return Vector3.ZERO
+
+	var bound_a: float = serve_side * SERVE_CENTER_MARGIN
+	var bound_b: float = serve_side * GameConstants.COURT_WIDTH_HALF
+	var target: Vector3 = (
+		player.global_position + player.global_basis.x * slide * SERVE_SLIDE_LOOKAHEAD
+	)
+	target.x = clampf(target.x, minf(bound_a, bound_b), maxf(bound_a, bound_b))
+	target.z = player.global_position.z
+	player.request_move_to(target)
+	return player.compute_move_dir()

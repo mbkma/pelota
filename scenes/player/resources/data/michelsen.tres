@@ -12,7 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://c62f2lf7du1ci" path="res://assets/textures/players/skin/light.png" id="5_h8kcl"]
 [ext_resource type="PackedScene" path="res://assets/models/players/michelsen/michelsen.glb" id="6_4r7gq"]
 [ext_resource type="Resource" path="res://scenes/player/resources/return_styles/sway.tres" id="return_style"]
-[ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/alcaraz.tres" id="stroke_style"]
+[ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/michelsen.tres" id="stroke_style"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/faces/michelsen.png" id="face"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/eyes/blue.png" id="eyes"]
 

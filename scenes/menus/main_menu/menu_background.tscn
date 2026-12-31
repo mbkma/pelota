@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://bry6gcmxt6ttq" path="res://scenes/menus/main_menu/menu_camera_director.gd" id="4_orbit"]
 [ext_resource type="Script" uid="uid://bbm42b3x42v74" path="res://scenes/menus/main_menu/menu_background.gd" id="5_background"]
 [ext_resource type="Script" uid="uid://gbwvgtqgwnll" path="res://scenes/menus/main_menu/camera_shot.gd" id="6_shot"]
+[ext_resource type="PackedScene" path="res://scenes/menus/main_menu/menu_stage.tscn" id="7_stage"]
 
 [sub_resource type="Resource" id="CameraShot_main_camera"]
 resource_name = "Main camera"
@@ -94,6 +95,13 @@ from_fov = 20.0
 to_fov = 20.0
 duration = 12.0
 
+[sub_resource type="Gradient" id="Gradient_shade"]
+offsets = PackedFloat32Array(0, 0.5, 0.72, 1)
+colors = PackedColorArray(0.141, 0.102, 0.188, 0, 0.141, 0.102, 0.188, 0, 0.141, 0.102, 0.188, 0.72, 0.141, 0.102, 0.188, 0.82)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture_shade"]
+gradient = SubResource("Gradient_shade")
+
 [node name="MenuBackground" type="Node3D" unique_id=1795337440]
 script = ExtResource("5_background")
 
@@ -109,6 +117,14 @@ fov = 55.0
 script = ExtResource("4_orbit")
 shots = Array[ExtResource("6_shot")]([SubResource("CameraShot_main_camera"), SubResource("CameraShot_airship"), SubResource("CameraShot_crane"), SubResource("CameraShot_sideline"), SubResource("CameraShot_skycam"), SubResource("CameraShot_bench"), SubResource("CameraShot_crowd_across"), SubResource("CameraShot_crowd_back")])
 
+[node name="MenuStage" parent="." instance=ExtResource("7_stage")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 11.4)
+
+[node name="StageCamera" type="Camera3D" parent="."]
+transform = Transform3D(0.54627, -0.098451, 0.8318, 0, 0.99307, 0.11754, -0.83761, -0.064207, 0.54248, 4.6, 1.8, 14.4)
+h_offset = 1.05
+fov = 35.0
+
 [node name="Shade" type="CanvasLayer" parent="." unique_id=1323076509]
 layer = -1
 
@@ -120,3 +136,13 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 color = Color(0.141, 0.102, 0.188, 0.45)
+
+[node name="StageShade" type="TextureRect" parent="Shade"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture_shade")
+expand_mode = 1

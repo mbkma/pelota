@@ -29,6 +29,10 @@ const DECIDING_SHOTS: int = 2
 const PATTERN_PRIOR: float = 3.0
 ## Factor of a pattern that always loses and of one that always wins
 const PATTERN_FACTOR: Vector2 = Vector2(0.4, 1.8)
+## Weight of the last shot in the share of high ones, and the shares from which on the next high
+## ball is expected, and from which on surely: about the third and the fifth in a row
+const HIGH_BALL_WEIGHT: float = 0.35
+const HIGH_BALL_HABIT: Vector2 = Vector2(0.5, 0.82)
 
 ## Serves seen per side of the court served from (1: the deuce side, -1: the ad side) and ServeSpot
 var _serves: Dictionary[int, PackedFloat32Array] = {}
@@ -40,6 +44,9 @@ var _backhand_weakness: float = 0.0
 var _patterns: Dictionary[StringName, Vector2] = {}
 ## Patterns of the current point
 var _point_patterns: Array[StringName] = []
+## Share of the last shots that were played high and safe
+var _high_share: float = 0.0
+var _last_was_high: bool = false
 ## Side of the opponent the last shot went to; null before the first
 var _side_played: Variant = null
 
@@ -70,6 +77,21 @@ func see_shot(ball_side: AiPointContext.BallSide, is_cross: bool) -> void:
 func cross_habit(ball_side: AiPointContext.BallSide) -> float:
 	# Cross court is the usual shot: only more of it than usual is a habit.
 	return _habit(_shots, ball_side, 0) * 0.5 - _habit(_shots, ball_side, 1)
+
+
+## The opponent played a shot high over the net (see Stroke.Choice), or not.
+func see_height(is_high: bool) -> void:
+	_last_was_high = is_high
+	_high_share = lerpf(_high_share, 1.0 if is_high else 0.0, HIGH_BALL_WEIGHT)
+
+
+## How surely the player waited for the high ball coming in, in [0, 1]; 0 for any other ball. One
+## high ball is a good defense, but whoever plays nothing else lets the player step in and take it
+## before it kicks up.
+func expected_high_ball() -> float:
+	if not _last_was_high:
+		return 0.0
+	return clampf(inverse_lerp(HIGH_BALL_HABIT.x, HIGH_BALL_HABIT.y, _high_share), 0.0, 1.0)
 
 
 ## A shot of the player's own was played to the side `ball_side` of the opponent as `pattern`.

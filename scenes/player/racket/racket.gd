@@ -17,11 +17,12 @@ const FRAME_SURFACE: int = 1
 @export var strings_material: StandardMaterial3D
 
 
-## Shows the frame and strings of `design`.
-func show_design(design: RacketDesign) -> void:
+## Shows the frame and strings of `design`, with an overgrip of `grip_color` on the handle.
+func show_design(design: RacketDesign, grip_color: Color = Color.WHITE) -> void:
 	mesh = design.mesh
 	var frame: ShaderMaterial = frame_material.duplicate()
 	frame.set_shader_parameter("paint_texture", design.frame_texture)
+	frame.set_shader_parameter("grip_tint", grip_color)
 	set_surface_override_material(FRAME_SURFACE, frame)
 	var strings: StandardMaterial3D = strings_material.duplicate()
 	strings.albedo_texture = design.strings_texture

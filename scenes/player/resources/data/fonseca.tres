@@ -14,7 +14,7 @@
 [ext_resource type="Script" path="res://scenes/player/kit/kit_logo.gd" id="logo_script"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/kit/logos/cloud.png" id="logo_cloud"]
 [ext_resource type="Resource" path="res://scenes/player/resources/return_styles/wide.tres" id="return_style"]
-[ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/sinner.tres" id="stroke_style"]
+[ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/fonseca.tres" id="stroke_style"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/faces/fonseca.png" id="face"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/eyes/brown.png" id="eyes"]
 

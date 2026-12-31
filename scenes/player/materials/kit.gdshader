@@ -10,6 +10,7 @@ shader_type spatial;
 render_mode cull_disabled;
 
 #include "res://scenes/player/exertion.gdshaderinc"
+#include "res://scenes/player/materials/own_eyes.gdshaderinc"
 
 const int MAX_LOGOS = 4;
 
@@ -80,6 +81,13 @@ void vertex() {
 }
 
 void fragment() {
+	if (
+		!IN_SHADOW_PASS
+		&& in_own_eyes(CAMERA_VISIBLE_LAYERS)
+		&& is_too_close(length(VERTEX), rest_position.x, FRAGCOORD.xy)
+	) {
+		discard;
+	}
 	vec4 mask = texture(pattern, UV);
 	vec3 color = mix(main_color, second_color, mask.g);
 	color = mix(color, trim_color, mask.b);

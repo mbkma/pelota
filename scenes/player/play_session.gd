@@ -29,5 +29,10 @@ func uses_difficulty() -> bool:
 	return true
 
 
+## Whether players bounce on their toes between their strokes, instead of standing ready.
+func hops_in_rallies() -> bool:
+	return true
+
+
 ## Where the opponent of `player` stands, the one its shots are played against.
 @abstract func get_opponent_position(player: Player) -> Vector3

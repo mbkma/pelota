@@ -1,0 +1,593 @@
+[gd_resource type="Resource" script_class="AnimationSetImport" format=3]
+
+[ext_resource type="Script" uid="uid://b8hbrkn7o3y3c" path="res://scenes/player/rig/animation_set_import.gd" id="1_set"]
+[ext_resource type="Script" uid="uid://l46m2y770xo0" path="res://scenes/player/rig/animation_clip_import.gd" id="2_clip"]
+
+[sub_resource type="Resource" id="shapovalov_forehand"]
+script = ExtResource("2_clip")
+source = &"shapovalov_forehand_built"
+name = &"shapovalov_forehand"
+markers = Dictionary[StringName, float]({
+&"hit": 1.108,
+&"swing": 0.975
+})
+
+[sub_resource type="Resource" id="shapovalov_forehand_down"]
+script = ExtResource("2_clip")
+source = &"shapovalov_forehand_down_built"
+name = &"shapovalov_forehand_down"
+markers = Dictionary[StringName, float]({
+&"hit": 1.108,
+&"swing": 0.975
+})
+
+[sub_resource type="Resource" id="shapovalov_forehand_up"]
+script = ExtResource("2_clip")
+source = &"shapovalov_forehand_up_built"
+name = &"shapovalov_forehand_up"
+markers = Dictionary[StringName, float]({
+&"hit": 1.108,
+&"swing": 0.975
+})
+
+[sub_resource type="Resource" id="shapovalov_backhand_one_handed"]
+script = ExtResource("2_clip")
+source = &"shapovalov_backhand_one_handed_built"
+name = &"shapovalov_backhand_one_handed"
+markers = Dictionary[StringName, float]({
+&"hit": 1.092,
+&"swing": 0.959
+})
+
+[sub_resource type="Resource" id="shapovalov_backhand_one_handed_down"]
+script = ExtResource("2_clip")
+source = &"shapovalov_backhand_one_handed_down_built"
+name = &"shapovalov_backhand_one_handed_down"
+markers = Dictionary[StringName, float]({
+&"hit": 1.092,
+&"swing": 0.959
+})
+
+[sub_resource type="Resource" id="shapovalov_backhand_one_handed_up"]
+script = ExtResource("2_clip")
+source = &"shapovalov_backhand_one_handed_up_built"
+name = &"shapovalov_backhand_one_handed_up"
+markers = Dictionary[StringName, float]({
+&"hit": 1.092,
+&"swing": 0.959
+})
+
+[sub_resource type="Resource" id="shapovalov_serve"]
+script = ExtResource("2_clip")
+source = &"shapovalov_serve_built"
+name = &"shapovalov_serve"
+markers = Dictionary[StringName, float]({
+&"hit": 1.408,
+&"swing": 1.313,
+&"toss": 0.45
+})
+
+[sub_resource type="Resource" id="shapovalov_serve_bounce"]
+script = ExtResource("2_clip")
+source = &"shapovalov_serve_bounce_built"
+name = &"shapovalov_serve_bounce"
+markers = Dictionary[StringName, float]({
+&"catch": 0.502,
+&"drop": 0.167
+})
+
+[sub_resource type="Resource" id="tsitsipas_forehand"]
+script = ExtResource("2_clip")
+source = &"tsitsipas_forehand_built"
+name = &"tsitsipas_forehand"
+markers = Dictionary[StringName, float]({
+&"hit": 1.083,
+&"swing": 0.95
+})
+
+[sub_resource type="Resource" id="tsitsipas_forehand_down"]
+script = ExtResource("2_clip")
+source = &"tsitsipas_forehand_down_built"
+name = &"tsitsipas_forehand_down"
+markers = Dictionary[StringName, float]({
+&"hit": 1.083,
+&"swing": 0.95
+})
+
+[sub_resource type="Resource" id="tsitsipas_forehand_up"]
+script = ExtResource("2_clip")
+source = &"tsitsipas_forehand_up_built"
+name = &"tsitsipas_forehand_up"
+markers = Dictionary[StringName, float]({
+&"hit": 1.083,
+&"swing": 0.95
+})
+
+[sub_resource type="Resource" id="tsitsipas_backhand_one_handed"]
+script = ExtResource("2_clip")
+source = &"tsitsipas_backhand_one_handed_built"
+name = &"tsitsipas_backhand_one_handed"
+markers = Dictionary[StringName, float]({
+&"hit": 1.092,
+&"swing": 0.959
+})
+
+[sub_resource type="Resource" id="tsitsipas_backhand_one_handed_down"]
+script = ExtResource("2_clip")
+source = &"tsitsipas_backhand_one_handed_down_built"
+name = &"tsitsipas_backhand_one_handed_down"
+markers = Dictionary[StringName, float]({
+&"hit": 1.092,
+&"swing": 0.959
+})
+
+[sub_resource type="Resource" id="tsitsipas_backhand_one_handed_up"]
+script = ExtResource("2_clip")
+source = &"tsitsipas_backhand_one_handed_up_built"
+name = &"tsitsipas_backhand_one_handed_up"
+markers = Dictionary[StringName, float]({
+&"hit": 1.092,
+&"swing": 0.959
+})
+
+[sub_resource type="Resource" id="tsitsipas_serve"]
+script = ExtResource("2_clip")
+source = &"tsitsipas_serve_built"
+name = &"tsitsipas_serve"
+markers = Dictionary[StringName, float]({
+&"hit": 1.317,
+&"swing": 1.222,
+&"toss": 0.4
+})
+
+[sub_resource type="Resource" id="tsitsipas_serve_bounce"]
+script = ExtResource("2_clip")
+source = &"tsitsipas_serve_bounce_built"
+name = &"tsitsipas_serve_bounce"
+markers = Dictionary[StringName, float]({
+&"catch": 0.502,
+&"drop": 0.167
+})
+
+[sub_resource type="Resource" id="giron_forehand"]
+script = ExtResource("2_clip")
+source = &"giron_forehand_built"
+name = &"giron_forehand"
+markers = Dictionary[StringName, float]({
+&"hit": 1.075,
+&"swing": 0.942
+})
+
+[sub_resource type="Resource" id="giron_forehand_down"]
+script = ExtResource("2_clip")
+source = &"giron_forehand_down_built"
+name = &"giron_forehand_down"
+markers = Dictionary[StringName, float]({
+&"hit": 1.075,
+&"swing": 0.942
+})
+
+[sub_resource type="Resource" id="giron_forehand_up"]
+script = ExtResource("2_clip")
+source = &"giron_forehand_up_built"
+name = &"giron_forehand_up"
+markers = Dictionary[StringName, float]({
+&"hit": 1.075,
+&"swing": 0.942
+})
+
+[sub_resource type="Resource" id="giron_backhand"]
+script = ExtResource("2_clip")
+source = &"giron_backhand_built"
+name = &"giron_backhand"
+markers = Dictionary[StringName, float]({
+&"hit": 1.117,
+&"swing": 0.984
+})
+
+[sub_resource type="Resource" id="giron_backhand_down"]
+script = ExtResource("2_clip")
+source = &"giron_backhand_down_built"
+name = &"giron_backhand_down"
+markers = Dictionary[StringName, float]({
+&"hit": 1.117,
+&"swing": 0.984
+})
+
+[sub_resource type="Resource" id="giron_backhand_up"]
+script = ExtResource("2_clip")
+source = &"giron_backhand_up_built"
+name = &"giron_backhand_up"
+markers = Dictionary[StringName, float]({
+&"hit": 1.117,
+&"swing": 0.984
+})
+
+[sub_resource type="Resource" id="giron_serve"]
+script = ExtResource("2_clip")
+source = &"giron_serve_built"
+name = &"giron_serve"
+markers = Dictionary[StringName, float]({
+&"hit": 1.208,
+&"swing": 1.113,
+&"toss": 0.467
+})
+
+[sub_resource type="Resource" id="giron_serve_bounce"]
+script = ExtResource("2_clip")
+source = &"giron_serve_bounce_built"
+name = &"giron_serve_bounce"
+markers = Dictionary[StringName, float]({
+&"catch": 0.502,
+&"drop": 0.167
+})
+
+[sub_resource type="Resource" id="berrettini_forehand"]
+script = ExtResource("2_clip")
+source = &"berrettini_forehand_built"
+name = &"berrettini_forehand"
+markers = Dictionary[StringName, float]({
+&"hit": 1.1,
+&"swing": 0.967
+})
+
+[sub_resource type="Resource" id="berrettini_forehand_down"]
+script = ExtResource("2_clip")
+source = &"berrettini_forehand_down_built"
+name = &"berrettini_forehand_down"
+markers = Dictionary[StringName, float]({
+&"hit": 1.1,
+&"swing": 0.967
+})
+
+[sub_resource type="Resource" id="berrettini_forehand_up"]
+script = ExtResource("2_clip")
+source = &"berrettini_forehand_up_built"
+name = &"berrettini_forehand_up"
+markers = Dictionary[StringName, float]({
+&"hit": 1.1,
+&"swing": 0.967
+})
+
+[sub_resource type="Resource" id="berrettini_backhand"]
+script = ExtResource("2_clip")
+source = &"berrettini_backhand_built"
+name = &"berrettini_backhand"
+markers = Dictionary[StringName, float]({
+&"hit": 1.083,
+&"swing": 0.95
+})
+
+[sub_resource type="Resource" id="berrettini_backhand_down"]
+script = ExtResource("2_clip")
+source = &"berrettini_backhand_down_built"
+name = &"berrettini_backhand_down"
+markers = Dictionary[StringName, float]({
+&"hit": 1.083,
+&"swing": 0.95
+})
+
+[sub_resource type="Resource" id="berrettini_backhand_up"]
+script = ExtResource("2_clip")
+source = &"berrettini_backhand_up_built"
+name = &"berrettini_backhand_up"
+markers = Dictionary[StringName, float]({
+&"hit": 1.083,
+&"swing": 0.95
+})
+
+[sub_resource type="Resource" id="berrettini_serve"]
+script = ExtResource("2_clip")
+source = &"berrettini_serve_built"
+name = &"berrettini_serve"
+markers = Dictionary[StringName, float]({
+&"hit": 1.5,
+&"swing": 1.405,
+&"toss": 0.433
+})
+
+[sub_resource type="Resource" id="berrettini_serve_bounce"]
+script = ExtResource("2_clip")
+source = &"berrettini_serve_bounce_built"
+name = &"berrettini_serve_bounce"
+markers = Dictionary[StringName, float]({
+&"catch": 0.502,
+&"drop": 0.167
+})
+
+[sub_resource type="Resource" id="norrie_forehand"]
+script = ExtResource("2_clip")
+source = &"norrie_forehand_built"
+name = &"norrie_forehand"
+markers = Dictionary[StringName, float]({
+&"hit": 1.117,
+&"swing": 0.984
+})
+
+[sub_resource type="Resource" id="norrie_forehand_down"]
+script = ExtResource("2_clip")
+source = &"norrie_forehand_down_built"
+name = &"norrie_forehand_down"
+markers = Dictionary[StringName, float]({
+&"hit": 1.117,
+&"swing": 0.984
+})
+
+[sub_resource type="Resource" id="norrie_forehand_up"]
+script = ExtResource("2_clip")
+source = &"norrie_forehand_up_built"
+name = &"norrie_forehand_up"
+markers = Dictionary[StringName, float]({
+&"hit": 1.117,
+&"swing": 0.984
+})
+
+[sub_resource type="Resource" id="norrie_backhand"]
+script = ExtResource("2_clip")
+source = &"norrie_backhand_built"
+name = &"norrie_backhand"
+markers = Dictionary[StringName, float]({
+&"hit": 1.058,
+&"swing": 0.925
+})
+
+[sub_resource type="Resource" id="norrie_backhand_down"]
+script = ExtResource("2_clip")
+source = &"norrie_backhand_down_built"
+name = &"norrie_backhand_down"
+markers = Dictionary[StringName, float]({
+&"hit": 1.058,
+&"swing": 0.925
+})
+
+[sub_resource type="Resource" id="norrie_backhand_up"]
+script = ExtResource("2_clip")
+source = &"norrie_backhand_up_built"
+name = &"norrie_backhand_up"
+markers = Dictionary[StringName, float]({
+&"hit": 1.058,
+&"swing": 0.925
+})
+
+[sub_resource type="Resource" id="norrie_serve"]
+script = ExtResource("2_clip")
+source = &"norrie_serve_built"
+name = &"norrie_serve"
+markers = Dictionary[StringName, float]({
+&"hit": 1.442,
+&"swing": 1.347,
+&"toss": 0.467
+})
+
+[sub_resource type="Resource" id="norrie_serve_bounce"]
+script = ExtResource("2_clip")
+source = &"norrie_serve_bounce_built"
+name = &"norrie_serve_bounce"
+markers = Dictionary[StringName, float]({
+&"catch": 0.502,
+&"drop": 0.167
+})
+
+[sub_resource type="Resource" id="zandschulp_forehand"]
+script = ExtResource("2_clip")
+source = &"zandschulp_forehand_built"
+name = &"zandschulp_forehand"
+markers = Dictionary[StringName, float]({
+&"hit": 1.117,
+&"swing": 0.984
+})
+
+[sub_resource type="Resource" id="zandschulp_forehand_down"]
+script = ExtResource("2_clip")
+source = &"zandschulp_forehand_down_built"
+name = &"zandschulp_forehand_down"
+markers = Dictionary[StringName, float]({
+&"hit": 1.117,
+&"swing": 0.984
+})
+
+[sub_resource type="Resource" id="zandschulp_forehand_up"]
+script = ExtResource("2_clip")
+source = &"zandschulp_forehand_up_built"
+name = &"zandschulp_forehand_up"
+markers = Dictionary[StringName, float]({
+&"hit": 1.117,
+&"swing": 0.984
+})
+
+[sub_resource type="Resource" id="zandschulp_backhand"]
+script = ExtResource("2_clip")
+source = &"zandschulp_backhand_built"
+name = &"zandschulp_backhand"
+markers = Dictionary[StringName, float]({
+&"hit": 1.058,
+&"swing": 0.925
+})
+
+[sub_resource type="Resource" id="zandschulp_backhand_down"]
+script = ExtResource("2_clip")
+source = &"zandschulp_backhand_down_built"
+name = &"zandschulp_backhand_down"
+markers = Dictionary[StringName, float]({
+&"hit": 1.058,
+&"swing": 0.925
+})
+
+[sub_resource type="Resource" id="zandschulp_backhand_up"]
+script = ExtResource("2_clip")
+source = &"zandschulp_backhand_up_built"
+name = &"zandschulp_backhand_up"
+markers = Dictionary[StringName, float]({
+&"hit": 1.058,
+&"swing": 0.925
+})
+
+[sub_resource type="Resource" id="zandschulp_serve"]
+script = ExtResource("2_clip")
+source = &"zandschulp_serve_built"
+name = &"zandschulp_serve"
+markers = Dictionary[StringName, float]({
+&"hit": 1.433,
+&"swing": 1.338,
+&"toss": 0.467
+})
+
+[sub_resource type="Resource" id="zandschulp_serve_bounce"]
+script = ExtResource("2_clip")
+source = &"zandschulp_serve_bounce_built"
+name = &"zandschulp_serve_bounce"
+markers = Dictionary[StringName, float]({
+&"catch": 0.502,
+&"drop": 0.167
+})
+
+[sub_resource type="Resource" id="hurkacz_forehand"]
+script = ExtResource("2_clip")
+source = &"hurkacz_forehand_built"
+name = &"hurkacz_forehand"
+markers = Dictionary[StringName, float]({
+&"hit": 1.092,
+&"swing": 0.959
+})
+
+[sub_resource type="Resource" id="hurkacz_forehand_down"]
+script = ExtResource("2_clip")
+source = &"hurkacz_forehand_down_built"
+name = &"hurkacz_forehand_down"
+markers = Dictionary[StringName, float]({
+&"hit": 1.092,
+&"swing": 0.959
+})
+
+[sub_resource type="Resource" id="hurkacz_forehand_up"]
+script = ExtResource("2_clip")
+source = &"hurkacz_forehand_up_built"
+name = &"hurkacz_forehand_up"
+markers = Dictionary[StringName, float]({
+&"hit": 1.092,
+&"swing": 0.959
+})
+
+[sub_resource type="Resource" id="hurkacz_backhand"]
+script = ExtResource("2_clip")
+source = &"hurkacz_backhand_built"
+name = &"hurkacz_backhand"
+markers = Dictionary[StringName, float]({
+&"hit": 1.083,
+&"swing": 0.95
+})
+
+[sub_resource type="Resource" id="hurkacz_backhand_down"]
+script = ExtResource("2_clip")
+source = &"hurkacz_backhand_down_built"
+name = &"hurkacz_backhand_down"
+markers = Dictionary[StringName, float]({
+&"hit": 1.083,
+&"swing": 0.95
+})
+
+[sub_resource type="Resource" id="hurkacz_backhand_up"]
+script = ExtResource("2_clip")
+source = &"hurkacz_backhand_up_built"
+name = &"hurkacz_backhand_up"
+markers = Dictionary[StringName, float]({
+&"hit": 1.083,
+&"swing": 0.95
+})
+
+[sub_resource type="Resource" id="hurkacz_serve"]
+script = ExtResource("2_clip")
+source = &"hurkacz_serve_built"
+name = &"hurkacz_serve"
+markers = Dictionary[StringName, float]({
+&"hit": 1.55,
+&"swing": 1.455,
+&"toss": 0.467
+})
+
+[sub_resource type="Resource" id="hurkacz_serve_bounce"]
+script = ExtResource("2_clip")
+source = &"hurkacz_serve_bounce_built"
+name = &"hurkacz_serve_bounce"
+markers = Dictionary[StringName, float]({
+&"catch": 0.502,
+&"drop": 0.167
+})
+
+[sub_resource type="Resource" id="korda_forehand"]
+script = ExtResource("2_clip")
+source = &"korda_forehand_built"
+name = &"korda_forehand"
+markers = Dictionary[StringName, float]({
+&"hit": 1.083,
+&"swing": 0.95
+})
+
+[sub_resource type="Resource" id="korda_forehand_down"]
+script = ExtResource("2_clip")
+source = &"korda_forehand_down_built"
+name = &"korda_forehand_down"
+markers = Dictionary[StringName, float]({
+&"hit": 1.083,
+&"swing": 0.95
+})
+
+[sub_resource type="Resource" id="korda_forehand_up"]
+script = ExtResource("2_clip")
+source = &"korda_forehand_up_built"
+name = &"korda_forehand_up"
+markers = Dictionary[StringName, float]({
+&"hit": 1.083,
+&"swing": 0.95
+})
+
+[sub_resource type="Resource" id="korda_backhand"]
+script = ExtResource("2_clip")
+source = &"korda_backhand_built"
+name = &"korda_backhand"
+markers = Dictionary[StringName, float]({
+&"hit": 1.083,
+&"swing": 0.95
+})
+
+[sub_resource type="Resource" id="korda_backhand_down"]
+script = ExtResource("2_clip")
+source = &"korda_backhand_down_built"
+name = &"korda_backhand_down"
+markers = Dictionary[StringName, float]({
+&"hit": 1.083,
+&"swing": 0.95
+})
+
+[sub_resource type="Resource" id="korda_backhand_up"]
+script = ExtResource("2_clip")
+source = &"korda_backhand_up_built"
+name = &"korda_backhand_up"
+markers = Dictionary[StringName, float]({
+&"hit": 1.083,
+&"swing": 0.95
+})
+
+[sub_resource type="Resource" id="korda_serve"]
+script = ExtResource("2_clip")
+source = &"korda_serve_built"
+name = &"korda_serve"
+markers = Dictionary[StringName, float]({
+&"hit": 1.4,
+&"swing": 1.305,
+&"toss": 0.3
+})
+
+[sub_resource type="Resource" id="korda_serve_bounce"]
+script = ExtResource("2_clip")
+source = &"korda_serve_bounce_built"
+name = &"korda_serve_bounce"
+markers = Dictionary[StringName, float]({
+&"catch": 0.502,
+&"drop": 0.167
+})
+
+[resource]
+script = ExtResource("1_set")
+output_dir = "res://scenes/player/animations"
+clips = Array[ExtResource("2_clip")]([SubResource("shapovalov_forehand"), SubResource("shapovalov_forehand_down"), SubResource("shapovalov_forehand_up"), SubResource("shapovalov_backhand_one_handed"), SubResource("shapovalov_backhand_one_handed_down"), SubResource("shapovalov_backhand_one_handed_up"), SubResource("shapovalov_serve"), SubResource("shapovalov_serve_bounce"), SubResource("tsitsipas_forehand"), SubResource("tsitsipas_forehand_down"), SubResource("tsitsipas_forehand_up"), SubResource("tsitsipas_backhand_one_handed"), SubResource("tsitsipas_backhand_one_handed_down"), SubResource("tsitsipas_backhand_one_handed_up"), SubResource("tsitsipas_serve"), SubResource("tsitsipas_serve_bounce"), SubResource("giron_forehand"), SubResource("giron_forehand_down"), SubResource("giron_forehand_up"), SubResource("giron_backhand"), SubResource("giron_backhand_down"), SubResource("giron_backhand_up"), SubResource("giron_serve"), SubResource("giron_serve_bounce"), SubResource("berrettini_forehand"), SubResource("berrettini_forehand_down"), SubResource("berrettini_forehand_up"), SubResource("berrettini_backhand"), SubResource("berrettini_backhand_down"), SubResource("berrettini_backhand_up"), SubResource("berrettini_serve"), SubResource("berrettini_serve_bounce"), SubResource("norrie_forehand"), SubResource("norrie_forehand_down"), SubResource("norrie_forehand_up"), SubResource("norrie_backhand"), SubResource("norrie_backhand_down"), SubResource("norrie_backhand_up"), SubResource("norrie_serve"), SubResource("norrie_serve_bounce"), SubResource("zandschulp_forehand"), SubResource("zandschulp_forehand_down"), SubResource("zandschulp_forehand_up"), SubResource("zandschulp_backhand"), SubResource("zandschulp_backhand_down"), SubResource("zandschulp_backhand_up"), SubResource("zandschulp_serve"), SubResource("zandschulp_serve_bounce"), SubResource("hurkacz_forehand"), SubResource("hurkacz_forehand_down"), SubResource("hurkacz_forehand_up"), SubResource("hurkacz_backhand"), SubResource("hurkacz_backhand_down"), SubResource("hurkacz_backhand_up"), SubResource("hurkacz_serve"), SubResource("hurkacz_serve_bounce"), SubResource("korda_forehand"), SubResource("korda_forehand_down"), SubResource("korda_forehand_up"), SubResource("korda_backhand"), SubResource("korda_backhand_down"), SubResource("korda_backhand_up"), SubResource("korda_serve"), SubResource("korda_serve_bounce")])

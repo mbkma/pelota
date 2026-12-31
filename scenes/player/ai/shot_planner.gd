@@ -13,6 +13,8 @@ extends RefCounted
 
 ## Chance that a fully deep incoming ball is played safe; a deep ball is not attacked.
 const DEEP_BALL_SAFE_CHANCE: float = 0.5
+## Chance that a ball that allows next to nothing (see BallLimits) is played safe
+const HARD_BALL_SAFE_CHANCE: float = 0.25
 ## A player needing more than this share of the time until contact to get to the ball (from a
 ## standstill, see AiPointContext.stretch) is stretched and plays safe: about one ball in seven.
 const STRETCHED: float = 1.2
@@ -105,7 +107,7 @@ static func _choose_intent(context: AiPointContext) -> AiPointContext.ShotIntent
 	if context.is_smash():
 		return AiPointContext.ShotIntent.ATTACK
 
-	if _is_defensive_ball(context) or randf() < context.depth_pressure * DEEP_BALL_SAFE_CHANCE:
+	if _is_defensive_ball(context) or randf() < _safe_chance(context):
 		return AiPointContext.ShotIntent.SAFE
 
 	var attack_probability: float = lerpf(0.15, 0.45, context.play_style.aggression)
@@ -117,7 +119,7 @@ static func _choose_intent(context: AiPointContext) -> AiPointContext.ShotIntent
 	attack_probability += _pattern_attack_chance(context)
 	attack_probability *= context.difficulty.attack_factor * CourtSurface.current.attack_factor
 	attack_probability *= 1.0 - context.depth_pressure
-	attack_probability *= context.attackable
+	attack_probability *= context.attackable * (1.0 - context.hardship())
 
 	return (
 		AiPointContext.ShotIntent.ATTACK
@@ -337,6 +339,12 @@ static func _plays_angle(context: AiPointContext) -> bool:
 	if context.opportunity < needed or context.opponent_out_of_position > 0.5:
 		return false
 	return randf() < lerpf(ANGLE_CHANCE.x, ANGLE_CHANCE.y, context.play_style.aggression)
+
+
+static func _safe_chance(context: AiPointContext) -> float:
+	return maxf(
+		context.depth_pressure * DEEP_BALL_SAFE_CHANCE, context.hardship() * HARD_BALL_SAFE_CHANCE
+	)
 
 
 static func _is_defensive_ball(context: AiPointContext) -> bool:

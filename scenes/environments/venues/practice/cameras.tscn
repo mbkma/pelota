@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[node name="Cameras" type="Node3D"]
+editor_description = "Where the match cameras of the same names stand on the training ground, in front of its fences and trees: they take over the place, tilt and field of view. The cameras behind the other baseline mirror them."
+
+[node name="TopFront" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.866025, 0.500000, 0, -0.500000, 0.866025, 0, 10, 23)
+fov = 53.0
+
+[node name="MiddleFront" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.942641, 0.333807, 0, -0.333807, 0.942641, 0, 6, 22)
+fov = 53.0
+
+[node name="CourtSideFront" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.978148, 0.207912, 0, -0.207912, 0.978148, 0, 3.2, 20.4)
+fov = 42.0
+
+[node name="RailFront" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.987688, 0.156434, 0, -0.156434, 0.987688, 0, 2.9, 20.35)
+fov = 50.0

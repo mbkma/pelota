@@ -43,6 +43,11 @@ const REACH: float = 0.8
 ## cannot be attacked (e.g. a drop shot); fully from ATTACK_HEIGHT.y on, about the net cord.
 const ATTACK_HEIGHT: Vector2 = Vector2(0.5, 0.9)
 
+## Chance a high ball gives that the player waited for (see OpponentMemory.expected_high_ball)
+const EXPECTED_HIGH_BALL_OPPORTUNITY: float = 0.8
+
+## Share of the limit of a neutral ball (see BallLimits) below which a ball is hard
+const NEUTRAL_SHARE: float = 0.7
 ## Longest time (s) an opponent on its way to the net is expected to keep running
 const RUN_IN_TIME: float = 1.2
 ## Depth (m from the net) from which on the opponent is at the net, and up to which not at all
@@ -94,6 +99,11 @@ var attackable: float = 1.0
 ## How much a deep incoming ball pushes the player back, in [0, 1] (see
 ## ContactQuality.depth_pressure)
 var depth_pressure: float = 0.0
+## How surely the player waited for this high ball, in [0, 1]: then neither its height nor its depth
+## hurts it.
+var expected_high_ball: float = 0.0
+## How much the ball lets the player do, as for a human (see BallLimits); null for a serve or volley
+var reading: BallLimits.Reading = null
 var intent: ShotIntent = ShotIntent.NEUTRAL
 var target_lane: TargetLane = TargetLane.CROSS
 ## Whether the shot is a short angle cross court that pulls the opponent out wide
@@ -144,6 +154,12 @@ func _init(target_player: Player, step: TrajectoryStep, opponent_memory: Opponen
 		var is_return: bool = target_player.is_returning_serve()
 		var bounce_depth: float = absf(_bounce_point(target_player.ball).z)
 		depth_pressure = ContactQuality.depth_pressure(bounce_depth, is_return)
+		var skill: float = target_player.stats.side_precision01(
+			player_stamina_ratio, is_return, ball_side == BallSide.BACKHAND
+		)
+		reading = ReadShot.LIMITS.read(
+			target_player, step, ContactWindow.STANDARD, skill, 1.0, false
+		)
 		if is_return:
 			return
 		var short: float = clampf(
@@ -152,7 +168,19 @@ func _init(target_player: Player, step: TrajectoryStep, opponent_memory: Opponen
 		var weak: float = clampf(
 			inverse_lerp(WEAK_PACE_START, WEAK_PACE_FULL, incoming_ball_speed), 0.0, 1.0
 		)
-		opportunity = short * lerpf(0.5, 1.0, weak) * attackable
+		opportunity = maxf(short * lerpf(0.5, 1.0, weak) * attackable, reading.sit_up)
+		expected_high_ball = memory.expected_high_ball()
+		opportunity = maxf(opportunity, EXPECTED_HIGH_BALL_OPPORTUNITY * expected_high_ball)
+		depth_pressure *= 1.0 - expected_high_ball
+
+
+## How hard the ball read is to do anything with, in [0, 1]: 0 for a neutral ball
+func hardship() -> float:
+	if not reading:
+		return 0.0
+	var neutral: float = ReadShot.LIMITS.neutral_limit
+	var hard: float = clampf(1.0 - maxf(reading.limit, 0.0) / (neutral * NEUTRAL_SHARE), 0.0, 1.0)
+	return hard * (1.0 - expected_high_ball)
 
 
 ## Looks where the opponent stands now: how far out of position it is and where the open court

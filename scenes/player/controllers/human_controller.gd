@@ -1,5 +1,10 @@
 ## Human player controller: maps one InputDevice to movement, aiming and strokes.
 ##
+## There are two ways to hit (see GameplaySettings.Hitting). By default the player reads the ball:
+## it chooses with one press what to do with the ball and then flicks the aim, the way to the ball
+## is automatic and nothing has to be timed (see ReadShot, BallLimits and _update_read_shot). What
+## follows describes hitting by timing.
+##
 ## Rally: the direction moves the player. Pressing a stroke button commits to a shot: the
 ## player runs to the incoming ball on its own, the aim moves inside the opponent's court until
 ## the racket meets the ball (see Aiming) and holding the button charges power.
@@ -91,10 +96,6 @@ const SHOT_RISK: ShotRisk = preload("res://scenes/player/controllers/shot_risk.t
 const STROKES: HumanStrokes = preload("res://scenes/player/controllers/human_strokes.tres")
 ## Seconds a stroke button has to be held for the full attack pace.
 const FULL_CHARGE_TIME: float = 0.8
-## How far ahead (m) the slide target along the baseline lies; sets the slide speed.
-const SERVE_SLIDE_LOOKAHEAD: float = 1.1
-## Closest the server may stand to the center mark (m).
-const SERVE_CENTER_MARGIN: float = 0.3
 ## A shot keeps its side (forehand or backhand) until the ball passes this far (m) on the other
 ## side of the player: switching sides starts the swing anew.
 const SIDE_SWITCH_MARGIN: float = 0.3
@@ -197,6 +198,9 @@ var _serve_action: InputDevice.Action = InputDevice.Action.STRIKE
 var _forehand_side: Variant = null
 ## Whether the current shot meets the ball out of the air (it then aims like a volley).
 var _is_volley_shot: bool = false
+## Whether the player hits by reading the ball (see GameplaySettings), and its shot if so
+var _reads: bool = true
+var _read := ReadShot.new()
 ## Where to meet the opponent's ball, placed once it comes in
 var _meeting := BallMeeting.new()
 
@@ -219,12 +223,19 @@ func _input(event: InputEvent) -> void:
 func update(delta: float) -> void:
 	_device.is_muted = OnlinePlay.is_menu_open
 	_device.poll()
-	if _is_ball_incoming():
-		_meeting.place(self)
+	var is_incoming: bool = _meeting.is_incoming(player)
+	_read.seconds_incoming = _read.seconds_incoming + delta if is_incoming else 0.0
+	if _mode == Mode.FREE or _mode == Mode.SERVE_READY:
+		_reads = GameplaySettings.reads_ball()
+	if is_incoming:
+		_meeting.place(self, _reads)
 
 	match _mode:
 		Mode.FREE:
 			var action: int = _just_pressed_action()
+			if _reads:
+				_read.take_stance(_get_direction())
+				action = _read.action_to_start(action, is_incoming, delta)
 			if action >= 0:
 				_begin_shot(action)
 			elif _reflex_step():
@@ -273,34 +284,69 @@ func on_lifecycle_phase_changed(current_phase: MatchLifecycleBus.Phase) -> void:
 func get_move_direction() -> Vector3:
 	match _mode:
 		Mode.FREE, Mode.REFLEX:
-			var given: Vector3 = _to_world(_get_direction())
-			if given == Vector3.ZERO and _runs_to_ball():
-				player.request_move_to(_meeting.position)
-				return player.compute_move_dir()
-			return _guided_direction(given, _is_ball_incoming())
+			return _free_direction()
 		Mode.SHOT:
 			if _moves_freely():
 				return _direction_to_spot(_to_world(_get_direction()))
 			return player.compute_move_dir(_positioning_speed())
 		Mode.SERVE_READY:
-			return _serve_slide_direction()
+			return _serve_slide_direction(_get_direction().x, _serve_side)
 	return Vector3.ZERO
+
+
+func _free_direction() -> Vector3:
+	if _reads and _runs_to_ball():
+		return _footwork()
+	var given: Vector3 = _to_world(_get_direction())
+	if given == Vector3.ZERO and _runs_to_ball():
+		player.request_move_to(_meeting.position)
+		return player.compute_move_dir()
+	return _guided_direction(given, _meeting.is_incoming(player))
 
 
 ## Whether the player gets into position by itself (see GameplaySettings.runs_to_ball).
 func _runs_to_ball() -> bool:
 	return (
-		GameplaySettings.runs_to_ball()
+		(_reads or GameplaySettings.runs_to_ball())
 		and _mode == Mode.FREE
 		and not is_strolling()
 		and errand == null
-		and _is_ball_incoming()
+		and _meeting.is_incoming(player)
 		and _meeting.position != null
 	)
 
 
+## The way to the ball of a player who hits by reading it: running sideways is up to the player, who
+## otherwise goes to where its stance takes the ball (see ReadShot).
+func _footwork() -> Vector3:
+	var direction: Vector2 = _get_direction()
+	var runs_sideways: bool = (
+		absf(direction.x) >= ReadShot.PUSH and absf(direction.x) > absf(direction.y)
+	)
+	if runs_sideways or _read.seconds_incoming < ReadShot.REACTION_TIME:
+		return _guided_direction(_to_world(direction), true)
+	var spot: Vector3 = _meeting.position
+	if not _meeting.position_range.is_empty():
+		var step: TrajectoryStep = _stance_step(player.ball.predict_trajectory())
+		if step:
+			spot = ideal_position_for_step(step)
+	player.request_move_to(spot)
+	return player.compute_move_dir()
+
+
+func _stance_step(trajectory: Array[TrajectoryStep]) -> TrajectoryStep:
+	return groundstroke_contact_step(trajectory, _meeting.window, _read.stance)
+
+
 func get_stroke() -> Stroke:
 	return _pending_stroke
+
+
+func get_expected_stroke() -> Stroke:
+	var in_rally: bool = _mode in [Mode.FREE, Mode.REFLEX, Mode.SHOT]
+	if not in_rally or player.is_playing_out() or _read.seconds_incoming < ReadShot.REACTION_TIME:
+		return null
+	return _meeting.expected_stroke(player, _shot_contact_step())
 
 
 func get_aim_marker_position() -> Variant:
@@ -311,17 +357,19 @@ func get_aim_marker_position() -> Variant:
 
 ## Where the player should stand to meet the opponent's next ball, until the ball got past.
 func get_ideal_position() -> Variant:
-	return null if _has_ball_passed() else _meeting.position
+	return null if _meeting.has_passed(player) else _meeting.position
 
 
 func get_ideal_range() -> PackedVector3Array:
-	return PackedVector3Array() if _has_ball_passed() else _meeting.position_range
+	return PackedVector3Array() if _meeting.has_passed(player) else _meeting.position_range
 
 
 func get_aim_marker_spread() -> Vector2:
 	match _mode:
 		Mode.SHOT:
-			var spread: ShotRisk.Spread = _shot_spread(_displayed_shot_quality())
+			var spread: ShotRisk.Spread = _spread if _is_read_shot() else null
+			if not spread:
+				spread = _shot_spread(_displayed_shot_quality())
 			return Vector2(spread.lateral, spread.depth)
 		Mode.SERVE_READY, Mode.SERVE_AIM:
 			# Before the toss the marker shows the best the serve can get.
@@ -341,7 +389,7 @@ func get_stroke_indicator_quality() -> Variant:
 	match _mode:
 		Mode.FREE, Mode.REFLEX:
 			# A reflex only comes for an incoming ball.
-			if _is_ball_incoming():
+			if _meeting.is_incoming(player):
 				return 0.0
 			return null
 		Mode.SHOT:
@@ -391,6 +439,9 @@ func _begin_shot(action: InputDevice.Action) -> void:
 	)
 	_draw_error_direction()
 	_late_flight_time = randf_range(LATE_SHOT_FLIGHT_TIME.x, LATE_SHOT_FLIGHT_TIME.y)
+	if _reads:
+		_aim.begin_flick(_get_direction())
+		_decide()
 	_aiming_at = _rally_aim_target()
 
 
@@ -414,7 +465,7 @@ func _update_reflex() -> void:
 		return
 	var step: TrajectoryStep = _reflex_step()
 	if not step:
-		player.cancel_stroke()
+		player.cancel_stroke(true)
 		_enter_free_mode()
 		return
 	_aiming_at = _rally_aim_target()
@@ -424,7 +475,7 @@ func _update_reflex() -> void:
 ## Where a ball the player can reach without a stroke button is met (see REFLEX_LEAD_TIME), null
 ## if it cannot be reached in time or the point is over.
 func _reflex_step() -> TrajectoryStep:
-	if player.is_playing_out() or not _is_ball_incoming():
+	if player.is_playing_out() or not _meeting.is_incoming(player):
 		return null
 	var step: TrajectoryStep = _shot_contact_step()
 	if not step or step.time > REFLEX_LEAD_TIME:
@@ -446,18 +497,61 @@ func _update_charge(delta: float) -> void:
 
 ## Share in [0, 1] of the attack pace charged by holding the stroke button.
 func _charge01() -> float:
+	if _reads:
+		return ReadShot.PACE[_read.choice]
 	return clampf(_charge_time / FULL_CHARGE_TIME, 0.0, 1.0)
 
 
+## The player has made up its mind how to play the ball (see ReadShot).
+func _decide() -> void:
+	var step: TrajectoryStep = _shot_contact_step()
+	_read.decide(_device, step.time if step else INF)
+	_charging = false
+	_timed = true
+	_timing_quality = _read.preparation
+
+
+## Until the racket swings, another stroke button or modifier changes the shot.
+func _update_read_shot() -> void:
+	if player.get_current_state() != PlayerStateMachine.State.STROKING:
+		var action: int = _just_pressed_action()
+		if action >= 0:
+			_stroke_action = action
+			_decide()
+		var seconds: float = player.get_seconds_to_contact()
+		_read.follow_modifiers(_device, seconds)
+		_timing_quality = _read.preparation
+	_aim.line_margin = ReadShot.LINE_MARGIN[_read.choice]
+	_aim.neutral_depth = ReadShot.NEUTRAL_DEPTH[_read.choice]
+	_aim.depth_margin = ReadShot.DEPTH_MARGIN
+	_flick_aim()
+
+
+func _flick_aim() -> void:
+	var pointer_motion: Vector2 = ShotAim.screen_to_player(
+		player, view_camera, _device.get_pointer_motion()
+	)
+	_aim.flick(_device.get_aim_mode(), _get_direction(), pointer_motion)
+
+
+## Whether the shot being played is a groundstroke whose success follows from how it fits the ball:
+## volleys, smashes and drop shots have limits of their own (see ContactQuality and ShotRisk), and
+## take the preparation for the timing.
+func _is_read_shot() -> bool:
+	return (
+		_reads
+		and _mode == Mode.SHOT
+		and _pending_stroke != null
+		and not _pending_stroke.is_volley()
+		and not _pending_stroke.is_drop()
+	)
+
+
 func _update_shot(delta: float) -> void:
-	var was_charging: bool = _charging
-	_update_charge(delta)
-	if was_charging and not _charging:
-		_timed = true
-		_timing_quality = _shot_timing_quality(player.get_seconds_to_contact())
-	# Aiming by zones keeps the zone held at the release.
-	if _charging or _device.get_aim_mode() != InputDevice.AimMode.ZONES:
-		_update_aim(delta)
+	if _reads:
+		_update_read_shot()
+	else:
+		_update_timed_shot(delta)
 	_aiming_at = _rally_aim_target()
 
 	# During the swing the stroke still follows aim and timing until the racket meets the ball.
@@ -466,10 +560,10 @@ func _update_shot(delta: float) -> void:
 			_apply_shot_timing(player.queued_stroke)
 		return
 
-	if not _is_ball_incoming():
+	if not _meeting.is_incoming(player):
 		# Released before the ball came, or the ball got past the player (the shot is missed
 		# even while the button is still held).
-		if not _charging or _has_ball_passed():
+		if not _charging or _meeting.has_passed(player):
 			_enter_free_mode()
 		return
 	var step: TrajectoryStep = _shot_contact_step()
@@ -480,10 +574,21 @@ func _update_shot(delta: float) -> void:
 	move_to_contact(step, _pending_stroke)
 
 
+func _update_timed_shot(delta: float) -> void:
+	var was_charging: bool = _charging
+	_update_charge(delta)
+	if was_charging and not _charging:
+		_timed = true
+		_timing_quality = _shot_timing_quality(player.get_seconds_to_contact())
+	# Aiming by zones keeps the zone held at the release.
+	if _charging or _device.get_aim_mode() != InputDevice.AimMode.ZONES:
+		_update_aim(delta)
+
+
 ## Share of its top speed the player runs to the ball at on its own during a shot: at the net it
 ## throws itself at it.
 func _positioning_speed() -> float:
-	if absf(player.global_position.z) < GameConstants.NET_ZONE_DEPTH:
+	if _reads or absf(player.global_position.z) < GameConstants.NET_ZONE_DEPTH:
 		return 1.0
 	return GameplaySettings.get_positioning_speed()
 
@@ -492,7 +597,8 @@ func _positioning_speed() -> float:
 ## see _direction_to_spot): otherwise the player runs there on its own.
 func _moves_freely() -> bool:
 	return (
-		_device.get_aim_mode() == InputDevice.AimMode.POINTER
+		not _reads
+		and _device.get_aim_mode() == InputDevice.AimMode.POINTER
 		and _get_direction() != Vector2.ZERO
 		and player.get_current_state() != PlayerStateMachine.State.STROKING
 	)
@@ -517,6 +623,9 @@ func _shot_contact_step() -> TrajectoryStep:
 		return intercept if intercept else step
 	if not _meeting.window:
 		return step
+	if _reads:
+		var stance_step: TrajectoryStep = _stance_step(trajectory)
+		return stance_step if stance_step else step
 	var closest_contact: TrajectoryStep = null
 	var closest_distance: float = INF
 	for candidate in _meeting.window.steps_in(trajectory):
@@ -565,6 +674,8 @@ func _is_punched() -> bool:
 ## Timing quality shown by the aim marker: the release timing, or while the button is held
 ## the timing a release right now would give.
 func _displayed_shot_quality() -> float:
+	if _is_read_shot():
+		return _read.quality()
 	if _timed:
 		return _effective_shot_quality()
 	var quality: float = _shot_timing_quality(player.get_seconds_to_contact())
@@ -574,6 +685,10 @@ func _displayed_shot_quality() -> float:
 ## Landing spread of the current rally shot timed `quality` (see ShotRisk): where it is met (the
 ## player's position until the ball comes in), the incoming ball, the player's run and charge.
 func _shot_spread(quality: float) -> ShotRisk.Spread:
+	return SHOT_RISK.spread(_describe_shot(quality))
+
+
+func _describe_shot(quality: float) -> ShotRisk.Shot:
 	var shot := ShotRisk.Shot.new()
 	shot.forward = -player.global_basis.z
 	shot.right = player.global_basis.x
@@ -593,13 +708,33 @@ func _shot_spread(quality: float) -> ShotRisk.Spread:
 	# A volley has no backswing to charge: it spreads like a rally ball.
 	shot.charge = 0.5 if _is_volley_shot else _charge01()
 	shot.skill = _shot_skill
-	return SHOT_RISK.spread(shot)
+	return shot
 
 
 ## Points a rally stroke at the current aim with its landing error, net clearance, speed and
 ## attack pace by timing. Still holding the button at contact (or a reflex block) plays a weak,
 ## shorter ball the aimed way.
 func _apply_shot_timing(stroke: Stroke) -> void:
+	if _reads and _mode == Mode.SHOT:
+		stroke.choice = _read.choice
+		if not stroke.is_volley() and not stroke.is_drop():
+			var shot: ShotRisk.Shot = _describe_shot(1.0)
+			shot.contact = stroke.step.point
+			shot.is_forehand = stroke.is_forehand()
+			shot.earliness = stroke.earliness
+			_spread = _read.apply(
+				player,
+				stroke,
+				shot,
+				_base_stroke_power,
+				_base_attack_power,
+				_base_stroke_spin,
+				_error_direction,
+				_net_error
+			)
+			return
+	else:
+		stroke.choice = ReadShot.choice_of_charge(_charge01())
 	var quality: float = _effective_shot_quality()
 	stroke.stroke_spin = (
 		_base_stroke_spin * ShotTiming.effect(quality, TIMING_SPIN, TIMING_SPIN_PERFECT)
@@ -701,22 +836,33 @@ func _begin_serve_aim(action: InputDevice.Action) -> void:
 		_:
 			_serve_type = HumanStrokes.ServeType.FLAT
 	player.cancel_movement()
+	if _reads:
+		_aim.begin_flick(_get_direction())
 
 
 func _update_serve_aim(delta: float) -> void:
-	_update_aim(delta)
+	if _reads:
+		_flick_aim()
+	else:
+		_update_aim(delta)
 	_aiming_at = _serve_aim_target()
 	if _device.is_action_held(_serve_action):
 		return
 
 	# Releasing the serve button tosses the ball.
 	_timed = false
+	_read.choice = ReadShot.held_choice(_device)
 	_draw_error_direction()
 	_pending_stroke = _build_serve_stroke()
 	_mode = Mode.SERVE_SWING
 
 
 func _update_serve_swing(delta: float) -> void:
+	if _reads:
+		_flick_aim()
+		_aiming_at = _serve_aim_target()
+		_apply_serve_timing(_pending_stroke)
+		return
 	# Aiming by zones keeps the zone held at the toss.
 	if _device.get_aim_mode() != InputDevice.AimMode.ZONES:
 		_update_aim(delta)
@@ -735,6 +881,8 @@ func _serve_timing_quality(seconds_to_contact: float) -> float:
 
 
 func _displayed_serve_quality() -> float:
+	if _reads:
+		return 1.0
 	if _timed:
 		return _timing_quality
 	return _serve_timing_quality(player.get_seconds_to_contact())
@@ -742,15 +890,23 @@ func _displayed_serve_quality() -> float:
 
 func _serve_error_radius(quality: float) -> float:
 	var precision: float = player.stats.serve_accuracy01(player.get_stamina_ratio())
+	if _reads:
+		return _read.serve_radius(precision)
 	var radius: float = ShotTiming.effect(quality, SERVE_ERROR_RADIUS, SERVE_ERROR_RADIUS_PERFECT)
 	return radius * lerpf(1.25, 0.75, precision)
 
 
 ## Points the serve at the current aim with its landing error and speed by timing.
 func _apply_serve_timing(stroke: Stroke) -> void:
+	stroke.intended_stroke_target = _aiming_at
+	if _reads:
+		var precision: float = player.stats.serve_accuracy01(player.get_stamina_ratio())
+		_read.apply_serve(
+			stroke, _aiming_at, _base_stroke_power, precision, _error_direction, _net_error
+		)
+		return
 	var quality: float = _timing_quality if _timed else 0.0
 	var error: Vector2 = _error_direction * _serve_error_radius(quality)
-	stroke.intended_stroke_target = _aiming_at
 	stroke.stroke_target = _aiming_at + Vector3(error.x, 0.0, error.y)
 	stroke.stroke_power = _base_stroke_power * ShotTiming.effect(quality, SERVE_TIMING_SPEED, 1.0)
 	stroke.stroke_spin = (
@@ -772,7 +928,9 @@ func _build_serve_stroke() -> Stroke:
 
 ## Moves the aim the way the device aims.
 func _update_aim(delta: float) -> void:
-	var pointer_motion: Vector2 = _screen_to_player(_device.get_pointer_motion())
+	var pointer_motion: Vector2 = ShotAim.screen_to_player(
+		player, view_camera, _device.get_pointer_motion()
+	)
 	_aim.update(_device.get_aim_mode(), _get_direction(), pointer_motion, delta)
 
 
@@ -785,52 +943,9 @@ func _enter_free_mode() -> void:
 	_charge_time = 0.0
 
 
-## Whether the ball moves toward this player's baseline and has not passed the player yet.
-func _is_ball_incoming() -> bool:
-	var ball: Ball = player.ball
-	if not is_instance_valid(ball):
-		return false
-	var own_side: float = signf(player.global_position.z)
-	var ball_in_front: bool = (ball.global_position.z - player.global_position.z) * own_side < 0.0
-	return ball.velocity.z * own_side > 0.0 and (ball_in_front or _flies_overhead(ball))
-
-
-## Whether a ball behind the player can still be played farther back (a lob it runs after).
-func _flies_overhead(ball: Ball) -> bool:
-	return (
-		_meeting.window != null
-		and _meeting.lands_behind
-		and ball.bounces_since_stroke <= 1
-		and absf(ball.global_position.z) < _meeting.window.late_depth
-	)
-
-
-## Whether the ball is between the player and its own baseline: it got past the player.
-func _has_ball_passed() -> bool:
-	var ball: Ball = player.ball
-	if not is_instance_valid(ball):
-		return true
-	var own_side: float = signf(player.global_position.z)
-	var is_behind: bool = (ball.global_position.z - player.global_position.z) * own_side > 0.0
-	return is_behind and not _flies_overhead(ball)
-
-
 ## Device direction relative to this player (x = right, y = forward).
 func _get_direction() -> Vector2:
-	return _screen_to_player(_device.get_direction())
-
-
-## Turns a vector on the screen (x = right, y = up) into one relative to this player (x = right,
-## y = forward) by the view camera's facing on the ground.
-func _screen_to_player(screen_vector: Vector2) -> Vector2:
-	var camera: Camera3D = view_camera if view_camera else player.get_viewport().get_camera_3d()
-	# The camera's right axis stays horizontal (no camera rolls); "up the screen" is the ground
-	# direction perpendicular to it, also for cameras looking straight down.
-	var screen_right: Vector3 = Vector3(camera.global_basis.x.x, 0.0, camera.global_basis.x.z)
-	screen_right = screen_right.normalized()
-	var screen_up: Vector3 = Vector3.UP.cross(screen_right)
-	var world: Vector3 = screen_right * screen_vector.x + screen_up * screen_vector.y
-	return Vector2(world.dot(player.global_basis.x), world.dot(-player.global_basis.z))
+	return ShotAim.screen_to_player(player, view_camera, _device.get_direction())
 
 
 ## Converts a direction relative to this player (x = right, y = forward) into a world direction.
@@ -840,25 +955,6 @@ func _to_world(direction: Vector2) -> Vector3:
 	var world: Vector3 = right * direction.x + forward * direction.y
 	world.y = 0.0
 	return world
-
-
-## Slides the server along the baseline, staying between the center mark and the sideline.
-## Moves toward a clamped target so the server slows down at the limits instead of overshooting.
-func _serve_slide_direction() -> Vector3:
-	var slide: float = _get_direction().x
-	if is_zero_approx(slide):
-		player.cancel_movement()
-		return Vector3.ZERO
-
-	var bound_a: float = _serve_side * SERVE_CENTER_MARGIN
-	var bound_b: float = _serve_side * GameConstants.COURT_WIDTH_HALF
-	var target: Vector3 = (
-		player.global_position + _to_world(Vector2(slide, 0.0)) * SERVE_SLIDE_LOOKAHEAD
-	)
-	target.x = clampf(target.x, minf(bound_a, bound_b), maxf(bound_a, bound_b))
-	target.z = player.global_position.z
-	player.request_move_to(target)
-	return player.compute_move_dir()
 
 
 ## Rally target in the opponent's court for the current aim (see ShotAim.rally_target).
@@ -881,7 +977,9 @@ func _on_player_ball_hit() -> void:
 	if _mode == Mode.SHOT or _mode == Mode.REFLEX:
 		_enter_free_mode()
 	_aim.reset()
-	_device.vibrate(0.64, 0.4, 0.1)
+	# A clean hit is short and crisp, a strained one dull and long.
+	var strain: float = player.queued_stroke.strain
+	_device.vibrate(lerpf(0.3, 0.9, strain), lerpf(0.6, 0.1, strain), lerpf(0.08, 0.22, strain))
 
 
 ## Shows how good the shot was, or how and why it misses (see ShotFeedback).
@@ -892,6 +990,11 @@ func _show_shot_rating() -> void:
 	elif _mode == Mode.REFLEX:
 		kind = ShotFeedback.Kind.REFLEX
 	var quality: Variant = _timing_quality if _timed else null
-	if _is_punched():
+	if _is_read_shot():
+		quality = _read.quality()
+	elif _reads and kind == ShotFeedback.Kind.SERVE:
+		var missed_by: float = _error_direction.length() * _serve_error_radius(1.0)
+		quality = 1.0 if missed_by <= ReadShot.PERFECT_SERVE else 0.8
+	elif _is_punched():
 		quality = _effective_shot_quality()
 	ShotFeedback.show(player, kind, quality, _spread)

@@ -52,6 +52,29 @@ func test_cloth_lies_on_every_body() -> void:
 		check(_model.cloth_bones.setting_count > 0, "the hems of %s hang" % player_name)
 
 
+func test_outfit_suits_the_day_and_the_venue() -> void:
+	var player: PlayerData = load(PLAYER_DIR + "djokovic.tres")
+	var kits: Array[KitDesign] = player.appearance.kits()
+	var pick: int = Outfits.get_pick(player)
+	var wimbledon: Venue = load("res://scenes/environments/venues/wimbledon.tres")
+	Outfits.set_pick(player, Outfits.AUTOMATIC)
+	check_equal(Outfits.worn_by(player, Venue.us_open(), false), kits[0], "by day")
+	check_equal(Outfits.worn_by(player, Venue.us_open(), true), kits[1], "at night")
+	check(Outfits.worn_by(player, wimbledon, false).is_white(), "white at Wimbledon")
+	check(not kits[0].is_white(), "the kit itself keeps its colors")
+	Outfits.set_pick(player, 2)
+	check_equal(Outfits.worn_by(player, Venue.us_open(), true), kits[2], "the one picked")
+	Outfits.set_pick(player, pick)
+
+
+## Every outfit has a name for the menu where there are several to pick from.
+func test_outfits_are_named() -> void:
+	for player in GlobalGameData.get_players():
+		var kits: Array[KitDesign] = player.appearance.kits()
+		for kit in kits:
+			check(kits.size() == 1 or not kit.display_name.is_empty(), player.last_name)
+
+
 func _dress_as(player_name: String) -> void:
 	var player: PlayerData = load(PLAYER_DIR + player_name + ".tres")
 	_model.load_body(player.body)

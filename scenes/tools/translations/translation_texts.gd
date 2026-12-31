@@ -20,7 +20,7 @@ const SKIPPED: PackedStringArray = [
 const TEXT_PROPERTIES: String = (
 	"text|tooltip_text|title|close_button_text|confirm_button_text|description|goal"
 	+ "|tip|fact|product|display_name|location|country|one_player_text|two_players_text"
-	+ "|effect|advice|good_words|usual_words|bad_words"
+	+ "|effect|advice|wrong_choice|good_words|usual_words|bad_words"
 )
 ## The names of options are shown with this behind them (see OptionControl.label_suffix).
 const OPTION_PROPERTY: String = "option_name"
@@ -126,6 +126,7 @@ const CONSTANTS: Dictionary[String, Array] = {
 	"res://scenes/menus/create_player/create_player_window.gd": ["HAIR_NAMES", "EYE_NAMES"],
 	"res://scenes/tournament/tournament.gd": ["EARLY_ROUND_NAMES", "LATE_ROUND_NAMES"],
 	"res://scenes/player/controllers/shot_feedback.gd": ["MISS_CAUSE_TEXT"],
+	"res://scenes/training/drills/drill_runner.gd": ["WRONG_SHOT_TEXTS"],
 	"res://scripts/core/gameplay_settings.gd": ["DIFFICULTY_NAMES"],
 	"res://scripts/core/online/online_play.gd":
 	["NOBODY_ANSWERED", "OPPONENT_LEFT", "VERSIONS_DIFFER"],
@@ -194,7 +195,6 @@ const OTHERS: PackedStringArray = [
 	"Move Back",
 	"Request Ball",
 	"Open Drills",
-	"Sprint",
 	"Slice",
 	"Challenge",
 	"Drop Shot",

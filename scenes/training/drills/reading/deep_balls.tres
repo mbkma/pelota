@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="Drill" format=3]
+
+[ext_resource type="Script" uid="uid://bypwjb0gkpv72" path="res://scenes/training/drills/drill.gd" id="1_drill"]
+[ext_resource type="Script" path="res://scenes/training/drills/drill_choice.gd" id="2_choice"]
+
+[sub_resource type="Resource" id="choice_0"]
+script = ExtResource("2_choice")
+shot = 5
+area = Rect2(-4.115, 7.4, 4.1, 4.485)
+
+[resource]
+script = ExtResource("1_drill")
+id = &"deep_balls"
+title = "Deep and Fast"
+goal = "The balls come fast and land close to your baseline. Play them high and heavy, deep cross court."
+tip = "Do not try to answer pace with pace. High over the net you win the time to get back, and cross court you have the longest court."
+balls = 10
+start = Vector2(0, 12.8)
+bounces = PackedVector2Array(1.7, 10.5, -1.7, 10.5, 2.3, 10.2, -2.3, 10.2)
+scatter = 0.35
+speed = Vector2(36, 39)
+spin = Vector3(0, 0.3, 0)
+choices = Array[ExtResource("2_choice")]([SubResource("choice_0")])
+wrong_choice = "A deep, fast ball goes back high and deep cross court"
+in_points = 0
+medals = Vector3i(6, 16, 28)

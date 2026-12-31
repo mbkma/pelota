@@ -1,8 +1,9 @@
 ## The UI settings: the language, which of the match's UI elements are shown, and the camera view
 ## the match is watched from. By default all elements are shown, except the aim marker and the
-## status panel of the AI players, which are turned on in the options. The camera view is set in
-## the options and in the pause menu. The settings are kept in the player config (see PlayerConfig)
-## and apply at once when one changes (see changed).
+## status panel of the AI players, and those that help with the timing or the position for players
+## who hit by reading the ball (see GameplaySettings); they are turned on in the options. The camera
+## view is set in the options and in the pause menu. The settings are kept in the player config (see
+## PlayerConfig) and apply at once when one changes (see changed).
 extends Node
 
 signal changed
@@ -62,6 +63,10 @@ const KEYS: Dictionary[Element, StringName] = {
 	Element.AI_PLAYER_STATUS: &"ShowAiPlayerStatus",
 }
 const HIDDEN_BY_DEFAULT: Array[Element] = [Element.AI_AIM_MARKER, Element.AI_PLAYER_STATUS]
+## Also hidden by default for players who hit by reading the ball: they watch the ball
+const HIDDEN_WHEN_READING: Array[Element] = [
+	Element.STROKE_INDICATOR, Element.AIM_MARKER, Element.POSITION_MARKER, Element.SHOT_RATING
+]
 
 
 func _ready() -> void:
@@ -73,6 +78,8 @@ func is_shown(element: Element) -> bool:
 
 
 func is_shown_by_default(element: Element) -> bool:
+	if element in HIDDEN_WHEN_READING and GameplaySettings.reads_ball():
+		return false
 	return not HIDDEN_BY_DEFAULT.has(element)
 
 

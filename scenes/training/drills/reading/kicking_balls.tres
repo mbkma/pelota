@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="Drill" format=3]
+
+[ext_resource type="Script" uid="uid://bypwjb0gkpv72" path="res://scenes/training/drills/drill.gd" id="1_drill"]
+[ext_resource type="Script" path="res://scenes/training/drills/drill_choice.gd" id="2_choice"]
+
+[sub_resource type="Resource" id="choice_0"]
+script = ExtResource("2_choice")
+shot = 5
+
+[sub_resource type="Resource" id="choice_1"]
+script = ExtResource("2_choice")
+shot = 0
+take = 1
+
+[resource]
+script = ExtResource("1_drill")
+id = &"kicking_balls"
+title = "Kicking Topspin"
+goal = "Heavy topspin kicks the ball up to your shoulders. Back off and play it high, or step in and take it early."
+tip = "Give ground and the ball drops back to your hips; then play high. Or step in and meet it before it has kicked up. Just do not hit it flat from up there."
+balls = 10
+start = Vector2(0, 12.6)
+bounces = PackedVector2Array(1.7, 9.0, -1.7, 9.0, 2.4, 8.6, -2.4, 8.6)
+scatter = 0.4
+speed = Vector2(22, 24)
+spin = Vector3(0, 1.0, 0)
+lob_height = 3.7
+choices = Array[ExtResource("2_choice")]([SubResource("choice_0"), SubResource("choice_1")])
+wrong_choice = "Back off and play it high, or take it on the rise"
+in_points = 0
+medals = Vector3i(9, 20, 32)

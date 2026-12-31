@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="StrokeStyle" format=3]
+
+[ext_resource type="Script" uid="uid://cd7gmjbx4gtio" path="res://scenes/player/stroke_style.gd" id="1_style"]
+[ext_resource type="Script" uid="uid://bdi2jtuqtbtwe" path="res://scenes/player/stroke_clip.gd" id="2_clip"]
+
+[sub_resource type="Resource" id="StrokeClip_moutet_forehand"]
+script = ExtResource("2_clip")
+animation = &"moutet_forehand"
+stroke_types = Array[int]([0])
+
+[sub_resource type="Resource" id="StrokeClip_moutet_forehand_down"]
+script = ExtResource("2_clip")
+animation = &"moutet_forehand_down"
+stroke_types = Array[int]([0])
+
+[sub_resource type="Resource" id="StrokeClip_moutet_forehand_up"]
+script = ExtResource("2_clip")
+animation = &"moutet_forehand_up"
+stroke_types = Array[int]([0])
+
+[sub_resource type="Resource" id="StrokeClip_moutet_backhand"]
+script = ExtResource("2_clip")
+animation = &"moutet_backhand"
+stroke_types = Array[int]([2])
+
+[sub_resource type="Resource" id="StrokeClip_moutet_backhand_down"]
+script = ExtResource("2_clip")
+animation = &"moutet_backhand_down"
+stroke_types = Array[int]([2])
+
+[sub_resource type="Resource" id="StrokeClip_moutet_backhand_up"]
+script = ExtResource("2_clip")
+animation = &"moutet_backhand_up"
+stroke_types = Array[int]([2])
+
+[sub_resource type="Resource" id="StrokeClip_moutet_serve"]
+script = ExtResource("2_clip")
+animation = &"moutet_serve"
+stroke_types = Array[int]([3])
+
+[resource]
+script = ExtResource("1_style")
+clips = Array[ExtResource("2_clip")]([SubResource("StrokeClip_moutet_forehand"), SubResource("StrokeClip_moutet_forehand_down"), SubResource("StrokeClip_moutet_forehand_up"), SubResource("StrokeClip_moutet_backhand"), SubResource("StrokeClip_moutet_backhand_down"), SubResource("StrokeClip_moutet_backhand_up"), SubResource("StrokeClip_moutet_serve")])
+serve_bounce = &"moutet_serve_bounce"

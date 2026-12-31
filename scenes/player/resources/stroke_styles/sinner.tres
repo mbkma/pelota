@@ -116,32 +116,32 @@ animation = &"sinner_forehand_2_down"
 stroke_types = Array[int]([0])
 version = 1
 
-[sub_resource type="Resource" id="StrokeClip_sinner_backhand_2"]
-script = ExtResource("2_clip")
-animation = &"sinner_backhand_2"
-stroke_types = Array[int]([2])
-version = 1
-
-[sub_resource type="Resource" id="StrokeClip_sinner_backhand_2_up"]
-script = ExtResource("2_clip")
-animation = &"sinner_backhand_2_up"
-stroke_types = Array[int]([2])
-version = 1
-
-[sub_resource type="Resource" id="StrokeClip_sinner_backhand_2_down"]
-script = ExtResource("2_clip")
-animation = &"sinner_backhand_2_down"
-stroke_types = Array[int]([2])
-version = 1
-
 [sub_resource type="Resource" id="StrokeClip_sinner_serve_2"]
 script = ExtResource("2_clip")
 animation = &"sinner_serve_2"
 stroke_types = Array[int]([3])
 version = 1
 
+[sub_resource type="Resource" id="StrokeClip_sinner_backhand_3"]
+script = ExtResource("2_clip")
+animation = &"sinner_backhand_3"
+stroke_types = Array[int]([2])
+version = 1
+
+[sub_resource type="Resource" id="StrokeClip_sinner_backhand_3_down"]
+script = ExtResource("2_clip")
+animation = &"sinner_backhand_3_down"
+stroke_types = Array[int]([2])
+version = 1
+
+[sub_resource type="Resource" id="StrokeClip_sinner_backhand_3_up"]
+script = ExtResource("2_clip")
+animation = &"sinner_backhand_3_up"
+stroke_types = Array[int]([2])
+version = 1
+
 [resource]
 script = ExtResource("1_style")
-clips = Array[ExtResource("2_clip")]([SubResource("StrokeClip_sinner_forehand"), SubResource("StrokeClip_sinner_forehand_down"), SubResource("StrokeClip_sinner_forehand_up"), SubResource("StrokeClip_sinner_backhand"), SubResource("StrokeClip_sinner_backhand_down"), SubResource("StrokeClip_sinner_backhand_up"), SubResource("StrokeClip_sinner_serve"), SubResource("StrokeClip_sinner_forehand_volley"), SubResource("StrokeClip_sinner_forehand_volley_down"), SubResource("StrokeClip_sinner_forehand_volley_up"), SubResource("StrokeClip_sinner_backhand_volley"), SubResource("StrokeClip_sinner_backhand_volley_down"), SubResource("StrokeClip_sinner_backhand_volley_up"), SubResource("StrokeClip_sinner_backhand_slice"), SubResource("StrokeClip_sinner_backhand_slice_down"), SubResource("StrokeClip_sinner_forehand_drop"), SubResource("StrokeClip_sinner_forehand_drop_down"), SubResource("StrokeClip_sinner_backhand_drop"), SubResource("StrokeClip_sinner_backhand_drop_down"), SubResource("StrokeClip_sinner_forehand_2"), SubResource("StrokeClip_sinner_forehand_2_up"), SubResource("StrokeClip_sinner_forehand_2_down"), SubResource("StrokeClip_sinner_backhand_2"), SubResource("StrokeClip_sinner_backhand_2_up"), SubResource("StrokeClip_sinner_backhand_2_down"), SubResource("StrokeClip_sinner_serve_2")])
+clips = Array[ExtResource("2_clip")]([SubResource("StrokeClip_sinner_forehand"), SubResource("StrokeClip_sinner_forehand_down"), SubResource("StrokeClip_sinner_forehand_up"), SubResource("StrokeClip_sinner_backhand"), SubResource("StrokeClip_sinner_backhand_down"), SubResource("StrokeClip_sinner_backhand_up"), SubResource("StrokeClip_sinner_serve"), SubResource("StrokeClip_sinner_forehand_volley"), SubResource("StrokeClip_sinner_forehand_volley_down"), SubResource("StrokeClip_sinner_forehand_volley_up"), SubResource("StrokeClip_sinner_backhand_volley"), SubResource("StrokeClip_sinner_backhand_volley_down"), SubResource("StrokeClip_sinner_backhand_volley_up"), SubResource("StrokeClip_sinner_backhand_slice"), SubResource("StrokeClip_sinner_backhand_slice_down"), SubResource("StrokeClip_sinner_forehand_drop"), SubResource("StrokeClip_sinner_forehand_drop_down"), SubResource("StrokeClip_sinner_backhand_drop"), SubResource("StrokeClip_sinner_backhand_drop_down"), SubResource("StrokeClip_sinner_forehand_2"), SubResource("StrokeClip_sinner_forehand_2_up"), SubResource("StrokeClip_sinner_forehand_2_down"), SubResource("StrokeClip_sinner_serve_2"), SubResource("StrokeClip_sinner_backhand_3"), SubResource("StrokeClip_sinner_backhand_3_down"), SubResource("StrokeClip_sinner_backhand_3_up")])
 serve_bounce = &"sinner_serve_bounce"
 version_bounces = Array[StringName]([&"sinner_serve_2_bounce"])

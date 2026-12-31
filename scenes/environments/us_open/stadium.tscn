@@ -640,7 +640,7 @@ script = ExtResource("9_rail")
 
 [node name="CameraTop" type="Camera3D" parent="Cameras" unique_id=1099254777]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 20, 0)
-script = ExtResource("5_tvjv8")
+fov = 88.0
 
 [node name="FrontCloseUp" type="Camera3D" parent="Cameras" unique_id=1820461733]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.05, 0.95, 1.5)

@@ -25,6 +25,16 @@ signal stopped
 
 const PLAYER_SCENE: PackedScene = preload("res://scenes/player/player.tscn")
 
+## What is said about another stroke than the one that counts
+const WRONG_SHOT_TEXTS: Dictionary[Drill.Shot, String] = {
+	Drill.Shot.VOLLEY: "Only volleys count",
+	Drill.Shot.SMASH: "Only smashes count",
+	Drill.Shot.LOB: "Only lobs count",
+	Drill.Shot.SLICE: "Only slices count",
+	Drill.Shot.HIGH: "Only high balls count",
+	Drill.Shot.RALLY: "Too early to attack: wait for the right ball",
+	Drill.Shot.ATTACK: "This was the ball to attack",
+}
 ## Seconds before the first ball, and between two balls
 const START_DELAY: float = 2.5
 const BALL_DELAY: float = 2.0
@@ -64,10 +74,16 @@ var _ball_seconds: float = 0.0
 var _hit_speed_kmh: float = 0.0
 ## Whether the stroke played is the one the drill asks for
 var _is_right_shot: bool = false
+var _stroke: Stroke = null
 ## Rating of the last stroke (see ShotFeedback)
 var _rating: String = ""
 var _quality: float = 0.0
 var _zones: Array[DrillZone] = []
+## The drill the ball played comes from (see Drill.mix), and where it bounces
+var _fed: Drill = null
+var _bounce: Vector2 = Vector2.ZERO
+## Drills of a mix still to come before it is shuffled again
+var _mix: Array[Drill] = []
 ## Stroke of the rally the player is to play, and the points the rally has brought so far
 var _step_index: int = 0
 var _rally_points: int = 0
@@ -105,6 +121,8 @@ func start(new_drill: Drill) -> void:
 	_step_index = 0
 	if drill.is_rally() or drill.kind in [Drill.Kind.RETURN, Drill.Kind.PASSING]:
 		_add_partner()
+	_mix.clear()
+	_draw_ball()
 	_take_places()
 	_show_zones()
 	started.emit(drill)
@@ -155,6 +173,11 @@ func get_zone_areas() -> Array[Rect2]:
 	if drill.is_rally():
 		areas.append(_to_court(_step().zone))
 		return areas
+	if drill.mix:
+		return areas
+	for choice in drill.choices:
+		if choice.area.has_area():
+			areas.append(_to_court(choice.area_for(_bounce.x < 0.0)))
 	for zone in drill.active_zones(ball_index):
 		areas.append(_to_court(zone))
 	return areas
@@ -257,6 +280,7 @@ func _next_ball() -> void:
 	_is_right_shot = false
 	_step_index = 0
 	_rally_points = 0
+	_draw_ball()
 	_show_zones()
 	ball_started.emit(ball_index)
 	if drill.is_rally():
@@ -289,18 +313,32 @@ func _prepare_return() -> void:
 		player.get_lifecycle_bus().set_phase(MatchLifecycleBus.Phase.IDLE)
 	_partner.place_to_serve(session.get_serve_marker(_is_from_right(), -_side()))
 	_player.return_position.take(_return_spot())
+	session.cameras.frame_return(_player)
 	_partner.request_serve()
+
+
+## Picks the ball to be played next.
+func _draw_ball() -> void:
+	_fed = drill
+	var index: int = ball_index
+	if drill.mix:
+		if _mix.is_empty():
+			_mix = drill.mix.duplicate()
+			_mix.shuffle()
+		_fed = _mix.pop_back()
+		index = randi()
+	_bounce = _fed.bounces[index % _fed.bounces.size()]
 
 
 ## Shoots the next ball of the drill from the machine.
 func _feed() -> void:
-	var bounce: Vector2 = drill.bounces[ball_index % drill.bounces.size()]
-	bounce += Vector2(randf_range(-1.0, 1.0), randf_range(-1.0, 1.0)) * drill.scatter
+	var bounce: Vector2 = _bounce
+	bounce += Vector2(randf_range(-1.0, 1.0), randf_range(-1.0, 1.0)) * _fed.scatter
 	var ball: Ball = session.ball_machine.shoot(
 		Vector3(bounce.x, 0.0, bounce.y) * _side(),
-		randf_range(drill.speed.x, drill.speed.y),
-		drill.spin,
-		drill.lob_height
+		randf_range(_fed.speed.x, _fed.speed.y),
+		_fed.spin,
+		_fed.lob_height
 	)
 	_player.get_lifecycle_bus().set_phase(MatchLifecycleBus.Phase.RALLY)
 	_play(ball)
@@ -350,7 +388,8 @@ func _on_player_hit() -> void:
 	_hitter = _player
 	_ball_seconds = 0.0
 	_hit_speed_kmh = _ball.velocity.length() * 3.6
-	_is_right_shot = _matches(_player.queued_stroke)
+	_stroke = _player.queued_stroke
+	_is_right_shot = Drill.is_shot(_asked_shot(), _stroke)
 	if drill.is_rally():
 		_instruct_partner()
 	if drill.kind == Drill.Kind.PASSING or drill.is_rally():
@@ -370,19 +409,6 @@ func _is_serving() -> bool:
 ## The stroke that counts now
 func _asked_shot() -> Drill.Shot:
 	return _step().shot if drill.is_rally() else drill.shot
-
-
-func _matches(stroke: Stroke) -> bool:
-	match _asked_shot():
-		Drill.Shot.VOLLEY:
-			return stroke.is_volley()
-		Drill.Shot.SMASH:
-			return stroke.is_smash()
-		Drill.Shot.LOB:
-			return stroke.is_lob()
-		Drill.Shot.SLICE:
-			return stroke.is_slice()
-	return true
 
 
 func _on_shot_rated(rating: String, quality: float) -> void:
@@ -460,6 +486,14 @@ func _judge_landing() -> void:
 	var speed: String = "%d km/h" % roundi(_hit_speed_kmh)
 	var bonus: int = drill.perfect_points if _quality >= ShotFeedback.RATING_PERFECT else 0
 	var timing: String = _rating.replace("\n", " - ")
+	if _fed.choices:
+		if _is_good_choice(Vector2(landing.x, landing.z)):
+			for zone in _zones:
+				zone.flash()
+			_judge(drill.zone_points + bonus, tr("GOOD CHOICE  %s") % speed, timing)
+		else:
+			_judge(drill.in_points, tr("IN  %s") % speed, tr(_fed.wrong_choice))
+		return
 	var distance: float = INF
 	var areas: Array[Rect2] = get_zone_areas()
 	for i in areas.size():
@@ -472,6 +506,17 @@ func _judge_landing() -> void:
 	if distance < NEAR_MISS:
 		timing = tr("%.1f m beside the target  -  %s") % [distance, timing]
 	_judge_hit(drill.in_points + bonus, tr("IN  %s") % speed, timing)
+
+
+## Whether the stroke that landed at `landing` (x, z) is one of the good answers to the ball
+func _is_good_choice(landing: Vector2) -> bool:
+	for choice in _fed.choices:
+		if not choice.matches(_stroke):
+			continue
+		var area: Rect2 = choice.area_for(_bounce.x < 0.0)
+		if not area.has_area() or _distance(_to_court(area), landing) <= ZONE_TOLERANCE:
+			return true
+	return false
 
 
 ## A ball that is in and counts: the end of it, or in a rally of one stroke, and the next follows.
@@ -511,16 +556,7 @@ func _judge_miss(landing: Vector3, is_serve: bool) -> void:
 
 
 func _wrong_shot_text() -> String:
-	match _asked_shot():
-		Drill.Shot.VOLLEY:
-			return tr("Only volleys count")
-		Drill.Shot.SMASH:
-			return tr("Only smashes count")
-		Drill.Shot.LOB:
-			return tr("Only lobs count")
-		Drill.Shot.SLICE:
-			return tr("Only slices count")
-	return ""
+	return tr(WRONG_SHOT_TEXTS.get(_asked_shot(), ""))
 
 
 func _judge(gained: int, headline: String, detail: String) -> void:

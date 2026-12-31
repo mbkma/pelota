@@ -360,13 +360,15 @@ visible = false
 
 [node name="GameLogo" parent="MenuContainer/TitleMargin/TitleContainer" index="1" unique_id=1283311475 instance=ExtResource("7_logo")]
 layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -320.0
-offset_right = 320.0
-offset_bottom = 120.0
-grow_horizontal = 2
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -640.0
+offset_top = 66.0
+offset_right = -120.0
+offset_bottom = 186.0
+grow_horizontal = 0
+alignment = 0
 
 [node name="SubTitleMargin" parent="MenuContainer" parent_id_path=PackedInt32Array(396616752) index="1" unique_id=1510335937]
 theme_override_constants/margin_top = 156
@@ -375,38 +377,78 @@ theme_override_constants/margin_top = 156
 modulate = Color(1, 1, 1, 0)
 
 [node name="SubTitleLabel" parent="MenuContainer/SubTitleMargin/SubTitleContainer" index="0" unique_id=1037003361]
+visible = false
 text = "Tennis"
 
 [node name="MenuButtonsContainer" parent="MenuContainer/MenuButtonsMargin" parent_id_path=PackedInt32Array(210553886) index="0" unique_id=116448484]
 modulate = Color(1, 1, 1, 0)
 
 [node name="MenuButtonsBoxContainer" parent="MenuContainer/MenuButtonsMargin/MenuButtonsContainer" index="0" unique_id=2017477786]
+anchors_preset = -1
+anchor_left = 1.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 0.0
+offset_left = -640.0
+offset_top = 110.0
+offset_right = -120.0
+offset_bottom = 640.0
+grow_horizontal = 0
+grow_vertical = 1
+theme_override_constants/separation = 6
+alignment = 0
 lock = true
 
 [node name="ContinueMatchButton" type="Button" parent="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer" index="0" unique_id=1050162917]
+theme_type_variation = &"MenuEntry"
+alignment = 0
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 text = "Continue Match"
 
 [node name="OnlineButton" type="Button" parent="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer" index="2"]
+theme_type_variation = &"MenuEntry"
+alignment = 0
 layout_mode = 2
 text = "Play Online"
 
 [node name="ModesButton" type="Button" parent="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer" index="3" unique_id=1161548077]
+theme_type_variation = &"MenuEntry"
+alignment = 0
 layout_mode = 2
 text = "Modes"
 
 [node name="HowToPlayButton" type="Button" parent="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer" index="4" unique_id=1846290378]
+theme_type_variation = &"MenuEntry"
+alignment = 0
 layout_mode = 2
 text = "How to Play"
 
 [node name="UpdateButton" type="Button" parent="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer" index="7"]
+theme_type_variation = &"MenuEntry"
+alignment = 0
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 tooltip_text = "Opens the download page in your browser."
 text = "Get Version %s"
+
+[node name="NewGameButton" parent="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer" index="1"]
+theme_type_variation = &"MenuEntry"
+alignment = 0
+
+[node name="OptionsButton" parent="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer" index="5"]
+theme_type_variation = &"MenuEntry"
+alignment = 0
+
+[node name="CreditsButton" parent="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer" index="6"]
+theme_type_variation = &"MenuEntry"
+alignment = 0
+
+[node name="ExitButton" parent="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer" index="8"]
+theme_type_variation = &"MenuEntry"
+alignment = 0
 
 [node name="VersionContainer" parent="VersionMargin" parent_id_path=PackedInt32Array(1732528471) index="0" unique_id=1603969262]
 modulate = Color(1, 1, 1, 0)

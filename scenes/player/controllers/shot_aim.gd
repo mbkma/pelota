@@ -24,18 +24,40 @@ const ZONE_THRESHOLD: float = 0.38
 const LINE_MARGIN: float = 0.5
 ## Depth range (m from the net) of drop shot targets.
 const DROP_SHOT_DEPTH: Vector2 = Vector2(1.5, 4.0)
+## Shortest serve target, as a share of the depth of the service box: a serve has to be the slower,
+## to clear the net, the shorter it lands.
+const SERVE_DEPTH_MIN: float = 0.68
 ## Neutral aim of a groundstroke: this share of the half width crosscourt (for a player on the
 ## sideline, less from nearer the middle) and this far toward the deep end of the depth range
 ## (in aim units).
 const NEUTRAL_CROSSCOURT: float = 0.45
 const NEUTRAL_DEPTH: float = 0.3
 
+## Pointer motion counts this much more for a shot aimed by a flick (see flick).
+const FLICK_GAIN: float = 1.6
+## The direction held as a shot begins only aims once it was eased back below this length or turned
+## by this many degrees: until then it still means where the player was running.
+const CARRIED_LENGTH: float = 0.4
+const CARRIED_DEGREES: float = 50.0
+## Shortest direction that aims a flicked shot
+const FLICK_LENGTH: float = 0.45
+
+## Distance (m) targets of groundstrokes stay inside the lines, and the depth of their neutral aim
+## (see NEUTRAL_DEPTH)
+var line_margin: float = LINE_MARGIN
+var neutral_depth: float = NEUTRAL_DEPTH
+## Distance (m) they stay farther inside the baseline than inside the sidelines
+var depth_margin: float = 0.0
 ## Aim within the target area: x = left/right, y = short/deep, each in [-1, 1].
 var value: Vector2 = Vector2.ZERO
 ## Where the aim is moving to, set by the direction (stick).
 var _goal: Vector2 = Vector2.ZERO
 ## Peak deflection per axis of the current push of the direction (stick).
 var _peak: Vector2 = Vector2.ZERO
+## Direction held since before the shot began (see begin_flick)
+var _carried: Vector2 = Vector2.ZERO
+## Longest direction of the current flick
+var _flicked: float = 0.0
 
 
 func update(
@@ -48,6 +70,37 @@ func update(
 			value = (value + pointer_motion).clamp(-Vector2.ONE, Vector2.ONE)
 		InputDevice.AimMode.ZONES:
 			value = Vector2(_zone_axis(direction.x), _zone_axis(direction.y))
+
+
+## Begins a shot aimed by a flick, with `direction` held.
+func begin_flick(direction: Vector2) -> void:
+	reset()
+	_carried = direction
+	_flicked = 0.0
+
+
+## Aims at once where the direction is pushed after the shot began, and stays there when it springs
+## back; a pointer moves the aim.
+func flick(mode: InputDevice.AimMode, direction: Vector2, pointer_motion: Vector2) -> void:
+	if mode == InputDevice.AimMode.POINTER:
+		value = (value + pointer_motion * FLICK_GAIN).clamp(-Vector2.ONE, Vector2.ONE)
+		return
+	var length: float = direction.length()
+	if _carried != Vector2.ZERO:
+		var turned: float = absf(rad_to_deg(_carried.angle_to(direction)))
+		if length >= CARRIED_LENGTH and turned < CARRIED_DEGREES:
+			return
+		_carried = Vector2.ZERO
+	if length < FLICK_LENGTH:
+		_flicked = 0.0
+		return
+	if length < _flicked * RELEASE_RATIO:
+		return
+	_flicked = maxf(_flicked, length)
+	if mode == InputDevice.AimMode.ZONES:
+		value = Vector2(_zone_axis(direction.x), _zone_axis(direction.y))
+	else:
+		value = direction / maxf(absf(direction.x), absf(direction.y)) * length
 
 
 ## Back to the middle.
@@ -63,7 +116,8 @@ func reset() -> void:
 ## the opponent.
 func rally_target(player: Player, is_drop: bool, is_volley: bool, contact_height: float) -> Vector3:
 	var depth_min: float = GameConstants.SERVICE_LINE
-	var depth_max: float = GameConstants.COURT_LENGTH_HALF - LINE_MARGIN
+	var depth_max: float = GameConstants.COURT_LENGTH_HALF - line_margin
+	var side_margin: float = LINE_MARGIN
 	var aim: Vector2 = value
 	if is_drop:
 		depth_min = DROP_SHOT_DEPTH.x
@@ -79,9 +133,11 @@ func rally_target(player: Player, is_drop: bool, is_volley: bool, contact_height
 		aim.x = _toward_neutral(aim.x, _open_court_neutral(player))
 	else:
 		aim.x = _toward_neutral(aim.x, _crosscourt_neutral(player))
-		aim.y = _toward_neutral(aim.y, NEUTRAL_DEPTH)
+		aim.y = _toward_neutral(aim.y, neutral_depth)
+		side_margin = line_margin
+		depth_max -= depth_margin
 
-	var lateral: float = aim.x * (GameConstants.COURT_WIDTH_HALF - LINE_MARGIN)
+	var lateral: float = aim.x * (GameConstants.COURT_WIDTH_HALF - side_margin)
 	var depth: float = lerpf(depth_min, depth_max, (aim.y + 1.0) * 0.5)
 	return _opponent_court_point(player, lateral, depth)
 
@@ -106,11 +162,29 @@ func serve_target(player: Player, serve_side: float) -> Vector3:
 	var outer: float = box_sign * (GameConstants.COURT_WIDTH_HALF - LINE_MARGIN)
 	var lateral: float = lerpf(minf(inner, outer), maxf(inner, outer), (value.x + 1.0) * 0.5)
 	var depth: float = lerpf(
-		GameConstants.SERVICE_LINE * 0.5,
+		GameConstants.SERVICE_LINE * SERVE_DEPTH_MIN,
 		GameConstants.SERVICE_LINE - LINE_MARGIN,
 		(value.y + 1.0) * 0.5
 	)
 	return _opponent_court_point(player, lateral, depth)
+
+
+## Turns a vector on the screen (x = right, y = up) into one relative to `player` (x = right,
+## y = forward) by the facing on the ground of `view_camera` (null: the viewport's camera). Seen
+## through the player's own eyes they are the same, wherever these look.
+static func screen_to_player(
+	player: Player, view_camera: Camera3D, screen_vector: Vector2
+) -> Vector2:
+	var camera: Camera3D = view_camera if view_camera else player.get_viewport().get_camera_3d()
+	if camera is PlayerEyes:
+		return screen_vector
+	# The camera's right axis stays horizontal (no camera rolls); "up the screen" is the ground
+	# direction perpendicular to it, also for cameras looking straight down.
+	var screen_right := Vector3(camera.global_basis.x.x, 0.0, camera.global_basis.x.z)
+	screen_right = screen_right.normalized()
+	var screen_up: Vector3 = Vector3.UP.cross(screen_right)
+	var world: Vector3 = screen_right * screen_vector.x + screen_up * screen_vector.y
+	return Vector2(world.dot(player.global_basis.x), world.dot(-player.global_basis.z))
 
 
 ## Neutral aim x of a volley: toward the open court side, away from the opponent.

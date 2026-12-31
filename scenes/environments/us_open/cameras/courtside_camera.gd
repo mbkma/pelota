@@ -1,12 +1,11 @@
 ## Broadcast camera low behind a baseline, centred on the court just over the back wall, operated
 ## like the baseline cameras of a real tennis broadcast (measured from US Open 2025 footage): it
 ## shows the court from behind the player on its end and pans after them, keeping them off centre
-## towards their side so the court stays in the picture.
+## towards their side so the court stays in the picture. It tilts up after high balls (see
+## HighBallTilt).
 class_name CourtsideCamera
 extends Camera3D
 
-## Tilt (degrees) of the shot, looking down at the court
-const TILT_DEGREES: float = -10.0
 ## Share of the angle to the player that the camera pans
 const PAN_SHARE: float = 0.55
 ## How quickly (1/s) the camera turns after the player
@@ -18,22 +17,39 @@ const FAR_MARGIN: float = 6.0
 
 ## Player on this camera's end
 var _player: Player
+## Tilt (rad) of the shot without a high ball, as set in the scene
+var _level_tilt: float = 0.0
+var _high_ball := HighBallTilt.new()
 
 
 func _ready() -> void:
+	_level_tilt = rotation.x
 	set_process(false)
 
 
 func _process(delta: float) -> void:
 	rotation.y = lerp_angle(rotation.y, _pan(), 1.0 - exp(-PAN_RATE * delta))
+	_tilt_up(delta)
+
+
+## Stands at `place` from now on, turned like it and showing `new_fov` (degrees).
+func set_up(place: Transform3D, new_fov: float) -> void:
+	transform = place
+	fov = new_fov
+	_level_tilt = rotation.x
 
 
 ## Follows `player` (on this camera's end), cutting straight to them.
 func follow(player: Player) -> void:
 	_player = player
-	rotation = Vector3(deg_to_rad(TILT_DEGREES), _pan(), 0.0)
+	rotation = Vector3(_level_tilt, _pan(), 0.0)
+	_high_ball.reset()
 	focus_on_court()
 	set_process(true)
+
+
+func _tilt_up(delta: float) -> void:
+	rotation.x = _level_tilt + _high_ball.follow(self, _level_tilt, _player.ball, delta)
 
 
 ## Keeps everything up to behind the far baseline sharp.

@@ -14,6 +14,7 @@
 [ext_resource type="Resource" path="res://scenes/player/resources/return_styles/tall.tres" id="return_style"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/faces/mannarino.png" id="face"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/eyes/brown.png" id="eyes"]
+[ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/mannarino.tres" id="stroke_style"]
 
 [sub_resource type="Resource" id="Resource_1mx4e"]
 script = ExtResource("2_gykfq")
@@ -95,3 +96,4 @@ second_return_depth = 0.0
 racket = ExtResource("3_nst88")
 name_call = ExtResource("2_ms6sw")
 fact = "He plays with some of the loosest strings on the tour."
+stroke_style = ExtResource("stroke_style")

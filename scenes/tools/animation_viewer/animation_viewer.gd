@@ -18,7 +18,7 @@
 ## the same stroke of the previous / next player, F marks a favourite, Space pauses, comma and
 ## period step a frame. Left drag orbits the camera, the wheel zooms, 1/2/3 look from the front, the
 ## side and above.
-## The UI sounds (ProjectUISoundController) are muted while the viewer runs.
+## The UI sounds (on the SFX bus) are muted while the viewer runs.
 class_name AnimationViewer
 extends Node3D
 
@@ -209,7 +209,7 @@ func _exit_tree() -> void:
 
 
 func _set_ui_sounds_muted(muted: bool) -> void:
-	var bus: int = AudioServer.get_bus_index(ProjectUISoundController.audio_bus)
+	var bus: int = AudioServer.get_bus_index(&"SFX")
 	AudioServer.set_bus_mute(bus, muted)
 
 
@@ -330,7 +330,10 @@ func _load_look(player: PlayerData) -> void:
 	_model.load_body(player.body if player and player.body else _default_body)
 	_model.load_appearance(player.appearance if player else PlayerAppearance.new())
 	_model.load_handedness(player != null and player.is_left_handed())
-	_model.racket.show_design(player.racket if player and player.racket else default_racket)
+	if player and player.racket:
+		_model.racket.show_design(player.racket, player.grip_color)
+	else:
+		_model.racket.show_design(default_racket)
 	_skeleton = _model.get_skeleton()
 	_player.clear_caches()
 

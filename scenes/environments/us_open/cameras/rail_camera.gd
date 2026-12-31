@@ -22,6 +22,7 @@ func _process(delta: float) -> void:
 	var pull: float = (_place() - position.x) * rate * rate - 2.0 * rate * _speed
 	_speed = clampf(_speed + pull * delta, -top_speed, top_speed)
 	position.x += _speed * delta
+	_tilt_up(delta)
 
 
 ## Follows `player` (on this camera's end), cutting straight to them; the tilt set in the scene
@@ -30,6 +31,8 @@ func follow(player: Player) -> void:
 	_player = player
 	_speed = 0.0
 	position.x = _place()
+	rotation.x = _level_tilt
+	_high_ball.reset()
 	focus_on_court()
 	set_process(true)
 

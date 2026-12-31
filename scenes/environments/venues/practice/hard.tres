@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://scenes/environments/venues/venue.gd" id="venue"]
 [ext_resource type="Texture2D" path="res://scenes/environments/venues/tour/towel.png" id="towel"]
+[ext_resource type="PackedScene" path="res://scenes/environments/venues/practice/cameras.tscn" id="cameras"]
 
 [resource]
 script = ExtResource("venue")
@@ -15,6 +16,7 @@ boards_path = "res://scenes/environments/us_open/tour_logos.png"
 towel = ExtResource("towel")
 press_share = 0.0
 is_practice = true
+camera_places = ExtResource("cameras")
 is_court_painted = true
 drawn_court_color = Color(0.13, 0.3, 0.6, 1)
 drawn_surround_color = Color(0.2, 0.44, 0.33, 1)

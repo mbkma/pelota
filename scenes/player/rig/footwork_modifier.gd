@@ -77,6 +77,12 @@ const MIDDLE_TIME: float = 0.5
 ## reach
 @export_range(0.0, 2.0, 0.05) var lunge_step: float = 0.9
 @export_range(0.0, 1.0, 0.05) var lunge_sink: float = 0.22
+## How far the legs straighten and lift the hips for a groundstroke at the height of the highest
+## clip, and for each meter the racket reaches up beyond it
+@export_range(0.0, 0.3, 0.01, "suffix:m") var rise: float = 0.1
+@export_range(0.0, 1.0, 0.05) var rise_share: float = 0.4
+## Longest a leg gets by it (share of its length): the knee stays a little bent
+@export_range(0.8, 1.0, 0.005) var straight_leg: float = 0.98
 @export_group("Slide")
 ## Share of its speed the foot of a player moves with that slides, braking for a stroke; when it
 ## does depends on the court (see CourtSurface.slide_speed)
@@ -87,6 +93,8 @@ var _previous_position: Vector3 = Vector3.INF
 ## Smoothed acceleration (m/s², horizontal) and how far the hips sink (m)
 var _acceleration: Vector3 = Vector3.ZERO
 var _sink: float = 0.0
+## How far (m) the hips go along with a reach for the ball
+var _lunge_shift: Vector3 = Vector3.ZERO
 ## Whether the gait clock says which foot is on the ground
 var _in_gait: bool = false
 
@@ -232,8 +240,8 @@ func _update_weight(delta: float) -> void:
 func _lunge(skeleton: Skeleton3D) -> void:
 	var reach: Vector3 = model.get_reach()
 	var sideways := Vector3(reach.x, 0.0, reach.z)
-	model.lunge_shift = sideways * lunge_share + Vector3.DOWN * maxf(-reach.y, 0.0) * dig_share
-	model.lunge_shift += Vector3.DOWN * sideways.length() * lunge_sink
+	_lunge_shift = sideways * lunge_share + Vector3.DOWN * maxf(-reach.y, 0.0) * dig_share
+	_lunge_shift += Vector3.DOWN * sideways.length() * lunge_sink
 	if sideways.length() < 0.02:
 		return
 	var direction: Vector3 = sideways.normalized()
@@ -354,11 +362,32 @@ func _solve(skeleton: Skeleton3D) -> void:
 	var hips_pose: Transform3D = skeleton.get_bone_global_pose(hips)
 	var shift: Vector3 = _acceleration / GRAVITY * weight_shift
 	shift *= 1.0 - model.animator.get_stroke_share() * 0.6
-	hips_pose.origin += to_skeleton.basis * (shift + model.lunge_shift) + Vector3.DOWN * _sink
+	hips_pose.origin += to_skeleton.basis * (shift + _lunge_shift) + Vector3.DOWN * _sink
 	skeleton.set_bone_global_pose(hips, hips_pose)
+	var lift: Vector3 = Vector3.UP * _lift(skeleton, to_skeleton)
+	hips_pose.origin += lift
+	skeleton.set_bone_global_pose(hips, hips_pose)
+	model.lunge_shift = _lunge_shift + lift
 	for leg in _legs:
 		var ankle: Vector3 = to_skeleton * leg.position - leg.toes_from_foot
 		_reach(skeleton, leg, ankle)
+
+
+## How far (m) the legs lift the hips for a high ball: until one of them is straight.
+func _lift(skeleton: Skeleton3D, to_skeleton: Transform3D) -> float:
+	var lift: float = rise * model.animator.rise + rise_share * maxf(model.get_reach().y, 0.0)
+	if lift <= 0.0:
+		return 0.0
+	for leg in _legs:
+		var hip: Vector3 = skeleton.get_bone_global_pose(leg.upper).origin
+		var knee: Vector3 = skeleton.get_bone_global_pose(leg.lower).origin
+		var foot: Vector3 = skeleton.get_bone_global_pose(leg.foot).origin
+		var length: float = (hip.distance_to(knee) + knee.distance_to(foot)) * straight_leg
+		var from_ankle: Vector3 = hip - to_skeleton * leg.position + leg.toes_from_foot
+		var sideways: float = Vector2(from_ankle.x, from_ankle.z).length()
+		var highest: float = sqrt(maxf(length ** 2 - sideways ** 2, 0.0))
+		lift = clampf(highest - from_ankle.y, 0.0, lift)
+	return lift
 
 
 ## Bends the leg so that its ankle is at `ankle`, the knee pointing the way it does in the

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="Drill" format=3]
+
+[ext_resource type="Script" uid="uid://bypwjb0gkpv72" path="res://scenes/training/drills/drill.gd" id="1_drill"]
+[ext_resource type="Resource" path="res://scenes/training/drills/reading/sit_up_balls.tres" id="sit_up_balls"]
+[ext_resource type="Resource" path="res://scenes/training/drills/reading/deep_balls.tres" id="deep_balls"]
+[ext_resource type="Resource" path="res://scenes/training/drills/reading/kicking_balls.tres" id="kicking_balls"]
+[ext_resource type="Resource" path="res://scenes/training/drills/reading/low_slices.tres" id="low_slices"]
+[ext_resource type="Resource" path="res://scenes/training/drills/reading/wide_balls.tres" id="wide_balls"]
+
+[resource]
+script = ExtResource("1_drill")
+id = &"read_the_ball"
+title = "Read the Ball"
+goal = "Every ball is a different one. Read it early and choose the shot that fits."
+tip = "Watch how high the ball passes the net and how fast it comes: that tells you where it will bounce. Slow and short, attack. Everything that hurts, high and cross court or with a slice."
+balls = 15
+start = Vector2(0, 12.6)
+mix = Array[ExtResource("1_drill")]([ExtResource("sit_up_balls"), ExtResource("deep_balls"), ExtResource("kicking_balls"), ExtResource("low_slices"), ExtResource("wide_balls")])
+in_points = 0
+medals = Vector3i(12, 28, 46)

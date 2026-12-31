@@ -12,6 +12,8 @@
 [ext_resource type="Texture2D" uid="uid://d0wg2ri2notys" path="res://assets/textures/players/kit/logos/crossed_stripes.png" id="logo_crossed_stripes"]
 [ext_resource type="Texture2D" uid="uid://dualap0g0avu0" path="res://assets/textures/players/kit/logos/lacoste.png" id="logo_lacoste"]
 [ext_resource type="Script" uid="uid://n6m61cjmsnut" path="res://scenes/player/kit/kit_logo.gd" id="logo_script"]
+[ext_resource type="Resource" path="res://scenes/player/resources/kits/djokovic_green.tres" id="kit_green"]
+[ext_resource type="Resource" path="res://scenes/player/resources/kits/djokovic_white.tres" id="kit_white"]
 
 [sub_resource type="Resource" id="KitLogo_chest_left"]
 script = ExtResource("logo_script")
@@ -49,6 +51,7 @@ offset = Vector2(-0.012, -0.007)
 
 [sub_resource type="Resource" id="Resource_kit"]
 script = ExtResource("2_kit")
+display_name = "Black and Gold"
 shirt_pattern = ExtResource("kit_shirt_collar")
 shirt_color = Color(0.051, 0.051, 0.0588, 1)
 shirt_second_color = Color(0.102, 0.102, 0.114, 1)
@@ -76,3 +79,4 @@ hair_color = Color(0.17, 0.13, 0.11, 1)
 muscle_definition = 1
 body_hair = 0.5
 kit = SubResource("Resource_kit")
+other_kits = Array[ExtResource("2_kit")]([ExtResource("kit_green"), ExtResource("kit_white")])

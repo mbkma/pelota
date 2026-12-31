@@ -69,6 +69,8 @@ const EXHAUSTED: Vector2 = Vector2(0.6, 0.2)
 ## those it takes to come back after it
 const REACH_OUT_TIME: float = 0.32
 const REACH_BACK_TIME: float = 0.35
+## Seconds after contact in which it comes down from a reach up: the swing goes up by itself then
+const REACH_DOWN_TIME: float = 0.18
 ## Largest share of the reach that is taken back in a frame; one that is given up goes back over
 ## REACH_BACK_TIME
 const REACH_BACK_STEP: float = 0.2
@@ -166,7 +168,7 @@ var _is_warming_up: bool = false
 var _controller_change_pending: bool = false
 
 @onready var model: Model = $Model
-@onready var first_person_camera: Camera3D = $FirstPersonCamera
+@onready var first_person_camera: PlayerEyes = $FirstPersonCamera
 @onready var label_3d: Label3D = $Label3D
 @onready var shot_rating_label: ShotRatingLabel = $ShotRatingLabel
 @onready var reactions: PlayerReactions = $PlayerReactions
@@ -185,11 +187,15 @@ func _ready() -> void:
 	_stamina = PlayerStamina.new(stats, start_freshness)
 	label_3d.text = player_data.last_name
 	model.load_body(player_data.body)
-	model.load_appearance(player_data.appearance)
+	model.load_appearance(
+		player_data.appearance,
+		Outfits.worn_by(player_data, GlobalGameData.venue(), GlobalGameData.night_session)
+	)
+	first_person_camera.wear(model)
 	model.load_stroke_style(player_data.stroke_style)
 	model.load_handedness(player_data.is_left_handed())
 	_swing_timer = SwingTimer.new(model.animator, max_stroke_speed)
-	model.racket.show_design(player_data.racket)
+	model.racket.show_design(player_data.racket, player_data.grip_color)
 	set_meta("logger_name", player_data.last_name)
 
 	_lifecycle_bus.phase_changed.connect(_on_lifecycle_phase_changed)
@@ -538,6 +544,7 @@ func _update_stroke_timing() -> void:
 		return
 	if not queued_stroke or not is_instance_valid(ball):
 		_seconds_to_contact = INF
+		_turn_for(controller.get_expected_stroke() if is_instance_valid(ball) else null)
 		return
 
 	var swing: StrokeBlend = model.get_stroke_blend(queued_stroke)
@@ -563,6 +570,21 @@ func _update_stroke_timing() -> void:
 		_swing_timer.cancel()
 	if _swing_timer.is_released():
 		_on_swing_released()
+
+
+## Turns sideways for a ball coming in before the player has decided how to play it: `stroke` is
+## the one it will most likely be (null: none). It waits with the racket back until the ball has
+## passed.
+func _turn_for(stroke: Stroke) -> void:
+	if stroke:
+		var swing: StrokeBlend = model.get_stroke_blend(stroke)
+		var contact_point: Vector3 = model.get_contact_point(swing)
+		var seconds: float = _predict_time_to_contact(contact_point) - get_process_delta_time()
+		if seconds > SwingTimer.SHORTEST_SWING and _can_reach(contact_point, seconds):
+			_swing_timer.update(swing, maxf(seconds, SwingTimer.SWING_TIME))
+			return
+	if _swing_timer.is_swinging():
+		_swing_timer.cancel()
 
 
 ## Whether the player can still get its racket to the ball in `seconds`, running for it as fast as
@@ -615,6 +637,7 @@ func _missed_by(swing: StrokeBlend) -> Vector3:
 ## it.
 func _stretch_for_ball(delta: float) -> void:
 	var share: float = 0.0
+	var reach: Vector3 = _shown_reach
 	if queued_stroke and queued_stroke.stroke_type != Stroke.StrokeType.SERVE:
 		if is_instance_valid(ball) and _seconds_to_contact < REACH_OUT_TIME:
 			if _seconds_to_contact > 0.0:
@@ -624,9 +647,13 @@ func _stretch_for_ball(delta: float) -> void:
 				)
 				# Along its way the ball comes to the racket by itself.
 				_shown_reach = missed.slide(ball.velocity.normalized())
+				reach = _shown_reach
 			share = 1.0 - smoothstep(0.0, REACH_OUT_TIME, _seconds_to_contact)
 	elif not queued_stroke:
-		share = 1.0 - smoothstep(0.0, REACH_BACK_TIME, model.animator.get_seconds_from_contact())
+		var after: float = model.animator.get_seconds_from_contact()
+		share = 1.0 - smoothstep(0.0, REACH_BACK_TIME, after)
+		if reach.y > 0.0:
+			reach.y *= 1.0 - smoothstep(0.0, REACH_DOWN_TIME, after)
 		if share >= 1.0:
 			# The stroke was called off before contact.
 			share = 0.0
@@ -635,7 +662,7 @@ func _stretch_for_ball(delta: float) -> void:
 		_giving_up = 1.0
 	_reach_share = share
 	_giving_up = move_toward(_giving_up, 0.0, delta / REACH_BACK_TIME)
-	model.reach_for(_shown_reach, maxf(share, _given_up_share * smoothstep(0.0, 1.0, _giving_up)))
+	model.reach_for(reach, maxf(share, _given_up_share * smoothstep(0.0, 1.0, _giving_up)))
 
 
 ## Seconds until the ball crosses the depth (z) of the contact point before its second bounce,
@@ -766,7 +793,10 @@ func _hit_ball(stroke: Stroke) -> void:
 ## The ball leaves the racket: everybody hears and gets to know it.
 func _finish_hit(stroke: Stroke) -> void:
 	_stroke_sounds.play_hit(
-		stroke, player_data.sounds.grunt_flat, player_data.sounds.grunt_frequency
+		stroke,
+		player_data.sounds.grunt_flat,
+		player_data.sounds.grunt_frequency,
+		ball.velocity.length()
 	)
 	ball_hit.emit()
 	cancel_stroke()
@@ -802,11 +832,14 @@ func get_freshness() -> float:
 	return _stamina.freshness
 
 
-## Drop the queued stroke. A swing already playing finishes its animation.
-func cancel_stroke() -> void:
+## Drop the queued stroke. A swing already playing finishes its animation. With `stays_turned` a
+## player who has not swung yet stays turned for the ball as long as it may still play it (see
+## _turn_for).
+func cancel_stroke(stays_turned: bool = false) -> void:
 	_stroke_sounds.cancel_swing()
 	queued_stroke = null
-	_swing_timer.cancel()
+	if not stays_turned or _swing_timer.is_released():
+		_swing_timer.cancel()
 	_seconds_to_contact = INF
 	if _state_machine.get_state() == PlayerStateMachine.State.PREPARING_STROKE:
 		_set_state(PlayerStateMachine.State.IDLE)

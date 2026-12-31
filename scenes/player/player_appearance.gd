@@ -32,6 +32,8 @@ const UNSET_SHARE: float = -1.0
 ## How much browner the arms and legs are than the skin under the kit; -1: the base appearance's
 @export_range(-1.0, 1.0, 0.05) var sun_tan: float = UNSET_SHARE
 @export var kit: KitDesign
+## Other outfits the player has; the first of them is the one for the night (see Outfits)
+@export var other_kits: Array[KitDesign] = []
 
 
 ## This appearance with every unset field taken from `base`.
@@ -49,3 +51,10 @@ func merged_onto(base: PlayerAppearance) -> PlayerAppearance:
 		if not is_unset:
 			merged.set(property.name, value)
 	return merged
+
+
+## Every outfit of the player, the usual one first.
+func kits() -> Array[KitDesign]:
+	var all: Array[KitDesign] = [kit]
+	all.append_array(other_kits)
+	return all

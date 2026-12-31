@@ -19,7 +19,7 @@ License: Copyright free, see the channel's terms
 #### UI Sounds
 Author: Kenney Vleugels  
 Source: [kenney.nl](https://www.kenney.nl)  
-License: CC0 (UI SFX Set)
+License: CC0 (UI SFX Set), cut with `pelota-files/sounds/ui/make_ui_sounds.py`
 
 #### Country Flags
 Author: [Panayiotis Lipiridis and contributors](https://github.com/lipis/flag-icons/graphs/contributors)  
@@ -61,8 +61,7 @@ derivative work: Kacir, CC BY-SA 4.0
 - damm: [Martin Damm (2023 US Open) 02.jpg](https://commons.wikimedia.org/wiki/File:Martin_Damm_(2023_US_Open)_02.jpg) by Hameltion, CC BY-SA 4.0
 - de-jong: [Jesper de Jong (2023 US Open) 06.jpg](https://commons.wikimedia.org/wiki/File:Jesper_de_Jong_(2023_US_Open)_06.jpg) by Hameltion, CC BY-SA 4.0
 - dimitrov: [Grigor Dimitrov (49989440046).jpg](https://commons.wikimedia.org/wiki/File:Grigor_Dimitrov_(49989440046).jpg) by Carine06 from UK, CC BY-SA 2.0
-- djokovic: [Novak Djokovic Eastbourne tennis 2017-12-2 (35456277672) (cropped) 2.jpg](https://commons.wikimedia.org/wiki/File:Novak_Djokovic_Eastbourne_tennis_2017-12-2_(35456277672)_(cropped)_2.jpg) by James Boyes from UK, CC BY 2.0
-- djokovic: [Paris-FR-75-open de tennis-31-5-17-Roland Garros-Novak Djokovic-03.jpg](https://commons.wikimedia.org/wiki/File:Paris-FR-75-open_de_tennis-31-5-17-Roland_Garros-Novak_Djokovic-03.jpg) by François GOGLINS, CC BY-SA 4.0
+- djokovic: [25th Laureus World Sports Awards - Red Carpet - Novak Djokovic - 240422 193236.jpg](https://commons.wikimedia.org/wiki/File:25th_Laureus_World_Sports_Awards_-_Red_Carpet_-_Novak_Djokovic_-_240422_193236.jpg) by Barcex, CC BY-SA 4.0
 - droguet: [Titouan Droguet (2026 US Open) 01 (cropped).jpg](https://commons.wikimedia.org/wiki/File:Titouan_Droguet_(2026_US_Open)_01_(cropped).jpg) by Hameltion, CC BY-SA 4.0
 - duckworth: [2016 Citi Open James Duckworth (28301439222).jpg](https://commons.wikimedia.org/wiki/File:2016_Citi_Open_James_Duckworth_(28301439222).jpg) by Keith Allison from Hanover, MD, USA, CC BY-SA 2.0
 - dzumhur: [Damir Dzumhur Nice 2016.JPG](https://commons.wikimedia.org/wiki/File:Damir_Dzumhur_Nice_2016.JPG) by Dacoucou, CC BY-SA 4.0
@@ -107,6 +106,7 @@ derivative work: Kacir, CC BY-SA 4.0
 - trungelliti: [Marco Trungelliti (2023 US Open) 04.jpg](https://commons.wikimedia.org/wiki/File:Marco_Trungelliti_(2023_US_Open)_04.jpg) by Hameltion, CC BY-SA 4.0
 - virtanen: [Virtanen WMQ23 (53061681146).jpg](https://commons.wikimedia.org/wiki/File:Virtanen_WMQ23_(53061681146).jpg) by si.robi, CC BY-SA 2.0
 - walton: [Adam Walton (2023 Cary) 03 (cropped).jpg](https://commons.wikimedia.org/wiki/File:Adam_Walton_(2023_Cary)_03_(cropped).jpg) by Hameltion, CC BY-SA 4.0
+- wawrinka: [Stan Wawrinka at the media conference ahead of the Swiss Indoors Basel 2026 (his final tournament) DSC01572.jpg](https://commons.wikimedia.org/wiki/File:Stan_Wawrinka_at_the_media_conference_ahead_of_the_Swiss_Indoors_Basel_2026_(his_final_tournament)_DSC01572.jpg) by Peter Arnold (Skyscraper2010), CC BY-SA 4.0
 - wong: [Coleman Wong (2026 US Open) 01 (cropped).jpg](https://commons.wikimedia.org/wiki/File:Coleman_Wong_(2026_US_Open)_01_(cropped).jpg) by Hameltion, CC BY-SA 4.0
 - wu: [Wu Yibing (Roland Garros 2023) 01 (cropped).jpg](https://commons.wikimedia.org/wiki/File:Wu_Yibing_(Roland_Garros_2023)_01_(cropped).jpg) by Hameltion, CC BY-SA 4.0
 - zheng: [Michael Zheng (2023 US Open) 09.jpg](https://commons.wikimedia.org/wiki/File:Michael_Zheng_(2023_US_Open)_09.jpg) by Hameltion, CC BY-SA 4.0

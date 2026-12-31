@@ -37,6 +37,24 @@
 [ext_resource type="Texture2D" uid="uid://47rxhevlimfn" path="res://assets/kenney_input-prompts/Xbox Series/Vector/xbox_button_b.svg" id="37_res"]
 [ext_resource type="Texture2D" path="res://assets/textures/ui/tutorial/smash.png" id="38_res"]
 
+[ext_resource type="Texture2D" uid="uid://d2saxx3xyg65w" path="res://assets/kenney_input-prompts/Xbox Series/Vector/xbox_rt.svg" id="40_res"]
+[ext_resource type="Texture2D" uid="uid://dmahp1yny26sa" path="res://assets/kenney_input-prompts/Xbox Series/Vector/xbox_lt.svg" id="41_res"]
+[ext_resource type="Texture2D" uid="uid://dhedh547wthtf" path="res://assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_shift.svg" id="42_res"]
+[ext_resource type="Texture2D" uid="uid://cbaik2bw0kh6q" path="res://assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_space.svg" id="43_res"]
+[ext_resource type="Resource" path="res://scenes/training/drills/reading/read_the_ball.tres" id="44_d"]
+
+[sub_resource type="Resource" id="Control_attack"]
+script = ExtResource("2_control")
+description = "Hold: attack"
+keyboard_icons = Array[Texture2D]([ExtResource("42_res")])
+gamepad_icons = Array[Texture2D]([ExtResource("40_res")])
+
+[sub_resource type="Resource" id="Control_high"]
+script = ExtResource("2_control")
+description = "Hold: high and heavy"
+keyboard_icons = Array[Texture2D]([ExtResource("43_res")])
+gamepad_icons = Array[Texture2D]([ExtResource("41_res")])
+
 [sub_resource type="Resource" id="Control_0"]
 script = ExtResource("2_control")
 description = "Move"
@@ -61,9 +79,9 @@ controls = Array[ExtResource("2_control")]([SubResource("Control_0"), SubResourc
 [sub_resource type="Resource" id="Page_1"]
 script = ExtResource("1_page")
 title = "Movement & positioning"
-text = "Run with WASD or the left stick. When your opponent hits, a ring shows the ideal spot to meet the ball. It turns green once you stand right.
+text = "Your player runs to the ball on its own. You decide how to take it, with W and S or the left stick, while the ball comes: push forward to step in and meet it early, pull back to give ground, or leave it for the usual place.
 
-Get there early: once you press a shot button your player only shuffles slowly towards the ball on its own (with keyboard and mouse you keep running with WASD). Balls met off the racket's sweet spot lose pace and accuracy."
+Whoever reads the shot is faster: push left or right as soon as you see where the ball goes, and your player starts at once."
 image = ExtResource("21_res")
 controls = Array[ExtResource("2_control")]([SubResource("Control_0")])
 drill = ExtResource("30_d")
@@ -99,19 +117,29 @@ gamepad_icons = Array[Texture2D]([ExtResource("13_res")])
 [sub_resource type="Resource" id="Page_2"]
 script = ExtResource("1_page")
 title = "Groundstrokes"
-text = "Press a shot button when the ball comes towards you and aim: with the mouse, with WASD on the keyboard alone (no key aims at the middle; the keys held when you release the button count) or with the left stick (the aim stays where you leave it). Hold the button to build power and release it just before the racket meets the ball.
+text = "Watch the ball, not the screen. Press a shot button as soon as you know what to do with it, then flick the mouse, WASD or the left stick where it should go. Without a flick it goes deep cross court, the safest shot.
 
-The circle on your opponent's side shows where the ball can land. The better your timing, the smaller it gets; it turns gold for a perfect shot with extra pace and spin. A rating above your player tells you how you did."
+The button alone plays a solid rally ball. With attack held you go for the point, with high held you play high and heavy to win time. The earlier you decide, the better you are prepared."
 image = ExtResource("22_res")
-controls = Array[ExtResource("2_control")]([SubResource("Control_5"), SubResource("Control_1"), SubResource("Control_2"), SubResource("Control_3")])
+controls = Array[ExtResource("2_control")]([SubResource("Control_5"), SubResource("Control_1"), SubResource("Control_2"), SubResource("Control_attack"), SubResource("Control_high")])
 drill = ExtResource("31_d")
+
+[sub_resource type="Resource" id="Page_reading"]
+script = ExtResource("1_page")
+title = "Reading the ball"
+text = "Each ball allows only so much, and reading that is the game. A slow, high and short ball asks to be attacked, in any direction. A deep and fast one goes back high and deep cross court. Kicking up to your shoulders? Back off and play high, or step in and take it early. A low one you slice back or roll cross court.
+
+Whoever asks more of a ball than it allows misses, the more the farther. With a neutral ball rally cross court and wait. The drills under Reading the Ball train each of them."
+image = ExtResource("22_res")
+controls = Array[ExtResource("2_control")]([SubResource("Control_attack"), SubResource("Control_high")])
+drill = ExtResource("44_d")
 
 [sub_resource type="Resource" id="Page_3"]
 script = ExtResource("1_page")
 title = "Serve"
-text = "Slide along the baseline with left and right. Press and hold a serve button and aim inside the service box, as for a shot: flat for pace, slice for a curving serve, kick for a safe, high-bouncing serve.
+text = "Slide along the baseline with left and right. Press and hold a serve button and flick where to serve: flat for pace, slice for a curving serve, kick for a safe, high-bouncing serve. Release the button to toss the ball.
 
-Release the button to toss the ball and press it again right before the racket meets the ball. The closer to contact, the faster and more precise the serve."
+Hold attack to go for the lines with full pace, or high for a slower serve that is almost sure to go in, as for a second serve."
 image = ExtResource("23_res")
 controls = Array[ExtResource("2_control")]([SubResource("Control_5"), SubResource("Control_1"), SubResource("Control_2"), SubResource("Control_3")])
 drill = ExtResource("32_d")
@@ -163,13 +191,13 @@ gamepad_icons = Array[Texture2D]([ExtResource("9_res")])
 [sub_resource type="Resource" id="Page_6"]
 script = ExtResource("1_page")
 title = "Lobs & smashes"
-text = "The lob flies high over an opponent at the net, or wins you time when you are far out of position. The longer you hold the button, the lower and faster it gets.
+text = "The lob flies high over an opponent at the net, or wins you time when you are far out of position. With attack held it is lower and faster, to win the point.
 
-When a lob comes to you close to the net, use the topspin button and your player smashes it. Get under the ball early: a smash is very fast, but it goes wrong easily out of position, badly timed or from far back."
+When a lob comes to you close to the net, use the topspin button and your player smashes it. Decide early and get under the ball: a smash is very fast, but it goes wrong easily out of position or from far back."
 image = ExtResource("38_res")
 controls = Array[ExtResource("2_control")]([SubResource("Control_8"), SubResource("Control_9")])
 drill = ExtResource("34_d")
 
 [resource]
 script = ExtResource("0_tutorial")
-pages = Array[ExtResource("1_page")]([SubResource("Page_0"), SubResource("Page_1"), SubResource("Page_2"), SubResource("Page_3"), SubResource("Page_4"), SubResource("Page_6"), SubResource("Page_5")])
+pages = Array[ExtResource("1_page")]([SubResource("Page_0"), SubResource("Page_1"), SubResource("Page_2"), SubResource("Page_reading"), SubResource("Page_3"), SubResource("Page_4"), SubResource("Page_6"), SubResource("Page_5")])

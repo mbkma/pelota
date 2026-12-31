@@ -19,6 +19,16 @@ enum StrokeType {
 	FOREHAND_SLICE,
 }
 
+## What the player wants from the shot (see BallLimits)
+enum Choice {
+	## High and heavy over the net: wins time and pushes the opponent back
+	HIGH,
+	## A solid rally ball
+	RALLY,
+	## Going for the point
+	ATTACK,
+}
+
 ## The strokes without a swing of their own, and those whose clips they are swung with: a sliced
 ## forehand is carved like a drop shot, only harder.
 const SWUNG_AS: Dictionary[StrokeType, StrokeType] = {
@@ -46,6 +56,11 @@ var net_miss: float = 0.0
 var apex_height: float = 0.0
 ## Seconds the opponent's AI reacts late to the shot (a disguised drop shot).
 var disguise_time: float = 0.0
+var choice: Choice = Choice.RALLY
+## Whether the player chose the shot by reading the ball (see ReadShot), and how strained it is
+## because it asks for more than the ball allows, in [0, 1]
+var is_read: bool = false
+var strain: float = 0.0
 
 # The TrajectoryStep nearest to the players z-position
 var step: TrajectoryStep

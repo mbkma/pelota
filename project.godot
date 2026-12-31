@@ -20,6 +20,7 @@ boot_splash/bg_color=Color(0.141, 0.102, 0.188, 1)
 [audio]
 
 buses/default_bus_layout="uid://dlo5inop6ahho"
+buses/gui_theme_bus=&"SFX"
 
 [autoload]
 
@@ -34,7 +35,6 @@ OnlinePlay="*res://scripts/core/online/online_play.gd"
 AppConfig="*uid://cjke6crjg14a0"
 SceneLoader="*uid://cbwmrnp0af35y"
 ProjectMusicController="*uid://r5t485lr3p7t"
-ProjectUISoundController="*res://scenes/ui/project_ui_sound_controller.tscn"
 
 [debug]
 
@@ -45,6 +45,7 @@ shapes/navigation/geometry_color=Color(1, 0, 0.960784, 0.4)
 
 window/size/viewport_width=1920
 window/size/viewport_height=1080
+window/size/mode=3
 window/size/initial_position_type=4
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
@@ -358,12 +359,13 @@ request_ball={
 "location": 0,
 "echo": false,
 "script": null
-), Object(InputEventJoypadMotion,
+), Object(InputEventJoypadButton,
 "resource_local_to_scene": false,
 "resource_name": "",
-"device": 0,
-"axis": 5,
-"axis_value": 1.0,
+"device": -1,
+"button_index": 10,
+"pressure": 0.0,
+"pressed": true,
 "script": null
 )]
 }
@@ -391,35 +393,6 @@ open_drills={
 "resource_name": "",
 "device": -1,
 "button_index": 4,
-"pressure": 0.0,
-"pressed": true,
-"script": null
-)]
-}
-sprint={
-"deadzone": 0.5,
-"events": [Object(InputEventKey,
-"resource_local_to_scene": false,
-"resource_name": "",
-"device": -1,
-"window_id": 0,
-"alt_pressed": false,
-"shift_pressed": false,
-"ctrl_pressed": false,
-"meta_pressed": false,
-"pressed": false,
-"keycode": 4194325,
-"physical_keycode": 0,
-"key_label": 0,
-"unicode": 0,
-"location": 0,
-"echo": false,
-"script": null
-), Object(InputEventJoypadButton,
-"resource_local_to_scene": false,
-"resource_name": "",
-"device": 0,
-"button_index": 10,
 "pressure": 0.0,
 "pressed": true,
 "script": null

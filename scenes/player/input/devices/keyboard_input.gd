@@ -1,5 +1,5 @@
 ## Keyboard, in one of two layouts picked in the input options (see Layout). WASD or the arrow
-## keys give the direction in both.
+## keys give the direction in both. Shift attacks and Space plays high (see ReadShot).
 class_name KeyboardInput
 extends InputDevice
 
@@ -44,6 +44,11 @@ const KEYBOARD_LAYOUT_KEYS: Dictionary[Action, Key] = {
 	Action.SLICE: KEY_K,
 	Action.DROP_SHOT: KEY_L,
 	Action.LOB: KEY_I,
+}
+
+const MODIFIER_KEYS: Dictionary[Modifier, Key] = {
+	Modifier.ATTACK: KEY_SHIFT,
+	Modifier.HIGH: KEY_SPACE,
 }
 
 ## Mouse motion (px, y down) since the previous poll
@@ -99,6 +104,10 @@ func _is_action_held(action: Action) -> bool:
 		action in MOUSE_LAYOUT_BUTTONS
 		and Input.is_mouse_button_pressed(MOUSE_LAYOUT_BUTTONS[action])
 	)
+
+
+func _is_modifier_held(modifier: Modifier) -> bool:
+	return Input.is_physical_key_pressed(MODIFIER_KEYS[modifier])
 
 
 func _is_accept_held() -> bool:

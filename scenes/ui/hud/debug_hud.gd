@@ -101,16 +101,8 @@ func _input(event: InputEvent) -> void:
 			get_tree().paused = not get_tree().paused
 
 
-## Leaving the match with the HUD open gives back the mouse.
-func _exit_tree() -> void:
-	if visible:
-		_show_mouse(false)
-
-
-## Shows the mouse while the HUD is open (also with a gamepad, see MouseBlocker), and sets it back
-## as it was when the HUD closes.
+## Shows the mouse while the HUD is open and sets it back as it was when the HUD closes.
 func _show_mouse(show: bool) -> void:
-	MouseBlocker.set_debug_ui_open(show)
 	if show:
 		_mouse_mode_before = Input.mouse_mode
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE

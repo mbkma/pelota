@@ -8,12 +8,16 @@ extends RefCounted
 var low: StrokeClip
 var high: StrokeClip
 var weight: float
+## Whether the stroke is prepared like `low` and only rises to the height between its clips on the
+## way to the ball: a high groundstroke has the take-back of a normal one.
+var rises: bool
 
 
-func _init(p_low: StrokeClip, p_high: StrokeClip, p_weight: float) -> void:
+func _init(p_low: StrokeClip, p_high: StrokeClip, p_weight: float, p_rises: bool = false) -> void:
 	low = p_low
 	high = p_high
 	weight = p_weight
+	rises = p_rises
 
 
 ## Whether the player hits the ball running on through it.

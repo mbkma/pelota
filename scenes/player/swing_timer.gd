@@ -1,28 +1,33 @@
-## Times a stroke's swing so that its `hit` marker meets the ball. The swing prepares early: up to
-## PREPARATION_LEAD seconds before it would have to start at its natural speed, it takes the racket
-## back to its `swing` marker, slowly enough (down to MIN_PREPARATION_SPEED) to get there just when
-## the forward swing starts, so that the racket never stands still; only with even more time it
-## holds there. The forward swing from `swing` to `hit` starts when the ball is that far away, and
-## plays at its natural speed. When the ball leaves less time, the whole take-back plays faster, up
-## to MAX_PREPARATION_SPEED, and only a ball leaving even less time starts it part of the way
-## through. Only a ball that leaves less time than the forward swing takes speeds the forward swing
-## up (at most at the player's max speed) and, when even that is too slow, starts it part of the
-## way through.
-## A ball whose height changes while the swing prepares moves it to the clips for that height,
-## as far through as it was; another stroke (e.g. a backhand instead of a forehand) prepares
-## anew.
+## Times a stroke's swing so that its `hit` marker meets the ball. A stroke is prepared as a player
+## does: the turn first, then the swing. The turn is everything up to SWING_TIME before `hit`: the
+## player turns early, up to PREPARATION_LEAD seconds before it would have to at its natural speed,
+## quickly at first and then ever more slowly, so that it is turned well before the ball comes and
+## the racket still never stands still. The swing, in which the racket goes back, drops and comes
+## forward, plays at about its natural speed however the ball comes: it is what one sees of a
+## stroke. A ball leaving little time thus shortens the turn, which plays faster, up to
+## MAX_TURN_SPEED, and starts part of the way through when that is still too slow. Only a ball that
+## leaves less time than the forward swing from `swing` to `hit` takes speeds that up (at most at
+## the player's max speed) and, when even that is too slow, starts it part of the way through. A
+## ball whose height changes while the swing prepares moves it to the clips for that height, as far
+## through as it was; another stroke (e.g. a backhand instead of a forehand) prepares anew.
 class_name SwingTimer
 extends RefCounted
 
 ## Seconds the preparation may start before the swing would have to start at its natural speed
-const PREPARATION_LEAD: float = 0.75
-## Fastest the preparation (the take-back) plays; a preparation that would have to be faster starts
-## later in the clip instead, cutting the take-back short.
-const MAX_PREPARATION_SPEED: float = 3.0
+const PREPARATION_LEAD: float = 0.15
+## Seconds before `hit` at which a stroke's turn is over and its swing starts: the racket is
+## farthest back about 0.2 s before `hit`.
+const SWING_TIME: float = 0.45
+## Fastest the turn plays; a turn that would have to be faster starts later in the clip instead.
+const MAX_TURN_SPEED: float = 2.0
+## How much faster than evenly the turn starts: it slows down toward its end by as much
+const TURN_HASTE: float = 1.15
+## Fastest the swing plays up to `swing` when the ball comes earlier than it seemed
+const MAX_SWING_SPEED: float = 1.4
 ## Seconds before contact at which it is too late to start a swing: nobody would see it
 const SHORTEST_SWING: float = 0.1
-## Slowest the preparation plays when there is time to spare
-const MIN_PREPARATION_SPEED: float = 0.5
+## Slowest the turn and the swing up to `swing` play when there is time to spare
+const MIN_PREPARATION_SPEED: float = 0.85
 
 ## Swing preparing or swinging, null while there is none
 var swing: StrokeBlend = null
@@ -112,32 +117,41 @@ func cancel() -> void:
 	_toss_time_left = INF
 
 
-## Starts preparing so that the preparation is done when the forward swing has to start, at most
-## at MAX_PREPARATION_SPEED from as far into the clip as needed.
+## Starts the turn from as far into the clip as the time left asks for; without time for a turn,
+## the swing at its natural speed.
 func _start_preparation(time_to_contact: float) -> void:
-	var swing_time: float = _animator.get_marker_time(swing, PlayerAnimator.SWING_MARKER)
-	var preparation_time: float = time_to_contact - _forward_time()
-	if preparation_time <= 0.0:
+	if time_to_contact <= _forward_time():
 		_release_late(time_to_contact)
 		return
-	var start_time: float = maxf(swing_time - preparation_time * MAX_PREPARATION_SPEED, 0.0)
+	var hit_time: float = _animator.get_marker_time(swing, PlayerAnimator.HIT_MARKER)
+	var turn_left: float = maxf(time_to_contact - SWING_TIME, 0.0)
+	var swing_left: float = minf(time_to_contact, SWING_TIME)
+	var start_time: float = maxf(hit_time - swing_left - turn_left * MAX_TURN_SPEED, 0.0)
 	_animator.play_stroke(swing, 1.0, start_time, PlayerAnimator.SWING_MARKER)
 	_pace(time_to_contact)
 
 
-## Prepares so that the preparation is done when the forward swing has to start; releases the
-## forward swing then.
+## Paces the turn and the swing so that `swing` is reached when the forward swing has to start;
+## releases the forward swing then.
 func _pace(time_to_contact: float) -> void:
 	var forward_time: float = _forward_time()
 	if time_to_contact <= forward_time:
 		_release(time_to_contact)
 		return
-	var swing_time: float = _animator.get_marker_time(swing, PlayerAnimator.SWING_MARKER)
-	var preparation_left: float = time_to_contact - forward_time
 	var time: float = _animator.get_stroke_time()
-	_animator.set_stroke_speed(
-		clampf((swing_time - time) / preparation_left, MIN_PREPARATION_SPEED, MAX_PREPARATION_SPEED)
-	)
+	var hit_time: float = _animator.get_marker_time(swing, PlayerAnimator.HIT_MARKER)
+	var turn: float = hit_time - SWING_TIME - time
+	var turn_left: float = time_to_contact - SWING_TIME
+	var speed: float
+	if turn > 0.0 and turn_left > 0.0 and _toss_time_left == INF:
+		speed = clampf(turn / turn_left * TURN_HASTE, MIN_PREPARATION_SPEED, MAX_TURN_SPEED)
+	else:
+		speed = clampf(
+			(hit_time - forward_time - time) / (time_to_contact - forward_time),
+			MIN_PREPARATION_SPEED,
+			MAX_SWING_SPEED
+		)
+	_animator.set_stroke_speed(speed)
 
 
 ## Starts the forward swing so that it reaches `hit` in `time_to_contact` seconds.

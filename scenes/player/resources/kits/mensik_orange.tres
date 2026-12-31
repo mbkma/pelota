@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="KitDesign" format=3]
+
+[ext_resource type="Script" path="res://scenes/player/kit/kit_design.gd" id="design"]
+[ext_resource type="Script" path="res://scenes/player/kit/kit_logo.gd" id="logo"]
+[ext_resource type="Texture2D" path="res://assets/textures/players/kit/shirt_collar.png" id="shirt"]
+[ext_resource type="Texture2D" path="res://assets/textures/players/kit/logos/three_bars.png" id="three_bars"]
+[ext_resource type="Texture2D" path="res://assets/textures/players/kit/logos/three_stripes.png" id="three_stripes"]
+
+[sub_resource type="Resource" id="three_bars_0"]
+script = ExtResource("logo")
+texture = ExtResource("three_bars")
+place = 0
+color = Color(0.95, 0.95, 0.95, 1)
+width = 0.042
+
+[sub_resource type="Resource" id="three_bars_6"]
+script = ExtResource("logo")
+texture = ExtResource("three_bars")
+place = 6
+color = Color(0.93, 0.3, 0.1, 1)
+width = 0.036
+
+[sub_resource type="Resource" id="three_stripes_9"]
+script = ExtResource("logo")
+texture = ExtResource("three_stripes")
+place = 9
+color = Color(0.95, 0.95, 0.95, 1)
+width = 0.075
+
+[resource]
+script = ExtResource("design")
+display_name = "Orange and White"
+shirt_pattern = ExtResource("shirt")
+shirt_color = Color(0.93, 0.3, 0.1, 1)
+shirt_second_color = Color(0.95, 0.95, 0.95, 1)
+shirt_trim_color = Color(0.95, 0.95, 0.95, 1)
+shorts_color = Color(0.95, 0.95, 0.95, 1)
+shorts_second_color = Color(0.95, 0.95, 0.95, 1)
+shorts_trim_color = Color(0.95, 0.95, 0.95, 1)
+socks_color = Color(0.95, 0.95, 0.95, 1)
+socks_stripe_color = Color(0.62, 0.65, 0.69, 1)
+shoes_color = Color(0.93, 0.3, 0.1, 1)
+shoes_sole_color = Color(0.95, 0.95, 0.95, 1)
+shoes_trim_color = Color(0.95, 0.95, 0.95, 1)
+wristbands = true
+accessory_color = Color(0.95, 0.95, 0.95, 1)
+logos = Array[ExtResource("logo")]([SubResource("three_bars_0"), SubResource("three_bars_6"), SubResource("three_stripes_9")])

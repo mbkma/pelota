@@ -14,7 +14,7 @@
 [ext_resource type="Script" path="res://scenes/player/kit/kit_logo.gd" id="logo_script"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/kit/logos/crocodile.png" id="logo_crocodile"]
 [ext_resource type="Resource" path="res://scenes/player/resources/return_styles/twirl.tres" id="return_style"]
-[ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/one_handed_all_court.tres" id="stroke_style"]
+[ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/dimitrov.tres" id="stroke_style"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/faces/dimitrov.png" id="face"]
 
 [sub_resource type="Resource" id="KitLogo_chest_left"]

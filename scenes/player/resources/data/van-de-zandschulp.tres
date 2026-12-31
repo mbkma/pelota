@@ -12,7 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://c62f2lf7du1ci" path="res://assets/textures/players/skin/light.png" id="6_60w8c"]
 [ext_resource type="PackedScene" path="res://assets/models/players/van-de-zandschulp/van-de-zandschulp.glb" id="7_k8ln2"]
 [ext_resource type="Resource" path="res://scenes/player/resources/return_styles/sway.tres" id="return_style"]
-[ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/cobolli.tres" id="stroke_style"]
+[ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/zandschulp.tres" id="stroke_style"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/faces/van-de-zandschulp.png" id="face"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/eyes/blue.png" id="eyes"]
 

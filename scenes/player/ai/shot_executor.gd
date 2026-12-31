@@ -47,6 +47,12 @@ const NET_MISS_DEPTH: Vector2 = Vector2(0.06, 0.35)
 const DIFFICULTY_ERROR_GROWTH: float = 0.9
 const SAFE_ERROR_FACTOR: float = 0.8
 const ATTACK_ERROR_FACTOR: float = 1.15
+## The same for an attack off a high ball the player waited for: time to pick a spot
+const EXPECTED_BALL_ERROR_FACTOR: float = 0.65
+## Share of the difficulty of a ball that still counts for a safe shot, played high over the net by
+## at most SAFE_NET_CLEARANCE (m)
+const SAFE_DIFFICULTY_SHARE: float = 0.6
+const SAFE_NET_CLEARANCE: float = 1.1
 ## Incoming pace (m/s off the opponent's racket) from which a ball is hard to control, and from
 ## which fully (Hawk-Eye tracked rally balls leave the racket at ~35 m/s); and the
 ## stretch (see AiPointContext.stretch) from which getting to it is.
@@ -85,6 +91,10 @@ const SERVE_SPEED_VARIATION: float = 0.05
 ## ~1.7 m, ~125-130 km/h off the racket.
 const RALLY_SPEED: Vector2 = Vector2(31.5, 35.0)
 const STYLE_RALLY_SPEED: float = 1.5
+## A backhand is hit slower and with less topspin than a forehand: in ATP tracking ~108 km/h and
+## ~1950 rpm against ~122 km/h and ~2800 rpm.
+const BACKHAND_SPEED_SHARE: float = 0.87
+const BACKHAND_SPIN_SHARE: float = 0.68
 ## Share of the rally speed of a safe shot and of a slice.
 const SAFE_SPEED_FACTOR: float = 0.92
 const SLICE_SPEED_FACTOR: float = 0.72
@@ -140,6 +150,12 @@ static func build_stroke(context: AiPointContext, stroke_type: Stroke.StrokeType
 	stroke.attack_power = _attack_power(context, stroke_type) * context.weak_pace_share()
 	stroke.stroke_spin = _shot_spin(context, normalized_target.x, stroke_type)
 	stroke.stroke_intent = context.intent
+	if context.reading:
+		stroke.choice = _choice(context.intent)
+		if stroke.choice == Stroke.Choice.HIGH and not stroke.is_slice():
+			stroke.net_clearance = lerpf(
+				Player.STROKE_NET_CLEARANCE, SAFE_NET_CLEARANCE, context.hardship()
+			)
 	if stroke.is_lob():
 		var defensive: float = clampf(
 			inverse_lerp(LOB_STRETCH.x, LOB_STRETCH.y, context.stretch), 0.0, 1.0
@@ -153,6 +169,16 @@ static func build_stroke(context: AiPointContext, stroke_type: Stroke.StrokeType
 		_finish_drop_shot(stroke, context)
 	stroke.step = context.closest_step
 	return stroke
+
+
+## What a shot of `intent` corresponds to of a human player's choices
+static func _choice(intent: AiPointContext.ShotIntent) -> Stroke.Choice:
+	match intent:
+		AiPointContext.ShotIntent.SAFE:
+			return Stroke.Choice.HIGH
+		AiPointContext.ShotIntent.ATTACK:
+			return Stroke.Choice.ATTACK
+	return Stroke.Choice.RALLY
 
 
 ## Where the drop shot `stroke` really lands by the player's touch, whether it ends in the net and
@@ -360,6 +386,8 @@ static func _shot_speed(context: AiPointContext, stroke_type: Stroke.StrokeType)
 	if context.intent == AiPointContext.ShotIntent.SAFE:
 		shot_speed *= SAFE_SPEED_FACTOR
 	shot_speed *= lerpf(0.86, 1.0, context.player_stamina_ratio)
+	if stroke_type == Stroke.StrokeType.BACKHAND:
+		shot_speed *= BACKHAND_SPEED_SHARE
 	if stroke_type == Stroke.StrokeType.BACKHAND_SLICE:
 		shot_speed *= SLICE_SPEED_FACTOR
 	if context.is_angle:
@@ -394,6 +422,8 @@ static func _attack_power(context: AiPointContext, stroke_type: Stroke.StrokeTyp
 		else lerpf(NEUTRAL_ATTACK.x, NEUTRAL_ATTACK.y, side_quality) * style_power
 	)
 	attack_power *= lerpf(0.86, 1.0, context.player_stamina_ratio)
+	if stroke_type == Stroke.StrokeType.BACKHAND:
+		attack_power *= BACKHAND_SPEED_SHARE
 	if stroke_type == Stroke.StrokeType.BACKHAND_SLICE:
 		attack_power *= SLICE_ATTACK_FACTOR
 	if context.is_angle:
@@ -412,10 +442,10 @@ static func _shot_spin(
 		var serve_topspin: float = (
 			lerpf(0.6, 0.9, style_topspin)
 			if context.is_second_serve
-			else lerpf(0.2, 0.45, style_topspin)
+			else lerpf(0.28, 0.45, style_topspin)
 		)
 		# It curves to the side of the hand that does not hold the racket.
-		var serve_side: float = lerpf(0.08, 0.3, context.play_style.aggression)
+		var serve_side: float = lerpf(0.15, 0.32, context.play_style.aggression)
 		if context.player.player_data.is_left_handed():
 			serve_side = -serve_side
 		return Vector3(serve_side, serve_topspin, 0.0)
@@ -439,10 +469,12 @@ static func _shot_spin(
 			intent_spin_bonus = 0.45
 		AiPointContext.ShotIntent.ATTACK:
 			intent_spin_bonus = 0.08
-	var topspin: float = lerpf(0.4, 0.68, topspin_skill) + style_topspin * intent_spin_bonus
+	var topspin: float = lerpf(0.36, 0.62, topspin_skill) + style_topspin * intent_spin_bonus
 	topspin += PATTERN_TOPSPIN * context.habits.strength(GamePattern.Kind.HEAVY_TOPSPIN)
 	if context.is_angle:
 		topspin += ANGLE_TOPSPIN
+	if context.ball_side == AiPointContext.BallSide.BACKHAND:
+		topspin *= BACKHAND_SPIN_SHARE
 	return Vector3(0.0, clampf(topspin, -1.0, 1.0), 0.0)
 
 
@@ -462,16 +494,24 @@ static func _apply_consistency_error(intended_target: Vector3, context: AiPointC
 		var precision: float = stats.serve_accuracy01(context.player_stamina_ratio)
 		var spread: float = lerpf(spread_range.x, spread_range.y, precision) * consistency
 		offset = Vector2(randfn(0.0, spread), randfn(0.0, spread))
+		# A serve that lands short has to be slow to clear the net: it is rather a little long.
+		if signf(offset.y) != signf(intended_target.z):
+			offset.y *= ReadShot.SERVE_SHORT_SHARE
 	else:
 		var precision: float = stats.rally_precision01(
 			context.player_stamina_ratio, context.player.is_returning_serve(), context.is_volley()
 		)
-		var factor: float = consistency * (1.0 + DIFFICULTY_ERROR_GROWTH * _difficulty(context))
+		var difficulty: float = maxf(_difficulty(context), context.hardship())
+		if context.intent == AiPointContext.ShotIntent.SAFE:
+			difficulty *= SAFE_DIFFICULTY_SHARE
+		var factor: float = consistency * (1.0 + DIFFICULTY_ERROR_GROWTH * difficulty)
 		match context.intent:
 			AiPointContext.ShotIntent.SAFE:
 				factor *= SAFE_ERROR_FACTOR
 			AiPointContext.ShotIntent.ATTACK:
-				factor *= ATTACK_ERROR_FACTOR
+				factor *= lerpf(
+					ATTACK_ERROR_FACTOR, EXPECTED_BALL_ERROR_FACTOR, context.expected_high_ball
+				)
 		offset = Vector2(
 			randfn(0.0, lerpf(RALLY_ERROR_SPREAD_WIDTH.x, RALLY_ERROR_SPREAD_WIDTH.y, precision)),
 			randfn(0.0, lerpf(RALLY_ERROR_SPREAD_DEPTH.x, RALLY_ERROR_SPREAD_DEPTH.y, precision))

@@ -28,9 +28,13 @@ var _side: float
 
 ## Window of `trajectory` on the court side `side` (sign of z), ending with the last step for which
 ## `within_retreat` (TrajectoryStep -> bool) is true: a player running back for a lob gets to the
-## ball only some time after it bounced. Null if the ball does not bounce on that side.
+## ball only some time after it bounced. The early end is where it rises to `early_height`. Null if
+## the ball does not bounce on that side.
 static func create(
-	trajectory: Array[TrajectoryStep], side: float, within_retreat: Callable
+	trajectory: Array[TrajectoryStep],
+	side: float,
+	within_retreat: Callable,
+	early_height: float = EARLY_HEIGHT
 ) -> ContactWindow:
 	var bounced: Array[TrajectoryStep] = []
 	for step in trajectory:
@@ -51,7 +55,7 @@ static func create(
 			apex = i
 	var early: int = apex
 	for i in apex:
-		if bounced[i].point.y >= EARLY_HEIGHT:
+		if bounced[i].point.y >= early_height:
 			early = i
 			break
 	var standard: int = apex

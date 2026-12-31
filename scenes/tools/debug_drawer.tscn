@@ -2,11 +2,11 @@
 
 [ext_resource type="Script" uid="uid://c1sat8onodybs" path="res://scenes/tools/debug_drawer.gd" id="1_jnyvj"]
 
-[sub_resource type="ImmediateMesh" id="ImmediateMesh_af1eo"]
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lines"]
 shading_mode = 0
 vertex_color_use_as_albedo = true
+
+[sub_resource type="ImmediateMesh" id="ImmediateMesh_af1eo"]
 
 [node name="DebugDrawer" type="MeshInstance3D" unique_id=1887163694]
 material_override = SubResource("StandardMaterial3D_lines")

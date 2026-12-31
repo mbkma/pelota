@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="Drill" format=3]
+
+[ext_resource type="Script" uid="uid://bypwjb0gkpv72" path="res://scenes/training/drills/drill.gd" id="1_drill"]
+[ext_resource type="Script" path="res://scenes/training/drills/drill_choice.gd" id="2_choice"]
+
+[sub_resource type="Resource" id="choice_0"]
+script = ExtResource("2_choice")
+shot = 4
+
+[sub_resource type="Resource" id="choice_1"]
+script = ExtResource("2_choice")
+shot = 6
+area = Rect2(-4.115, 6.4, 3.9, 5.485)
+
+[resource]
+script = ExtResource("1_drill")
+id = &"low_slices"
+title = "Low Slices"
+goal = "The balls skid and stay low. Slice them back, or roll them cross court with topspin."
+tip = "A low ball has to be lifted over the net first, and there is no pace to be had from it. Bend your knees, be patient and wait for a higher one."
+balls = 10
+start = Vector2(0, 11.9)
+bounces = PackedVector2Array(1.4, 8.8, -1.4, 8.8, 1.9, 8.4, -1.9, 8.4)
+scatter = 0.4
+speed = Vector2(19, 21)
+spin = Vector3(0, -0.7, 0)
+choices = Array[ExtResource("2_choice")]([SubResource("choice_0"), SubResource("choice_1")])
+wrong_choice = "Slice a low ball back, or roll it cross court"
+in_points = 0
+medals = Vector3i(9, 20, 32)

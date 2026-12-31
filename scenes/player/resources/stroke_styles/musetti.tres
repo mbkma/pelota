@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="StrokeStyle" format=3]
+
+[ext_resource type="Script" uid="uid://cd7gmjbx4gtio" path="res://scenes/player/stroke_style.gd" id="1_style"]
+[ext_resource type="Script" uid="uid://bdi2jtuqtbtwe" path="res://scenes/player/stroke_clip.gd" id="2_clip"]
+[ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/alcaraz.tres" id="3_base"]
+
+[sub_resource type="Resource" id="StrokeClip_musetti_forehand"]
+script = ExtResource("2_clip")
+animation = &"musetti_forehand"
+stroke_types = Array[int]([0])
+
+[sub_resource type="Resource" id="StrokeClip_musetti_forehand_down"]
+script = ExtResource("2_clip")
+animation = &"musetti_forehand_down"
+stroke_types = Array[int]([0])
+
+[sub_resource type="Resource" id="StrokeClip_musetti_forehand_up"]
+script = ExtResource("2_clip")
+animation = &"musetti_forehand_up"
+stroke_types = Array[int]([0])
+
+[sub_resource type="Resource" id="StrokeClip_musetti_backhand_one_handed"]
+script = ExtResource("2_clip")
+animation = &"musetti_backhand_one_handed"
+stroke_types = Array[int]([2])
+
+[sub_resource type="Resource" id="StrokeClip_musetti_backhand_one_handed_down"]
+script = ExtResource("2_clip")
+animation = &"musetti_backhand_one_handed_down"
+stroke_types = Array[int]([2])
+
+[sub_resource type="Resource" id="StrokeClip_musetti_backhand_one_handed_up"]
+script = ExtResource("2_clip")
+animation = &"musetti_backhand_one_handed_up"
+stroke_types = Array[int]([2])
+
+[sub_resource type="Resource" id="StrokeClip_musetti_backhand_slice"]
+script = ExtResource("2_clip")
+animation = &"musetti_backhand_slice"
+stroke_types = Array[int]([4])
+
+[sub_resource type="Resource" id="StrokeClip_musetti_backhand_slice_down"]
+script = ExtResource("2_clip")
+animation = &"musetti_backhand_slice_down"
+stroke_types = Array[int]([4])
+
+[sub_resource type="Resource" id="StrokeClip_musetti_serve"]
+script = ExtResource("2_clip")
+animation = &"musetti_serve"
+stroke_types = Array[int]([3])
+
+[resource]
+script = ExtResource("1_style")
+base = ExtResource("3_base")
+clips = Array[ExtResource("2_clip")]([SubResource("StrokeClip_musetti_forehand"), SubResource("StrokeClip_musetti_forehand_down"), SubResource("StrokeClip_musetti_forehand_up"), SubResource("StrokeClip_musetti_backhand_one_handed"), SubResource("StrokeClip_musetti_backhand_one_handed_down"), SubResource("StrokeClip_musetti_backhand_one_handed_up"), SubResource("StrokeClip_musetti_backhand_slice"), SubResource("StrokeClip_musetti_backhand_slice_down"), SubResource("StrokeClip_musetti_serve")])
+one_handed_backhand = true
+serve_bounce = &"musetti_serve_bounce"

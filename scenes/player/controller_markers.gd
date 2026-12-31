@@ -12,6 +12,12 @@ extends Node
 @export var ideal_position_marker: IdealPositionMarker
 ## Circle above the head while the stroke button can be used (see StrokeIndicator)
 @export var stroke_indicator: StrokeIndicator
+@export_group("First person")
+## How far ahead of the player's own eyes, and below the line they look along, the circle is
+@export_range(0.5, 10.0, 0.1, "suffix:m") var sign_distance: float = 4.0
+@export_range(-2.0, 3.0, 0.05, "suffix:m") var sign_below: float = 1.5
+
+@onready var _indicator_place: Vector3 = stroke_indicator.position
 
 
 func update(controller: Controller) -> void:
@@ -27,6 +33,12 @@ func _update_stroke_indicator(quality: Variant) -> void:
 	)
 	if stroke_indicator.visible:
 		stroke_indicator.set_quality(quality)
+		if player.first_person_camera.current:
+			stroke_indicator.global_position = player.first_person_camera.sign_point(
+				sign_distance, sign_below
+			)
+		else:
+			stroke_indicator.position = _indicator_place
 
 
 ## Colors the marker at `ideal` (null hides it) by how far the player stands from `ideal_range`,

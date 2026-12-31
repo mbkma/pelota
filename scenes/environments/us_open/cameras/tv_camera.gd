@@ -5,7 +5,8 @@
 ## - Before a serve, when the returner is on this camera's end (standing far back), the camera
 ##   widens and tilts down a little to keep the returner in the picture. Shortly after the serve
 ##   it settles back to the standard shot.
-## - It holds still during rallies and now and then reframes slightly between points.
+## - It holds still during rallies, only tilting up after a high ball (see HighBallTilt), and now
+##   and then reframes slightly between points.
 class_name TvCamera
 extends Camera3D
 
@@ -40,19 +41,48 @@ var _opening: bool = false
 ## Whether the camera is in the shot widened for the returner
 var _widened: bool = false
 var _tween: Tween
+## Rotation of the shot without a high ball
+var _shot_rotation: Vector3
+var _high_ball := HighBallTilt.new()
+## Player whose ball the camera looks out for
+var _player: Player
 
 
 func _ready() -> void:
+	_frame()
+
+
+## Stands at `place` from now on, turned like it, with a standard shot of `new_fov` (degrees).
+func set_up(place: Transform3D, new_fov: float) -> void:
+	transform = place
+	fov = new_fov
+	_frame()
+
+
+## Takes the picture as it is for the framed shot.
+func _frame() -> void:
 	_framed_fov = fov
 	_framed_rotation = rotation
 	_standard_fov = fov
 	_standard_rotation = rotation
+	_shot_rotation = rotation
+
+
+func _process(delta: float) -> void:
+	var ball: Ball = _player.ball if _player else null
+	var tilt: float = _high_ball.follow(self, _shot_rotation.x, ball, delta)
+	rotation = _shot_rotation + Vector3(tilt, 0.0, 0.0)
+
+
+## Looks out for the high balls of the rallies of `player`.
+func watch_ball_of(player: Player) -> void:
+	_player = player
 
 
 ## Starts wide and tilted up, then zooms in and tilts down to the standard shot.
 func open_shot() -> void:
 	fov = _widened_fov(_standard_fov, OPENING_WIDEN)
-	rotation = _standard_rotation + Vector3(deg_to_rad(OPENING_TILT_UP_DEGREES), 0.0, 0.0)
+	_shot_rotation = _standard_rotation + Vector3(deg_to_rad(OPENING_TILT_UP_DEGREES), 0.0, 0.0)
 	_widened = false
 	_move_to(_standard_fov, _standard_rotation, OPENING_DURATION, Tween.EASE_OUT)
 	_opening = true
@@ -108,4 +138,4 @@ func _move_to(
 	_opening = false
 	_tween = create_tween().set_parallel().set_trans(Tween.TRANS_SINE).set_ease(ease_type)
 	_tween.tween_property(self, "fov", target_fov, duration).set_delay(delay)
-	_tween.tween_property(self, "rotation", target_rotation, duration).set_delay(delay)
+	_tween.tween_property(self, "_shot_rotation", target_rotation, duration).set_delay(delay)

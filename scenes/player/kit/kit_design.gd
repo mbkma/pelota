@@ -6,6 +6,15 @@
 class_name KitDesign
 extends Resource
 
+## Colors of a kit made all white (see in_white)
+const WHITE := Color(0.95, 0.95, 0.95)
+const SOFT_GRAY := Color(0.62, 0.65, 0.69)
+## Widest logo (m) an all-white kit keeps
+const WHITE_KIT_LOGO_WIDTH: float = 0.11
+
+## What the outfit is called in the menus, e.g. "Orange"; only needed by a player with several
+@export var display_name: String = ""
+
 @export_group("Shirt")
 @export var shirt_pattern: Texture2D
 @export var shirt_color: Color = Color.WHITE
@@ -44,3 +53,32 @@ extends Resource
 ## The logos on the garment in the mesh `slot` of the body.
 func get_logos(slot: StringName) -> Array[KitLogo]:
 	return logos.filter(func(logo: KitLogo) -> bool: return logo.get_slot() == slot)
+
+
+## Whether every garment is white already.
+func is_white() -> bool:
+	return [shirt_color, shirt_second_color, shorts_color, shoes_color, accessory_color].all(
+		func(color: Color) -> bool: return color.get_luminance() > 0.8 and color.s < 0.1
+	)
+
+
+## This kit in white, as some tournaments want it (see Venue.is_all_white): the same cut and
+## headband, plain cloth and small logos only.
+func in_white() -> KitDesign:
+	var white: KitDesign = duplicate()
+	for property in get_property_list():
+		if property.type == TYPE_COLOR and property.usage & PROPERTY_USAGE_SCRIPT_VARIABLE:
+			white.set(property.name, WHITE)
+	white.shirt_pattern = null
+	white.shorts_pattern = null
+	white.socks_stripe_color = SOFT_GRAY
+	white.shoes_trim_color = SOFT_GRAY
+	white.logos = []
+	for logo in logos:
+		if logo.width > WHITE_KIT_LOGO_WIDTH:
+			continue
+		var printed: KitLogo = logo.duplicate()
+		if printed.color.get_luminance() > 0.6:
+			printed.color = SOFT_GRAY
+		white.logos.append(printed)
+	return white

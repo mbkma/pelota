@@ -1,5 +1,6 @@
 ## Split screen for two human players: X cycles between the normal view, side by side and
-## top/bottom views, each half following one player from behind.
+## top/bottom views, each half following one player from behind, or seen through the player's own
+## eyes when that is the camera view (see UiSettings.CameraView).
 class_name SplitscreenManager
 extends Control
 
@@ -16,6 +17,7 @@ const FOLLOW_LOOK_AHEAD: float = 9.0
 @export var player1: Player
 
 var _mode: SplitscreenMode = SplitscreenMode.NORMAL
+var _through_eyes: bool = false
 
 @onready var _split_containers: Dictionary[SplitscreenMode, Control] = {
 	SplitscreenMode.VERTICAL_SPLIT: $HBoxContainer,
@@ -35,9 +37,16 @@ var _mode: SplitscreenMode = SplitscreenMode.NORMAL
 	],
 }
 
+## How the follow cameras are set in the scene
+@onready var _follow_fov: float = $HBoxContainer/LeftView/LeftViewport/Camera.fov
+@onready var _follow_near: float = $HBoxContainer/LeftView/LeftViewport/Camera.near
+@onready var _follow_cull_mask: int = $HBoxContainer/LeftView/LeftViewport/Camera.cull_mask
+
 
 func _ready() -> void:
+	_through_eyes = UiSettings.get_camera_view() == UiSettings.CameraView.PLAYER
 	_set_mode(SplitscreenMode.NORMAL)
+	UiSettings.changed.connect(_on_settings_changed)
 	# A player taken over by a human (from the pause menu) steers with its split view too.
 	player0.controller_changed.connect(_set_view_cameras)
 	player1.controller_changed.connect(_set_view_cameras)
@@ -71,6 +80,11 @@ func _set_mode(mode: SplitscreenMode) -> void:
 	_set_view_cameras()
 
 
+func _on_settings_changed() -> void:
+	_through_eyes = UiSettings.get_camera_view() == UiSettings.CameraView.PLAYER
+	_set_view_cameras()
+
+
 ## Human players steer relative to the camera of their split view (null: the main camera).
 func _set_view_cameras() -> void:
 	var split: bool = _mode != SplitscreenMode.NORMAL
@@ -80,11 +94,19 @@ func _set_view_cameras() -> void:
 
 func _set_view_camera(player: Player, camera: Camera3D) -> void:
 	if player.controller is HumanController:
-		(player.controller as HumanController).view_camera = camera
+		(player.controller as HumanController).view_camera = (
+			player.first_person_camera if camera and _through_eyes else camera
+		)
 
 
-## Places a camera behind and above its player, looking toward the net.
+## Places a camera behind and above its player, looking toward the net, or at the player's eyes.
 func _follow(camera: Camera3D, player: Player) -> void:
+	if _through_eyes:
+		player.first_person_camera.show_in(camera)
+		return
+	camera.fov = _follow_fov
+	camera.near = _follow_near
+	camera.cull_mask = _follow_cull_mask
 	var backward: Vector3 = player.global_basis.z
 	var at: Vector3 = player.get_global_transform_interpolated().origin
 	camera.global_position = (at + backward * FOLLOW_DISTANCE + Vector3.UP * FOLLOW_HEIGHT)

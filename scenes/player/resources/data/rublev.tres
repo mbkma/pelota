@@ -8,7 +8,7 @@
 [ext_resource type="Resource" uid="uid://b5q65y0421jdl" path="res://scenes/player/resources/play_styles/rublev.tres" id="3_t55ec"]
 [ext_resource type="PackedScene" uid="uid://cmqafhyy1gi46" path="res://assets/models/players/rublev/rublev.glb" id="20_body"]
 [ext_resource type="Resource" path="res://scenes/player/resources/return_styles/wide.tres" id="return_style"]
-[ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/fils.tres" id="stroke_style"]
+[ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/rublev.tres" id="stroke_style"]
 
 [sub_resource type="Resource" id="Resource_rublev_stats"]
 script = ExtResource("2")

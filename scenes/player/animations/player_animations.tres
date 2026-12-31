@@ -465,9 +465,399 @@
 [ext_resource type="Animation" path="res://scenes/player/animations/vacherot_serve_bounce.res" id="376_vacherot_serve_bounce"]
 [ext_resource type="Animation" path="res://scenes/player/animations/jodar_backhand_slice.res" id="377_jodar_backhand_slice"]
 [ext_resource type="Animation" path="res://scenes/player/animations/jodar_backhand_slice_down.res" id="378_jodar_backhand_slice_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/nadal_forehand.res" id="379_nadal_forehand"]
+[ext_resource type="Animation" path="res://scenes/player/animations/nadal_forehand_down.res" id="380_nadal_forehand_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/nadal_forehand_up.res" id="381_nadal_forehand_up"]
+[ext_resource type="Animation" path="res://scenes/player/animations/nadal_backhand.res" id="382_nadal_backhand"]
+[ext_resource type="Animation" path="res://scenes/player/animations/nadal_backhand_down.res" id="383_nadal_backhand_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/nadal_backhand_up.res" id="384_nadal_backhand_up"]
+[ext_resource type="Animation" path="res://scenes/player/animations/nadal_serve.res" id="385_nadal_serve"]
+[ext_resource type="Animation" path="res://scenes/player/animations/nadal_serve_bounce.res" id="386_nadal_serve_bounce"]
+[ext_resource type="Animation" path="res://scenes/player/animations/fonseca_forehand.res" id="387_fonseca_forehand"]
+[ext_resource type="Animation" path="res://scenes/player/animations/fonseca_forehand_down.res" id="388_fonseca_forehand_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/fonseca_forehand_up.res" id="389_fonseca_forehand_up"]
+[ext_resource type="Animation" path="res://scenes/player/animations/fonseca_backhand.res" id="390_fonseca_backhand"]
+[ext_resource type="Animation" path="res://scenes/player/animations/fonseca_backhand_down.res" id="391_fonseca_backhand_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/fonseca_backhand_up.res" id="392_fonseca_backhand_up"]
+[ext_resource type="Animation" path="res://scenes/player/animations/fonseca_serve.res" id="393_fonseca_serve"]
+[ext_resource type="Animation" path="res://scenes/player/animations/fonseca_serve_bounce.res" id="394_fonseca_serve_bounce"]
+[ext_resource type="Animation" path="res://scenes/player/animations/michelsen_forehand.res" id="395_michelsen_forehand"]
+[ext_resource type="Animation" path="res://scenes/player/animations/michelsen_forehand_down.res" id="396_michelsen_forehand_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/michelsen_forehand_up.res" id="397_michelsen_forehand_up"]
+[ext_resource type="Animation" path="res://scenes/player/animations/michelsen_backhand.res" id="398_michelsen_backhand"]
+[ext_resource type="Animation" path="res://scenes/player/animations/michelsen_backhand_down.res" id="399_michelsen_backhand_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/michelsen_backhand_up.res" id="400_michelsen_backhand_up"]
+[ext_resource type="Animation" path="res://scenes/player/animations/michelsen_serve.res" id="401_michelsen_serve"]
+[ext_resource type="Animation" path="res://scenes/player/animations/michelsen_serve_bounce.res" id="402_michelsen_serve_bounce"]
+[ext_resource type="Animation" path="res://scenes/player/animations/moutet_forehand.res" id="403_moutet_forehand"]
+[ext_resource type="Animation" path="res://scenes/player/animations/moutet_forehand_down.res" id="404_moutet_forehand_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/moutet_forehand_up.res" id="405_moutet_forehand_up"]
+[ext_resource type="Animation" path="res://scenes/player/animations/moutet_backhand.res" id="406_moutet_backhand"]
+[ext_resource type="Animation" path="res://scenes/player/animations/moutet_backhand_down.res" id="407_moutet_backhand_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/moutet_backhand_up.res" id="408_moutet_backhand_up"]
+[ext_resource type="Animation" path="res://scenes/player/animations/moutet_serve.res" id="409_moutet_serve"]
+[ext_resource type="Animation" path="res://scenes/player/animations/moutet_serve_bounce.res" id="410_moutet_serve_bounce"]
+[ext_resource type="Animation" path="res://scenes/player/animations/dimitrov_forehand.res" id="411_dimitrov_forehand"]
+[ext_resource type="Animation" path="res://scenes/player/animations/dimitrov_forehand_down.res" id="412_dimitrov_forehand_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/dimitrov_forehand_up.res" id="413_dimitrov_forehand_up"]
+[ext_resource type="Animation" path="res://scenes/player/animations/dimitrov_serve.res" id="414_dimitrov_serve"]
+[ext_resource type="Animation" path="res://scenes/player/animations/dimitrov_serve_bounce.res" id="415_dimitrov_serve_bounce"]
+[ext_resource type="Animation" path="res://scenes/player/animations/bublik_forehand.res" id="416_bublik_forehand"]
+[ext_resource type="Animation" path="res://scenes/player/animations/bublik_forehand_down.res" id="417_bublik_forehand_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/bublik_forehand_up.res" id="418_bublik_forehand_up"]
+[ext_resource type="Animation" path="res://scenes/player/animations/bublik_backhand.res" id="419_bublik_backhand"]
+[ext_resource type="Animation" path="res://scenes/player/animations/bublik_backhand_down.res" id="420_bublik_backhand_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/bublik_backhand_up.res" id="421_bublik_backhand_up"]
+[ext_resource type="Animation" path="res://scenes/player/animations/bublik_serve.res" id="422_bublik_serve"]
+[ext_resource type="Animation" path="res://scenes/player/animations/bublik_serve_bounce.res" id="423_bublik_serve_bounce"]
+[ext_resource type="Animation" path="res://scenes/player/animations/rublev_forehand.res" id="424_rublev_forehand"]
+[ext_resource type="Animation" path="res://scenes/player/animations/rublev_forehand_down.res" id="425_rublev_forehand_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/rublev_forehand_up.res" id="426_rublev_forehand_up"]
+[ext_resource type="Animation" path="res://scenes/player/animations/rublev_backhand.res" id="427_rublev_backhand"]
+[ext_resource type="Animation" path="res://scenes/player/animations/rublev_backhand_down.res" id="428_rublev_backhand_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/rublev_backhand_up.res" id="429_rublev_backhand_up"]
+[ext_resource type="Animation" path="res://scenes/player/animations/rublev_serve.res" id="430_rublev_serve"]
+[ext_resource type="Animation" path="res://scenes/player/animations/rublev_serve_bounce.res" id="431_rublev_serve_bounce"]
+[ext_resource type="Animation" path="res://scenes/player/animations/ruud_forehand.res" id="432_ruud_forehand"]
+[ext_resource type="Animation" path="res://scenes/player/animations/ruud_forehand_down.res" id="433_ruud_forehand_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/ruud_forehand_up.res" id="434_ruud_forehand_up"]
+[ext_resource type="Animation" path="res://scenes/player/animations/ruud_backhand.res" id="435_ruud_backhand"]
+[ext_resource type="Animation" path="res://scenes/player/animations/ruud_backhand_down.res" id="436_ruud_backhand_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/ruud_backhand_up.res" id="437_ruud_backhand_up"]
+[ext_resource type="Animation" path="res://scenes/player/animations/ruud_serve.res" id="438_ruud_serve"]
+[ext_resource type="Animation" path="res://scenes/player/animations/ruud_serve_bounce.res" id="439_ruud_serve_bounce"]
+[ext_resource type="Animation" path="res://scenes/player/animations/musetti_forehand.res" id="440_musetti_forehand"]
+[ext_resource type="Animation" path="res://scenes/player/animations/musetti_forehand_down.res" id="441_musetti_forehand_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/musetti_forehand_up.res" id="442_musetti_forehand_up"]
+[ext_resource type="Animation" path="res://scenes/player/animations/musetti_backhand_one_handed.res" id="443_musetti_backhand_one_handed"]
+[ext_resource type="Animation" path="res://scenes/player/animations/musetti_backhand_one_handed_down.res" id="444_musetti_backhand_one_handed_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/musetti_backhand_one_handed_up.res" id="445_musetti_backhand_one_handed_up"]
+[ext_resource type="Animation" path="res://scenes/player/animations/musetti_backhand_slice.res" id="446_musetti_backhand_slice"]
+[ext_resource type="Animation" path="res://scenes/player/animations/musetti_backhand_slice_down.res" id="447_musetti_backhand_slice_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/musetti_serve.res" id="448_musetti_serve"]
+[ext_resource type="Animation" path="res://scenes/player/animations/musetti_serve_bounce.res" id="449_musetti_serve_bounce"]
+[ext_resource type="Animation" path="res://scenes/player/animations/khachanov_forehand.res" id="450_khachanov_forehand"]
+[ext_resource type="Animation" path="res://scenes/player/animations/khachanov_forehand_down.res" id="451_khachanov_forehand_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/khachanov_forehand_up.res" id="452_khachanov_forehand_up"]
+[ext_resource type="Animation" path="res://scenes/player/animations/khachanov_backhand.res" id="453_khachanov_backhand"]
+[ext_resource type="Animation" path="res://scenes/player/animations/khachanov_backhand_down.res" id="454_khachanov_backhand_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/khachanov_backhand_up.res" id="455_khachanov_backhand_up"]
+[ext_resource type="Animation" path="res://scenes/player/animations/khachanov_serve.res" id="456_khachanov_serve"]
+[ext_resource type="Animation" path="res://scenes/player/animations/khachanov_serve_bounce.res" id="457_khachanov_serve_bounce"]
+[ext_resource type="Animation" path="res://scenes/player/animations/mannarino_forehand.res" id="458_mannarino_forehand"]
+[ext_resource type="Animation" path="res://scenes/player/animations/mannarino_forehand_down.res" id="459_mannarino_forehand_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/mannarino_forehand_up.res" id="460_mannarino_forehand_up"]
+[ext_resource type="Animation" path="res://scenes/player/animations/mannarino_backhand.res" id="461_mannarino_backhand"]
+[ext_resource type="Animation" path="res://scenes/player/animations/mannarino_backhand_down.res" id="462_mannarino_backhand_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/mannarino_backhand_up.res" id="463_mannarino_backhand_up"]
+[ext_resource type="Animation" path="res://scenes/player/animations/mannarino_serve.res" id="464_mannarino_serve"]
+[ext_resource type="Animation" path="res://scenes/player/animations/mannarino_serve_bounce.res" id="465_mannarino_serve_bounce"]
+[ext_resource type="Animation" path="res://scenes/player/animations/wawrinka_forehand.res" id="466_wawrinka_forehand"]
+[ext_resource type="Animation" path="res://scenes/player/animations/wawrinka_forehand_down.res" id="467_wawrinka_forehand_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/wawrinka_forehand_up.res" id="468_wawrinka_forehand_up"]
+[ext_resource type="Animation" path="res://scenes/player/animations/wawrinka_backhand_one_handed.res" id="469_wawrinka_backhand_one_handed"]
+[ext_resource type="Animation" path="res://scenes/player/animations/wawrinka_backhand_one_handed_down.res" id="470_wawrinka_backhand_one_handed_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/wawrinka_backhand_one_handed_up.res" id="471_wawrinka_backhand_one_handed_up"]
+[ext_resource type="Animation" path="res://scenes/player/animations/wawrinka_serve.res" id="472_wawrinka_serve"]
+[ext_resource type="Animation" path="res://scenes/player/animations/wawrinka_serve_bounce.res" id="473_wawrinka_serve_bounce"]
+[ext_resource type="Animation" path="res://scenes/player/animations/shapovalov_forehand.res" id="474_shapovalov_forehand"]
+[ext_resource type="Animation" path="res://scenes/player/animations/shapovalov_forehand_down.res" id="475_shapovalov_forehand_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/shapovalov_forehand_up.res" id="476_shapovalov_forehand_up"]
+[ext_resource type="Animation" path="res://scenes/player/animations/shapovalov_backhand_one_handed.res" id="477_shapovalov_backhand_one_handed"]
+[ext_resource type="Animation" path="res://scenes/player/animations/shapovalov_backhand_one_handed_down.res" id="478_shapovalov_backhand_one_handed_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/shapovalov_backhand_one_handed_up.res" id="479_shapovalov_backhand_one_handed_up"]
+[ext_resource type="Animation" path="res://scenes/player/animations/shapovalov_serve.res" id="480_shapovalov_serve"]
+[ext_resource type="Animation" path="res://scenes/player/animations/shapovalov_serve_bounce.res" id="481_shapovalov_serve_bounce"]
+[ext_resource type="Animation" path="res://scenes/player/animations/tsitsipas_forehand.res" id="482_tsitsipas_forehand"]
+[ext_resource type="Animation" path="res://scenes/player/animations/tsitsipas_forehand_down.res" id="483_tsitsipas_forehand_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/tsitsipas_forehand_up.res" id="484_tsitsipas_forehand_up"]
+[ext_resource type="Animation" path="res://scenes/player/animations/tsitsipas_backhand_one_handed.res" id="485_tsitsipas_backhand_one_handed"]
+[ext_resource type="Animation" path="res://scenes/player/animations/tsitsipas_backhand_one_handed_down.res" id="486_tsitsipas_backhand_one_handed_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/tsitsipas_backhand_one_handed_up.res" id="487_tsitsipas_backhand_one_handed_up"]
+[ext_resource type="Animation" path="res://scenes/player/animations/tsitsipas_serve.res" id="488_tsitsipas_serve"]
+[ext_resource type="Animation" path="res://scenes/player/animations/tsitsipas_serve_bounce.res" id="489_tsitsipas_serve_bounce"]
+[ext_resource type="Animation" path="res://scenes/player/animations/giron_forehand.res" id="490_giron_forehand"]
+[ext_resource type="Animation" path="res://scenes/player/animations/giron_forehand_down.res" id="491_giron_forehand_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/giron_forehand_up.res" id="492_giron_forehand_up"]
+[ext_resource type="Animation" path="res://scenes/player/animations/giron_backhand.res" id="493_giron_backhand"]
+[ext_resource type="Animation" path="res://scenes/player/animations/giron_backhand_down.res" id="494_giron_backhand_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/giron_backhand_up.res" id="495_giron_backhand_up"]
+[ext_resource type="Animation" path="res://scenes/player/animations/giron_serve.res" id="496_giron_serve"]
+[ext_resource type="Animation" path="res://scenes/player/animations/giron_serve_bounce.res" id="497_giron_serve_bounce"]
+[ext_resource type="Animation" path="res://scenes/player/animations/berrettini_forehand.res" id="498_berrettini_forehand"]
+[ext_resource type="Animation" path="res://scenes/player/animations/berrettini_forehand_down.res" id="499_berrettini_forehand_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/berrettini_forehand_up.res" id="500_berrettini_forehand_up"]
+[ext_resource type="Animation" path="res://scenes/player/animations/berrettini_backhand.res" id="501_berrettini_backhand"]
+[ext_resource type="Animation" path="res://scenes/player/animations/berrettini_backhand_down.res" id="502_berrettini_backhand_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/berrettini_backhand_up.res" id="503_berrettini_backhand_up"]
+[ext_resource type="Animation" path="res://scenes/player/animations/berrettini_serve.res" id="504_berrettini_serve"]
+[ext_resource type="Animation" path="res://scenes/player/animations/berrettini_serve_bounce.res" id="505_berrettini_serve_bounce"]
+[ext_resource type="Animation" path="res://scenes/player/animations/norrie_forehand.res" id="506_norrie_forehand"]
+[ext_resource type="Animation" path="res://scenes/player/animations/norrie_forehand_down.res" id="507_norrie_forehand_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/norrie_forehand_up.res" id="508_norrie_forehand_up"]
+[ext_resource type="Animation" path="res://scenes/player/animations/norrie_backhand.res" id="509_norrie_backhand"]
+[ext_resource type="Animation" path="res://scenes/player/animations/norrie_backhand_down.res" id="510_norrie_backhand_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/norrie_backhand_up.res" id="511_norrie_backhand_up"]
+[ext_resource type="Animation" path="res://scenes/player/animations/norrie_serve.res" id="512_norrie_serve"]
+[ext_resource type="Animation" path="res://scenes/player/animations/norrie_serve_bounce.res" id="513_norrie_serve_bounce"]
+[ext_resource type="Animation" path="res://scenes/player/animations/zandschulp_forehand.res" id="514_zandschulp_forehand"]
+[ext_resource type="Animation" path="res://scenes/player/animations/zandschulp_forehand_down.res" id="515_zandschulp_forehand_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/zandschulp_forehand_up.res" id="516_zandschulp_forehand_up"]
+[ext_resource type="Animation" path="res://scenes/player/animations/zandschulp_backhand.res" id="517_zandschulp_backhand"]
+[ext_resource type="Animation" path="res://scenes/player/animations/zandschulp_backhand_down.res" id="518_zandschulp_backhand_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/zandschulp_backhand_up.res" id="519_zandschulp_backhand_up"]
+[ext_resource type="Animation" path="res://scenes/player/animations/zandschulp_serve.res" id="520_zandschulp_serve"]
+[ext_resource type="Animation" path="res://scenes/player/animations/zandschulp_serve_bounce.res" id="521_zandschulp_serve_bounce"]
+[ext_resource type="Animation" path="res://scenes/player/animations/hurkacz_forehand.res" id="522_hurkacz_forehand"]
+[ext_resource type="Animation" path="res://scenes/player/animations/hurkacz_forehand_down.res" id="523_hurkacz_forehand_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/hurkacz_forehand_up.res" id="524_hurkacz_forehand_up"]
+[ext_resource type="Animation" path="res://scenes/player/animations/hurkacz_backhand.res" id="525_hurkacz_backhand"]
+[ext_resource type="Animation" path="res://scenes/player/animations/hurkacz_backhand_down.res" id="526_hurkacz_backhand_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/hurkacz_backhand_up.res" id="527_hurkacz_backhand_up"]
+[ext_resource type="Animation" path="res://scenes/player/animations/hurkacz_serve.res" id="528_hurkacz_serve"]
+[ext_resource type="Animation" path="res://scenes/player/animations/hurkacz_serve_bounce.res" id="529_hurkacz_serve_bounce"]
+[ext_resource type="Animation" path="res://scenes/player/animations/korda_forehand.res" id="530_korda_forehand"]
+[ext_resource type="Animation" path="res://scenes/player/animations/korda_forehand_down.res" id="531_korda_forehand_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/korda_forehand_up.res" id="532_korda_forehand_up"]
+[ext_resource type="Animation" path="res://scenes/player/animations/korda_backhand.res" id="533_korda_backhand"]
+[ext_resource type="Animation" path="res://scenes/player/animations/korda_backhand_down.res" id="534_korda_backhand_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/korda_backhand_up.res" id="535_korda_backhand_up"]
+[ext_resource type="Animation" path="res://scenes/player/animations/korda_serve.res" id="536_korda_serve"]
+[ext_resource type="Animation" path="res://scenes/player/animations/korda_serve_bounce.res" id="537_korda_serve_bounce"]
+[ext_resource type="Animation" path="res://scenes/player/animations/zverev_backhand_3.res" id="538_zverev_backhand_3"]
+[ext_resource type="Animation" path="res://scenes/player/animations/zverev_backhand_3_down.res" id="539_zverev_backhand_3_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/zverev_backhand_3_up.res" id="540_zverev_backhand_3_up"]
+[ext_resource type="Animation" path="res://scenes/player/animations/sinner_backhand_3.res" id="541_sinner_backhand_3"]
+[ext_resource type="Animation" path="res://scenes/player/animations/sinner_backhand_3_down.res" id="542_sinner_backhand_3_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/sinner_backhand_3_up.res" id="543_sinner_backhand_3_up"]
+[ext_resource type="Animation" path="res://scenes/player/animations/medvedev_backhand_3.res" id="544_medvedev_backhand_3"]
+[ext_resource type="Animation" path="res://scenes/player/animations/medvedev_backhand_3_down.res" id="545_medvedev_backhand_3_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/medvedev_backhand_3_up.res" id="546_medvedev_backhand_3_up"]
+[ext_resource type="Animation" path="res://scenes/player/animations/alcaraz_backhand_3.res" id="547_alcaraz_backhand_3"]
+[ext_resource type="Animation" path="res://scenes/player/animations/alcaraz_backhand_3_down.res" id="548_alcaraz_backhand_3_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/alcaraz_backhand_3_up.res" id="549_alcaraz_backhand_3_up"]
+[ext_resource type="Animation" path="res://scenes/player/animations/djokovic_backhand_3.res" id="550_djokovic_backhand_3"]
+[ext_resource type="Animation" path="res://scenes/player/animations/djokovic_backhand_3_down.res" id="551_djokovic_backhand_3_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/djokovic_backhand_3_up.res" id="552_djokovic_backhand_3_up"]
+[ext_resource type="Animation" path="res://scenes/player/animations/zverev_forehand_3.res" id="553_zverev_forehand_3"]
+[ext_resource type="Animation" path="res://scenes/player/animations/zverev_forehand_3_down.res" id="554_zverev_forehand_3_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/zverev_forehand_3_up.res" id="555_zverev_forehand_3_up"]
+[ext_resource type="Animation" path="res://scenes/player/animations/shelton_backhand_3.res" id="556_shelton_backhand_3"]
+[ext_resource type="Animation" path="res://scenes/player/animations/shelton_backhand_3_down.res" id="557_shelton_backhand_3_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/shelton_backhand_3_up.res" id="558_shelton_backhand_3_up"]
+[ext_resource type="Animation" path="res://scenes/player/animations/mensik_backhand_3.res" id="559_mensik_backhand_3"]
+[ext_resource type="Animation" path="res://scenes/player/animations/mensik_backhand_3_down.res" id="560_mensik_backhand_3_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/mensik_backhand_3_up.res" id="561_mensik_backhand_3_up"]
+[ext_resource type="Animation" path="res://scenes/player/animations/alcaraz_forehand_3.res" id="562_alcaraz_forehand_3"]
+[ext_resource type="Animation" path="res://scenes/player/animations/alcaraz_forehand_3_down.res" id="563_alcaraz_forehand_3_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/alcaraz_forehand_3_up.res" id="564_alcaraz_forehand_3_up"]
+[ext_resource type="Animation" path="res://scenes/player/animations/djokovic_forehand_3.res" id="565_djokovic_forehand_3"]
+[ext_resource type="Animation" path="res://scenes/player/animations/djokovic_forehand_3_down.res" id="566_djokovic_forehand_3_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/djokovic_forehand_3_up.res" id="567_djokovic_forehand_3_up"]
+[ext_resource type="Animation" path="res://scenes/player/animations/shelton_forehand_3.res" id="568_shelton_forehand_3"]
+[ext_resource type="Animation" path="res://scenes/player/animations/shelton_forehand_3_down.res" id="569_shelton_forehand_3_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/shelton_forehand_3_up.res" id="570_shelton_forehand_3_up"]
+[ext_resource type="Animation" path="res://scenes/player/animations/mensik_forehand_3.res" id="571_mensik_forehand_3"]
+[ext_resource type="Animation" path="res://scenes/player/animations/mensik_forehand_3_down.res" id="572_mensik_forehand_3_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/mensik_forehand_3_up.res" id="573_mensik_forehand_3_up"]
 
 [resource]
 _data = {
+&"zverev_backhand_3": ExtResource("538_zverev_backhand_3"),
+&"zverev_backhand_3_down": ExtResource("539_zverev_backhand_3_down"),
+&"zverev_backhand_3_up": ExtResource("540_zverev_backhand_3_up"),
+&"sinner_backhand_3": ExtResource("541_sinner_backhand_3"),
+&"sinner_backhand_3_down": ExtResource("542_sinner_backhand_3_down"),
+&"sinner_backhand_3_up": ExtResource("543_sinner_backhand_3_up"),
+&"medvedev_backhand_3": ExtResource("544_medvedev_backhand_3"),
+&"medvedev_backhand_3_down": ExtResource("545_medvedev_backhand_3_down"),
+&"medvedev_backhand_3_up": ExtResource("546_medvedev_backhand_3_up"),
+&"alcaraz_backhand_3": ExtResource("547_alcaraz_backhand_3"),
+&"alcaraz_backhand_3_down": ExtResource("548_alcaraz_backhand_3_down"),
+&"alcaraz_backhand_3_up": ExtResource("549_alcaraz_backhand_3_up"),
+&"djokovic_backhand_3": ExtResource("550_djokovic_backhand_3"),
+&"djokovic_backhand_3_down": ExtResource("551_djokovic_backhand_3_down"),
+&"djokovic_backhand_3_up": ExtResource("552_djokovic_backhand_3_up"),
+&"zverev_forehand_3": ExtResource("553_zverev_forehand_3"),
+&"zverev_forehand_3_down": ExtResource("554_zverev_forehand_3_down"),
+&"zverev_forehand_3_up": ExtResource("555_zverev_forehand_3_up"),
+&"shelton_backhand_3": ExtResource("556_shelton_backhand_3"),
+&"shelton_backhand_3_down": ExtResource("557_shelton_backhand_3_down"),
+&"shelton_backhand_3_up": ExtResource("558_shelton_backhand_3_up"),
+&"mensik_backhand_3": ExtResource("559_mensik_backhand_3"),
+&"mensik_backhand_3_down": ExtResource("560_mensik_backhand_3_down"),
+&"mensik_backhand_3_up": ExtResource("561_mensik_backhand_3_up"),
+&"alcaraz_forehand_3": ExtResource("562_alcaraz_forehand_3"),
+&"alcaraz_forehand_3_down": ExtResource("563_alcaraz_forehand_3_down"),
+&"alcaraz_forehand_3_up": ExtResource("564_alcaraz_forehand_3_up"),
+&"djokovic_forehand_3": ExtResource("565_djokovic_forehand_3"),
+&"djokovic_forehand_3_down": ExtResource("566_djokovic_forehand_3_down"),
+&"djokovic_forehand_3_up": ExtResource("567_djokovic_forehand_3_up"),
+&"shelton_forehand_3": ExtResource("568_shelton_forehand_3"),
+&"shelton_forehand_3_down": ExtResource("569_shelton_forehand_3_down"),
+&"shelton_forehand_3_up": ExtResource("570_shelton_forehand_3_up"),
+&"mensik_forehand_3": ExtResource("571_mensik_forehand_3"),
+&"mensik_forehand_3_down": ExtResource("572_mensik_forehand_3_down"),
+&"mensik_forehand_3_up": ExtResource("573_mensik_forehand_3_up"),
+&"shapovalov_forehand": ExtResource("474_shapovalov_forehand"),
+&"shapovalov_forehand_down": ExtResource("475_shapovalov_forehand_down"),
+&"shapovalov_forehand_up": ExtResource("476_shapovalov_forehand_up"),
+&"shapovalov_backhand_one_handed": ExtResource("477_shapovalov_backhand_one_handed"),
+&"shapovalov_backhand_one_handed_down": ExtResource("478_shapovalov_backhand_one_handed_down"),
+&"shapovalov_backhand_one_handed_up": ExtResource("479_shapovalov_backhand_one_handed_up"),
+&"shapovalov_serve": ExtResource("480_shapovalov_serve"),
+&"shapovalov_serve_bounce": ExtResource("481_shapovalov_serve_bounce"),
+&"tsitsipas_forehand": ExtResource("482_tsitsipas_forehand"),
+&"tsitsipas_forehand_down": ExtResource("483_tsitsipas_forehand_down"),
+&"tsitsipas_forehand_up": ExtResource("484_tsitsipas_forehand_up"),
+&"tsitsipas_backhand_one_handed": ExtResource("485_tsitsipas_backhand_one_handed"),
+&"tsitsipas_backhand_one_handed_down": ExtResource("486_tsitsipas_backhand_one_handed_down"),
+&"tsitsipas_backhand_one_handed_up": ExtResource("487_tsitsipas_backhand_one_handed_up"),
+&"tsitsipas_serve": ExtResource("488_tsitsipas_serve"),
+&"tsitsipas_serve_bounce": ExtResource("489_tsitsipas_serve_bounce"),
+&"giron_forehand": ExtResource("490_giron_forehand"),
+&"giron_forehand_down": ExtResource("491_giron_forehand_down"),
+&"giron_forehand_up": ExtResource("492_giron_forehand_up"),
+&"giron_backhand": ExtResource("493_giron_backhand"),
+&"giron_backhand_down": ExtResource("494_giron_backhand_down"),
+&"giron_backhand_up": ExtResource("495_giron_backhand_up"),
+&"giron_serve": ExtResource("496_giron_serve"),
+&"giron_serve_bounce": ExtResource("497_giron_serve_bounce"),
+&"berrettini_forehand": ExtResource("498_berrettini_forehand"),
+&"berrettini_forehand_down": ExtResource("499_berrettini_forehand_down"),
+&"berrettini_forehand_up": ExtResource("500_berrettini_forehand_up"),
+&"berrettini_backhand": ExtResource("501_berrettini_backhand"),
+&"berrettini_backhand_down": ExtResource("502_berrettini_backhand_down"),
+&"berrettini_backhand_up": ExtResource("503_berrettini_backhand_up"),
+&"berrettini_serve": ExtResource("504_berrettini_serve"),
+&"berrettini_serve_bounce": ExtResource("505_berrettini_serve_bounce"),
+&"norrie_forehand": ExtResource("506_norrie_forehand"),
+&"norrie_forehand_down": ExtResource("507_norrie_forehand_down"),
+&"norrie_forehand_up": ExtResource("508_norrie_forehand_up"),
+&"norrie_backhand": ExtResource("509_norrie_backhand"),
+&"norrie_backhand_down": ExtResource("510_norrie_backhand_down"),
+&"norrie_backhand_up": ExtResource("511_norrie_backhand_up"),
+&"norrie_serve": ExtResource("512_norrie_serve"),
+&"norrie_serve_bounce": ExtResource("513_norrie_serve_bounce"),
+&"zandschulp_forehand": ExtResource("514_zandschulp_forehand"),
+&"zandschulp_forehand_down": ExtResource("515_zandschulp_forehand_down"),
+&"zandschulp_forehand_up": ExtResource("516_zandschulp_forehand_up"),
+&"zandschulp_backhand": ExtResource("517_zandschulp_backhand"),
+&"zandschulp_backhand_down": ExtResource("518_zandschulp_backhand_down"),
+&"zandschulp_backhand_up": ExtResource("519_zandschulp_backhand_up"),
+&"zandschulp_serve": ExtResource("520_zandschulp_serve"),
+&"zandschulp_serve_bounce": ExtResource("521_zandschulp_serve_bounce"),
+&"hurkacz_forehand": ExtResource("522_hurkacz_forehand"),
+&"hurkacz_forehand_down": ExtResource("523_hurkacz_forehand_down"),
+&"hurkacz_forehand_up": ExtResource("524_hurkacz_forehand_up"),
+&"hurkacz_backhand": ExtResource("525_hurkacz_backhand"),
+&"hurkacz_backhand_down": ExtResource("526_hurkacz_backhand_down"),
+&"hurkacz_backhand_up": ExtResource("527_hurkacz_backhand_up"),
+&"hurkacz_serve": ExtResource("528_hurkacz_serve"),
+&"hurkacz_serve_bounce": ExtResource("529_hurkacz_serve_bounce"),
+&"korda_forehand": ExtResource("530_korda_forehand"),
+&"korda_forehand_down": ExtResource("531_korda_forehand_down"),
+&"korda_forehand_up": ExtResource("532_korda_forehand_up"),
+&"korda_backhand": ExtResource("533_korda_backhand"),
+&"korda_backhand_down": ExtResource("534_korda_backhand_down"),
+&"korda_backhand_up": ExtResource("535_korda_backhand_up"),
+&"korda_serve": ExtResource("536_korda_serve"),
+&"korda_serve_bounce": ExtResource("537_korda_serve_bounce"),
+&"nadal_forehand": ExtResource("379_nadal_forehand"),
+&"nadal_forehand_down": ExtResource("380_nadal_forehand_down"),
+&"nadal_forehand_up": ExtResource("381_nadal_forehand_up"),
+&"nadal_backhand": ExtResource("382_nadal_backhand"),
+&"nadal_backhand_down": ExtResource("383_nadal_backhand_down"),
+&"nadal_backhand_up": ExtResource("384_nadal_backhand_up"),
+&"nadal_serve": ExtResource("385_nadal_serve"),
+&"nadal_serve_bounce": ExtResource("386_nadal_serve_bounce"),
+&"fonseca_forehand": ExtResource("387_fonseca_forehand"),
+&"fonseca_forehand_down": ExtResource("388_fonseca_forehand_down"),
+&"fonseca_forehand_up": ExtResource("389_fonseca_forehand_up"),
+&"fonseca_backhand": ExtResource("390_fonseca_backhand"),
+&"fonseca_backhand_down": ExtResource("391_fonseca_backhand_down"),
+&"fonseca_backhand_up": ExtResource("392_fonseca_backhand_up"),
+&"fonseca_serve": ExtResource("393_fonseca_serve"),
+&"fonseca_serve_bounce": ExtResource("394_fonseca_serve_bounce"),
+&"michelsen_forehand": ExtResource("395_michelsen_forehand"),
+&"michelsen_forehand_down": ExtResource("396_michelsen_forehand_down"),
+&"michelsen_forehand_up": ExtResource("397_michelsen_forehand_up"),
+&"michelsen_backhand": ExtResource("398_michelsen_backhand"),
+&"michelsen_backhand_down": ExtResource("399_michelsen_backhand_down"),
+&"michelsen_backhand_up": ExtResource("400_michelsen_backhand_up"),
+&"michelsen_serve": ExtResource("401_michelsen_serve"),
+&"michelsen_serve_bounce": ExtResource("402_michelsen_serve_bounce"),
+&"moutet_forehand": ExtResource("403_moutet_forehand"),
+&"moutet_forehand_down": ExtResource("404_moutet_forehand_down"),
+&"moutet_forehand_up": ExtResource("405_moutet_forehand_up"),
+&"moutet_backhand": ExtResource("406_moutet_backhand"),
+&"moutet_backhand_down": ExtResource("407_moutet_backhand_down"),
+&"moutet_backhand_up": ExtResource("408_moutet_backhand_up"),
+&"moutet_serve": ExtResource("409_moutet_serve"),
+&"moutet_serve_bounce": ExtResource("410_moutet_serve_bounce"),
+&"dimitrov_forehand": ExtResource("411_dimitrov_forehand"),
+&"dimitrov_forehand_down": ExtResource("412_dimitrov_forehand_down"),
+&"dimitrov_forehand_up": ExtResource("413_dimitrov_forehand_up"),
+&"dimitrov_serve": ExtResource("414_dimitrov_serve"),
+&"dimitrov_serve_bounce": ExtResource("415_dimitrov_serve_bounce"),
+&"bublik_forehand": ExtResource("416_bublik_forehand"),
+&"bublik_forehand_down": ExtResource("417_bublik_forehand_down"),
+&"bublik_forehand_up": ExtResource("418_bublik_forehand_up"),
+&"bublik_backhand": ExtResource("419_bublik_backhand"),
+&"bublik_backhand_down": ExtResource("420_bublik_backhand_down"),
+&"bublik_backhand_up": ExtResource("421_bublik_backhand_up"),
+&"bublik_serve": ExtResource("422_bublik_serve"),
+&"bublik_serve_bounce": ExtResource("423_bublik_serve_bounce"),
+&"rublev_forehand": ExtResource("424_rublev_forehand"),
+&"rublev_forehand_down": ExtResource("425_rublev_forehand_down"),
+&"rublev_forehand_up": ExtResource("426_rublev_forehand_up"),
+&"rublev_backhand": ExtResource("427_rublev_backhand"),
+&"rublev_backhand_down": ExtResource("428_rublev_backhand_down"),
+&"rublev_backhand_up": ExtResource("429_rublev_backhand_up"),
+&"rublev_serve": ExtResource("430_rublev_serve"),
+&"rublev_serve_bounce": ExtResource("431_rublev_serve_bounce"),
+&"ruud_forehand": ExtResource("432_ruud_forehand"),
+&"ruud_forehand_down": ExtResource("433_ruud_forehand_down"),
+&"ruud_forehand_up": ExtResource("434_ruud_forehand_up"),
+&"ruud_backhand": ExtResource("435_ruud_backhand"),
+&"ruud_backhand_down": ExtResource("436_ruud_backhand_down"),
+&"ruud_backhand_up": ExtResource("437_ruud_backhand_up"),
+&"ruud_serve": ExtResource("438_ruud_serve"),
+&"ruud_serve_bounce": ExtResource("439_ruud_serve_bounce"),
+&"musetti_forehand": ExtResource("440_musetti_forehand"),
+&"musetti_forehand_down": ExtResource("441_musetti_forehand_down"),
+&"musetti_forehand_up": ExtResource("442_musetti_forehand_up"),
+&"musetti_backhand_one_handed": ExtResource("443_musetti_backhand_one_handed"),
+&"musetti_backhand_one_handed_down": ExtResource("444_musetti_backhand_one_handed_down"),
+&"musetti_backhand_one_handed_up": ExtResource("445_musetti_backhand_one_handed_up"),
+&"musetti_backhand_slice": ExtResource("446_musetti_backhand_slice"),
+&"musetti_backhand_slice_down": ExtResource("447_musetti_backhand_slice_down"),
+&"musetti_serve": ExtResource("448_musetti_serve"),
+&"musetti_serve_bounce": ExtResource("449_musetti_serve_bounce"),
+&"khachanov_forehand": ExtResource("450_khachanov_forehand"),
+&"khachanov_forehand_down": ExtResource("451_khachanov_forehand_down"),
+&"khachanov_forehand_up": ExtResource("452_khachanov_forehand_up"),
+&"khachanov_backhand": ExtResource("453_khachanov_backhand"),
+&"khachanov_backhand_down": ExtResource("454_khachanov_backhand_down"),
+&"khachanov_backhand_up": ExtResource("455_khachanov_backhand_up"),
+&"khachanov_serve": ExtResource("456_khachanov_serve"),
+&"khachanov_serve_bounce": ExtResource("457_khachanov_serve_bounce"),
+&"mannarino_forehand": ExtResource("458_mannarino_forehand"),
+&"mannarino_forehand_down": ExtResource("459_mannarino_forehand_down"),
+&"mannarino_forehand_up": ExtResource("460_mannarino_forehand_up"),
+&"mannarino_backhand": ExtResource("461_mannarino_backhand"),
+&"mannarino_backhand_down": ExtResource("462_mannarino_backhand_down"),
+&"mannarino_backhand_up": ExtResource("463_mannarino_backhand_up"),
+&"mannarino_serve": ExtResource("464_mannarino_serve"),
+&"mannarino_serve_bounce": ExtResource("465_mannarino_serve_bounce"),
+&"wawrinka_forehand": ExtResource("466_wawrinka_forehand"),
+&"wawrinka_forehand_down": ExtResource("467_wawrinka_forehand_down"),
+&"wawrinka_forehand_up": ExtResource("468_wawrinka_forehand_up"),
+&"wawrinka_backhand_one_handed": ExtResource("469_wawrinka_backhand_one_handed"),
+&"wawrinka_backhand_one_handed_down": ExtResource("470_wawrinka_backhand_one_handed_down"),
+&"wawrinka_backhand_one_handed_up": ExtResource("471_wawrinka_backhand_one_handed_up"),
+&"wawrinka_serve": ExtResource("472_wawrinka_serve"),
+&"wawrinka_serve_bounce": ExtResource("473_wawrinka_serve_bounce"),
 &"jodar_backhand_slice": ExtResource("377_jodar_backhand_slice"),
 &"jodar_backhand_slice_down": ExtResource("378_jodar_backhand_slice_down"),
 &"jodar_serve_2": ExtResource("369_jodar_serve_2"),

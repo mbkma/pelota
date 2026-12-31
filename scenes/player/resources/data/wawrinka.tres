@@ -1,0 +1,129 @@
+[gd_resource type="Resource" script_class="PlayerData" format=3]
+
+[ext_resource type="Script" uid="uid://dg7ef54pw6mxq" path="res://scenes/player/player_appearance.gd" id="1_look"]
+[ext_resource type="Script" uid="uid://cd0bttd1hdx0f" path="res://scenes/player/kit/kit_design.gd" id="2_kit"]
+[ext_resource type="Script" uid="uid://b8ajwhseg4rnn" path="res://scenes/player/resources/ai_play_style.gd" id="3_play"]
+[ext_resource type="Script" uid="uid://cm16m50fsryb1" path="res://scenes/player/player_stats_profile.gd" id="4_stats"]
+[ext_resource type="Script" uid="uid://lol13m6x68fn" path="res://scenes/player/player_data.gd" id="5_data"]
+[ext_resource type="Script" path="res://scenes/player/kit/kit_logo.gd" id="logo_script"]
+[ext_resource type="Texture2D" path="res://assets/textures/players/kit/logos/balls_and_wedges.png" id="logo_balls_and_wedges"]
+[ext_resource type="Texture2D" uid="uid://c62f2lf7du1ci" path="res://assets/textures/players/skin/light.png" id="6_skin"]
+[ext_resource type="Texture2D" path="res://assets/textures/players/eyes/brown.png" id="eyes"]
+[ext_resource type="Texture2D" path="res://assets/textures/players/faces/wawrinka.png" id="face"]
+[ext_resource type="PackedScene" path="res://assets/models/players/wawrinka/wawrinka.glb" id="7_body"]
+[ext_resource type="Resource" uid="uid://d2raorb4kbeho" path="res://scenes/player/racket/designs/yonex_percept.tres" id="8_racket"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/umpire/names/wawrinka.ogg" id="9_name"]
+[ext_resource type="Resource" path="res://scenes/player/resources/return_styles/wide.tres" id="return_style"]
+[ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/wawrinka.tres" id="stroke_style"]
+[ext_resource type="Script" path="res://scenes/player/ai/scouting/game_pattern.gd" id="scout_script_p"]
+[ext_resource type="Script" path="res://scenes/player/ai/scouting/weak_spot.gd" id="scout_script_w"]
+[ext_resource type="Resource" path="res://scenes/player/ai/scouting/patterns/backhand_down_the_line.tres" id="scout_backhand_down_the_line"]
+[ext_resource type="Resource" path="res://scenes/player/ai/scouting/patterns/forehand_attack.tres" id="scout_forehand_attack"]
+[ext_resource type="Resource" path="res://scenes/player/ai/scouting/weak_spots/on_the_run.tres" id="scout_on_the_run"]
+[ext_resource type="Resource" path="res://scenes/player/ai/scouting/weak_spots/return.tres" id="scout_return"]
+
+[sub_resource type="Resource" id="KitLogo_chest_left"]
+script = ExtResource("logo_script")
+texture = ExtResource("logo_balls_and_wedges")
+place = 0
+color = Color(0.949, 0.949, 0.949, 1)
+width = 0.034
+
+[sub_resource type="Resource" id="KitLogo_shorts_left"]
+script = ExtResource("logo_script")
+texture = ExtResource("logo_balls_and_wedges")
+place = 6
+color = Color(0.09, 0.09, 0.1, 1)
+width = 0.032
+
+[sub_resource type="Resource" id="KitLogo_shoe_outsides"]
+script = ExtResource("logo_script")
+texture = ExtResource("logo_balls_and_wedges")
+place = 9
+color = Color(0.09, 0.09, 0.1, 1)
+width = 0.05
+
+[sub_resource type="Resource" id="Resource_kit"]
+script = ExtResource("2_kit")
+shirt_color = Color(0.09, 0.09, 0.1, 1)
+shirt_second_color = Color(0.2, 0.2, 0.22, 1)
+shirt_trim_color = Color(0.09, 0.09, 0.1, 1)
+shorts_color = Color(0.95, 0.95, 0.95, 1)
+shorts_second_color = Color(0.09, 0.09, 0.1, 1)
+shorts_trim_color = Color(0.95, 0.95, 0.95, 1)
+socks_color = Color(0.95, 0.95, 0.95, 1)
+socks_stripe_color = Color(0.62, 0.65, 0.69, 1)
+shoes_color = Color(0.95, 0.95, 0.95, 1)
+shoes_sole_color = Color(0.95, 0.95, 0.95, 1)
+shoes_trim_color = Color(0.09, 0.09, 0.1, 1)
+accessory_color = Color(0.95, 0.95, 0.95, 1)
+wristbands = true
+logos = Array[ExtResource("logo_script")]([SubResource("KitLogo_chest_left"), SubResource("KitLogo_shorts_left"), SubResource("KitLogo_shoe_outsides")])
+
+[sub_resource type="Resource" id="Resource_look"]
+script = ExtResource("1_look")
+sun_tan = 0.4
+body_hair = 0.7
+muscle_definition = 0.8
+face_texture = ExtResource("face")
+hair_color = Color(0.200, 0.130, 0.090, 1)
+skin_tint = Color(0.936, 0.885, 0.911, 1)
+skin_texture = ExtResource("6_skin")
+eye_texture = ExtResource("eyes")
+kit = SubResource("Resource_kit")
+
+[sub_resource type="Resource" id="Resource_play"]
+script = ExtResource("3_play")
+aggression = 0.78
+shot_power = 0.9
+topspin = 0.6
+court_position = 0.35
+consistency = 0.66
+drop_shots = 0.25
+patterns = Array[ExtResource("scout_script_p")]([ExtResource("scout_backhand_down_the_line"), ExtResource("scout_forehand_attack")])
+weak_spots = Array[ExtResource("scout_script_w")]([ExtResource("scout_on_the_run"), ExtResource("scout_return")])
+
+[sub_resource type="Resource" id="Resource_stats"]
+script = ExtResource("4_stats")
+acceleration = 78.0
+top_speed = 78.0
+agility = 77.0
+stamina = 87.0
+forehand = 91.0
+backhand = 95.0
+serve_power = 90.0
+serve_accuracy = 82.0
+return_skill = 78.0
+volley_skill = 80.0
+slice_skill = 86.0
+topspin_skill = 87.0
+accuracy = 84.0
+consistency = 80.0
+timing = 87.0
+composure = 86.0
+focus = 82.0
+clutch = 92.0
+net_play = 76.0
+
+[resource]
+script = ExtResource("5_data")
+first_name = "Stan"
+last_name = "Wawrinka"
+age = 41
+country = "Switzerland"
+country_code = "SUI"
+height = 183
+backhand = 1
+rank = 0
+is_retired = true
+play_style = SubResource("Resource_play")
+stats = SubResource("Resource_stats")
+body = ExtResource("7_body")
+appearance = SubResource("Resource_look")
+stroke_style = ExtResource("stroke_style")
+return_style = ExtResource("return_style")
+first_return_depth = 3.2
+second_return_depth = 1.6
+racket = ExtResource("8_racket")
+name_call = ExtResource("9_name")
+fact = "He won three Grand Slam titles, and beat the world number one in each of the three finals."

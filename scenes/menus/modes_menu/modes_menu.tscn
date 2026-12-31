@@ -13,55 +13,70 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_menu")
 
-[node name="Center" type="CenterContainer" parent="." unique_id=1226642134]
+[node name="VBox" type="VBoxContainer" parent="." unique_id=1196435829]
+unique_name_in_owner = true
 layout_mode = 1
-anchors_preset = 15
+anchors_preset = 1
+anchor_left = 1.0
 anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+offset_left = -640.0
+offset_top = 66.0
+offset_right = -120.0
+offset_bottom = 700.0
+grow_horizontal = 0
+theme_override_constants/separation = 6
 
-[node name="VBox" type="VBoxContainer" parent="Center" unique_id=1196435829]
-custom_minimum_size = Vector2(320, 0)
-layout_mode = 2
-theme_override_constants/separation = 16
-
-[node name="GameLogo" parent="Center/VBox" unique_id=882105571 instance=ExtResource("2_logo")]
+[node name="GameLogo" parent="VBox" unique_id=882105571 instance=ExtResource("2_logo")]
 custom_minimum_size = Vector2(0, 120)
 layout_mode = 2
+alignment = 0
 
-[node name="Title" type="Label" parent="Center/VBox" unique_id=656342407]
+[node name="Title" type="Label" parent="VBox" unique_id=656342407]
+custom_minimum_size = Vector2(0, 58)
 layout_mode = 2
+theme_type_variation = &"MutedLabel"
 theme_override_font_sizes/font_size = 30
 text = "Modes"
-horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="ContinueSeasonButton" type="Button" parent="Center/VBox"]
+[node name="ContinueSeasonButton" type="Button" parent="VBox"]
+theme_type_variation = &"MenuEntry"
+alignment = 0
 unique_name_in_owner = true
 layout_mode = 2
 text = "Continue Career"
 
-[node name="SeasonButton" type="Button" parent="Center/VBox"]
+[node name="SeasonButton" type="Button" parent="VBox"]
+theme_type_variation = &"MenuEntry"
+alignment = 0
 unique_name_in_owner = true
 layout_mode = 2
 text = "New Career"
 
-[node name="ContinueTournamentButton" type="Button" parent="Center/VBox" unique_id=1039794145]
+[node name="ContinueTournamentButton" type="Button" parent="VBox" unique_id=1039794145]
+theme_type_variation = &"MenuEntry"
+alignment = 0
 unique_name_in_owner = true
 layout_mode = 2
 text = "Continue US Open"
 
-[node name="TournamentButton" type="Button" parent="Center/VBox" unique_id=49573857]
+[node name="TournamentButton" type="Button" parent="VBox" unique_id=49573857]
+theme_type_variation = &"MenuEntry"
+alignment = 0
 unique_name_in_owner = true
 layout_mode = 2
 text = "Grand Slam Tournament"
 
-[node name="TrainingButton" type="Button" parent="Center/VBox" unique_id=1180060459]
+[node name="TrainingButton" type="Button" parent="VBox" unique_id=1180060459]
+theme_type_variation = &"MenuEntry"
+alignment = 0
 unique_name_in_owner = true
 layout_mode = 2
 text = "Training"
 
-[node name="BackButton" type="Button" parent="Center/VBox" unique_id=38318897]
+[node name="BackButton" type="Button" parent="VBox" unique_id=38318897]
+theme_type_variation = &"MenuEntry"
+alignment = 0
 unique_name_in_owner = true
 layout_mode = 2
 text = "Back"

@@ -36,6 +36,8 @@ var return_style: ReturnStyle = preload("res://scenes/player/resources/return_st
 @export_group("")
 ## The racket the player plays with: its brand and look
 @export var racket: RacketDesign
+## Color of the overgrip on its handle: white for most, light blue for a Tourna Grip
+@export_color_no_alpha var grip_color := Color.WHITE
 ## The umpire saying the player's name (see UmpireCalls)
 @export var name_call: AudioStream
 @export var sounds := {

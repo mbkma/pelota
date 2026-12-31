@@ -12,7 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://nny05gg36eqf" path="res://assets/textures/players/skin/olive.png" id="5_ruck3"]
 [ext_resource type="PackedScene" path="res://assets/models/players/giron/giron.glb" id="6_v0nxe"]
 [ext_resource type="Resource" path="res://scenes/player/resources/return_styles/sway.tres" id="return_style"]
-[ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/cobolli.tres" id="stroke_style"]
+[ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/giron.tres" id="stroke_style"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/faces/giron.png" id="face"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/eyes/brown.png" id="eyes"]
 

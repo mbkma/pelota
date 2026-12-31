@@ -69,6 +69,11 @@ const FADE_BEFORE_END: float = 0.4
 
 ## Seconds of a stroke that cannot be skipped unseen
 const SEEN_SKIP: float = 0.03
+## Seconds before `hit` from which a groundstroke rises to a high ball (see StrokeBlend.rises):
+## until the forward swing it is taken back like any other.
+const RISE_TIME: float = 0.25
+## Seconds after `hit` in which its body comes down again
+const SETTLE_TIME: float = 0.45
 
 ## A player holding the racket ready in front of it starts to swing its arms, running, as the gait
 ## comes to clips of these speeds (m/s).
@@ -117,8 +122,7 @@ var waiting_animation: StringName = READY_ANIMATION:
 		if value == waiting_animation:
 			return
 		waiting_animation = value
-		for branch in _LOCOMOTION_BRANCHES:
-			set(_WAIT_SELECT % branch, String(value))
+		_select_waiting_animation()
 ## Whether the player plays left-handed: the clips are mirrored (see MirrorModifier)
 var left_handed: bool = false
 ## The gait the player moves in and its step cycle
@@ -132,6 +136,9 @@ var carried_way: Vector3 = Vector3.ZERO
 ## Share in [0, 1] of the gait in what the legs do: the rest is standing, a stroke or a gesture
 var gait_share: float:
 	get = _compute_gait_share
+## How far in [0, 1] the body is up for a high groundstroke (see StrokeBlend.rises)
+var rise: float:
+	get = _compute_rise
 ## Share in [0, 1] of the stroke's stance the player has taken for the hit
 var stance_share: float:
 	get:
@@ -198,6 +205,7 @@ func _ready() -> void:
 	set(_STROKE_BLEND, 0.0)
 	set(_GESTURE_CLOCK, 0.0)
 	set(_GESTURE_BLEND, 0.0)
+	_select_waiting_animation()
 	active = true
 
 
@@ -397,7 +405,6 @@ func play_stroke(
 		pose_changing.emit(_until_contact(stroke_change_time))
 	set(_LOW_SELECT, String(stroke.low.animation))
 	set(_HIGH_SELECT, String(stroke.high.animation))
-	set(_HEIGHT_BLEND, stroke.weight)
 	_seek_stroke()
 
 
@@ -412,7 +419,6 @@ func change_stroke(stroke: StrokeBlend) -> void:
 	pose_changing.emit(_until_contact(stroke_change_time))
 	set(_LOW_SELECT, String(stroke.low.animation))
 	set(_HIGH_SELECT, String(stroke.high.animation))
-	set(_HEIGHT_BLEND, stroke.weight)
 	_seek_stroke()
 
 
@@ -422,7 +428,7 @@ func set_stroke_weight(weight: float) -> void:
 	_stroke.weight = weight
 	_set_stroke_keys()
 	_remap_stroke_time(previous_keys)
-	set(_HEIGHT_BLEND, weight)
+	set(_HEIGHT_BLEND, _shown_weight())
 
 
 ## Changes the speed of the stroke clock.
@@ -516,6 +522,7 @@ func get_snapshot() -> Dictionary:
 			"low": _stroke.low,
 			"high": _stroke.high,
 			"weight": _stroke.weight,
+			"rises": _stroke.rises,
 			"time": _stroke_time,
 		}
 	return {
@@ -541,7 +548,10 @@ func apply_snapshot(snapshot: Dictionary) -> void:
 		stop_stroke()
 		return
 	var stroke := StrokeBlend.new(
-		stroke_snapshot["low"], stroke_snapshot["high"], stroke_snapshot["weight"]
+		stroke_snapshot["low"],
+		stroke_snapshot["high"],
+		stroke_snapshot["weight"],
+		stroke_snapshot["rises"]
 	)
 	if not stroke.is_same_swing(_stroke) or _stroke_fading:
 		play_stroke(stroke, 0.0)
@@ -630,7 +640,7 @@ func _stroke_pose(skeleton: Skeleton3D, bone: int, times: Vector2) -> Transform3
 	return ClipPose.blended_pose(
 		ClipPose.bone_chain(get_animation(_stroke.low.animation), skeleton, bone, times.x),
 		ClipPose.bone_chain(get_animation(_stroke.high.animation), skeleton, bone, times.y),
-		_stroke.weight
+		_shown_weight()
 	)
 
 
@@ -671,6 +681,12 @@ func _advance_gesture(delta: float) -> void:
 		_gesture = &""
 
 
+## The tree starts without any of the loops selected, which would be the T pose.
+func _select_waiting_animation() -> void:
+	for branch in _LOCOMOTION_BRANCHES:
+		set(_WAIT_SELECT % branch, String(waiting_animation))
+
+
 func _apply_ready_weight() -> void:
 	for branch in _LOCOMOTION_BRANCHES:
 		set("parameters/%s/Stance/blend_amount" % branch, get_ready_share())
@@ -694,10 +710,27 @@ func _apply_gesture_snapshot(snapshot: Dictionary) -> void:
 	_gesture_time = snapshot["gesture_time"]
 
 
-## Seeks both stroke clips to the stroke clock.
+func _compute_rise() -> float:
+	if not _stroke or not _stroke.rises:
+		return 0.0
+	var after: float = smoothstep(0.0, SETTLE_TIME, _stroke_time - _key_time(HIT_MARKER))
+	return _shown_weight() * (1.0 - after) * get_stroke_share()
+
+
+## Seeks both stroke clips to the stroke clock, and shows them at the height they have there.
 func _seek_stroke() -> void:
+	set(_HEIGHT_BLEND, _shown_weight())
 	set(_LOW_SEEK, _clip_time(_low_keys))
 	set(_HIGH_SEEK, _clip_time(_high_keys))
+
+
+## Share of the high clip in the pose at the stroke clock: that of the contact, but a stroke that
+## rises to it does so only on the last RISE_TIME (s) of its way there.
+func _shown_weight() -> float:
+	if not _stroke.rises:
+		return _stroke.weight
+	var hit_time: float = _key_time(HIT_MARKER)
+	return _stroke.weight * smoothstep(hit_time - RISE_TIME, hit_time, _stroke_time)
 
 
 ## Time in the clip with key times `keys` at the stroke clock: between the same keys as on the

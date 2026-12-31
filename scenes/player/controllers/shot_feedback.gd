@@ -30,6 +30,13 @@ const MISS_CAUSE_TEXT: Dictionary[ShotRisk.Cause, String] = {
 	ShotRisk.Cause.PACE: "TOO MUCH PACE",
 	ShotRisk.Cause.DROP_FROM_DEEP: "DROP SHOT FROM DEEP",
 	ShotRisk.Cause.DROP_OFF_PACE: "DROP SHOT OFF PACE",
+	ShotRisk.Cause.FORCED: "FORCED",
+	ShotRisk.Cause.DEEP_BALL: "TOO MUCH FOR A DEEP BALL",
+	ShotRisk.Cause.FAST_BALL: "TOO MUCH FOR A FAST BALL",
+	ShotRisk.Cause.HIGH_BALL: "TOO MUCH FOR A HIGH BALL",
+	ShotRisk.Cause.LOW_BALL: "TOO MUCH FOR A LOW BALL",
+	ShotRisk.Cause.TAKEN_EARLY: "TAKEN TOO EARLY",
+	ShotRisk.Cause.DECIDED_LATE: "DECIDED TOO LATE",
 }
 
 
@@ -69,6 +76,9 @@ static func show(player: Player, kind: Kind, timing: Variant, spread: ShotRisk.S
 	elif quality >= RATING_GOOD:
 		rating = TranslationServer.translate("GOOD")
 		color = RATING_COLOR_GOOD
+	elif spread and spread.is_read and spread.cause != ShotRisk.Cause.NONE:
+		rating = TranslationServer.translate(MISS_CAUSE_TEXT[spread.cause])
+		color = RATING_COLOR_BAD
 	else:
 		rating = _weakness(kind, timed, timing_quality, positioning)
 		color = RATING_COLOR_BAD

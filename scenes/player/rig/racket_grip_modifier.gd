@@ -20,20 +20,23 @@ extends SkeletonModifier3D
 @export var hold_direction: Vector3 = Vector3(0.41, 0.90, 0.14)
 ## Distance (m) of the palm from the racket up to which the hand holds it, and from which it does
 ## not
-@export var hold_distance: Vector2 = Vector2(0.10, 0.20)
+@export var hold_distance: Vector2 = Vector2(0.15, 0.24)
 ## Where on the racket the left hand can hold it: distance (m) from the butt
 @export var hold_range: Vector2 = Vector2(0.14, 0.32)
 
 ## Seconds the left hand takes to the racket or off it
 @export_range(0.01, 0.5, 0.01, "suffix:s") var hold_time: float = 0.12
 
-## Share in [0, 1] (x) the left hand holds the racket by
+## Share in [0, 1] the left hand holds the racket by
+var hold_share: float = 0.0
+## The same as it follows the hand coming to the racket (x)
 var _hold := SmoothFollow.new()
 
 
 func _process_modification_with_delta(delta: float) -> void:
 	var skeleton: Skeleton3D = get_skeleton()
 	if model.racket_in_other_hand:
+		hold_share = 0.0
 		_carry_in_left_hand(skeleton)
 		return
 	_pose_fingers(skeleton, right_grip, 1.0)
@@ -80,9 +83,11 @@ func _hold_with_left_hand(skeleton: Skeleton3D, delta: float) -> void:
 	var along: float = clampf((palm - butt).dot(shaft), hold_range.x, hold_range.y)
 	var hold: Vector3 = butt + shaft * along
 	var near: float = 1.0 - smoothstep(hold_distance.x, hold_distance.y, palm.distance_to(hold))
-	var share: float = clampf(_hold.follow(Vector3(near, 0.0, 0.0), delta, hold_time).x, 0.0, 1.0)
-	if share <= 0.001:
+	hold_share = clampf(_hold.follow(Vector3(near, 0.0, 0.0), delta, hold_time).x, 0.0, 1.0)
+	if hold_share <= 0.001:
+		hold_share = 0.0
 		return
+	var share: float = hold_share
 
 	var turn := Quaternion((frame * hold_direction).normalized(), shaft)
 	turn = Quaternion.IDENTITY.slerp(turn, share)

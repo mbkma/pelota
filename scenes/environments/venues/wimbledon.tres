@@ -12,6 +12,7 @@ stadium_path = "res://scenes/environments/venues/wimbledon/stadium.tscn"
 seating_path = "res://scenes/environments/venues/wimbledon/seating.res"
 day_light_path = "res://scenes/environments/venues/wimbledon/light/day.lmbake"
 night_light_path = "res://scenes/environments/venues/wimbledon/light/night.lmbake"
+is_all_white = true
 boards_path = "res://scenes/environments/venues/wimbledon/boards.png"
 towel = ExtResource("towel")
 court_speed = 0.98

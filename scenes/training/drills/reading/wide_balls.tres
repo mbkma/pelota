@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="Drill" format=3]
+
+[ext_resource type="Script" uid="uid://bypwjb0gkpv72" path="res://scenes/training/drills/drill.gd" id="1_drill"]
+[ext_resource type="Script" path="res://scenes/training/drills/drill_choice.gd" id="2_choice"]
+
+[sub_resource type="Resource" id="choice_0"]
+script = ExtResource("2_choice")
+shot = 5
+area = Rect2(-4.115, 6.4, 3.9, 5.485)
+
+[sub_resource type="Resource" id="choice_1"]
+script = ExtResource("2_choice")
+shot = 4
+
+[sub_resource type="Resource" id="choice_2"]
+script = ExtResource("2_choice")
+shot = 3
+
+[resource]
+script = ExtResource("1_drill")
+id = &"wide_balls"
+title = "On the Run"
+goal = "The balls pull you far out wide. Win time: play high cross court, slice or lob."
+tip = "Run first, choose on the way. From out there you need the time to get back into the court, and a ball hit hard down the line gives you none."
+balls = 10
+start = Vector2(0, 12.8)
+bounces = PackedVector2Array(3.7, 8.4, -3.7, 8.4)
+scatter = 0.25
+speed = Vector2(30, 32)
+spin = Vector3(0, 0.5, 0)
+choices = Array[ExtResource("2_choice")]([SubResource("choice_0"), SubResource("choice_1"), SubResource("choice_2")])
+wrong_choice = "Out wide, win time: high cross court, a slice or a lob"
+in_points = 0
+medals = Vector3i(6, 16, 28)

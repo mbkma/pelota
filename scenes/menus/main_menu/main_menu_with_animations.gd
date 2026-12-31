@@ -41,9 +41,12 @@ var _return_to_modes: bool = false
 ## press that closes an open dropdown list does not.
 var _cancel_press := UiCancelPress.new()
 
+@onready var _background: MenuBackground = $MenuBackground
+
 
 func _ready() -> void:
 	super._ready()
+	_background.follow_entries(menu_buttons_box_container)
 	_start_music_once()
 	animation_state_machine = $MenuAnimationTree.get("parameters/playback")
 	_saved_tournament = Tournament.load_saved()
@@ -105,6 +108,7 @@ func _event_skips_intro(event: InputEvent) -> bool:
 
 func _open_sub_menu(menu: PackedScene) -> Node:
 	animation_state_machine.travel("OpenSubMenu")
+	_background.show_stage(menu == modes_packed_scene)
 	return super._open_sub_menu(menu)
 
 
@@ -116,6 +120,7 @@ func _close_sub_menu() -> void:
 			if closing_signal.is_connected(_close_sub_menu):
 				closing_signal.disconnect(_close_sub_menu)
 	super._close_sub_menu()
+	_background.show_stage(true)
 	animation_state_machine.travel("OpenMainMenu")
 	if _return_to_modes:
 		_return_to_modes = false
@@ -154,6 +159,7 @@ func _on_modes_button_pressed() -> void:
 
 func _open_modes_menu() -> void:
 	var modes: ModesMenu = _open_sub_menu(modes_packed_scene)
+	_background.follow_entries(modes.entries)
 	modes.setup(_saved_season != null, _saved_tournament)
 	modes.season_requested.connect(_open_from_modes.bind(_start_season_select))
 	modes.continue_season_requested.connect(_continue_season)

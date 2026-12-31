@@ -2,6 +2,27 @@
 
 ## Unreleased
 
+- **Read the ball.** You no longer time the release of a button: watch the incoming ball, judge its speed, spin
+  and depth, and choose early what to play and where. A slow, short ball can be attacked, a deep and fast one
+  goes back high and cross court. Nothing on the court points at anything; the old way is still there as
+  Timing under **Options → Gameplay → Hitting**.
+- **Strokes like on the tour.** Speed, spin, height over the net and depth follow the ATP's ball tracking, for you
+  and the CPU alike. Backhands are slower and carry less topspin than forehands. Every
+  player serves at a speed of their own, about two of three first serves go in, and a serve for the lines is a risk.
+- **A free mouse in the menus.** The mouse is only captured during a match or a training, also with a gamepad
+  connected.
+- **A calm stance in training.** Waiting for the ball machine, the player stands ready instead of bouncing on the toes.
+- **Play through the player's eyes.** Player View is now a real first person view: the camera is at the eyes,
+  follows the ball like a player does and looks up after lobs and your toss, with your racket and arms in the
+  picture. Moving and aiming stay relative to the court. It also works in split screen.
+- **Cameras for training.** The practice courts have camera places of their own, no longer in trees and behind
+  fences. Courtside and Court Level Rail follow the player there, Overhead no longer moves with W A S D and the
+  mouse, and all cameras behind the baseline tilt up after high balls.
+- **White overgrips.** All handles are wound with a white overgrip, those of Fritz and Musetti with a light blue one.
+- **Seven new drills.** Under Reading the Ball: one for each kind of ball, a patient rally, and one that
+  mixes them all. The ball machine now answers to the right shoulder button.
+- **A new main menu.** A player on the court swings a stroke for every entry, and the racket draws it in
+  light. All menus are calmer: flat buttons, one color for what is chosen, and short button clicks.
 - **Play online.** Play a match against a friend at another computer: one hosts, the other joins with a
   code, without an account or a server in between. Your own player reacts at once whatever the
   connection, and the ball comes to you as fast as in a match at home.
@@ -65,6 +86,29 @@
   the Masters and an indoor hall. Ten of them can be picked for a single match.
 - **Training courts.** Training takes place on a ground with fenced courts among trees, on hard court,
   clay or grass; in a career on the surface of your next tournament.
+- **Stan Wawrinka.** With his own face, one-handed backhand, forehand and serve, listed under Retired with
+  Federer and Nadal.
+- **Eight more players with their own strokes.** Shapovalov, Tsitsipas, Giron, Berrettini, Hurkacz, Norrie, van de
+  Zandschulp and Korda swing their own forehands, backhands and serves, after films of their practice.
+- **New strokes for the best seven.** Sinner, Zverev, Alcaraz, Shelton, Medvedev, Djokovic and Mensik have a new backhand,
+  Zverev, Alcaraz, Djokovic, Shelton and Mensik a new forehand, too: the whole stroke as filmed in their practice, from the
+  early take-back to the finish over the shoulder.
+- **High balls are hit like in real tennis.** A ball at the shoulder is prepared like any other: the racket goes
+  back, drops and only then rises to the ball, its head tilted up, while the legs straighten. The take-back
+  no longer runs in slow motion when a ball leaves plenty of time.
+- **Backhands finish behind the head.** Two-handed backhands swing through over the shoulder until the racket is behind the head
+  or the back, no longer in front of the face: Djokovic, Zverev, Sinner, Medvedev, Khachanov, Korda, Michelsen, Bublik and others.
+- **Turned in time.** Players turn to the side the ball comes to as soon as they have read it, and swing without
+  haste: a late ball shortens the turn, no longer the swing.
+- **Both hands on the handle.** In two-handed backhands both hands stay on the handle through contact, also when the
+  player reaches for the ball, and the chest leans toward it.
+- **Closer to life.** New faces for Sinner, Djokovic, Medvedev and Mensik, beards for Djokovic, Zverev and Medvedev as they wear
+  them today, Mensik's hair, and eyes in natural colors.
+- **Other outfits.** Sinner, Alcaraz, Zverev, Shelton, Medvedev, Djokovic and Mensik have one or two more outfits, worn
+  at night or picked beside the player in the select menu. At Wimbledon everybody plays in white.
+- **Twelve more players with their own strokes.** Nadal, Fonseca, Michelsen, Moutet, Dimitrov, Bublik,
+  Rublev, Ruud, Musetti, Khachanov, Mannarino and Wawrinka hit their forehand, backhand and serve as in
+  films of them; Musetti his slice, too.
 - **Roger Federer.** With his own face, one-handed backhand, forehand, slice and serve. He and Rafael
   Nadal are listed as retired players at the end of the player selection.
 - **Net play.** CPU players follow short balls to the net and volley there, and some serve and

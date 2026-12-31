@@ -133,6 +133,8 @@ func _move_to(venue: Venue) -> void:
 	_crowd_camera.seating = venue.seating()
 	_place_floodlights(venue.floodlight_position)
 	_cameras.has_aerial_shots = not venue.is_indoor
+	if venue.camera_places:
+		_cameras.set_up(venue.camera_places)
 	for props in _broadcast_props:
 		props.visible = not venue.is_practice
 	_photographers.used_share = venue.press_share
@@ -310,26 +312,24 @@ func aim_ball_camera(target: Node3D) -> void:
 ## show the player's racket, the bag is the one that goes with it.
 func show_bench_equipment(players: Array[Player]) -> void:
 	for i in players.size():
-		_equip_bench(_benches[i], players[i].player_data.racket)
+		_equip_bench(_benches[i], players[i].player_data)
 
 
-## Gives each bench the racket design of a random player, the spare rackets and the bag of a bench
+## Gives each bench the racket of a random player, the spare rackets and the bag of a bench
 ## sharing its brand, e.g. for a stadium without a match.
 func show_random_bench_equipment() -> void:
-	var designs: Array[RacketDesign] = []
-	for player in GlobalGameData.get_players():
-		designs.append(player.racket)
+	var players: Array[PlayerData] = GlobalGameData.get_players()
 	for bench in _benches:
-		_equip_bench(bench, designs.pick_random())
+		_equip_bench(bench, players.pick_random())
 
 
-## Shows `design` on the spare rackets of `bench` and its bag.
-func _equip_bench(bench: Node3D, design: RacketDesign) -> void:
+## Shows the racket of `player` as the spare rackets of `bench`, and the bag that goes with it.
+func _equip_bench(bench: Node3D, player: PlayerData) -> void:
 	for prop in bench.get_children():
 		if prop is Racket:
-			(prop as Racket).show_design(design)
+			(prop as Racket).show_design(player.racket, player.grip_color)
 		elif prop is TennisBag:
-			(prop as TennisBag).design = design
+			(prop as TennisBag).design = player.racket
 
 
 func start_serve_clocks() -> void:

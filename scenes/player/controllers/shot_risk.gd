@@ -28,6 +28,14 @@ enum Cause {
 	PACE,
 	DROP_FROM_DEEP,
 	DROP_OFF_PACE,
+	## Beyond what the ball allows (see BallLimits), for a player who plays by reading the ball
+	FORCED,
+	DEEP_BALL,
+	FAST_BALL,
+	HIGH_BALL,
+	LOW_BALL,
+	TAKEN_EARLY,
+	DECIDED_LATE,
 }
 
 ## A factor at least this much above 1 counts as a cause of a miss.
@@ -144,6 +152,8 @@ class Spread:
 	var along: Vector3 = Vector3.FORWARD
 	## What spreads the shot the most
 	var cause: Cause = Cause.NONE
+	## Whether it follows from how the shot fits the ball (see ReadShot)
+	var is_read: bool = false
 
 
 ## Spread of `shot`.
@@ -205,6 +215,20 @@ func spread(shot: Shot) -> Spread:
 	return result
 
 
+## Spread of `shot` times `factor`, whatever makes it risky.
+func spread_by(shot: Shot, factor: float) -> Spread:
+	var result := Spread.new()
+	var flight: Vector3 = shot.target - shot.contact
+	flight.y = 0.0
+	if flight.length() > 0.01:
+		result.along = flight.normalized()
+	var common: float = precision_curve.sample(shot.skill) * factor
+	result.lateral = flight.length() * tan(deg_to_rad(minf(lateral_degrees * common, 30.0)))
+	result.depth = depth * common
+	result.is_read = true
+	return result
+
+
 ## Extra net clearance (m) of a shot charged `charge` in [0, 1]: a tapped shot plays safe.
 func extra_net_clearance(charge: float) -> float:
 	return safe_net_clearance * (1.0 - charge)
@@ -228,6 +252,19 @@ func _timing_factor(timing: float) -> float:
 
 ## Spread from leaving the natural direction of the shot (see the class description).
 func _direction_factor(shot: Shot, along: Vector3, pace: float) -> float:
+	var risk: float = lerpf(direction_risk.x, direction_risk.y, pace)
+	var off: float = _off_natural(shot, along)
+	return 1.0 + risk * pow(off / deg_to_rad(direction_reference_degrees), direction_exponent)
+
+
+## Angle (rad) `shot` leaves its natural direction by
+func off_natural(shot: Shot) -> float:
+	var flight: Vector3 = shot.target - shot.contact
+	flight.y = 0.0
+	return _off_natural(shot, flight.normalized())
+
+
+func _off_natural(shot: Shot, along: Vector3) -> float:
 	var back: Vector3 = -shot.incoming_velocity
 	back.y = 0.0
 	var natural: float = _ground_angle(back, shot) if back.length() > 0.01 else 0.0
@@ -240,9 +277,7 @@ func _direction_factor(shot: Shot, along: Vector3, pace: float) -> float:
 	var sideways: float = clampf(shot.player_velocity.dot(shot.right) / running_speed, -1.0, 1.0)
 	natural += deg_to_rad(running_shift_degrees) * sideways
 
-	var off: float = absf(angle_difference(natural, _ground_angle(along, shot)))
-	var risk: float = lerpf(direction_risk.x, direction_risk.y, pace)
-	return 1.0 + risk * pow(off / deg_to_rad(direction_reference_degrees), direction_exponent)
+	return absf(angle_difference(natural, _ground_angle(along, shot)))
 
 
 ## Angle (rad) of `direction` on the ground from the player's forward, positive to its right.

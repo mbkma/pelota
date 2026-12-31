@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dkonwbmg06m5n"]
 
 [ext_resource type="Script" uid="uid://cf4hsg2vy5lk3" path="res://scenes/player/player.gd" id="1"]
+[ext_resource type="Script" path="res://scenes/player/player_eyes.gd" id="player_eyes"]
 [ext_resource type="PackedScene" uid="uid://b2t51ehdhdsfk" path="res://scenes/ball/ball.tscn" id="2_ball"]
 [ext_resource type="Resource" uid="uid://cibbhkfv1ny2q" path="res://scenes/player/resources/data/djokovic.tres" id="2_uxa8p"]
 [ext_resource type="PackedScene" uid="uid://b5t7f8r1backb" path="res://scenes/player/model.tscn" id="3_lm2ok"]
@@ -75,7 +76,7 @@ visible = false
 billboard = 1
 text = "Test"
 
-[node name="ShotRatingLabel" type="Label3D" parent="." unique_id=1730245831]
+[node name="ShotRatingLabel" type="Label3D" parent="." unique_id=1730245831 node_paths=PackedStringArray("player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
 visible = false
 pixel_size = 0.004
@@ -89,9 +90,17 @@ text = "PERFECT!"
 font_size = 96
 outline_size = 18
 script = ExtResource("rating_label")
+player = NodePath("..")
 
-[node name="FirstPersonCamera" type="Camera3D" parent="." unique_id=573308729]
+[node name="FirstPersonCamera" type="Camera3D" parent="." unique_id=573308729 node_paths=PackedStringArray("player", "teeth")]
+physics_interpolation_mode = 2
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6746259, -0.34675705)
+top_level = true
+fov = 58.0
+near = 0.03
+script = ExtResource("player_eyes")
+player = NodePath("..")
+teeth = NodePath("../Model/Teeth")
 
 [node name="Model" parent="." unique_id=1656989274 instance=ExtResource("3_lm2ok")]
 

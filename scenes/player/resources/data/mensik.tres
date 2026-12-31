@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://beal33pib0txu" path="res://assets/textures/players/kit/shirt_collar.png" id="kit_shirt_collar"]
 [ext_resource type="Script" uid="uid://dg7ef54pw6mxq" path="res://scenes/player/player_appearance.gd" id="1_ffv76"]
-[ext_resource type="Texture2D" uid="uid://c4ceqhd1p20e7" path="res://assets/textures/players/eyes/brownlight.png" id="1_jpovd"]
+[ext_resource type="Texture2D" path="res://assets/textures/players/eyes/greyblue.png" id="1_jpovd"]
 [ext_resource type="AudioStream" uid="uid://du7ksrfmknhq1" path="res://assets/sounds/effects/umpire/names/mensik.ogg" id="2_cngui"]
 [ext_resource type="Script" uid="uid://cd0bttd1hdx0f" path="res://scenes/player/kit/kit_design.gd" id="2_jpovd"]
 [ext_resource type="Script" uid="uid://b8ajwhseg4rnn" path="res://scenes/player/resources/ai_play_style.gd" id="2_suytq"]
@@ -14,9 +14,12 @@
 [ext_resource type="Texture2D" path="res://assets/textures/players/faces/mensik.png" id="face"]
 [ext_resource type="Resource" path="res://scenes/player/resources/return_styles/wide.tres" id="return_style"]
 [ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/mensik.tres" id="stroke_style"]
+[ext_resource type="Resource" path="res://scenes/player/resources/kits/mensik_orange.tres" id="kit_orange"]
+[ext_resource type="Resource" path="res://scenes/player/resources/kits/mensik_white.tres" id="kit_white"]
 
 [sub_resource type="Resource" id="Resource_86vit"]
 script = ExtResource("2_jpovd")
+display_name = "Lavender"
 shirt_pattern = ExtResource("kit_shirt_collar")
 shirt_color = Color(0.72, 0.76, 0.92, 1)
 shirt_second_color = Color(0.95, 0.95, 0.95, 1)
@@ -37,10 +40,11 @@ body_hair = 0.35
 muscle_definition = 1
 skin_tint = Color(0.982, 0.966, 0.985, 1)
 face_texture = ExtResource("face")
-hair_color = Color(0.36, 0.26, 0.19, 1)
+hair_color = Color(0.31, 0.225, 0.155, 1)
 skin_texture = ExtResource("6_w66eg")
 eye_texture = ExtResource("1_jpovd")
 kit = SubResource("Resource_86vit")
+other_kits = Array[ExtResource("2_jpovd")]([ExtResource("kit_orange"), ExtResource("kit_white")])
 
 [sub_resource type="Resource" id="Resource_r7mwy"]
 script = ExtResource("2_suytq")

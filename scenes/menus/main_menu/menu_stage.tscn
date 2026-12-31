@@ -1,0 +1,113 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/menus/main_menu/menu_stage.gd" id="1"]
+[ext_resource type="Script" path="res://scenes/menus/main_menu/menu_stroke.gd" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/player/model.tscn" id="3"]
+[ext_resource type="Resource" path="res://scenes/player/resources/data/alcaraz.tres" id="4"]
+
+[sub_resource type="Resource" id="stroke_forehand"]
+resource_name = "Forehand"
+script = ExtResource("2")
+animation = &"alcaraz_forehand"
+start_time = 0.75
+speed = 0.35
+color = Color(1, 0.69, 0.16, 1)
+
+[sub_resource type="Resource" id="stroke_serve"]
+resource_name = "Serve"
+script = ExtResource("2")
+animation = &"alcaraz_serve"
+start_time = 0.75
+speed = 0.38
+color = Color(0.2, 0.85, 1, 1)
+
+[sub_resource type="Resource" id="stroke_backhand"]
+resource_name = "Backhand"
+script = ExtResource("2")
+animation = &"alcaraz_backhand"
+start_time = 0.7
+speed = 0.35
+color = Color(0.72, 1, 0.25, 1)
+
+[sub_resource type="Resource" id="stroke_volley"]
+resource_name = "Volley"
+script = ExtResource("2")
+animation = &"alcaraz_forehand_volley"
+start_time = 0.25
+speed = 0.32
+color = Color(1, 0.42, 0.36, 1)
+
+[sub_resource type="Resource" id="stroke_slice"]
+resource_name = "Slice"
+script = ExtResource("2")
+animation = &"alcaraz_backhand_slice"
+start_time = 0.4
+speed = 0.32
+color = Color(0.8, 0.62, 1, 1)
+
+[sub_resource type="Gradient" id="Gradient_core"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.8, 1, 1, 1, 0)
+
+[sub_resource type="Gradient" id="Gradient_glow"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(1, 1, 1, 0.6, 1, 1, 1, 0.4, 1, 1, 1, 0)
+
+[sub_resource type="Curve" id="Curve_taper"]
+_data = [Vector2(0, 1), 0.0, -0.6, 0, 0, Vector2(1, 0.1), -1.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="StandardMaterial3D" id="Material_spark"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 0.93, 0.75, 0.9)
+billboard_mode = 3
+
+[sub_resource type="QuadMesh" id="QuadMesh_spark"]
+material = SubResource("Material_spark")
+size = Vector2(0.018, 0.018)
+
+[sub_resource type="ParticleProcessMaterial" id="Process_sparks"]
+spread = 180.0
+initial_velocity_min = 0.6
+initial_velocity_max = 2.6
+gravity = Vector3(0, -1.2, 0)
+damping_min = 1.0
+damping_max = 2.0
+
+[node name="MenuStage" type="Node3D"]
+script = ExtResource("1")
+player = ExtResource("4")
+strokes = Array[ExtResource("2")]([SubResource("stroke_forehand"), SubResource("stroke_serve"), SubResource("stroke_backhand"), SubResource("stroke_volley"), SubResource("stroke_slice")])
+
+[node name="Model" parent="." instance=ExtResource("3")]
+
+[node name="Trails" type="Node3D" parent="."]
+
+[node name="Glow" type="Trail3D" parent="Trails"]
+lifetime = 0.7
+min_section_length = 0.01
+width = 0.22
+width_curve = SubResource("Curve_taper")
+color_gradient = SubResource("Gradient_glow")
+
+[node name="Core" type="Trail3D" parent="Trails"]
+lifetime = 1.1
+min_section_length = 0.01
+width = 0.045
+width_curve = SubResource("Curve_taper")
+color_gradient = SubResource("Gradient_core")
+
+[node name="Sparks" type="GPUParticles3D" parent="."]
+emitting = false
+amount = 70
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("Process_sparks")
+draw_pass_1 = SubResource("QuadMesh_spark")
+
+[node name="Pause" type="Timer" parent="."]
+one_shot = true
+
+[node name="Light" type="Timer" parent="."]
+one_shot = true

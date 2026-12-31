@@ -12,6 +12,8 @@ signal training_requested
 
 var _has_saved_season: bool = false
 
+## The buttons of the modes
+@onready var entries: VBoxContainer = %VBox
 @onready var _continue_season_button: Button = %ContinueSeasonButton
 @onready var _season_button: Button = %SeasonButton
 @onready var _continue_button: Button = %ContinueTournamentButton

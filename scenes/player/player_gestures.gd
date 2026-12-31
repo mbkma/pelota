@@ -9,7 +9,7 @@ const SPLIT_STEP_LAND_MARKER: StringName = &"land"
 const TAKE_BALL_ANIMATION: StringName = &"take_ball"
 ## The hand has the ball from here on.
 const TAKE_BALL_MARKER: StringName = &"grab"
-const RALLY_WAIT_ANIMATION: StringName = &"rally_hop"
+const RALLY_HOP_ANIMATION: StringName = &"rally_hop"
 
 @export var player: Player
 @export var model: Model
@@ -61,7 +61,11 @@ func _physics_process(delta: float) -> void:
 	if is_awaiting_serve:
 		_animator.waiting_animation = player.player_data.return_style.waiting_animation
 	elif _animator.ready_stance:
-		_animator.waiting_animation = RALLY_WAIT_ANIMATION
+		_animator.waiting_animation = (
+			RALLY_HOP_ANIMATION
+			if player.session.hops_in_rallies()
+			else PlayerAnimator.READY_ANIMATION
+		)
 	_update_split_step()
 	if _is_in_phase(MatchLifecycleBus.Phase.SERVE_SETUP):
 		_update_bounce(delta)
