@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" path="res://scenes/tournament/draw/set_score.tscn" id="2_set"]
 [ext_resource type="PackedScene" path="res://scenes/tournament/draw/player_avatar.tscn" id="3_avatar"]
 [ext_resource type="PackedScene" uid="uid://3sd6kfiu4wcd" path="res://scenes/tournament/draw/country_flag.tscn" id="4_flag"]
-[ext_resource type="Texture2D" uid="uid://ki6osksbg3g2" path="res://addons/at-icons/control/checkmark.svg" id="5_check"]
+[ext_resource type="Texture2D" uid="uid://ki6osksbg3g2" path="res://assets/icons/checkmark.svg" id="5_check"]
 
 [node name="DrawPlayerLine" type="Button" unique_id=626225994]
 custom_minimum_size = Vector2(0, 44)

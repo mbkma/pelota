@@ -347,14 +347,6 @@ func stop_gesture(freeze: bool = false) -> void:
 	_gesture_plays_left = 0
 
 
-## Takes the gesture off at once, for a player put somewhere else.
-func cut_gesture() -> void:
-	stop_gesture()
-	_gesture = &""
-	_gesture_weight = 0.0
-	set(_GESTURE_BLEND, 0.0)
-
-
 ## Gesture playing, empty when none is (or it only fades out).
 func get_gesture() -> StringName:
 	return _gesture if _gesture_plays_left > 0 else &""

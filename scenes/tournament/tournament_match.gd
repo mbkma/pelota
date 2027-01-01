@@ -47,14 +47,6 @@ func tiebreak_loser_points(set_index: int) -> int:
 	return mini(points.x, points.y)
 
 
-func sets_won(player_index: int) -> int:
-	var won: int = 0
-	for games in set_games:
-		if games[player_index] > games[1 - player_index]:
-			won += 1
-	return won
-
-
 ## Records the result of `final_score`, in which player `winner_index` (index in `players`
 ## and in the score).
 func record(winner_index: int, final_score: Score) -> void:

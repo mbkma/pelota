@@ -33,7 +33,3 @@ const ROLE_EFFECTS: Dictionary[Role, String] = {
 @export var personality: Personality
 ## The skill they are best at, null for none (see CareerRules.specialty_bonus)
 @export var specialty: Skill
-
-
-func role_name() -> String:
-	return TranslationServer.translate(ROLE_NAMES[role])

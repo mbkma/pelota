@@ -31,6 +31,11 @@ Author: [The Figtree Project Authors](https://github.com/erikdkennedy/figtree)
 Source: [Google Fonts: Figtree](https://fonts.google.com/specimen/Figtree)  
 License: [SIL Open Font License 1.1](assets/fonts/Figtree-OFL.txt)
 
+#### Icons (arrows, check mark, trophy, keyboard, gamepad)
+Author: Valentin Fossati (Voxybuns) and contributors  
+Source: @icons for Godot  
+License: [MIT License](assets/icons/at-icons-LICENSE.txt)
+
 #### PBR Textures
 Author: Lennart Demes  
 Source: [ambientCG](https://ambientcg.com) (Bricks101, Concrete012, Concrete034, Fabric034, Fabric036, Fabric082A, Fabric084, Grass005, Ground026, Ground079S, Ground103, Metal029, PavingStones136, Plaster001, Plastic010, Rubber004)  
@@ -152,7 +157,7 @@ License: [MIT License](https://github.com/godotengine/godot/blob/master/LICENSE.
 ![Maaack Plugin Icon](/assets/plugin_logo/logo.png)  
 Author: [Marek Belski and contributors](https://github.com/Maaack/Godot-Game-Template/graphs/contributors)  
 Source: [github: Godot-Game-Template](https://github.com/Maaack/Godot-Game-Template)  
-License: [MIT License](LICENSE.txt)  
+License: [MIT License](addons/maaacks_game_template/LICENSE.txt)  
 
 #### Git
 ![Git Logo](/assets/git_logo/Git-Logo-2Color.png)  

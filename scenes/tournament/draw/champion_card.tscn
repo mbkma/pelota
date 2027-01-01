@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" path="res://scenes/tournament/draw/player_avatar.tscn" id="2_avatar"]
 [ext_resource type="PackedScene" path="res://scenes/tournament/draw/country_flag.tscn" id="3_flag"]
 [ext_resource type="Texture2D" uid="uid://dcrorbk0onl3q" path="res://assets/textures/flags/USA.svg" id="4_hy6o6"]
-[ext_resource type="Texture2D" uid="uid://cfl2nnwxdefkh" path="res://addons/at-icons/control/trophy.svg" id="4_trophy"]
+[ext_resource type="Texture2D" uid="uid://cfl2nnwxdefkh" path="res://assets/icons/trophy.svg" id="4_trophy"]
 
 [node name="ChampionCard" type="PanelContainer" unique_id=1985230503]
 custom_minimum_size = Vector2(380, 116)

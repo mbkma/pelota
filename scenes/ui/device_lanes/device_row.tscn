@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://bke1b23eh3eky"]
 
 [ext_resource type="Script" uid="uid://b2dq2bmwvyqcf" path="res://scenes/ui/device_lanes/device_row.gd" id="1_row"]
-[ext_resource type="Texture2D" uid="uid://dq6e6bfnkdf32" path="res://addons/at-icons/control/keyboard.svg" id="2_keyboard"]
-[ext_resource type="Texture2D" uid="uid://bhbxyb5vmh40a" path="res://addons/at-icons/control/joypad.svg" id="3_joypad"]
+[ext_resource type="Texture2D" uid="uid://dq6e6bfnkdf32" path="res://assets/icons/keyboard.svg" id="2_keyboard"]
+[ext_resource type="Texture2D" uid="uid://bhbxyb5vmh40a" path="res://assets/icons/joypad.svg" id="3_joypad"]
 [ext_resource type="Texture2D" uid="uid://deesrrft052ce" path="res://assets/textures/ui/ready_badge.svg" id="4_ready"]
 
 [node name="DeviceRow" type="HBoxContainer" unique_id=138035103]

@@ -35,8 +35,6 @@ var _own_player: PlayerData
 @onready var opponent_option_button: OptionButton = %OpponentOptionButton
 @onready var player_outfit_button: OptionButton = %PlayerOutfitButton
 @onready var opponent_outfit_button: OptionButton = %OpponentOutfitButton
-@onready var player1_header_label: Label = %Player1HeaderLabel
-@onready var player2_header_label: Label = %Player2HeaderLabel
 @onready var player1_control_label: Label = %Player1ControlLabel
 @onready var player2_control_label: Label = %Player2ControlLabel
 @onready var selected_player_label: Label = %SelectedPlayerLabel

@@ -38,6 +38,11 @@ Author: [url=https://github.com/lipis/flag-icons/graphs/contributors]Panayiotis 
 Source: [url=https://github.com/lipis/flag-icons]github: flag-icons[/url]  
 License: [url=https://github.com/lipis/flag-icons/blob/main/LICENSE]MIT License[/url]
 
+[font_size=24]Icons (arrows, check mark, trophy, keyboard, gamepad)[/font_size]
+Author: Valentin Fossati (Voxybuns) and contributors  
+Source: @icons for Godot  
+License: [url=assets/icons/at-icons-LICENSE.txt]MIT License[/url]
+
 [font_size=24]PBR Textures[/font_size]
 Author: Lennart Demes  
 Source: [url=https://ambientcg.com]ambientCG[/url] (Bricks101, Concrete012, Concrete034, Fabric034, Fabric036, Fabric082A, Fabric084, Metal029, PavingStones136, Plaster001, Plastic010, Rubber004)  
@@ -74,7 +79,7 @@ License: [url=https://github.com/godotengine/godot/blob/master/LICENSE.txt]MIT L
 [img=80]res:///assets/plugin_logo/logo.png[/img]  
 Author: [url=https://github.com/Maaack/Godot-Game-Template/graphs/contributors]Marek Belski and contributors[/url]  
 Source: [url=https://github.com/Maaack/Godot-Game-Template]github: Godot-Game-Template[/url]  
-License: [url=LICENSE.txt]MIT License[/url]  
+License: [url=addons/maaacks_game_template/LICENSE.txt]MIT License[/url]  
 
 [font_size=24]Git[/font_size]
 [img=80]res:///assets/git_logo/Git-Logo-2Color.png[/img]  

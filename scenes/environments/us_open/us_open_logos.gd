@@ -4,10 +4,6 @@ extends RefCounted
 ## transparent, drawn for the blue boards), and where each logo is in it. Other tournaments show
 ## their own atlas, or the game's, on the same boards (see show_boards).
 
-const ATLAS: Texture2D = preload("res://scenes/environments/us_open/sponsor_logos.png")
-## The atlas of the training courts, laid out the same (made by pelota-files'
-## logos/make_tour_logos.py)
-const TOUR_ATLAS: Texture2D = preload("res://scenes/environments/us_open/tour_logos.png")
 ## The materials the logos are drawn with: blended, or cut out (for logos in front of other
 ## see-through things, like the net, which blending would sort against)
 const MATERIAL: Material = preload("res://scenes/environments/us_open/materials/logos.tres")

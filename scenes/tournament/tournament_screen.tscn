@@ -8,8 +8,8 @@
 [ext_resource type="PackedScene" path="res://scenes/tournament/draw/head_to_head_card.tscn" id="5_h2h"]
 [ext_resource type="PackedScene" path="res://scenes/tournament/draw/player_profile_card.tscn" id="6_profile"]
 [ext_resource type="PackedScene" path="res://scenes/tournament/draw/news_item.tscn" id="7_news"]
-[ext_resource type="Texture2D" uid="uid://dc1s8js2h5ry1" path="res://addons/at-icons/control/arrow_left.svg" id="8_left"]
-[ext_resource type="Texture2D" uid="uid://cbr4lmlmv0jiv" path="res://addons/at-icons/control/arrow_right.svg" id="9_right"]
+[ext_resource type="Texture2D" uid="uid://dc1s8js2h5ry1" path="res://assets/icons/arrow_left.svg" id="8_left"]
+[ext_resource type="Texture2D" uid="uid://cbr4lmlmv0jiv" path="res://assets/icons/arrow_right.svg" id="9_right"]
 [ext_resource type="PackedScene" path="res://scenes/tournament/tournament_actions.tscn" id="actions"]
 [ext_resource type="PackedScene" path="res://scenes/season/screen/plan_window.tscn" id="plan_window"]
 

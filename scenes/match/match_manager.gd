@@ -786,10 +786,6 @@ func _save_match() -> void:
 	saved.save()
 
 
-func _is_tournament_match() -> bool:
-	return GlobalGameData.tournament != null
-
-
 ## The human controlled player when exactly one player is human, otherwise null.
 func _get_single_human_player() -> Player:
 	var human_players: Array[Player] = []
