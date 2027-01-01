@@ -45,7 +45,14 @@ const BOUNCE_SUFFIX: String = "_bounce"
 const BOUNCES: int = 3
 ## Loops of a player waiting for the ball
 const WAITING_ANIMATIONS: Array[StringName] = [
-	&"ready", &"return_sway", &"return_twirl", &"return_wide", &"return_tall", &"rally_hop"
+	&"ready",
+	&"return_sway",
+	&"return_twirl",
+	&"return_wide",
+	&"return_tall",
+	&"rally_hop",
+	&"rally_steps",
+	&"rally_shuffle"
 ]
 const TRAVEL_SPEED_META: StringName = &"travel_speed"
 const CYCLE_TIME_META: StringName = &"cycle_time"

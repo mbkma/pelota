@@ -11,7 +11,7 @@ patterns = PackedStringArray("walk*", "jog", "run*", "shuffle_*", "crossover_*")
 [sub_resource type="Resource" id="Category_waiting"]
 script = ExtResource("2_category")
 title = "Waiting"
-patterns = PackedStringArray("idle", "ready", "split_step", "return_*", "rally_hop")
+patterns = PackedStringArray("idle", "ready", "split_step", "return_*", "rally_*")
 
 [sub_resource type="Resource" id="Category_forehands"]
 script = ExtResource("2_category")

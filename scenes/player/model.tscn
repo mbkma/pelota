@@ -257,6 +257,102 @@ stiffness = 1.8
 gravity = 0.9
 joint_radius = 0.006
 
+[sub_resource type="Resource" id="StrokeClip_running_forehand_2"]
+script = ExtResource("16_strk")
+animation = &"running_forehand_2"
+stroke_types = Array[int]([0])
+stance = 3
+version = 1
+recovery_time = 0.6
+
+[sub_resource type="Resource" id="StrokeClip_running_forehand_2_down"]
+script = ExtResource("16_strk")
+animation = &"running_forehand_2_down"
+stroke_types = Array[int]([0])
+stance = 3
+version = 1
+recovery_time = 0.6
+
+[sub_resource type="Resource" id="StrokeClip_running_forehand_2_up"]
+script = ExtResource("16_strk")
+animation = &"running_forehand_2_up"
+stroke_types = Array[int]([0])
+stance = 3
+version = 1
+recovery_time = 0.6
+
+[sub_resource type="Resource" id="StrokeClip_running_forehand_3"]
+script = ExtResource("16_strk")
+animation = &"running_forehand_3"
+stroke_types = Array[int]([0])
+stance = 3
+version = 2
+recovery_time = 0.6
+
+[sub_resource type="Resource" id="StrokeClip_running_forehand_3_down"]
+script = ExtResource("16_strk")
+animation = &"running_forehand_3_down"
+stroke_types = Array[int]([0])
+stance = 3
+version = 2
+recovery_time = 0.6
+
+[sub_resource type="Resource" id="StrokeClip_running_forehand_3_up"]
+script = ExtResource("16_strk")
+animation = &"running_forehand_3_up"
+stroke_types = Array[int]([0])
+stance = 3
+version = 2
+recovery_time = 0.6
+
+[sub_resource type="Resource" id="StrokeClip_running_forehand_4"]
+script = ExtResource("16_strk")
+animation = &"running_forehand_4"
+stroke_types = Array[int]([0])
+stance = 3
+version = 3
+recovery_time = 0.6
+
+[sub_resource type="Resource" id="StrokeClip_running_forehand_4_down"]
+script = ExtResource("16_strk")
+animation = &"running_forehand_4_down"
+stroke_types = Array[int]([0])
+stance = 3
+version = 3
+recovery_time = 0.6
+
+[sub_resource type="Resource" id="StrokeClip_running_forehand_4_up"]
+script = ExtResource("16_strk")
+animation = &"running_forehand_4_up"
+stroke_types = Array[int]([0])
+stance = 3
+version = 3
+recovery_time = 0.6
+
+[sub_resource type="Resource" id="StrokeClip_running_backhand_2"]
+script = ExtResource("16_strk")
+animation = &"running_backhand_2"
+stroke_types = Array[int]([2])
+stance = 3
+version = 1
+recovery_time = 0.6
+
+[sub_resource type="Resource" id="StrokeClip_running_backhand_2_down"]
+script = ExtResource("16_strk")
+animation = &"running_backhand_2_down"
+stroke_types = Array[int]([2])
+stance = 3
+version = 1
+recovery_time = 0.6
+
+[sub_resource type="Resource" id="StrokeClip_running_backhand_2_up"]
+script = ExtResource("16_strk")
+animation = &"running_backhand_2_up"
+stroke_types = Array[int]([2])
+stance = 3
+version = 1
+recovery_time = 0.6
+
 [node name="Model" type="Node3D" unique_id=1656989274 node_paths=PackedStringArray("animator", "racket", "sweat_drops", "held_ball", "held_ball_bounce", "modifiers", "mirror_modifier", "final_pose", "cloth_motion", "cloth_bones")]
 physics_interpolation_mode = 2
 script = ExtResource("1_model")
@@ -274,7 +370,7 @@ shoes_material = ExtResource("25_shoes")
 animator = NodePath("AnimationTree")
 racket = NodePath("Racket")
 sweat_drops = NodePath("SweatDrops")
-stroke_clips = Array[ExtResource("16_strk")]([SubResource("StrokeClip_serve"), SubResource("StrokeClip_smash"), SubResource("StrokeClip_backhand_slice"), SubResource("StrokeClip_backhand"), SubResource("StrokeClip_backhand_down"), SubResource("StrokeClip_backhand_up"), SubResource("StrokeClip_forehand"), SubResource("StrokeClip_forehand_down"), SubResource("StrokeClip_forehand_up"), SubResource("StrokeClip_backhand_slice_down"), SubResource("StrokeClip_forehand_volley"), SubResource("StrokeClip_forehand_volley_down"), SubResource("StrokeClip_forehand_volley_up"), SubResource("StrokeClip_backhand_volley"), SubResource("StrokeClip_backhand_volley_down"), SubResource("StrokeClip_backhand_volley_up"), SubResource("StrokeClip_forehand_drop"), SubResource("StrokeClip_forehand_drop_down"), SubResource("StrokeClip_backhand_drop"), SubResource("StrokeClip_backhand_drop_down"), SubResource("StrokeClip_djokovic_forehand_closed"), SubResource("StrokeClip_djokovic_forehand_closed_down"), SubResource("StrokeClip_djokovic_forehand_closed_up"), SubResource("StrokeClip_djokovic_backhand_closed"), SubResource("StrokeClip_djokovic_backhand_closed_down"), SubResource("StrokeClip_djokovic_backhand_closed_up"), SubResource("StrokeClip_running_forehand"), SubResource("StrokeClip_running_forehand_down"), SubResource("StrokeClip_running_forehand_up"), SubResource("StrokeClip_running_backhand"), SubResource("StrokeClip_running_backhand_down"), SubResource("StrokeClip_running_backhand_up")])
+stroke_clips = Array[ExtResource("16_strk")]([SubResource("StrokeClip_serve"), SubResource("StrokeClip_smash"), SubResource("StrokeClip_backhand_slice"), SubResource("StrokeClip_backhand"), SubResource("StrokeClip_backhand_down"), SubResource("StrokeClip_backhand_up"), SubResource("StrokeClip_forehand"), SubResource("StrokeClip_forehand_down"), SubResource("StrokeClip_forehand_up"), SubResource("StrokeClip_backhand_slice_down"), SubResource("StrokeClip_forehand_volley"), SubResource("StrokeClip_forehand_volley_down"), SubResource("StrokeClip_forehand_volley_up"), SubResource("StrokeClip_backhand_volley"), SubResource("StrokeClip_backhand_volley_down"), SubResource("StrokeClip_backhand_volley_up"), SubResource("StrokeClip_forehand_drop"), SubResource("StrokeClip_forehand_drop_down"), SubResource("StrokeClip_backhand_drop"), SubResource("StrokeClip_backhand_drop_down"), SubResource("StrokeClip_djokovic_forehand_closed"), SubResource("StrokeClip_djokovic_forehand_closed_down"), SubResource("StrokeClip_djokovic_forehand_closed_up"), SubResource("StrokeClip_djokovic_backhand_closed"), SubResource("StrokeClip_djokovic_backhand_closed_down"), SubResource("StrokeClip_djokovic_backhand_closed_up"), SubResource("StrokeClip_running_forehand"), SubResource("StrokeClip_running_forehand_down"), SubResource("StrokeClip_running_forehand_up"), SubResource("StrokeClip_running_backhand"), SubResource("StrokeClip_running_backhand_down"), SubResource("StrokeClip_running_backhand_up"), SubResource("StrokeClip_running_forehand_2"), SubResource("StrokeClip_running_forehand_2_down"), SubResource("StrokeClip_running_forehand_2_up"), SubResource("StrokeClip_running_forehand_3"), SubResource("StrokeClip_running_forehand_3_down"), SubResource("StrokeClip_running_forehand_3_up"), SubResource("StrokeClip_running_forehand_4"), SubResource("StrokeClip_running_forehand_4_down"), SubResource("StrokeClip_running_forehand_4_up"), SubResource("StrokeClip_running_backhand_2"), SubResource("StrokeClip_running_backhand_2_down"), SubResource("StrokeClip_running_backhand_2_up")])
 held_ball = NodePath("HeldBall")
 held_ball_bounce = NodePath("HeldBall/BounceSound")
 modifiers = [NodePath("PoseTransitionModifier"), NodePath("RacketGripModifier"), NodePath("MirrorModifier"), NodePath("FootworkModifier"), NodePath("TorsoModifier"), NodePath("ReachModifier"), NodePath("FaceModifier"), NodePath("FinalPose")]

@@ -25,6 +25,11 @@ func is_running() -> bool:
 	return low.stance == StrokeClip.Stance.RUNNING
 
 
+## Seconds after contact until the player recovers (see StrokeClip.recovery_time), 0: as usual.
+func recovery_time() -> float:
+	return lerpf(low.recovery_time, high.recovery_time, weight)
+
+
 func is_same_swing(other: StrokeBlend) -> bool:
 	return other != null and other.low == low and other.high == high
 

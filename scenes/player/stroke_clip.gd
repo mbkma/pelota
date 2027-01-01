@@ -20,6 +20,10 @@ enum Stance { ANY, OPEN, CLOSED, RUNNING }
 ## stroke in several ways picks one for every ball (see Model.update_stance). The clips of one
 ## version are the stroke at different heights.
 @export var version: int = 0
+## Seconds after contact until the player recovers from the stroke, if it takes longer than usual:
+## one who stretched or slid far for the ball first comes to a stop and pushes off again, on the
+## legs of the clip.
+@export_range(0.0, 1.5, 0.05, "suffix:s") var recovery_time: float = 0.0
 
 
 func supports(stroke_type: Stroke.StrokeType) -> bool:

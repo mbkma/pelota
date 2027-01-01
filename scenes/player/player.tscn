@@ -48,6 +48,8 @@
 [ext_resource type="Resource" path="res://scenes/player/reactions/reactions/nod.tres" id="reaction_nod"]
 [ext_resource type="Resource" path="res://scenes/player/reactions/reactions/shake_head.tres" id="reaction_shake_head"]
 [ext_resource type="Resource" path="res://scenes/player/reactions/reactions/hang_head.tres" id="reaction_hang_head"]
+[ext_resource type="Resource" path="res://scenes/player/reactions/reactions/beaten_standing.tres" id="reaction_beaten_standing"]
+[ext_resource type="Resource" path="res://scenes/player/reactions/reactions/beaten_running.tres" id="reaction_beaten_running"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_0l77o"]
 radius = 0.0950554
@@ -145,7 +147,7 @@ lifecycle_bus = NodePath("../MatchLifecycleBus")
 script = ExtResource("reactions")
 player = NodePath("..")
 model = NodePath("../Model")
-reactions = Array[ExtResource("reaction_script")]([ExtResource("reaction_roar"), ExtResource("reaction_big_fist_pump"), ExtResource("reaction_fist_pump"), ExtResource("reaction_nod"), ExtResource("reaction_shake_head"), ExtResource("reaction_hang_head")])
+reactions = Array[ExtResource("reaction_script")]([ExtResource("reaction_roar"), ExtResource("reaction_big_fist_pump"), ExtResource("reaction_fist_pump"), ExtResource("reaction_nod"), ExtResource("reaction_shake_head"), ExtResource("reaction_hang_head"), ExtResource("reaction_beaten_standing"), ExtResource("reaction_beaten_running")])
 
 [node name="ControllerMarkers" type="Node" parent="." node_paths=PackedStringArray("player", "ball_aim_marker", "ideal_position_marker", "stroke_indicator")]
 script = ExtResource("markers")

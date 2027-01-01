@@ -660,9 +660,41 @@
 [ext_resource type="Animation" path="res://scenes/player/animations/mensik_forehand_3.res" id="571_mensik_forehand_3"]
 [ext_resource type="Animation" path="res://scenes/player/animations/mensik_forehand_3_down.res" id="572_mensik_forehand_3_down"]
 [ext_resource type="Animation" path="res://scenes/player/animations/mensik_forehand_3_up.res" id="573_mensik_forehand_3_up"]
+[ext_resource type="Animation" path="res://scenes/player/animations/rally_steps.res" id="d_rally_steps"]
+[ext_resource type="Animation" path="res://scenes/player/animations/rally_shuffle.res" id="d_rally_shuffle"]
+[ext_resource type="Animation" path="res://scenes/player/animations/beaten_standing.res" id="d_beaten_standing"]
+[ext_resource type="Animation" path="res://scenes/player/animations/beaten_running.res" id="d_beaten_running"]
+[ext_resource type="Animation" path="res://scenes/player/animations/running_forehand_2.res" id="d_running_forehand_2"]
+[ext_resource type="Animation" path="res://scenes/player/animations/running_forehand_2_down.res" id="d_running_forehand_2_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/running_forehand_2_up.res" id="d_running_forehand_2_up"]
+[ext_resource type="Animation" path="res://scenes/player/animations/running_forehand_3.res" id="d_running_forehand_3"]
+[ext_resource type="Animation" path="res://scenes/player/animations/running_forehand_3_down.res" id="d_running_forehand_3_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/running_forehand_3_up.res" id="d_running_forehand_3_up"]
+[ext_resource type="Animation" path="res://scenes/player/animations/running_forehand_4.res" id="d_running_forehand_4"]
+[ext_resource type="Animation" path="res://scenes/player/animations/running_forehand_4_down.res" id="d_running_forehand_4_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/running_forehand_4_up.res" id="d_running_forehand_4_up"]
+[ext_resource type="Animation" path="res://scenes/player/animations/running_backhand_2.res" id="d_running_backhand_2"]
+[ext_resource type="Animation" path="res://scenes/player/animations/running_backhand_2_down.res" id="d_running_backhand_2_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/running_backhand_2_up.res" id="d_running_backhand_2_up"]
 
 [resource]
 _data = {
+&"running_forehand_2": ExtResource("d_running_forehand_2"),
+&"running_forehand_2_down": ExtResource("d_running_forehand_2_down"),
+&"running_forehand_2_up": ExtResource("d_running_forehand_2_up"),
+&"running_forehand_3": ExtResource("d_running_forehand_3"),
+&"running_forehand_3_down": ExtResource("d_running_forehand_3_down"),
+&"running_forehand_3_up": ExtResource("d_running_forehand_3_up"),
+&"running_forehand_4": ExtResource("d_running_forehand_4"),
+&"running_forehand_4_down": ExtResource("d_running_forehand_4_down"),
+&"running_forehand_4_up": ExtResource("d_running_forehand_4_up"),
+&"running_backhand_2": ExtResource("d_running_backhand_2"),
+&"running_backhand_2_down": ExtResource("d_running_backhand_2_down"),
+&"running_backhand_2_up": ExtResource("d_running_backhand_2_up"),
+&"beaten_standing": ExtResource("d_beaten_standing"),
+&"beaten_running": ExtResource("d_beaten_running"),
+&"rally_steps": ExtResource("d_rally_steps"),
+&"rally_shuffle": ExtResource("d_rally_shuffle"),
 &"zverev_backhand_3": ExtResource("538_zverev_backhand_3"),
 &"zverev_backhand_3_down": ExtResource("539_zverev_backhand_3_down"),
 &"zverev_backhand_3_up": ExtResource("540_zverev_backhand_3_up"),

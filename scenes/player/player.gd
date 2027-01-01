@@ -501,9 +501,12 @@ func cancel_movement() -> void:
 
 
 ## Moves to a defensive position RECOVERY_DELAY seconds after contact, still in the
-## follow-through, unless the player already moves to meet the next ball by then.
+## follow-through, unless the player already moves to meet the next ball by then. After a stretch
+## for the ball it takes longer (see StrokeClip.recovery_time).
 func move_to_defensive_position(target_position: Vector3) -> void:
-	await get_tree().create_timer(RECOVERY_DELAY, false).timeout
+	var stroke: StrokeBlend = model.animator.get_stroke()
+	var delay: float = maxf(RECOVERY_DELAY, stroke.recovery_time() if stroke else 0.0)
+	await get_tree().create_timer(delay, false).timeout
 	if queued_stroke:
 		return
 	request_move_to(target_position)

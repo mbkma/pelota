@@ -59,6 +59,9 @@ const STANCE_EASE_TIME: float = 0.2
 ## it, at these times: fully from the second of these speeds (m/s) on
 const FAST_STANCE_TIMES: Vector4 = Vector4(-0.45, -0.2, 0.2, 0.45)
 const FAST_STANCE_SPEED: Vector2 = Vector2(2.0, 4.5)
+## Seconds the player takes to leave the stance of a stroke with a recovery of its own (see
+## StrokeClip.recovery_time)
+const RECOVERY_STEP_TIME: float = 0.3
 ## Seconds of the stroke's timeline after `hit` that play before the stroke may start to fade out:
 ## a clip ending soon after its hit (e.g. at the top of its follow-through) holds its last pose
 ## while it fades, so the follow-through is not faded away.
@@ -284,6 +287,10 @@ func _wanted_stance() -> float:
 	if _stroke_fading:
 		# A swing given up lets the player run on.
 		taken *= get_stroke_share()
+	var recovery: float = _stroke.recovery_time()
+	if recovery > 0.0:
+		times.z = maxf(times.z, recovery - 0.5 * RECOVERY_STEP_TIME)
+		times.w = maxf(times.w, recovery + 0.5 * RECOVERY_STEP_TIME)
 	return taken * (1.0 - smoothstep(times.z, times.w, time))
 
 
