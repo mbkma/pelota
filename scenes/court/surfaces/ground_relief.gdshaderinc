@@ -30,8 +30,8 @@ vec2 relief_hit(sampler2D relief, vec2 p, vec3 view, float size, float depth, in
 	return p - slide * layer * back;
 }
 
-// How much `p` (x, z) lies on a line of the court (0 to 1), the lines `soft` (m) soft at the edges
-float on_line(vec2 p, float soft) {
+// How far (m) `p` (x, z) is from the nearest edge of the court's lines, negative on a line
+float line_distance(vec2 p) {
 	vec2 a = abs(p);
 	float side = min(abs(a.x - 5.46), abs(a.x - 4.09)) - 0.025;
 	side = max(side, a.y - 11.885);
@@ -39,8 +39,12 @@ float on_line(vec2 p, float soft) {
 	float service = max(abs(a.y - 6.375) - 0.025, a.x - 4.115);
 	float center = max(a.x - 0.025, a.y - 6.4);
 	float mark = max(a.x - 0.025, abs(a.y - 11.785) - 0.1);
-	float edge = min(min(side, base), min(min(service, center), mark));
-	return 1.0 - smoothstep(-soft, soft, edge);
+	return min(min(side, base), min(min(service, center), mark));
+}
+
+// How much `p` (x, z) lies on a line of the court (0 to 1), the lines `soft` (m) soft at the edges
+float on_line(vec2 p, float soft) {
+	return 1.0 - smoothstep(-soft, soft, line_distance(p));
 }
 
 // How much the players run where `p` (x, z) is: behind and on the baselines, most in the middle,

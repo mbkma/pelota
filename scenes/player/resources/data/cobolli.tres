@@ -14,6 +14,8 @@
 [ext_resource type="Texture2D" path="res://assets/textures/players/faces/cobolli.png" id="face"]
 [ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/cobolli.tres" id="cobolli_style"]
 [ext_resource type="Resource" path="res://scenes/player/resources/return_styles/wide.tres" id="return_style"]
+[ext_resource type="Script" path="res://scenes/player/player_grunt.gd" id="grunt_script"]
+[ext_resource type="AudioStream" path="res://scenes/player/sounds/grunts/held_attack.tres" id="grunt_sounds"]
 
 [sub_resource type="Resource" id="Resource_nbpr3"]
 script = ExtResource("2_22rph")
@@ -72,6 +74,14 @@ focus = 85.0
 clutch = 84.0
 net_play = 79.0
 
+[sub_resource type="Resource" id="Resource_grunt"]
+script = ExtResource("grunt_script")
+sounds = ExtResource("grunt_sounds")
+pitch = 1.12
+share = 0.8
+serve_share = 0.5
+volume_db = 0.0
+
 [resource]
 script = ExtResource("3_nqo3j")
 first_name = "Flavio"
@@ -91,4 +101,5 @@ first_return_depth = 2.8
 second_return_depth = 1.8
 racket = ExtResource("3_sig6m")
 name_call = ExtResource("2_nqo3j")
+grunt = SubResource("Resource_grunt")
 fact = "He played soccer in the youth teams of Roma before he chose tennis."

@@ -1,8 +1,9 @@
 extends MainMenu
 ## Main menu extension: animates the title and menu fading in (the player can skip it with
-## any input), starts the music, continues a saved match, opens the how-to-play screen, the
-## player select before a new match and the modes menu, whose entries (training, season,
-## tournament, saved ones) open their own player select or continue.
+## any input), starts the music, asks what is to be known at the first start (see FirstStartMenu),
+## continues a saved match, starts the tutorial, opens the player select before a new match and the
+## modes menu, whose entries (training, season, tournament, saved ones) open their own player select
+## or continue. Debug builds also have the debug tools (see DebugToolsMenu).
 
 ## Player select opened by 'New Game'; confirming it starts the match.
 @export var player_select_packed_scene: PackedScene
@@ -12,8 +13,12 @@ extends MainMenu
 @export var modes_packed_scene: PackedScene
 ## Lobby for a match against a friend at another computer, opened by the 'Play Online' button
 @export var online_packed_scene: PackedScene
-## How-to-play screen opened by the 'How to Play' button.
-@export var tutorial_packed_scene: PackedScene
+## Questions asked when the game is started for the first time
+@export var first_start_packed_scene: PackedScene
+## The developer's tools, opened by the 'Debug' button, which only debug builds show
+@export var debug_tools_packed_scene: PackedScene
+## The tutorial, started by the 'How to Play' button
+@export_file("*.tscn") var tutorial_scene_path: String
 ## Player select opened by the modes menu's 'Training'; confirming it starts the training.
 @export var training_select_packed_scene: PackedScene
 @export_file("*.tscn") var training_scene_path: String
@@ -46,6 +51,7 @@ var _cancel_press := UiCancelPress.new()
 
 func _ready() -> void:
 	super._ready()
+	%DebugButton.visible = OS.is_debug_build()
 	_background.follow_entries(menu_buttons_box_container)
 	_start_music_once()
 	animation_state_machine = $MenuAnimationTree.get("parameters/playback")
@@ -56,6 +62,8 @@ func _ready() -> void:
 	OnlineUpdates.new_version_found.connect(_show_new_version)
 	OnlineUpdates.start()
 	_show_new_version()
+	if FirstStartMenu.is_due():
+		_open_first_start()
 
 
 func _notification(what: int) -> void:
@@ -79,6 +87,10 @@ func _show_new_version() -> void:
 
 func _input(event: InputEvent) -> void:
 	if _cancel_press.is_unpaired_release(event):
+		return
+	if sub_menu is FirstStartMenu:
+		if event.is_action_released("ui_cancel"):
+			(sub_menu as FirstStartMenu).go_back()
 		return
 	if _is_in_intro() and _event_skips_intro(event):
 		intro_done()
@@ -108,7 +120,9 @@ func _event_skips_intro(event: InputEvent) -> bool:
 
 func _open_sub_menu(menu: PackedScene) -> Node:
 	animation_state_machine.travel("OpenSubMenu")
-	_background.show_stage(menu == modes_packed_scene)
+	_background.show_stage(
+		menu in [modes_packed_scene, first_start_packed_scene, debug_tools_packed_scene]
+	)
 	return super._open_sub_menu(menu)
 
 
@@ -146,7 +160,7 @@ func _on_update_button_pressed() -> void:
 
 
 func _on_how_to_play_button_pressed() -> void:
-	_open_sub_menu(tutorial_packed_scene).drill_requested.connect(_start_drill)
+	_start_tutorial()
 
 
 func _on_online_button_pressed() -> void:
@@ -155,6 +169,11 @@ func _on_online_button_pressed() -> void:
 
 func _on_modes_button_pressed() -> void:
 	_open_modes_menu()
+
+
+func _on_debug_button_pressed() -> void:
+	var debug_tools: DebugToolsMenu = _open_sub_menu(debug_tools_packed_scene)
+	_background.follow_entries(debug_tools.entries)
 
 
 func _open_modes_menu() -> void:
@@ -193,13 +212,28 @@ func _start_training_select() -> void:
 	)
 
 
-## Starts the training with `drill`, played with the best player and the gamepad if there is one.
-func _start_drill(drill: Drill) -> void:
-	GlobalGameData.set_training(GlobalGameData.get_ranked_players()[0], drill)
+func _open_first_start() -> void:
+	var menu: FirstStartMenu = _open_sub_menu(first_start_packed_scene)
+	_background.follow_entries(menu.languages)
+	menu.player_shown.connect(_background.show_player)
+	menu.finished.connect(_on_first_start_finished)
+
+
+func _on_first_start_finished(plays_tutorial: bool) -> void:
+	if plays_tutorial:
+		_start_tutorial()
+		return
+	_background.show_player(null)
+	_close_sub_menu()
+
+
+## Starts the tutorial, with the gamepad if there is one; it follows the device used from there on.
+func _start_tutorial() -> void:
+	GlobalGameData.set_training(FavoritePlayer.get_player())
 	GlobalGameData.set_match_input_devices(
 		InputDevice.get_connected_device_ids().back(), InputDevice.NO_DEVICE_ID
 	)
-	SceneLoader.load_scene(training_scene_path)
+	SceneLoader.load_scene(tutorial_scene_path)
 
 
 ## Starts the mode picked from the modes menu: the menu closing as the scene changes must not

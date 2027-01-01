@@ -15,6 +15,8 @@
 [ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/jodar.tres" id="stroke_style"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/faces/walton.png" id="face"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/eyes/blue.png" id="eyes"]
+[ext_resource type="Script" path="res://scenes/player/player_grunt.gd" id="grunt_script"]
+[ext_resource type="AudioStream" path="res://scenes/player/sounds/grunts/short_breath.tres" id="grunt_sounds"]
 
 [sub_resource type="Resource" id="Resource_6sug6"]
 script = ExtResource("2_ukxo0")
@@ -74,6 +76,14 @@ focus = 74.0
 clutch = 71.0
 net_play = 69.0
 
+[sub_resource type="Resource" id="Resource_grunt"]
+script = ExtResource("grunt_script")
+sounds = ExtResource("grunt_sounds")
+pitch = 0.97
+share = 0.5
+serve_share = 0.45
+volume_db = -2.0
+
 [resource]
 script = ExtResource("3_kmji7")
 first_name = "Adam"
@@ -93,3 +103,4 @@ first_return_depth = 2.8
 second_return_depth = 1.8
 racket = ExtResource("3_rthej")
 name_call = ExtResource("2_kmji7")
+grunt = SubResource("Resource_grunt")

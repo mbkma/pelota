@@ -22,6 +22,13 @@ func cover(area: Rect2) -> void:
 	_material.set_shader_parameter(&"size", area.size)
 
 
+## Whether `point` of the court is on the mat.
+func covers(point: Vector3) -> bool:
+	return (
+		absf(point.x - position.x) <= scale.x * 0.5 and absf(point.z - position.z) <= scale.z * 0.5
+	)
+
+
 func flash() -> void:
 	if _tween:
 		_tween.kill()

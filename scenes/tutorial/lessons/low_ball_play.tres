@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="TutorialLesson" format=3]
+
+[ext_resource type="Script" path="res://scenes/tutorial/tutorial_lesson.gd" id="1_lesson"]
+[ext_resource type="Script" path="res://scenes/tutorial/hint/input_hint.gd" id="2_hint"]
+[ext_resource type="Script" path="res://scenes/training/drills/drill_choice.gd" id="3_choice"]
+
+[sub_resource type="Resource" id="hint"]
+script = ExtResource("2_hint")
+button = 2
+
+[sub_resource type="Resource" id="answer"]
+script = ExtResource("3_choice")
+shot = 4
+
+[resource]
+script = ExtResource("1_lesson")
+title = "Low with Backspin"
+goal = "Play a slice back."
+hint = SubResource("hint")
+line = &"low_answer"
+successes = 2
+start = Vector2(0, 12.0)
+bounces = PackedVector2Array(1.3, 8.6, -1.3, 8.6)
+speed = 19.5
+spin = Vector3(0, -0.75, 0)
+net_clearance = 0.25
+answer = SubResource("answer")
+checks = Array[int]([0, 1, 2])

@@ -1,0 +1,153 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/tutorial/hint/keyboard_picture.gd" id="script"]
+[ext_resource type="PackedScene" path="res://scenes/tutorial/hint/key_cap.tscn" id="key"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/input_hints/mouse_body.svg" id="mouse_body"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/input_hints/mouse_left.svg" id="mouse_left"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/input_hints/mouse_right.svg" id="mouse_right"]
+
+[node name="KeyboardPicture" type="Control"]
+custom_minimum_size = Vector2(492, 276)
+mouse_filter = 2
+texture_filter = 4
+script = ExtResource("script")
+
+[node name="MouseDropKey" parent="." instance=ExtResource("key")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 38.0
+offset_top = 24.0
+offset_right = 94.0
+offset_bottom = 82.0
+key = 81
+
+[node name="ForwardKey" parent="." instance=ExtResource("key")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 101.0
+offset_top = 24.0
+offset_right = 156.0
+offset_bottom = 82.0
+key = 87
+
+[node name="LeftKey" parent="." instance=ExtResource("key")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 55.0
+offset_top = 89.0
+offset_right = 110.0
+offset_bottom = 146.0
+key = 65
+
+[node name="BackKey" parent="." instance=ExtResource("key")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 118.0
+offset_top = 89.0
+offset_right = 173.0
+offset_bottom = 146.0
+key = 83
+
+[node name="RightKey" parent="." instance=ExtResource("key")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 180.0
+offset_top = 89.0
+offset_right = 235.0
+offset_bottom = 146.0
+key = 68
+
+[node name="MouseLobKey" parent="." instance=ExtResource("key")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 242.0
+offset_top = 89.0
+offset_right = 298.0
+offset_bottom = 146.0
+key = 70
+
+[node name="HighKey" parent="." instance=ExtResource("key")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 91.0
+offset_top = 218.0
+offset_right = 298.0
+offset_bottom = 276.0
+key = 32
+
+[node name="KeyStrokes" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+mouse_filter = 2
+
+[node name="LobKey" parent="KeyStrokes" instance=ExtResource("key")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 365.0
+offset_top = 48.0
+offset_right = 420.0
+offset_bottom = 106.0
+key = 73
+
+[node name="TopspinKey" parent="KeyStrokes" instance=ExtResource("key")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 305.0
+offset_top = 113.0
+offset_right = 360.0
+offset_bottom = 170.0
+key = 74
+
+[node name="SliceKey" parent="KeyStrokes" instance=ExtResource("key")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 365.0
+offset_top = 113.0
+offset_right = 420.0
+offset_bottom = 170.0
+key = 75
+
+[node name="DropKey" parent="KeyStrokes" instance=ExtResource("key")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 425.0
+offset_top = 113.0
+offset_right = 480.0
+offset_bottom = 170.0
+key = 76
+
+[node name="Mouse" type="TextureRect" parent="."]
+unique_name_in_owner = true
+offset_left = 331.0
+offset_top = 26.0
+offset_right = 463.0
+offset_bottom = 238.0
+mouse_filter = 2
+texture = ExtResource("mouse_body")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MouseLeft" type="TextureRect" parent="Mouse"]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 132.0
+offset_bottom = 211.0
+mouse_filter = 2
+texture = ExtResource("mouse_left")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MouseRight" type="TextureRect" parent="Mouse"]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 132.0
+offset_bottom = 211.0
+mouse_filter = 2
+texture = ExtResource("mouse_right")
+expand_mode = 1
+stretch_mode = 5
+

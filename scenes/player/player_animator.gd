@@ -515,11 +515,15 @@ func get_seconds_from_contact() -> float:
 	return -seconds_until_marker(HIT_MARKER) if _stroke else INF
 
 
-## Fade the current stroke out back into locomotion.
-func stop_stroke() -> void:
-	if not _stroke or _stroke_fading:
-		return
-	_finish_stroke()
+## Fade the current stroke out back into locomotion; [param at_once]: without fading, another player
+## stands there now.
+func stop_stroke(at_once: bool = false) -> void:
+	if _stroke and not _stroke_fading:
+		_finish_stroke()
+	if at_once:
+		_stroke = null
+		_stroke_fading = false
+		_stroke_weight = 0.0
 
 
 func get_snapshot() -> Dictionary:

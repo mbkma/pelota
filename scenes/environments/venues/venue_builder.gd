@@ -212,7 +212,8 @@ func ring_logos(
 	d: float,
 	height: float,
 	size: float,
-	spacing: float
+	spacing: float,
+	color: Color = Color.WHITE
 ) -> void:
 	var next: int = 0
 	for edge in shape.edge_count():
@@ -229,7 +230,8 @@ func ring_logos(
 				logos[next % logos.size()],
 				Vector3(at.x, height, at.y),
 				-shape.outward(edge),
-				size
+				size,
+				color
 			)
 			next += 1
 

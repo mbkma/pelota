@@ -15,6 +15,8 @@
 [ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/giron.tres" id="stroke_style"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/faces/giron.png" id="face"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/eyes/brown.png" id="eyes"]
+[ext_resource type="Script" path="res://scenes/player/player_grunt.gd" id="grunt_script"]
+[ext_resource type="AudioStream" path="res://scenes/player/sounds/grunts/short_heavy.tres" id="grunt_sounds"]
 
 [sub_resource type="Resource" id="Resource_vk1ow"]
 script = ExtResource("2_v0nxe")
@@ -76,6 +78,14 @@ focus = 74.0
 clutch = 74.0
 net_play = 71.0
 
+[sub_resource type="Resource" id="Resource_grunt"]
+script = ExtResource("grunt_script")
+sounds = ExtResource("grunt_sounds")
+pitch = 1.14
+share = 0.55
+serve_share = 0.4
+volume_db = -1.0
+
 [resource]
 script = ExtResource("3_7efle")
 first_name = "Marcos"
@@ -94,4 +104,5 @@ first_return_depth = 2.1
 second_return_depth = 1.2
 racket = ExtResource("3_nwvb7")
 name_call = ExtResource("2_7efle")
+grunt = SubResource("Resource_grunt")
 fact = "He won the US college title for UCLA in 2014 and came back from two hip surgeries."

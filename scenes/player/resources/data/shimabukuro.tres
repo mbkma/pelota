@@ -15,6 +15,8 @@
 [ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/jodar.tres" id="stroke_style"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/faces/shimabukuro.png" id="face"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/eyes/brown.png" id="eyes"]
+[ext_resource type="Script" path="res://scenes/player/player_grunt.gd" id="grunt_script"]
+[ext_resource type="AudioStream" path="res://scenes/player/sounds/grunts/breath_gruff.tres" id="grunt_sounds"]
 
 [sub_resource type="Resource" id="Resource_5vsws"]
 script = ExtResource("2_muuju")
@@ -71,6 +73,14 @@ timing = 74.0
 composure = 75.0
 net_play = 71.0
 
+[sub_resource type="Resource" id="Resource_grunt"]
+script = ExtResource("grunt_script")
+sounds = ExtResource("grunt_sounds")
+pitch = 1.01
+share = 0.4
+serve_share = 0.55
+volume_db = -3.0
+
 [resource]
 script = ExtResource("3_0yeug")
 first_name = "Sho"
@@ -90,3 +100,4 @@ first_return_depth = 2.9
 second_return_depth = 1.8
 racket = ExtResource("3_gvox8")
 name_call = ExtResource("2_0yeug")
+grunt = SubResource("Resource_grunt")

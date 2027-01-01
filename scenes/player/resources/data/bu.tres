@@ -14,6 +14,8 @@
 [ext_resource type="Resource" path="res://scenes/player/resources/return_styles/tall.tres" id="return_style"]
 [ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/fils.tres" id="stroke_style"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/faces/plain/generic_e.png" id="plain_face"]
+[ext_resource type="Script" path="res://scenes/player/player_grunt.gd" id="grunt_script"]
+[ext_resource type="AudioStream" path="res://scenes/player/sounds/grunts/short_heavy.tres" id="grunt_sounds"]
 
 [sub_resource type="Resource" id="Resource_3q5as"]
 script = ExtResource("2_83xgh")
@@ -71,6 +73,14 @@ focus = 74.0
 clutch = 74.0
 net_play = 72.0
 
+[sub_resource type="Resource" id="Resource_grunt"]
+script = ExtResource("grunt_script")
+sounds = ExtResource("grunt_sounds")
+pitch = 0.93
+share = 0.35
+serve_share = 0.4
+volume_db = -2.0
+
 [resource]
 script = ExtResource("3_3ad4r")
 first_name = "Yunchaokete"
@@ -90,3 +100,4 @@ first_return_depth = 1.4
 second_return_depth = 0.6
 racket = ExtResource("3_oobeg")
 name_call = ExtResource("2_3ad4r")
+grunt = SubResource("Resource_grunt")

@@ -15,6 +15,8 @@
 [ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/medvedev.tres" id="stroke_style"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/faces/damm.png" id="face"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/eyes/blue.png" id="eyes"]
+[ext_resource type="Script" path="res://scenes/player/player_grunt.gd" id="grunt_script"]
+[ext_resource type="AudioStream" path="res://scenes/player/sounds/grunts/breath_gruff.tres" id="grunt_sounds"]
 
 [sub_resource type="Resource" id="Resource_wky4v"]
 script = ExtResource("2_r3shm")
@@ -73,6 +75,14 @@ composure = 73.0
 clutch = 73.0
 net_play = 75.0
 
+[sub_resource type="Resource" id="Resource_grunt"]
+script = ExtResource("grunt_script")
+sounds = ExtResource("grunt_sounds")
+pitch = 0.88
+share = 0.3
+serve_share = 0.45
+volume_db = -1.5
+
 [resource]
 script = ExtResource("3_rua3d")
 first_name = "Martin"
@@ -93,4 +103,5 @@ first_return_depth = 1.8
 second_return_depth = 0.9
 racket = ExtResource("3_b5lhw")
 name_call = ExtResource("2_rua3d")
+grunt = SubResource("Resource_grunt")
 fact = "His father, also called Martin, won the US Open men's doubles in 2006."

@@ -141,6 +141,10 @@ func _move_to(venue: Venue) -> void:
 	_camera_operators.used_share = venue.press_share
 	for i in _courtside_cameras.size():
 		_courtside_cameras[i].visible = _camera_operators.is_used(i)
+	for displays: Node3D in _serve_speed_panels + _serve_clocks + [$RolexClock]:
+		displays.position.x += signf(displays.position.x) * venue.display_shift
+	for props: Node in [$Court, $Courtside]:
+		swap_props(props, venue)
 	if venue.prop_color.a > 0.0:
 		for props: Node in [$Courtside, $PlatformCameras]:
 			color_props(props, venue.prop_color)
@@ -215,6 +219,21 @@ func _place_floodlights(at: Vector3) -> void:
 		light.look_at_from_position(at * side, aim)
 		var distance: float = (at * side).distance_to(aim)
 		light.spot_angle = rad_to_deg(atan(FLOODLIGHT_REACH / distance))
+
+
+## Shows the meshes `venue` has of its own (see Venue.props_path) in `parent` and below it.
+static func swap_props(parent: Node, venue: Venue) -> void:
+	if venue.props_path.is_empty():
+		return
+	var models: Array[Node] = parent.find_children("*", "MeshInstance3D", true, false)
+	if parent is MeshInstance3D:
+		models.append(parent)
+	for model: MeshInstance3D in models:
+		if not model.mesh or not model.mesh.resource_path.ends_with(".res"):
+			continue
+		var path: String = venue.props_path.path_join(model.mesh.resource_path.get_file())
+		if ResourceLoader.exists(path):
+			model.mesh = load(path)
 
 
 ## Gives the blue props in `parent` and below it (see PROP_MATERIALS) the color `color`.

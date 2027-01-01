@@ -21,18 +21,20 @@ extends Node
 
 
 func update(controller: Controller) -> void:
-	_update_stroke_indicator(controller.get_stroke_indicator_quality())
+	_update_stroke_indicator(
+		controller.get_stroke_indicator_quality(), controller.get_stroke_indicator_load()
+	)
 	_update_ideal_position(controller.get_ideal_position(), controller.get_ideal_range())
 	_update_aim(controller)
 
 
 ## `quality` is null while the stroke button cannot be used.
-func _update_stroke_indicator(quality: Variant) -> void:
+func _update_stroke_indicator(quality: Variant, load01: float) -> void:
 	stroke_indicator.visible = (
 		quality != null and UiSettings.is_shown(UiSettings.Element.STROKE_INDICATOR)
 	)
 	if stroke_indicator.visible:
-		stroke_indicator.set_quality(quality)
+		stroke_indicator.show_shot(quality, load01)
 		if player.first_person_camera.current:
 			stroke_indicator.global_position = player.first_person_camera.sign_point(
 				sign_distance, sign_below

@@ -40,11 +40,8 @@ var return_style: ReturnStyle = preload("res://scenes/player/resources/return_st
 @export_color_no_alpha var grip_color := Color.WHITE
 ## The umpire saying the player's name (see UmpireCalls)
 @export var name_call: AudioStream
-@export var sounds := {
-	"grunt_flat": [],
-	"grunt_frequency": 0.0,
-	"victory": [],
-}
+## How the player grunts; none for a quiet one
+@export var grunt: PlayerGrunt
 ## A true sentence about the player, shown on TV before a match (see PlayerFactsCard); may be empty
 @export_multiline var fact: String = ""
 

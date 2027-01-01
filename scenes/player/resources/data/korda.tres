@@ -14,6 +14,8 @@
 [ext_resource type="Resource" path="res://scenes/player/resources/return_styles/tall.tres" id="return_style"]
 [ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/korda.tres" id="stroke_style"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/faces/korda.png" id="face"]
+[ext_resource type="Script" path="res://scenes/player/player_grunt.gd" id="grunt_script"]
+[ext_resource type="AudioStream" path="res://scenes/player/sounds/grunts/exhale.tres" id="grunt_sounds"]
 
 [sub_resource type="Resource" id="Resource_c0ojd"]
 script = ExtResource("2_yp3f0")
@@ -73,6 +75,14 @@ focus = 74.0
 clutch = 73.0
 net_play = 75.0
 
+[sub_resource type="Resource" id="Resource_grunt"]
+script = ExtResource("grunt_script")
+sounds = ExtResource("grunt_sounds")
+pitch = 1.06
+share = 0.2
+serve_share = 0.2
+volume_db = -5.0
+
 [resource]
 script = ExtResource("3_i6mma")
 first_name = "Sebastian"
@@ -92,4 +102,5 @@ first_return_depth = 1.5
 second_return_depth = 0.5
 racket = ExtResource("3_uso4n")
 name_call = ExtResource("2_i6mma")
+grunt = SubResource("Resource_grunt")
 fact = "His father Petr won the Australian Open in 1998. His sisters Jessica and Nelly are pro golfers."

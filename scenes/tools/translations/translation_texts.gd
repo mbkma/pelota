@@ -27,8 +27,10 @@ const OPTION_PROPERTY: String = "option_name"
 const OPTION_SUFFIX: String = " :"
 const LIST_PROPERTIES: String = "option_titles|tips"
 const LITERAL: String = '"((?:[^"\\\\]|\\\\.)*)"'
-## Texts only seen in the editor: the game shows others in their place, or they are names
+## Texts only seen in the editor or in debug builds: the game shows others in their place, or they
+## are names
 const SAMPLES: PackedStringArray = [
+	"Debug",
 	"12 mm",
 	"12 km/h",
 	"Continue US Open",
@@ -83,6 +85,8 @@ const SAMPLES: PackedStringArray = [
 	"NATIONS CUP",
 	"TEAMS",
 	"7Q2M-0XKD-9F3A",
+	"LT",
+	"RT",
 ]
 ## Constants of scripts whose texts are translated where they are shown
 const CONSTANTS: Dictionary[String, Array] = {
@@ -127,6 +131,7 @@ const CONSTANTS: Dictionary[String, Array] = {
 	"res://scenes/tournament/tournament.gd": ["EARLY_ROUND_NAMES", "LATE_ROUND_NAMES"],
 	"res://scenes/player/controllers/shot_feedback.gd": ["MISS_CAUSE_TEXT"],
 	"res://scenes/training/drills/drill_runner.gd": ["WRONG_SHOT_TEXTS"],
+	"res://scenes/tutorial/shot_check.gd": ["TEXTS"],
 	"res://scripts/core/gameplay_settings.gd": ["DIFFICULTY_NAMES"],
 	"res://scripts/core/online/online_play.gd":
 	["NOBODY_ANSWERED", "OPPONENT_LEFT", "VERSIONS_DIFFER"],

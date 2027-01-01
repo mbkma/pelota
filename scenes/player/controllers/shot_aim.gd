@@ -1,22 +1,18 @@
 ## Where a human player aims a shot or serve within its target area (see HumanController), moved
 ## the way the device aims (see InputDevice.AimMode):
-## - Stick: the direction sets an aim goal per axis that is kept while the direction eases back
-##   toward neutral; the aim moves toward that goal at SPEED. Full deflection in any direction
-##   reaches the edge of the target area (diagonals reach the corners).
+## - Stick: a flick aims at once where the direction is pushed, and the aim stays there when it
+##   springs back. Full deflection in any direction reaches the edge of the target area (diagonals
+##   reach the corners).
 ## - Pointer: the pointer motion moves the aim.
-## - Zones: the direction held picks one of nine zones (no direction: the middle).
+## - Zones: a flick picks one of nine zones (no direction: the middle).
 ## Directions and the pointer motion are relative to the player (x = right, y = forward).
 ## The aim turns into a target on the court: in the opponent's court for a rally shot (a neutral
 ## groundstroke aim goes deep crosscourt, the safest rally ball) or in the service box for a serve.
 class_name ShotAim
 extends RefCounted
 
-## How fast the aim moves toward its goal, in aim ranges (center to line) per second.
-const SPEED: float = 1.4
-## Direction axis values below this count as neutral.
-const NEUTRAL: float = 0.05
-## An aim axis only follows the direction while it stays above this share of the push's peak,
-## so the aim holds while the stick springs back.
+## The aim only follows the direction while it stays above this share of the push's peak, so the aim
+## holds while the stick springs back.
 const RELEASE_RATIO: float = 0.9
 ## Share of a full direction from which an axis counts toward a zone: a diagonal picks a corner.
 const ZONE_THRESHOLD: float = 0.38
@@ -33,12 +29,11 @@ const SERVE_DEPTH_MIN: float = 0.68
 const NEUTRAL_CROSSCOURT: float = 0.45
 const NEUTRAL_DEPTH: float = 0.3
 
-## Pointer motion counts this much more for a shot aimed by a flick (see flick).
-const FLICK_GAIN: float = 1.6
-## The direction held as a shot begins only aims once it was eased back below this length or turned
-## by this many degrees: until then it still means where the player was running.
-const CARRIED_LENGTH: float = 0.4
-const CARRIED_DEGREES: float = 50.0
+## Aim ranges (center to line) the pointer motion moves the aim by per unit
+const POINTER_GAIN: float = 1.6
+## Forward or back held since before a rally shot was chosen means stepping in or back: it only aims
+## deep or short once it was eased back below this share of a full direction.
+const CARRIED_DEPTH: float = 0.4
 ## Shortest direction that aims a flicked shot
 const FLICK_LENGTH: float = 0.45
 
@@ -50,47 +45,31 @@ var neutral_depth: float = NEUTRAL_DEPTH
 var depth_margin: float = 0.0
 ## Aim within the target area: x = left/right, y = short/deep, each in [-1, 1].
 var value: Vector2 = Vector2.ZERO
-## Where the aim is moving to, set by the direction (stick).
-var _goal: Vector2 = Vector2.ZERO
-## Peak deflection per axis of the current push of the direction (stick).
-var _peak: Vector2 = Vector2.ZERO
-## Direction held since before the shot began (see begin_flick)
-var _carried: Vector2 = Vector2.ZERO
+## Sign of the forward or back direction held since before the shot began that does not aim, 0 if
+## none (see begin_flick)
+var _carried_depth: float = 0.0
 ## Longest direction of the current flick
 var _flicked: float = 0.0
 
 
-func update(
-	mode: InputDevice.AimMode, direction: Vector2, pointer_motion: Vector2, delta: float
-) -> void:
-	match mode:
-		InputDevice.AimMode.STICK:
-			_follow_stick(direction, delta)
-		InputDevice.AimMode.POINTER:
-			value = (value + pointer_motion).clamp(-Vector2.ONE, Vector2.ONE)
-		InputDevice.AimMode.ZONES:
-			value = Vector2(_zone_axis(direction.x), _zone_axis(direction.y))
-
-
-## Begins a shot aimed by a flick, with `direction` held.
-func begin_flick(direction: Vector2) -> void:
+## Begins a shot aimed by a flick. The `direction` already held aims at once; `steps` tells that
+## forward and back moved the player in or back until now, so that they do not aim yet.
+func begin_flick(mode: InputDevice.AimMode, direction: Vector2, steps: bool) -> void:
 	reset()
-	_carried = direction
 	_flicked = 0.0
+	_carried_depth = signf(direction.y) if steps else 0.0
+	flick(mode, direction, Vector2.ZERO)
 
 
-## Aims at once where the direction is pushed after the shot began, and stays there when it springs
-## back; a pointer moves the aim.
+## Aims at once where the direction is pushed, and stays there when it springs back; a pointer
+## moves the aim.
 func flick(mode: InputDevice.AimMode, direction: Vector2, pointer_motion: Vector2) -> void:
 	if mode == InputDevice.AimMode.POINTER:
-		value = (value + pointer_motion * FLICK_GAIN).clamp(-Vector2.ONE, Vector2.ONE)
+		value = (value + pointer_motion * POINTER_GAIN).clamp(-Vector2.ONE, Vector2.ONE)
 		return
+	if direction.y * _carried_depth < CARRIED_DEPTH:
+		_carried_depth = 0.0
 	var length: float = direction.length()
-	if _carried != Vector2.ZERO:
-		var turned: float = absf(rad_to_deg(_carried.angle_to(direction)))
-		if length >= CARRIED_LENGTH and turned < CARRIED_DEGREES:
-			return
-		_carried = Vector2.ZERO
 	if length < FLICK_LENGTH:
 		_flicked = 0.0
 		return
@@ -101,13 +80,13 @@ func flick(mode: InputDevice.AimMode, direction: Vector2, pointer_motion: Vector
 		value = Vector2(_zone_axis(direction.x), _zone_axis(direction.y))
 	else:
 		value = direction / maxf(absf(direction.x), absf(direction.y)) * length
+	if _carried_depth != 0.0:
+		value.y = 0.0
 
 
 ## Back to the middle.
 func reset() -> void:
 	value = Vector2.ZERO
-	_goal = Vector2.ZERO
-	_peak = Vector2.ZERO
 
 
 ## Rally target in the opponent's court of `player`: aim x picks the side, aim y the depth. A
@@ -222,27 +201,3 @@ static func _opponent_court_point(player: Player, lateral: float, depth: float) 
 ## Zone (-1, 0 or 1) a direction axis picks.
 static func _zone_axis(axis_value: float) -> float:
 	return signf(axis_value) if absf(axis_value) >= ZONE_THRESHOLD else 0.0
-
-
-func _follow_stick(direction: Vector2, delta: float) -> void:
-	var largest_axis: float = maxf(absf(direction.x), absf(direction.y))
-	if largest_axis == 0.0:
-		_peak = Vector2.ZERO
-	else:
-		var square: Vector2 = direction / largest_axis * direction.length()
-		_follow_stick_axis(Vector2.AXIS_X, square.x)
-		_follow_stick_axis(Vector2.AXIS_Y, square.y)
-	value = value.move_toward(_goal, SPEED * delta)
-
-
-func _follow_stick_axis(axis: int, axis_value: float) -> void:
-	var magnitude: float = absf(axis_value)
-	if magnitude < NEUTRAL:
-		_peak[axis] = 0.0
-		return
-	if signf(axis_value) != signf(_goal[axis]):
-		# Pushing to the other side starts a new push.
-		_peak[axis] = 0.0
-	if magnitude >= _peak[axis] * RELEASE_RATIO:
-		_peak[axis] = maxf(_peak[axis], magnitude)
-		_goal[axis] = axis_value

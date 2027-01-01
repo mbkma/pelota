@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="TutorialLesson" format=3]
+
+[ext_resource type="Script" path="res://scenes/tutorial/tutorial_lesson.gd" id="1_lesson"]
+[ext_resource type="Script" path="res://scenes/tutorial/hint/input_hint.gd" id="2_hint"]
+
+[sub_resource type="Resource" id="hint"]
+script = ExtResource("2_hint")
+move = 1
+
+[resource]
+script = ExtResource("1_lesson")
+kind = 1
+title = "Footwork"
+goal = "Run to the marks."
+hint = SubResource("hint")
+line = &"move"
+end_line = &"move_done"
+successes = 4
+marks = PackedVector2Array(3.2, 10.5, -3.2, 12.5, -1.5, 7.5, 0, 12.6)
+coach = Vector2(0, 8.5)

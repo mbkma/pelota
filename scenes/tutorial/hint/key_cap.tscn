@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/tutorial/hint/key_cap.gd" id="script"]
+
+[sub_resource type="StyleBoxFlat" id="cap"]
+bg_color = Color(0.294, 0.22, 0.369, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 8
+border_color = Color(0.11, 0.08, 0.15, 1)
+corner_radius_top_left = 11
+corner_radius_top_right = 11
+corner_radius_bottom_right = 11
+corner_radius_bottom_left = 11
+shadow_color = Color(0, 0, 0, 0.3)
+shadow_size = 2
+shadow_offset = Vector2(0, 2)
+
+[node name="KeyCap" type="PanelContainer"]
+custom_minimum_size = Vector2(55, 58)
+mouse_filter = 2
+theme_override_styles/panel = SubResource("cap")
+script = ExtResource("script")
+
+[node name="Place" type="Control" parent="."]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="Place"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"BoldLabel"
+theme_override_font_sizes/font_size = 24
+text = "A"
+horizontal_alignment = 1
+vertical_alignment = 1

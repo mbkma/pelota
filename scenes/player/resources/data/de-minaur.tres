@@ -16,6 +16,8 @@
 [ext_resource type="Texture2D" path="res://assets/textures/players/faces/de-minaur.png" id="face"]
 [ext_resource type="Resource" path="res://scenes/player/resources/return_styles/tall.tres" id="return_style"]
 [ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/de-minaur.tres" id="stroke_style"]
+[ext_resource type="Script" path="res://scenes/player/player_grunt.gd" id="grunt_script"]
+[ext_resource type="AudioStream" path="res://scenes/player/sounds/grunts/short_attack.tres" id="grunt_sounds"]
 
 [sub_resource type="Resource" id="KitLogo_chest_left"]
 script = ExtResource("logo_script")
@@ -90,6 +92,14 @@ focus = 82.0
 clutch = 83.0
 net_play = 81.0
 
+[sub_resource type="Resource" id="Resource_grunt"]
+script = ExtResource("grunt_script")
+sounds = ExtResource("grunt_sounds")
+pitch = 1.08
+share = 0.5
+serve_share = 0.3
+volume_db = -2.0
+
 [resource]
 script = ExtResource("3_ox581")
 first_name = "Alex"
@@ -108,5 +118,6 @@ first_return_depth = 1.2
 second_return_depth = 0.2
 racket = ExtResource("3_vndq4")
 name_call = ExtResource("2_ox581")
+grunt = SubResource("Resource_grunt")
 fact = "His nickname is \"Demon\". He was born in Sydney to a Uruguayan father and a Spanish mother."
 stroke_style = ExtResource("stroke_style")

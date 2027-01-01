@@ -15,6 +15,8 @@
 [ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/tiafoe.tres" id="stroke_style"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/faces/borges.png" id="face"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/eyes/brown.png" id="eyes"]
+[ext_resource type="Script" path="res://scenes/player/player_grunt.gd" id="grunt_script"]
+[ext_resource type="AudioStream" path="res://scenes/player/sounds/grunts/breath_heavy.tres" id="grunt_sounds"]
 
 [sub_resource type="Resource" id="Resource_wdsb6"]
 script = ExtResource("2_s65va")
@@ -75,6 +77,14 @@ focus = 77.0
 clutch = 78.0
 net_play = 74.0
 
+[sub_resource type="Resource" id="Resource_grunt"]
+script = ExtResource("grunt_script")
+sounds = ExtResource("grunt_sounds")
+pitch = 1.03
+share = 0.55
+serve_share = 0.7
+volume_db = -3.0
+
 [resource]
 script = ExtResource("3_hy6yj")
 first_name = "Nuno"
@@ -94,3 +104,4 @@ first_return_depth = 3.0
 second_return_depth = 1.9
 racket = ExtResource("3_35wnl")
 name_call = ExtResource("2_hy6yj")
+grunt = SubResource("Resource_grunt")

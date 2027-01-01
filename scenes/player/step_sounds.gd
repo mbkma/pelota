@@ -8,8 +8,6 @@ extends AudioStreamPlayer3D
 const SOFT_DB: float = -20.0
 
 @export var footwork: FootworkModifier
-## While a stroke on the run sounds, its own squeak is heard.
-@export var stroke_sounds: StrokeSounds
 ## Speeds (m/s) between which the steps get louder
 @export var step_speeds: Vector2 = Vector2(0.4, 5.5)
 ## Shortest time between two steps
@@ -33,7 +31,7 @@ var _since_squeak: float = INF
 
 func _ready() -> void:
 	footwork.foot_landed.connect(_on_foot_landed)
-	footwork.foot_slid.connect(_squeak)
+	footwork.foot_slid.connect(_slide)
 
 
 func _process(delta: float) -> void:
@@ -49,14 +47,19 @@ func _on_foot_landed(at: Vector3, speed: float, acceleration: float) -> void:
 	_play(CourtSurface.current.step_sound, at, lerpf(SOFT_DB, 0.0, sqrt(loudness)))
 	var share: float = smoothstep(squeak_accelerations.x, squeak_accelerations.y, acceleration)
 	if speed >= squeak_min_speed and randf() < share * squeak_share:
-		_squeak(at)
+		var surface: CourtSurface = CourtSurface.current
+		_squeak(surface.scuff_sound if surface.scuff_sound else surface.slide_sound, at)
 
 
-func _squeak(at: Vector3) -> void:
-	if _since_squeak < squeak_pause or stroke_sounds.playing:
+func _slide(at: Vector3) -> void:
+	_squeak(CourtSurface.current.slide_sound, at)
+
+
+func _squeak(sound: AudioStream, at: Vector3) -> void:
+	if _since_squeak < squeak_pause:
 		return
 	_since_squeak = 0.0
-	_play(CourtSurface.current.slide_sound, at, CourtSurface.current.slide_db)
+	_play(sound, at, CourtSurface.current.slide_db)
 
 
 ## The sounds of the feet overlap (see max_polyphony).

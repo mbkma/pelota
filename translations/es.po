@@ -18,23 +18,23 @@ msgstr "¿Sabías que...?"
 msgid "Watch the match from the broadcast, elevated, courtside or overhead camera, or through your player's eyes: set the camera view in the pause menu or in the interface options."
 msgstr "Mira el partido con la cámara de televisión, elevada, a pie de pista, cenital o con los ojos de tu jugador: elige la vista en el menú de pausa o en las opciones de interfaz."
 
-msgid "Decide early: the sooner you press the shot button, the better your player is prepared. You can change your mind until the racket swings."
-msgstr "Decide pronto: cuanto antes pulses el botón de golpe, mejor preparado estará tu jugador. Puedes cambiar de idea hasta que la raqueta arranque."
+msgid "The longer you hold the shot button, the harder you hit. Let go as the racket comes forward, just before it meets the ball."
+msgstr "Cuanto más mantienes el botón de golpe, más fuerte pegas. Suelta cuando la raqueta va hacia delante, justo antes de tocar la bola."
 
 msgid "Slow, high and short: step in and attack. Deep and fast: high and heavy, deep cross court."
 msgstr "Lenta, alta y corta: entra y ataca. Profunda y rápida: alto y pesado, cruzado y profundo."
 
-msgid "Hold Shift / RT with a shot button to attack, Space / LT to play high and heavy."
-msgstr "Mantén Mayús / RT con un botón de golpe para atacar, Espacio / LT para jugar alto y pesado."
+msgid "Your timing steers the ball: let go too early and you pull it across your body, too late and it slides off to the other side. The pace stays the one you loaded."
+msgstr "El momento dirige la bola: si sueltas demasiado pronto, la cruzas; demasiado tarde, se te va al otro lado. La velocidad sigue siendo la que cargaste."
 
-msgid "Flick the mouse, WASD or the left stick after pressing the shot button to aim. Without a flick the ball goes deep cross court."
-msgstr "Tras pulsar el botón de golpe, mueve el ratón, WASD o el stick izquierdo para apuntar. Sin dirección la bola va cruzada y profunda."
+msgid "Aim with the mouse, WASD or the left stick while you hold the shot button. Without a direction the ball goes deep cross court."
+msgstr "Apunta con el ratón, WASD o el stick izquierdo mientras mantienes el botón de golpe. Sin dirección, la bola va profunda y cruzada."
 
-msgid "Prefer to time your strokes? Set Hitting to Timing in the gameplay options: hold the button for power, release it just before contact."
-msgstr "¿Prefieres medir el ritmo de tus golpes? Pon Golpeo en Ritmo en las opciones de juego: mantén el botón para la potencia y suéltalo justo antes del impacto."
+msgid "Hold Space / LT with a shot button to play high and heavy over the net."
+msgstr "Mantén Espacio / LT con un botón de golpe para jugar alto y pesado por encima de la red."
 
-msgid "Listen to the ball: a hard hit is loud, and a strained one sounds dull."
-msgstr "Escucha la bola: un golpe fuerte suena alto y uno forzado suena apagado."
+msgid "Listen to the ball: a hard hit is loud, and a strained or mistimed one sounds dull."
+msgstr "Escucha la bola: un golpe fuerte suena alto, y uno forzado o a destiempo suena apagado."
 
 msgid "Switch between keyboard and mouse and keyboard only in the input options."
 msgstr "Cambia entre teclado y ratón o solo teclado en las opciones de entrada."
@@ -48,8 +48,8 @@ msgstr "Las bolas golpeadas fuera del centro de la raqueta pierden velocidad y p
 msgid "Four shots: topspin with left click / J / A, slice with right click / K / X, the drop shot with Q / L / Y and the lob with F / I / B."
 msgstr "Cuatro golpes: liftado con clic izquierdo / J / A, cortado con clic derecho / K / X, dejada con Q / L / Y y globo con F / I / B."
 
-msgid "Opponent at the net? Lob the ball over them with F / I / B: with attack held it flies lower and faster."
-msgstr "¿Rival en la red? Hazle un globo con F / I / B: con ataque pulsado vuela más bajo y rápido."
+msgid "Opponent at the net? Lob the ball over them with F / I / B: the longer you hold, the lower and faster it flies."
+msgstr "¿Rival en la red? Hazle un globo con F / I / B: cuanto más mantienes, más bajo y rápido vuela."
 
 msgid "Smash a high ball close to the net with the topspin button. Get under it early: out of position a smash goes wrong easily."
 msgstr "Remata una bola alta cerca de la red con el botón de liftado. Colócate pronto debajo: mal colocado, un remate se falla fácilmente."
@@ -66,8 +66,8 @@ msgstr "La CPU recuerda adónde sacas y golpeas. No juegues siempre el mismo gol
 msgid "Serve flat (left click / J / A) for pace, slice (right click / K / X) for a curving serve or kick (Q / L / Y) for a safe, high-bouncing serve."
 msgstr "Saca plano (clic izquierdo / J / A) para más velocidad, cortado (clic derecho / K / X) para darle curva o liftado (Q / L / Y) para un saque seguro y de bote alto."
 
-msgid "Release the serve button to toss the ball. Attack held goes for the lines, high held is a safe second serve."
-msgstr "Suelta el botón de saque para lanzar la bola. Con ataque buscas las líneas; con alto sale un segundo saque seguro."
+msgid "Hold the serve button for pace, let go to toss the ball, and press again as the racket meets it. With Space / LT held it is a safe second serve."
+msgstr "Mantén el botón de saque para darle velocidad, suelta para lanzar la bola y vuelve a pulsar cuando la raqueta la toca. Con Espacio / LT es un segundo saque seguro."
 
 msgid "Before serving, slide along the baseline with left and right to change your angle."
 msgstr "Antes de sacar, muévete por la línea de fondo a izquierda o derecha para cambiar el ángulo."
@@ -1284,6 +1284,33 @@ msgstr "Contraatacante"
 msgid "Fast, and gets every ball back; the serve brings few free points."
 msgstr "Veloz, y lo devuelve todo; el saque da pocos puntos gratis."
 
+msgid "Retired"
+msgstr "Retirados"
+
+msgid "Newcomer"
+msgstr "Debutante"
+
+msgid "Language"
+msgstr "Idioma"
+
+msgid "Your Favorite Player"
+msgstr "Tu jugador favorito"
+
+msgid "Continue"
+msgstr "Continuar"
+
+msgid "Play the tutorial?"
+msgstr "¿Jugar el tutorial?"
+
+msgid "A coach shows you all the basics on the court. You find it under How to Play at any time."
+msgstr "Un entrenador te enseña todo lo básico en la pista. Lo encuentras cuando quieras en «Cómo jugar»."
+
+msgid "Play Tutorial"
+msgstr "Jugar el tutorial"
+
+msgid "Maybe Later"
+msgstr "Quizá más tarde"
+
 msgid "Continue Match (%s)"
 msgstr "Continuar partido (%s)"
 
@@ -1328,9 +1355,6 @@ msgstr "Empezar una nueva carrera"
 
 msgid "Your saved career will be lost."
 msgstr "Se perderá tu carrera guardada."
-
-msgid "Retired"
-msgstr "Retirados"
 
 msgid "Best of %d"
 msgstr "Al mejor de %d"
@@ -1425,29 +1449,11 @@ msgstr "Dispositivo de entrada:"
 msgid "How fast a CPU opponent reacts, how precisely it plays, how well it uses its chances and how much it learns about your game."
 msgstr "La rapidez con que reacciona un rival de la CPU, la precisión con que juega, lo bien que aprovecha sus oportunidades y cuánto aprende de tu juego."
 
-msgid "Reading the ball: choose early what to do with each ball and where to play it; how hard the ball is decides what works. Timing: hold the stroke button for power and release it just before contact."
-msgstr "Leer la bola: decide pronto qué hacer con cada bola y adónde jugarla; lo difícil que sea la bola determina lo que funciona. Ritmo: mantén pulsado el botón de golpe para ganar potencia y suéltalo justo antes del impacto."
-
-msgid "Only for hitting by timing: leaves you more time to release a stroke or serve perfectly."
-msgstr "Solo al golpear por ritmo: te deja más tiempo para soltar un golpe o un saque a la perfección."
-
-msgid "Only for hitting by timing: your player runs faster to the ball on its own while you play a stroke. With full help it runs there without a stroke button too."
-msgstr "Solo al golpear por ritmo: tu jugador corre más rápido hacia la bola por sí solo mientras juegas un golpe. Con la ayuda completa corre también sin botón de golpe."
-
 msgid "Wind carries the ball off its target, heat tires the players and thin mountain air makes the ball faster. Counts from the next match on."
 msgstr "El viento desvía la bola de su objetivo, el calor cansa a los jugadores y el aire fino de la montaña acelera la bola. Se aplica desde el próximo partido."
 
 msgid "Difficulty :"
 msgstr "Dificultad:"
-
-msgid "Hitting :"
-msgstr "Golpeo:"
-
-msgid "Timing Help :"
-msgstr "Ayuda de timing:"
-
-msgid "Positioning Help :"
-msgstr "Ayuda de colocación:"
 
 msgid "Weather :"
 msgstr "Tiempo:"
@@ -1463,21 +1469,6 @@ msgstr "Normal"
 
 msgid "Hard"
 msgstr "Difícil"
-
-msgid "Reading the Ball"
-msgstr "Leer la bola"
-
-msgid "Timing"
-msgstr "Ritmo"
-
-msgid "Off"
-msgstr "No"
-
-msgid "Some"
-msgstr "Algo"
-
-msgid "Full"
-msgstr "Completa"
 
 msgid "Quality Preset :"
 msgstr "Calidad general:"
@@ -1544,6 +1535,9 @@ msgstr "Ultra"
 
 msgid "Custom"
 msgstr "Personalizado"
+
+msgid "Off"
+msgstr "No"
 
 msgid "Bilinear"
 msgstr "Bilineal"
@@ -1677,8 +1671,11 @@ msgstr "%s - LISTO"
 msgid "%s - press A / Enter to confirm"
 msgstr "%s - pulsa A / Enter para confirmar"
 
-msgid "Newcomer"
-msgstr "Debutante"
+msgid "Outfit: Automatic"
+msgstr "Ropa: automática"
+
+msgid "Outfit: %s"
+msgstr "Ropa: %s"
 
 msgid "Serve"
 msgstr "Saque"
@@ -1715,102 +1712,6 @@ msgstr "Jugador 2"
 
 msgid "Difficulty"
 msgstr "Dificultad"
-
-msgid "Try It: %s"
-msgstr "Pruébalo: %s"
-
-msgid "Finish"
-msgstr "Terminar"
-
-msgid "Next"
-msgstr "Siguiente"
-
-msgid "Try It"
-msgstr "Pruébalo"
-
-msgid "Previous"
-msgstr "Anterior"
-
-msgid "Hold: attack"
-msgstr "Mantener: ataque"
-
-msgid "Hold: high and heavy"
-msgstr "Mantener: alto y pesado"
-
-msgid "Move"
-msgstr "Moverse"
-
-msgid "Confirm in menus"
-msgstr "Confirmar en menús"
-
-msgid "Welcome to Pelota"
-msgstr "Bienvenido a Pelota"
-
-msgid "Win points by hitting the ball into your opponent's court so that they cannot return it. Play against the CPU or against a friend.\n\nIn the player selection, move your keyboard or controller to the left or right to take that player, pick your character with up and down and confirm. A player without a device is played by the CPU."
-msgstr "Ganas puntos cuando mandas la bola al campo del rival de modo que no pueda devolverla. Juega contra la CPU o contra otra persona.\n\nEn la selección de jugadores, mueve tu teclado o mando a izquierda o derecha para tomar ese jugador, elige tu personaje con arriba y abajo y confirma. Un jugador sin dispositivo lo maneja la CPU."
-
-msgid "Movement & positioning"
-msgstr "Movimiento y colocación"
-
-msgid "Your player runs to the ball on its own. You decide how to take it, with W and S or the left stick, while the ball comes: push forward to step in and meet it early, pull back to give ground, or leave it for the usual place.\n\nWhoever reads the shot is faster: push left or right as soon as you see where the ball goes, and your player starts at once."
-msgstr "Tu jugador corre solo hacia la bola. Tú decides cómo tomarla, con W y S o el stick izquierdo, mientras llega: empuja hacia delante para entrar y pegarle pronto, tira hacia atrás para ceder terreno, o no hagas nada para el sitio habitual.\n\nQuien lee el golpe es más rápido: empuja a la izquierda o a la derecha en cuanto veas adónde va la bola y tu jugador arranca al instante."
-
-msgid "Aim"
-msgstr "Apuntar"
-
-msgid "Topspin shot / flat serve"
-msgstr "Liftado / saque plano"
-
-msgid "Slice shot / slice serve"
-msgstr "Cortado / saque cortado"
-
-msgid "Drop shot / kick serve"
-msgstr "Dejada / saque liftado"
-
-msgid "Groundstrokes"
-msgstr "Golpes de fondo"
-
-msgid "Watch the ball, not the screen. Press a shot button as soon as you know what to do with it, then flick the mouse, WASD or the left stick where it should go. Without a flick it goes deep cross court, the safest shot.\n\nThe button alone plays a solid rally ball. With attack held you go for the point, with high held you play high and heavy to win time. The earlier you decide, the better you are prepared."
-msgstr "Mira la bola, no la pantalla. Pulsa un botón de golpe en cuanto sepas qué hacer con ella y lleva el ratón, WASD o el stick izquierdo hacia donde deba ir. Sin dirección va cruzada y profunda, el golpe más seguro.\n\nEl botón solo juega una bola sólida. Con ataque pulsado vas a por el punto; con alto pulsado juegas alto y pesado para ganar tiempo. Cuanto antes decidas, mejor preparado estarás."
-
-msgid "Reading the ball"
-msgstr "Leer la bola"
-
-msgid "Each ball allows only so much, and reading that is the game. A slow, high and short ball asks to be attacked, in any direction. A deep and fast one goes back high and deep cross court. Kicking up to your shoulders? Back off and play high, or step in and take it early. A low one you slice back or roll cross court.\n\nWhoever asks more of a ball than it allows misses, the more the farther. With a neutral ball rally cross court and wait. The drills under Reading the Ball train each of them."
-msgstr "Cada bola permite solo hasta cierto punto, y leerlo es el juego. Una bola lenta, alta y corta pide ataque, en cualquier dirección. Una profunda y rápida vuelve alta y profunda cruzada. ¿Bota hasta los hombros? Retrocede y juega alto, o entra y tómala pronto. Una baja se devuelve cortada o se levanta cruzada.\n\nQuien pide a una bola más de lo que permite falla, cuanto más, más a menudo. Con una bola neutra juega cruzado y espera. Los ejercicios de Leer la bola entrenan cada una."
-
-msgid "Slide along the baseline with left and right. Press and hold a serve button and flick where to serve: flat for pace, slice for a curving serve, kick for a safe, high-bouncing serve. Release the button to toss the ball.\n\nHold attack to go for the lines with full pace, or high for a slower serve that is almost sure to go in, as for a second serve."
-msgstr "Deslízate por la línea de fondo con izquierda y derecha. Mantén pulsado un botón de saque y marca adónde sacar: plano para la velocidad, cortado para un saque con curva, liftado para uno seguro y de bote alto. Suelta el botón para lanzar la bola.\n\nMantén ataque para buscar las líneas a toda velocidad, o alto para un saque más lento que casi seguro entra, como en el segundo."
-
-msgid "At the net"
-msgstr "En la red"
-
-msgid "Close to the net, a ball you take before it bounces is volleyed automatically. The drop shot button plays a delicate drop volley that dies right behind the net.\n\nMove forward after a strong shot to finish the point - but watch out for passing shots and lobs."
-msgstr "Cerca de la red, una bola que tomas antes de que bote se volea automáticamente. El botón de dejada hace una volea suave que muere justo detrás de la red.\n\nSube tras un golpe fuerte para cerrar el punto, pero cuidado con los passings y los globos."
-
-msgid "Pause"
-msgstr "Pausa"
-
-msgid "Change split-screen layout"
-msgstr "Cambiar la pantalla dividida"
-
-msgid "During the match"
-msgstr "Durante el partido"
-
-msgid "Big points like break points and set points add pressure - it lowers your precision, the calmer players cope better. Running drains stamina, which costs speed and accuracy. Keep an eye on the panels in the corners; the match statistics are in the pause menu.\n\nLong rallies make the crowd go wild. Good luck!"
-msgstr "Los puntos importantes, como los de break y de set, dan presión y restan precisión; los jugadores tranquilos lo llevan mejor. Correr gasta resistencia, y eso cuesta velocidad y precisión. Vigila los paneles de las esquinas; las estadísticas del partido están en el menú de pausa.\n\nLos intercambios largos vuelven loco al público. ¡Suerte!"
-
-msgid "Lob"
-msgstr "Globo"
-
-msgid "Smash a high ball"
-msgstr "Rematar una bola alta"
-
-msgid "Lobs & smashes"
-msgstr "Globos y remates"
-
-msgid "The lob flies high over an opponent at the net, or wins you time when you are far out of position. With attack held it is lower and faster, to win the point.\n\nWhen a lob comes to you close to the net, use the topspin button and your player smashes it. Decide early and get under the ball: a smash is very fast, but it goes wrong easily out of position or from far back."
-msgstr "El globo vuela alto sobre un rival en la red o te da tiempo cuando estás muy fuera de posición. Con ataque pulsado es más bajo y rápido, para ganar el punto.\n\nCuando te llegue un globo cerca de la red, usa el botón de liftado y tu jugador lo remata. Decide pronto y colócate debajo de la bola: un remate es muy rápido, pero falla con facilidad fuera de posición o desde muy atrás."
 
 msgid "Steps in and attacks second serves."
 msgstr "Se mete en la pista y ataca los segundos saques."
@@ -1989,12 +1890,6 @@ msgstr "MAL COLOCADO"
 msgid "EARLY"
 msgstr "PRONTO"
 
-msgid "MISTIMED"
-msgstr "A DESTIEMPO"
-
-msgid "LATE"
-msgstr "TARDE"
-
 msgid "TOO LOW"
 msgstr "MUY BAJA"
 
@@ -2006,6 +1901,21 @@ msgstr "Mando %d"
 
 msgid "Keyboard"
 msgstr "Teclado"
+
+msgid "Violet and Lime"
+msgstr "Violeta y lima"
+
+msgid "Black and Gold"
+msgstr "Negro y dorado"
+
+msgid "Red and Pink"
+msgstr "Rojo y rosa"
+
+msgid "Rust"
+msgstr "Óxido"
+
+msgid "Black"
+msgstr "Negro"
 
 msgid "Spain"
 msgstr "España"
@@ -2163,6 +2073,9 @@ msgstr "Celebró su título del US Open de 2021 con el «pez muerto», un gesto 
 msgid "Colombia"
 msgstr "Colombia"
 
+msgid "Lavender"
+msgstr "Lavanda"
+
 msgid "He nearly withdrew from Miami in 2025 with a sore knee, then won it, beating Djokovic in the final."
 msgstr "Casi se retira de Miami en 2025 por la rodilla, y acabó ganando, con Djokovic en la final."
 
@@ -2213,6 +2126,9 @@ msgstr "Su padre Christian fue top 40. Casper llegó a la final del US Open en 2
 
 msgid "He was 18 when he beat Rafael Nadal in Montreal. His mother taught him the game."
 msgstr "Tenía 18 años cuando ganó a Rafael Nadal en Montreal. Su madre le enseñó a jugar."
+
+msgid "White and Lavender"
+msgstr "Blanco y lavanda"
 
 msgid "His father Bryan, a former pro, was his coach when Florida won the national college title in 2021."
 msgstr "Su padre Bryan, exprofesional, era su entrenador cuando Florida ganó el título universitario nacional en 2021."
@@ -2270,6 +2186,39 @@ msgstr "Fue campeón universitario de EE. UU. dos veces seguidas, con Columbia, 
 
 msgid "He has lived with type 1 diabetes since he was four. His foundation helps children who have it too."
 msgstr "Vive con diabetes tipo 1 desde los cuatro años. Su fundación ayuda a los niños que también la tienen."
+
+msgid "Coral"
+msgstr "Coral"
+
+msgid "Green and Black"
+msgstr "Verde y negro"
+
+msgid "White and Black"
+msgstr "Blanco y negro"
+
+msgid "Gray and Black"
+msgstr "Gris y negro"
+
+msgid "Orange and White"
+msgstr "Naranja y blanco"
+
+msgid "White and Orange"
+msgstr "Blanco y naranja"
+
+msgid "Red"
+msgstr "Pelirrojo"
+
+msgid "Yellow"
+msgstr "Amarillo"
+
+msgid "Orange"
+msgstr "Naranja"
+
+msgid "Lime"
+msgstr "Lima"
+
+msgid "Pale Gray and Green"
+msgstr "Gris claro y verde"
 
 msgid "Said no"
 msgstr "Ha dicho que no"
@@ -3630,11 +3579,20 @@ msgstr "1 punto"
 msgid "%d points"
 msgstr "%d puntos"
 
+msgid "As long as you like"
+msgstr "Todo el tiempo que quieras"
+
+msgid "The first to %d points wins"
+msgstr "Gana quien llegue antes a %d puntos"
+
 msgid "%d rallies, at most %d points"
 msgstr "%d peloteos, %d puntos como máximo"
 
 msgid "%d balls, at most %d points"
 msgstr "%d bolas, %d puntos como máximo"
+
+msgid "Hitting Partner"
+msgstr "Compañero de entrenamiento"
 
 msgid "First Lessons"
 msgstr "Primeras lecciones"
@@ -3644,6 +3602,9 @@ msgstr "Ejercicios"
 
 msgid "Rallies"
 msgstr "Peloteos"
+
+msgid "Reading the Ball"
+msgstr "Leer la bola"
 
 msgid "Rally %d / %d"
 msgstr "Peloteo %d / %d"
@@ -3672,6 +3633,9 @@ msgstr "Mejor resultado: %s"
 msgid "Not played yet"
 msgstr "Aún sin jugar"
 
+msgid "Longest rally: %d"
+msgstr "Peloteo más largo: %d"
+
 msgid "Free Training"
 msgstr "Entrenamiento libre"
 
@@ -3687,11 +3651,20 @@ msgstr "%s para: %s"
 msgid "Next: %s"
 msgstr "Siguiente: %s"
 
+msgid "You won the game!"
+msgstr "¡Has ganado la partida!"
+
+msgid "Your partner won"
+msgstr "Ha ganado tu compañero"
+
 msgid "All Drills"
 msgstr "Todos los ejercicios"
 
 msgid "Best result"
 msgstr "Mejor resultado"
+
+msgid "Next"
+msgstr "Siguiente"
 
 msgid "Play Again"
 msgstr "Jugar otra vez"
@@ -3771,8 +3744,8 @@ msgstr "Restos"
 msgid "Return the serves deep onto the mat."
 msgstr "Devuelve los saques largos sobre la alfombrilla."
 
-msgid "There is little time: press the shot button as the serve comes, and block it back with a slice if it is too fast. The first half are slower second serves. A serve that misses the box is played again."
-msgstr "Hay poco tiempo: pulsa el botón de golpe en cuanto venga el saque y bloquéalo con un cortado si va demasiado rápido. La primera mitad son segundos saques, más lentos. Un saque fuera del cuadro se repite."
+msgid "There is little time: press the shot button as the serve comes and let go soon, or block it back with a slice. The first half are slower second serves. A serve that misses the box is played again."
+msgstr "Hay poco tiempo: pulsa el botón de golpe cuando llega el saque y suelta pronto, o bloquéalo con un cortado. La primera mitad son segundos saques más lentos. Un saque fuera del cuadro se repite."
 
 msgid "Serve Targets"
 msgstr "Saques a la diana"
@@ -3780,8 +3753,8 @@ msgstr "Saques a la diana"
 msgid "Serve onto the mat: down the T from both sides, then wide."
 msgstr "Saca sobre la alfombrilla: a la T desde los dos lados, luego abierto."
 
-msgid "Hold attack for more pace, but it lands less precisely; high is the surest. The slice curves away from the middle, the kick is the safest."
-msgstr "Mantén ataque para más velocidad, aunque cae con menos precisión; alto es lo más seguro. El cortado se aleja del centro, el liftado es el más seguro."
+msgid "Hold the button longer for more pace, but it lands less precisely; high is the surest. The slice curves away from the middle, the kick is the safest."
+msgstr "Mantén el botón más tiempo para más velocidad, pero cae con menos precisión; alto es lo más seguro. El cortado se abre desde el centro, el liftado es el más seguro."
 
 msgid "Smashes"
 msgstr "Remates"
@@ -3789,8 +3762,8 @@ msgstr "Remates"
 msgid "Smash the lobs into the corners."
 msgstr "Remata los globos a las esquinas."
 
-msgid "Decide early for the topspin button and stand still under the ball. The farther from the net, the more margin the smash needs."
-msgstr "Decide pronto con el botón de liftado y quédate quieto bajo la bola. Cuanto más lejos de la red, más margen necesita el remate."
+msgid "Stand still under the ball with topspin held, and let go just before you hit it. The farther from the net, the more margin the smash needs."
+msgstr "Quédate quieto bajo la bola con el liftado pulsado y suelta justo antes de golpearla. Cuanto más lejos de la red, más margen necesita el remate."
 
 msgid "Volleys"
 msgstr "Voleas"
@@ -3807,8 +3780,8 @@ msgstr "Puntería"
 msgid "Play the balls onto the mat, left and right in turn."
 msgstr "Juega las bolas a la alfombrilla, alternando izquierda y derecha."
 
-msgid "Press the shot button first, then flick the mouse, WASD or the left stick to the side of the mat."
-msgstr "Pulsa primero el botón de golpe y luego lleva el ratón, WASD o el stick izquierdo hacia el lado de la alfombra."
+msgid "While you hold the shot button, push the mouse, WASD or the left stick to the side of the mat."
+msgstr "Mientras mantienes el botón de golpe, mueve el ratón, WASD o el stick izquierdo hacia el lado de la alfombra."
 
 msgid "At the Net"
 msgstr "En la red"
@@ -3825,14 +3798,17 @@ msgstr "Primeros saques"
 msgid "Serve into the service box diagonally opposite."
 msgstr "Saca al cuadro de saque diagonalmente opuesto."
 
-msgid "Hold a serve button, flick where to serve and release it to toss the ball. A serve that lands just where you aimed brings two points more."
-msgstr "Mantén pulsado un botón de saque, marca adónde sacar y suéltalo para lanzar la bola. Un saque que cae justo donde apuntaste da dos puntos más."
+msgid "Hold a serve button for pace and push where to serve, let go to toss the ball, and press again as the racket meets it. Too early goes long, too late goes into the net."
+msgstr "Mantén un botón de saque para la velocidad y empuja hacia donde quieras sacar, suelta para lanzar la bola y vuelve a pulsar cuando la raqueta la toca. Demasiado pronto se va larga, demasiado tarde se queda en la red."
+
+msgid "Groundstrokes"
+msgstr "Golpes de fondo"
 
 msgid "Hit the balls back into the court."
 msgstr "Devuelve las bolas dentro de la pista."
 
-msgid "Your player runs to the ball on its own. Press a shot button as soon as you see where the ball goes: a shot you decided on early and that fits the ball brings two points more."
-msgstr "Tu jugador corre solo hacia la bola. Pulsa un botón de golpe en cuanto veas adónde va: un golpe decidido pronto y adecuado a la bola da dos puntos más."
+msgid "Your player runs to the ball on its own. Hold a shot button to load the pace and let go as the racket comes forward: a shot you time cleanly and that fits the ball brings two points more."
+msgstr "Tu jugador corre solo hacia la bola. Mantén un botón de golpe para cargar la velocidad y suelta cuando la raqueta va hacia delante: un golpe a tiempo y adecuado a la bola da dos puntos más."
 
 msgid "Lobs"
 msgstr "Globos"
@@ -3840,8 +3816,35 @@ msgstr "Globos"
 msgid "Lob the balls deep onto the mat, over an opponent at the net."
 msgstr "Haz globos largos a la alfombrilla, por encima de un rival en la red."
 
-msgid "Play the ball with the lob button: F, I with the keyboard alone, or B. With attack held the lob is lower and faster."
-msgstr "Juega la bola con el botón de globo: F, I solo con teclado, o B. Con ataque pulsado el globo es más bajo y rápido."
+msgid "Play the ball with the lob button: F, I with the keyboard alone, or B. The longer you hold it, the lower and faster the lob."
+msgstr "Juega la bola con el botón de globo: F, I solo con teclado, o B. Cuanto más lo mantienes, más bajo y rápido es el globo."
+
+msgid "Backhand Cross Court"
+msgstr "Revés cruzado"
+
+msgid "Rally cross court with your partner on your backhand, for as long as you like."
+msgstr "Pelotea en cruzado con tu compañero sobre tu revés, todo el tiempo que quieras."
+
+msgid "Play high over the net and onto the mat. Your partner always plays the ball back to your backhand."
+msgstr "Juega alto sobre la red y a la alfombra. Tu compañero siempre te devuelve la bola al revés."
+
+msgid "Forehand Cross Court"
+msgstr "Derecha cruzada"
+
+msgid "Rally cross court with your partner on your forehand, for as long as you like."
+msgstr "Pelotea en cruzado con tu compañero sobre tu derecha, todo el tiempo que quieras."
+
+msgid "Play high over the net and onto the mat. Your partner always plays the ball back to your forehand."
+msgstr "Juega alto sobre la red y a la alfombra. Tu compañero siempre te devuelve la bola a la derecha."
+
+msgid "Game to Ten"
+msgstr "Partida a diez"
+
+msgid "You feed the ball, and your partner plays it back nicely. From then on every shot is allowed."
+msgstr "Tú pones la bola en juego y tu compañero te la devuelve fácil. A partir de ahí vale cualquier golpe."
+
+msgid "Don't go for the winner with the first ball: play yourself into the better position, and attack the short ball."
+msgstr "No busques el golpe ganador con la primera bola: gana antes la posición y ataca la bola corta."
 
 msgid "Approach down the line and go to the net"
 msgstr "Ataca paralelo y sube a la red"
@@ -3954,8 +3957,8 @@ msgstr "Bolas francas"
 msgid "Slow, high and short balls sit up in front of you. Step in and attack them, in any direction."
 msgstr "Bolas lentas, altas y cortas se quedan delante de ti. Entra y atácalas, en cualquier dirección."
 
-msgid "Push forward as soon as you see the ball float: you meet it inside the court, above the net. Then attack. This is the ball a rally waits for."
-msgstr "Empuja hacia delante en cuanto veas flotar la bola: la tomas dentro de la pista, por encima de la red. Entonces ataca. Es la bola que se espera en un peloteo."
+msgid "Push forward as soon as you see the ball float: you meet it inside the court, above the net. Then hold the button long and hit it hard. This is the ball a rally waits for."
+msgstr "Empuja hacia delante en cuanto veas flotar la bola: la golpeas dentro de la pista, por encima de la red. Entonces mantén el botón mucho tiempo y pégale fuerte. Es la bola que se espera en un peloteo."
 
 msgid "Too tame: a ball that sits up is there to be attacked"
 msgstr "Demasiado tímido: una bola franca está para atacarla"
@@ -3966,11 +3969,188 @@ msgstr "A la carrera"
 msgid "The balls pull you far out wide. Win time: play high cross court, slice or lob."
 msgstr "Las bolas te sacan muy abierto. Gana tiempo: juega alto y cruzado, cortado o globo."
 
-msgid "Run first, choose on the way. From out there you need the time to get back into the court, and a ball hit hard down the line gives you none."
-msgstr "Corre primero y decide por el camino. Desde ahí fuera necesitas tiempo para volver a la pista, y una bola fuerte paralela no te da ninguno."
+msgid "Run first, play then. From out there you need the time to get back into the court, and a ball hit hard down the line gives you none."
+msgstr "Primero corre, luego juega. Desde ahí fuera necesitas tiempo para volver a la pista, y una bola fuerte paralela no te da ninguno."
 
 msgid "Out wide, win time: high cross court, a slice or a lob"
 msgstr "Muy abierto, gana tiempo: alto y cruzado, cortado o globo"
+
+msgid "Rally: %d"
+msgstr "Peloteo: %d"
+
+msgid "Press a shot button to feed the ball"
+msgstr "Pulsa un botón de golpe para poner la bola en juego"
+
+msgid "AGAIN"
+msgstr "OTRA VEZ"
+
+msgid "WINNER"
+msgstr "GANADOR"
+
+msgid "%s  -  again"
+msgstr "%s  -  otra vez"
+
+msgid "Skip"
+msgstr "Saltar"
+
+msgid "Hold the button and push to the left or to the right. Hit the mat."
+msgstr "Mantén el botón y empuja a la izquierda o a la derecha. Dale a la alfombra."
+
+msgid "Pace"
+msgstr "Velocidad"
+
+msgid "Hold topspin longer: the longer, the harder you hit."
+msgstr "Mantén el liftado más tiempo: cuanto más, más fuerte golpeas."
+
+msgid "Deep"
+msgstr "Profunda"
+
+msgid "Pull back to give ground, and play high and heavy."
+msgstr "Tira hacia atrás para ceder terreno y juega alto y pesado."
+
+msgid "Watch how the ball flies."
+msgstr "Mira cómo vuela la bola."
+
+msgid "Drop Shot"
+msgstr "Dejada"
+
+msgid "Press drop shot, and land the ball on the mat."
+msgstr "Pulsa dejada y haz que la bola caiga en la alfombra."
+
+msgid "Well Done"
+msgstr "Bien hecho"
+
+msgid "Penetrating"
+msgstr "Penetrante"
+
+msgid "Hold the button only briefly and play the ball back."
+msgstr "Mantén el botón solo un momento y devuelve la bola."
+
+msgid "First Strokes"
+msgstr "Primeros golpes"
+
+msgid "Hold topspin while the ball comes: the longer, the harder. Let go when the line turns green."
+msgstr "Mantén pulsado el liftado mientras llega la bola: cuanto más tiempo, más fuerte. Suelta cuando la línea se ponga verde."
+
+msgid "A Good Shot"
+msgstr "Un buen golpe"
+
+msgid "Time it. Be in position. Only try what the ball allows."
+msgstr "Mide el momento. Colócate bien. Intenta solo lo que la bola permite."
+
+msgid "High and Heavy"
+msgstr "Alta y pesada"
+
+msgid "Hold high and press topspin."
+msgstr "Mantén alto y pulsa liftado."
+
+msgid "High with Topspin"
+msgstr "Alta y liftada"
+
+msgid "Push forward to step in, and take the ball early."
+msgstr "Empuja hacia delante para entrar en la pista y toma la bola pronto."
+
+msgid "Lob"
+msgstr "Globo"
+
+msgid "Press lob, and land the ball behind the coach."
+msgstr "Pulsa globo y haz que la bola caiga detrás del entrenador."
+
+msgid "Low with Backspin"
+msgstr "Baja y cortada"
+
+msgid "Play a slice back."
+msgstr "Devuélvela cortada."
+
+msgid "Footwork"
+msgstr "Juego de pies"
+
+msgid "Run to the marks."
+msgstr "Corre a las marcas."
+
+msgid "Be in Position"
+msgstr "Colocarse bien"
+
+msgid "Push to the side the ball goes to at once. Let go, and play your shot."
+msgstr "Empuja enseguida hacia el lado al que va la bola. Suelta y juega tu golpe."
+
+msgid "Keep the rally going with any shot you like."
+msgstr "Mantén el peloteo con los golpes que quieras."
+
+msgid "Rally Ball"
+msgstr "Bola de peloteo"
+
+msgid "Cross Court"
+msgstr "En cruzado"
+
+msgid "Hold the button and push to the left: play cross court, onto the mat."
+msgstr "Mantén el botón y empuja a la izquierda: juega cruzado, a la alfombra."
+
+msgid "Hold the button and aim. Let go to toss the ball, and press again as you hit it."
+msgstr "Mantén el botón y apunta. Suéltalo para lanzar la bola y vuelve a pulsar al golpearla."
+
+msgid "A Good Serve"
+msgstr "Un buen saque"
+
+msgid "Aim close to a line, but not at it."
+msgstr "Apunta cerca de una línea, pero no a ella."
+
+msgid "Kick Serve"
+msgstr "Saque liftado"
+
+msgid "Hold the drop shot button and aim, let go, and press again as you hit."
+msgstr "Mantén el botón de dejada y apunta, suelta y vuelve a pulsar al golpear."
+
+msgid "First Serve"
+msgstr "Primer saque"
+
+msgid "Hold the button long: a fast serve, but a risky one."
+msgstr "Mantén el botón mucho tiempo: un saque rápido, pero arriesgado."
+
+msgid "Second Serve"
+msgstr "Segundo saque"
+
+msgid "Play a kick serve high over the net: safe."
+msgstr "Juega un saque liftado alto sobre la red: seguro."
+
+msgid "Slice Serve"
+msgstr "Saque cortado"
+
+msgid "Hold slice and aim, let go, and press again as you hit."
+msgstr "Mantén cortado y apunta, suelta y vuelve a pulsar al golpear."
+
+msgid "Slice"
+msgstr "Cortado"
+
+msgid "Press slice."
+msgstr "Pulsa cortado."
+
+msgid "Smash"
+msgstr "Remate"
+
+msgid "Get under the ball and hold topspin, then let go as you hit."
+msgstr "Ponte debajo de la bola, mantén el liftado y suelta al golpear."
+
+msgid "Soft and Short"
+msgstr "Blanda y corta"
+
+msgid "Push forward, and hold topspin long to attack."
+msgstr "Empuja hacia delante y mantén el liftado mucho tiempo para atacar."
+
+msgid "Timing"
+msgstr "Ritmo"
+
+msgid "Let go of the button just before the racket meets the ball, when the line is green."
+msgstr "Suelta el botón justo antes de que la raqueta golpee la bola, cuando la línea esté verde."
+
+msgid "Volley"
+msgstr "Volea"
+
+msgid "Press topspin before the ball bounces."
+msgstr "Pulsa liftado antes de que bote la bola."
+
+msgid "Welcome"
+msgstr "Bienvenida"
 
 msgid "READY"
 msgstr "LISTO"
@@ -4035,9 +4215,6 @@ msgstr "Puntos ganados"
 msgid "Distance covered"
 msgstr "Distancia recorrida"
 
-msgid "Continue"
-msgstr "Continuar"
-
 msgid "B / Esc: back"
 msgstr "B / Esc: atrás"
 
@@ -4056,14 +4233,14 @@ msgstr "Confianza"
 msgid "Resume"
 msgstr "Reanudar"
 
+msgid "Pause"
+msgstr "Pausa"
+
 msgid "REPLAY"
 msgstr "REPETICIÓN"
 
 msgid "Stop"
 msgstr "Parar"
-
-msgid "Skip"
-msgstr "Saltar"
 
 msgid "CHAMPIONSHIP POINT"
 msgstr "PUNTO DE CAMPEONATO"
@@ -4449,9 +4626,6 @@ msgstr "Apuntar alto"
 msgid "All or Nothing"
 msgstr "Todo o nada"
 
-msgid "Black"
-msgstr "Negro"
-
 msgid "Dark Brown"
 msgstr "Castaño oscuro"
 
@@ -4463,9 +4637,6 @@ msgstr "Castaño claro"
 
 msgid "Blond"
 msgstr "Rubio"
-
-msgid "Red"
-msgstr "Pelirrojo"
 
 msgid "Blue"
 msgstr "Azul"
@@ -4494,14 +4665,14 @@ msgstr "Semifinales"
 msgid "Final"
 msgstr "Final"
 
+msgid "LATE"
+msgstr "TARDE"
+
 msgid "CHANGED DIRECTION"
 msgstr "CAMBIO DE DIRECCIÓN"
 
 msgid "ON THE RUN"
 msgstr "A LA CARRERA"
-
-msgid "TOO MUCH PACE"
-msgstr "DEMASIADA VELOCIDAD"
 
 msgid "DROP SHOT FROM DEEP"
 msgstr "DEJADA DESDE MUY ATRÁS"
@@ -4527,9 +4698,6 @@ msgstr "DEMASIADO PARA UNA BOLA BAJA"
 msgid "TAKEN TOO EARLY"
 msgstr "TOMADA DEMASIADO PRONTO"
 
-msgid "DECIDED TOO LATE"
-msgstr "DECIDIDO DEMASIADO TARDE"
-
 msgid "Only volleys count"
 msgstr "Solo cuentan las voleas"
 
@@ -4550,6 +4718,24 @@ msgstr "Demasiado pronto para atacar: espera la bola adecuada"
 
 msgid "This was the ball to attack"
 msgstr "Esta era la bola para atacar"
+
+msgid "Well timed"
+msgstr "A tiempo"
+
+msgid "In position"
+msgstr "Bien colocado"
+
+msgid "Right for this ball"
+msgstr "Adecuado para esta bola"
+
+msgid "Safe direction"
+msgstr "Dirección segura"
+
+msgid "In the box"
+msgstr "En el cuadro"
+
+msgid "Close to a line"
+msgstr "Cerca de una línea"
 
 msgid "Nobody answered. Check the code and try again."
 msgstr "Nadie ha respondido. Comprueba el código e inténtalo de nuevo."
@@ -4755,14 +4941,8 @@ msgstr "Pedir bola"
 msgid "Open Drills"
 msgstr "Abrir ejercicios"
 
-msgid "Slice"
-msgstr "Cortado"
-
 msgid "Challenge"
 msgstr "Desafío"
-
-msgid "Drop Shot"
-msgstr "Dejada"
 
 msgid "Primary"
 msgstr "Principal"
@@ -4821,56 +5001,8 @@ msgstr "Adaptativo"
 msgid "Mailbox"
 msgstr "Mailbox"
 
-msgid "Outfit: Automatic"
-msgstr "Ropa: automática"
+msgid "Drop Volley"
+msgstr "Volea de dejada"
 
-msgid "Outfit: %s"
-msgstr "Ropa: %s"
-
-msgid "White and Black"
-msgstr "Blanco y negro"
-
-msgid "Orange"
-msgstr "Naranja"
-
-msgid "Coral"
-msgstr "Coral"
-
-msgid "Lime"
-msgstr "Lima"
-
-msgid "Pale Gray and Green"
-msgstr "Gris claro y verde"
-
-msgid "Yellow"
-msgstr "Amarillo"
-
-msgid "Gray and Black"
-msgstr "Gris y negro"
-
-msgid "Green and Black"
-msgstr "Verde y negro"
-
-msgid "Orange and White"
-msgstr "Naranja y blanco"
-
-msgid "White and Orange"
-msgstr "Blanco y naranja"
-
-msgid "Rust"
-msgstr "Óxido"
-
-msgid "Violet and Lime"
-msgstr "Violeta y lima"
-
-msgid "White and Lavender"
-msgstr "Blanco y lavanda"
-
-msgid "Red and Pink"
-msgstr "Rojo y rosa"
-
-msgid "Black and Gold"
-msgstr "Negro y dorado"
-
-msgid "Lavender"
-msgstr "Lavanda"
+msgid "Tap drop shot before the ball bounces. Well timed it dies behind the net, badly timed it sits up and goes long."
+msgstr "Toca la dejada antes de que bote la bola. Bien a tiempo muere tras la red; a destiempo se levanta y se va larga."

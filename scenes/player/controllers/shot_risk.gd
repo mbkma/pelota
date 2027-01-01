@@ -2,18 +2,17 @@
 ## made at the racket: an angle error across the flight (the farther the target, the wider it
 ## lands), a pace error along it and a net clearance error. Each is drawn inside the spread this
 ## resource works out, which the aim marker shows as an ellipse along the flight.
-## What makes a shot risky:
+## What makes a groundstroke risky follows from what the ball allows (see BallLimits and spread_by).
+## For the rest (see spread), and for what is natural to both:
 ## - Going against the natural direction. A ball is easiest sent back the way it came, pulled a
 ##   little across the body. Taking it early pulls it farther across, taking it late pushes it
 ##   out, and running carries it in the running direction. The farther the shot leaves that
 ##   direction (changing the direction of a crosscourt ball down the line), and the heavier the
 ##   incoming ball, the wider it spreads. A crosscourt rally ball stays the safe shot.
-## - Hitting on the run, more so going for pace.
-## - Going for pace (holding the stroke button longer): a tapped shot is a safe rally ball that
-##   clears the net higher and spreads less.
+## - Hitting on the run.
 ## - Timing, and the player's precision (see precision_curve).
 ## A drop shot has its own, much smaller margins: touch (see touch_curve) decides it, and it gets
-## harder from deep in the court, off a fast or heavy topspin ball and on the run. A perfectly
+## harder from deep in the court, off a fast or heavy topspin ball and on the run. A cleanly
 ## timed drop shot of a player with fine touch is disguised: the AI reacts late to it.
 ## The court itself does the rest: crosscourt has the longer court and the lower net.
 class_name ShotRisk
@@ -22,36 +21,35 @@ extends Resource
 ## What spreads a shot the most, for the feedback on a missed shot.
 enum Cause {
 	NONE,
-	TIMING,
+	## Let go of the button too early or too late (see HumanShot)
+	EARLY,
+	LATE,
 	DIRECTION_CHANGE,
 	ON_THE_RUN,
-	PACE,
 	DROP_FROM_DEEP,
 	DROP_OFF_PACE,
-	## Beyond what the ball allows (see BallLimits), for a player who plays by reading the ball
+	## Beyond what the ball allows (see BallLimits)
 	FORCED,
 	DEEP_BALL,
 	FAST_BALL,
 	HIGH_BALL,
 	LOW_BALL,
 	TAKEN_EARLY,
-	DECIDED_LATE,
 }
 
 ## A factor at least this much above 1 counts as a cause of a miss.
 const CAUSE_THRESHOLD: float = 0.25
 
 @export_group("Rally")
-## Angle error (degrees) across the flight of an average shot timed just outside the perfect
-## window, sent the natural way by a player with average precision.
+## Angle error (degrees) across the flight of an average shot sent the natural way by a
+## player with average precision.
 @export var lateral_degrees: float = 1.5
 ## Pace error (m along the flight) of that shot.
 @export var depth: float = 1.0
 ## Net clearance error (m): the shot may pass the net this much lower than planned.
 @export var net: float = 0.3
-## Spread at the worst timing (x) and just outside the perfect window (y), and perfectly timed.
-@export var timing_factor: Vector2 = Vector2(2.6, 1.0)
-@export var timing_factor_perfect: float = 0.3
+## Spread at the worst timing (x) and cleanly timed (y)
+@export var timing_factor: Vector2 = Vector2(2.6, 0.3)
 ## Spread by the player's precision in [0, 1] (shot control, mixed with the return and net game).
 @export var precision_curve: Curve
 
@@ -76,18 +74,12 @@ const CAUSE_THRESHOLD: float = 0.25
 @export_group("Running")
 ## Speed (m/s) of a player running flat out.
 @export var running_speed: float = 5.0
-## Extra spread hitting at full speed, for a tapped (x) and a fully charged (y) shot.
-@export var running_risk: Vector2 = Vector2(0.6, 1.2)
-
-@export_group("Pace")
-## Spread of a tapped (x) and of a fully charged (y) shot.
-@export var charge_factor: Vector2 = Vector2(0.8, 1.25)
-## Extra net clearance (m) of a tapped shot.
-@export var safe_net_clearance: float = 0.5
+## Extra spread hitting at full speed
+@export var running_risk: float = 0.9
 
 @export_group("Drop shot")
-## Errors of a drop shot by an average toucher timed just outside the perfect window, played
-## from the service line off an easy ball.
+## Errors of a drop shot by an average toucher played from the service line off
+## an easy ball.
 @export var drop_lateral_degrees: float = 3.0
 @export var drop_depth: float = 1.0
 @export var drop_net: float = 0.35
@@ -100,17 +92,15 @@ const CAUSE_THRESHOLD: float = 0.25
 ## Extra spread off a heavy incoming ball and off full topspin.
 @export var drop_pace_risk: float = 1.2
 @export var drop_topspin_risk: float = 0.6
-## Share of the perfect timing window a drop shot gets (see HumanController), and its spread
-## perfectly timed: even then touch decides it.
-@export var drop_timing_window: float = 0.6
-@export var drop_timing_factor_perfect: float = 0.6
-## Seconds the AI reacts late to a perfectly timed drop shot of a player with touch_for_disguise.y
+## Its spread at the worst timing (x) and cleanly timed (y): even then touch decides it.
+@export var drop_timing_factor: Vector2 = Vector2(2.6, 0.6)
+## Seconds the AI reacts late to a cleanly timed drop shot of a player with touch_for_disguise.y
 ## and more; none below touch_for_disguise.x.
 @export var drop_disguise_time: float = 0.25
 @export var touch_for_disguise: Vector2 = Vector2(0.72, 0.9)
 
 @export_group("Timing")
-## Scale of the perfect timing window by the player's timing in [0, 1].
+## Scale of the clean time (see HitFeel) by the player's timing in [0, 1].
 @export var timing_window_curve: Curve
 
 
@@ -133,8 +123,6 @@ class Shot:
 	var earliness: float = ContactWindow.STANDARD
 	## Timing quality in [0, 1]
 	var timing: float = 0.0
-	## Share of the attack pace charged in [0, 1]
-	var charge: float = 0.0
 	## Precision (rally shots) or touch (drop shots) in [0, 1]
 	var skill: float = 0.5
 
@@ -152,11 +140,16 @@ class Spread:
 	var along: Vector3 = Vector3.FORWARD
 	## What spreads the shot the most
 	var cause: Cause = Cause.NONE
-	## Whether it follows from how the shot fits the ball (see ReadShot)
+	## Whether it follows from how the shot fits the ball (see BallLimits)
 	var is_read: bool = false
 
+	func widen(factor: float) -> void:
+		lateral *= factor
+		depth *= factor
+		net *= factor
 
-## Spread of `shot`.
+
+## Spread of the volley, smash or drop shot `shot`.
 func spread(shot: Shot) -> Spread:
 	var result := Spread.new()
 	var flight: Vector3 = shot.target - shot.contact
@@ -171,25 +164,23 @@ func spread(shot: Shot) -> Spread:
 		0.0,
 		1.0
 	)
-	factors[Cause.TIMING] = _timing_factor(shot.timing)
 	factors[Cause.DIRECTION_CHANGE] = _direction_factor(shot, result.along, pace)
 	var run: float = clampf(
 		Vector2(shot.player_velocity.x, shot.player_velocity.z).length() / running_speed, 0.0, 1.0
 	)
-	factors[Cause.ON_THE_RUN] = 1.0 + lerpf(running_risk.x, running_risk.y, shot.charge) * run * run
-	factors[Cause.PACE] = lerpf(charge_factor.x, charge_factor.y, shot.charge)
+	factors[Cause.ON_THE_RUN] = 1.0 + running_risk * run * run
 
 	var base_lateral: float = lateral_degrees
 	var base_depth: float = depth
 	var base_net: float = net
 	var skill_factor: float = precision_curve.sample(shot.skill)
+	var by_timing: Vector2 = timing_factor
 	if shot.is_drop:
 		base_lateral = drop_lateral_degrees
 		base_depth = drop_depth
 		base_net = drop_net
 		skill_factor = touch_curve.sample(shot.skill)
-		if shot.timing >= 1.0:
-			factors[Cause.TIMING] = drop_timing_factor_perfect
+		by_timing = drop_timing_factor
 		var deep: float = clampf(
 			inverse_lerp(drop_distance.x, drop_distance.y, absf(shot.contact.z)), 0.0, 1.0
 		)
@@ -198,10 +189,8 @@ func spread(shot: Shot) -> Spread:
 			(1.0 + drop_pace_risk * pace)
 			* (1.0 + drop_topspin_risk * clampf(shot.incoming_topspin, 0.0, 1.0))
 		)
-		# A drop shot is not charged.
-		factors.erase(Cause.PACE)
 
-	var common: float = skill_factor
+	var common: float = skill_factor * lerpf(by_timing.x, by_timing.y, shot.timing)
 	for cause in factors:
 		if cause != Cause.DIRECTION_CHANGE:
 			common *= factors[cause]
@@ -229,11 +218,6 @@ func spread_by(shot: Shot, factor: float) -> Spread:
 	return result
 
 
-## Extra net clearance (m) of a shot charged `charge` in [0, 1]: a tapped shot plays safe.
-func extra_net_clearance(charge: float) -> float:
-	return safe_net_clearance * (1.0 - charge)
-
-
 ## Seconds the AI reacts late to a drop shot timed `timing` in [0, 1] by a player with `touch`.
 func disguise_time(touch: float, timing: float) -> float:
 	if timing < 1.0:
@@ -242,12 +226,6 @@ func disguise_time(touch: float, timing: float) -> float:
 		drop_disguise_time
 		* clampf(inverse_lerp(touch_for_disguise.x, touch_for_disguise.y, touch), 0.0, 1.0)
 	)
-
-
-func _timing_factor(timing: float) -> float:
-	if timing >= 1.0:
-		return timing_factor_perfect
-	return lerpf(timing_factor.x, timing_factor.y, timing)
 
 
 ## Spread from leaving the natural direction of the shot (see the class description).

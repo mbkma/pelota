@@ -33,8 +33,6 @@ const GIVE_UP_MARGIN: float = 0.02
 ## FULL_READINESS_SET_TIME seconds before contact is full readiness.
 const SET_SPEED: float = 1.0
 const FULL_READINESS_SET_TIME: float = 0.5
-## A groundstroke swung while moving faster than this share of move_speed is hit on the run
-const RUNNING_STROKE_SPEED_SHARE: float = 0.5
 ## Readiness: seconds the ball flies toward the player before contact. Below RUSHED_FLIGHT_TIME
 ## (a hard serve or drive) there is no time to attack, from RELAXED_FLIGHT_TIME on (a slow or
 ## short ball) there is plenty.
@@ -172,7 +170,7 @@ var _controller_change_pending: bool = false
 @onready var label_3d: Label3D = $Label3D
 @onready var shot_rating_label: ShotRatingLabel = $ShotRatingLabel
 @onready var reactions: PlayerReactions = $PlayerReactions
-@onready var _stroke_sounds: StrokeSounds = $StrokeSounds
+@onready var stroke_sounds: StrokeSounds = $StrokeSounds
 @onready var _gestures: PlayerGestures = $PlayerGestures
 @onready var _controller_markers: ControllerMarkers = $ControllerMarkers
 
@@ -196,6 +194,7 @@ func _ready() -> void:
 	model.load_handedness(player_data.is_left_handed())
 	_swing_timer = SwingTimer.new(model.animator, max_stroke_speed)
 	model.racket.show_design(player_data.racket, player_data.grip_color)
+	stroke_sounds.grunt = player_data.grunt
 	set_meta("logger_name", player_data.last_name)
 
 	_lifecycle_bus.phase_changed.connect(_on_lifecycle_phase_changed)
@@ -539,7 +538,7 @@ func get_seconds_to_contact() -> float:
 func _update_stroke_timing() -> void:
 	if _swing_timer.is_released():
 		_seconds_to_contact = model.animator.seconds_until_marker(PlayerAnimator.HIT_MARKER)
-		_stroke_sounds.update_swing(_seconds_to_contact)
+		stroke_sounds.update_swing(_seconds_to_contact)
 		_reach_for_ball()
 		return
 	if queued_stroke and queued_stroke.stroke_type == Stroke.StrokeType.SERVE:
@@ -617,9 +616,8 @@ func _is_running_back(contact_point: Vector3) -> bool:
 
 func _on_swing_released() -> void:
 	_reach = Vector3.ZERO
-	var speed: float = Vector2(velocity.x, velocity.z).length()
-	_stroke_sounds.start_swing(queued_stroke, speed >= move_speed * RUNNING_STROKE_SPEED_SHARE)
-	_stroke_sounds.update_swing(_seconds_to_contact)
+	stroke_sounds.start_swing(queued_stroke)
+	stroke_sounds.update_swing(_seconds_to_contact)
 	_set_state(PlayerStateMachine.State.STROKING)
 
 
@@ -768,23 +766,8 @@ func _hit_ball(stroke: Stroke) -> void:
 		cancel_stroke()
 		return
 
-	var is_serve: bool = stroke.stroke_type == Stroke.StrokeType.SERVE
-	# Spin is defined in [-1, 1]; skill and timing bonuses cannot push it further.
-	var spin: Vector3 = stroke.stroke_spin.clamp(-Vector3.ONE, Vector3.ONE)
-	var target: Vector3 = MissMargin.tightened(stroke.stroke_target, position, is_serve)
-	var stroke_velocity: Vector3
-	if stroke.is_lob():
-		stroke_velocity = ball.calculate_lob_velocity(
-			ball.position, target, stroke.apex_height, spin
-		)
-	else:
-		stroke_velocity = ball.calculate_velocity(
-			ball.position,
-			target,
-			-sign(position.z) * stroke.stroke_power,
-			spin,
-			SERVE_NET_CLEARANCE if is_serve else stroke.net_clearance
-		)
+	var spin: Vector3 = stroke.ball_spin()
+	var stroke_velocity: Vector3 = stroke.launch_velocity(ball, ball.position, position)
 	if stroke.net_miss > 0.0:
 		stroke_velocity = ball.lowered_into_net(stroke_velocity, spin, stroke.net_miss)
 
@@ -795,12 +778,7 @@ func _hit_ball(stroke: Stroke) -> void:
 
 ## The ball leaves the racket: everybody hears and gets to know it.
 func _finish_hit(stroke: Stroke) -> void:
-	_stroke_sounds.play_hit(
-		stroke,
-		player_data.sounds.grunt_flat,
-		player_data.sounds.grunt_frequency,
-		ball.velocity.length()
-	)
+	stroke_sounds.play_hit(stroke, ball.velocity.length())
 	ball_hit.emit()
 	cancel_stroke()
 
@@ -839,7 +817,7 @@ func get_freshness() -> float:
 ## player who has not swung yet stays turned for the ball as long as it may still play it (see
 ## _turn_for).
 func cancel_stroke(stays_turned: bool = false) -> void:
-	_stroke_sounds.cancel_swing()
+	stroke_sounds.cancel_swing()
 	queued_stroke = null
 	if not stays_turned or _swing_timer.is_released():
 		_swing_timer.cancel()

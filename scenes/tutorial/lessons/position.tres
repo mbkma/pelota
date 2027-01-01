@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="TutorialLesson" format=3]
+
+[ext_resource type="Script" path="res://scenes/tutorial/tutorial_lesson.gd" id="1_lesson"]
+[ext_resource type="Script" path="res://scenes/tutorial/hint/input_hint.gd" id="2_hint"]
+
+[sub_resource type="Resource" id="hint"]
+script = ExtResource("2_hint")
+button = 1
+move = 4
+
+[resource]
+script = ExtResource("1_lesson")
+title = "Be in Position"
+goal = "Push to the side the ball goes to at once. Let go, and play your shot."
+line = &"position"
+successes = 3
+bounces = PackedVector2Array(3.2, 8.4, -3.2, 8.4)
+speed = 14.0
+spin = Vector3(0, 0.4, 0)
+coach = Vector2(0, 8.5)
+checks = Array[int]([0, 1, 2, 3])
+has_to_pass = true
+asked_check = 1
+hint = SubResource("hint")

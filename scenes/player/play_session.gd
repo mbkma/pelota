@@ -34,5 +34,11 @@ func hops_in_rallies() -> bool:
 	return true
 
 
+## Whether the device of the human `player` does nothing now: from the end of a point until the next
+## one begins the player acts on its own.
+func locks_input(player: Player) -> bool:
+	return player.get_lifecycle_bus().get_phase() == MatchLifecycleBus.Phase.POINT_ENDED
+
+
 ## Where the opponent of `player` stands, the one its shots are played against.
 @abstract func get_opponent_position(player: Player) -> Vector3

@@ -3,6 +3,11 @@
 class_name BallMeeting
 extends RefCounted
 
+## Ball height (m) at which a player stepping in takes a rising ball, and farthest (m) it gives
+## ground
+const STEP_IN_HEIGHT: float = 1.0
+const GIVE_GROUND: float = 3.0
+
 ## Where the ball can be met with a groundstroke; null until it is placed, or if the ball does not
 ## bounce on this side
 var window: ContactWindow = null
@@ -17,20 +22,17 @@ var _forehand_side: Variant = null
 var _placed: bool = false
 
 
-## Places it for the ball coming in to the player of `controller`, unless it already is. A player
-## who hits by reading the ball (`by_reading`) may take it higher on the rise or give more ground.
-func place(controller: Controller, by_reading: bool = false) -> void:
+## Places it for the ball coming in to the player of `controller`, unless it already is: from high
+## on the rise to where it drops to a player who gives ground.
+func place(controller: Controller) -> void:
 	if _placed:
 		return
 	clear()
 	_placed = true
 	var trajectory: Array[TrajectoryStep] = controller.player.ball.predict_trajectory()
-	window = controller.contact_window(trajectory)
-	if by_reading and window:
-		window = controller.contact_window(
-			trajectory, Controller.MAX_RETREAT, ReadShot.STEP_IN_HEIGHT, false
-		)
-		var farther: ContactWindow = controller.contact_window(trajectory, ReadShot.GIVE_GROUND)
+	window = controller.contact_window(trajectory, Controller.MAX_RETREAT, STEP_IN_HEIGHT, false)
+	if window:
+		var farther: ContactWindow = controller.contact_window(trajectory, GIVE_GROUND)
 		window.late_depth = maxf(window.late_depth, farther.late_depth)
 	for landing in trajectory:
 		if landing.bounces == 1:

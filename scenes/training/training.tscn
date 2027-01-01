@@ -11,8 +11,11 @@
 [ext_resource type="PackedScene" uid="uid://cxta8gtni7pqq" path="res://scenes/training/drills/drill_hud.tscn" id="9_hud"]
 [ext_resource type="PackedScene" uid="uid://hqaeaba20smm" path="res://scenes/training/drills/drill_menu.tscn" id="10_menu"]
 [ext_resource type="PackedScene" uid="uid://dstspmxulefqr" path="res://scenes/training/drills/drill_result_window.tscn" id="11_result"]
+[ext_resource type="Script" path="res://scenes/training/partner/partner_runner.gd" id="12_partner"]
+[ext_resource type="PackedScene" path="res://scenes/training/partner/partner_hud.tscn" id="13_partner_hud"]
+[ext_resource type="PackedScene" path="res://scenes/environments/venues/acoustics/venue_sounds.tscn" id="venue_sounds"]
 
-[node name="TennisTraining" type="Node" unique_id=1108004642 node_paths=PackedStringArray("player", "ball_machine", "stadium", "court", "cameras", "shot_result_label", "controls_label", "drill_runner", "drill_menu", "drill_result_window")]
+[node name="TennisTraining" type="Node" unique_id=1108004642 node_paths=PackedStringArray("player", "ball_machine", "stadium", "court", "cameras", "shot_result_label", "controls_label", "drill_runner", "partner_runner", "drill_menu", "drill_result_window")]
 process_mode = 1
 script = ExtResource("1_session")
 player = NodePath("Player")
@@ -23,6 +26,7 @@ cameras = NodePath("Stadium/Cameras")
 shot_result_label = NodePath("Hud/ShotResultLabel")
 controls_label = NodePath("Hud/ControlsLabel")
 drill_runner = NodePath("DrillRunner")
+partner_runner = NodePath("PartnerRunner")
 drill_menu = NodePath("DrillMenu")
 drill_result_window = NodePath("DrillResultWindow")
 season_scene_path = "res://scenes/season/season_screen.tscn"
@@ -35,6 +39,8 @@ transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, -13.5)
 
 [node name="Stadium" parent="." unique_id=1264282531 instance=ExtResource("3_stadium")]
 
+[node name="VenueSounds" parent="." instance=ExtResource("venue_sounds")]
+
 [node name="DrillRunner" type="Node" parent="." node_paths=PackedStringArray("session")]
 script = ExtResource("7_runner")
 session = NodePath("..")
@@ -42,6 +48,11 @@ zone_scene = ExtResource("8_zone")
 
 [node name="Delay" type="Timer" parent="DrillRunner"]
 one_shot = true
+
+[node name="PartnerRunner" type="Node" parent="." node_paths=PackedStringArray("session")]
+script = ExtResource("12_partner")
+session = NodePath("..")
+zone_scene = ExtResource("8_zone")
 
 [node name="Hud" type="Control" parent="." unique_id=565695165]
 layout_mode = 3
@@ -92,6 +103,10 @@ horizontal_alignment = 1
 [node name="DrillHud" parent="Hud" node_paths=PackedStringArray("runner") instance=ExtResource("9_hud")]
 layout_mode = 1
 runner = NodePath("../../DrillRunner")
+
+[node name="PartnerHud" parent="Hud" node_paths=PackedStringArray("runner") instance=ExtResource("13_partner_hud")]
+layout_mode = 1
+runner = NodePath("../../PartnerRunner")
 
 [node name="PauseMenu" parent="." unique_id=1285825272 instance=ExtResource("5_pause")]
 visible = false

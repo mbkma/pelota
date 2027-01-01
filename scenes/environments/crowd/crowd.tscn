@@ -1,53 +1,13 @@
 [gd_scene format=3 uid="uid://cxo4shm4p8nco"]
 
 [ext_resource type="Script" uid="uid://bgtage3xu44li" path="res://scenes/environments/crowd/crowd.gd" id="1_a7rkt"]
-[ext_resource type="Script" uid="uid://dfeyuegrtu4mk" path="res://scenes/environments/crowd/crowd_audio_config.gd" id="5_gs5kl"]
+[ext_resource type="Resource" path="res://scenes/environments/crowd/sounds/grand.tres" id="5_sounds"]
 [ext_resource type="Resource" uid="uid://caw7xep3jkeol" path="res://scenes/environments/us_open/arthur_ashe/seating.res" id="6_seating"]
 [ext_resource type="Resource" uid="uid://cd1vrmlg6sfga" path="res://scenes/environments/crowd/spectators.tres" id="7_spectators"]
-[ext_resource type="AudioStream" uid="uid://cm4f71rp8uubs" path="res://assets/sounds/effects/crowd/ambience_01.wav" id="crowd_ambience_01"]
-[ext_resource type="AudioStream" uid="uid://wo2dki21qy4i" path="res://assets/sounds/effects/crowd/ambience_02.wav" id="crowd_ambience_02"]
-[ext_resource type="AudioStream" uid="uid://bft0sux3sbifq" path="res://assets/sounds/effects/crowd/ambience_03.wav" id="crowd_ambience_03"]
-[ext_resource type="AudioStream" uid="uid://bnqnwxvudbyog" path="res://assets/sounds/effects/crowd/ambience_05.wav" id="crowd_ambience_05"]
-[ext_resource type="AudioStream" uid="uid://clhbnwjoxi1v3" path="res://assets/sounds/effects/crowd/ambience_06.wav" id="crowd_ambience_06"]
-[ext_resource type="AudioStream" uid="uid://bgl6f6hyntsei" path="res://assets/sounds/effects/crowd/ambience_changeover.wav" id="crowd_ambience_changeover"]
-[ext_resource type="AudioStream" uid="uid://dn8q7712urc06" path="res://assets/sounds/effects/crowd/applause_big_01.wav" id="crowd_applause_big_01"]
-[ext_resource type="AudioStream" uid="uid://cue3t0sywy4q6" path="res://assets/sounds/effects/crowd/applause_big_03.wav" id="crowd_applause_big_03"]
-[ext_resource type="AudioStream" uid="uid://dwlkugpqw8hi1" path="res://assets/sounds/effects/crowd/applause_big_05.wav" id="crowd_applause_big_05"]
-[ext_resource type="AudioStream" uid="uid://dtnfu57e0whvu" path="res://assets/sounds/effects/crowd/applause_big_06.wav" id="crowd_applause_big_06"]
-[ext_resource type="AudioStream" uid="uid://c60ywrpd7r62a" path="res://assets/sounds/effects/crowd/applause_big_07.wav" id="crowd_applause_big_07"]
-[ext_resource type="AudioStream" uid="uid://bgrf8ls4sec4a" path="res://assets/sounds/effects/crowd/applause_big_08.wav" id="crowd_applause_big_08"]
-[ext_resource type="AudioStream" uid="uid://dustvu7pnfo78" path="res://assets/sounds/effects/crowd/applause_medium_01.wav" id="crowd_applause_medium_01"]
-[ext_resource type="AudioStream" uid="uid://dp7dyujqiv8pg" path="res://assets/sounds/effects/crowd/applause_medium_07.wav" id="crowd_applause_medium_07"]
-[ext_resource type="AudioStream" uid="uid://d16tblitkm2v5" path="res://assets/sounds/effects/crowd/applause_short_04.wav" id="crowd_applause_short_04"]
-[ext_resource type="AudioStream" uid="uid://d07jlkl0shmwy" path="res://assets/sounds/effects/crowd/applause_short_06.wav" id="crowd_applause_short_06"]
-[ext_resource type="AudioStream" path="res://assets/sounds/effects/crowd/gasp_01.wav" id="crowd_gasp_01"]
-[ext_resource type="AudioStream" path="res://assets/sounds/effects/crowd/gasp_02.wav" id="crowd_gasp_02"]
-[ext_resource type="AudioStream" path="res://assets/sounds/effects/crowd/gasp_03.wav" id="crowd_gasp_03"]
-[ext_resource type="AudioStream" path="res://assets/sounds/effects/crowd/ooh_01.wav" id="crowd_ooh_01"]
-[ext_resource type="AudioStream" path="res://assets/sounds/effects/crowd/ooh_02.wav" id="crowd_ooh_02"]
-[ext_resource type="AudioStream" path="res://assets/sounds/effects/crowd/ooh_03.wav" id="crowd_ooh_03"]
-[ext_resource type="AudioStream" path="res://assets/sounds/effects/crowd/groan_01.wav" id="crowd_groan_01"]
-[ext_resource type="AudioStream" path="res://assets/sounds/effects/crowd/groan_02.wav" id="crowd_groan_02"]
-[ext_resource type="AudioStream" path="res://assets/sounds/effects/crowd/groan_03.wav" id="crowd_groan_03"]
-[ext_resource type="AudioStream" path="res://assets/sounds/effects/crowd/shush_01.wav" id="crowd_shush_01"]
-[ext_resource type="AudioStream" path="res://assets/sounds/effects/crowd/shush_02.wav" id="crowd_shush_02"]
-
-[sub_resource type="Resource" id="Resource_cp0o2"]
-script = ExtResource("5_gs5kl")
-idle_sounds = Array[AudioStream]([ExtResource("crowd_ambience_01"), ExtResource("crowd_ambience_02"), ExtResource("crowd_ambience_03"), ExtResource("crowd_ambience_05"), ExtResource("crowd_ambience_06")])
-changeover_sound = ExtResource("crowd_ambience_changeover")
-short_cheers = Array[AudioStream]([ExtResource("crowd_applause_short_04"), ExtResource("crowd_applause_short_06")])
-medium_cheers = Array[AudioStream]([ExtResource("crowd_applause_medium_01"), ExtResource("crowd_applause_medium_07")])
-big_cheers = Array[AudioStream]([ExtResource("crowd_applause_big_01"), ExtResource("crowd_applause_big_03"), ExtResource("crowd_applause_big_05"), ExtResource("crowd_applause_big_06"), ExtResource("crowd_applause_big_07"), ExtResource("crowd_applause_big_08")])
-gasps = Array[AudioStream]([ExtResource("crowd_gasp_01"), ExtResource("crowd_gasp_02"), ExtResource("crowd_gasp_03")])
-oohs = Array[AudioStream]([ExtResource("crowd_ooh_01"), ExtResource("crowd_ooh_02"), ExtResource("crowd_ooh_03")])
-groans = Array[AudioStream]([ExtResource("crowd_groan_01"), ExtResource("crowd_groan_02"), ExtResource("crowd_groan_03")])
-shushes = Array[AudioStream]([ExtResource("crowd_shush_01"), ExtResource("crowd_shush_02")])
-metadata/_custom_type_script = "uid://dfeyuegrtu4mk"
 
 [node name="Crowd" type="Node" unique_id=1204219689]
 script = ExtResource("1_a7rkt")
-config = SubResource("Resource_cp0o2")
+config = ExtResource("5_sounds")
 seating = ExtResource("6_seating")
 spectators = ExtResource("7_spectators")
 

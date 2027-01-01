@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="TutorialLesson" format=3]
+
+[ext_resource type="Script" path="res://scenes/tutorial/tutorial_lesson.gd" id="1_lesson"]
+[ext_resource type="Script" path="res://scenes/tutorial/hint/input_hint.gd" id="2_hint"]
+
+[sub_resource type="Resource" id="hint"]
+script = ExtResource("2_hint")
+button = 1
+aims = true
+aim_side = -1
+
+[resource]
+script = ExtResource("1_lesson")
+title = "Cross Court"
+goal = "Hold the button and push to the left: play cross court, onto the mat."
+line = &"safe_aim"
+successes = 3
+bounces = PackedVector2Array(2.4, 8.2)
+speed = 14.0
+spin = Vector3(0, 0.4, 0)
+coach = Vector2(0, 8.5)
+zone = Rect2(-4.1, 5.5, 3.9, 6.38)
+checks = Array[int]([0, 1, 2, 3])
+hint = SubResource("hint")

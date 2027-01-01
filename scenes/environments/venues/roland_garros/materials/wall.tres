@@ -6,7 +6,7 @@
 [resource]
 resource_name = "wall"
 vertex_color_use_as_albedo = true
-albedo_color = Color(0.035, 0.13, 0.095, 1)
+albedo_color = Color(0.045, 0.16, 0.115, 1)
 roughness = 0.7
 roughness_texture = ExtResource("1_roughness")
 normal_enabled = true

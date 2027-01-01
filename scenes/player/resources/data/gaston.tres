@@ -14,6 +14,8 @@
 [ext_resource type="Resource" path="res://scenes/player/resources/return_styles/tall.tres" id="return_style"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/faces/gaston.png" id="face"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/eyes/brown.png" id="eyes"]
+[ext_resource type="Script" path="res://scenes/player/player_grunt.gd" id="grunt_script"]
+[ext_resource type="AudioStream" path="res://scenes/player/sounds/grunts/short_gruff.tres" id="grunt_sounds"]
 
 [sub_resource type="Resource" id="Resource_p3lyn"]
 script = ExtResource("2_uctby")
@@ -72,6 +74,14 @@ focus = 73.0
 clutch = 71.0
 net_play = 78.0
 
+[sub_resource type="Resource" id="Resource_grunt"]
+script = ExtResource("grunt_script")
+sounds = ExtResource("grunt_sounds")
+pitch = 1.07
+share = 0.3
+serve_share = 0.25
+volume_db = -2.0
+
 [resource]
 script = ExtResource("3_sy7o7")
 first_name = "Hugo"
@@ -91,3 +101,4 @@ first_return_depth = 2.0
 second_return_depth = 0.9
 racket = ExtResource("3_ugvyw")
 name_call = ExtResource("2_sy7o7")
+grunt = SubResource("Resource_grunt")

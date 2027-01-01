@@ -15,6 +15,8 @@
 [ext_resource type="Texture2D" path="res://assets/textures/players/faces/lehecka.png" id="face"]
 [ext_resource type="Resource" path="res://scenes/player/resources/return_styles/sway.tres" id="return_style"]
 [ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/lehecka.tres" id="stroke_style"]
+[ext_resource type="Script" path="res://scenes/player/player_grunt.gd" id="grunt_script"]
+[ext_resource type="AudioStream" path="res://scenes/player/sounds/grunts/short_big.tres" id="grunt_sounds"]
 
 [sub_resource type="Resource" id="Resource_qt3qu"]
 script = ExtResource("2_g0dfv")
@@ -76,6 +78,14 @@ focus = 80.0
 clutch = 80.0
 net_play = 78.0
 
+[sub_resource type="Resource" id="Resource_grunt"]
+script = ExtResource("grunt_script")
+sounds = ExtResource("grunt_sounds")
+pitch = 0.93
+share = 0.55
+serve_share = 0.5
+volume_db = -1.0
+
 [resource]
 script = ExtResource("3_gi0sx")
 first_name = "Jiri"
@@ -95,3 +105,4 @@ first_return_depth = 1.7
 second_return_depth = 0.8
 racket = ExtResource("3_vj462")
 name_call = ExtResource("2_gi0sx")
+grunt = SubResource("Resource_grunt")

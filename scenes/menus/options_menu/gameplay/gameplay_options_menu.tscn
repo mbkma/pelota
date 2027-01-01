@@ -39,63 +39,6 @@ theme_override_font_sizes/font_size = 14
 text = "How fast a CPU opponent reacts, how precisely it plays, how well it uses its chances and how much it learns about your game."
 autowrap_mode = 3
 
-[node name="HittingControl" parent="VBoxContainer" instance=ExtResource("2_list")]
-layout_mode = 2
-lock_titles = true
-option_values = [0, 1]
-option_titles = Array[String](["Reading the Ball", "Timing"])
-option_name = "Hitting"
-option_section = 4
-key = "Hitting"
-section = "GameSettings"
-property_type = 2
-default_value = 0
-
-[node name="HittingHint" type="Label" parent="VBoxContainer"]
-custom_minimum_size = Vector2(520, 0)
-layout_mode = 2
-theme_override_font_sizes/font_size = 14
-text = "Reading the ball: choose early what to do with each ball and where to play it; how hard the ball is decides what works. Timing: hold the stroke button for power and release it just before contact."
-autowrap_mode = 3
-
-[node name="TimingHelpControl" parent="VBoxContainer" instance=ExtResource("2_list")]
-layout_mode = 2
-lock_titles = true
-option_values = [0, 1, 2]
-option_titles = Array[String](["Off", "Some", "Full"])
-option_name = "Timing Help"
-option_section = 4
-key = "TimingHelp"
-section = "GameSettings"
-property_type = 2
-default_value = 0
-
-[node name="TimingHelpHint" type="Label" parent="VBoxContainer"]
-custom_minimum_size = Vector2(520, 0)
-layout_mode = 2
-theme_override_font_sizes/font_size = 14
-text = "Only for hitting by timing: leaves you more time to release a stroke or serve perfectly."
-autowrap_mode = 3
-
-[node name="PositioningHelpControl" parent="VBoxContainer" instance=ExtResource("2_list")]
-layout_mode = 2
-lock_titles = true
-option_values = [0, 1, 2]
-option_titles = Array[String](["Off", "Some", "Full"])
-option_name = "Positioning Help"
-option_section = 4
-key = "PositioningHelp"
-section = "GameSettings"
-property_type = 2
-default_value = 0
-
-[node name="PositioningHelpHint" type="Label" parent="VBoxContainer"]
-custom_minimum_size = Vector2(520, 0)
-layout_mode = 2
-theme_override_font_sizes/font_size = 14
-text = "Only for hitting by timing: your player runs faster to the ball on its own while you play a stroke. With full help it runs there without a stroke button too."
-autowrap_mode = 3
-
 [node name="WeatherControl" parent="VBoxContainer" instance=ExtResource("3_toggle")]
 layout_mode = 2
 option_name = "Weather"

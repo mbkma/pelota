@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="CrowdAudioConfig" format=3]
+
+[ext_resource type="Script" path="res://scenes/environments/crowd/crowd_audio_config.gd" id="config"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/crowd/club_idle_01.ogg" id="club_idle_01"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/crowd/club_idle_02.ogg" id="club_idle_02"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/crowd/club_idle_03.ogg" id="club_idle_03"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/crowd/club_changeover.ogg" id="club_changeover"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/crowd/club_short_01.ogg" id="club_short_01"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/crowd/club_short_02.ogg" id="club_short_02"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/crowd/club_short_03.ogg" id="club_short_03"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/crowd/club_short_04.ogg" id="club_short_04"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/crowd/club_short_05.ogg" id="club_short_05"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/crowd/club_medium_01.ogg" id="club_medium_01"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/crowd/club_medium_02.ogg" id="club_medium_02"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/crowd/club_medium_03.ogg" id="club_medium_03"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/crowd/club_medium_04.ogg" id="club_medium_04"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/crowd/club_medium_05.ogg" id="club_medium_05"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/crowd/club_big_01.ogg" id="club_big_01"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/crowd/club_big_02.ogg" id="club_big_02"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/crowd/club_big_03.ogg" id="club_big_03"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/crowd/club_big_04.ogg" id="club_big_04"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/crowd/club_big_05.ogg" id="club_big_05"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/crowd/small_gasp_01.ogg" id="small_gasp_01"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/crowd/small_gasp_02.ogg" id="small_gasp_02"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/crowd/small_gasp_03.ogg" id="small_gasp_03"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/crowd/small_gasp_04.ogg" id="small_gasp_04"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/crowd/small_ooh_01.ogg" id="small_ooh_01"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/crowd/small_ooh_02.ogg" id="small_ooh_02"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/crowd/small_ooh_03.ogg" id="small_ooh_03"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/crowd/small_ooh_04.ogg" id="small_ooh_04"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/crowd/small_groan_01.ogg" id="small_groan_01"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/crowd/small_groan_02.ogg" id="small_groan_02"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/crowd/small_groan_03.ogg" id="small_groan_03"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/crowd/small_groan_04.ogg" id="small_groan_04"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/crowd/shush_01.ogg" id="shush_01"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/crowd/shush_02.ogg" id="shush_02"]
+
+[resource]
+script = ExtResource("config")
+idle_sounds = Array[AudioStream]([ExtResource("club_idle_01"), ExtResource("club_idle_02"), ExtResource("club_idle_03")])
+changeover_sound = ExtResource("club_changeover")
+short_cheers = Array[AudioStream]([ExtResource("club_short_01"), ExtResource("club_short_02"), ExtResource("club_short_03"), ExtResource("club_short_04"), ExtResource("club_short_05")])
+medium_cheers = Array[AudioStream]([ExtResource("club_medium_01"), ExtResource("club_medium_02"), ExtResource("club_medium_03"), ExtResource("club_medium_04"), ExtResource("club_medium_05")])
+big_cheers = Array[AudioStream]([ExtResource("club_big_01"), ExtResource("club_big_02"), ExtResource("club_big_03"), ExtResource("club_big_04"), ExtResource("club_big_05")])
+gasps = Array[AudioStream]([ExtResource("small_gasp_01"), ExtResource("small_gasp_02"), ExtResource("small_gasp_03"), ExtResource("small_gasp_04")])
+oohs = Array[AudioStream]([ExtResource("small_ooh_01"), ExtResource("small_ooh_02"), ExtResource("small_ooh_03"), ExtResource("small_ooh_04")])
+groans = Array[AudioStream]([ExtResource("small_groan_01"), ExtResource("small_groan_02"), ExtResource("small_groan_03"), ExtResource("small_groan_04")])
+shushes = Array[AudioStream]([ExtResource("shush_01"), ExtResource("shush_02")])

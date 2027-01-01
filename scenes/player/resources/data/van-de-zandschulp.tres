@@ -15,6 +15,8 @@
 [ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/zandschulp.tres" id="stroke_style"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/faces/van-de-zandschulp.png" id="face"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/eyes/blue.png" id="eyes"]
+[ext_resource type="Script" path="res://scenes/player/player_grunt.gd" id="grunt_script"]
+[ext_resource type="AudioStream" path="res://scenes/player/sounds/grunts/short_gruff.tres" id="grunt_sounds"]
 
 [sub_resource type="Resource" id="Resource_ppovk"]
 script = ExtResource("2_l5ipw")
@@ -74,6 +76,14 @@ focus = 79.0
 clutch = 76.0
 net_play = 72.0
 
+[sub_resource type="Resource" id="Resource_grunt"]
+script = ExtResource("grunt_script")
+sounds = ExtResource("grunt_sounds")
+pitch = 0.9
+share = 0.35
+serve_share = 0.4
+volume_db = -3.0
+
 [resource]
 script = ExtResource("3_y77s4")
 first_name = "Botic"
@@ -93,4 +103,5 @@ first_return_depth = 3.0
 second_return_depth = 1.9
 racket = ExtResource("3_tvyqn")
 name_call = ExtResource("2_y77s4")
+grunt = SubResource("Resource_grunt")
 fact = "He beat Carlos Alcaraz in straight sets at the 2024 US Open, months after thinking about retiring."

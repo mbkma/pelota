@@ -27,6 +27,9 @@ func _ready() -> void:
 		_lights.append(light)
 		_lit_light_energies.append(light.light_energy)
 	_set_brightness(0.0)
+	if not GlobalGameData.venue().has_net_lights:
+		for bar: Node3D in get_children():
+			bar.hide()
 
 
 ## Lights the bars red for a moment: a ball was called out.

@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="TutorialLesson" format=3]
+
+[ext_resource type="Script" path="res://scenes/tutorial/tutorial_lesson.gd" id="1_lesson"]
+[ext_resource type="Script" path="res://scenes/tutorial/hint/input_hint.gd" id="2_hint"]
+
+[sub_resource type="Resource" id="hint"]
+script = ExtResource("2_hint")
+button = 3
+is_high = true
+aims = true
+is_serve = true
+
+[resource]
+script = ExtResource("1_lesson")
+kind = 4
+title = "Second Serve"
+goal = "Play a kick serve high over the net: safe."
+line = &"serve_second"
+successes = 2
+coach = Vector2(3.4, 13)
+checks = Array[int]([4, 5])
+serve_type = 2
+serve_choice = 0
+hint = SubResource("hint")

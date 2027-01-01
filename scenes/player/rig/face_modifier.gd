@@ -33,6 +33,8 @@ extends SkeletonModifier3D
 ## How far the mouth opens in the effort of a stroke, and breathing heavily
 @export_range(0.0, 30.0, 0.5, "radians_as_degrees") var effort_jaw: float = deg_to_rad(3.0)
 @export_range(0.0, 30.0, 0.5, "radians_as_degrees") var breath_jaw: float = deg_to_rad(3.5)
+## How far it opens to speak (see Model.speaking)
+@export_range(0.0, 30.0, 0.5, "radians_as_degrees") var speaking_jaw: float = deg_to_rad(9.0)
 ## Seconds of a breath
 @export_range(0.5, 5.0, 0.1, "suffix:s") var breath_time: float = 1.3
 @export_group("Expression")
@@ -71,6 +73,7 @@ func _process_modification_with_delta(delta: float) -> void:
 		_turn(skeleton, bone, Quaternion(side, -lower_lid_turn * closed))
 	var breathing: float = model.exhaustion * (0.6 + 0.4 * sin(_breath * TAU))
 	var jaw: float = maxf(effort_jaw * effort, breath_jaw * breathing)
+	jaw = maxf(jaw, speaking_jaw * model.speaking)
 	_turn(skeleton, jaw_bone, Quaternion(side, maxf(jaw, _jaw)))
 	for bone in _moves:
 		_move(skeleton, bone, head.basis * _moves[bone])

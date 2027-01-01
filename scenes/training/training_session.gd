@@ -8,6 +8,7 @@ extends PlaySession
 
 ## Seconds a ball stays on court after it was shot
 const BALL_LIFETIME: float = 8.0
+const PLAYER_SCENE: PackedScene = preload("res://scenes/player/player.tscn")
 const RESULT_COLOR_IN := Palette.TEAL_LIGHT
 const RESULT_COLOR_MISS := Palette.RED_LIGHT
 
@@ -21,6 +22,7 @@ const RESULT_COLOR_MISS := Palette.RED_LIGHT
 ## Tells the controls of the free training
 @export var controls_label: Label
 @export var drill_runner: DrillRunner
+@export var partner_runner: PartnerRunner
 @export var drill_menu: DrillMenu
 @export var drill_result_window: DrillResultWindow
 ## Where the training of a season goes back to
@@ -59,6 +61,8 @@ func _ready() -> void:
 	cameras.track_players(player, null)
 	drill_runner.started.connect(_on_drill_started)
 	drill_runner.finished.connect(_on_drill_finished)
+	partner_runner.started.connect(_on_drill_started)
+	partner_runner.finished.connect(_on_partner_game_finished)
 	drill_menu.drill_picked.connect(start_drill)
 	drill_result_window.menu_requested.connect(_on_drill_left)
 	drill_result_window.again_pressed.connect(func() -> void: start_drill(_last_drill()))
@@ -76,13 +80,17 @@ func _process(_delta: float) -> void:
 		open_drill_menu()
 	# Polled rather than read from input events: a trigger sends a stream of motion events while
 	# it is pulled, each of them "pressed".
-	elif Input.is_action_just_pressed(&"request_ball") and not drill_runner.is_running():
-		_shoot_ball()
+	elif Input.is_action_just_pressed(&"request_ball"):
+		if partner_runner.is_running():
+			partner_runner.next_ball()
+		elif not drill_runner.is_running():
+			_shoot_ball()
 
 
 ## Ends the drill being played and lets the player pick another.
 func open_drill_menu() -> void:
 	drill_runner.stop()
+	partner_runner.stop()
 	_show_free_training(true)
 	drill_menu.show()
 
@@ -93,7 +101,13 @@ func start_drill(drill: Drill) -> void:
 	if player.ball:
 		_remove_ball(player.ball)
 	_show_free_training(false)
-	drill_runner.start(drill)
+	drill_runner.stop()
+	partner_runner.stop()
+	if drill.is_partner_practice():
+		partner_runner.start(drill)
+		controls_label.visible = drill.kind == Drill.Kind.HITTING
+	else:
+		drill_runner.start(drill)
 
 
 ## The cameras cut to where the drill puts the player.
@@ -124,6 +138,10 @@ func _on_drill_finished(drill: Drill, points: int, is_record: bool) -> void:
 	drill_result_window.show_result(drill, points, is_record, drill_menu.catalog.next_drill(drill))
 
 
+func _on_partner_game_finished(drill: Drill, own: int, partner: int) -> void:
+	drill_result_window.show_game_result(drill, own, partner)
+
+
 func _show_free_training(is_free: bool) -> void:
 	shot_result_label.text = ""
 	shot_result_label.visible = is_free
@@ -150,7 +168,34 @@ func hops_in_rallies() -> bool:
 
 ## The ball machine stands in for the opponent, unless there is a partner.
 func get_opponent_position(of_player: Player) -> Vector3:
-	return drill_runner.get_opponent_position() if of_player == player else player.global_position
+	if of_player != player:
+		return player.global_position
+	if partner_runner.is_running():
+		return partner_runner.get_partner().global_position
+	return drill_runner.get_opponent_position()
+
+
+## Between two balls with the partner the players act on their own.
+func locks_input(of_player: Player) -> bool:
+	if partner_runner.is_running():
+		return not partner_runner.is_player_free()
+	return super(of_player)
+
+
+## Brings a partner played by the CPU on court, on the baseline across from the player.
+func add_partner() -> Player:
+	var partner: Player = PLAYER_SCENE.instantiate()
+	partner.name = "Partner"
+	partner.team_index = 1
+	partner.player_data = pick_partner()
+	partner.opponent = player
+	partner.session = self
+	partner.position = Vector3(
+		0.0, 0.0, -GameConstants.COURT_LENGTH_HALF * signf(player.global_position.z)
+	)
+	add_child(partner)
+	player.opponent = partner
+	return partner
 
 
 ## Somebody other than the player to train with
@@ -238,7 +283,7 @@ func _remove_ball(ball: Ball) -> void:
 
 
 func _on_player_ball_hit() -> void:
-	if drill_runner.is_running():
+	if drill_runner.is_running() or partner_runner.is_running():
 		return
 	if _hit_ball:
 		_stop_tracking_hit_ball()

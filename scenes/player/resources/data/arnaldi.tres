@@ -14,6 +14,8 @@
 [ext_resource type="Resource" path="res://scenes/player/resources/return_styles/tall.tres" id="return_style"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/faces/arnaldi.png" id="face"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/eyes/brown.png" id="eyes"]
+[ext_resource type="Script" path="res://scenes/player/player_grunt.gd" id="grunt_script"]
+[ext_resource type="AudioStream" path="res://scenes/player/sounds/grunts/short_heavy.tres" id="grunt_sounds"]
 
 [sub_resource type="Resource" id="Resource_1qp7l"]
 script = ExtResource("2_naj8e")
@@ -72,6 +74,14 @@ focus = 76.0
 clutch = 78.0
 net_play = 74.0
 
+[sub_resource type="Resource" id="Resource_grunt"]
+script = ExtResource("grunt_script")
+sounds = ExtResource("grunt_sounds")
+pitch = 0.98
+share = 0.75
+serve_share = 0.7
+volume_db = -1.0
+
 [resource]
 script = ExtResource("3_fwi5f")
 first_name = "Matteo"
@@ -90,3 +100,4 @@ first_return_depth = 2.3
 second_return_depth = 1.4
 racket = ExtResource("3_pbxu3")
 name_call = ExtResource("2_fwi5f")
+grunt = SubResource("Resource_grunt")

@@ -15,6 +15,8 @@
 [ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/alcaraz.tres" id="stroke_style"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/faces/collignon.png" id="face"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/eyes/green.png" id="eyes"]
+[ext_resource type="Script" path="res://scenes/player/player_grunt.gd" id="grunt_script"]
+[ext_resource type="AudioStream" path="res://scenes/player/sounds/grunts/breath_heavy.tres" id="grunt_sounds"]
 
 [sub_resource type="Resource" id="Resource_fmr71"]
 script = ExtResource("2_a1fsx")
@@ -75,6 +77,14 @@ focus = 78.0
 clutch = 77.0
 net_play = 78.0
 
+[sub_resource type="Resource" id="Resource_grunt"]
+script = ExtResource("grunt_script")
+sounds = ExtResource("grunt_sounds")
+pitch = 0.96
+share = 0.6
+serve_share = 0.65
+volume_db = -2.5
+
 [resource]
 script = ExtResource("3_j2ysx")
 first_name = "Raphael"
@@ -94,3 +104,4 @@ first_return_depth = 1.3
 second_return_depth = 0.5
 racket = ExtResource("3_cma83")
 name_call = ExtResource("2_j2ysx")
+grunt = SubResource("Resource_grunt")

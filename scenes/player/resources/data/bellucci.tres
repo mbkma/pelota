@@ -15,6 +15,8 @@
 [ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/fils.tres" id="stroke_style"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/faces/bellucci.png" id="face"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/eyes/brown.png" id="eyes"]
+[ext_resource type="Script" path="res://scenes/player/player_grunt.gd" id="grunt_script"]
+[ext_resource type="AudioStream" path="res://scenes/player/sounds/grunts/short_gruff.tres" id="grunt_sounds"]
 
 [sub_resource type="Resource" id="Resource_uwr8e"]
 script = ExtResource("2_dgru3")
@@ -73,6 +75,14 @@ focus = 73.0
 clutch = 72.0
 net_play = 73.0
 
+[sub_resource type="Resource" id="Resource_grunt"]
+script = ExtResource("grunt_script")
+sounds = ExtResource("grunt_sounds")
+pitch = 1.0
+share = 0.8
+serve_share = 0.75
+volume_db = -1.5
+
 [resource]
 script = ExtResource("3_0hjpw")
 first_name = "Mattia"
@@ -93,3 +103,4 @@ first_return_depth = 1.9
 second_return_depth = 0.9
 racket = ExtResource("3_45ejy")
 name_call = ExtResource("2_0hjpw")
+grunt = SubResource("Resource_grunt")

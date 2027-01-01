@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="TutorialLesson" format=3]
+
+[ext_resource type="Script" path="res://scenes/tutorial/tutorial_lesson.gd" id="1_lesson"]
+[ext_resource type="Script" path="res://scenes/tutorial/hint/input_hint.gd" id="2_hint"]
+
+[sub_resource type="Resource" id="hint"]
+script = ExtResource("2_hint")
+button = 1
+hold_time = 0.25
+
+[resource]
+script = ExtResource("1_lesson")
+title = "Penetrating"
+goal = "Hold the button only briefly and play the ball back."
+hint = SubResource("hint")
+line = &"fast_answer"
+successes = 2
+start = Vector2(0, 12.9)
+bounces = PackedVector2Array(1.6, 10, -1.6, 10)
+speed = 35.0
+spin = Vector3(0, 0.2, 0)
+net_clearance = 0.2
+checks = Array[int]([0, 1, 2])

@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="TutorialLesson" format=3]
+
+[ext_resource type="Script" path="res://scenes/tutorial/tutorial_lesson.gd" id="1_lesson"]
+[ext_resource type="Script" path="res://scenes/tutorial/hint/input_hint.gd" id="2_hint"]
+[ext_resource type="Script" path="res://scenes/training/drills/drill_choice.gd" id="3_choice"]
+
+[sub_resource type="Resource" id="hint"]
+script = ExtResource("2_hint")
+button = 1
+hold_time = 0.9
+move = 2
+
+[sub_resource type="Resource" id="answer"]
+script = ExtResource("3_choice")
+shot = 7
+
+[resource]
+script = ExtResource("1_lesson")
+title = "Soft and Short"
+goal = "Push forward, and hold topspin long to attack."
+hint = SubResource("hint")
+line = &"soft_answer"
+successes = 2
+bounces = PackedVector2Array(1.2, 5.6, -1.2, 5.6)
+speed = 14.0
+spin = Vector3(0, 0.1, 0)
+lob_height = 3.2
+answer = SubResource("answer")
+checks = Array[int]([0, 1, 2])

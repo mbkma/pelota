@@ -18,6 +18,8 @@
 [ext_resource type="Resource" path="res://scenes/player/resources/return_styles/sway.tres" id="return_style"]
 [ext_resource type="Resource" path="res://scenes/player/resources/kits/shelton_yellow.tres" id="kit_yellow"]
 [ext_resource type="Resource" path="res://scenes/player/resources/kits/shelton_red.tres" id="kit_red"]
+[ext_resource type="Script" path="res://scenes/player/player_grunt.gd" id="grunt_script"]
+[ext_resource type="AudioStream" path="res://scenes/player/sounds/grunts/shelton.tres" id="grunt_sounds"]
 
 [sub_resource type="Resource" id="KitLogo_chest_left"]
 script = ExtResource("logo_script")
@@ -102,6 +104,14 @@ focus = 86.0
 clutch = 86.0
 net_play = 88.0
 
+[sub_resource type="Resource" id="Resource_grunt"]
+script = ExtResource("grunt_script")
+sounds = ExtResource("grunt_sounds")
+pitch = 1.0
+share = 0.6
+serve_share = 0.9
+volume_db = 1.0
+
 [resource]
 script = ExtResource("3_c5u8f")
 first_name = "Ben"
@@ -122,4 +132,5 @@ first_return_depth = 2.7
 second_return_depth = 1.6
 racket = ExtResource("3_q40ml")
 name_call = ExtResource("2_c5u8f")
+grunt = SubResource("Resource_grunt")
 fact = "His father Bryan, a former pro, was his coach when Florida won the national college title in 2021."

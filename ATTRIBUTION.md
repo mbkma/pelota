@@ -117,9 +117,12 @@ Author: Mindfront (Sweden)
 Source: [MakeHuman asset pack pants03](https://static.makehumancommunity.org/assets/assetpacks.html), reworked for the kit (see `pelota-files/tools/blender/make_player_kit.py`)  
 License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
-#### Court and Crowd Sounds (bounces, net, steps, squeaks, gasps, groans, shushes)
-Source: recordings on [freesound.org](https://freesound.org) (numbers 68247, 88502, 170501, 394355, 505296, 533410, 635110, 675056, 760256, 763876, 763880, 763884, 788264, 788265, 870631, 870651; `https://freesound.org/s/<number>/`), cut and layered with `pelota-files/sounds/freesound/make_sounds.py`  
-License: [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+#### Strokes, Grunts, Ball, Steps, Crowd and Surroundings Sounds
+Source: recordings on [freesound.org](https://freesound.org), cut, layered and mixed with `pelota-files/sounds/effects/make_sounds.py`. Every recording with its author is listed in `pelota-files/sounds/effects/SOURCES.md`  
+License: [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), except for these parts of the crowd:
+- [Crowd - Applause - Clapping.wav](https://freesound.org/s/611423/) by GregorQuendel, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [Football Crowd - Near miss ooh 2 - Southampton Vs Hull at Saint Mary's Stadium.wav](https://freesound.org/s/237684/) by Quistard, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
+- [Tennis Roland-Garros Paris](https://freesound.org/s/163144/) by beman87, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
 
 #### Walk, Jog, Run, Shuffle and Sideways Run Animations
 Source: [Mixamo](https://www.mixamo.com) by Adobe ("Walking", "Jog Forward", "Running", "Goalkeeper Sidestep", "Left Strafe"), adapted to the player.  

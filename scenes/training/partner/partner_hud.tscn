@@ -1,0 +1,93 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/training/partner/partner_hud.gd" id="1_hud"]
+
+[node name="PartnerHud" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_hud")
+
+[node name="Card" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -436.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = 16.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_type_variation = &"SideCard"
+
+[node name="Lines" type="VBoxContainer" parent="Card"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="PracticeTitle" type="Label" parent="Card/Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"CardTitleLabel"
+text = "Title"
+
+[node name="PracticeGoal" type="Label" parent="Card/Lines"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(388, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Goal"
+autowrap_mode = 3
+
+[node name="PracticeScore" type="Label" parent="Card/Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"BoldLabel"
+theme_override_font_sizes/font_size = 32
+text = "0 : 0"
+
+[node name="PracticeDetail" type="Label" parent="Card/Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+
+
+[node name="PracticeHeadline" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -400.0
+offset_top = 24.0
+offset_right = 400.0
+offset_bottom = 84.0
+grow_horizontal = 2
+theme_type_variation = &"BoldLabel"
+theme_override_font_sizes/font_size = 44
+text = "OUT"
+horizontal_alignment = 1
+
+[node name="FeedPrompt" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -500.0
+offset_top = -120.0
+offset_right = 500.0
+offset_bottom = -76.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_type_variation = &"BoldLabel"
+theme_override_font_sizes/font_size = 30
+text = "Press a shot button to feed the ball"
+horizontal_alignment = 1

@@ -9,16 +9,11 @@ const SPLIT_STEP_LAND_MARKER: StringName = &"land"
 const TAKE_BALL_ANIMATION: StringName = &"take_ball"
 ## The hand has the ball from here on.
 const TAKE_BALL_MARKER: StringName = &"grab"
+const RALLY_HOP_ANIMATION: StringName = &"rally_hop"
 
 @export var player: Player
 @export var model: Model
 @export var lifecycle_bus: MatchLifecycleBus
-@export_group("Waiting for the ball")
-## Footwork on the spot during a rally, one after the other: the next one follows each time the
-## player has hit the ball. All of them are inputs of WaitSelect in the player's AnimationTree.
-@export var rally_waits: Array[StringName] = [&"rally_steps", &"rally_hop", &"rally_shuffle"]
-## The same where players do not bounce on their toes (see PlaySession.hops_in_rallies)
-@export var practice_waits: Array[StringName] = [&"rally_steps", &"rally_shuffle"]
 @export_group("Split step")
 ## The player hops as the opponent swings and lands this long after the opponent's contact, seeing
 ## by then where the ball goes.
@@ -47,9 +42,6 @@ const TAKE_BALL_MARKER: StringName = &"grab"
 var _split_step_due: bool = false
 ## Seconds until the server may bounce the ball (again)
 var _bounce_wait: float = 0.0
-## How many strokes the player has played: which footwork is next
-var _strokes_played: int = 0
-var _was_playing_stroke: bool = false
 ## Whether the player is still to take the ball for another serve out of its pocket
 var _next_ball_due: bool = false
 
@@ -69,7 +61,11 @@ func _physics_process(delta: float) -> void:
 	if is_awaiting_serve:
 		_animator.waiting_animation = player.player_data.return_style.waiting_animation
 	elif _animator.ready_stance:
-		_animator.waiting_animation = _rally_wait()
+		_animator.waiting_animation = (
+			RALLY_HOP_ANIMATION
+			if player.session.hops_in_rallies()
+			else PlayerAnimator.READY_ANIMATION
+		)
 	_update_split_step()
 	if _is_in_phase(MatchLifecycleBus.Phase.SERVE_SETUP):
 		_update_bounce(delta)
@@ -95,21 +91,6 @@ func has_next_ball() -> bool:
 ## `at_once` (it is put there), otherwise stepping into it.
 func stand_to_serve(at_once: bool) -> void:
 	_animator.hold_gesture(model.serve_bounce, 0.0 if at_once else bounce_fade_in)
-
-
-## The footwork the player waits for the next ball with. It changes as a stroke begins, when none of
-## it is seen.
-func _rally_wait() -> StringName:
-	var is_playing_stroke: bool = _is_playing_stroke()
-	if is_playing_stroke and not _was_playing_stroke:
-		_strokes_played += 1
-	_was_playing_stroke = is_playing_stroke
-	var waits: Array[StringName] = (
-		rally_waits if player.session.hops_in_rallies() else practice_waits
-	)
-	if waits.is_empty():
-		return PlayerAnimator.READY_ANIMATION
-	return waits[_strokes_played % waits.size()]
 
 
 func _update_split_step() -> void:

@@ -1,0 +1,196 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/tutorial/hint/gamepad_picture.gd" id="script"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/input_hints/gamepad_body.svg" id="gamepad_body"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/input_hints/gamepad_stick.svg" id="gamepad_stick"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/input_hints/gamepad_stick_glow.svg" id="gamepad_stick_glow"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/input_hints/button_glow.svg" id="button_glow"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/input_hints/gamepad_trigger.svg" id="gamepad_trigger"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/input_hints/xbox_button_color_a.svg" id="xbox_a"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/input_hints/xbox_button_color_x.svg" id="xbox_x"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/input_hints/xbox_button_color_y.svg" id="xbox_y"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/input_hints/xbox_button_color_b.svg" id="xbox_b"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/input_hints/playstation_button_color_cross.svg" id="ps_a"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/input_hints/playstation_button_color_square.svg" id="ps_x"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/input_hints/playstation_button_color_triangle.svg" id="ps_y"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/input_hints/playstation_button_color_circle.svg" id="ps_b"]
+
+[node name="GamepadPicture" type="Control"]
+custom_minimum_size = Vector2(400, 300)
+mouse_filter = 2
+texture_filter = 4
+script = ExtResource("script")
+xbox_signs = Array[Texture2D]([ExtResource("xbox_a"), ExtResource("xbox_x"), ExtResource("xbox_y"), ExtResource("xbox_b")])
+playstation_signs = Array[Texture2D]([ExtResource("ps_a"), ExtResource("ps_x"), ExtResource("ps_y"), ExtResource("ps_b")])
+
+[node name="LeftTrigger" type="TextureRect" parent="."]
+unique_name_in_owner = true
+offset_left = 78
+offset_top = 2
+offset_right = 162
+offset_bottom = 60
+mouse_filter = 2
+texture = ExtResource("gamepad_trigger")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LeftTriggerLabel" type="Label" parent="LeftTrigger"]
+unique_name_in_owner = true
+offset_top = 8.0
+offset_right = 84.0
+offset_bottom = 34.0
+theme_type_variation = &"BoldLabel"
+theme_override_font_sizes/font_size = 18
+text = "LT"
+horizontal_alignment = 1
+
+[node name="RightTrigger" type="TextureRect" parent="."]
+unique_name_in_owner = true
+offset_left = 238
+offset_top = 2
+offset_right = 322
+offset_bottom = 60
+mouse_filter = 2
+texture = ExtResource("gamepad_trigger")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="RightTriggerLabel" type="Label" parent="RightTrigger"]
+unique_name_in_owner = true
+offset_top = 8.0
+offset_right = 84.0
+offset_bottom = 34.0
+theme_type_variation = &"BoldLabel"
+theme_override_font_sizes/font_size = 18
+text = "RT"
+horizontal_alignment = 1
+
+[node name="Body" type="TextureRect" parent="."]
+offset_left = 0
+offset_top = 20
+offset_right = 400
+offset_bottom = 300
+mouse_filter = 2
+texture = ExtResource("gamepad_body")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Stick" type="TextureRect" parent="."]
+unique_name_in_owner = true
+offset_left = 72
+offset_top = 86
+offset_right = 136
+offset_bottom = 150
+mouse_filter = 2
+texture = ExtResource("gamepad_stick")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="StickGlow" type="TextureRect" parent="Stick"]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+offset_left = 0
+offset_top = 0
+offset_right = 64
+offset_bottom = 64
+mouse_filter = 2
+texture = ExtResource("gamepad_stick_glow")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="GlowA" type="TextureRect" parent="."]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+offset_left = 269
+offset_top = 119
+offset_right = 323
+offset_bottom = 173
+mouse_filter = 2
+texture = ExtResource("button_glow")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="GlowX" type="TextureRect" parent="."]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+offset_left = 241
+offset_top = 91
+offset_right = 295
+offset_bottom = 145
+mouse_filter = 2
+texture = ExtResource("button_glow")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="GlowY" type="TextureRect" parent="."]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+offset_left = 269
+offset_top = 63
+offset_right = 323
+offset_bottom = 117
+mouse_filter = 2
+texture = ExtResource("button_glow")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="GlowB" type="TextureRect" parent="."]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+offset_left = 297
+offset_top = 91
+offset_right = 351
+offset_bottom = 145
+mouse_filter = 2
+texture = ExtResource("button_glow")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ButtonA" type="TextureRect" parent="."]
+unique_name_in_owner = true
+pivot_offset = Vector2(19, 19)
+offset_left = 277
+offset_top = 127
+offset_right = 315
+offset_bottom = 165
+mouse_filter = 2
+texture = ExtResource("xbox_a")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ButtonX" type="TextureRect" parent="."]
+unique_name_in_owner = true
+pivot_offset = Vector2(19, 19)
+offset_left = 249
+offset_top = 99
+offset_right = 287
+offset_bottom = 137
+mouse_filter = 2
+texture = ExtResource("xbox_x")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ButtonY" type="TextureRect" parent="."]
+unique_name_in_owner = true
+pivot_offset = Vector2(19, 19)
+offset_left = 277
+offset_top = 71
+offset_right = 315
+offset_bottom = 109
+mouse_filter = 2
+texture = ExtResource("xbox_y")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ButtonB" type="TextureRect" parent="."]
+unique_name_in_owner = true
+pivot_offset = Vector2(19, 19)
+offset_left = 305
+offset_top = 99
+offset_right = 343
+offset_bottom = 137
+mouse_filter = 2
+texture = ExtResource("xbox_b")
+expand_mode = 1
+stretch_mode = 5
+

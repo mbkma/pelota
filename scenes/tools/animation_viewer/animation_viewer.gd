@@ -1,6 +1,6 @@
-## Debug viewer of the player animations (run the scene on its own): plays every animation of the
-## player's AnimationLibrary on the player model from beginning to end, with timing and motion
-## stats. Two modes:
+## Debug viewer of the player animations (in the main menu of a debug build under Debug, or run the
+## scene on its own): plays every animation of the player's AnimationLibrary on the player model
+## from beginning to end, with timing and motion stats. Two modes:
 ## - Clip: the bare clip on the AnimationPlayer, scrubbable, without the game's footwork on top.
 ## - Game: the way a match plays it. Strokes run on the PlayerAnimator's stroke clock with its
 ##   fades from and back to locomotion; with game timing, a serve holds the ball, tosses it at its
@@ -17,7 +17,7 @@
 ## The list (see AnimationBrowser) has a search. Keys: Ctrl+F searches, Page Up / Page Down go to
 ## the same stroke of the previous / next player, F marks a favourite, Space pauses, comma and
 ## period step a frame. Left drag orbits the camera, the wheel zooms, 1/2/3 look from the front, the
-## side and above.
+## side and above. Escape leaves to the main menu.
 ## The UI sounds (on the SFX bus) are muted while the viewer runs.
 class_name AnimationViewer
 extends Node3D
@@ -45,14 +45,7 @@ const BOUNCE_SUFFIX: String = "_bounce"
 const BOUNCES: int = 3
 ## Loops of a player waiting for the ball
 const WAITING_ANIMATIONS: Array[StringName] = [
-	&"ready",
-	&"return_sway",
-	&"return_twirl",
-	&"return_wide",
-	&"return_tall",
-	&"rally_hop",
-	&"rally_steps",
-	&"rally_shuffle"
+	&"ready", &"return_sway", &"return_twirl", &"return_wide", &"return_tall", &"rally_hop"
 ]
 const TRAVEL_SPEED_META: StringName = &"travel_speed"
 const CYCLE_TIME_META: StringName = &"cycle_time"
@@ -180,6 +173,7 @@ var _line_material := StandardMaterial3D.new()
 
 func _ready() -> void:
 	_set_ui_sounds_muted(true)
+	get_tree().call_group(MusicDirector.GROUP, &"stop")
 	_swing_timer = SwingTimer.new(_animator, max_stroke_speed)
 	_line_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	_line_material.vertex_color_use_as_albedo = true
@@ -194,6 +188,7 @@ func _ready() -> void:
 	_own_body.toggled.connect(_on_own_body_toggled.unbind(1))
 	_mode_button.item_selected.connect(_on_mode_selected)
 	_game_timing.toggled.connect(_restart.unbind(1))
+	%MainMenu.pressed.connect(_leave)
 	_play_pause.pressed.connect(_toggle_pause)
 	%Restart.pressed.connect(_restart)
 	%StepBack.pressed.connect(_step.bind(-1))
@@ -281,9 +276,15 @@ func _press_key(keycode: Key) -> bool:
 			_browser.pick_same_motion(1)
 		KEY_F:
 			_toggle_favourite()
+		KEY_ESCAPE:
+			_leave()
 		_:
 			return false
 	return true
+
+
+func _leave() -> void:
+	SceneLoader.load_scene(AppConfig.main_menu_scene_path)
 
 
 func _set_view(yaw: float, pitch: float) -> void:

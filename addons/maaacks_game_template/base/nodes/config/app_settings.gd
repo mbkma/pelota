@@ -112,7 +112,8 @@ static func set_audio_from_config() -> void:
 		var bus_key : String = get_audio_bus_name(bus_iter).to_pascal_case()
 		var bus_volume : float = get_bus_volume(bus_iter)
 		initial_bus_volumes.append(bus_volume)
-		bus_volume = PlayerConfig.get_config(AUDIO_SECTION, bus_key, bus_volume)
+		# Relative to the initial volume, so 1.0 and not bus_volume: that would apply it twice
+		bus_volume = PlayerConfig.get_config(AUDIO_SECTION, bus_key, 1.0)
 		if is_nan(bus_volume):
 			bus_volume = 1.0
 			PlayerConfig.set_config(AUDIO_SECTION, bus_key, bus_volume)

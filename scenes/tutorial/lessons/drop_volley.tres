@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="TutorialLesson" format=3]
+
+[ext_resource type="Script" path="res://scenes/tutorial/tutorial_lesson.gd" id="1_lesson"]
+[ext_resource type="Script" path="res://scenes/tutorial/hint/input_hint.gd" id="2_hint"]
+[ext_resource type="Script" path="res://scenes/training/drills/drill_choice.gd" id="3_choice"]
+
+[sub_resource type="Resource" id="hint"]
+script = ExtResource("2_hint")
+button = 3
+hold_time = 0.15
+
+[sub_resource type="Resource" id="answer"]
+script = ExtResource("3_choice")
+shot = 8
+
+[resource]
+script = ExtResource("1_lesson")
+title = "Drop Volley"
+goal = "Tap drop shot before the ball bounces. Well timed it dies behind the net, badly timed it sits up and goes long."
+hint = SubResource("hint")
+line = &"drop_volley"
+successes = 2
+start = Vector2(0, 3.4)
+bounces = PackedVector2Array(1.0, 9.0, -1.0, 9.0)
+speed = 18.0
+spin = Vector3(0, 0, 0)
+net_clearance = 0.4
+answer = SubResource("answer")
+zone = Rect2(-4.115, 0.3, 8.23, 4.7)
+coach = Vector2(0, 9.5)

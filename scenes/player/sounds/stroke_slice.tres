@@ -1,0 +1,27 @@
+[gd_resource type="AudioStreamRandomizer" format=3]
+
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/strokes/slice_01.wav" id="1"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/strokes/slice_02.wav" id="2"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/strokes/slice_03.wav" id="3"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/strokes/slice_04.wav" id="4"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/strokes/slice_05.wav" id="5"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/strokes/slice_06.wav" id="6"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/strokes/slice_07.wav" id="7"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/strokes/slice_08.wav" id="8"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/strokes/slice_09.wav" id="9"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/strokes/slice_10.wav" id="10"]
+
+[resource]
+random_pitch = 1.04
+random_volume_offset_db = 1.5
+streams_count = 10
+stream_0/stream = ExtResource("1")
+stream_1/stream = ExtResource("2")
+stream_2/stream = ExtResource("3")
+stream_3/stream = ExtResource("4")
+stream_4/stream = ExtResource("5")
+stream_5/stream = ExtResource("6")
+stream_6/stream = ExtResource("7")
+stream_7/stream = ExtResource("8")
+stream_8/stream = ExtResource("9")
+stream_9/stream = ExtResource("10")

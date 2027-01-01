@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="TutorialLesson" format=3]
+
+[ext_resource type="Script" path="res://scenes/tutorial/tutorial_lesson.gd" id="1_lesson"]
+
+[resource]
+script = ExtResource("1_lesson")
+kind = 2
+title = "Rally Ball"
+goal = "Watch how the ball flies."
+line = &"rally_ball"
+successes = 2
+start = Vector2(5.6, 13.2)
+bounces = PackedVector2Array(1.5, 8.2, -1.5, 8.2)
+speed = 17.5
+spin = Vector3(0, 0.5, 0)
+shows_trail = true
+view = 1

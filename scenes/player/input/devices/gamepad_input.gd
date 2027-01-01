@@ -1,5 +1,5 @@
 ## One gamepad: left stick or d-pad for direction, A topspin, X slice, Y drop shot, B lob.
-## The right trigger attacks and the left one plays high (see ReadShot).
+## The left trigger plays high (see HumanShot).
 ## Only reads its own joypad, so several gamepads can control different players.
 class_name GamepadInput
 extends InputDevice
@@ -11,11 +11,8 @@ const ACTION_BUTTONS: Dictionary[Action, JoyButton] = {
 	Action.LOB: JOY_BUTTON_B,
 }
 
-const MODIFIER_AXES: Dictionary[Modifier, JoyAxis] = {
-	Modifier.ATTACK: JOY_AXIS_TRIGGER_RIGHT,
-	Modifier.HIGH: JOY_AXIS_TRIGGER_LEFT,
-}
-## How far a trigger has to be pulled to count
+const HIGH_AXIS: JoyAxis = JOY_AXIS_TRIGGER_LEFT
+## How far the trigger has to be pulled to count
 const TRIGGER_PULL: float = 0.35
 
 ## Setting of the input options: whether the gamepads vibrate
@@ -73,8 +70,8 @@ func _is_action_held(action: Action) -> bool:
 	return _is_button_pressed(ACTION_BUTTONS[action])
 
 
-func _is_modifier_held(modifier: Modifier) -> bool:
-	return Input.get_joy_axis(_joypad_id, MODIFIER_AXES[modifier]) >= TRIGGER_PULL
+func _is_high_held() -> bool:
+	return Input.get_joy_axis(_joypad_id, HIGH_AXIS) >= TRIGGER_PULL
 
 
 func _is_accept_held() -> bool:

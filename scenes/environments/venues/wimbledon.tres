@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://scenes/environments/venues/venue.gd" id="venue"]
 [ext_resource type="Texture2D" path="res://scenes/environments/venues/wimbledon/towel.png" id="towel"]
+[ext_resource type="Resource" path="res://scenes/environments/venues/acoustics/grand.tres" id="acoustics"]
 
 [resource]
 script = ExtResource("venue")
@@ -19,6 +20,7 @@ court_speed = 0.98
 court_bounce = 1.02
 altitude = 40.0
 wind = 1.2
+acoustics = ExtResource("acoustics")
 drawn_court_color = Color(0.3, 0.5, 0.2, 1)
 drawn_surround_color = Color(0.27, 0.46, 0.18, 1)
 drawn_wall_color = Color(0.03, 0.16, 0.09, 1)

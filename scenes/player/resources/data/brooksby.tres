@@ -13,6 +13,8 @@
 [ext_resource type="PackedScene" uid="uid://bsgknp5b7w8gh" path="res://assets/models/players/generic_k/generic_k.glb" id="7_llebs"]
 [ext_resource type="Resource" path="res://scenes/player/resources/return_styles/tall.tres" id="return_style"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/faces/plain/generic_k.png" id="plain_face"]
+[ext_resource type="Script" path="res://scenes/player/player_grunt.gd" id="grunt_script"]
+[ext_resource type="AudioStream" path="res://scenes/player/sounds/grunts/exhale.tres" id="grunt_sounds"]
 
 [sub_resource type="Resource" id="Resource_vktuy"]
 script = ExtResource("2_h7qj5")
@@ -68,6 +70,14 @@ composure = 74.0
 focus = 72.0
 net_play = 73.0
 
+[sub_resource type="Resource" id="Resource_grunt"]
+script = ExtResource("grunt_script")
+sounds = ExtResource("grunt_sounds")
+pitch = 1.1
+share = 0.3
+serve_share = 0.1
+volume_db = -5.0
+
 [resource]
 script = ExtResource("3_6lm33")
 first_name = "Jenson"
@@ -86,3 +96,4 @@ first_return_depth = 2.1
 second_return_depth = 1.2
 racket = ExtResource("3_dycqn")
 name_call = ExtResource("2_6lm33")
+grunt = SubResource("Resource_grunt")

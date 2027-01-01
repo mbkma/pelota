@@ -1,11 +1,13 @@
-## The player on the court behind the main menu: every menu entry is a stroke, swung in slow motion
-## when the entry is chosen and again and again while it stays chosen. A stroke always starts from
-## the ready stance: another entry chosen in the middle of one lets the player get back there first,
-## and going through the entries fast lets it wait. The racket's head draws the swing in light
+## The player on the court behind the main menu, the user's favorite (see FavoritePlayer): every
+## menu entry is a stroke, swung in slow motion when the entry is chosen and again and again while
+## it stays chosen. Everybody swings their own strokes. A stroke always starts from the ready
+## stance: another entry chosen in the middle of one lets the player get back there first, and
+## going through the entries fast lets it wait. The racket's head draws the swing in light
 ## (Trail3D), and sparks fly where it meets the ball.
 class_name MenuStage
 extends Node3D
 
+## Who plays as long as there is no favorite
 @export var player: PlayerData
 ## The strokes of the entries from the top; more entries start again with the first
 @export var strokes: Array[MenuStroke] = []
@@ -28,10 +30,7 @@ var _stroke: MenuStroke
 func _ready() -> void:
 	# After the player's animation, so the light is at the racket and not a frame behind it
 	process_priority = 100
-	_model.load_body(player.body)
-	_model.load_appearance(player.appearance)
-	_model.load_handedness(player.is_left_handed())
-	_model.racket.show_design(player.racket, player.grip_color)
+	_dress(_usual_player())
 	_model.animator.ready_stance = true
 	_model.animator.stroke_marker_reached.connect(_on_stroke_marker_reached)
 	_model.animator.stroke_finished.connect(_wait.bind(pause_time))
@@ -44,6 +43,29 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	for trail: Trail3D in _trails:
 		trail.global_position = _model.racket.sweet_spot.global_position
+
+
+## Shows `shown`, or the usual player again with null, and lets it swing the first stroke: its own,
+## not the rest of the one the player before was in the middle of.
+func show_player(shown: PlayerData) -> void:
+	_model.animator.stop_stroke(true)
+	_dress(shown if shown else _usual_player())
+	for trail: Trail3D in _trails:
+		trail.clear()
+	_stroke = null
+	show_entry(0)
+
+
+func _usual_player() -> PlayerData:
+	return FavoritePlayer.get_player() if FavoritePlayer.is_picked() else player
+
+
+func _dress(shown: PlayerData) -> void:
+	_model.load_body(shown.body)
+	_model.load_appearance(shown.appearance)
+	_model.load_handedness(shown.is_left_handed())
+	_model.load_stroke_style(shown.stroke_style)
+	_model.racket.show_design(shown.racket, shown.grip_color)
 
 
 ## The color of the entry at `index`.
@@ -78,10 +100,15 @@ func _wait(seconds: float) -> void:
 
 func _swing() -> void:
 	_set_light(false)
-	var clip := StrokeClip.new()
-	clip.animation = _stroke.animation
-	var blend := StrokeBlend.new(clip, clip, 0.0)
-	_model.animator.play_stroke(blend, _stroke.speed, _stroke.start_time)
+	var animator: PlayerAnimator = _model.animator
+	var stroke := Stroke.new()
+	stroke.stroke_type = _stroke.stroke_type
+	if _stroke.height > 0.0:
+		var contact: Vector3 = _model.global_position + Vector3.UP * _stroke.height
+		stroke.step = TrajectoryStep.new(contact, _stroke.lead_time, 1)
+	var swing: StrokeBlend = _model.get_stroke_blend(stroke)
+	var contact_time: float = animator.get_marker_time(swing, PlayerAnimator.HIT_MARKER)
+	animator.play_stroke(swing, _stroke.speed, maxf(contact_time - _stroke.lead_time, 0.0))
 	_light.start()
 
 

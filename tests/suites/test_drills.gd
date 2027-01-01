@@ -6,6 +6,8 @@ const CATALOG: DrillCatalog = preload("res://scenes/training/drills/drill_catalo
 
 func test_medals_can_be_won() -> void:
 	for drill in _drills():
+		if drill.is_partner_practice():
+			continue
 		var medals: Vector3i = drill.medals
 		check(medals.x < medals.y and medals.y < medals.z, "%s: medals in order" % drill.title)
 		check(medals.z <= drill.max_points(), "%s: gold within reach" % drill.title)
@@ -38,6 +40,16 @@ func test_rallies_have_strokes_in_the_court() -> void:
 	check(rallies >= 3, "%d drills with rallies" % rallies)
 
 
+func test_partner_practice_wins_no_medals() -> void:
+	var practices: Array[Drill] = _drills().filter(
+		func(drill: Drill) -> bool: return drill.is_partner_practice()
+	)
+	check_equal(practices.size(), 3, "exercises with a partner")
+	for drill in practices:
+		check_equal(drill.medal_for(100), Drill.Medal.NONE, "%s: medal" % drill.title)
+		check(not drill.size_text().is_empty(), "%s: says how long it takes" % drill.title)
+
+
 func test_serves_from_the_left_are_mirrored() -> void:
 	var drill: Drill = load("res://scenes/training/drills/rallies/serve_plus_one.tres")
 	var right: Rect2 = drill.step(0, 0).zone
@@ -65,7 +77,7 @@ func test_only_a_sit_up_ball_is_attacked() -> void:
 
 
 func test_a_ball_allows_only_so_much() -> void:
-	var limits: BallLimits = ReadShot.LIMITS
+	var limits: BallLimits = HumanShot.LIMITS
 	var neutral := BallLimits.Reading.new()
 	neutral.limit = limits.neutral_limit
 	neutral.slice_limit = limits.neutral_limit
@@ -98,7 +110,7 @@ func test_only_repeated_high_balls_are_expected() -> void:
 func _stroke(choice: Stroke.Choice) -> Stroke:
 	var stroke := Stroke.new()
 	stroke.stroke_type = Stroke.StrokeType.FOREHAND
-	stroke.choice = choice
+	stroke.choose(choice)
 	return stroke
 
 

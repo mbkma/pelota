@@ -8,8 +8,8 @@ extends Node
 ## The idle sounds crossfade into each other, and the applause plays over them while they are
 ## turned down (the applause has its own crowd noise), so no sound is heard starting or ending.
 ## During the changeover after a set the crowd sounds like a changeover instead.
-## In between it gasps, groans, goes quiet before a big serve and murmurs in a long rally; when it
-## does so is decided by the CrowdDirector of the match.
+## In between it gasps and groans, settles down for a serve, goes quiet before a big one and murmurs
+## in a long rally; when it does so is decided by the CrowdDirector of the match.
 ## Most spectators follow the ball with their heads (see the crowd shader); without a ball in play
 ## they look at the court.
 ## Each section of seats is split into small blocks (see CrowdBlock), so spectators far from the
@@ -54,12 +54,14 @@ const DUCK_DOWN_TIME: float = 0.4
 const DUCK_UP_TIME: float = 2.0
 ## Volume (dB) of the calmest reaction (see react); the strongest plays at full volume
 const REACTION_VOLUME_DB_CALM: float = -14.0
+## Volume (dB) of the idle sound while a point is played
+const SETTLED_DB: float = -7.0
 ## Volume (dB) of the idle sound while the crowd is hushed, and of the shushing
 const HUSH_DB: float = -13.0
 const SHUSH_VOLUME_DB: float = -9.0
 const HUSH_TIME: float = 1.2
-## How much louder (dB) the crowd murmurs at the greatest tension, and how long (s) it takes to
-const TENSION_DB: float = 5.0
+## Volume (dB) of its murmur at the greatest tension of a rally, and how long (s) it takes to rise
+const TENSION_DB: float = 2.0
 const TENSION_TIME: float = 1.5
 ## Seconds applause still playing fades out over when the next applause starts
 const CHEER_FADE_OUT: float = 2.0
@@ -133,7 +135,8 @@ var _blocks: Array[CrowdBlock] = []
 var _photographers: CrowdBlock
 ## Which of the ambience players plays the current idle sound
 var _ambience_current: int = 0
-var _last_idle_sound: AudioStream
+## Sound played last of each kind (an array of the config), which is not played again right away
+var _last_sounds: Dictionary[Array, AudioStream] = {}
 ## Whether the players are at the changeover after a set
 var _changeover: bool = false
 ## Number of idle sounds started so far; only the latest one schedules the next
@@ -162,6 +165,10 @@ var _cheer_share: float = 0.0
 func _ready() -> void:
 	for character in spectators.characters:
 		_materials.append(character.get_material())
+		if not Engine.is_editor_hint():
+			_materials[-1].set_shader_parameter(
+				&"light_clothes", GlobalGameData.venue().light_clothes
+			)
 	_seat_spectators()
 	if Engine.is_editor_hint() or not play_ambience:
 		return
@@ -200,7 +207,7 @@ func cheer(excitement: float) -> void:
 		sounds = config.big_cheers
 	elif excitement >= MEDIUM_CHEER_EXCITEMENT:
 		sounds = config.medium_cheers
-	var sound: AudioStream = sounds.pick_random()
+	var sound: AudioStream = _pick(sounds)
 	_cheer_count += 1
 	var previous: AudioStreamPlayer = _cheer_players[(_cheer_count + 1) % 2]
 	if previous.playing:
@@ -246,14 +253,19 @@ func groan(strength: float) -> void:
 func hush(shush: bool) -> void:
 	_rest_at(db_to_linear(HUSH_DB), HUSH_TIME)
 	if shush:
-		_reaction_player.stream = config.shushes.pick_random()
+		_reaction_player.stream = _pick(config.shushes)
 		_reaction_player.volume_db = SHUSH_VOLUME_DB
 		_reaction_player.play()
 
 
+## Settles down for a point, until calm_down(), hush() or build_tension().
+func settle() -> void:
+	_rest_at(db_to_linear(SETTLED_DB), HUSH_TIME)
+
+
 ## Murmurs the louder the greater the `tension` (0 to 1) of a rally.
 func build_tension(tension: float) -> void:
-	_rest_at(db_to_linear(lerpf(0.0, TENSION_DB, tension)), TENSION_TIME)
+	_rest_at(db_to_linear(lerpf(SETTLED_DB, TENSION_DB, tension)), TENSION_TIME)
 
 
 ## Goes back to sounding as between the points.
@@ -262,9 +274,18 @@ func calm_down() -> void:
 
 
 func _react(sounds: Array[AudioStream], strength: float) -> void:
-	_reaction_player.stream = sounds.pick_random()
+	_reaction_player.stream = _pick(sounds)
 	_reaction_player.volume_db = lerpf(REACTION_VOLUME_DB_CALM, 0.0, clampf(strength, 0.0, 1.0))
 	_reaction_player.play()
+
+
+## One of `sounds`, but not the one picked of them last.
+func _pick(sounds: Array[AudioStream]) -> AudioStream:
+	var others: Array[AudioStream] = sounds.duplicate()
+	if others.size() > 1:
+		others.erase(_last_sounds.get(sounds))
+	_last_sounds[sounds] = others.pick_random()
+	return _last_sounds[sounds]
 
 
 ## Plays the idle sounds at `level` (volume factor) unless there is applause, or after it.
@@ -363,10 +384,7 @@ func end_changeover() -> void:
 func _play_next_idle_sound() -> void:
 	var sound: AudioStream = config.changeover_sound
 	if not _changeover:
-		sound = config.idle_sounds.pick_random()
-		while sound == _last_idle_sound and config.idle_sounds.size() > 1:
-			sound = config.idle_sounds.pick_random()
-	_last_idle_sound = sound
+		sound = _pick(config.idle_sounds)
 	_ambience_current = 1 - _ambience_current
 	_ambience_players[_ambience_current].stream = sound
 	_ambience_players[_ambience_current].play()

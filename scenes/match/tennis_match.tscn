@@ -32,6 +32,7 @@
 [ext_resource type="PackedScene" path="res://scenes/match/ball_kids/ball_kids.tscn" id="35_ball_kids"]
 [ext_resource type="Script" path="res://scenes/match/online/online_link.gd" id="46_online_link"]
 [ext_resource type="PackedScene" path="res://scenes/match/online/online_hud.tscn" id="47_online_hud"]
+[ext_resource type="PackedScene" path="res://scenes/environments/venues/acoustics/venue_sounds.tscn" id="venue_sounds"]
 
 [node name="TennisMatch" type="Node" unique_id=1484614295 node_paths=PackedStringArray("match_manager", "splitscreen", "status_panels")]
 process_mode = 1
@@ -91,6 +92,8 @@ grow_horizontal = 0
 match_manager = NodePath("../MatchManager")
 
 [node name="Stadium" parent="." unique_id=1694125535 instance=ExtResource("6_4vere")]
+
+[node name="VenueSounds" parent="." instance=ExtResource("venue_sounds")]
 
 [node name="TrajectoryDrawer" parent="." unique_id=1508546488 node_paths=PackedStringArray("match_manager") instance=ExtResource("11_324nl")]
 match_manager = NodePath("../MatchManager")

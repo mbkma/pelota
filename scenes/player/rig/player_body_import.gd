@@ -6,13 +6,12 @@
 @tool
 extends EditorScenePostImport
 
-## Mesh slots every body has (see Model); some also have Eyebrows, a Beard, a Cap, a Collar
+## Mesh slots every body has (see Model); some also have Hair, Eyebrows, a Beard, a Cap, a Collar
 ## or a Necklace
 const SLOTS: Array[StringName] = [
 	&"Body",
 	&"Eyes",
 	&"Eyelashes",
-	&"Hair",
 	&"Shirt",
 	&"Shorts",
 	&"Socks",

@@ -2,10 +2,59 @@
 
 ## Unreleased
 
-- **Read the ball.** You no longer time the release of a button: watch the incoming ball, judge its speed, spin
-  and depth, and choose early what to play and where. A slow, short ball can be attacked, a deep and fast one
-  goes back high and cross court. Nothing on the court points at anything; the old way is still there as
-  Timing under **Options → Gameplay → Hitting**.
+- **New sounds.** All sounds on the court and in the stands are new, made from real recordings. Every stroke sounds like
+  itself: a serve cracks, a slice brushes, a volley is a short punch, a drop shot barely touches the strings, a
+  groundstroke sounds the harder the faster it is, and a ball reached late hits the frame. You hear the racket swing
+  before the hit, and bounces, steps and slides belong to hard court, clay or grass.
+- **Players grunt.** Everyone in their own way: Rublev and Nadal at nearly every ball, Alcaraz in two parts, Djokovic
+  with a long breath out, others only when they hit hard, and Federer not at all.
+- **Fuller strokes and real clay underfoot.** No groundstroke or slice sounds thin any more, and steps, braking and
+  slides on clay sound like shoes on crushed brick.
+- **Deeper clay.** The court has crumbs, shoe prints, pale scuffs and slides with the clay piled up at their end, more of
+  them the longer the match lasts, and the even, warm red of the courts on TV. Dust flies up light instead of dark.
+- **Clay on the lines, and marks you can read.** Dust lies on the white lines of a clay court, and the baseline vanishes
+  under clay where the players stand, more the longer the match lasts. A ball's mark shows how it landed: short and
+  deep with topspin, long and scraped for a slice or a flat serve, wide when it came down hard, twisted by sidespin.
+  The line calls go by that mark.
+- **Roland-Garros looks like itself.** A net between wooden posts, the umpire on a green tower with brown steps, terracotta
+  benches, white flowers on the boards, a long pale banner on the back walls, pale concrete stands with beige seats, ball
+  kids in orange and a crowd in summer white.
+- **Ball kids who are kids.** Boys and girls of about twelve, some with a cap, some with a ponytail that swings as they
+  run. When the players take their places for the next point, the ball kids are in theirs, too.
+- **Clean shoulders.** The shirts with coloured shoulders have a straight, sharp edge instead of a blotchy one.
+- **Every venue has its own sound.** A Grand Slam stadium roars, a tour crowd is smaller, a hall echoes, and at a small
+  club you hear single people clapping. The crowd settles before every serve. A ball that gets past a player hits a
+  wall in the stadiums and a fence on the training courts.
+- **Right volume from the first start.** Sound effects, umpire and music no longer start at the wrong volume before you
+  have changed any setting.
+- **A coach on the court.** How to Play is now a real tutorial: a coach talks you through the game in your language,
+  feeds you balls from his basket and tells you how each one went. A picture at the top right shows the buttons
+  on your controller or keyboard, moving as you have to move them. You learn to read the different balls
+  (high with topspin, low with backspin, deep, penetrating, soft) from the side of the court, where a white
+  trail draws their flight, and then to play them yourself, up to the serve, the net and a rally.
+  For the long rally at the end he carries his basket out of the way.
+- **A first start.** The game begins with your language, your favorite player, who is picked for you from then on
+  and swings in the main menu, and the question whether to play the tutorial.
+- **What makes a good shot.** The coach explains what counts (the timing, the position, a shot the ball allows,
+  a safe direction) and what a bad shot is, and after every ball a list shows what was right.
+- **Every serve has its lesson.** Flat, slice and kick, the risky first and the safe second serve, and what makes a
+  serve good or bad.
+- **A hitting partner.** New in the training: cross court rallies on the forehand or the backhand for as long as you
+  like, and a game to ten points that you start by feeding the ball.
+- **Nothing to press after the point.** Until the next point begins, and while the coach explains something, your
+  player acts alone and the controls do nothing.
+- **Hold for pace, let go in time.** One way to hit for everyone: the longer you hold the shot button, the harder the
+  ball is hit, from a soft ball to full pace. Let go just before the racket meets the ball. Too early pulls it across
+  the body, too late pushes it out. A serve is timed by pressing again as the racket meets the ball.
+- **Feel at the net.** Holding sets the pace of volleys, smashes and drop shots, too. A drop shot or drop volley timed well
+  dies right behind the net; timed badly it sits up and goes long.
+- **See your shot before you hit it.** In the tutorial a line shows how the ball would fly if you let go now. It changes
+  while you hold the button and aim, and turns green when it is time to let go.
+- **Every ball allows only so much.** Watch the incoming ball and judge its speed, spin and depth. A slow, short ball
+  can be hit with full pace, a deep and fast one goes back high and cross court. Nothing on the court points at
+  anything.
+- **Aim early.** Left or right held while you press the shot button aims the shot as well. Until now only a push after
+  the press did.
 - **Strokes like on the tour.** Speed, spin, height over the net and depth follow the ATP's ball tracking, for you
   and the CPU alike. Backhands are slower and carry less topspin than forehands. Every
   player serves at a speed of their own, about two of three first serves go in, and a serve for the lines is a risk.
@@ -88,6 +137,13 @@
   clay or grass; in a career on the surface of your next tournament.
 - **Stan Wawrinka.** With his own face, one-handed backhand, forehand and serve, listed under Retired with
   Federer and Nadal.
+- **Cleaner strokes.** The racket follows the films from the ready position to the end of the finish, without whips, stops or
+  extra turns: forehands, Mannarino's and Jodar's backhand, forehand and serve, and the backhand on the run. Heads no longer
+  flick to the side after contact, most of all Hurkacz's.
+- **A new forehand for Djokovic.** From slow motion of his practice, with one of its own for balls at the shoulder, and his best
+  backhand for every ball.
+- **Waiting for the serve** the left thigh is no longer twisted.
+- **Adrian Mannarino is bald**, with a brown beard, as in real life.
 - **Eight more players with their own strokes.** Shapovalov, Tsitsipas, Giron, Berrettini, Hurkacz, Norrie, van de
   Zandschulp and Korda swing their own forehands, backhands and serves, after films of their practice.
 - **New strokes for the best seven.** Sinner, Zverev, Alcaraz, Shelton, Medvedev, Djokovic and Mensik have a new backhand,

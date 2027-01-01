@@ -16,6 +16,8 @@
 [ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/mensik.tres" id="stroke_style"]
 [ext_resource type="Resource" path="res://scenes/player/resources/kits/mensik_orange.tres" id="kit_orange"]
 [ext_resource type="Resource" path="res://scenes/player/resources/kits/mensik_white.tres" id="kit_white"]
+[ext_resource type="Script" path="res://scenes/player/player_grunt.gd" id="grunt_script"]
+[ext_resource type="AudioStream" path="res://scenes/player/sounds/grunts/short_attack.tres" id="grunt_sounds"]
 
 [sub_resource type="Resource" id="Resource_86vit"]
 script = ExtResource("2_jpovd")
@@ -78,6 +80,14 @@ focus = 80.0
 clutch = 83.0
 net_play = 83.0
 
+[sub_resource type="Resource" id="Resource_grunt"]
+script = ExtResource("grunt_script")
+sounds = ExtResource("grunt_sounds")
+pitch = 0.93
+share = 0.5
+serve_share = 0.7
+volume_db = -1.0
+
 [resource]
 script = ExtResource("3_cngui")
 first_name = "Jakub"
@@ -97,4 +107,5 @@ first_return_depth = 2.0
 second_return_depth = 1.1
 racket = ExtResource("3_suytq")
 name_call = ExtResource("2_cngui")
+grunt = SubResource("Resource_grunt")
 fact = "He nearly withdrew from Miami in 2025 with a sore knee, then won it, beating Djokovic in the final."

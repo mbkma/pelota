@@ -15,6 +15,8 @@
 [ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/fritz.tres" id="stroke_style"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/faces/duckworth.png" id="face"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/eyes/blue.png" id="eyes"]
+[ext_resource type="Script" path="res://scenes/player/player_grunt.gd" id="grunt_script"]
+[ext_resource type="AudioStream" path="res://scenes/player/sounds/grunts/short_attack.tres" id="grunt_sounds"]
 
 [sub_resource type="Resource" id="Resource_m47gc"]
 script = ExtResource("2_8v0ds")
@@ -73,6 +75,14 @@ focus = 75.0
 clutch = 73.0
 net_play = 80.0
 
+[sub_resource type="Resource" id="Resource_grunt"]
+script = ExtResource("grunt_script")
+sounds = ExtResource("grunt_sounds")
+pitch = 1.02
+share = 0.5
+serve_share = 0.65
+volume_db = -3.0
+
 [resource]
 script = ExtResource("3_nim0s")
 first_name = "James"
@@ -92,3 +102,4 @@ first_return_depth = 1.8
 second_return_depth = 0.9
 racket = ExtResource("3_5twj5")
 name_call = ExtResource("2_nim0s")
+grunt = SubResource("Resource_grunt")

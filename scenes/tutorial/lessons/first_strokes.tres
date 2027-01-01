@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="TutorialLesson" format=3]
+
+[ext_resource type="Script" path="res://scenes/tutorial/tutorial_lesson.gd" id="1_lesson"]
+[ext_resource type="Script" path="res://scenes/tutorial/hint/input_hint.gd" id="2_hint"]
+
+[sub_resource type="Resource" id="hint"]
+script = ExtResource("2_hint")
+button = 1
+
+[resource]
+script = ExtResource("1_lesson")
+title = "First Strokes"
+goal = "Hold topspin while the ball comes: the longer, the harder. Let go when the line turns green."
+hint = SubResource("hint")
+line = &"first_hold"
+successes = 3
+bounces = PackedVector2Array(1.5, 8, 1.2, 8.2, -1.5, 8)
+speed = 14.0
+spin = Vector3(0, 0.4, 0)
+coach = Vector2(0, 8.5)

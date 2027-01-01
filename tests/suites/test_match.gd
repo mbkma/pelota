@@ -109,6 +109,7 @@ func _play_on(max_points: int) -> void:
 	_match.get_node("Crowd").process_mode = Node.PROCESS_MODE_DISABLED
 	add_child(_match)
 	_manager.point_played.connect(_on_point_played)
+	_manager.players_placed.connect(_check_ball_kids)
 	_manager.match_finished.connect(func(_winner: int) -> void: _is_finished = true)
 	_manager.set_break_started.connect(
 		func(_set_number: int) -> void: _manager.continue_after_set_break.call_deferred()
@@ -129,6 +130,13 @@ func _play_on(max_points: int) -> void:
 func _on_point_played(report: PointReport) -> void:
 	_points.append(report)
 	_frames_since_point = 0
+
+
+## With the players the ball kids are back in their places, even in the middle of fetching a ball.
+func _check_ball_kids() -> void:
+	for kid: BallKid in _match.get_node("BallKids").get_children():
+		if not kid.is_in_place():
+			check(false, "%s is not in place for the next point" % kid.name)
 
 
 ## Shots of an average rally, the serve included

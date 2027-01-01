@@ -10,13 +10,6 @@
 [ext_resource type="Animation" uid="uid://7abxu687nwak" path="res://scenes/player/animations/walk_backward.res" id="8_walk_backward"]
 [ext_resource type="Animation" uid="uid://dn8mn1ugbknxl" path="res://scenes/player/animations/run_backward.res" id="9_run_backward"]
 [ext_resource type="Animation" uid="uid://b80xhf5hype11" path="res://scenes/player/animations/serve.res" id="10_serve"]
-[ext_resource type="Animation" uid="uid://d4h221m16udap" path="res://scenes/player/animations/forehand.res" id="11_forehand"]
-[ext_resource type="Animation" uid="uid://s45f12j7orws" path="res://scenes/player/animations/forehand_down.res" id="12_forehand_down"]
-[ext_resource type="Animation" uid="uid://gv5eee86i2y3" path="res://scenes/player/animations/forehand_up.res" id="13_forehand_up"]
-[ext_resource type="Animation" uid="uid://eikgl7cj5oue" path="res://scenes/player/animations/forehand_open.res" id="14_forehand_open"]
-[ext_resource type="Animation" uid="uid://lfeuax82u1rd" path="res://scenes/player/animations/backhand.res" id="15_backhand"]
-[ext_resource type="Animation" uid="uid://ogu0gqv5pp4m" path="res://scenes/player/animations/backhand_down.res" id="16_backhand_down"]
-[ext_resource type="Animation" uid="uid://xvbbl7g46bm6" path="res://scenes/player/animations/backhand_up.res" id="17_backhand_up"]
 [ext_resource type="Animation" uid="uid://dqpr0ts53emjr" path="res://scenes/player/animations/backhand_slice.res" id="18_backhand_slice"]
 [ext_resource type="Animation" uid="uid://b6jguwwr8yarw" path="res://scenes/player/animations/backhand_slice_down.res" id="25_backhand_slice_down"]
 [ext_resource type="Animation" uid="uid://c8ff5nwgko6a4" path="res://scenes/player/animations/ready.res" id="26_ready"]
@@ -71,12 +64,9 @@
 [ext_resource type="Animation" path="res://scenes/player/animations/zverev_forehand_drop_down.res" id="87_zverev_forehand_drop_down"]
 [ext_resource type="Animation" path="res://scenes/player/animations/zverev_backhand_drop.res" id="88_zverev_backhand_drop"]
 [ext_resource type="Animation" path="res://scenes/player/animations/zverev_backhand_drop_down.res" id="89_zverev_backhand_drop_down"]
-[ext_resource type="Animation" path="res://scenes/player/animations/djokovic_forehand_closed.res" id="90_djokovic_forehand_closed"]
-[ext_resource type="Animation" path="res://scenes/player/animations/djokovic_forehand_closed_down.res" id="91_djokovic_forehand_closed_down"]
-[ext_resource type="Animation" path="res://scenes/player/animations/djokovic_forehand_closed_up.res" id="92_djokovic_forehand_closed_up"]
-[ext_resource type="Animation" path="res://scenes/player/animations/djokovic_backhand_closed.res" id="93_djokovic_backhand_closed"]
-[ext_resource type="Animation" path="res://scenes/player/animations/djokovic_backhand_closed_down.res" id="94_djokovic_backhand_closed_down"]
-[ext_resource type="Animation" path="res://scenes/player/animations/djokovic_backhand_closed_up.res" id="95_djokovic_backhand_closed_up"]
+[ext_resource type="Animation" path="res://scenes/player/animations/djokovic_forehand_4.res" id="90_djokovic_forehand_4"]
+[ext_resource type="Animation" path="res://scenes/player/animations/djokovic_forehand_4_down.res" id="91_djokovic_forehand_4_down"]
+[ext_resource type="Animation" path="res://scenes/player/animations/djokovic_forehand_5.res" id="92_djokovic_forehand_5"]
 [ext_resource type="Animation" path="res://scenes/player/animations/medvedev_forehand.res" id="m_medvedev_forehand"]
 [ext_resource type="Animation" path="res://scenes/player/animations/medvedev_forehand_down.res" id="m_medvedev_forehand_down"]
 [ext_resource type="Animation" path="res://scenes/player/animations/medvedev_forehand_up.res" id="m_medvedev_forehand_up"]
@@ -260,9 +250,6 @@
 [ext_resource type="Animation" path="res://scenes/player/animations/djokovic_forehand_2.res" id="148_djokovic_forehand_2"]
 [ext_resource type="Animation" path="res://scenes/player/animations/djokovic_forehand_2_up.res" id="149_djokovic_forehand_2_up"]
 [ext_resource type="Animation" path="res://scenes/player/animations/djokovic_forehand_2_down.res" id="150_djokovic_forehand_2_down"]
-[ext_resource type="Animation" path="res://scenes/player/animations/djokovic_backhand_2.res" id="151_djokovic_backhand_2"]
-[ext_resource type="Animation" path="res://scenes/player/animations/djokovic_backhand_2_up.res" id="152_djokovic_backhand_2_up"]
-[ext_resource type="Animation" path="res://scenes/player/animations/djokovic_backhand_2_down.res" id="153_djokovic_backhand_2_down"]
 [ext_resource type="Animation" path="res://scenes/player/animations/djokovic_serve_2.res" id="154_djokovic_serve_2"]
 [ext_resource type="Animation" path="res://scenes/player/animations/djokovic_serve_2_bounce.res" id="155_djokovic_serve_2_bounce"]
 [ext_resource type="Animation" path="res://scenes/player/animations/tiafoe_forehand_2.res" id="156_tiafoe_forehand_2"]
@@ -326,9 +313,6 @@
 [ext_resource type="Animation" path="res://scenes/player/animations/running_forehand.res" id="237_running_forehand"]
 [ext_resource type="Animation" path="res://scenes/player/animations/running_forehand_down.res" id="238_running_forehand_down"]
 [ext_resource type="Animation" path="res://scenes/player/animations/running_forehand_up.res" id="239_running_forehand_up"]
-[ext_resource type="Animation" path="res://scenes/player/animations/running_backhand.res" id="240_running_backhand"]
-[ext_resource type="Animation" path="res://scenes/player/animations/running_backhand_down.res" id="241_running_backhand_down"]
-[ext_resource type="Animation" path="res://scenes/player/animations/running_backhand_up.res" id="242_running_backhand_up"]
 [ext_resource type="Animation" path="res://scenes/player/animations/mensik_forehand.res" id="243_mensik_forehand"]
 [ext_resource type="Animation" path="res://scenes/player/animations/mensik_forehand_down.res" id="244_mensik_forehand_down"]
 [ext_resource type="Animation" path="res://scenes/player/animations/mensik_forehand_up.res" id="245_mensik_forehand_up"]
@@ -660,10 +644,6 @@
 [ext_resource type="Animation" path="res://scenes/player/animations/mensik_forehand_3.res" id="571_mensik_forehand_3"]
 [ext_resource type="Animation" path="res://scenes/player/animations/mensik_forehand_3_down.res" id="572_mensik_forehand_3_down"]
 [ext_resource type="Animation" path="res://scenes/player/animations/mensik_forehand_3_up.res" id="573_mensik_forehand_3_up"]
-[ext_resource type="Animation" path="res://scenes/player/animations/rally_steps.res" id="d_rally_steps"]
-[ext_resource type="Animation" path="res://scenes/player/animations/rally_shuffle.res" id="d_rally_shuffle"]
-[ext_resource type="Animation" path="res://scenes/player/animations/beaten_standing.res" id="d_beaten_standing"]
-[ext_resource type="Animation" path="res://scenes/player/animations/beaten_running.res" id="d_beaten_running"]
 [ext_resource type="Animation" path="res://scenes/player/animations/running_forehand_2.res" id="d_running_forehand_2"]
 [ext_resource type="Animation" path="res://scenes/player/animations/running_forehand_2_down.res" id="d_running_forehand_2_down"]
 [ext_resource type="Animation" path="res://scenes/player/animations/running_forehand_2_up.res" id="d_running_forehand_2_up"]
@@ -676,9 +656,11 @@
 [ext_resource type="Animation" path="res://scenes/player/animations/running_backhand_2.res" id="d_running_backhand_2"]
 [ext_resource type="Animation" path="res://scenes/player/animations/running_backhand_2_down.res" id="d_running_backhand_2_down"]
 [ext_resource type="Animation" path="res://scenes/player/animations/running_backhand_2_up.res" id="d_running_backhand_2_up"]
+[ext_resource type="Animation" path="res://scenes/player/animations/feed_forehand.res" id="574_feed_forehand"]
 
 [resource]
 _data = {
+&"feed_forehand": ExtResource("574_feed_forehand"),
 &"running_forehand_2": ExtResource("d_running_forehand_2"),
 &"running_forehand_2_down": ExtResource("d_running_forehand_2_down"),
 &"running_forehand_2_up": ExtResource("d_running_forehand_2_up"),
@@ -691,10 +673,6 @@ _data = {
 &"running_backhand_2": ExtResource("d_running_backhand_2"),
 &"running_backhand_2_down": ExtResource("d_running_backhand_2_down"),
 &"running_backhand_2_up": ExtResource("d_running_backhand_2_up"),
-&"beaten_standing": ExtResource("d_beaten_standing"),
-&"beaten_running": ExtResource("d_beaten_running"),
-&"rally_steps": ExtResource("d_rally_steps"),
-&"rally_shuffle": ExtResource("d_rally_shuffle"),
 &"zverev_backhand_3": ExtResource("538_zverev_backhand_3"),
 &"zverev_backhand_3_down": ExtResource("539_zverev_backhand_3_down"),
 &"zverev_backhand_3_up": ExtResource("540_zverev_backhand_3_up"),
@@ -1032,9 +1010,6 @@ _data = {
 &"running_forehand": ExtResource("237_running_forehand"),
 &"running_forehand_down": ExtResource("238_running_forehand_down"),
 &"running_forehand_up": ExtResource("239_running_forehand_up"),
-&"running_backhand": ExtResource("240_running_backhand"),
-&"running_backhand_down": ExtResource("241_running_backhand_down"),
-&"running_backhand_up": ExtResource("242_running_backhand_up"),
 &"federer_backhand_one_handed_down": ExtResource("221_federer_backhand_one_handed_down"),
 &"federer_backhand_one_handed_up": ExtResource("222_federer_backhand_one_handed_up"),
 &"federer_forehand_down": ExtResource("225_federer_forehand_down"),
@@ -1100,9 +1075,6 @@ _data = {
 &"djokovic_forehand_2": ExtResource("148_djokovic_forehand_2"),
 &"djokovic_forehand_2_up": ExtResource("149_djokovic_forehand_2_up"),
 &"djokovic_forehand_2_down": ExtResource("150_djokovic_forehand_2_down"),
-&"djokovic_backhand_2": ExtResource("151_djokovic_backhand_2"),
-&"djokovic_backhand_2_up": ExtResource("152_djokovic_backhand_2_up"),
-&"djokovic_backhand_2_down": ExtResource("153_djokovic_backhand_2_down"),
 &"djokovic_serve_2": ExtResource("154_djokovic_serve_2"),
 &"djokovic_serve_2_bounce": ExtResource("155_djokovic_serve_2_bounce"),
 &"tiafoe_forehand_2": ExtResource("156_tiafoe_forehand_2"),
@@ -1150,14 +1122,7 @@ _data = {
 &"deminaur_serve_bounce": ExtResource("210_deminaur_serve_bounce"),
 &"deminaur_serve_2": ExtResource("211_deminaur_serve_2"),
 &"deminaur_serve_2_bounce": ExtResource("212_deminaur_serve_2_bounce"),
-&"backhand": ExtResource("15_backhand"),
-&"backhand_down": ExtResource("16_backhand_down"),
 &"backhand_slice": ExtResource("18_backhand_slice"),
-&"backhand_up": ExtResource("17_backhand_up"),
-&"forehand": ExtResource("11_forehand"),
-&"forehand_down": ExtResource("12_forehand_down"),
-&"forehand_open": ExtResource("14_forehand_open"),
-&"forehand_up": ExtResource("13_forehand_up"),
 &"idle": ExtResource("1_idle"),
 &"run": ExtResource("3_run"),
 &"run_backward": ExtResource("9_run_backward"),
@@ -1223,12 +1188,9 @@ _data = {
 &"zverev_forehand_drop_down": ExtResource("87_zverev_forehand_drop_down"),
 &"zverev_backhand_drop": ExtResource("88_zverev_backhand_drop"),
 &"zverev_backhand_drop_down": ExtResource("89_zverev_backhand_drop_down"),
-&"djokovic_forehand_closed": ExtResource("90_djokovic_forehand_closed"),
-&"djokovic_forehand_closed_down": ExtResource("91_djokovic_forehand_closed_down"),
-&"djokovic_forehand_closed_up": ExtResource("92_djokovic_forehand_closed_up"),
-&"djokovic_backhand_closed": ExtResource("93_djokovic_backhand_closed"),
-&"djokovic_backhand_closed_down": ExtResource("94_djokovic_backhand_closed_down"),
-&"djokovic_backhand_closed_up": ExtResource("95_djokovic_backhand_closed_up"),
+&"djokovic_forehand_4": ExtResource("90_djokovic_forehand_4"),
+&"djokovic_forehand_4_down": ExtResource("91_djokovic_forehand_4_down"),
+&"djokovic_forehand_5": ExtResource("92_djokovic_forehand_5"),
 &"sinner_serve": ExtResource("51_sinner_serve"),
 &"zverev_serve": ExtResource("52_zverev_serve"),
 &"jog": ExtResource("53_jog"),

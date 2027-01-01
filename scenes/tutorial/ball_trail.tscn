@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/tutorial/ball_trail.gd" id="1_trail"]
+
+[sub_resource type="Gradient" id="Gradient_line"]
+offsets = PackedFloat32Array(0, 0.75, 1)
+colors = PackedColorArray(1, 1, 1, 0.95, 1, 1, 1, 0.8, 1, 1, 1, 0)
+
+[node name="BallTrail" type="Node3D"]
+physics_interpolation_mode = 2
+process_priority = 100
+script = ExtResource("1_trail")
+
+[node name="Line" type="Trail3D" parent="."]
+lifetime = 5.0
+max_length = 200.0
+emitting = false
+min_section_length = 0.05
+width = 0.07
+color_gradient = SubResource("Gradient_line")

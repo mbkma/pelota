@@ -114,8 +114,10 @@ func _populate_option_buttons() -> void:
 			for i in _players.size():
 				if _players[i].is_retired == retired:
 					button.add_item(_players[i].full_name(), i)
-	_select_player(player_option_button, 0)
-	_select_player(opponent_option_button, 1)
+	# The user's own player stands first and goes before the favorite.
+	var favorite: int = 0 if _own_player else _players.find(FavoritePlayer.get_player())
+	_select_player(player_option_button, favorite)
+	_select_player(opponent_option_button, 1 if favorite == 0 else 0)
 
 
 ## Selects player `index` (of _players) in `button`: the heading is an item of the list, too, so the

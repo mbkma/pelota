@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://scenes/environments/venues/venue.gd" id="venue"]
 [ext_resource type="Texture2D" path="res://scenes/environments/venues/tour/towel.png" id="towel"]
+[ext_resource type="Resource" path="res://scenes/environments/venues/acoustics/hall.tres" id="acoustics"]
 
 [resource]
 script = ExtResource("venue")
@@ -17,6 +18,7 @@ court_bounce = 0.96
 temperature = 20.0
 wind = 0.0
 crowd_share = 0.9
+acoustics = ExtResource("acoustics")
 floodlight_position = Vector3(12.67, 20.77, 22.5)
 is_indoor = true
 is_court_painted = true

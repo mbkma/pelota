@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://dkonwbmg06m5n" path="res://scenes/player/player.tscn" id="1_player"]
+[ext_resource type="Script" path="res://scenes/tutorial/coach/coach.gd" id="2_coach"]
+[ext_resource type="Resource" path="res://scenes/tutorial/coach/coach.tres" id="3_data"]
+[ext_resource type="Script" path="res://scenes/tutorial/coach/coach_arm_modifier.gd" id="4_arm"]
+[ext_resource type="Script" path="res://scenes/tutorial/coach/coach_voice.gd" id="5_voice"]
+[ext_resource type="Resource" path="res://scenes/player/reactions/expressions/smile.tres" id="6_smile"]
+[ext_resource type="Resource" path="res://scenes/player/reactions/reactions/fist_pump.tres" id="7_fist"]
+[ext_resource type="Script" path="res://scenes/player/reactions/player_reaction.gd" id="8_reaction"]
+
+[node name="Coach" node_paths=PackedStringArray("arm", "voice") instance=ExtResource("1_player")]
+script = ExtResource("2_coach")
+arm = NodePath("CoachArmModifier")
+voice = NodePath("Voice")
+smile = ExtResource("6_smile")
+praise = Array[ExtResource("8_reaction")]([ExtResource("7_fist")])
+player_data = ExtResource("3_data")
+team_index = 1
+
+[node name="CoachArmModifier" type="SkeletonModifier3D" parent="."]
+script = ExtResource("4_arm")
+max_lean = 30.0
+
+[node name="Voice" type="AudioStreamPlayer" parent="."]
+bus = &"_Coach"
+script = ExtResource("5_voice")

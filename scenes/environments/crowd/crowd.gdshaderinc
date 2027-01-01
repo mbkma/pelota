@@ -57,6 +57,8 @@ const int PART_HAIR = 4;
 const int PART_CAP = 5;
 // Mean brightness of the textures of the top, the trousers and the hair: the clothes colors below are
 // what a spectator's clothes look like, whatever color they were painted in
+// Share of the spectators who surely come in white or light blue (see Venue.light_clothes)
+uniform float light_clothes = 0.0;
 uniform vec3 part_brightness = vec3(0.3, 0.2, 0.1);
 // The cap in the model's rest pose: middle of its edge, and half its width, height and length
 uniform vec3 cap_middle = vec3(0.0, 1.65, 0.0);
@@ -241,6 +243,8 @@ void fragment() {
 		color = CAP_COLORS[int(hash(look + 0.9) * 8.0) % 8];
 	} else if (part == PART_TOP && hash(look + 0.1) > KEEP_ORIGINAL_CHANCE) {
 		int choice = int(hash(look + 0.2) * float(TOP_COUNT)) % TOP_COUNT;
+		// The first eight are white and light blue.
+		choice = hash(look + 0.7) < light_clothes ? choice % 8 : choice;
 		color = tinted(color, TOP_COLORS[choice], part_brightness.x);
 	} else if (part == PART_BOTTOM && hash(look + 0.3) > KEEP_ORIGINAL_CHANCE) {
 		color = tinted(color, BOTTOM_COLORS[int(hash(look + 0.4) * 6.0) % 6], part_brightness.y);

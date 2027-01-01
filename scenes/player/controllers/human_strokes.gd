@@ -1,5 +1,5 @@
-## Pace and spin of the strokes and serves a human player hits, by its skills and before the timing
-## changes them (see HumanController). The ranges go from the weakest to the best stroke.
+## Pace and spin of the strokes and serves a human player hits, by its skills and before the load
+## changes them (see HumanShot). The ranges go from the weakest to the best stroke.
 class_name HumanStrokes
 extends Resource
 
@@ -17,8 +17,8 @@ const SPIN_SKILL_SHARE: Vector2 = Vector2(0.6, 1.1)
 const SKILL_CONTRAST: float = 2.4
 const AVERAGE_SKILL: float = 0.78
 
-# Rally speed, before the timing share: Hawk-Eye tracking of the Australian Open has rally balls
-# cross the net ~0.55 m above the cord and peak at ~1.7 m, which takes ~125-130 km/h off the
+# Rally speed, before the share of the load: Hawk-Eye tracking of the Australian Open has rally
+# balls cross the net ~0.55 m above the cord and peak at ~1.7 m, which takes ~125-130 km/h off the
 # racket with moderate topspin. A backhand is slower, ~108 km/h in ATP tracking.
 @export_group("Rally speed")
 @export_custom(PROPERTY_HINT_NONE, "suffix:m/s") var forehand_speed := Vector2(33.0, 38.0)
@@ -29,15 +29,14 @@ const AVERAGE_SKILL: float = 0.78
 ## Counts for the stamina a lob takes: how fast it flies follows from its height.
 @export_custom(PROPERTY_HINT_NONE, "suffix:m/s") var lob_speed: float = 16.0
 
-# Attack pace on top: a perfect forehand of the best player reaches 48 m/s (~173 km/h). Touch
-# shots have none.
+# Attack pace on top, by the load. Touch shots have none.
 @export_group("Attack pace")
 @export_custom(PROPERTY_HINT_NONE, "suffix:m/s") var forehand_attack := Vector2(7.0, 10.0)
 @export_custom(PROPERTY_HINT_NONE, "suffix:m/s") var backhand_attack := Vector2(6.0, 9.0)
 @export_custom(PROPERTY_HINT_NONE, "suffix:m/s") var slice_attack: float = 4.0
 
 @export_group("Serve")
-## Share of the perfectly timed flat serve speed (GameConstants.SERVE_SPEED) per serve type:
+## Share of the flat serve speed (GameConstants.SERVE_SPEED) per serve type:
 ## on average ~187 km/h flat, 168 km/h slice and 153 km/h kick.
 @export var serve_speed_share: Dictionary[ServeType, float] = {
 	ServeType.FLAT: 1.0,
@@ -83,22 +82,30 @@ func create_rally_stroke(
 	return stroke
 
 
-## Speed (km/h) of a well-timed rally stroke with full charge, forehand or backhand, by `skill01`
+## Speed (km/h) of a fully loaded rally stroke, forehand or backhand, by `skill01`
 func full_stroke_speed(is_backhand: bool, skill01: float) -> float:
 	var rally: Vector2 = backhand_speed if is_backhand else forehand_speed
 	var attack: Vector2 = backhand_attack if is_backhand else forehand_attack
-	return (_pace_by_skill(rally, skill01) + _pace_by_skill(attack, skill01)) * 3.6
+	var feel: HitFeel = HumanShot.FEEL
+	return (
+		(
+			_pace_by_skill(rally, skill01) * feel.speed.y
+			+ _pace_by_skill(attack, skill01) * feel.attack.y
+		)
+		* 3.6
+	)
 
 
-## Speed (km/h) of a well-timed flat first serve by `skill01`
+## Speed (km/h) of a fully loaded flat first serve by `skill01`
 func full_serve_speed(skill01: float) -> float:
-	return _by_skill(GameConstants.SERVE_SPEED, skill01) * 3.6
+	return _by_skill(GameConstants.SERVE_SPEED, skill01) * HumanShot.FEEL.serve_speed.y * 3.6
 
 
-## The perfectly timed serve of `player`; the second serve is slower.
+## The serve of `player`; the second serve is slower.
 func create_serve(player: Player, type: ServeType) -> Stroke:
 	var stroke := Stroke.new()
 	stroke.stroke_type = Stroke.StrokeType.SERVE
+	stroke.serve_type = type
 	stroke.stroke_power = (
 		_by_skill(GameConstants.SERVE_SPEED, player.stats.serve_power01()) * serve_speed_share[type]
 	)
@@ -136,8 +143,8 @@ func _set_smash(stroke: Stroke, stats: PlayerRuntimeStats) -> void:
 	stroke.stroke_spin = GameConstants.SMASH_SPIN
 
 
-## A lob starts as a high defensive one; charging it makes it lower, with topspin (see
-## HumanController).
+## A lob starts as a high defensive one; loading it makes it lower, with topspin (see
+## HumanShot).
 func _set_lob(stroke: Stroke, is_forehand: bool) -> void:
 	stroke.stroke_type = (
 		Stroke.StrokeType.FOREHAND_LOB if is_forehand else Stroke.StrokeType.BACKHAND_LOB

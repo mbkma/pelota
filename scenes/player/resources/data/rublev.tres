@@ -9,6 +9,8 @@
 [ext_resource type="PackedScene" uid="uid://cmqafhyy1gi46" path="res://assets/models/players/rublev/rublev.glb" id="20_body"]
 [ext_resource type="Resource" path="res://scenes/player/resources/return_styles/wide.tres" id="return_style"]
 [ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/rublev.tres" id="stroke_style"]
+[ext_resource type="Script" path="res://scenes/player/player_grunt.gd" id="grunt_script"]
+[ext_resource type="AudioStream" path="res://scenes/player/sounds/grunts/rublev.tres" id="grunt_sounds"]
 
 [sub_resource type="Resource" id="Resource_rublev_stats"]
 script = ExtResource("2")
@@ -32,6 +34,14 @@ focus = 77.0
 clutch = 78.0
 net_play = 64.0
 
+[sub_resource type="Resource" id="Resource_grunt"]
+script = ExtResource("grunt_script")
+sounds = ExtResource("grunt_sounds")
+pitch = 1.0
+share = 0.95
+serve_share = 0.8
+volume_db = 1.5
+
 [resource]
 script = ExtResource("1")
 first_name = "Andrey"
@@ -51,4 +61,5 @@ first_return_depth = 1.8
 second_return_depth = 0.8
 racket = ExtResource("3_c860u")
 name_call = ExtResource("2_qii1l")
+grunt = SubResource("Resource_grunt")
 fact = "His mother is a tennis coach and taught him to play."

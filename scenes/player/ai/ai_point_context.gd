@@ -157,9 +157,7 @@ func _init(target_player: Player, step: TrajectoryStep, opponent_memory: Opponen
 		var skill: float = target_player.stats.side_precision01(
 			player_stamina_ratio, is_return, ball_side == BallSide.BACKHAND
 		)
-		reading = ReadShot.LIMITS.read(
-			target_player, step, ContactWindow.STANDARD, skill, 1.0, false
-		)
+		reading = HumanShot.LIMITS.read(target_player, step, ContactWindow.STANDARD, skill, false)
 		if is_return:
 			return
 		var short: float = clampf(
@@ -178,7 +176,7 @@ func _init(target_player: Player, step: TrajectoryStep, opponent_memory: Opponen
 func hardship() -> float:
 	if not reading:
 		return 0.0
-	var neutral: float = ReadShot.LIMITS.neutral_limit
+	var neutral: float = HumanShot.LIMITS.neutral_limit
 	var hard: float = clampf(1.0 - maxf(reading.limit, 0.0) / (neutral * NEUTRAL_SHARE), 0.0, 1.0)
 	return hard * (1.0 - expected_high_ball)
 

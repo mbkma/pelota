@@ -204,17 +204,7 @@ markers = Dictionary[StringName, float]({
 &"grab": 0.66
 })
 
-[sub_resource type="Resource" id="beaten_standing"]
-script = ExtResource("2_clip")
-source = &"beaten_standing_built"
-name = &"beaten_standing"
-
-[sub_resource type="Resource" id="beaten_running"]
-script = ExtResource("2_clip")
-source = &"beaten_running_built"
-name = &"beaten_running"
-
 [resource]
 script = ExtResource("1_set")
 output_dir = "res://scenes/player/animations"
-clips = Array[ExtResource("2_clip")]([SubResource("walk"), SubResource("jog"), SubResource("run"), SubResource("walk_backward"), SubResource("run_backward"), SubResource("shuffle_left"), SubResource("shuffle_right"), SubResource("crossover_left"), SubResource("crossover_right"), SubResource("fist_pump"), SubResource("roar"), SubResource("hang_head"), SubResource("handshake"), SubResource("handshake_left"), SubResource("wave"), SubResource("lift_trophy"), SubResource("sit"), SubResource("sit_towel"), SubResource("kneel"), SubResource("stand_by"), SubResource("pick_up"), SubResource("take_ball"), SubResource("beaten_standing"), SubResource("beaten_running")])
+clips = Array[ExtResource("2_clip")]([SubResource("walk"), SubResource("jog"), SubResource("run"), SubResource("walk_backward"), SubResource("run_backward"), SubResource("shuffle_left"), SubResource("shuffle_right"), SubResource("crossover_left"), SubResource("crossover_right"), SubResource("fist_pump"), SubResource("roar"), SubResource("hang_head"), SubResource("handshake"), SubResource("handshake_left"), SubResource("wave"), SubResource("lift_trophy"), SubResource("sit"), SubResource("sit_towel"), SubResource("kneel"), SubResource("stand_by"), SubResource("pick_up"), SubResource("take_ball")])

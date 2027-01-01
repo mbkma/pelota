@@ -1,10 +1,10 @@
 ## Keyboard, in one of two layouts picked in the input options (see Layout). WASD or the arrow
-## keys give the direction in both. Shift attacks and Space plays high (see ReadShot).
+## keys give the direction in both. Space plays high (see HumanShot).
 class_name KeyboardInput
 extends InputDevice
 
 enum Layout {
-	## WASD always moves the player, the mouse aims; left click topspin, right click slice,
+	## WASD moves the player, the mouse aims; left click topspin, right click slice,
 	## Q or middle click drop shot, F lob.
 	KEYBOARD_AND_MOUSE,
 	## WASD moves, and during a shot picks the aim zone; J topspin, K slice, L drop shot,
@@ -46,10 +46,7 @@ const KEYBOARD_LAYOUT_KEYS: Dictionary[Action, Key] = {
 	Action.LOB: KEY_I,
 }
 
-const MODIFIER_KEYS: Dictionary[Modifier, Key] = {
-	Modifier.ATTACK: KEY_SHIFT,
-	Modifier.HIGH: KEY_SPACE,
-}
+const HIGH_KEY: Key = KEY_SPACE
 
 ## Mouse motion (px, y down) since the previous poll
 var _mouse_motion: Vector2 = Vector2.ZERO
@@ -106,8 +103,8 @@ func _is_action_held(action: Action) -> bool:
 	)
 
 
-func _is_modifier_held(modifier: Modifier) -> bool:
-	return Input.is_physical_key_pressed(MODIFIER_KEYS[modifier])
+func _is_high_held() -> bool:
+	return Input.is_physical_key_pressed(HIGH_KEY)
 
 
 func _is_accept_held() -> bool:

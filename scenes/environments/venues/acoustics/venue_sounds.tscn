@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/environments/venues/acoustics/venue_sounds.gd" id="1_sounds"]
+
+[node name="VenueSounds" type="AudioStreamPlayer"]
+bus = &"SFX"
+script = ExtResource("1_sounds")

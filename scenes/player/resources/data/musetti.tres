@@ -17,6 +17,8 @@
 [ext_resource type="Resource" path="res://scenes/player/resources/return_styles/twirl.tres" id="return_style"]
 [ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/musetti.tres" id="stroke_style"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/faces/musetti.png" id="face"]
+[ext_resource type="Script" path="res://scenes/player/player_grunt.gd" id="grunt_script"]
+[ext_resource type="AudioStream" path="res://scenes/player/sounds/grunts/musetti.tres" id="grunt_sounds"]
 
 [sub_resource type="Resource" id="KitLogo_chest_left"]
 script = ExtResource("logo_script")
@@ -99,6 +101,14 @@ focus = 80.0
 clutch = 78.0
 net_play = 86.0
 
+[sub_resource type="Resource" id="Resource_grunt"]
+script = ExtResource("grunt_script")
+sounds = ExtResource("grunt_sounds")
+pitch = 1.0
+share = 0.8
+serve_share = 0.5
+volume_db = -1.0
+
 [resource]
 script = ExtResource("3_2fntj")
 first_name = "Lorenzo"
@@ -120,4 +130,5 @@ second_return_depth = 2.8
 racket = ExtResource("3_yvh2n")
 grip_color = Color(0.42, 0.63, 0.81, 1)
 name_call = ExtResource("2_2fntj")
+grunt = SubResource("Resource_grunt")
 fact = "He won the bronze medal at the Paris Olympics in 2024."

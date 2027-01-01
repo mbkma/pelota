@@ -79,6 +79,45 @@ func build_rows(geometry: FlatGeometry, tier: StadiumTier) -> void:
 			add_row_seats(tier, edge, row, aisles)
 
 
+## Low walls of `material`, `height` above the rows, up one side of every aisle of `tier`.
+func build_parapets(
+	geometry: FlatGeometry, tier: StadiumTier, material: String, height: float
+) -> void:
+	for edge in range(_shape.edge_count()).filter(_shape.builds):
+		var along: Vector2 = _shape.directions[edge]
+		var places: PackedFloat32Array = _aisles(tier, edge)
+		if _is_aisle_vertex(tier, edge):
+			places.append(0.0)
+		for t in places:
+			for row in tier.rows:
+				var sides: Array[PackedVector3Array] = []
+				for shift: float in [0.0, 0.1]:
+					var side: Vector2 = along * (AISLE_WIDTH * 0.5 + shift)
+					var near: Vector2 = _shape.on_edge(edge, t, tier.row_front(row)) + side
+					var far: Vector2 = _shape.on_edge(edge, t, tier.row_front(row + 1)) + side
+					var low: float = tier.row_height(row)
+					var high: float = tier.row_height(row + 1) if row + 1 < tier.rows else low
+					var corners := PackedVector3Array(
+						[
+							Vector3(near.x, low - 0.3, near.y),
+							Vector3(far.x, low - 0.3, far.y),
+							Vector3(far.x, high + height, far.y),
+							Vector3(near.x, low + height, near.y),
+						]
+					)
+					sides.append(corners)
+				var out := Vector3(along.x, 0.0, along.y)
+				var a: PackedVector3Array = sides[0]
+				var b: PackedVector3Array = sides[1]
+				geometry.quad(_materials[material], a[0], a[1], a[2], a[3], -out)
+				geometry.quad(_materials[material], b[0], b[1], b[2], b[3], out)
+				geometry.quad(_materials[material], a[3], a[2], b[2], b[3], Vector3.UP)
+				if row == 0:
+					geometry.quad(
+						_materials[material], a[0], b[0], b[3], a[3], -_shape.outward(edge)
+					)
+
+
 ## Closes the ends of a tier built along the sides only (see StadiumShape.sides_only) with walls
 ## down to the ground.
 func close_ends(geometry: FlatGeometry, tier: StadiumTier, material: String) -> void:

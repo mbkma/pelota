@@ -4,6 +4,7 @@
 [ext_resource type="Material" path="res://scenes/environments/venues/australian_open/materials/court_inside.tres" id="court"]
 [ext_resource type="Material" path="res://scenes/environments/venues/australian_open/materials/court_around.tres" id="surround"]
 [ext_resource type="Texture2D" path="res://scenes/environments/venues/australian_open/towel.png" id="towel"]
+[ext_resource type="Resource" path="res://scenes/environments/venues/acoustics/grand.tres" id="acoustics"]
 
 [resource]
 script = ExtResource("venue")
@@ -21,6 +22,7 @@ court_bounce = 1.02
 altitude = 30.0
 temperature = 30.0
 wind = 1.6
+acoustics = ExtResource("acoustics")
 court_material = ExtResource("court")
 surround_material = ExtResource("surround")
 drawn_court_color = Color(0.07, 0.27, 0.58, 1)

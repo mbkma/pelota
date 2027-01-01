@@ -1,7 +1,6 @@
 ## Shows what a player feels after a point: how it ended, how important it was and the player's
 ## state of mind (see PlayerMentalState) decide whether the player clenches the fist, roars, looks
-## at the strings or hangs the head. One beaten by an ace or a winner straightens up out of its
-## stance, or runs out, and turns away. The look on the face goes along (see FaceModifier).
+## at the strings or hangs the head. The look on the face goes along (see FaceModifier).
 class_name PlayerReactions
 extends Node
 
@@ -22,11 +21,6 @@ extends Node
 ## Confidence (see PlayerMentalState) below which a player who loses an important point is dejected
 ## rather than annoyed
 @export_range(0.0, 1.0, 0.05) var dejected_confidence: float = 0.5
-@export_group("Beaten")
-## Moving faster than this (m/s) as the point ends, a beaten player was running for the ball
-@export_range(0.0, 6.0, 0.1, "suffix:m/s") var running_speed: float = 1.2
-## It runs out until it is this slow (m/s) before it lets the arms and the head drop
-@export_range(0.0, 6.0, 0.1, "suffix:m/s") var run_out_speed: float = 2.0
 
 ## Number of reactions so far: a newer one takes over
 var _count: int = 0
@@ -36,34 +30,15 @@ var _last: PlayerReaction
 ## Reacts to the point of `report`; `won` tells whether the player won it.
 func react_to(report: PointReport, won: bool) -> void:
 	var mood: int = _mood_of_winner(report) if won else _mood_of_loser(report)
-	if mood == -1:
-		return
-	var was_running: bool = _speed() > running_speed
-	var count: int = _count
-	await get_tree().create_timer(randf_range(delay.x, delay.y), false).timeout
-	while mood == PlayerReaction.Mood.BEATEN and _is_running_out():
-		await get_tree().physics_frame
-	if count == _count:
-		show_mood(
-			mood as PlayerReaction.Mood,
-			PlayerReaction.Before.RUNNING if was_running else PlayerReaction.Before.STANDING
-		)
+	if mood != -1:
+		await get_tree().create_timer(randf_range(delay.x, delay.y), false).timeout
+		show_mood(mood as PlayerReaction.Mood)
 
 
-## Shows one of the reactions of `mood` that goes on from what the player did `before`, not the last
-## one again if there is another.
-func show_mood(
-	mood: PlayerReaction.Mood, before: PlayerReaction.Before = PlayerReaction.Before.ANYTHING
-) -> void:
+## Shows one of the reactions of `mood`, not the last one again if there is another.
+func show_mood(mood: PlayerReaction.Mood) -> void:
 	var fitting: Array[PlayerReaction] = reactions.filter(
-		func(reaction: PlayerReaction) -> bool:
-			return (
-				reaction.mood == mood
-				and (
-					before == PlayerReaction.Before.ANYTHING
-					or reaction.before in [PlayerReaction.Before.ANYTHING, before]
-				)
-			)
+		func(reaction: PlayerReaction) -> bool: return reaction.mood == mood
 	)
 	if fitting.size() > 1:
 		fitting.erase(_last)
@@ -131,19 +106,10 @@ func _mood_of_loser(report: PointReport) -> int:
 			return PlayerReaction.Mood.DEJECTION
 		return PlayerReaction.Mood.ANNOYANCE
 	if not report.is_error():
-		return PlayerReaction.Mood.BEATEN
+		return -1
 	var chance: float = lerpf(
 		annoyance_chance.x, annoyance_chance.y, 1.0 - mind.pressure_modifier()
 	)
 	if report.ending == PointReport.Ending.DOUBLE_FAULT:
 		chance += 0.25
 	return PlayerReaction.Mood.ANNOYANCE if randf() < chance else -1
-
-
-## Whether the player still runs on, or ends its stroke for the ball it did not get.
-func _is_running_out() -> bool:
-	return _speed() > run_out_speed or model.animator.get_stroke_share() > 0.5
-
-
-func _speed() -> float:
-	return Vector2(player.velocity.x, player.velocity.z).length()

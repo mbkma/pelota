@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://scenes/environments/venues/venue.gd" id="venue"]
 [ext_resource type="Texture2D" path="res://scenes/environments/venues/tour/towel.png" id="towel"]
 [ext_resource type="PackedScene" path="res://scenes/environments/venues/practice/cameras.tscn" id="cameras"]
+[ext_resource type="Resource" path="res://scenes/environments/venues/acoustics/training.tres" id="acoustics"]
 
 [resource]
 script = ExtResource("venue")
@@ -15,6 +16,7 @@ day_light_path = "res://scenes/environments/venues/practice/light/day.lmbake"
 boards_path = "res://scenes/environments/us_open/tour_logos.png"
 towel = ExtResource("towel")
 press_share = 0.0
+acoustics = ExtResource("acoustics")
 is_practice = true
 camera_places = ExtResource("cameras")
 drawn_court_color = Color(0.33, 0.5, 0.2, 1)

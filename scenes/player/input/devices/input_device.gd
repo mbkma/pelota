@@ -12,35 +12,33 @@ enum Action {
 	LOB,
 }
 
-## Held with a stroke button, says what the player wants from the shot (see ReadShot).
-enum Modifier {
-	ATTACK,
-	HIGH,
-}
-
 ## How the device aims a shot or serve (see HumanController).
 enum AimMode {
-	## The direction aims; a push sets where the aim goes, kept while a stick springs back.
+	## A push of the direction aims, kept while a stick springs back.
 	STICK,
-	## A pointer (the mouse) moves the aim; the direction keeps moving the player.
+	## A pointer (the mouse) moves the aim.
 	POINTER,
-	## The direction held picks one of nine zones: left, middle or right, short, middle or deep.
+	## A push of the direction picks one of nine zones: left, middle or right, short, middle or deep.
 	ZONES,
 }
 
 ## Device id meaning "no device": the player is AI controlled.
 const NO_DEVICE_ID: int = -1
+## Stands for the button that plays high (see is_high_held) among those ignored, the actions
+const HIGH: int = -1
 
 ## Direction lengths below this are treated as neutral.
 const DEADZONE: float = 0.2
 
-## Whether nothing the device does counts, as while a menu is open over an online match
+## Whether nothing the device does counts, as while a menu is open over an online match or after a
+## point (see PlaySession.locks_input)
 var is_muted: bool = false
+## Buttons pressed while it was muted and not let go since (see _counts)
+var _ignored: Dictionary[int, bool] = {}
 
 var _held: Array[bool] = []
 var _previously_held: Array[bool] = []
-var _modifiers_held: Array[bool] = [false, false]
-var _modifiers_previously_held: Array[bool] = [false, false]
+var _high_held: bool = false
 var _accept_held: bool = false
 var _accept_previously_held: bool = false
 ## Pointer motion of this frame (see get_pointer_motion)
@@ -70,15 +68,23 @@ static func get_connected_device_ids() -> Array[int]:
 func poll() -> void:
 	for action in Action.values():
 		_previously_held[action] = _held[action]
-		_held[action] = not is_muted and _is_action_held(action)
-	for modifier in Modifier.values():
-		_modifiers_previously_held[modifier] = _modifiers_held[modifier]
-		_modifiers_held[modifier] = not is_muted and _is_modifier_held(modifier)
+		_held[action] = _counts(action, _is_action_held(action), _ignored)
+	_high_held = _counts(HIGH, _is_high_held(), _ignored)
 	_accept_previously_held = _accept_held
 	_accept_held = _is_accept_held()
 	_pointer_motion = _take_pointer_motion()
 	if is_muted:
 		_pointer_motion = Vector2.ZERO
+
+
+## Whether a button that is down or not (`is_down`) counts. One pressed while the device is muted is
+## `ignored` until it is let go, so that it does nothing as the device is heard again.
+func _counts(button: int, is_down: bool, ignored: Dictionary[int, bool]) -> bool:
+	if not is_down:
+		ignored.erase(button)
+	elif is_muted:
+		ignored[button] = true
+	return is_down and not ignored.has(button)
 
 
 ## Reads the input events the device needs beyond the polled state (e.g. mouse motion).
@@ -104,12 +110,9 @@ func is_action_just_pressed(action: Action) -> bool:
 	return _held[action] and not _previously_held[action]
 
 
-func is_modifier_held(modifier: Modifier) -> bool:
-	return _modifiers_held[modifier]
-
-
-func is_modifier_just_pressed(modifier: Modifier) -> bool:
-	return _modifiers_held[modifier] and not _modifiers_previously_held[modifier]
+## Whether the button is held that, with a stroke button, plays high and heavy (see HumanShot).
+func is_high_held() -> bool:
+	return _high_held
 
 
 ## Whether the menu confirm button was pressed this frame.
@@ -144,7 +147,7 @@ func vibrate(_weak_magnitude: float, _strong_magnitude: float, _duration: float)
 @abstract func _is_accept_held() -> bool
 
 
-func _is_modifier_held(_modifier: Modifier) -> bool:
+func _is_high_held() -> bool:
 	return false
 
 

@@ -14,6 +14,8 @@
 [ext_resource type="Resource" path="res://scenes/player/resources/return_styles/sway.tres" id="return_style"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/faces/trungelliti.png" id="face"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/eyes/brown.png" id="eyes"]
+[ext_resource type="Script" path="res://scenes/player/player_grunt.gd" id="grunt_script"]
+[ext_resource type="AudioStream" path="res://scenes/player/sounds/grunts/breath_heavy.tres" id="grunt_sounds"]
 
 [sub_resource type="Resource" id="Resource_7ja2k"]
 script = ExtResource("2_1o242")
@@ -73,6 +75,14 @@ focus = 74.0
 clutch = 74.0
 net_play = 67.0
 
+[sub_resource type="Resource" id="Resource_grunt"]
+script = ExtResource("grunt_script")
+sounds = ExtResource("grunt_sounds")
+pitch = 1.06
+share = 0.7
+serve_share = 0.85
+volume_db = -2.0
+
 [resource]
 script = ExtResource("3_be547")
 first_name = "Marco"
@@ -91,4 +101,5 @@ first_return_depth = 2.8
 second_return_depth = 1.8
 racket = ExtResource("3_vsfc8")
 name_call = ExtResource("2_be547")
+grunt = SubResource("Resource_grunt")
 fact = "In 2018 he drove 1,000 km to Paris with his grandmother for a late place in the French Open, and won his match."

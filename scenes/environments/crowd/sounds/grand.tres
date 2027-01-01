@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="CrowdAudioConfig" format=3]
+
+[ext_resource type="Script" path="res://scenes/environments/crowd/crowd_audio_config.gd" id="config"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/crowd/grand_idle_01.ogg" id="grand_idle_01"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/crowd/grand_idle_02.ogg" id="grand_idle_02"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/crowd/grand_idle_03.ogg" id="grand_idle_03"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/crowd/grand_changeover.ogg" id="grand_changeover"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/crowd/grand_short_01.ogg" id="grand_short_01"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/crowd/grand_short_02.ogg" id="grand_short_02"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/crowd/grand_short_03.ogg" id="grand_short_03"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/crowd/grand_short_04.ogg" id="grand_short_04"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/crowd/grand_short_05.ogg" id="grand_short_05"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/crowd/grand_medium_01.ogg" id="grand_medium_01"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/crowd/grand_medium_02.ogg" id="grand_medium_02"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/crowd/grand_medium_03.ogg" id="grand_medium_03"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/crowd/grand_medium_04.ogg" id="grand_medium_04"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/crowd/grand_medium_05.ogg" id="grand_medium_05"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/crowd/grand_big_01.ogg" id="grand_big_01"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/crowd/grand_big_02.ogg" id="grand_big_02"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/crowd/grand_big_03.ogg" id="grand_big_03"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/crowd/grand_big_04.ogg" id="grand_big_04"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/crowd/grand_big_05.ogg" id="grand_big_05"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/crowd/grand_gasp_01.ogg" id="grand_gasp_01"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/crowd/grand_gasp_02.ogg" id="grand_gasp_02"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/crowd/grand_gasp_03.ogg" id="grand_gasp_03"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/crowd/grand_gasp_04.ogg" id="grand_gasp_04"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/crowd/grand_ooh_01.ogg" id="grand_ooh_01"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/crowd/grand_ooh_02.ogg" id="grand_ooh_02"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/crowd/grand_ooh_03.ogg" id="grand_ooh_03"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/crowd/grand_ooh_04.ogg" id="grand_ooh_04"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/crowd/grand_groan_01.ogg" id="grand_groan_01"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/crowd/grand_groan_02.ogg" id="grand_groan_02"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/crowd/grand_groan_03.ogg" id="grand_groan_03"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/crowd/grand_groan_04.ogg" id="grand_groan_04"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/crowd/shush_01.ogg" id="shush_01"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/crowd/shush_02.ogg" id="shush_02"]
+
+[resource]
+script = ExtResource("config")
+idle_sounds = Array[AudioStream]([ExtResource("grand_idle_01"), ExtResource("grand_idle_02"), ExtResource("grand_idle_03")])
+changeover_sound = ExtResource("grand_changeover")
+short_cheers = Array[AudioStream]([ExtResource("grand_short_01"), ExtResource("grand_short_02"), ExtResource("grand_short_03"), ExtResource("grand_short_04"), ExtResource("grand_short_05")])
+medium_cheers = Array[AudioStream]([ExtResource("grand_medium_01"), ExtResource("grand_medium_02"), ExtResource("grand_medium_03"), ExtResource("grand_medium_04"), ExtResource("grand_medium_05")])
+big_cheers = Array[AudioStream]([ExtResource("grand_big_01"), ExtResource("grand_big_02"), ExtResource("grand_big_03"), ExtResource("grand_big_04"), ExtResource("grand_big_05")])
+gasps = Array[AudioStream]([ExtResource("grand_gasp_01"), ExtResource("grand_gasp_02"), ExtResource("grand_gasp_03"), ExtResource("grand_gasp_04")])
+oohs = Array[AudioStream]([ExtResource("grand_ooh_01"), ExtResource("grand_ooh_02"), ExtResource("grand_ooh_03"), ExtResource("grand_ooh_04")])
+groans = Array[AudioStream]([ExtResource("grand_groan_01"), ExtResource("grand_groan_02"), ExtResource("grand_groan_03"), ExtResource("grand_groan_04")])
+shushes = Array[AudioStream]([ExtResource("shush_01"), ExtResource("shush_02")])

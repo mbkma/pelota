@@ -1,0 +1,6 @@
+[gd_resource type="Resource" script_class="HitFeel" format=3]
+
+[ext_resource type="Script" path="res://scenes/player/controllers/hit_feel.gd" id="1_feel"]
+
+[resource]
+script = ExtResource("1_feel")

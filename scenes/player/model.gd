@@ -156,6 +156,8 @@ var lunge_shift: Vector3 = Vector3.ZERO
 
 ## Look on the player's face, null for none (see PlayerReactions)
 var expression: FaceExpression = null
+## How far (0 to 1) the mouth is open to speak (see Coach)
+var speaking: float = 0.0
 ## Whether the player carries the racket in the other hand, e.g. to shake hands with the racket hand
 ## (see RacketGripModifier)
 var racket_in_other_hand: bool = false
@@ -735,7 +737,8 @@ func load_appearance(player_appearance: PlayerAppearance, worn: KitDesign = null
 	var eyes: StandardMaterial3D = eye_material.duplicate()
 	eyes.albedo_texture = appearance.eye_texture
 	_slot_mesh(&"Eyes").material_override = eyes
-	_dress(&"Hair", hair_material, {"hair_color": appearance.hair_color})
+	if _has_slot(&"Hair"):
+		_dress(&"Hair", hair_material, {"hair_color": appearance.hair_color})
 	if _has_slot(&"Eyebrows"):
 		_dress(
 			&"Eyebrows",

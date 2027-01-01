@@ -30,7 +30,7 @@ const DROP_ERROR_SPREAD_DEPTH: Vector2 = Vector2(1.6, 0.5)
 const DROP_NET_CHANCE: Vector2 = Vector2(0.3, 0.02)
 const DROP_NET_FROM_DEEP: float = 1.4
 const DROP_MIN_DEPTH: float = 1.2
-const SHOT_RISK: ShotRisk = preload("res://scenes/player/controllers/shot_risk.tres")
+const SHOT_RISK: ShotRisk = HumanShot.RISK
 
 ## Spread (standard deviation, m) of the landing point of a rally shot from no to full
 ## precision, across and along the court. The pros miss ~15% of their rally shots (Hawk-Eye tracking
@@ -151,7 +151,7 @@ static func build_stroke(context: AiPointContext, stroke_type: Stroke.StrokeType
 	stroke.stroke_spin = _shot_spin(context, normalized_target.x, stroke_type)
 	stroke.stroke_intent = context.intent
 	if context.reading:
-		stroke.choice = _choice(context.intent)
+		stroke.choose(_choice(context.intent))
 		if stroke.choice == Stroke.Choice.HIGH and not stroke.is_slice():
 			stroke.net_clearance = lerpf(
 				Player.STROKE_NET_CLEARANCE, SAFE_NET_CLEARANCE, context.hardship()
@@ -496,7 +496,7 @@ static func _apply_consistency_error(intended_target: Vector3, context: AiPointC
 		offset = Vector2(randfn(0.0, spread), randfn(0.0, spread))
 		# A serve that lands short has to be slow to clear the net: it is rather a little long.
 		if signf(offset.y) != signf(intended_target.z):
-			offset.y *= ReadShot.SERVE_SHORT_SHARE
+			offset.y *= HumanShot.SERVE_SHORT_SHARE
 	else:
 		var precision: float = stats.rally_precision01(
 			context.player_stamina_ratio, context.player.is_returning_serve(), context.is_volley()

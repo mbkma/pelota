@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" path="res://scenes/environments/venues/venue.gd" id="venue"]
 [ext_resource type="Texture2D" path="res://scenes/environments/venues/roland_garros/towel.png" id="towel"]
+[ext_resource type="Resource" path="res://scenes/environments/venues/acoustics/grand.tres" id="acoustics"]
+[ext_resource type="Resource" path="res://scenes/environments/venues/roland_garros/ball_kid_kit.tres" id="kit"]
 
 [resource]
 script = ExtResource("venue")
@@ -19,9 +21,15 @@ court_bounce = 1.03
 altitude = 40.0
 temperature = 20.0
 wind = 1.8
+acoustics = ExtResource("acoustics")
 drawn_court_color = Color(0.72, 0.36, 0.2, 1)
 drawn_surround_color = Color(0.68, 0.33, 0.18, 1)
 drawn_wall_color = Color(0.05, 0.2, 0.14, 1)
+props_path = "res://scenes/environments/venues/roland_garros/props"
+has_net_lights = false
+display_shift = 2.0
+ball_kid_kit = ExtResource("kit")
+light_clothes = 0.5
 prop_color = Color(0.05, 0.17, 0.12, 1)
 panel_color = Color(0.04, 0.16, 0.12, 1)
 panel_edge_color = Color(0.78, 0.36, 0.18, 1)

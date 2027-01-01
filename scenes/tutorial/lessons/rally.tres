@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="TutorialLesson" format=3]
+
+[ext_resource type="Script" path="res://scenes/tutorial/tutorial_lesson.gd" id="1_lesson"]
+[ext_resource type="Script" path="res://scenes/tutorial/hint/input_hint.gd" id="2_hint"]
+
+[sub_resource type="Resource" id="hint"]
+script = ExtResource("2_hint")
+button = 1
+aims = true
+
+[resource]
+script = ExtResource("1_lesson")
+kind = 5
+title = "Rally"
+goal = "Keep the rally going with any shot you like."
+hint = SubResource("hint")
+line = &"rally"
+successes = 10
+coach = Vector2(0, 12.6)
+bounces = PackedVector2Array(1, 8.3, -1, 8.3)
+speed = 17.5
+spin = Vector3(0, 0.5, 0)
+checks = Array[int]([0, 1, 2, 3])

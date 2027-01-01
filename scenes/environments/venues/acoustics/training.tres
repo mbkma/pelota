@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="VenueAcoustics" format=3]
+
+[ext_resource type="Script" path="res://scenes/environments/venues/acoustics/venue_acoustics.gd" id="acoustics"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/surroundings/training_ground.ogg" id="surroundings"]
+[ext_resource type="AudioStream" path="res://scenes/ball/sounds/fence.tres" id="wall"]
+
+[resource]
+script = ExtResource("acoustics")
+surroundings = ExtResource("surroundings")
+wall = ExtResource("wall")

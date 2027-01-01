@@ -12,6 +12,8 @@ signal on_ground
 signal on_net
 ## Emitted when the ball clips the net cord and still goes over
 signal on_net_cord
+## Emitted with the speed (m/s) the ball hit a wall or fence around the court with
+signal on_wall(speed: float)
 ## Emitted with where the ball ran into the net or clipped its cord, and the velocity it had
 signal struck_net(point: Vector3, impact: Vector3)
 
@@ -145,6 +147,8 @@ var bounces_since_stroke: int = 0
 var last_bounce_position: Vector3 = Vector3.ZERO
 ## Velocity the ball met the ground or the net with last
 var impact: Vector3 = Vector3.ZERO
+## Spin it had then (see `spin`)
+var impact_spin: Vector3 = Vector3.ZERO
 ## Seconds the AI reacts late to the last stroke (a disguised drop shot)
 var reaction_delay: float = 0.0
 ## How fast time passes for the ball since the last stroke: below 1 it flies the same way more
@@ -174,9 +178,11 @@ func _physics_process(delta: float) -> void:
 	delta *= flight_rate
 	var state := State.new(global_position, velocity, spin, _rolling, conditions.wind_now())
 	var velocity_before: Vector3 = velocity
+	var spin_before: Vector3 = spin
 	var event: StepEvent = _simulate_step(state, delta)
 	if event != StepEvent.NONE:
 		impact = velocity_before
+		impact_spin = spin_before
 
 	# Walls are the only obstacles left to the physics engine.
 	var collision: KinematicCollision3D = move_and_collide(state.position - global_position)
@@ -188,6 +194,8 @@ func _physics_process(delta: float) -> void:
 	_rolling = state.rolling
 	_turn(event, collision != null, delta)
 
+	if collision:
+		on_wall.emit(velocity_before.length())
 	match event:
 		StepEvent.BOUNCED, StepEvent.ROLLING_STARTED:
 			bounces_since_stroke += 1
@@ -240,11 +248,15 @@ func _turn(event: StepEvent, hit_wall: bool, delta: float) -> void:
 ## turns its top forward, backspin backward, and sidespin turns it about the vertical axis
 ## (the turning that makes the spin forces of _compute_spin_force). Faster balls turn faster.
 func _spin_angular_velocity(base_velocity: Vector3, spin_value: Vector3) -> Vector3:
-	var rate: float = (
-		SPIN_RATE_MAX
-		* lerpf(SPIN_RATE_SLOW_SHARE, 1.0, minf(base_velocity.length() / SPIN_RATE_FULL_SPEED, 1.0))
+	return (
+		(_sidespin_direction(base_velocity) * spin_value.y + Vector3.UP * spin_value.x)
+		* spin_rate(base_velocity.length())
 	)
-	return (_sidespin_direction(base_velocity) * spin_value.y + Vector3.UP * spin_value.x) * rate
+
+
+## How fast (rad/s) a ball with full spin turns that flies at `speed` (m/s).
+static func spin_rate(speed: float) -> float:
+	return SPIN_RATE_MAX * lerpf(SPIN_RATE_SLOW_SHARE, 1.0, minf(speed / SPIN_RATE_FULL_SPEED, 1.0))
 
 
 ## Angular velocity (rad/s) of a ball rolling on the ground with `base_velocity`.
@@ -560,6 +572,26 @@ func predict_trajectory(
 		var state := State.new(global_position, velocity, spin, _rolling, wind)
 		trajectory = _simulate(state, steps, time_step)
 	return trajectory
+
+
+## Points a ball hit from `start_position` flies through, one every `interval` seconds until it
+## touches the ground or the net, and the one there.
+func flight_points(
+	start_position: Vector3, start_velocity: Vector3, spin_value: Vector3, interval: float
+) -> PackedVector3Array:
+	var points := PackedVector3Array()
+	var state := State.new(start_position, start_velocity, spin_value, false, conditions.wind_now())
+	var until_next: float = 0.0
+	var time_step: float = GameConstants.TRAJECTORY_TIME_STEP
+	for _step in int(TRAJECTORY_MAX_TIME / time_step):
+		if until_next <= 0.0:
+			points.append(state.position)
+			until_next += interval
+		until_next -= time_step
+		if _simulate_step(state, time_step) != StepEvent.NONE:
+			break
+	points.append(state.position)
+	return points
 
 
 ## Where the ball bounces first since the last stroke, null if it is not predicted to.

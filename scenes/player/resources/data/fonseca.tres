@@ -17,6 +17,8 @@
 [ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/fonseca.tres" id="stroke_style"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/faces/fonseca.png" id="face"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/eyes/brown.png" id="eyes"]
+[ext_resource type="Script" path="res://scenes/player/player_grunt.gd" id="grunt_script"]
+[ext_resource type="AudioStream" path="res://scenes/player/sounds/grunts/held_attack.tres" id="grunt_sounds"]
 
 [sub_resource type="Resource" id="KitLogo_chest_left"]
 script = ExtResource("logo_script")
@@ -99,6 +101,14 @@ focus = 76.0
 clutch = 79.0
 net_play = 77.0
 
+[sub_resource type="Resource" id="Resource_grunt"]
+script = ExtResource("grunt_script")
+sounds = ExtResource("grunt_sounds")
+pitch = 1.06
+share = 0.8
+serve_share = 0.7
+volume_db = 1.0
+
 [resource]
 script = ExtResource("3_4af6x")
 first_name = "Joao"
@@ -117,4 +127,5 @@ first_return_depth = 2.0
 second_return_depth = 0.9
 racket = ExtResource("3_rb0ht")
 name_call = ExtResource("2_4af6x")
+grunt = SubResource("Resource_grunt")
 fact = "He comes from Rio de Janeiro and won the junior US Open in 2023."

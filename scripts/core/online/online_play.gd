@@ -16,7 +16,7 @@ signal opponent_ready
 signal state_received(state: OnlineState)
 signal serve_received(hit: OnlineHit)
 signal hit_received(hit: OnlineHit)
-signal bounce_received(at: Vector3, impact: Vector3, clipped_net: bool)
+signal bounce_received(at: Vector3, impact: Vector3, spin: Vector3, clipped_net: bool)
 
 enum Phase {
 	OFFLINE,
@@ -34,7 +34,7 @@ const NOBODY_ANSWERED: String = "Nobody answered. Check the code and try again."
 const OPPONENT_LEFT: String = "Your opponent has left."
 const VERSIONS_DIFFER: String = "Your game is version %s, your friend's is version %s."
 ## Raised whenever the messages change: only games that send the same ones play with each other.
-const PROTOCOL: int = 1
+const PROTOCOL: int = 2
 const PORT: int = 24870
 ## Ports tried from PORT on, if other programs use them
 const PORT_COUNT: int = 5
@@ -261,9 +261,9 @@ func send_hit(hit: OnlineHit) -> void:
 		_receive_hit.rpc(hit.to_floats())
 
 
-func send_bounce(at: Vector3, impact: Vector3, clipped_net: bool) -> void:
+func send_bounce(at: Vector3, impact: Vector3, spin: Vector3, clipped_net: bool) -> void:
 	if is_playing():
-		_receive_bounce.rpc(at, impact, clipped_net)
+		_receive_bounce.rpc(at, impact, spin, clipped_net)
 
 
 ## Messages: only the opponent sends them, and only what fits is taken.
@@ -358,9 +358,9 @@ func _receive_hit(floats: PackedFloat32Array) -> void:
 
 
 @rpc("any_peer", "call_remote", "reliable")
-func _receive_bounce(at: Vector3, impact: Vector3, clipped_net: bool) -> void:
-	if is_playing() and at.is_finite() and impact.is_finite():
-		bounce_received.emit(at, impact, clipped_net)
+func _receive_bounce(at: Vector3, impact: Vector3, spin: Vector3, clipped_net: bool) -> void:
+	if is_playing() and at.is_finite() and impact.is_finite() and spin.is_finite():
+		bounce_received.emit(at, impact, spin.clamp(-Vector3.ONE, Vector3.ONE), clipped_net)
 
 
 ## Connection

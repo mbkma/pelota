@@ -1,0 +1,186 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/menus/first_start/first_start_menu.gd" id="1_menu"]
+[ext_resource type="PackedScene" uid="uid://3ma2valdq8kk" path="res://scenes/ui/game_logo.tscn" id="2_logo"]
+
+[sub_resource type="StyleBoxFlat" id="list"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.141, 0.102, 0.188, 0.55)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxEmpty" id="focus"]
+
+[sub_resource type="StyleBoxFlat" id="chosen"]
+bg_color = Color(0.933, 0.843, 0.553, 0.16)
+border_width_left = 4
+border_color = Color(1, 0.714, 0.196, 1)
+
+[sub_resource type="StyleBoxFlat" id="hovered"]
+bg_color = Color(0.933, 0.843, 0.553, 0.08)
+
+[node name="FirstStartMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+
+[node name="VBox" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -640.0
+offset_top = 66.0
+offset_right = -120.0
+offset_bottom = 700.0
+grow_horizontal = 0
+theme_override_constants/separation = 6
+
+[node name="GameLogo" parent="VBox" instance=ExtResource("2_logo")]
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+alignment = 0
+
+[node name="LanguageStep" type="VBoxContainer" parent="VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="VBox/LanguageStep"]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+theme_override_font_sizes/font_size = 30
+text = "Language"
+vertical_alignment = 1
+
+[node name="Languages" type="VBoxContainer" parent="VBox/LanguageStep"]
+unique_name_in_owner = true
+auto_translate_mode = 2
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="English" type="Button" parent="VBox/LanguageStep/Languages"]
+layout_mode = 2
+theme_type_variation = &"MenuEntry"
+text = "English"
+alignment = 0
+
+[node name="German" type="Button" parent="VBox/LanguageStep/Languages"]
+layout_mode = 2
+theme_type_variation = &"MenuEntry"
+text = "Deutsch"
+alignment = 0
+
+[node name="Spanish" type="Button" parent="VBox/LanguageStep/Languages"]
+layout_mode = 2
+theme_type_variation = &"MenuEntry"
+text = "Español"
+alignment = 0
+
+[node name="French" type="Button" parent="VBox/LanguageStep/Languages"]
+layout_mode = 2
+theme_type_variation = &"MenuEntry"
+text = "Français"
+alignment = 0
+
+[node name="PlayerStep" type="VBoxContainer" parent="VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="VBox/PlayerStep"]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+theme_override_font_sizes/font_size = 30
+text = "Your Favorite Player"
+vertical_alignment = 1
+
+[node name="PlayerList" type="ItemList" parent="VBox/PlayerStep"]
+unique_name_in_owner = true
+auto_translate_mode = 2
+custom_minimum_size = Vector2(0, 520)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.933, 0.843, 0.553, 1)
+theme_override_colors/font_hovered_color = Color(0.933, 0.843, 0.553, 1)
+theme_override_colors/font_selected_color = Color(1, 0.714, 0.196, 1)
+theme_override_colors/font_hovered_selected_color = Color(1, 0.714, 0.196, 1)
+theme_override_colors/guide_color = Color(0, 0, 0, 0)
+theme_override_constants/v_separation = 10
+theme_override_constants/h_separation = 14
+theme_override_font_sizes/font_size = 28
+theme_override_styles/panel = SubResource("list")
+theme_override_styles/focus = SubResource("focus")
+theme_override_styles/hovered = SubResource("hovered")
+theme_override_styles/selected = SubResource("chosen")
+theme_override_styles/selected_focus = SubResource("chosen")
+theme_override_styles/hovered_selected = SubResource("chosen")
+theme_override_styles/hovered_selected_focus = SubResource("chosen")
+theme_override_styles/cursor = SubResource("focus")
+theme_override_styles/cursor_unfocused = SubResource("focus")
+allow_reselect = true
+
+[node name="PlayerLabel" type="Label" parent="VBox/PlayerStep"]
+unique_name_in_owner = true
+auto_translate_mode = 2
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+vertical_alignment = 1
+
+[node name="ChooseButton" type="Button" parent="VBox/PlayerStep"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"MenuEntry"
+theme_override_colors/font_hover_color = Color(1, 0.714, 0.196, 1)
+theme_override_colors/font_focus_color = Color(1, 0.714, 0.196, 1)
+text = "Continue"
+alignment = 0
+
+[node name="TutorialStep" type="VBoxContainer" parent="VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="VBox/TutorialStep"]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+theme_override_font_sizes/font_size = 30
+text = "Play the tutorial?"
+vertical_alignment = 1
+
+[node name="Text" type="Label" parent="VBox/TutorialStep"]
+custom_minimum_size = Vector2(520, 110)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "A coach shows you all the basics on the court. You find it under How to Play at any time."
+autowrap_mode = 3
+
+[node name="TutorialButton" type="Button" parent="VBox/TutorialStep"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"MenuEntry"
+theme_override_colors/font_hover_color = Color(1, 0.714, 0.196, 1)
+theme_override_colors/font_focus_color = Color(1, 0.714, 0.196, 1)
+text = "Play Tutorial"
+alignment = 0
+
+[node name="LaterButton" type="Button" parent="VBox/TutorialStep"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"MenuEntry"
+theme_override_colors/font_hover_color = Color(1, 0.714, 0.196, 1)
+theme_override_colors/font_focus_color = Color(1, 0.714, 0.196, 1)
+text = "Maybe Later"
+alignment = 0

@@ -6,6 +6,8 @@ extends Node3D
 @export var mesh: Mesh
 ## Where each stands (x, z), how big it is (z) and how far it is turned (w, radians)
 @export var places := PackedVector4Array()
+## Whether it stands at the court, where the probes of the baked light are
+@export var is_at_court: bool = false
 
 
 func _ready() -> void:
@@ -23,6 +25,8 @@ func _ready() -> void:
 		multimesh.set_instance_color(i, Color(shade, shade, shade * 0.95))
 	var instances := MultiMeshInstance3D.new()
 	instances.multimesh = multimesh
-	# Out in the open the sky lights them; the probes of the baked light are all at the court.
-	instances.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+	# Out in the open the sky lights them.
+	instances.gi_mode = (
+		GeometryInstance3D.GI_MODE_DYNAMIC if is_at_court else GeometryInstance3D.GI_MODE_DISABLED
+	)
 	add_child(instances)

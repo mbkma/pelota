@@ -15,6 +15,8 @@
 [ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/fritz.tres" id="stroke_style"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/faces/griekspoor.png" id="face"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/eyes/bluegreen.png" id="eyes"]
+[ext_resource type="Script" path="res://scenes/player/player_grunt.gd" id="grunt_script"]
+[ext_resource type="AudioStream" path="res://scenes/player/sounds/grunts/exhale.tres" id="grunt_sounds"]
 
 [sub_resource type="Resource" id="Resource_40utd"]
 script = ExtResource("2_o0ym0")
@@ -75,6 +77,14 @@ focus = 72.0
 clutch = 75.0
 net_play = 76.0
 
+[sub_resource type="Resource" id="Resource_grunt"]
+script = ExtResource("grunt_script")
+sounds = ExtResource("grunt_sounds")
+pitch = 1.05
+share = 0.5
+serve_share = 0.65
+volume_db = -3.0
+
 [resource]
 script = ExtResource("3_wo3sy")
 first_name = "Tallon"
@@ -94,3 +104,4 @@ first_return_depth = 2.0
 second_return_depth = 1.1
 racket = ExtResource("3_6x2ty")
 name_call = ExtResource("2_wo3sy")
+grunt = SubResource("Resource_grunt")

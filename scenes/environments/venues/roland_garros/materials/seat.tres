@@ -6,7 +6,7 @@
 [resource]
 resource_name = "seat"
 vertex_color_use_as_albedo = true
-albedo_color = Color(0.52, 0.33, 0.2, 1)
+albedo_color = Color(0.72, 0.6, 0.43, 1)
 roughness_texture = ExtResource("1_roughness")
 normal_enabled = true
 normal_scale = 0.5

@@ -9,11 +9,12 @@
 [ext_resource type="PackedScene" uid="uid://3ma2valdq8kk" path="res://scenes/ui/game_logo.tscn" id="7_logo"]
 [ext_resource type="PackedScene" uid="uid://daeh1yeyax474" path="res://scenes/ui/music/music_director.tscn" id="8_music"]
 [ext_resource type="PackedScene" uid="uid://c3j4t2lmd1ysn" path="res://scenes/menus/main_menu/menu_background.tscn" id="9_background"]
-[ext_resource type="PackedScene" uid="uid://bdf7ax5oi54kv" path="res://scenes/menus/tutorial_menu/tutorial_menu.tscn" id="10_tutorial"]
+[ext_resource type="PackedScene" path="res://scenes/menus/first_start/first_start_menu.tscn" id="10_first"]
 [ext_resource type="PackedScene" path="res://scenes/menus/player_select_menu/training_select_menu.tscn" id="11_training_select"]
 [ext_resource type="PackedScene" path="res://scenes/menus/player_select_menu/tournament_select_menu.tscn" id="12_tournament_select"]
 [ext_resource type="PackedScene" path="res://scenes/menus/modes_menu/modes_menu.tscn" id="13_modes"]
 [ext_resource type="PackedScene" path="res://scenes/menus/online_menu/online_menu.tscn" id="15_online"]
+[ext_resource type="PackedScene" path="res://scenes/tools/debug_tools_menu/debug_tools_menu.tscn" id="16_debug_tools"]
 
 [sub_resource type="Animation" id="1"]
 resource_name = "Intro"
@@ -329,7 +330,9 @@ player_select_packed_scene = ExtResource("6_psel")
 music_director_scene = ExtResource("8_music")
 modes_packed_scene = ExtResource("13_modes")
 online_packed_scene = ExtResource("15_online")
-tutorial_packed_scene = ExtResource("10_tutorial")
+first_start_packed_scene = ExtResource("10_first")
+debug_tools_packed_scene = ExtResource("16_debug_tools")
+tutorial_scene_path = "res://scenes/tutorial/tutorial.tscn"
 training_select_packed_scene = ExtResource("11_training_select")
 training_scene_path = "res://scenes/training/training.tscn"
 tournament_select_packed_scene = ExtResource("12_tournament_select")
@@ -446,7 +449,15 @@ alignment = 0
 theme_type_variation = &"MenuEntry"
 alignment = 0
 
-[node name="ExitButton" parent="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer" index="8"]
+[node name="DebugButton" type="Button" parent="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer" index="8"]
+theme_type_variation = &"MenuEntry"
+alignment = 0
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+text = "Debug"
+
+[node name="ExitButton" parent="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer" index="9"]
 theme_type_variation = &"MenuEntry"
 alignment = 0
 
@@ -470,3 +481,4 @@ metadata/_edit_lock_ = true
 [connection signal="pressed" from="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer/ModesButton" to="." method="_on_modes_button_pressed"]
 [connection signal="pressed" from="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer/HowToPlayButton" to="." method="_on_how_to_play_button_pressed"]
 [connection signal="pressed" from="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer/UpdateButton" to="." method="_on_update_button_pressed"]
+[connection signal="pressed" from="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer/DebugButton" to="." method="_on_debug_button_pressed"]

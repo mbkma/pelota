@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="TutorialLesson" format=3]
+
+[ext_resource type="Script" path="res://scenes/tutorial/tutorial_lesson.gd" id="1_lesson"]
+[ext_resource type="Script" path="res://scenes/tutorial/hint/input_hint.gd" id="2_hint"]
+
+[sub_resource type="Resource" id="hint"]
+script = ExtResource("2_hint")
+button = 1
+aims = true
+
+[resource]
+script = ExtResource("1_lesson")
+title = "Aiming"
+goal = "Hold the button and push to the left or to the right. Hit the mat."
+hint = SubResource("hint")
+line = &"aim"
+successes = 3
+bounces = PackedVector2Array(1.5, 8, -1.5, 8)
+speed = 14.0
+spin = Vector3(0, 0.4, 0)
+zone = Rect2(0.4, 6.0, 3.7, 5.885)
+coach = Vector2(0, 8.5)

@@ -56,8 +56,6 @@ const FAST_BALL_SPEED: Vector2 = Vector2(13.0, 20.0)
 const FAST_BALL_CONTROL_LOSS: Vector2 = Vector2(0.7, 0.35)
 ## Share of the control a deep, fast or early taken ball takes away that a lob gets back
 const LOB_RELIEF: float = 0.6
-## Share of the control a shot loses that asks for a lot more than the ball allows (see ReadShot)
-const STRAIN_CONTROL_LOSS: float = 0.7
 ## Above 1 the control of a smash falls faster than its positioning
 const SMASH_CONTROL_EXPONENT: float = 1.5
 ## Share of its pace a smash from deep in the court keeps
@@ -71,24 +69,13 @@ static func apply(
 	stroke: Stroke, player: Player, positioning_quality: float, readiness: float
 ) -> void:
 	var ball: Ball = player.ball
-	if stroke.is_smash():
-		# A smash forgives nothing: out of position it loses its pace and its direction.
-		var smash_control: float = pow(positioning_quality, SMASH_CONTROL_EXPONENT)
-		stroke.stroke_power *= lerpf(1.0, DEEP_SMASH_PACE, deep_smash_share(ball.global_position.z))
-		_apply_control(stroke, ball, smash_control, 1.0 - deep_smash_share(ball.global_position.z))
-		return
-	if stroke.is_volley():
-		var put_away_share: float = volley_put_away_share(ball.global_position.y)
-		_apply_volley_contact(stroke, ball)
-		_apply_control(stroke, ball, positioning_quality, put_away_share)
-		return
-
-	if stroke.is_read:
-		# The ball has had its say (see BallLimits): an attack keeps its pace and misses instead.
-		var loss: float = 0.0
-		if stroke.choice != Stroke.Choice.ATTACK:
-			loss = STRAIN_CONTROL_LOSS * stroke.strain
-		_apply_control(stroke, ball, positioning_quality * (1.0 - loss), 1.0)
+	if stroke.is_volley() or stroke.is_read:
+		# A smash forgives nothing: out of position it loses its pace and its direction. For a
+		# groundstroke the ball has had its say (see BallLimits): one that asks for too much keeps the
+		# pace it was hit with and misses instead.
+		var exponent: float = SMASH_CONTROL_EXPONENT if stroke.is_smash() else 1.0
+		var share: float = _take_pace(stroke, ball.global_position, ball.velocity.length())
+		_apply_control(stroke, ball, pow(positioning_quality, exponent), share)
 		return
 
 	var stamina: float = player.get_stamina_ratio()
@@ -108,6 +95,13 @@ static func apply(
 	attack_share *= lerpf(1.0, LATE_ATTACK_SHARE, ContactWindow.late_share(stroke.earliness))
 	stroke.stroke_power += ball.velocity.length() * EARLY_PACE_TRANSFER * early * control
 	_apply_control(stroke, ball, control, attack_share)
+
+
+## Gives `stroke` of a human player the pace and spin it has when the racket meets a ball of
+## `ball_speed` (m/s) cleanly at `contact`.
+static func apply_clean(stroke: Stroke, contact: Vector3, ball_speed: float) -> void:
+	var share: float = _take_pace(stroke, contact, ball_speed)
+	stroke.stroke_power += stroke.attack_power * share
 
 
 ## Positioning quality in [0, 1] for a ball passing `contact_distance` meters off the swing's
@@ -153,13 +147,25 @@ static func _fast_ball_control_loss(player: Player) -> float:
 	return pace * lerpf(FAST_BALL_CONTROL_LOSS.x, FAST_BALL_CONTROL_LOSS.y, precision)
 
 
+## Changes the pace of a volley or a smash by where it is met and how fast the ball comes. Returns
+## the share of the attack pace that place allows.
+static func _take_pace(stroke: Stroke, contact: Vector3, ball_speed: float) -> float:
+	if stroke.is_smash():
+		var deep: float = deep_smash_share(contact.z)
+		stroke.stroke_power *= lerpf(1.0, DEEP_SMASH_PACE, deep)
+		return 1.0 - deep
+	if stroke.is_volley():
+		_apply_volley_contact(stroke, contact.y, ball_speed)
+		return volley_put_away_share(contact.y)
+	return 1.0
+
+
 ## A volley is a short punch without a backswing: its pace is mostly the incoming ball's pace
 ## sent back. A ball below the net cord has to be lifted, so it is played slower and with more
 ## backspin; a high ball is hit flatter.
-static func _apply_volley_contact(stroke: Stroke, ball: Ball) -> void:
-	var contact_height: float = ball.global_position.y
+static func _apply_volley_contact(stroke: Stroke, contact_height: float, ball_speed: float) -> void:
 	var transfer: float = DROP_VOLLEY_PACE_TRANSFER if stroke.is_drop() else VOLLEY_PACE_TRANSFER
-	stroke.stroke_power += ball.velocity.length() * transfer
+	stroke.stroke_power += ball_speed * transfer
 	var lift: float = clampf(
 		inverse_lerp(LOW_VOLLEY_HEIGHT, Ball.NET_CENTER_HEIGHT, contact_height), 0.0, 1.0
 	)

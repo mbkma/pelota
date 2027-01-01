@@ -13,6 +13,8 @@
 [ext_resource type="PackedScene" uid="uid://dr3bkrpj220hh" path="res://assets/models/players/generic_b/generic_b.glb" id="7_3o0xa"]
 [ext_resource type="Resource" path="res://scenes/player/resources/return_styles/sway.tres" id="return_style"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/faces/plain/generic_b.png" id="plain_face"]
+[ext_resource type="Script" path="res://scenes/player/player_grunt.gd" id="grunt_script"]
+[ext_resource type="AudioStream" path="res://scenes/player/sounds/grunts/held_attack.tres" id="grunt_sounds"]
 
 [sub_resource type="Resource" id="Resource_bqa7c"]
 script = ExtResource("2_wf53u")
@@ -71,6 +73,14 @@ focus = 75.0
 clutch = 75.0
 net_play = 75.0
 
+[sub_resource type="Resource" id="Resource_grunt"]
+script = ExtResource("grunt_script")
+sounds = ExtResource("grunt_sounds")
+pitch = 1.05
+share = 0.8
+serve_share = 0.75
+volume_db = -3.0
+
 [resource]
 script = ExtResource("3_q1xqq")
 first_name = "Jaume"
@@ -89,3 +99,4 @@ first_return_depth = 1.9
 second_return_depth = 1.0
 racket = ExtResource("3_iuea6")
 name_call = ExtResource("2_q1xqq")
+grunt = SubResource("Resource_grunt")

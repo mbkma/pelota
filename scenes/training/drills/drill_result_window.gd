@@ -34,6 +34,7 @@ func show_result(drill: Drill, points: int, is_record: bool, next_drill: Drill) 
 	_chosen = false
 	title = drill.title
 	var medal: Drill.Medal = drill.medal_for(points)
+	_medal_icon.show()
 	_medal_icon.medal = medal
 	_points_label.text = Drill.points_text(points)
 	_record_label.text = (
@@ -59,6 +60,20 @@ func show_result(drill: Drill, points: int, is_record: bool, next_drill: Drill) 
 	# After the window has taken the focus from what is behind it
 	await get_tree().process_frame
 	(_next_button if next_drill and medal != Drill.Medal.NONE else _again_button).grab_focus()
+
+
+## Opens the window with the result of a game with a partner.
+func show_game_result(drill: Drill, own: int, partner: int) -> void:
+	_chosen = false
+	title = drill.title
+	_medal_icon.hide()
+	_points_label.text = "%d : %d" % [own, partner]
+	_record_label.text = tr("You won the game!") if own > partner else tr("Your partner won")
+	_goal_label.text = ""
+	_next_button.hide()
+	show()
+	await get_tree().process_frame
+	_again_button.grab_focus()
 
 
 ## Shows the result of the drill of a season's training week: it is not repeated.

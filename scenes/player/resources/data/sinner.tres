@@ -9,6 +9,8 @@
 [ext_resource type="PackedScene" uid="uid://bru1or8wq1aud" path="res://assets/models/players/sinner/sinner.glb" id="20_body"]
 [ext_resource type="Resource" uid="uid://b2lg67qebbxj" path="res://scenes/player/resources/stroke_styles/sinner.tres" id="30_strokes"]
 [ext_resource type="Resource" path="res://scenes/player/resources/return_styles/sway.tres" id="return_style"]
+[ext_resource type="Script" path="res://scenes/player/player_grunt.gd" id="grunt_script"]
+[ext_resource type="AudioStream" path="res://scenes/player/sounds/grunts/sinner.tres" id="grunt_sounds"]
 
 [sub_resource type="Resource" id="Resource_sinner_stats"]
 script = ExtResource("2")
@@ -32,6 +34,14 @@ focus = 90.0
 clutch = 87.0
 net_play = 79.0
 
+[sub_resource type="Resource" id="Resource_grunt"]
+script = ExtResource("grunt_script")
+sounds = ExtResource("grunt_sounds")
+pitch = 1.0
+share = 0.55
+serve_share = 0.35
+volume_db = -2.0
+
 [resource]
 script = ExtResource("1")
 first_name = "Jannik"
@@ -50,4 +60,5 @@ first_return_depth = 1.9
 second_return_depth = 1.0
 racket = ExtResource("3_3i8a4")
 name_call = ExtResource("2_u52eo")
+grunt = SubResource("Resource_grunt")
 fact = "He was one of Italy's best young ski racers before he left home at 13 to play tennis."

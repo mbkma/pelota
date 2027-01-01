@@ -15,6 +15,8 @@
 [ext_resource type="Texture2D" path="res://assets/textures/players/faces/fils.png" id="face"]
 [ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/fils.tres" id="fils_style"]
 [ext_resource type="Resource" path="res://scenes/player/resources/return_styles/sway.tres" id="return_style"]
+[ext_resource type="Script" path="res://scenes/player/player_grunt.gd" id="grunt_script"]
+[ext_resource type="AudioStream" path="res://scenes/player/sounds/grunts/fils.tres" id="grunt_sounds"]
 
 [sub_resource type="Resource" id="Resource_flp8t"]
 script = ExtResource("2_dsyfm")
@@ -78,6 +80,14 @@ focus = 80.0
 clutch = 82.0
 net_play = 84.0
 
+[sub_resource type="Resource" id="Resource_grunt"]
+script = ExtResource("grunt_script")
+sounds = ExtResource("grunt_sounds")
+pitch = 1.0
+share = 0.8
+serve_share = 0.7
+volume_db = 1.0
+
 [resource]
 script = ExtResource("3_huo4d")
 first_name = "Arthur"
@@ -97,3 +107,4 @@ first_return_depth = 2.6
 second_return_depth = 1.4
 racket = ExtResource("3_nvf54")
 name_call = ExtResource("2_huo4d")
+grunt = SubResource("Resource_grunt")

@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="TutorialLesson" format=3]
+
+[ext_resource type="Script" path="res://scenes/tutorial/tutorial_lesson.gd" id="1_lesson"]
+[ext_resource type="Script" path="res://scenes/tutorial/hint/input_hint.gd" id="2_hint"]
+[ext_resource type="Script" path="res://scenes/training/drills/drill_choice.gd" id="3_choice"]
+
+[sub_resource type="Resource" id="hint"]
+script = ExtResource("2_hint")
+button = 2
+
+[sub_resource type="Resource" id="answer"]
+script = ExtResource("3_choice")
+shot = 4
+
+[resource]
+script = ExtResource("1_lesson")
+title = "Slice"
+goal = "Press slice."
+hint = SubResource("hint")
+line = &"own_slice"
+successes = 2
+bounces = PackedVector2Array(1.5, 8.2, -1.5, 8.2)
+speed = 17.5
+spin = Vector3(0, 0.5, 0)
+answer = SubResource("answer")
+shows_trail = true

@@ -72,6 +72,10 @@ func _show_drill(drill: Drill) -> void:
 	_best.text = (
 		tr("Best result: %s") % Drill.points_text(best) if best > 0 else tr("Not played yet")
 	)
+	if drill.kind == Drill.Kind.HITTING:
+		_best.text = (tr("Longest rally: %d") % best) if best > 0 else tr("Not played yet")
+	_best.visible = drill.kind != Drill.Kind.POINTS
+	_medals.visible = not drill.is_partner_practice()
 	for goal: MedalGoal in _medals.get_children():
 		goal.show_goal(drill, best)
 

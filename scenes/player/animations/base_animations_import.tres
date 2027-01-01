@@ -15,36 +15,6 @@ source = &"ready_built"
 name = &"ready"
 loop = true
 
-[sub_resource type="Resource" id="return_sway"]
-script = ExtResource("2_clip")
-source = &"return_sway_built"
-name = &"return_sway"
-loop = true
-
-[sub_resource type="Resource" id="return_twirl"]
-script = ExtResource("2_clip")
-source = &"return_twirl_built"
-name = &"return_twirl"
-loop = true
-
-[sub_resource type="Resource" id="return_wide"]
-script = ExtResource("2_clip")
-source = &"return_wide_built"
-name = &"return_wide"
-loop = true
-
-[sub_resource type="Resource" id="return_tall"]
-script = ExtResource("2_clip")
-source = &"return_tall_built"
-name = &"return_tall"
-loop = true
-
-[sub_resource type="Resource" id="rally_hop"]
-script = ExtResource("2_clip")
-source = &"rally_hop_built"
-name = &"rally_hop"
-loop = true
-
 [sub_resource type="Resource" id="split_step"]
 script = ExtResource("2_clip")
 source = &"split_step_built"
@@ -81,69 +51,6 @@ start_time = 0.55
 markers = Dictionary[StringName, float]({
 &"hit": 0.725,
 &"swing": 0.644
-})
-
-[sub_resource type="Resource" id="forehand"]
-script = ExtResource("2_clip")
-source = &"forehand_built"
-name = &"forehand"
-markers = Dictionary[StringName, float]({
-&"hit": 1.45,
-&"swing": 1.325
-})
-
-[sub_resource type="Resource" id="forehand_down"]
-script = ExtResource("2_clip")
-source = &"forehand_down_built"
-name = &"forehand_down"
-markers = Dictionary[StringName, float]({
-&"hit": 1.45,
-&"swing": 1.325
-})
-
-[sub_resource type="Resource" id="forehand_up"]
-script = ExtResource("2_clip")
-source = &"forehand_up_built"
-name = &"forehand_up"
-markers = Dictionary[StringName, float]({
-&"hit": 1.45,
-&"swing": 1.325
-})
-
-[sub_resource type="Resource" id="forehand_open"]
-script = ExtResource("2_clip")
-source = &"forehand_open"
-name = &"forehand_open"
-markers = Dictionary[StringName, float]({
-&"hit": 1.0,
-&"swing": 0.867
-})
-
-[sub_resource type="Resource" id="backhand"]
-script = ExtResource("2_clip")
-source = &"backhand_built"
-name = &"backhand"
-markers = Dictionary[StringName, float]({
-&"hit": 1.362,
-&"swing": 1.215
-})
-
-[sub_resource type="Resource" id="backhand_down"]
-script = ExtResource("2_clip")
-source = &"backhand_down_built"
-name = &"backhand_down"
-markers = Dictionary[StringName, float]({
-&"hit": 1.362,
-&"swing": 1.215
-})
-
-[sub_resource type="Resource" id="backhand_up"]
-script = ExtResource("2_clip")
-source = &"backhand_up_built"
-name = &"backhand_up"
-markers = Dictionary[StringName, float]({
-&"hit": 1.362,
-&"swing": 1.215
 })
 
 [sub_resource type="Resource" id="backhand_slice"]
@@ -254,61 +161,7 @@ markers = Dictionary[StringName, float]({
 &"swing": 0.78
 })
 
-[sub_resource type="Resource" id="djokovic_forehand_closed"]
-script = ExtResource("2_clip")
-source = &"djokovic_forehand_closed_built"
-name = &"djokovic_forehand_closed"
-markers = Dictionary[StringName, float]({
-&"hit": 1.12,
-&"swing": 0.98
-})
-
-[sub_resource type="Resource" id="djokovic_forehand_closed_down"]
-script = ExtResource("2_clip")
-source = &"djokovic_forehand_closed_down_built"
-name = &"djokovic_forehand_closed_down"
-markers = Dictionary[StringName, float]({
-&"hit": 1.12,
-&"swing": 0.98
-})
-
-[sub_resource type="Resource" id="djokovic_forehand_closed_up"]
-script = ExtResource("2_clip")
-source = &"djokovic_forehand_closed_up_built"
-name = &"djokovic_forehand_closed_up"
-markers = Dictionary[StringName, float]({
-&"hit": 1.12,
-&"swing": 0.98
-})
-
-[sub_resource type="Resource" id="djokovic_backhand_closed"]
-script = ExtResource("2_clip")
-source = &"djokovic_backhand_closed_built"
-name = &"djokovic_backhand_closed"
-markers = Dictionary[StringName, float]({
-&"hit": 1.172,
-&"swing": 1.0
-})
-
-[sub_resource type="Resource" id="djokovic_backhand_closed_down"]
-script = ExtResource("2_clip")
-source = &"djokovic_backhand_closed_down_built"
-name = &"djokovic_backhand_closed_down"
-markers = Dictionary[StringName, float]({
-&"hit": 1.172,
-&"swing": 1.0
-})
-
-[sub_resource type="Resource" id="djokovic_backhand_closed_up"]
-script = ExtResource("2_clip")
-source = &"djokovic_backhand_closed_up_built"
-name = &"djokovic_backhand_closed_up"
-markers = Dictionary[StringName, float]({
-&"hit": 1.172,
-&"swing": 1.0
-})
-
 [resource]
 script = ExtResource("1_set")
 output_dir = "res://scenes/player/animations"
-clips = Array[ExtResource("2_clip")]([SubResource("idle"), SubResource("ready"), SubResource("return_sway"), SubResource("return_twirl"), SubResource("return_wide"), SubResource("return_tall"), SubResource("rally_hop"), SubResource("split_step"), SubResource("serve_bounce"), SubResource("serve"), SubResource("smash"), SubResource("forehand"), SubResource("forehand_down"), SubResource("forehand_up"), SubResource("forehand_open"), SubResource("backhand"), SubResource("backhand_down"), SubResource("backhand_up"), SubResource("backhand_slice"), SubResource("backhand_slice_down"), SubResource("forehand_volley"), SubResource("forehand_volley_down"), SubResource("forehand_volley_up"), SubResource("backhand_volley"), SubResource("backhand_volley_down"), SubResource("backhand_volley_up"), SubResource("forehand_drop"), SubResource("forehand_drop_down"), SubResource("backhand_drop"), SubResource("backhand_drop_down"), SubResource("djokovic_forehand_closed"), SubResource("djokovic_forehand_closed_down"), SubResource("djokovic_forehand_closed_up"), SubResource("djokovic_backhand_closed"), SubResource("djokovic_backhand_closed_down"), SubResource("djokovic_backhand_closed_up")])
+clips = Array[ExtResource("2_clip")]([SubResource("idle"), SubResource("ready"), SubResource("split_step"), SubResource("serve_bounce"), SubResource("serve"), SubResource("smash"), SubResource("backhand_slice"), SubResource("backhand_slice_down"), SubResource("forehand_volley"), SubResource("forehand_volley_down"), SubResource("forehand_volley_up"), SubResource("backhand_volley"), SubResource("backhand_volley_down"), SubResource("backhand_volley_up"), SubResource("forehand_drop"), SubResource("forehand_drop_down"), SubResource("backhand_drop"), SubResource("backhand_drop_down")])

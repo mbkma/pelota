@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Drill" format=3]
+
+[ext_resource type="Script" uid="uid://bypwjb0gkpv72" path="res://scenes/training/drills/drill.gd" id="1_drill"]
+
+[resource]
+script = ExtResource("1_drill")
+id = &"game_to_ten"
+title = "Game to Ten"
+goal = "You feed the ball, and your partner plays it back nicely. From then on every shot is allowed."
+tip = "Don't go for the winner with the first ball: play yourself into the better position, and attack the short ball."
+kind = 7
+start = Vector2(0, 12.6)
+machine = Vector2(-7.5, 15)
+target_points = 10

@@ -1,0 +1,61 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/tools/debug_tools_menu/debug_tools_menu.gd" id="1_menu"]
+[ext_resource type="PackedScene" uid="uid://3ma2valdq8kk" path="res://scenes/ui/game_logo.tscn" id="2_logo"]
+
+[node name="DebugToolsMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+animation_viewer_scene_path = "res://scenes/tools/animation_viewer/animation_viewer.tscn"
+
+[node name="VBox" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -640.0
+offset_top = 66.0
+offset_right = -120.0
+offset_bottom = 700.0
+grow_horizontal = 0
+theme_override_constants/separation = 6
+
+[node name="GameLogo" parent="VBox" instance=ExtResource("2_logo")]
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+alignment = 0
+
+[node name="Title" type="Label" parent="VBox"]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+theme_override_font_sizes/font_size = 30
+text = "Debug"
+vertical_alignment = 1
+
+[node name="AnimationViewerButton" type="Button" parent="VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"MenuEntry"
+text = "Animation Viewer"
+alignment = 0
+
+[node name="PerformanceButton" type="Button" parent="VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"MenuEntry"
+text = "Performance Overlay"
+alignment = 0
+
+[node name="BackButton" type="Button" parent="VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"MenuEntry"
+text = "Back"
+alignment = 0

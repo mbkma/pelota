@@ -32,10 +32,8 @@ const COVER_NET_DEPTH: float = 8.5
 const STROLL_SPEED_FACTOR: float = 0.3
 ## Share of the top speed a player steps in at to return a serve
 const RETURN_STEP_FACTOR: float = 0.4
-## A human direction at most this far (cosine) off the way to the ball runs there; within
-## SPOT_RADIUS (m) of the spot the player stays on it whatever the direction.
+## A human direction at most this far (cosine) off the way to the ball runs there.
 const SPOT_HEADING: float = 0.5
-const SPOT_RADIUS: float = 0.6
 ## Share of the top speed a human direction still gets passing the ideal position.
 const PASSING_SPEED_FACTOR: float = 0.3
 
@@ -156,7 +154,23 @@ func get_stroke_indicator_quality() -> Variant:
 	return null
 
 
-## Whether the aim marker should be highlighted (e.g. perfectly timed stroke)
+## How far the pace of the stroke is loaded, in [0, 1], shown by the size of the stroke indicator
+func get_stroke_indicator_load() -> float:
+	return 0.0
+
+
+## The shot being prepared as it would fly if the stroke button were let go now and the racket met
+## the ball cleanly, null while there is none
+func get_planned_shot() -> Stroke:
+	return null
+
+
+## How good that shot would be, in [0, 1]
+func get_planned_quality() -> float:
+	return 0.0
+
+
+## Whether the aim marker should be highlighted (e.g. cleanly timed stroke)
 func is_aim_marker_highlighted() -> bool:
 	return false
 
@@ -419,19 +433,6 @@ func _guided_direction(given: Vector3, is_ball_incoming: bool) -> Vector3:
 		player.return_position.leave()
 		return _slowed_at_ideal_position(given)
 	return _own_move_direction(COVER_SPEED_FACTOR)
-
-
-## The direction `given` by a human while the player has a spot to meet the ball at: heading there
-## it runs to the spot and brakes in time, instead of running past the ball.
-func _direction_to_spot(given: Vector3) -> Vector3:
-	var spot: Variant = player.get_movement_target()
-	if spot == null:
-		return given
-	var offset: Vector3 = spot - player.global_position
-	offset.y = 0.0
-	if offset.length() > SPOT_RADIUS and offset.normalized().dot(given.normalized()) < SPOT_HEADING:
-		return given
-	return player.compute_move_dir(given.length())
 
 
 ## The direction `given` by a human, slowed on its way to the ideal position (at any depth of its

@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="TutorialLesson" format=3]
+
+[ext_resource type="Script" path="res://scenes/tutorial/tutorial_lesson.gd" id="1_lesson"]
+[ext_resource type="Script" path="res://scenes/tutorial/hint/input_hint.gd" id="2_hint"]
+[ext_resource type="Script" path="res://scenes/training/drills/drill_choice.gd" id="3_choice"]
+
+[sub_resource type="Resource" id="hint"]
+script = ExtResource("2_hint")
+button = 3
+hold_time = 0.2
+
+[sub_resource type="Resource" id="answer"]
+script = ExtResource("3_choice")
+shot = 8
+
+[resource]
+script = ExtResource("1_lesson")
+title = "Drop Shot"
+goal = "Press drop shot, and land the ball on the mat."
+hint = SubResource("hint")
+line = &"own_drop"
+successes = 2
+bounces = PackedVector2Array(1.4, 7.2, -1.4, 7.2)
+speed = 16.0
+spin = Vector3(0, 0.5, 0)
+answer = SubResource("answer")
+zone = Rect2(-4.115, 0.3, 8.23, 6.0)
+shows_trail = true

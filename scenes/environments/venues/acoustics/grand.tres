@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="VenueAcoustics" format=3]
+
+[ext_resource type="Script" path="res://scenes/environments/venues/acoustics/venue_acoustics.gd" id="acoustics"]
+[ext_resource type="Resource" path="res://scenes/environments/crowd/sounds/grand.tres" id="crowd"]
+[ext_resource type="AudioStream" path="res://scenes/ball/sounds/wall.tres" id="wall"]
+
+[sub_resource type="AudioEffectReverb" id="echo"]
+resource_name = "CourtEcho"
+predelay_msec = 75.0
+predelay_feedback = 0.12
+room_size = 0.85
+damping = 0.55
+hipass = 0.35
+dry = 1.0
+wet = 0.14
+
+[resource]
+script = ExtResource("acoustics")
+crowd = ExtResource("crowd")
+echo = SubResource("echo")
+wall = ExtResource("wall")

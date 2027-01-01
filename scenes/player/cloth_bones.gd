@@ -1,7 +1,7 @@
 ## Hangs the loose hems of the player's shirt, sleeves and shorts from the bones the bodies have
 ## along them (see pelota-files/tools/blender/cloth_fit.py): they fall down, swing with the body and
-## lie on it. The collision capsules under this node are the parts of the body, each as big as the
-## BodyCapsule of its name that was measured on the player.
+## lie on it. So does the ponytail of a ball girl. The collision capsules under this node are the
+## parts of the body, each as big as the BodyCapsule of its name that was measured on the player.
 ## Comes last of the skeleton modifiers, as the cloth lies on the pose the body ends up in.
 class_name ClothBones
 extends SpringBoneSimulator3D
@@ -9,6 +9,7 @@ extends SpringBoneSimulator3D
 const SHIRT: StringName = &"shirt"
 const SHORTS: StringName = &"shorts"
 const SLEEVE: StringName = &"sleeve"
+const PONYTAIL: StringName = &"tail"
 ## A chain of cloth bones: cloth_<part>_<chain>_<joint>.<side>
 const CHAIN_NAME: String = "cloth_%s_%d_%d.%s"
 const SIDES: Array[String] = ["L", "R"]
@@ -16,11 +17,13 @@ const SIDES: Array[String] = ["L", "R"]
 @export var shirt: ClothHang
 @export var shorts: ClothHang
 @export var sleeves: ClothHang
+@export var ponytail: ClothHang
 ## The parts of the body each piece lies on
 @export var under_shirt: Array[SpringBoneCollisionCapsule3D] = []
 @export var under_shorts: Array[SpringBoneCollisionCapsule3D] = []
 @export var under_left_sleeve: Array[SpringBoneCollisionCapsule3D] = []
 @export var under_right_sleeve: Array[SpringBoneCollisionCapsule3D] = []
+@export var under_ponytail: Array[SpringBoneCollisionCapsule3D] = []
 
 
 ## Moves to the body of `skeleton` and hangs its cloth.
@@ -34,6 +37,7 @@ func hang_on(skeleton: Skeleton3D) -> void:
 	for side: String in SIDES:
 		_hang(skeleton, SHIRT, side, shirt, under_shirt)
 		_hang(skeleton, SHORTS, side, shorts, under_shorts)
+		_hang(skeleton, PONYTAIL, side, ponytail, under_ponytail)
 		_hang(
 			skeleton,
 			SLEEVE,

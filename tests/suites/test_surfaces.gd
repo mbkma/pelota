@@ -21,6 +21,10 @@ func test_every_surface_is_complete() -> void:
 			check(surface.get(property) != null, "%s has a %s" % [surface.display_name, property])
 		for property in ["bounce_sound", "step_sound", "slide_sound"]:
 			check(surface.get(property) != null, "%s has a %s" % [surface.display_name, property])
+		check(
+			surface.type != CourtSurface.Type.CLAY or surface.scuff_sound != null,
+			"a foot that brakes on clay does not sound like one that slides"
+		)
 		var stats := PlayerStatsProfile.new()
 		for stat in surface.specialist_stats:
 			check(stats.get(stat) != null, "%s is a stat" % stat)
@@ -67,22 +71,38 @@ func test_shoes_grip_less_on_clay() -> void:
 func test_which_surfaces_keep_marks() -> void:
 	var court: Court = load("res://scenes/court/court.tscn").instantiate()
 	add_child(court)
-	court.marks.add_ball_mark(Vector3.ZERO, RALLY_IMPACT)
+	court.marks.add_ball_mark(Vector3.ZERO, RALLY_IMPACT, RALLY_SPIN)
 	check_equal(court.marks.multimesh.visible_instance_count, 0, "marks on a hard court")
 	court.marks.add_slide_mark(Vector3.ZERO, Vector3.RIGHT * 4.0)
 	check_equal(court.marks.multimesh.visible_instance_count, 0, "slides on a hard court")
 	CourtSurface.current = _grass
-	court.marks.add_ball_mark(Vector3.ZERO, RALLY_IMPACT)
+	court.marks.add_ball_mark(Vector3.ZERO, RALLY_IMPACT, RALLY_SPIN)
 	check_equal(court.marks.multimesh.visible_instance_count, 0, "balls on grass")
 	court.marks.add_slide_mark(Vector3.ZERO, Vector3.RIGHT * 4.0)
 	check_equal(court.marks.multimesh.visible_instance_count, 1, "slides on grass")
 	CourtSurface.current = _clay
 	for mark in court.marks.capacity + 10:
-		court.marks.add_ball_mark(Vector3.ZERO, RALLY_IMPACT)
+		court.marks.add_ball_mark(Vector3.ZERO, RALLY_IMPACT, RALLY_SPIN)
 	check_equal(
 		court.marks.multimesh.visible_instance_count, court.marks.capacity, "marks on clay, at most"
 	)
 	court.queue_free()
+
+
+## The mark tells how the ball landed: long if it skidded, wide if it came down hard.
+func test_ball_marks_show_speed_and_spin() -> void:
+	var topspin := BounceMark.new(Vector3.ZERO, RALLY_IMPACT, RALLY_SPIN)
+	var flat := BounceMark.new(Vector3.ZERO, RALLY_IMPACT, Vector3.ZERO)
+	var slice := BounceMark.new(Vector3.ZERO, RALLY_IMPACT, -RALLY_SPIN)
+	check(topspin.half_length < flat.half_length, "topspin digs in shorter than a flat ball")
+	check(flat.half_length < slice.half_length, "a slice skids further than a flat ball")
+	var faster := BounceMark.new(Vector3.ZERO, RALLY_IMPACT * Vector3(1.0, 1.0, 1.5), RALLY_SPIN)
+	check(faster.half_length > topspin.half_length, "a faster ball leaves a longer mark")
+	var soft := BounceMark.new(Vector3.ZERO, RALLY_IMPACT * Vector3(1.0, 0.4, 1.0), RALLY_SPIN)
+	check(soft.half_width < topspin.half_width, "a ball that barely drops leaves a narrow mark")
+	check(
+		BounceMark.new(Vector3.ZERO, RALLY_IMPACT, Vector3.RIGHT).twist > 0.0, "sidespin twists it"
+	)
 
 
 func test_every_venue_is_complete() -> void:
@@ -106,6 +126,31 @@ func test_every_venue_is_complete() -> void:
 		for path in paths:
 			check(ResourceLoader.exists(path), "%s has %s" % [venue.display_name, path])
 		check(venue.seating() != null, "%s has seats" % venue.display_name)
+
+
+## The things a venue has of its own take the place of the US Open's: a mesh that replaces none
+## would never be seen.
+func test_venues_own_things_replace_others() -> void:
+	const OTHERS: PackedStringArray = [
+		"res://scenes/court/",
+		"res://scenes/match/umpire/",
+		"res://scenes/environments/us_open/props/meshes/"
+	]
+	# These are placed in the stadium itself.
+	const ADDED: PackedStringArray = ["net_box.res"]
+	var venue: Venue = load("res://scenes/environments/venues/roland_garros.tres")
+	check(not venue.props_path.is_empty(), "Roland-Garros has things of its own")
+	for file in ResourceLoader.list_directory(venue.props_path):
+		if file.get_extension() != "res" or file in ADDED:
+			continue
+		var replaces: Callable = func(folder: String) -> bool:
+			return ResourceLoader.exists(folder + file)
+		check(Array(OTHERS).any(replaces), "%s takes the place of a mesh" % file)
+	var net := MeshInstance3D.new()
+	net.mesh = load("res://scenes/court/net_model.res")
+	Stadium.swap_props(net, venue)
+	check_equal(net.mesh.resource_path.get_base_dir(), venue.props_path, "folder of the net")
+	net.free()
 
 
 func test_grand_slams_are_played_in_their_own_stadium() -> void:

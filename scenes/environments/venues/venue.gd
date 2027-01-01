@@ -79,6 +79,8 @@ const WIND_NAMES: Dictionary[float, String] = {1.3: "Calm", 2.3: "Light wind", 5
 @export_range(0.0, 1.0, 0.05) var crowd_share: float = 1.0
 ## Share of the places for photographers and TV cameras beside the court that are used
 @export_range(0.0, 1.0, 0.05) var press_share: float = 1.0
+## How it sounds: its echo, its crowd and what is around it
+@export var acoustics: VenueAcoustics
 ## Whether there is a closed roof: the lamps are always on
 @export var is_indoor: bool = false
 ## Whether the players have to wear white here
@@ -98,6 +100,18 @@ const WIND_NAMES: Dictionary[float, String] = {1.3: "Calm", 2.3: "Light wind", 5
 @export var drawn_wall_color: Color = Color(0.08, 0.18, 0.5)
 ## Color of the umpire's chair, the mats, benches and camera covers; transparent for the US Open's
 @export var prop_color: Color = Color.TRANSPARENT
+## Folder with the venue's own things on the court: a mesh there takes the place of the US Open's
+## with the same file name (net_model.res, umpire_chair.res, bench_box.res...); empty for none
+@export_dir var props_path: String = ""
+## Whether the net posts have the light bars of the electronic line calling
+@export var has_net_lights: bool = true
+## How much farther out than at the US Open the clocks and panels on the walls behind the
+## baselines are
+@export_custom(PROPERTY_HINT_NONE, "suffix:m") var display_shift: float = 0.0
+## What the ball kids wear; null for their usual kit
+@export var ball_kid_kit: KitDesign
+## Share of the spectators who surely come in white or light blue
+@export_range(0.0, 1.0, 0.05) var light_clothes: float = 0.0
 ## Whether a hard court is painted in the colors above (it needs no court_material then)
 @export var is_court_painted: bool = false
 ## Paint of the stadium: the seats, the walls and boards, their trim, and the roof's or tents'

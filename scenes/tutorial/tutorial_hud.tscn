@@ -1,0 +1,113 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/tutorial/tutorial_hud.gd" id="1_hud"]
+[ext_resource type="PackedScene" path="res://scenes/tutorial/hint/gamepad_picture.tscn" id="2_pad"]
+[ext_resource type="PackedScene" path="res://scenes/tutorial/hint/keyboard_picture.tscn" id="3_keys"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/input_hints/dot.svg" id="4_dot"]
+[ext_resource type="Texture2D" path="res://assets/kenney_input-prompts/Xbox Series/Vector/xbox_rb.svg" id="5_rb"]
+[ext_resource type="Texture2D" path="res://assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_e.svg" id="6_e"]
+
+[node name="TutorialHud" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_hud")
+dot_texture = ExtResource("4_dot")
+
+[node name="Card" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -564.0
+offset_top = 24.0
+offset_right = -24.0
+offset_bottom = 24.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_type_variation = &"SideCard"
+
+[node name="Lines" type="VBoxContainer" parent="Card"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="LessonTitle" type="Label" parent="Card/Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"CardTitleLabel"
+theme_override_font_sizes/font_size = 28
+text = "Title"
+
+[node name="Pictures" type="CenterContainer" parent="Card/Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+
+[node name="GamepadPicture" parent="Card/Lines/Pictures" instance=ExtResource("2_pad")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="KeyboardPicture" parent="Card/Lines/Pictures" instance=ExtResource("3_keys")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="LessonGoal" type="Label" parent="Card/Lines"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(496, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Goal"
+autowrap_mode = 3
+
+[node name="Checks" type="VBoxContainer" parent="Card/Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Foot" type="HBoxContainer" parent="Card/Lines"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Dots" type="HBoxContainer" parent="Card/Lines/Foot"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Space" type="Control" parent="Card/Lines/Foot"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="GamepadSkip" type="TextureRect" parent="Card/Lines/Foot"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("5_rb")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="KeyboardSkip" type="TextureRect" parent="Card/Lines/Foot"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("6_e")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SkipLabel" type="Label" parent="Card/Lines/Foot"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+theme_override_font_sizes/font_size = 20
+text = "Skip"

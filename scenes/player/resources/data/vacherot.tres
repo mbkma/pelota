@@ -14,6 +14,8 @@
 [ext_resource type="Resource" path="res://scenes/player/resources/return_styles/wide.tres" id="return_style"]
 [ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/vacherot.tres" id="stroke_style"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/faces/vacherot.png" id="face"]
+[ext_resource type="Script" path="res://scenes/player/player_grunt.gd" id="grunt_script"]
+[ext_resource type="AudioStream" path="res://scenes/player/sounds/grunts/short_shout.tres" id="grunt_sounds"]
 
 [sub_resource type="Resource" id="Resource_c2qx7"]
 script = ExtResource("2_jqp7v")
@@ -74,6 +76,14 @@ focus = 81.0
 clutch = 83.0
 net_play = 83.0
 
+[sub_resource type="Resource" id="Resource_grunt"]
+script = ExtResource("grunt_script")
+sounds = ExtResource("grunt_sounds")
+pitch = 0.9
+share = 0.45
+serve_share = 0.5
+volume_db = -2.0
+
 [resource]
 script = ExtResource("3_fx2kx")
 first_name = "Valentin"
@@ -93,4 +103,5 @@ first_return_depth = 2.4
 second_return_depth = 1.4
 racket = ExtResource("3_1qyo2")
 name_call = ExtResource("2_fx2kx")
+grunt = SubResource("Resource_grunt")
 fact = "Ranked 204 in the world, he won the Shanghai Masters in 2025, beating his cousin in the final."

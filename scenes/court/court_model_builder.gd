@@ -148,43 +148,8 @@ func _build_surface(geometry: FlatGeometry) -> void:
 ## center strap, the bands along its ends and foot, and a Cadillac crest near each end.
 func _build_net(geometry: FlatGeometry) -> void:
 	var half: float = NET_HALF_THICKNESS
-	for side: float in [-1.0, 1.0]:
-		var post := Vector3(side * POST.x, 0.0, 0.0)
-		geometry.rounded_box(
-			_materials["post"],
-			Transform3D(Basis(), post + Vector3.UP * POST.y * 0.5),
-			Vector3(0.1, POST.y, 0.1),
-			0.008
-		)
-		geometry.rounded_box(
-			_materials["post"],
-			Transform3D(Basis(), post + Vector3.UP * (POST.y + 0.015)),
-			Vector3(0.12, 0.03, 0.12),
-			0.01
-		)
-		# The winch that tightens the cord
-		geometry.rounded_box(
-			_materials["post"],
-			Transform3D(Basis(), post + Vector3(side * 0.08, 0.85, 0.0)),
-			Vector3(0.07, 0.12, 0.08),
-			0.012
-		)
-		# Dark band along the net's end at the post
-		var end: float = side * (POST.x - 0.07)
-		geometry.box(
-			_materials["post"],
-			Transform3D(Basis(), Vector3(end, _cord(end) * 0.5, 0.0)),
-			Vector3(0.05, _cord(end), half * 2.2)
-		)
-		for face: float in [-1.0, 1.0]:
-			UsOpenLogos.add(
-				geometry,
-				_materials["logos_cut_out"],
-				&"cadillac_crest",
-				Vector3(side * 4.55, 0.66, face * (half + 0.004)),
-				Vector3(0.0, 0.0, face),
-				0.3
-			)
+	_build_posts(geometry)
+	_build_net_signs(geometry)
 	for i in NET_SEGMENTS:
 		var x0: float = lerpf(-POST.x + 0.05, POST.x - 0.05, float(i) / NET_SEGMENTS)
 		var x1: float = lerpf(-POST.x + 0.05, POST.x - 0.05, float(i + 1) / NET_SEGMENTS)
@@ -236,6 +201,54 @@ func _build_net(geometry: FlatGeometry) -> void:
 		Vector3(0.062, 0.03, half * 2.0 + 0.018),
 		0.005
 	)
+
+
+## The posts with the winch that tightens the cord, and the dark bands along the net's ends.
+func _build_posts(geometry: FlatGeometry) -> void:
+	var half: float = NET_HALF_THICKNESS
+	for side: float in [-1.0, 1.0]:
+		var post := Vector3(side * POST.x, 0.0, 0.0)
+		geometry.rounded_box(
+			_materials["post"],
+			Transform3D(Basis(), post + Vector3.UP * POST.y * 0.5),
+			Vector3(0.1, POST.y, 0.1),
+			0.008
+		)
+		geometry.rounded_box(
+			_materials["post"],
+			Transform3D(Basis(), post + Vector3.UP * (POST.y + 0.015)),
+			Vector3(0.12, 0.03, 0.12),
+			0.01
+		)
+		# The winch that tightens the cord
+		geometry.rounded_box(
+			_materials["post"],
+			Transform3D(Basis(), post + Vector3(side * 0.08, 0.85, 0.0)),
+			Vector3(0.07, 0.12, 0.08),
+			0.012
+		)
+		# Dark band along the net's end at the post
+		var end: float = side * (POST.x - 0.07)
+		geometry.box(
+			_materials["post"],
+			Transform3D(Basis(), Vector3(end, _cord(end) * 0.5, 0.0)),
+			Vector3(0.05, _cord(end), half * 2.2)
+		)
+
+
+## A crest on the net near each post, on both faces.
+func _build_net_signs(geometry: FlatGeometry) -> void:
+	var half: float = NET_HALF_THICKNESS
+	for side: float in [-1.0, 1.0]:
+		for face: float in [-1.0, 1.0]:
+			UsOpenLogos.add(
+				geometry,
+				_materials["logos_cut_out"],
+				&"cadillac_crest",
+				Vector3(side * 4.55, 0.66, face * (half + 0.004)),
+				Vector3(0.0, 0.0, face),
+				0.3
+			)
 
 
 ## The padded white tape around the cord: round on top, closing on the mesh below.

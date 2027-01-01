@@ -3,14 +3,10 @@ class_name PlayerReaction
 extends Resource
 
 ## What the player feels: triumph after a point that decides much, joy over a good one, annoyance at
-## a mistake, dejection as things go wrong, and being beaten by an ace or a winner: nothing to do
-## but to let it go
-enum Mood { TRIUMPH, JOY, ANNOYANCE, DEJECTION, BEATEN }
-## What the player was doing as the point ended that the reaction goes on from
-enum Before { ANYTHING, STANDING, RUNNING }
+## a mistake, dejection as things go wrong
+enum Mood { TRIUMPH, JOY, ANNOYANCE, DEJECTION }
 
 @export var mood: Mood = Mood.JOY
-@export var before: Before = Before.ANYTHING
 ## Gesture of the animation tree (see PlayerAnimator.play_gesture), and how often it plays; none
 ## leaves it at the look on the face
 @export var animation: StringName = &""

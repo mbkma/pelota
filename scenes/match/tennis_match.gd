@@ -43,6 +43,7 @@ func _enter_tree() -> void:
 	if seating:
 		match_manager.crowd.seating = seating
 	match_manager.crowd.density_scale = GlobalGameData.venue().crowd_share
+	match_manager.crowd.config = GlobalGameData.venue().acoustics.crowd
 	match_manager.player0 = player0
 	match_manager.player1 = player1
 	splitscreen.player0 = player0

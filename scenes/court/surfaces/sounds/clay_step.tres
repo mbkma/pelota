@@ -1,26 +1,24 @@
 [gd_resource type="AudioStreamRandomizer" format=3]
 
-[ext_resource type="AudioStream" path="res://assets/sounds/effects/surfaces/clay_step_01.wav" id="1"]
-[ext_resource type="AudioStream" path="res://assets/sounds/effects/surfaces/clay_step_02.wav" id="2"]
-[ext_resource type="AudioStream" path="res://assets/sounds/effects/surfaces/clay_step_03.wav" id="3"]
-[ext_resource type="AudioStream" path="res://assets/sounds/effects/surfaces/clay_step_04.wav" id="4"]
-[ext_resource type="AudioStream" path="res://assets/sounds/effects/surfaces/clay_step_05.wav" id="5"]
-[ext_resource type="AudioStream" path="res://assets/sounds/effects/surfaces/clay_step_06.wav" id="6"]
-[ext_resource type="AudioStream" path="res://assets/sounds/effects/surfaces/clay_step_07.wav" id="7"]
-[ext_resource type="AudioStream" path="res://assets/sounds/effects/surfaces/clay_step_08.wav" id="8"]
-[ext_resource type="AudioStream" path="res://assets/sounds/effects/surfaces/clay_step_09.wav" id="9"]
-[ext_resource type="AudioStream" path="res://assets/sounds/effects/surfaces/clay_step_10.wav" id="10"]
-[ext_resource type="AudioStream" path="res://assets/sounds/effects/surfaces/clay_step_11.wav" id="11"]
-[ext_resource type="AudioStream" path="res://assets/sounds/effects/surfaces/clay_step_12.wav" id="12"]
-[ext_resource type="AudioStream" path="res://assets/sounds/effects/surfaces/clay_step_13.wav" id="13"]
-[ext_resource type="AudioStream" path="res://assets/sounds/effects/surfaces/clay_step_14.wav" id="14"]
-[ext_resource type="AudioStream" path="res://assets/sounds/effects/surfaces/clay_step_15.wav" id="15"]
-[ext_resource type="AudioStream" path="res://assets/sounds/effects/surfaces/clay_step_16.wav" id="16"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/steps/clay_step_01.wav" id="1"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/steps/clay_step_02.wav" id="2"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/steps/clay_step_03.wav" id="3"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/steps/clay_step_04.wav" id="4"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/steps/clay_step_05.wav" id="5"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/steps/clay_step_06.wav" id="6"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/steps/clay_step_07.wav" id="7"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/steps/clay_step_08.wav" id="8"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/steps/clay_step_09.wav" id="9"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/steps/clay_step_10.wav" id="10"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/steps/clay_step_11.wav" id="11"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/steps/clay_step_12.wav" id="12"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/steps/clay_step_13.wav" id="13"]
+[ext_resource type="AudioStream" path="res://assets/sounds/effects/steps/clay_step_14.wav" id="14"]
 
 [resource]
 random_pitch = 1.1
 random_volume_offset_db = 3.0
-streams_count = 16
+streams_count = 14
 stream_0/stream = ExtResource("1")
 stream_1/stream = ExtResource("2")
 stream_2/stream = ExtResource("3")
@@ -35,5 +33,3 @@ stream_10/stream = ExtResource("11")
 stream_11/stream = ExtResource("12")
 stream_12/stream = ExtResource("13")
 stream_13/stream = ExtResource("14")
-stream_14/stream = ExtResource("15")
-stream_15/stream = ExtResource("16")

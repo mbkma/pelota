@@ -24,6 +24,14 @@
 [ext_resource type="Resource" path="res://scenes/training/drills/reading/wide_balls.tres" id="wide_balls"]
 [ext_resource type="Resource" path="res://scenes/training/drills/reading/patience.tres" id="patience"]
 [ext_resource type="Resource" path="res://scenes/training/drills/reading/read_the_ball.tres" id="read_the_ball"]
+[ext_resource type="Resource" path="res://scenes/training/drills/partner/forehand_cross_court.tres" id="forehand_cross_court"]
+[ext_resource type="Resource" path="res://scenes/training/drills/partner/backhand_cross_court.tres" id="backhand_cross_court"]
+[ext_resource type="Resource" path="res://scenes/training/drills/partner/game_to_ten.tres" id="game_to_ten"]
+
+[sub_resource type="Resource" id="partner"]
+script = ExtResource("2_set")
+title = "Hitting Partner"
+drills = Array[ExtResource("3_drill")]([ExtResource("forehand_cross_court"), ExtResource("backhand_cross_court"), ExtResource("game_to_ten")])
 
 [sub_resource type="Resource" id="lessons"]
 script = ExtResource("2_set")
@@ -47,4 +55,4 @@ drills = Array[ExtResource("3_drill")]([ExtResource("sit_up_balls"), ExtResource
 
 [resource]
 script = ExtResource("1_catalog")
-sets = Array[ExtResource("2_set")]([SubResource("lessons"), SubResource("reading"), SubResource("drills"), SubResource("rallies")])
+sets = Array[ExtResource("2_set")]([SubResource("lessons"), SubResource("reading"), SubResource("drills"), SubResource("rallies"), SubResource("partner")])

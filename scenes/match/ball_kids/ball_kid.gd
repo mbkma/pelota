@@ -1,6 +1,6 @@
-## A ball kid beside the court: waits in its place, runs for the ball after a point, picks it up and
-## carries it back. While it waits it follows the ball in play with its head and eyes. It moves on
-## the same animations as the players (see Model).
+## A ball kid, a boy or a girl, beside the court: waits in its place, runs for the ball after a
+## point, picks it up and carries it back. While it waits it follows the ball in play with its head
+## and eyes. It moves on the same animations as the players (see Model).
 class_name BallKid
 extends Node3D
 
@@ -12,8 +12,6 @@ const COURT_LOOK_TARGET: Vector3 = Vector3(0.0, 1.0, 0.0)
 
 @export var body: PackedScene
 @export var appearance: PlayerAppearance
-## Size compared to a player
-@export_range(0.7, 1.1, 0.01) var size: float = 0.93
 ## Gesture it waits in
 @export var waiting_gesture: StringName = &"stand_by"
 @export var pick_up_gesture: StringName = &"pick_up"
@@ -36,12 +34,15 @@ var _pick_up_left: float = 0.0
 
 func _ready() -> void:
 	_home = global_transform
-	scale = Vector3.ONE * size
 	_model.load_body(body)
+	var kit: KitDesign = GlobalGameData.venue().ball_kid_kit
+	if kit:
+		appearance = appearance.duplicate()
+		appearance.kit = kit
 	_model.load_appearance(appearance)
 	_model.load_handedness(false)
 	_model.racket.hide()
-	_wait_in_place()
+	place()
 
 
 func _physics_process(delta: float) -> void:
@@ -72,6 +73,15 @@ func is_waiting() -> bool:
 	return _state == State.WAITING
 
 
+## Whether it waits where it belongs, in its pose.
+func is_in_place() -> bool:
+	return (
+		is_waiting()
+		and global_position.is_equal_approx(_home.origin)
+		and _model.animator.get_gesture() == waiting_gesture
+	)
+
+
 ## Runs for `ball`, which no longer counts.
 func fetch(ball: Ball) -> void:
 	_ball = ball
@@ -79,10 +89,11 @@ func fetch(ball: Ball) -> void:
 	_model.animator.stop_gesture()
 
 
-## Leaves the ball and runs back to its place.
-func return_home() -> void:
-	if _state == State.FETCHING:
-		_state = State.RETURNING
+## Puts the kid in its place at once, whatever it was doing.
+func place() -> void:
+	_ball = null
+	_wait_in_place(0.0)
+	reset_physics_interpolation()
 
 
 func _fetch(delta: float) -> void:
@@ -97,8 +108,8 @@ func _fetch(delta: float) -> void:
 	spot += rolling * minf(distance / run_speed, 0.6)
 	var short_of: Vector3 = global_position - spot
 	_model.watched_point = _ball.global_position
-	_run_to(spot + short_of.normalized() * pick_up_distance * size, delta)
-	if distance < pick_up_distance * size + 0.12 and _velocity.length() < 1.2:
+	_run_to(spot + short_of.normalized() * pick_up_distance, delta)
+	if distance < pick_up_distance + 0.12 and _velocity.length() < 1.2:
 		_state = State.PICKING_UP
 		_velocity = Vector3.ZERO
 		var clip: Animation = _model.animator.get_animation(pick_up_gesture)
@@ -140,10 +151,12 @@ func _move(delta: float) -> void:
 		_model.turn_to(_model.body_yaw + angle_difference(_model.body_yaw, yaw))
 
 
-func _wait_in_place() -> void:
+## Waits in its place, taking `seconds` to get into its pose.
+func _wait_in_place(seconds: float = 0.35) -> void:
 	_state = State.WAITING
 	_velocity = Vector3.ZERO
 	global_position = _home.origin
 	_model.hold_ball(false)
 	_model.face_net()
-	_model.animator.play_gesture(waiting_gesture, 1000000, 0.35)
+	if seconds > 0.0 or _model.animator.get_gesture() != waiting_gesture:
+		_model.animator.play_gesture(waiting_gesture, 1000000, seconds)

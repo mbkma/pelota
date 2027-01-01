@@ -5,6 +5,8 @@ extends PlaySession
 
 ## Emitted whenever the match active ball reference changes
 signal active_ball_changed(ball: Ball)
+## Everybody is put in position for the next serve
+signal players_placed
 ## Emitted when the players begin to warm up
 signal match_started
 ## Emitted when the players have warmed up and the match is about to begin
@@ -183,7 +185,7 @@ func set_active_ball(b: Ball) -> void:
 ## A ball leaves a mark on a clay court, until it rolls.
 func _mark_bounce(bounced: Ball) -> void:
 	if not bounced.is_rolling():
-		court.mark_bounce(bounced.last_bounce_position, bounced.impact)
+		court.mark_bounce(bounced.last_bounce_position, bounced.impact, bounced.impact_spin)
 
 
 func get_player(index: int) -> Player:
@@ -301,6 +303,7 @@ func _skip_to_key_moment() -> void:
 ## Position players based on current server and game state
 func place_players() -> void:
 	online.count_placement()
+	players_placed.emit()
 	var score: Score = match_data.score
 	var server_index: int = match_data.get_server()
 	var deuce_side: bool = score.is_deuce_court()
@@ -417,16 +420,20 @@ func _on_ball_on_ground() -> void:
 	if online.is_active:
 		if match_data.rally_length == 0 or last_hitter == online.local_player():
 			return
-		OnlinePlay.send_bounce(ball.last_bounce_position, ball.impact, _serve_clipped_net)
+		OnlinePlay.send_bounce(
+			ball.last_bounce_position, ball.impact, ball.impact_spin, _serve_clipped_net
+		)
 	_judge_bounce()
 
 
-## Judges a ball the online opponent saw land `at` a point with the velocity `impact`.
-func judge_opponent_bounce(at: Vector3, impact: Vector3, clipped_net: bool) -> void:
+## Judges a ball the online opponent saw land `at` a point with the velocity `impact`
+## and `spin`.
+func judge_opponent_bounce(at: Vector3, impact: Vector3, spin: Vector3, clipped_net: bool) -> void:
 	if not is_instance_valid(ball):
 		return
 	ball.last_bounce_position = at
 	ball.impact = impact
+	ball.impact_spin = spin
 	_serve_clipped_net = clipped_net
 	_judge_bounce()
 
@@ -491,7 +498,7 @@ func _process_rally_ground_contact() -> void:
 ## Notes where the ball landed and returns whether that is in `region`.
 func _judge_landing(region: Court.CourtRegion) -> bool:
 	_landing = ball.last_bounce_position
-	_landing_margin = court.line_margin(_landing, ball.impact, region)
+	_landing_margin = court.line_margin(_landing, ball.impact, ball.impact_spin, region)
 	return _landing_margin >= 0.0
 
 

@@ -1,13 +1,13 @@
 ## How much a player can do with an incoming ball, and how much a shot asks for. Both are numbers
 ## from 0 to about 1: a shot within the limit of the ball is reliable, the farther it goes beyond
-## it the more it scatters and the more often it ends in the net (see ReadShot for how a human
-## chooses its shot, and ShotPlanner for the CPU, who follows the same limits).
+## it the more it scatters and the more often it ends in the net (see HumanShot for how a human
+## plays its shot, and ShotPlanner for the CPU, who follows the same limits).
 ## The limit of a neutral rally ball is `neutral_limit`: enough to rally cross court, not for a
 ## winner. A sit-up ball (slow, short and at least at the height of the net) raises it. Pace,
-## depth, a ball kicking up over the shoulder behind the baseline, a low one, hitting on the run and
-## deciding late lower it.
-## What a shot asks for follows from the choice (high and heavy asks for least, an attack for most)
-## and from how far it leaves the natural direction of the ball (see ShotRisk).
+## depth, a ball kicking up over the shoulder behind the baseline, a low one and hitting on the run
+## lower it.
+## What a shot asks for follows from how hard it is hit (see Stroke.effort; high and heavy asks for
+## least) and from how far it leaves the natural direction of the ball (see ShotRisk).
 class_name BallLimits
 extends Resource
 
@@ -21,7 +21,6 @@ enum Kind {
 	LOW,
 	EARLY,
 	RUNNING,
-	LATE_DECISION,
 }
 
 ## A hardship has to take at least this much off the limit to name the ball.
@@ -42,7 +41,6 @@ const KIND_THRESHOLD: float = 0.08
 @export_range(0.0, 1.0, 0.01) var running_cost: float = 0.5
 ## Share of it a ball met far out wide takes even from a player who got there in time
 @export_range(0.0, 1.0, 0.01) var wide_share: float = 0.6
-@export_range(0.0, 1.0, 0.01) var late_decision_cost: float = 0.3
 ## Gained or lost per point of the stroke's skill (0 to 1) above or below the average
 @export_range(0.0, 2.0, 0.01) var skill_gain: float = 0.7
 @export_range(0.0, 1.0, 0.01) var average_skill: float = 0.8
@@ -68,14 +66,12 @@ const KIND_THRESHOLD: float = 0.08
 @export_custom(PROPERTY_HINT_NONE, "suffix:m/s") var running_speed: float = 5.0
 
 @export_group("What a shot asks for")
-@export var demands: Dictionary[Stroke.Choice, float] = {
-	Stroke.Choice.HIGH: 0.08,
-	Stroke.Choice.RALLY: 0.35,
-	Stroke.Choice.ATTACK: 0.85,
-}
-## The same for a slice, and for one hit hard; a lob asks for least
-@export_range(0.0, 1.0, 0.01) var slice_demand: float = 0.15
-@export_range(0.0, 1.0, 0.01) var slice_attack_demand: float = 0.5
+## Without any effort (x) and with the full one (y); it grows with the square of the effort. A rally
+## ball asks for 0.35, an attack for 0.85 (see Stroke.EFFORTS).
+@export var pace_demand := Vector2(0.11, 1.07)
+## The same for a ball played high, and for a slice; a lob asks for least
+@export var high_demand := Vector2(0.08, 0.45)
+@export var slice_demand := Vector2(0.0, 0.66)
 @export_range(0.0, 1.0, 0.01) var lob_demand: float = 0.05
 ## Added `direction_degrees` off the natural direction, for a slow (x) and for a fast (y) ball; it
 ## grows faster the farther the shot leaves it, up to `direction_most`.
@@ -121,14 +117,12 @@ class Reading:
 
 
 ## The ball in play of `player` met at `step`, `earliness` early (see ContactWindow) on the side
-## with `skill` in [0, 1]. `preparation` in [0, 1] says how early the player decided. How fast
-## it runs now only counts if `counts_running`.
+## with `skill` in [0, 1]. How fast it runs now only counts if `counts_running`.
 func read(
 	player: Player,
 	step: TrajectoryStep,
 	earliness: float,
 	skill: float,
-	preparation: float,
 	counts_running: bool = true
 ) -> Reading:
 	var reading := Reading.new()
@@ -154,7 +148,6 @@ func read(
 		Kind.LOW: low_cost * _share(low_height, step.point.y),
 		Kind.EARLY: early_cost * ContactWindow.early_share(earliness) * (1.0 - reading.sit_up),
 		Kind.RUNNING: running_cost * maxf(run * run, wide_share * wide),
-		Kind.LATE_DECISION: late_decision_cost * (1.0 - preparation),
 	}
 	reading.limit = neutral_limit + sit_up_gain * reading.sit_up
 	reading.limit += skill_gain * (skill - average_skill)
@@ -173,12 +166,15 @@ func read(
 ## How much a stroke asks for that leaves the natural direction of the ball read as `reading` by
 ## `off_natural` (rad).
 func demand(stroke: Stroke, reading: Reading, off_natural: float) -> float:
-	var asked: float = demands[stroke.choice]
-	var is_soft: bool = stroke.is_lob() or stroke.is_slice() or stroke.choice == Stroke.Choice.HIGH
+	var by_effort: Vector2 = pace_demand
 	if stroke.is_lob():
-		asked = lob_demand
+		by_effort = Vector2(lob_demand, lob_demand)
 	elif stroke.is_slice():
-		asked = slice_attack_demand if stroke.choice == Stroke.Choice.ATTACK else slice_demand
+		by_effort = slice_demand
+	elif stroke.choice == Stroke.Choice.HIGH:
+		by_effort = high_demand
+	var is_soft: bool = by_effort != pace_demand
+	var asked: float = lerpf(by_effort.x, by_effort.y, stroke.effort * stroke.effort)
 	var direction: float = pow(
 		absf(off_natural) / deg_to_rad(direction_degrees), direction_exponent
 	)
@@ -193,10 +189,11 @@ func overreach(stroke: Stroke, reading: Reading, off_natural: float) -> float:
 	return maxf(demand(stroke, reading, off_natural) - allowed, 0.0)
 
 
-## What a stroke risks: how far it goes beyond the limit, and a little already close to it
-func risk(stroke: Stroke, reading: Reading, off_natural: float) -> float:
+## What a stroke risks: how far it goes beyond the limit, and a little already close to it.
+## `by_timing` is what its timing adds to what it asks for.
+func risk(stroke: Stroke, reading: Reading, off_natural: float, by_timing: float = 0.0) -> float:
 	var allowed: float = reading.slice_limit if stroke.is_slice() else reading.limit
-	var beyond: float = demand(stroke, reading, off_natural) - allowed
+	var beyond: float = demand(stroke, reading, off_natural) + by_timing - allowed
 	return edge * log(1.0 + exp(beyond / edge))
 
 

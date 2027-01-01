@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/tutorial/basket/ball_basket.gd" id="1_basket"]
+[ext_resource type="ArrayMesh" path="res://scenes/tutorial/basket/basket.res" id="2_mesh"]
+[ext_resource type="ArrayMesh" path="res://scenes/tutorial/basket/balls.res" id="3_balls"]
+
+[node name="BallBasket" type="Node3D"]
+script = ExtResource("1_basket")
+
+[node name="Basket" type="MeshInstance3D" parent="."]
+gi_mode = 2
+mesh = ExtResource("2_mesh")
+
+[node name="Balls" type="MeshInstance3D" parent="."]
+gi_mode = 2
+mesh = ExtResource("3_balls")
+
+[node name="Top" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)

@@ -254,6 +254,12 @@ layout_mode = 2
 [node name="Buttons" type="HBoxContainer" parent="UI/Root/Transport/VBox" unique_id=679982820]
 layout_mode = 2
 
+[node name="MainMenu" type="Button" parent="UI/Root/Transport/VBox/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Leave to the main menu (Esc)"
+text = "Main Menu"
+
 [node name="PlayPause" type="Button" parent="UI/Root/Transport/VBox/Buttons" unique_id=951807017]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(72, 0)

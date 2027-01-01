@@ -1,7 +1,8 @@
 ## All animations of the player's AnimationLibrary for the animation viewer, in order: the general
 ## ones first, then those of each player by last name, and within them by category, stroke and
 ## height. Whose an animation is follows from its name, which begins with the player's: the name of
-## the player's file or the first part of it ("deminaur_serve" of de-minaur.tres).
+## the player's file or a part of it ("deminaur_serve" of de-minaur.tres, "zandschulp_serve" of
+## van-de-zandschulp.tres).
 class_name AnimationCatalog
 extends RefCounted
 
@@ -117,6 +118,13 @@ func _owners(players: Array[PlayerData]) -> Dictionary[String, PlayerData]:
 	for player in players:
 		var file: String = player.resource_path.get_file().get_basename()
 		owners[file.get_slice("-", 0)] = player
+		if not player.stroke_style:
+			continue
+		# Of players who share a name (the Cerundolos), the one with strokes of that name
+		for clip in player.stroke_style.clips:
+			var owner: String = clip.animation.get_slice("_", 0)
+			if owner in file.split("-"):
+				owners[owner] = player
 	# Whole names count more than parts of others.
 	for player in players:
 		owners[player.resource_path.get_file().get_basename().replace("-", "")] = player

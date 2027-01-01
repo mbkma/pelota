@@ -37,7 +37,7 @@
 
 ## ◇ WHY YOU'LL LIKE IT ◇
 
-- **Easy to learn, hard to master.** Four shot buttons and a direction. Then it is all about timing.
+- **Easy to learn, hard to master.** Four shot buttons and a direction. Hold for pace, let go in time.
 - **Matches that feel like a broadcast.** A packed stadium, a chair umpire calling the score, two commentators with stories to tell, TV graphics and camera cuts between points.
 - **Play your way.** Quick match, a full 128-player tournament draw, or drills with medals to win.
 - **Play with friends.** Share a keyboard and a gamepad, or plug in several gamepads. Split screen included. Or play online: one hosts, the other joins with a code, without an account.
@@ -48,9 +48,9 @@
 
 ## ◇ TIME EVERY SHOT ◇
 
-Hold a shot button to build power, release it just before the racket meets the ball. Topspin, slice, a high
-lob or a delicate drop shot: the better your timing, the smaller the circle where the ball can land, and a perfect
-shot turns it gold, with extra pace and spin.
+The longer you hold a shot button, the harder you hit. Let it go just before the racket meets the ball: too early
+pulls the shot across your body, too late pushes it out. Topspin, slice, a high lob or a delicate drop shot, and every
+ball allows only so much pace.
 
 <img src="media/orbit.gif" alt="A camera circles a player as they prepare a backhand" width="100%">
 
@@ -98,7 +98,7 @@ With two people playing, press `X` on the keyboard during a match to switch betw
 - **Opponents with habits:** every CPU player has patterns and weak spots. Read the scouting report before the match, and see in the pause menu what the match has shown.
 - **Surfaces:** clay is slow and high and makes for long rallies, grass is fast and low. Balls and shoes leave marks, and clothes get sweaty and dirty.
 - **Training:** lessons for the first strokes and drills for serve targets, returns, volleys, smashes, passing shots and changing direction. Score points, win bronze, silver and gold, and beat your best result. Or let the ball machine feed you and practice in peace.
-- **Difficulty:** four levels of CPU opponents, from beginner to hard. They learn where you like to serve and hit, and go after your weaker side. Extra help with timing and positioning is in the gameplay options.
+- **Difficulty:** four levels of CPU opponents, from beginner to hard. They learn where you like to serve and hit, and go after your weaker side.
 - **The real ranking:** with an internet connection the game gets the current ATP ranking at every start, and tells you about new versions. Turn it off in the interface options; the game plays just as well offline.
 - **Languages:** English, German, Spanish and French.
 

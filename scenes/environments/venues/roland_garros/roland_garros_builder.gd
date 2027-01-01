@@ -1,8 +1,9 @@
 ## Builds the clay court stadium of Roland-Garros (see VenueBuilder): a steep, square bowl with cut
-## corners, open to the sky. Two tiers with a ring of boxes between them, warm seats and green
-## walls; light masts on its corners, a slim canopy along the rim, and the roof's wings parked in a
-## stack behind the near end, on rails along the long sides. Outside, a concrete frame filled with
-## timber slats.
+## corners, open to the sky. Two tiers of pale concrete with cream walls up their aisles and beige
+## seats, a ring of boxes between them with the court's name over it, and green walls; light masts
+## on its corners, a slim canopy along the rim, and the roof's wings parked in a stack behind the
+## near end, on rails along the long sides. Outside, a concrete frame filled with timber slats. The
+## court level is built by RolandGarrosCourtside.
 class_name RolandGarrosBuilder
 extends VenueBuilder
 
@@ -24,6 +25,8 @@ const WING_PITCH: float = 2.5
 const WING_SIZE: Vector2 = Vector2(4.6, 0.9)
 const RAIL_HEIGHT: float = 35.0
 
+var _courtside: RolandGarrosCourtside
+
 
 func _plan() -> void:
 	folder = "res://scenes/environments/venues/roland_garros/"
@@ -37,23 +40,60 @@ func _plan() -> void:
 	facade = 41.5
 
 
-func _plan_courtside(courtside: ArthurAsheCourtside) -> void:
-	courtside.wall_logos = [
-		&"us_open_finals", &"jp_morgan", &"chase", &"emirates", &"american_express", &"usopen_org"
+func _build_court_level() -> FlatGeometry:
+	_courtside = RolandGarrosCourtside.new(
+		shape, FIELD_CENTER, FIELD_HALF_SIZE, materials, lower.height
+	)
+	_courtside.right_board_logos = [
+		&"deloitte", &"us_open", &"chubb", &"wilson", &"us_open", &"ihg", &"chase"
 	]
-	courtside.right_board_logos = [
-		&"jp_morgan", &"us_open", &"usopen_org", &"us_open", &"jp_morgan"
+	_courtside.left_board_logos = [
+		&"chase", &"us_open", &"wilson", &"evian", &"chubb", &"us_open", &"deloitte"
 	]
-	courtside.left_board_logos = courtside.right_board_logos
+	var geometry: FlatGeometry = _courtside.build()
+	stands.sections["courtside_left"] = _courtside.courtside_seats()
+	return geometry
+
+
+## No one sits behind the boards in the corners.
+func _clear_hidden_seats() -> void:
+	for section: String in stands.sections:
+		var seats := PackedVector4Array()
+		for seat in stands.sections[section]:
+			if not _courtside.is_hidden(seat):
+				seats.append(seat)
+		stands.sections[section] = seats
+
+
+func _build_surroundings() -> void:
+	var flowers := SceneryInstances.new()
+	flowers.name = "Flowers"
+	flowers.mesh = _courtside.flower_mesh()
+	_save(flowers.mesh, folder + "meshes/flowers.res")
+	flowers.is_at_court = true
+	flowers.places = _courtside.flower_places()
+	_add(_root, flowers)
+	# A sponsor's box stands off the net post across from the umpire.
+	var box := MeshInstance3D.new()
+	box.name = "NetBox"
+	box.mesh = load(folder + "props/net_box.res")
+	box.position = Vector3(8.3, 0.0, 0.35)
+	box.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
+	_add(_root, box)
 
 
 func _build_levels(geometry: FlatGeometry) -> void:
 	var second: StadiumTier = upper_tiers[0]
 	var upper: StadiumTier = upper_tiers[1]
-	parapet(geometry, "tier_wall", second, CROSS_AISLE_BACK, CROSS_AISLE_HEIGHT, SECOND_WALL_TOP)
+	_clear_hidden_seats()
+	stands.build_parapets(geometry, lower, "partition", 0.75)
+	stands.build_parapets(geometry, second, "partition", 0.75)
+	parapet(geometry, "concrete", second, CROSS_AISLE_BACK, CROSS_AISLE_HEIGHT, SECOND_WALL_TOP)
 	back_wall(geometry, "concrete", second, BOX_GLASS, BOX_HEIGHTS.x)
 	glass_front(geometry, BOX_GLASS, BOX_HEIGHTS.x, BOX_HEIGHTS.y, 2.6)
-	parapet(geometry, "fascia", upper, UPPER_PARAPET.x, UPPER_PARAPET.y, UPPER_PARAPET.z, BOX_GLASS)
+	parapet(
+		geometry, "partition", upper, UPPER_PARAPET.x, UPPER_PARAPET.y, UPPER_PARAPET.z, BOX_GLASS
+	)
 	back_wall(geometry, "concrete", upper, RIM.x, RIM.y)
 	shape.ring_wall(geometry, materials["concrete"], RIM.x, RIM.y, RIM_WALL_TOP, true)
 	shape.ring_floor(geometry, materials["concrete"], RIM.x, facade, RIM_WALL_TOP)
@@ -204,14 +244,13 @@ func _flag_place() -> Vector3:
 
 
 func _build_signs(geometry: FlatGeometry) -> void:
-	var height: float = (CROSS_AISLE_HEIGHT + SECOND_WALL_TOP) * 0.5
-	ring_logos(geometry, [&"arthur_ashe_stadium"], CROSS_AISLE_BACK, height, 0.36, 40.0)
 	ring_logos(
 		geometry,
-		[&"jp_morgan", &"us_open", &"usopen_org", &"us_open"],
+		[&"arthur_ashe_stadium"],
 		UPPER_PARAPET.x,
 		(UPPER_PARAPET.y + UPPER_PARAPET.z) * 0.5,
-		0.75,
-		12.0
+		0.72,
+		60.0,
+		RolandGarrosCourtside.DARK_GREEN
 	)
 	facade_logo(geometry, &"arthur_ashe_stadium", facade + 0.6, 26.2, 1.4)

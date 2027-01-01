@@ -15,6 +15,8 @@
 [ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/tiafoe.tres" id="stroke_style"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/faces/tirante.png" id="face"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/eyes/brown.png" id="eyes"]
+[ext_resource type="Script" path="res://scenes/player/player_grunt.gd" id="grunt_script"]
+[ext_resource type="AudioStream" path="res://scenes/player/sounds/grunts/short_gruff.tres" id="grunt_sounds"]
 
 [sub_resource type="Resource" id="Resource_o7x1s"]
 script = ExtResource("2_1m7u1")
@@ -73,6 +75,14 @@ focus = 75.0
 clutch = 75.0
 net_play = 71.0
 
+[sub_resource type="Resource" id="Resource_grunt"]
+script = ExtResource("grunt_script")
+sounds = ExtResource("grunt_sounds")
+pitch = 0.99
+share = 0.85
+serve_share = 0.8
+volume_db = -2.5
+
 [resource]
 script = ExtResource("3_wv2fu")
 first_name = "Thiago Agustin"
@@ -92,3 +102,4 @@ first_return_depth = 2.3
 second_return_depth = 1.4
 racket = ExtResource("3_uhadb")
 name_call = ExtResource("2_wv2fu")
+grunt = SubResource("Resource_grunt")

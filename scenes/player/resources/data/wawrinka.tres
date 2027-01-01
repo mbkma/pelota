@@ -21,6 +21,8 @@
 [ext_resource type="Resource" path="res://scenes/player/ai/scouting/patterns/forehand_attack.tres" id="scout_forehand_attack"]
 [ext_resource type="Resource" path="res://scenes/player/ai/scouting/weak_spots/on_the_run.tres" id="scout_on_the_run"]
 [ext_resource type="Resource" path="res://scenes/player/ai/scouting/weak_spots/return.tres" id="scout_return"]
+[ext_resource type="Script" path="res://scenes/player/player_grunt.gd" id="grunt_script"]
+[ext_resource type="AudioStream" path="res://scenes/player/sounds/grunts/wawrinka.tres" id="grunt_sounds"]
 
 [sub_resource type="Resource" id="KitLogo_chest_left"]
 script = ExtResource("logo_script")
@@ -105,6 +107,14 @@ focus = 82.0
 clutch = 92.0
 net_play = 76.0
 
+[sub_resource type="Resource" id="Resource_grunt"]
+script = ExtResource("grunt_script")
+sounds = ExtResource("grunt_sounds")
+pitch = 1.0
+share = 0.7
+serve_share = 0.6
+volume_db = 0.0
+
 [resource]
 script = ExtResource("5_data")
 first_name = "Stan"
@@ -126,4 +136,5 @@ first_return_depth = 3.2
 second_return_depth = 1.6
 racket = ExtResource("8_racket")
 name_call = ExtResource("9_name")
+grunt = SubResource("Resource_grunt")
 fact = "He won three Grand Slam titles, and beat the world number one in each of the three finals."

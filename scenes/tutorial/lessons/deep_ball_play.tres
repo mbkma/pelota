@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="TutorialLesson" format=3]
+
+[ext_resource type="Script" path="res://scenes/tutorial/tutorial_lesson.gd" id="1_lesson"]
+[ext_resource type="Script" path="res://scenes/tutorial/hint/input_hint.gd" id="2_hint"]
+[ext_resource type="Script" path="res://scenes/training/drills/drill_choice.gd" id="3_choice"]
+
+[sub_resource type="Resource" id="hint"]
+script = ExtResource("2_hint")
+button = 1
+is_high = true
+move = 3
+
+[sub_resource type="Resource" id="answer"]
+script = ExtResource("3_choice")
+shot = 5
+
+[resource]
+script = ExtResource("1_lesson")
+title = "Deep"
+goal = "Pull back to give ground, and play high and heavy."
+hint = SubResource("hint")
+line = &"deep_answer"
+successes = 2
+start = Vector2(0, 12.8)
+bounces = PackedVector2Array(1.3, 10.9, -1.3, 10.9)
+speed = 23.0
+spin = Vector3(0, 0.55, 0)
+net_clearance = 0.9
+answer = SubResource("answer")
+checks = Array[int]([0, 1, 2])

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Drill" format=3]
+
+[ext_resource type="Script" uid="uid://bypwjb0gkpv72" path="res://scenes/training/drills/drill.gd" id="1_drill"]
+
+[resource]
+script = ExtResource("1_drill")
+id = &"forehand_cross_court"
+title = "Forehand Cross Court"
+goal = "Rally cross court with your partner on your forehand, for as long as you like."
+tip = "Play high over the net and onto the mat. Your partner always plays the ball back to your forehand."
+kind = 6
+start = Vector2(2.2, 12.8)
+machine = Vector2(-7.5, 15)
+bounces = PackedVector2Array(2.9, 8.6)
+scatter = 0.4
+speed = Vector2(18, 22)
+zones = Array[Rect2]([Rect2(-4.1, 5.5, 3.6, 6.38)])

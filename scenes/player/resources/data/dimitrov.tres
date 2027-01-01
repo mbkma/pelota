@@ -16,6 +16,8 @@
 [ext_resource type="Resource" path="res://scenes/player/resources/return_styles/twirl.tres" id="return_style"]
 [ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/dimitrov.tres" id="stroke_style"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/faces/dimitrov.png" id="face"]
+[ext_resource type="Script" path="res://scenes/player/player_grunt.gd" id="grunt_script"]
+[ext_resource type="AudioStream" path="res://scenes/player/sounds/grunts/exhale.tres" id="grunt_sounds"]
 
 [sub_resource type="Resource" id="KitLogo_chest_left"]
 script = ExtResource("logo_script")
@@ -91,6 +93,14 @@ focus = 73.0
 clutch = 71.0
 net_play = 79.0
 
+[sub_resource type="Resource" id="Resource_grunt"]
+script = ExtResource("grunt_script")
+sounds = ExtResource("grunt_sounds")
+pitch = 1.0
+share = 0.3
+serve_share = 0.25
+volume_db = -4.0
+
 [resource]
 script = ExtResource("3_o01v2")
 first_name = "Grigor"
@@ -111,4 +121,5 @@ first_return_depth = 1.6
 second_return_depth = 0.6
 racket = ExtResource("3_3j2b1")
 name_call = ExtResource("2_o01v2")
+grunt = SubResource("Resource_grunt")
 fact = "He beat Roger Federer in five sets at the 2019 US Open to reach the semifinals."

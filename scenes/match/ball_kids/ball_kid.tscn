@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://scenes/match/ball_kids/ball_kid.gd" id="1_kid"]
 [ext_resource type="PackedScene" uid="uid://b5t7f8r1backb" path="res://scenes/player/model.tscn" id="2_model"]
-[ext_resource type="Resource" path="res://scenes/match/ball_kids/ball_kid_1.tres" id="3_look"]
+[ext_resource type="Resource" path="res://scenes/match/ball_kids/kid_a.tres" id="3_look"]
 
 [node name="BallKid" type="Node3D"]
 physics_interpolation_mode = 1

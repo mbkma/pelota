@@ -14,6 +14,8 @@
 [ext_resource type="Resource" path="res://scenes/player/resources/return_styles/tall.tres" id="return_style"]
 [ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/cobolli.tres" id="stroke_style"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/faces/tabilo.png" id="face"]
+[ext_resource type="Script" path="res://scenes/player/player_grunt.gd" id="grunt_script"]
+[ext_resource type="AudioStream" path="res://scenes/player/sounds/grunts/held_heavy.tres" id="grunt_sounds"]
 
 [sub_resource type="Resource" id="Resource_jqgbu"]
 script = ExtResource("2_sy81l")
@@ -73,6 +75,14 @@ focus = 78.0
 clutch = 76.0
 net_play = 75.0
 
+[sub_resource type="Resource" id="Resource_grunt"]
+script = ExtResource("grunt_script")
+sounds = ExtResource("grunt_sounds")
+pitch = 1.03
+share = 0.75
+serve_share = 0.9
+volume_db = -2.0
+
 [resource]
 script = ExtResource("3_4a4lj")
 first_name = "Alejandro"
@@ -93,3 +103,4 @@ first_return_depth = 2.5
 second_return_depth = 1.6
 racket = ExtResource("3_v3jc2")
 name_call = ExtResource("2_4a4lj")
+grunt = SubResource("Resource_grunt")

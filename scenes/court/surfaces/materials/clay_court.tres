@@ -7,6 +7,8 @@
 [ext_resource type="Texture2D" path="res://assets/textures/pbr/ground_026/ground_026_relief.jpg" id="ground_relief"]
 [ext_resource type="Texture2D" path="res://assets/textures/pbr/ground_079s/ground_079s_normalgl.jpg" id="grain_normal"]
 [ext_resource type="Texture2D" path="res://assets/textures/pbr/ground_079s/ground_079s_relief.jpg" id="grain_relief"]
+[ext_resource type="Texture2D" path="res://assets/textures/court/clay_marks.png" id="marks"]
+[ext_resource type="Texture2D" path="res://assets/textures/court/clay_marks_normal.png" id="marks_normal"]
 
 [resource]
 resource_name = "clay_court"
@@ -17,4 +19,6 @@ shader_parameter/ground_normal = ExtResource("ground_normal")
 shader_parameter/ground_relief = ExtResource("ground_relief")
 shader_parameter/grain_normal = ExtResource("grain_normal")
 shader_parameter/grain_relief = ExtResource("grain_relief")
+shader_parameter/marks = ExtResource("marks")
+shader_parameter/marks_normal = ExtResource("marks_normal")
 shader_parameter/wear = 0.4

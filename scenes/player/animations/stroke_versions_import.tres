@@ -441,33 +441,6 @@ markers = Dictionary[StringName, float]({
 &"swing": 0.933
 })
 
-[sub_resource type="Resource" id="djokovic_backhand_2"]
-script = ExtResource("2_clip")
-source = &"djokovic_backhand_2_built"
-name = &"djokovic_backhand_2"
-markers = Dictionary[StringName, float]({
-&"hit": 0.983,
-&"swing": 0.833
-})
-
-[sub_resource type="Resource" id="djokovic_backhand_2_up"]
-script = ExtResource("2_clip")
-source = &"djokovic_backhand_2_up_built"
-name = &"djokovic_backhand_2_up"
-markers = Dictionary[StringName, float]({
-&"hit": 0.983,
-&"swing": 0.833
-})
-
-[sub_resource type="Resource" id="djokovic_backhand_2_down"]
-script = ExtResource("2_clip")
-source = &"djokovic_backhand_2_down_built"
-name = &"djokovic_backhand_2_down"
-markers = Dictionary[StringName, float]({
-&"hit": 0.983,
-&"swing": 0.833
-})
-
 [sub_resource type="Resource" id="djokovic_serve_2"]
 script = ExtResource("2_clip")
 source = &"djokovic_serve_2_built"
@@ -563,4 +536,4 @@ markers = Dictionary[StringName, float]({
 [resource]
 script = ExtResource("1_set")
 output_dir = "res://scenes/player/animations"
-clips = Array[ExtResource("2_clip")]([SubResource("sinner_backhand_2"), SubResource("sinner_backhand_2_up"), SubResource("sinner_backhand_2_down"), SubResource("sinner_serve_2"), SubResource("sinner_serve_2_bounce"), SubResource("alcaraz_forehand_2"), SubResource("alcaraz_forehand_2_up"), SubResource("alcaraz_forehand_2_down"), SubResource("alcaraz_backhand_2"), SubResource("alcaraz_backhand_2_up"), SubResource("alcaraz_backhand_2_down"), SubResource("alcaraz_serve_2"), SubResource("alcaraz_serve_2_bounce"), SubResource("zverev_forehand_2"), SubResource("zverev_forehand_2_up"), SubResource("zverev_forehand_2_down"), SubResource("zverev_backhand_2"), SubResource("zverev_backhand_2_up"), SubResource("zverev_backhand_2_down"), SubResource("zverev_serve_2"), SubResource("zverev_serve_2_bounce"), SubResource("shelton_forehand_2"), SubResource("shelton_forehand_2_up"), SubResource("shelton_forehand_2_down"), SubResource("shelton_backhand_2"), SubResource("shelton_backhand_2_up"), SubResource("shelton_backhand_2_down"), SubResource("shelton_serve_2"), SubResource("shelton_serve_2_bounce"), SubResource("medvedev_forehand_2"), SubResource("medvedev_forehand_2_up"), SubResource("medvedev_forehand_2_down"), SubResource("medvedev_backhand_2"), SubResource("medvedev_backhand_2_up"), SubResource("medvedev_backhand_2_down"), SubResource("medvedev_serve_2"), SubResource("medvedev_serve_2_bounce"), SubResource("cobolli_forehand_2"), SubResource("cobolli_forehand_2_up"), SubResource("cobolli_forehand_2_down"), SubResource("cobolli_backhand_2"), SubResource("cobolli_backhand_2_up"), SubResource("cobolli_backhand_2_down"), SubResource("cobolli_serve_2"), SubResource("cobolli_serve_2_bounce"), SubResource("djokovic_forehand_2"), SubResource("djokovic_forehand_2_up"), SubResource("djokovic_forehand_2_down"), SubResource("djokovic_backhand_2"), SubResource("djokovic_backhand_2_up"), SubResource("djokovic_backhand_2_down"), SubResource("djokovic_serve_2"), SubResource("djokovic_serve_2_bounce"), SubResource("tiafoe_forehand_2"), SubResource("tiafoe_forehand_2_up"), SubResource("tiafoe_forehand_2_down"), SubResource("tiafoe_backhand_2"), SubResource("tiafoe_backhand_2_up"), SubResource("tiafoe_backhand_2_down"), SubResource("tiafoe_serve_2"), SubResource("tiafoe_serve_2_bounce")])
+clips = Array[ExtResource("2_clip")]([SubResource("sinner_backhand_2"), SubResource("sinner_backhand_2_up"), SubResource("sinner_backhand_2_down"), SubResource("sinner_serve_2"), SubResource("sinner_serve_2_bounce"), SubResource("alcaraz_forehand_2"), SubResource("alcaraz_forehand_2_up"), SubResource("alcaraz_forehand_2_down"), SubResource("alcaraz_backhand_2"), SubResource("alcaraz_backhand_2_up"), SubResource("alcaraz_backhand_2_down"), SubResource("alcaraz_serve_2"), SubResource("alcaraz_serve_2_bounce"), SubResource("zverev_forehand_2"), SubResource("zverev_forehand_2_up"), SubResource("zverev_forehand_2_down"), SubResource("zverev_backhand_2"), SubResource("zverev_backhand_2_up"), SubResource("zverev_backhand_2_down"), SubResource("zverev_serve_2"), SubResource("zverev_serve_2_bounce"), SubResource("shelton_forehand_2"), SubResource("shelton_forehand_2_up"), SubResource("shelton_forehand_2_down"), SubResource("shelton_backhand_2"), SubResource("shelton_backhand_2_up"), SubResource("shelton_backhand_2_down"), SubResource("shelton_serve_2"), SubResource("shelton_serve_2_bounce"), SubResource("medvedev_forehand_2"), SubResource("medvedev_forehand_2_up"), SubResource("medvedev_forehand_2_down"), SubResource("medvedev_backhand_2"), SubResource("medvedev_backhand_2_up"), SubResource("medvedev_backhand_2_down"), SubResource("medvedev_serve_2"), SubResource("medvedev_serve_2_bounce"), SubResource("cobolli_forehand_2"), SubResource("cobolli_forehand_2_up"), SubResource("cobolli_forehand_2_down"), SubResource("cobolli_backhand_2"), SubResource("cobolli_backhand_2_up"), SubResource("cobolli_backhand_2_down"), SubResource("cobolli_serve_2"), SubResource("cobolli_serve_2_bounce"), SubResource("djokovic_forehand_2"), SubResource("djokovic_forehand_2_up"), SubResource("djokovic_forehand_2_down"), SubResource("djokovic_serve_2"), SubResource("djokovic_serve_2_bounce"), SubResource("tiafoe_forehand_2"), SubResource("tiafoe_forehand_2_up"), SubResource("tiafoe_forehand_2_down"), SubResource("tiafoe_backhand_2"), SubResource("tiafoe_backhand_2_up"), SubResource("tiafoe_backhand_2_down"), SubResource("tiafoe_serve_2"), SubResource("tiafoe_serve_2_bounce")])

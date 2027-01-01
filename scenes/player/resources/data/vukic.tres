@@ -14,6 +14,8 @@
 [ext_resource type="Resource" path="res://scenes/player/resources/return_styles/sway.tres" id="return_style"]
 [ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/sinner.tres" id="stroke_style"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/faces/plain/generic_c.png" id="plain_face"]
+[ext_resource type="Script" path="res://scenes/player/player_grunt.gd" id="grunt_script"]
+[ext_resource type="AudioStream" path="res://scenes/player/sounds/grunts/breath_gruff.tres" id="grunt_sounds"]
 
 [sub_resource type="Resource" id="Resource_ltmfq"]
 script = ExtResource("2_hcmsd")
@@ -70,6 +72,14 @@ focus = 72.0
 clutch = 72.0
 net_play = 73.0
 
+[sub_resource type="Resource" id="Resource_grunt"]
+script = ExtResource("grunt_script")
+sounds = ExtResource("grunt_sounds")
+pitch = 1.02
+share = 0.4
+serve_share = 0.45
+volume_db = -2.0
+
 [resource]
 script = ExtResource("3_bshg4")
 first_name = "Aleksandar"
@@ -89,3 +99,4 @@ first_return_depth = 1.6
 second_return_depth = 0.7
 racket = ExtResource("3_82px7")
 name_call = ExtResource("2_bshg4")
+grunt = SubResource("Resource_grunt")

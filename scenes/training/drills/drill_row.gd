@@ -10,4 +10,5 @@ var drill: Drill
 func show_drill(shown: Drill) -> void:
 	drill = shown
 	text = drill.title
+	_medal_icon.visible = not drill.is_partner_practice()
 	_medal_icon.medal = DrillRecords.best_medal(drill)

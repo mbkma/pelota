@@ -18,6 +18,10 @@ enum Kind {
 	RALLY,
 	## The player serves, from both sides in turn, and a partner returns: see `steps`
 	SERVE_RALLY,
+	## Rallies with a partner that go on as long as the player likes (see PartnerRunner)
+	HITTING,
+	## A game to `target_points` with a partner, begun by a feed of the player (see PartnerRunner)
+	POINTS,
 }
 
 ## The stroke that counts
@@ -32,6 +36,7 @@ enum Shot {
 	## Any topspin shot but an attack
 	RALLY,
 	ATTACK,
+	DROP,
 }
 
 enum Medal { NONE, BRONZE, SILVER, GOLD }
@@ -79,6 +84,12 @@ enum Medal { NONE, BRONZE, SILVER, GOLD }
 ## Points on top for a rally played to its end
 @export_range(0, 10) var finish_points: int = 3
 
+@export_group("Partner")
+## Points that win the game with a partner
+@export_range(1, 30) var target_points: int = 10
+## Height the balls played to each other pass the net cord by
+@export_range(0.1, 2.0, 0.05, "suffix:m") var feed_clearance: float = 0.7
+
 @export_group("Reading the ball")
 ## The good answers to the balls; only they bring the points of a zone
 @export var choices: Array[DrillChoice] = []
@@ -98,6 +109,8 @@ enum Medal { NONE, BRONZE, SILVER, GOLD }
 
 ## The medal for `points`
 func medal_for(points: int) -> Medal:
+	if is_partner_practice():
+		return Medal.NONE
 	if points >= medals.z:
 		return Medal.GOLD
 	if points >= medals.y:
@@ -142,11 +155,18 @@ static func is_shot(shot_asked: Shot, stroke: Stroke) -> bool:
 			return stroke.is_lob()
 		Shot.SLICE:
 			return stroke.is_slice()
+		Shot.DROP:
+			return stroke.is_drop()
 		Shot.HIGH:
 			return is_topspin and stroke.choice == Stroke.Choice.HIGH
 		Shot.RALLY:
 			return is_topspin and stroke.choice != Stroke.Choice.ATTACK
 	return shot_asked == Shot.ANY or (is_topspin and stroke.choice == Stroke.Choice.ATTACK)
+
+
+## Whether it is played with a partner for no medal (see PartnerRunner)
+func is_partner_practice() -> bool:
+	return kind == Kind.HITTING or kind == Kind.POINTS
 
 
 ## Whether the player and a partner play rallies
@@ -164,6 +184,10 @@ func step(index: int, step_index: int) -> DrillStep:
 
 ## "8 balls" or "8 rallies", and what they can bring
 func size_text() -> String:
+	if kind == Kind.HITTING:
+		return TranslationServer.translate("As long as you like")
+	if kind == Kind.POINTS:
+		return TranslationServer.translate("The first to %d points wins") % target_points
 	var text: String = (
 		TranslationServer.translate("%d rallies, at most %d points")
 		if is_rally()

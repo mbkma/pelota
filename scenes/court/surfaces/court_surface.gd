@@ -91,6 +91,10 @@ static var current: CourtSurface:
 @export var mark_color: Color = Color.TRANSPARENT
 @export var slide_mark_color: Color = Color.TRANSPARENT
 @export var step_mark_color: Color = Color.TRANSPARENT
+## Color of the clay all of them leave on the white lines; transparent if they look the same there
+@export var line_mark_color: Color = Color.TRANSPARENT
+## How much lighter than the mark (times its color) the loose ground is that it pushes up
+@export_range(0.0, 8.0, 0.1) var loose_lightness: float = 0.9
 ## Color of the dust they kick up; transparent for none
 @export var dust_color: Color = Color.TRANSPARENT
 ## Materials that change as the court is worn down in a match, and how worn (0 to 1) it is at the
@@ -104,8 +108,9 @@ static var current: CourtSurface:
 @export_group("Sound")
 @export var bounce_sound: AudioStream
 @export var step_sound: AudioStream
-## A foot that brakes, turns or slides
+## A foot that slides, and one that brakes or turns (none: sounds like one that slides)
 @export var slide_sound: AudioStream
+@export var scuff_sound: AudioStream
 @export_range(-30.0, 10.0, 0.5, "suffix:dB") var slide_db: float = -7.0
 
 

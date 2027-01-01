@@ -15,6 +15,8 @@
 [ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/cobolli.tres" id="stroke_style"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/faces/carreno-busta.png" id="face"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/eyes/green.png" id="eyes"]
+[ext_resource type="Script" path="res://scenes/player/player_grunt.gd" id="grunt_script"]
+[ext_resource type="AudioStream" path="res://scenes/player/sounds/grunts/breath_gruff.tres" id="grunt_sounds"]
 
 [sub_resource type="Resource" id="Resource_cdlqr"]
 script = ExtResource("2_id2rd")
@@ -73,6 +75,14 @@ focus = 76.0
 clutch = 76.0
 net_play = 71.0
 
+[sub_resource type="Resource" id="Resource_grunt"]
+script = ExtResource("grunt_script")
+sounds = ExtResource("grunt_sounds")
+pitch = 1.05
+share = 0.8
+serve_share = 0.4
+volume_db = -1.0
+
 [resource]
 script = ExtResource("3_g01fa")
 first_name = "Pablo"
@@ -92,4 +102,5 @@ first_return_depth = 2.7
 second_return_depth = 1.7
 racket = ExtResource("3_1aqhc")
 name_call = ExtResource("2_g01fa")
+grunt = SubResource("Resource_grunt")
 fact = "He beat Novak Djokovic to win the bronze medal at the Tokyo Olympics."

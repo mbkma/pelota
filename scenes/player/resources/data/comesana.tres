@@ -15,6 +15,8 @@
 [ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/cobolli.tres" id="stroke_style"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/faces/comesana.png" id="face"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/eyes/brown.png" id="eyes"]
+[ext_resource type="Script" path="res://scenes/player/player_grunt.gd" id="grunt_script"]
+[ext_resource type="AudioStream" path="res://scenes/player/sounds/grunts/held_attack.tres" id="grunt_sounds"]
 
 [sub_resource type="Resource" id="Resource_odb7k"]
 script = ExtResource("2_8n45m")
@@ -73,6 +75,14 @@ focus = 72.0
 clutch = 72.0
 net_play = 67.0
 
+[sub_resource type="Resource" id="Resource_grunt"]
+script = ExtResource("grunt_script")
+sounds = ExtResource("grunt_sounds")
+pitch = 1.02
+share = 0.7
+serve_share = 0.85
+volume_db = -3.0
+
 [resource]
 script = ExtResource("3_imkxm")
 first_name = "Francisco"
@@ -92,3 +102,4 @@ first_return_depth = 2.3
 second_return_depth = 1.4
 racket = ExtResource("3_apw76")
 name_call = ExtResource("2_imkxm")
+grunt = SubResource("Resource_grunt")

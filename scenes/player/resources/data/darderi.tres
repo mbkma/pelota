@@ -15,6 +15,8 @@
 [ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/tiafoe.tres" id="stroke_style"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/faces/darderi.png" id="face"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/eyes/brown.png" id="eyes"]
+[ext_resource type="Script" path="res://scenes/player/player_grunt.gd" id="grunt_script"]
+[ext_resource type="AudioStream" path="res://scenes/player/sounds/grunts/held_heavy.tres" id="grunt_sounds"]
 
 [sub_resource type="Resource" id="Resource_xjpj7"]
 script = ExtResource("2_2kweu")
@@ -74,6 +76,14 @@ focus = 80.0
 clutch = 80.0
 net_play = 75.0
 
+[sub_resource type="Resource" id="Resource_grunt"]
+script = ExtResource("grunt_script")
+sounds = ExtResource("grunt_sounds")
+pitch = 1.0
+share = 0.9
+serve_share = 0.7
+volume_db = 1.0
+
 [resource]
 script = ExtResource("3_k12gv")
 first_name = "Luciano"
@@ -93,3 +103,4 @@ first_return_depth = 3.4
 second_return_depth = 2.3
 racket = ExtResource("3_lrmrq")
 name_call = ExtResource("2_k12gv")
+grunt = SubResource("Resource_grunt")

@@ -15,6 +15,8 @@
 [ext_resource type="Resource" path="res://scenes/player/resources/stroke_styles/fritz.tres" id="stroke_style"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/faces/rinderknech.png" id="face"]
 [ext_resource type="Texture2D" path="res://assets/textures/players/eyes/lightblue.png" id="eyes"]
+[ext_resource type="Script" path="res://scenes/player/player_grunt.gd" id="grunt_script"]
+[ext_resource type="AudioStream" path="res://scenes/player/sounds/grunts/short_big.tres" id="grunt_sounds"]
 
 [sub_resource type="Resource" id="Resource_dgjc8"]
 script = ExtResource("2_t2qle")
@@ -75,6 +77,14 @@ focus = 80.0
 clutch = 78.0
 net_play = 80.0
 
+[sub_resource type="Resource" id="Resource_grunt"]
+script = ExtResource("grunt_script")
+sounds = ExtResource("grunt_sounds")
+pitch = 0.88
+share = 0.6
+serve_share = 0.75
+volume_db = -3.0
+
 [resource]
 script = ExtResource("3_ohvpc")
 first_name = "Arthur"
@@ -94,4 +104,5 @@ first_return_depth = 1.9
 second_return_depth = 1.0
 racket = ExtResource("3_5f6m4")
 name_call = ExtResource("2_ohvpc")
+grunt = SubResource("Resource_grunt")
 fact = "He played college tennis at Texas A&M and lost the 2025 Shanghai final to his cousin."

@@ -39,6 +39,11 @@ func show_stage(is_shown: bool) -> void:
 	$Shade/ShadeRect.visible = not is_shown
 
 
+## Shows `player` on the court, or the usual one with null.
+func show_player(player: PlayerData) -> void:
+	_stage.show_player(player)
+
+
 ## Lets the player swing for the buttons in `entries`, each in its stroke's color.
 func follow_entries(entries: Container) -> void:
 	var index: int = 0

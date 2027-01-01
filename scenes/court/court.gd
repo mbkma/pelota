@@ -62,9 +62,9 @@ func _process(delta: float) -> void:
 		set_process(false)
 
 
-## A ball landed at `at` with the velocity `impact`.
-func mark_bounce(at: Vector3, impact: Vector3) -> void:
-	marks.add_ball_mark(at, impact)
+## A ball landed at `at` with the velocity `impact` and `spin`.
+func mark_bounce(at: Vector3, impact: Vector3, spin: Vector3) -> void:
+	marks.add_ball_mark(at, impact, spin)
 	dust.puff_bounce(at, impact)
 
 
@@ -113,10 +113,12 @@ func is_ball_in_court_region(ball_position: Vector3, court_region: CourtRegion) 
 	return _court_regions[court_region].has_point(_ground(ball_position))
 
 
-## How far (m) the mark of a ball that lands on `ball_position` with the velocity `impact` reaches
-## into the region, over the nearest line; negative by how far it is out.
-func line_margin(ball_position: Vector3, impact: Vector3, court_region: CourtRegion) -> float:
-	return BounceMark.new(ball_position, impact).margin(_court_regions[court_region])
+## How far (m) the mark of a ball that lands on `ball_position` with the velocity `impact` and
+## `spin` reaches into the region, over the nearest line; negative by how far it is out.
+func line_margin(
+	ball_position: Vector3, impact: Vector3, spin: Vector3, court_region: CourtRegion
+) -> float:
+	return BounceMark.new(ball_position, impact, spin).margin(_court_regions[court_region])
 
 
 func _ground(point: Vector3) -> Vector2:

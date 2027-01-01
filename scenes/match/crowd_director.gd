@@ -1,8 +1,8 @@
 ## Lets the crowd follow the match: it applauds a point the louder the more exciting it was (see
 ## PointReport.excitement), groans at mistakes, marvels at great gets and balls on the line, gasps
-## when a ball clips the net cord, murmurs louder in a long rally and goes quiet before a big
-## serve. It has a favorite: a player of the home country, otherwise rather the better known one,
-## and it takes to a player who is behind.
+## when a ball clips the net cord, settles down for every serve, goes quiet before a big one and
+## murmurs louder in a long rally. It has a favorite: a player of the home country, otherwise rather
+## the better known one, and it takes to a player who is behind.
 class_name CrowdDirector
 extends Node
 
@@ -78,14 +78,14 @@ func _on_active_ball_changed(ball: Ball) -> void:
 		ball.on_net_cord.connect(_on_ball_on_net_cord)
 
 
-## The crowd is quiet for a serve that decides something.
+## The crowd settles down for a serve, and is quiet for one that decides something.
 func _on_serve_requested() -> void:
 	if match_manager.current_state == MatchManager.MatchState.NOT_STARTED:
 		return
 	var score: Score = match_manager.match_data.score
 	var importance: int = maxi(score.point_importance(0), score.point_importance(1))
 	if importance < Score.PointImportance.BREAK:
-		crowd.calm_down()
+		crowd.settle()
 		return
 	var chance: float = shush_chance
 	if importance >= Score.PointImportance.SET:

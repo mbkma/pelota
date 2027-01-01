@@ -23,8 +23,6 @@ signal finished(drill: Drill, points: int, is_record: bool)
 ## The drill has ended, played to the end or not
 signal stopped
 
-const PLAYER_SCENE: PackedScene = preload("res://scenes/player/player.tscn")
-
 ## What is said about another stroke than the one that counts
 const WRONG_SHOT_TEXTS: Dictionary[Drill.Shot, String] = {
 	Drill.Shot.VOLLEY: "Only volleys count",
@@ -184,15 +182,7 @@ func get_zone_areas() -> Array[Rect2]:
 
 
 func _add_partner() -> void:
-	_partner = PLAYER_SCENE.instantiate()
-	_partner.name = "Partner"
-	_partner.team_index = 1
-	_partner.player_data = session.pick_partner()
-	_partner.opponent = _player
-	_partner.session = session
-	_partner.position = Vector3(0.0, 0.0, -GameConstants.COURT_LENGTH_HALF * _side())
-	session.add_child(_partner)
-	_player.opponent = _partner
+	_partner = session.add_partner()
 	if drill.is_rally():
 		_partner.set_warming_up(true)
 	_partner.ball_hit.connect(_on_partner_hit)
@@ -449,7 +439,7 @@ func _check_taken_early() -> void:
 ## The rally is played again if the partner's ball is out.
 func _check_partner_ball() -> void:
 	var own_half: Court.CourtRegion = session.get_far_half(-_side())
-	if session.court.line_margin(_ball.position, _ball.impact, own_half) < 0.0:
+	if session.court.line_margin(_ball.position, _ball.impact, _ball.impact_spin, own_half) < 0.0:
 		_repeat(tr("PARTNER'S MISTAKE"))
 	else:
 		_check_taken_early()
@@ -458,7 +448,9 @@ func _check_partner_ball() -> void:
 ## A serve of the partner that is not in is played again.
 func _check_partner_serve() -> void:
 	var box: Court.CourtRegion = session.get_service_box(_is_from_right(), -_side())
-	var margin: float = session.court.line_margin(_ball.position, _ball.impact, box)
+	var margin: float = session.court.line_margin(
+		_ball.position, _ball.impact, _ball.impact_spin, box
+	)
 	if margin < 0.0 or _has_clipped_net:
 		_repeat(tr("LET") if margin >= 0.0 else tr("FAULT"))
 
@@ -472,7 +464,9 @@ func _judge_landing() -> void:
 		if is_serve
 		else session.get_far_half(_side())
 	)
-	var is_in: bool = session.court.line_margin(_ball.position, _ball.impact, region) >= 0.0
+	var is_in: bool = (
+		session.court.line_margin(_ball.position, _ball.impact, _ball.impact_spin, region) >= 0.0
+	)
 	if is_in and is_serve and _has_clipped_net:
 		_repeat(tr("LET"))
 		return

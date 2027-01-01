@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TutorialLesson" format=3]
+
+[ext_resource type="Script" path="res://scenes/tutorial/tutorial_lesson.gd" id="1_lesson"]
+
+[resource]
+script = ExtResource("1_lesson")
+kind = 0
+title = "A Good Shot"
+goal = "Time it. Be in position. Only try what the ball allows."
+line = &"good_shot_timing"
+end_line = &"bad_shot_timing"
+view = 2
+coach = Vector2(0, 8.5)

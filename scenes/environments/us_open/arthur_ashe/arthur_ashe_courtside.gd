@@ -193,6 +193,11 @@ func _build_logos(geometry: FlatGeometry) -> void:
 			UsOpenLogos.add(
 				geometry, _logos, &"chase", Vector3(-x if near else x, 0.2, z), facing, 0.12
 			)
+	_build_side_logos(geometry)
+
+
+## The logos on the boards along the sides.
+func _build_side_logos(geometry: FlatGeometry) -> void:
 	for side: float in [1.0, -1.0]:
 		var logos: Array[StringName] = right_board_logos if side > 0.0 else left_board_logos
 		var x: float = _center.x + side * (_field.x - 0.012)

@@ -1,0 +1,140 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/tutorial/tutorial_session.gd" id="1_session"]
+[ext_resource type="PackedScene" uid="uid://dkonwbmg06m5n" path="res://scenes/player/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" uid="uid://d237t32p1sgei" path="res://scenes/environments/us_open/stadium.tscn" id="3_stadium"]
+[ext_resource type="PackedScene" path="res://scenes/tutorial/coach/coach.tscn" id="4_coach"]
+[ext_resource type="PackedScene" path="res://scenes/tutorial/basket/ball_basket.tscn" id="5_basket"]
+[ext_resource type="Script" path="res://scenes/tutorial/tutorial_runner.gd" id="6_runner"]
+[ext_resource type="PackedScene" uid="uid://bubqqh738tdao" path="res://scenes/training/drills/drill_zone.tscn" id="7_zone"]
+[ext_resource type="Script" path="res://scenes/tutorial/tutorial_camera.gd" id="8_camera"]
+[ext_resource type="PackedScene" path="res://scenes/tutorial/ball_trail.tscn" id="9_trail"]
+[ext_resource type="Script" path="res://scenes/tutorial/flight_preview.gd" id="9_preview"]
+[ext_resource type="PackedScene" path="res://scenes/tutorial/tutorial_hud.tscn" id="10_hud"]
+[ext_resource type="PackedScene" uid="uid://fnykupeneorb" path="res://scenes/windows/pause_menu.tscn" id="11_pause"]
+[ext_resource type="Script" path="res://scenes/tutorial/tutorial_lesson.gd" id="12_lesson"]
+[ext_resource type="Resource" path="res://scenes/tutorial/lessons/welcome.tres" id="l0_welcome"]
+[ext_resource type="Resource" path="res://scenes/tutorial/lessons/move.tres" id="l1_move"]
+[ext_resource type="Resource" path="res://scenes/tutorial/lessons/first_strokes.tres" id="l2_first_strokes"]
+[ext_resource type="Resource" path="res://scenes/tutorial/lessons/aim.tres" id="l3_aim"]
+[ext_resource type="Resource" path="res://scenes/tutorial/lessons/good_shot.tres" id="l_good_shot"]
+[ext_resource type="Resource" path="res://scenes/tutorial/lessons/timing.tres" id="l_timing"]
+[ext_resource type="Resource" path="res://scenes/tutorial/lessons/position.tres" id="l_position"]
+[ext_resource type="Resource" path="res://scenes/tutorial/lessons/safe_aim.tres" id="l_safe_aim"]
+[ext_resource type="Resource" path="res://scenes/tutorial/lessons/types.tres" id="l4_types"]
+[ext_resource type="Resource" path="res://scenes/tutorial/lessons/rally_ball_watch.tres" id="l5_rally_ball_watch"]
+[ext_resource type="Resource" path="res://scenes/tutorial/lessons/high_ball_watch.tres" id="l6_high_ball_watch"]
+[ext_resource type="Resource" path="res://scenes/tutorial/lessons/high_ball_play.tres" id="l7_high_ball_play"]
+[ext_resource type="Resource" path="res://scenes/tutorial/lessons/low_ball_watch.tres" id="l8_low_ball_watch"]
+[ext_resource type="Resource" path="res://scenes/tutorial/lessons/low_ball_play.tres" id="l9_low_ball_play"]
+[ext_resource type="Resource" path="res://scenes/tutorial/lessons/deep_ball_watch.tres" id="l10_deep_ball_watch"]
+[ext_resource type="Resource" path="res://scenes/tutorial/lessons/deep_ball_play.tres" id="l11_deep_ball_play"]
+[ext_resource type="Resource" path="res://scenes/tutorial/lessons/fast_ball_watch.tres" id="l12_fast_ball_watch"]
+[ext_resource type="Resource" path="res://scenes/tutorial/lessons/fast_ball_play.tres" id="l13_fast_ball_play"]
+[ext_resource type="Resource" path="res://scenes/tutorial/lessons/soft_ball_watch.tres" id="l14_soft_ball_watch"]
+[ext_resource type="Resource" path="res://scenes/tutorial/lessons/soft_ball_play.tres" id="l15_soft_ball_play"]
+[ext_resource type="Resource" path="res://scenes/tutorial/lessons/high_and_heavy.tres" id="l16_high_and_heavy"]
+[ext_resource type="Resource" path="res://scenes/tutorial/lessons/attack.tres" id="l17_attack"]
+[ext_resource type="Resource" path="res://scenes/tutorial/lessons/slice.tres" id="l18_slice"]
+[ext_resource type="Resource" path="res://scenes/tutorial/lessons/drop_shot.tres" id="l19_drop_shot"]
+[ext_resource type="Resource" path="res://scenes/tutorial/lessons/lob.tres" id="l20_lob"]
+[ext_resource type="Resource" path="res://scenes/tutorial/lessons/serve.tres" id="l21_serve"]
+[ext_resource type="Resource" path="res://scenes/tutorial/lessons/serve_good.tres" id="l_serve_good"]
+[ext_resource type="Resource" path="res://scenes/tutorial/lessons/serve_slice.tres" id="l_serve_slice"]
+[ext_resource type="Resource" path="res://scenes/tutorial/lessons/serve_kick.tres" id="l_serve_kick"]
+[ext_resource type="Resource" path="res://scenes/tutorial/lessons/serve_power.tres" id="l_serve_power"]
+[ext_resource type="Resource" path="res://scenes/tutorial/lessons/serve_second.tres" id="l_serve_second"]
+[ext_resource type="Resource" path="res://scenes/tutorial/lessons/volley.tres" id="l22_volley"]
+[ext_resource type="Resource" path="res://scenes/tutorial/lessons/drop_volley.tres" id="l_drop_volley"]
+[ext_resource type="Resource" path="res://scenes/tutorial/lessons/smash.tres" id="l23_smash"]
+[ext_resource type="Resource" path="res://scenes/tutorial/lessons/rally.tres" id="l24_rally"]
+[ext_resource type="Resource" path="res://scenes/tutorial/lessons/farewell.tres" id="l25_farewell"]
+[ext_resource type="PackedScene" path="res://scenes/environments/venues/acoustics/venue_sounds.tscn" id="venue_sounds"]
+
+[node name="Tutorial" type="Node" node_paths=PackedStringArray("player", "coach", "basket", "stadium", "court", "cameras", "camera", "trail", "runner", "curtain")]
+process_mode = 1
+script = ExtResource("1_session")
+player = NodePath("Player")
+coach = NodePath("Coach")
+basket = NodePath("BallBasket")
+stadium = NodePath("Stadium")
+court = NodePath("Stadium/Court")
+cameras = NodePath("Stadium/Cameras")
+camera = NodePath("TutorialCamera")
+trail = NodePath("BallTrail")
+runner = NodePath("TutorialRunner")
+curtain = NodePath("Curtain/Dark")
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 12.6)
+
+[node name="Coach" parent="." instance=ExtResource("4_coach")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, -8.5)
+
+[node name="Portrait" type="Camera3D" parent="Coach"]
+transform = Transform3D(-0.95, 0.0255, -0.31, 0, 0.996, 0.082, 0.311, 0.078, -0.947, -1.9, 1.5, -5.2)
+fov = 30.0
+
+[node name="BallBasket" parent="." instance=ExtResource("5_basket")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.83, 0, -8.38)
+
+[node name="Stadium" parent="." instance=ExtResource("3_stadium")]
+
+[node name="VenueSounds" parent="." instance=ExtResource("venue_sounds")]
+
+[node name="TutorialRunner" type="Node" parent="." node_paths=PackedStringArray("session")]
+script = ExtResource("6_runner")
+session = NodePath("..")
+lessons = Array[ExtResource("12_lesson")]([ExtResource("l0_welcome"), ExtResource("l1_move"), ExtResource("l2_first_strokes"), ExtResource("l3_aim"), ExtResource("l_good_shot"), ExtResource("l_timing"), ExtResource("l_position"), ExtResource("l_safe_aim"), ExtResource("l4_types"), ExtResource("l5_rally_ball_watch"), ExtResource("l6_high_ball_watch"), ExtResource("l7_high_ball_play"), ExtResource("l8_low_ball_watch"), ExtResource("l9_low_ball_play"), ExtResource("l10_deep_ball_watch"), ExtResource("l11_deep_ball_play"), ExtResource("l12_fast_ball_watch"), ExtResource("l13_fast_ball_play"), ExtResource("l14_soft_ball_watch"), ExtResource("l15_soft_ball_play"), ExtResource("l16_high_and_heavy"), ExtResource("l17_attack"), ExtResource("l18_slice"), ExtResource("l19_drop_shot"), ExtResource("l20_lob"), ExtResource("l21_serve"), ExtResource("l_serve_good"), ExtResource("l_serve_slice"), ExtResource("l_serve_kick"), ExtResource("l_serve_power"), ExtResource("l_serve_second"), ExtResource("l22_volley"), ExtResource("l_drop_volley"), ExtResource("l23_smash"), ExtResource("l24_rally"), ExtResource("l25_farewell")])
+zone_scene = ExtResource("7_zone")
+
+[node name="TutorialCamera" type="Camera3D" parent="." node_paths=PackedStringArray("cameras", "side_place", "coach_place")]
+physics_interpolation_mode = 2
+script = ExtResource("8_camera")
+cameras = NodePath("../Stadium/Cameras")
+side_place = NodePath("../Places/Side")
+coach_place = NodePath("../Coach/Portrait")
+
+[node name="Places" type="Node3D" parent="."]
+
+[node name="Side" type="Camera3D" parent="Places"]
+transform = Transform3D(0, -0.2756, 0.9613, 0, 0.9613, 0.2756, -1, 0, 0, 13.6, 4.8, 0)
+fov = 66.0
+
+[node name="BallTrail" parent="." instance=ExtResource("9_trail")]
+
+[node name="FlightPreview" type="Node" parent="." node_paths=PackedStringArray("player", "trail")]
+script = ExtResource("9_preview")
+player = NodePath("../Player")
+trail = NodePath("Trail")
+
+[node name="Trail" parent="FlightPreview" instance=ExtResource("9_trail")]
+
+[node name="Hud" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TutorialHud" parent="Hud" node_paths=PackedStringArray("runner") instance=ExtResource("10_hud")]
+layout_mode = 1
+runner = NodePath("../../TutorialRunner")
+
+[node name="Curtain" type="CanvasLayer" parent="."]
+
+[node name="Dark" type="ColorRect" parent="Curtain"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+
+[node name="PauseMenu" parent="." instance=ExtResource("11_pause")]
+visible = false
+match_stats_panel_path = NodePath("")
+opponent_controllable = false
