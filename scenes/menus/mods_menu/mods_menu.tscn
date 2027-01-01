@@ -1,0 +1,221 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/menus/mods_menu/mods_menu.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/menus/mods_menu/mod_row.tscn" id="2"]
+[ext_resource type="PackedScene" uid="uid://cwt4p3bufkke5" path="res://addons/maaacks_game_template/base/nodes/windows/confirmation_overlaid_window.tscn" id="3"]
+
+[node name="ModsMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+row_scene = ExtResource("2")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.141, 0.102, 0.188, 0.7)
+
+[node name="Page" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 160
+theme_override_constants/margin_top = 56
+theme_override_constants/margin_right = 160
+theme_override_constants/margin_bottom = 48
+
+[node name="Box" type="VBoxContainer" parent="Page"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Title" type="Label" parent="Page/Box"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Mods"
+
+[node name="Hint" type="Label" parent="Page/Box"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+autowrap_mode = 3
+text = "Mods add players, rackets, venues, languages and more. They hold only data and cannot run programs on your computer. Add a zip file with the button or drop it onto the window."
+
+[node name="Columns" type="HBoxContainer" parent="Page/Box"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 28
+
+[node name="ListCard" type="PanelContainer" parent="Page/Box/Columns"]
+custom_minimum_size = Vector2(620, 0)
+layout_mode = 2
+theme_type_variation = &"SideCard"
+
+[node name="Scroll" type="ScrollContainer" parent="Page/Box/Columns/ListCard"]
+layout_mode = 2
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="List" type="VBoxContainer" parent="Page/Box/Columns/ListCard/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="EmptyLabel" type="Label" parent="Page/Box/Columns/ListCard/Scroll/List"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "There are no mods yet."
+
+[node name="Rows" type="VBoxContainer" parent="Page/Box/Columns/ListCard/Scroll/List"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="DetailsCard" type="PanelContainer" parent="Page/Box/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"SideCard"
+
+[node name="Details" type="VBoxContainer" parent="Page/Box/Columns/DetailsCard"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="NameLabel" type="Label" parent="Page/Box/Columns/DetailsCard/Details"]
+unique_name_in_owner = true
+layout_mode = 2
+auto_translate_mode = 2
+theme_type_variation = &"CardTitleLabel"
+autowrap_mode = 3
+
+[node name="AuthorLabel" type="Label" parent="Page/Box/Columns/DetailsCard/Details"]
+unique_name_in_owner = true
+layout_mode = 2
+auto_translate_mode = 2
+theme_type_variation = &"MutedLabel"
+text_overrun_behavior = 3
+
+[node name="SummaryLabel" type="Label" parent="Page/Box/Columns/DetailsCard/Details"]
+unique_name_in_owner = true
+layout_mode = 2
+auto_translate_mode = 2
+theme_override_font_sizes/font_size = 18
+autowrap_mode = 3
+
+[node name="Scroll" type="ScrollContainer" parent="Page/Box/Columns/DetailsCard/Details"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Texts" type="VBoxContainer" parent="Page/Box/Columns/DetailsCard/Details/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 14
+
+[node name="ErrorLabel" type="Label" parent="Page/Box/Columns/DetailsCard/Details/Scroll/Texts"]
+unique_name_in_owner = true
+layout_mode = 2
+auto_translate_mode = 2
+theme_override_colors/font_color = Color(1, 0.714, 0.196, 1)
+theme_override_font_sizes/font_size = 18
+autowrap_mode = 3
+
+[node name="DescriptionLabel" type="Label" parent="Page/Box/Columns/DetailsCard/Details/Scroll/Texts"]
+unique_name_in_owner = true
+layout_mode = 2
+auto_translate_mode = 2
+theme_override_font_sizes/font_size = 18
+autowrap_mode = 3
+
+[node name="Buttons" type="HBoxContainer" parent="Page/Box/Columns/DetailsCard/Details"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="HomepageButton" type="Button" parent="Page/Box/Columns/DetailsCard/Details/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Web Page"
+
+[node name="PackButton" type="Button" parent="Page/Box/Columns/DetailsCard/Details/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Makes a zip file of the mod's folder that others can add."
+text = "Pack"
+
+[node name="RemoveButton" type="Button" parent="Page/Box/Columns/DetailsCard/Details/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Remove"
+
+[node name="MessageLabel" type="Label" parent="Page/Box"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+auto_translate_mode = 2
+theme_override_colors/font_color = Color(1, 0.714, 0.196, 1)
+theme_override_font_sizes/font_size = 18
+autowrap_mode = 3
+
+[node name="Buttons" type="HBoxContainer" parent="Page/Box"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="BackButton" type="Button" parent="Page/Box/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Back"
+
+[node name="AddButton" type="Button" parent="Page/Box/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Add Mod"
+
+[node name="FolderButton" type="Button" parent="Page/Box/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Open Mods Folder"
+
+[node name="Space" type="Control" parent="Page/Box/Buttons"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RestartButton" type="Button" parent="Page/Box/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PrimaryButton"
+tooltip_text = "The mods you turned on or off count after a new start."
+text = "Restart the Game"
+
+[node name="FileDialog" type="FileDialog" parent="."]
+unique_name_in_owner = true
+title = "Add Mod"
+ok_button_text = "Add"
+file_mode = 0
+access = 2
+filters = PackedStringArray("*.zip;Mods")
+use_native_dialog = true
+
+[node name="ReplaceConfirmation" parent="." instance=ExtResource("3")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+confirm_button_text = "Replace"
+title = "Replace Mod"
+
+[node name="RemoveConfirmation" parent="." instance=ExtResource("3")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+confirm_button_text = "Remove"
+text = "The mod is moved to the trash. Saved games that use it need it to go on."
+title = "Remove Mod"

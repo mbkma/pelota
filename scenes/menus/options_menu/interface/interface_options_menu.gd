@@ -19,6 +19,7 @@ extends MarginContainer
 
 
 func _ready() -> void:
+	_add_languages_of_mods()
 	_language_control.value = UiSettings.get_language()
 	_language_control.setting_changed.connect(UiSettings.set_language)
 	for element in _controls:
@@ -29,6 +30,16 @@ func _ready() -> void:
 	_camera_view_control.setting_changed.connect(UiSettings.set_camera_view)
 	_internet_access_control.value = OnlineUpdates.is_internet_allowed()
 	_internet_access_control.setting_changed.connect(OnlineUpdates.set_internet_allowed)
+
+
+func _add_languages_of_mods() -> void:
+	if Mods.languages.is_empty():
+		return
+	var titles: Array[String] = _language_control.option_titles.duplicate()
+	for language in Mods.languages:
+		titles.append(TranslationServer.get_locale_name(language))
+	_language_control.option_values = _language_control.option_values + Array(Mods.languages)
+	_language_control.option_titles = titles
 
 
 func _on_setting_changed(shown: bool, element: UiSettings.Element) -> void:

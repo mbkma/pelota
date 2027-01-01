@@ -3,7 +3,7 @@
 class_name RacketDesign
 extends Resource
 
-enum Brand { HEAD, TECNIFIBRE, WILSON, BABOLAT, YONEX, DUNLOP, DIADEM }
+enum Brand { HEAD, TECNIFIBRE, WILSON, BABOLAT, YONEX, DUNLOP, DIADEM, OTHER }
 
 @export var brand: Brand = Brand.HEAD
 ## Model as printed on the frame

@@ -1314,14 +1314,17 @@ msgstr "Vielleicht später"
 msgid "Continue Match (%s)"
 msgstr "Match fortsetzen (%s)"
 
+msgid "Continue Match"
+msgstr "Match fortsetzen"
+
+msgid "Needs these mods: %s"
+msgstr "Braucht diese Mods: %s"
+
 msgid "Get Version %s"
 msgstr "Version %s holen"
 
 msgid "Tennis"
 msgstr "Tennis"
-
-msgid "Continue Match"
-msgstr "Match fortsetzen"
 
 msgid "Play Online"
 msgstr "Online spielen"
@@ -1335,11 +1338,17 @@ msgstr "So wird gespielt"
 msgid "Opens the download page in your browser."
 msgstr "Öffnet die Download-Seite in deinem Browser."
 
+msgid "Mods"
+msgstr "Mods"
+
 msgid "Continue %s"
 msgstr "%s fortsetzen"
 
 msgid "Continue Career"
 msgstr "Karriere fortsetzen"
+
+msgid "Continue Tournament"
+msgstr "Turnier fortsetzen"
 
 msgid "New Career"
 msgstr "Neue Karriere"
@@ -1355,6 +1364,81 @@ msgstr "Neue Karriere starten"
 
 msgid "Your saved career will be lost."
 msgstr "Deine gespeicherte Karriere geht verloren."
+
+msgid "This mod has mistakes and cannot be used."
+msgstr "Diese Mod enthält Fehler und kann nicht verwendet werden."
+
+msgid "The game did not start with the mod '%s', so it was turned off."
+msgstr "Das Spiel ist mit der Mod „%s“ nicht gestartet, daher wurde sie ausgeschaltet."
+
+msgid "by %s"
+msgstr "von %s"
+
+msgid "Add one mod at a time."
+msgstr "Füge die Mods einzeln hinzu."
+
+msgid "%s %s by %s replaces %s %s by %s."
+msgstr "%s %s von %s ersetzt %s %s von %s."
+
+msgid "%s was not added:"
+msgstr "%s wurde nicht hinzugefügt:"
+
+msgid "%s was added."
+msgstr "%s wurde hinzugefügt."
+
+msgid "The mod could not be packed."
+msgstr "Die Mod konnte nicht gepackt werden."
+
+msgid "%s is ready to be passed on."
+msgstr "%s kann jetzt weitergegeben werden."
+
+msgid "%s was moved to the trash."
+msgstr "%s wurde in den Papierkorb verschoben."
+
+msgid "%s could not be removed."
+msgstr "%s konnte nicht entfernt werden."
+
+msgid "Mods add players, rackets, venues, languages and more. They hold only data and cannot run programs on your computer. Add a zip file with the button or drop it onto the window."
+msgstr "Mods bringen neue Spieler, Schläger, Spielorte, Sprachen und mehr. Sie enthalten nur Daten und können keine Programme auf deinem Computer ausführen. Füge eine Zip-Datei mit der Schaltfläche hinzu oder zieh sie auf das Fenster."
+
+msgid "There are no mods yet."
+msgstr "Es gibt noch keine Mods."
+
+msgid "Web Page"
+msgstr "Webseite"
+
+msgid "Makes a zip file of the mod's folder that others can add."
+msgstr "Macht aus dem Ordner der Mod eine Zip-Datei, die andere hinzufügen können."
+
+msgid "Pack"
+msgstr "Packen"
+
+msgid "Remove"
+msgstr "Entfernen"
+
+msgid "Add Mod"
+msgstr "Mod hinzufügen"
+
+msgid "Open Mods Folder"
+msgstr "Mod-Ordner öffnen"
+
+msgid "The mods you turned on or off count after a new start."
+msgstr "Mods, die du ein- oder ausgeschaltet hast, gelten nach einem Neustart."
+
+msgid "Restart the Game"
+msgstr "Spiel neu starten"
+
+msgid "Replace"
+msgstr "Ersetzen"
+
+msgid "Replace Mod"
+msgstr "Mod ersetzen"
+
+msgid "The mod is moved to the trash. Saved games that use it need it to go on."
+msgstr "Die Mod wird in den Papierkorb verschoben. Spielstände, die sie verwenden, lassen sich ohne sie nicht fortsetzen."
+
+msgid "Remove Mod"
+msgstr "Mod entfernen"
 
 msgid "Best of %d"
 msgstr "Best of %d"
@@ -4017,6 +4101,12 @@ msgstr "Stoppball"
 msgid "Press drop shot, and land the ball on the mat."
 msgstr "Drücke Stoppball und lass den Ball auf der Matte landen."
 
+msgid "Drop Volley"
+msgstr "Stoppvolley"
+
+msgid "Tap drop shot before the ball bounces. Well timed it dies behind the net, badly timed it sits up and goes long."
+msgstr "Tippe Stoppball an, bevor der Ball aufspringt. Gut getroffen stirbt er hinter dem Netz, schlecht getroffen steigt er hoch und wird lang."
+
 msgid "Well Done"
 msgstr "Gut gemacht"
 
@@ -4364,6 +4454,9 @@ msgstr "Das Spiel beenden?"
 
 msgid "Camera :"
 msgstr "Kamera:"
+
+msgid "Replaced pictures and sounds"
+msgstr "Ersetzte Bilder und Töne"
 
 msgid "Jan"
 msgstr "Jan"
@@ -4746,6 +4839,24 @@ msgstr "Dein Gegner hat das Match verlassen."
 msgid "Your game is version %s, your friend's is version %s."
 msgstr "Dein Spiel hat die Version %s, das deines Freundes die Version %s."
 
+msgid "You and your friend need the same mods to play with each other."
+msgstr "Du und dein Freund braucht dieselben Mods, um miteinander zu spielen."
+
+msgid "Players"
+msgstr "Spieler"
+
+msgid "Rackets"
+msgstr "Schläger"
+
+msgid "Venues"
+msgstr "Spielorte"
+
+msgid "Languages"
+msgstr "Sprachen"
+
+msgid "Gameplay"
+msgstr "Gameplay"
+
 msgid "Your router does not let your friend in by itself. Let your friend host, or forward the UDP port %d to this computer and tell your friend your IP address."
 msgstr "Dein Router lässt deinen Freund nicht von selbst herein. Lass deinen Freund das Match eröffnen oder leite den UDP-Port %d an diesen Computer weiter und sag deinem Freund deine IP-Adresse."
 
@@ -4851,9 +4962,6 @@ msgstr "Hier auswählen, um Eingaben zuzuweisen."
 msgid "Fullscreen :"
 msgstr "Vollbild:"
 
-msgid "Gameplay"
-msgstr "Gameplay"
-
 msgid "Graphics"
 msgstr "Grafik"
 
@@ -4889,9 +4997,6 @@ msgstr "Zum Bestätigen noch einmal drücken ..."
 
 msgid "Really exit the game?"
 msgstr "Das Spiel wirklich beenden?"
-
-msgid "Remove"
-msgstr "Entfernen"
 
 msgid "Remove Key"
 msgstr "Taste entfernen"
@@ -5000,9 +5105,3 @@ msgstr "Adaptiv"
 
 msgid "Mailbox"
 msgstr "Mailbox"
-
-msgid "Drop Volley"
-msgstr "Stoppvolley"
-
-msgid "Tap drop shot before the ball bounces. Well timed it dies behind the net, badly timed it sits up and goes long."
-msgstr "Tippe Stoppball an, bevor der Ball aufspringt. Gut getroffen stirbt er hinter dem Netz, schlecht getroffen steigt er hoch und wird lang."

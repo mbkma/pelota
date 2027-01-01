@@ -1,0 +1,10 @@
+{
+	"format": 1,
+	"id": "example-mod",
+	"name": "Example Mod",
+	"version": "1.0",
+	"author": "Pelota",
+	"description": "One of everything a mod can have: a new player, a second outfit for Sinner, a racket, a court by the sea, slower clay, a start of a Portuguese translation and another towel.",
+	"homepage": "https://github.com/mbkma/pelota",
+	"game_version": "0.3.0-alpha"
+}

@@ -33,12 +33,12 @@ enum Phase {
 const NOBODY_ANSWERED: String = "Nobody answered. Check the code and try again."
 const OPPONENT_LEFT: String = "Your opponent has left."
 const VERSIONS_DIFFER: String = "Your game is version %s, your friend's is version %s."
+const MODS_DIFFER: String = "You and your friend need the same mods to play with each other."
 ## Raised whenever the messages change: only games that send the same ones play with each other.
-const PROTOCOL: int = 2
+const PROTOCOL: int = 3
 const PORT: int = 24870
 ## Ports tried from PORT on, if other programs use them
 const PORT_COUNT: int = 5
-const HOST_ID: int = 1
 ## Seconds after which nobody is expected to answer any more
 const JOIN_TIMEOUT: float = 10.0
 ## Milliseconds without an answer after which the opponent counts as gone, at least and at most:
@@ -210,6 +210,9 @@ static func find_character(character: String) -> PlayerData:
 
 
 static func character_of(player: PlayerData) -> String:
+	# A mod's player may have the same file name as one of the game.
+	if Mods.has_made(player):
+		return player.resource_path
 	return player.resource_path.get_file().get_basename()
 
 
@@ -271,12 +274,16 @@ func send_bounce(at: Vector3, impact: Vector3, spin: Vector3, clipped_net: bool)
 
 ## Both introduce themselves; games that do not fit together part again.
 @rpc("any_peer", "call_remote", "reliable")
-func _greet(protocol: int, version: String) -> void:
+func _greet(protocol: int, version: String, mods: String) -> void:
 	if protocol != PROTOCOL or version != GameVersion.current():
 		if is_host():
 			# The guest leaves by itself, and somebody else can join.
 			return
 		_fail(tr(VERSIONS_DIFFER) % [GameVersion.current(), version.left(20)])
+		return
+	if mods != Mods.fingerprint():
+		if not is_host():
+			_fail(tr(MODS_DIFFER))
 		return
 	phase = Phase.LOBBY
 	_join_timer.stop()
@@ -386,7 +393,7 @@ func _is_match_possible(new_venue_index: int, new_best_of_sets: int) -> bool:
 func _on_peer_connected(id: int) -> void:
 	_opponent_id = id
 	_peer.get_peer(id).set_timeout(0, SILENCE_LIMIT.x, SILENCE_LIMIT.y)
-	_greet.rpc_id(id, PROTOCOL, GameVersion.current())
+	_greet.rpc_id(id, PROTOCOL, GameVersion.current(), Mods.fingerprint())
 
 
 ## In the lobby the host goes on waiting for somebody.

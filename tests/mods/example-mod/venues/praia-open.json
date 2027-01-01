@@ -1,0 +1,15 @@
+{
+	"like": "berlin_cup",
+	"display_name": "Praia Open",
+	"court_name": "Court by the Sea",
+	"surface": "hard",
+	"court_speed": 0.95,
+	"temperature": 27,
+	"wind": 3.5,
+	"altitude": 0,
+	"drawn_court_color": "#1b7f9e",
+	"drawn_surround_color": "#e0b56a",
+	"seat_color": "#f4ead5",
+	"wall_color": "#0b5d7a",
+	"boards": "images/praia_boards.png"
+}

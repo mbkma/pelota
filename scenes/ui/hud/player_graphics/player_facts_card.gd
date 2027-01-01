@@ -41,6 +41,8 @@ func show_player(player: PlayerData) -> void:
 static func _racket_name(racket: RacketDesign) -> String:
 	if not racket:
 		return "-"
+	if racket.brand == RacketDesign.Brand.OTHER:
+		return racket.model
 	var brand: String = RacketDesign.Brand.keys()[racket.brand]
 	return brand.capitalize()
 

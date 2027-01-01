@@ -115,5 +115,5 @@ jobs:
         run: >
           ~/godot/godot --headless --audio-driver Dummy --fixed-fps 60 --path .
           res://tests/test_runner.tscn --
-          ball career commentary saves score scouting surfaces translations updates
+          ball career commentary mods saves score scouting surfaces translations updates
           season.season_is_saved_with_its_tournament match.season_match_counts

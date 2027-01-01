@@ -27,16 +27,13 @@ func test_every_text_is_translated() -> void:
 
 ## A translation with other placeholders than the text breaks what is filled in.
 func test_placeholders_are_those_of_the_text() -> void:
-	var placeholder := RegEx.create_from_string("%[-+0-9.]*[a-z%]|\\{\\w+\\}")
-	var found := func(text: String) -> Array:
-		return placeholder.search_all(text).map(
-			func(result: RegExMatch) -> String: return result.get_string()
-		)
 	for language in _languages():
 		var translation: Translation = _translation(language)
 		for text in translation.get_message_list():
-			var expected: Array = found.call(text)
-			check_equal(found.call(translation.get_message(text)), expected, language + ": " + text)
+			var expected: Array = PoFile.placeholders(text)
+			check_equal(
+				PoFile.placeholders(translation.get_message(text)), expected, language + ": " + text
+			)
 
 
 func test_fonts_have_all_letters() -> void:

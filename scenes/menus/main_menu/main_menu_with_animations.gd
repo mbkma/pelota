@@ -13,6 +13,8 @@ extends MainMenu
 @export var modes_packed_scene: PackedScene
 ## Lobby for a match against a friend at another computer, opened by the 'Play Online' button
 @export var online_packed_scene: PackedScene
+## The player's mods, opened by the 'Mods' button
+@export var mods_packed_scene: PackedScene
 ## Questions asked when the game is started for the first time
 @export var first_start_packed_scene: PackedScene
 ## The developer's tools, opened by the 'Debug' button, which only debug builds show
@@ -74,9 +76,15 @@ func _notification(what: int) -> void:
 
 func _show_saved_match() -> void:
 	var continue_button: Button = %ContinueMatchButton
-	continue_button.visible = _saved_match != null
+	var file: String = SavedMatch.FILE_NAMES[SavedMatch.Slot.MATCH]
+	var missing_mods: PackedStringArray = SaveFiles.missing_mods(file)
+	continue_button.visible = _saved_match != null or not missing_mods.is_empty()
+	continue_button.disabled = _saved_match == null
 	if _saved_match:
 		continue_button.text = tr("Continue Match (%s)") % _saved_match.score_text()
+	elif missing_mods:
+		continue_button.text = tr("Continue Match")
+		continue_button.tooltip_text = tr("Needs these mods: %s") % ", ".join(missing_mods)
 
 
 func _show_new_version() -> void:
@@ -165,6 +173,10 @@ func _on_how_to_play_button_pressed() -> void:
 
 func _on_online_button_pressed() -> void:
 	_open_sub_menu(online_packed_scene).match_started.connect(load_game_scene)
+
+
+func _on_mods_button_pressed() -> void:
+	_open_sub_menu(mods_packed_scene)
 
 
 func _on_modes_button_pressed() -> void:

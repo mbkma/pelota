@@ -146,6 +146,7 @@ static func for_matches() -> Array[Venue]:
 	var venues: Array[Venue] = all()
 	for path in TOUR_PATHS:
 		venues.append(load(path))
+	venues.append_array(Mods.venues)
 	return venues
 
 

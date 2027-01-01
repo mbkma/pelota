@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" path="res://scenes/menus/player_select_menu/tournament_select_menu.tscn" id="12_tournament_select"]
 [ext_resource type="PackedScene" path="res://scenes/menus/modes_menu/modes_menu.tscn" id="13_modes"]
 [ext_resource type="PackedScene" path="res://scenes/menus/online_menu/online_menu.tscn" id="15_online"]
+[ext_resource type="PackedScene" path="res://scenes/menus/mods_menu/mods_menu.tscn" id="17_mods"]
 [ext_resource type="PackedScene" path="res://scenes/tools/debug_tools_menu/debug_tools_menu.tscn" id="16_debug_tools"]
 
 [sub_resource type="Animation" id="1"]
@@ -330,6 +331,7 @@ player_select_packed_scene = ExtResource("6_psel")
 music_director_scene = ExtResource("8_music")
 modes_packed_scene = ExtResource("13_modes")
 online_packed_scene = ExtResource("15_online")
+mods_packed_scene = ExtResource("17_mods")
 first_start_packed_scene = ExtResource("10_first")
 debug_tools_packed_scene = ExtResource("16_debug_tools")
 tutorial_scene_path = "res://scenes/tutorial/tutorial.tscn"
@@ -428,7 +430,7 @@ alignment = 0
 layout_mode = 2
 text = "How to Play"
 
-[node name="UpdateButton" type="Button" parent="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer" index="7"]
+[node name="UpdateButton" type="Button" parent="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer" index="8"]
 theme_type_variation = &"MenuEntry"
 alignment = 0
 unique_name_in_owner = true
@@ -445,11 +447,17 @@ alignment = 0
 theme_type_variation = &"MenuEntry"
 alignment = 0
 
-[node name="CreditsButton" parent="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer" index="6"]
+[node name="ModsButton" type="Button" parent="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer" index="6"]
+theme_type_variation = &"MenuEntry"
+alignment = 0
+layout_mode = 2
+text = "Mods"
+
+[node name="CreditsButton" parent="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer" index="7"]
 theme_type_variation = &"MenuEntry"
 alignment = 0
 
-[node name="DebugButton" type="Button" parent="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer" index="8"]
+[node name="DebugButton" type="Button" parent="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer" index="9"]
 theme_type_variation = &"MenuEntry"
 alignment = 0
 unique_name_in_owner = true
@@ -457,7 +465,7 @@ visible = false
 layout_mode = 2
 text = "Debug"
 
-[node name="ExitButton" parent="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer" index="9"]
+[node name="ExitButton" parent="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer" index="10"]
 theme_type_variation = &"MenuEntry"
 alignment = 0
 
@@ -479,6 +487,7 @@ metadata/_edit_lock_ = true
 [connection signal="pressed" from="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer/ContinueMatchButton" to="." method="_on_continue_match_button_pressed"]
 [connection signal="pressed" from="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer/OnlineButton" to="." method="_on_online_button_pressed"]
 [connection signal="pressed" from="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer/ModesButton" to="." method="_on_modes_button_pressed"]
+[connection signal="pressed" from="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer/ModsButton" to="." method="_on_mods_button_pressed"]
 [connection signal="pressed" from="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer/HowToPlayButton" to="." method="_on_how_to_play_button_pressed"]
 [connection signal="pressed" from="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer/UpdateButton" to="." method="_on_update_button_pressed"]
 [connection signal="pressed" from="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer/DebugButton" to="." method="_on_debug_button_pressed"]

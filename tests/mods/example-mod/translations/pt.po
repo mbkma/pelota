@@ -1,0 +1,19 @@
+msgid ""
+msgstr ""
+"Language: pt\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Back"
+msgstr "Voltar"
+
+msgid "Play Online"
+msgstr "Jogar online"
+
+msgid "Modes"
+msgstr "Modos"
+
+msgid "Training"
+msgstr "Treino"
+
+msgid "Continue %s"
+msgstr "Continuar %s"

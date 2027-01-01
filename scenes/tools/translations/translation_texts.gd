@@ -134,7 +134,8 @@ const CONSTANTS: Dictionary[String, Array] = {
 	"res://scenes/tutorial/shot_check.gd": ["TEXTS"],
 	"res://scripts/core/gameplay_settings.gd": ["DIFFICULTY_NAMES"],
 	"res://scripts/core/online/online_play.gd":
-	["NOBODY_ANSWERED", "OPPONENT_LEFT", "VERSIONS_DIFFER"],
+	["NOBODY_ANSWERED", "OPPONENT_LEFT", "VERSIONS_DIFFER", "MODS_DIFFER"],
+	"res://scripts/core/mods/mod_content.gd": ["KIND_NAMES"],
 	"res://scenes/menus/online_menu/online_menu.gd": ["ROUTER_CLOSED"],
 	"res://scenes/court/surfaces/court_surface.gd": ["SPEED_NAMES", "BOUNCE_NAMES"],
 	"res://scenes/environments/venues/venue.gd": ["WIND_NAMES"],

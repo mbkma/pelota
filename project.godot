@@ -24,6 +24,7 @@ buses/gui_theme_bus=&"SFX"
 
 [autoload]
 
+Mods="*res://scripts/core/mods/mods.gd"
 GlobalGameData="*res://scripts/core/game_data.gd"
 DebugMenu="*res://addons/debug_menu/debug_menu.tscn"
 DebugLogger="*res://scripts/core/debug_logger.gd"

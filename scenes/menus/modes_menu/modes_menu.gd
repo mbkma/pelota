@@ -30,7 +30,21 @@ func setup(has_saved_season: bool, saved_tournament: Tournament) -> void:
 	_continue_button.visible = saved_tournament != null
 	if saved_tournament:
 		_continue_button.text = tr("Continue %s") % tr(saved_tournament.info.display_name)
+	_show_missing_mods(_continue_season_button, Season.FILE_NAME, tr("Continue Career"))
+	_show_missing_mods(_continue_button, Tournament.FILE_NAME, tr("Continue Tournament"))
 	_focus_first()
+
+
+## Shows what is saved but cannot be continued without the mods it was played with. Starting anew
+## asks before it replaces a career all the same.
+func _show_missing_mods(button: Button, file: String, title: String) -> void:
+	var missing_mods: PackedStringArray = SaveFiles.missing_mods(file)
+	button.disabled = not missing_mods.is_empty()
+	if missing_mods:
+		button.show()
+		button.text = title
+		button.tooltip_text = tr("Needs these mods: %s") % ", ".join(missing_mods)
+		_has_saved_season = _has_saved_season or button == _continue_season_button
 
 
 func _ready() -> void:
@@ -46,7 +60,10 @@ func _ready() -> void:
 
 
 func _focus_first() -> void:
-	(_continue_season_button if _continue_season_button.visible else _season_button).grab_focus()
+	var can_continue: bool = (
+		_continue_season_button.visible and not _continue_season_button.disabled
+	)
+	(_continue_season_button if can_continue else _season_button).grab_focus()
 
 
 func _on_season_pressed() -> void:

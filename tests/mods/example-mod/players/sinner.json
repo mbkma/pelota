@@ -1,0 +1,12 @@
+{
+	"replaces": "sinner",
+	"more_outfits": [
+		{
+			"display_name": "Example",
+			"shirt_pattern": "chest_band",
+			"shirt_color": "#ffffff",
+			"shirt_second_color": "#0b5d7a",
+			"shorts_color": "#0b5d7a"
+		}
+	]
+}

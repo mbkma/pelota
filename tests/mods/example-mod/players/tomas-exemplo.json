@@ -1,0 +1,35 @@
+{
+	"first_name": "Tomás",
+	"last_name": "Exemplo",
+	"country": "Portugal",
+	"country_code": "POR",
+	"age": 21,
+	"height": 187,
+	"hand": "left",
+	"backhand": 1,
+	"rank": 12,
+	"fact": "He was made up for the example mod.",
+	"style": "all_court",
+	"stats": {"forehand": 90, "slice_skill": 88, "serve_power": 84},
+	"play_style": {"aggression": 0.7, "drop_shots": 0.6},
+	"strokes": "federer",
+	"racket": "atlantico",
+	"grip_color": "#a8d8f0",
+	"grunt": {"like": "short_breath", "share": 0.3},
+	"body": "generic_d",
+	"look": {"skin": "olive", "eyes": "hazel", "hair_color": "#2b1d16"},
+	"outfits": [
+		{
+			"display_name": "Atlantic",
+			"shirt_pattern": "sash",
+			"shirt_color": "#0b5d7a",
+			"shirt_second_color": "#f2c14e",
+			"shirt_trim_color": "#ffffff",
+			"shorts_color": "#ffffff",
+			"wristbands": true,
+			"accessory_color": "#f2c14e",
+			"logos": [{"picture": "images/wave.png", "place": "chest_left", "width": 0.05}]
+		},
+		{"display_name": "Night", "shirt_color": "#111827", "shorts_color": "#111827"}
+	]
+}

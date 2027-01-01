@@ -40,7 +40,8 @@ static func save(ranking: Dictionary[String, int]) -> void:
 
 
 ## Gives the ranked ones of `players` (best ranked first) their rank in `ranking`. It ends at
-## about 150: who is not in it any more comes right behind, in the order they had.
+## about 150: who is not in it any more comes right behind, in the order they had; a mod's player
+## keeps its own rank.
 static func apply(ranking: Dictionary[String, int], players: Array[PlayerData]) -> void:
 	if ranking.is_empty():
 		return
@@ -52,6 +53,9 @@ static func apply(ranking: Dictionary[String, int], players: Array[PlayerData]) 
 		if player.rank <= 0:
 			continue
 		var rank: int = _rank_of(_words(player.full_name()), ranking, words_of)
+		if rank == 0 and Mods.has_made(player):
+			# An invented player keeps the rank the mod gives it.
+			continue
 		if rank == 0:
 			rank = next_rank
 			next_rank += 1

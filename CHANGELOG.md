@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **Mods.** Add players, outfits, rackets, venues, languages, other sounds and pictures or a different feel of the
+  courts that others have made: drop their zip onto the new Mods menu. To make one you need a text editor, no
+  programming; the menu names the mistakes and packs the finished mod. Mods hold only data and cannot run programs on
+  your computer.
 - **New sounds.** All sounds on the court and in the stands are new, made from real recordings. Every stroke sounds like
   itself: a serve cracks, a slice brushes, a volley is a short punch, a drop shot barely touches the strings, a
   groundstroke sounds the harder the faster it is, and a ball reached late hits the frame. You hear the racket swing

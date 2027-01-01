@@ -97,7 +97,14 @@ func set_camera_view(view: CameraView) -> void:
 	changed.emit()
 
 
-## One of LANGUAGES or SYSTEM_LANGUAGE
+## All languages there are: those of the game and those the mods add
+func languages() -> Array[String]:
+	var found: Array[String] = LANGUAGES.duplicate()
+	found.append_array(Array(Mods.languages))
+	return found
+
+
+## One of languages() or SYSTEM_LANGUAGE
 func get_language() -> String:
 	return PlayerConfig.get_config(SECTION, LANGUAGE_KEY, SYSTEM_LANGUAGE)
 
@@ -110,6 +117,6 @@ func set_language(language: String) -> void:
 
 func _apply_language() -> void:
 	var language: String = get_language()
-	if language not in LANGUAGES:
+	if language not in languages():
 		language = OS.get_locale_language()
-	TranslationServer.set_locale(language if language in LANGUAGES else "en")
+	TranslationServer.set_locale(language if language in languages() else "en")

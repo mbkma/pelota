@@ -312,7 +312,7 @@ static func apply_facts(player: PlayerData, row: Dictionary) -> void:
 	player.hand = row.hand
 	player.backhand = int(row.backhand)
 	player.rank = int(row.rank)
-	player.racket = load(RACKET_DIR + row.racket + ".tres")
+	player.racket = racket_of(row.racket)
 
 
 ## The racket designs, by their file names
@@ -322,6 +322,13 @@ static func racket_names() -> PackedStringArray:
 		if file.get_extension() == "tres":
 			names.append(file.get_basename())
 	return names
+
+
+## The racket design with the file name `racket`, or the one of a mod with that path.
+static func racket_of(racket: String) -> RacketDesign:
+	if racket.begins_with(Mods.PATH_PREFIX):
+		return load(racket)
+	return load(RACKET_DIR + racket + ".tres")
 
 
 ## The strokes a player of the style in `row` swings, null for those of the model.

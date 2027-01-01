@@ -38,6 +38,7 @@ func _ready() -> void:
 	for file_name in ResourceLoader.list_directory(CHARACTER_DATA_DIR):
 		if file_name.get_extension() == "tres":
 			_players.append(load(CHARACTER_DATA_DIR.path_join(file_name)))
+	_players.append_array(Mods.players)
 
 
 ## All players, best ranked first, unranked players last. The ranks change when the game gets the

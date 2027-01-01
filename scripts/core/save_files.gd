@@ -10,11 +10,17 @@ static func path(file_name: String) -> String:
 	return folder.path_join(file_name)
 
 
-## The resource saved as `file_name`, read anew from the disk; null if there is none.
+## The resource saved as `file_name`, read anew from the disk; null if there is none, or if it
+## needs mods that are not loaded (see missing_mods).
 static func load_resource(file_name: String) -> Resource:
-	if not ResourceLoader.exists(path(file_name)):
+	if not ResourceLoader.exists(path(file_name)) or missing_mods(file_name):
 		return null
 	return ResourceLoader.load(path(file_name), "", ResourceLoader.CACHE_MODE_IGNORE)
+
+
+## The ids of the mods the game saved as `file_name` needs and that are not loaded.
+static func missing_mods(file_name: String) -> PackedStringArray:
+	return Mods.missing_for(path(file_name))
 
 
 static func save_resource(resource: Resource, file_name: String) -> void:

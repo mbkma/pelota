@@ -101,6 +101,9 @@ func _fill_lists() -> void:
 	for racket in PlayerGenerator.racket_names():
 		_racket_button.add_item(racket.capitalize())
 		_racket_button.set_item_metadata(-1, racket)
+	for racket in Mods.rackets:
+		_racket_button.add_item((racket as RacketDesign).model)
+		_racket_button.set_item_metadata(-1, racket.resource_path)
 	var heights: Dictionary[String, int] = PlayerDraft.body_heights()
 	for body in heights:
 		var text: String = tr("%d cm")
