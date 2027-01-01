@@ -13,19 +13,22 @@ extends Resource
 
 @export_group("Timing")
 ## Seconds before contact at which the button is best let go: the racket comes forward
-@export_range(0.0, 0.3, 0.005, "suffix:s") var release_time: float = 0.09
+@export_range(0.0, 0.3, 0.005, "suffix:s") var release_time: float = 0.12
 ## Seconds around it that are still clean, for a player with average timing (see
 ## ShotRisk.timing_window_curve)
-@export_range(0.0, 0.2, 0.005, "suffix:s") var clean_time: float = 0.05
+@export_range(0.0, 0.2, 0.005, "suffix:s") var clean_time: float = 0.08
 ## Seconds too early and too late, beyond the clean ones, at which the timing is worst
 @export_range(0.01, 1.0, 0.01, "suffix:s") var early_span: float = 0.3
 @export_range(0.01, 0.3, 0.005, "suffix:s") var late_span: float = 0.035
 ## How far the worst timing turns a groundstroke off its aim: too early pulls it across the body,
 ## too late pushes it out. A volley, a smash or a drop shot turns by `touch_pull_share` of it.
-@export_range(0.0, 30.0, 0.5, "suffix:°") var pull_degrees: float = 7.0
+@export_range(0.0, 30.0, 0.5, "suffix:°") var pull_degrees: float = 4.0
 @export_range(0.0, 1.0, 0.01) var touch_pull_share: float = 0.5
-## What clean timing (x) and the worst one (y) add to what a shot asks for (see BallLimits)
+## What clean timing (x) and the worst one (y) add to what a shot asks for, which decides how much
+## it scatters (see BallLimits)
 @export var timing_demand := Vector2(-0.1, 0.22)
+## Added to what the ball allows by clean timing: with it a normal ball can be hit with full pace
+@export_range(0.0, 1.0, 0.01) var clean_bonus: float = 0.5
 ## Timing quality a volley has at least, for which there is hardly time (not a drop volley)
 @export_range(0.0, 1.0, 0.01) var volley_least: float = 0.7
 ## Error of the timing from which on it is what made a shot go wrong
@@ -37,13 +40,16 @@ extends Resource
 @export var speed := Vector2(0.62, 0.97)
 @export var attack := Vector2(0.0, 0.75)
 @export var spin := Vector2(1.0, 0.9)
-## Height over the net cord, and the distance the aim keeps from the lines
+## Height over the net cord
 @export_custom(PROPERTY_HINT_NONE, "suffix:m") var net_clearance := Vector2(0.75, 0.1)
-@export_custom(PROPERTY_HINT_NONE, "suffix:m") var line_margin := Vector2(1.1, 0.6)
+
+@export_group("Groundstroke aim")
+## Distance the aim keeps from the lines, however hard the ball is hit: the load does not move it
+@export_range(0.0, 3.0, 0.05, "suffix:m") var line_margin: float = 0.7
 ## Kept from the baseline on top of it: tracked ATP groundstrokes land ~3.7 to 4.1 m inside it
 @export_range(0.0, 3.0, 0.05, "suffix:m") var depth_margin: float = 0.6
-## Depth of a shot without an aim (see ShotAim)
-@export_range(-1.0, 1.0, 0.01) var neutral_depth: float = -0.15
+## Depth of a shot without an aim (see ShotAim): ~8 m from the net
+@export_range(-1.0, 1.0, 0.01) var neutral_depth: float = 0.08
 
 @export_group("Played high")
 ## Share of the speed a ball played high keeps, its spin and its height over the net cord
@@ -87,6 +93,8 @@ extends Resource
 @export var serve_precision := Vector2(1.45, 0.75)
 ## How far below the cord a serve hits the net at most
 @export_range(0.0, 1.0, 0.01, "suffix:m") var serve_net_miss: float = 0.3
+## Share of both a cleanly timed serve has
+@export_range(0.0, 1.0, 0.01) var serve_clean_risk: float = 0.6
 ## The button pressed too early sends a serve long by up to this, too late into the net with this
 ## chance more; both widen its radius by this share.
 @export_range(0.0, 5.0, 0.1, "suffix:m") var serve_long: float = 1.5

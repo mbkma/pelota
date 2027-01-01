@@ -13,6 +13,8 @@ enum Element {
 	STROKE_INDICATOR,
 	## Where a human player's aimed shot may land
 	AIM_MARKER,
+	## Line along which a human player's shot will fly (see FlightPreview)
+	FLIGHT_PREVIEW,
 	## Where an AI player's shot is aimed
 	AI_AIM_MARKER,
 	## Where to stand to meet the incoming ball
@@ -54,6 +56,7 @@ const LANGUAGES: Array[String] = ["en", "de", "es", "fr"]
 const KEYS: Dictionary[Element, StringName] = {
 	Element.STROKE_INDICATOR: &"ShowStrokeIndicator",
 	Element.AIM_MARKER: &"ShowAimMarker",
+	Element.FLIGHT_PREVIEW: &"ShowFlightPreview",
 	Element.AI_AIM_MARKER: &"ShowAiAimMarker",
 	Element.POSITION_MARKER: &"ShowPositionMarker",
 	Element.SHOT_RATING: &"ShowShotRating",
@@ -64,6 +67,7 @@ const KEYS: Dictionary[Element, StringName] = {
 const HIDDEN_BY_DEFAULT: Array[Element] = [
 	Element.STROKE_INDICATOR,
 	Element.AIM_MARKER,
+	Element.FLIGHT_PREVIEW,
 	Element.AI_AIM_MARKER,
 	Element.POSITION_MARKER,
 	Element.SHOT_RATING,

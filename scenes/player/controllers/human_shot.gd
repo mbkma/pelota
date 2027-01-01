@@ -1,9 +1,11 @@
 ## The shot or serve of a human player from the press of its button to the ball leaving the racket:
+## - Aim: the shot goes where it is aimed (see ShotAim).
 ## - Load: the longer the button is held, the harder the ball is hit, whatever the stroke. Nothing
 ##   else changes its pace.
 ## - Timing: the button is let go as the racket comes forward, shortly before contact (a serve is
 ##   hit by pressing it again there). Too early pulls the ball across the body, too late pushes it
-##   out, and both make it less accurate; a serve goes long or into the net.
+##   out, and both make it less accurate; a serve goes long or into the net. A cleanly timed ball
+##   can be hit harder before it scatters: a normal one with full pace.
 ## - Height: the high button, held or pressed while the stroke button is, plays high and heavy.
 ## How much of that works follows from the ball coming in (see BallLimits). All numbers are in
 ## HitFeel.
@@ -31,6 +33,8 @@ const CAUSES: Dictionary[BallLimits.Kind, ShotRisk.Cause] = {
 var action: InputDevice.Action = InputDevice.Action.STRIKE
 var is_loading: bool = false
 var is_high: bool = false
+## Whether the button was let go (a serve: pressed again) in time for this shot: its timing counts
+var is_timed: bool = false
 ## Error of the timing in [-1, 1] (see HitFeel.timing)
 var timing: float = 0.0
 ## How well the shot fits the ball, in [0, 1]; 1 within the limit
@@ -40,6 +44,9 @@ var reading: BallLimits.Reading = null
 ## Where the shot would land and how high it would pass the net without its random error
 var _planned_target := Vector3.ZERO
 var _planned_clearance: float = 0.0
+## The same, timed cleanly
+var _clean_target := Vector3.ZERO
+var _clean_clearance: float = 0.0
 var _seconds_held: float = 0.0
 ## Seconds it has to be held for the full pace
 var _load_time: float = FEEL.load_time
@@ -56,6 +63,7 @@ func press(pressed: InputDevice.Action) -> void:
 		return
 	is_loading = true
 	is_high = false
+	is_timed = false
 	timing = 0.0
 	fit = 1.0
 	reading = null
@@ -72,6 +80,7 @@ func hold(device: InputDevice, delta: float) -> bool:
 	is_high = is_high or device.is_high_held()
 	if not device.is_action_held(action):
 		is_loading = false
+		is_timed = true
 		return true
 	var was_full: bool = load01() >= 1.0
 	_seconds_held += delta
@@ -99,7 +108,7 @@ func timing_quality() -> float:
 
 ## Sets how `aim` keeps from the lines for a groundstroke.
 func guide(aim: ShotAim) -> void:
-	aim.line_margin = FEEL.at(FEEL.line_margin, load01())
+	aim.line_margin = FEEL.line_margin
 	aim.depth_margin = FEEL.depth_margin
 	aim.neutral_depth = FEEL.neutral_depth
 
@@ -113,9 +122,10 @@ func apply(
 	_mark(stroke)
 	reading = LIMITS.read(player, stroke.step, stroke.earliness, shot.skill)
 	var off_natural: float = RISK.off_natural(shot)
-	var beyond: float = LIMITS.overreach(stroke, reading, off_natural)
+	var bonus: float = FEEL.clean_bonus * timing_quality()
+	var beyond: float = maxf(LIMITS.overreach(stroke, reading, off_natural) - bonus, 0.0)
 	fit = 1.0 - LIMITS.strain(beyond)
-	var by_timing: float = FEEL.at(FEEL.timing_demand, absf(timing))
+	var by_timing: float = FEEL.at(FEEL.timing_demand, absf(timing)) - bonus
 	var risk_taken: float = LIMITS.risk(stroke, reading, off_natural, by_timing)
 	var spread: ShotRisk.Spread = RISK.spread_by(shot, LIMITS.spread_factor(risk_taken))
 	spread.cause = _cause(stroke, beyond)
@@ -140,6 +150,8 @@ func apply(
 	if _luck < net_chance and not stroke.is_lob():
 		stroke.net_miss = LIMITS.net_miss_most * (1.0 - _luck / net_chance)
 	_planned_clearance = stroke.net_clearance
+	_clean_clearance = _planned_clearance
+	_clean_target = shot.target
 	_send(stroke, shot, spread, 1.0)
 	return spread
 
@@ -156,9 +168,10 @@ func apply_touch(
 	fit = _touch_fit(stroke)
 	var mistimed: float = absf(timing) if stroke.is_drop() else 0.0
 	if stroke.is_drop():
-		var deeper: float = FEEL.at(FEEL.drop_deeper, stroke.effort)
-		deeper += FEEL.drop_mistimed_longer * mistimed
-		shot.target.z += deeper * signf(shot.target.z)
+		shot.target.z += FEEL.at(FEEL.drop_deeper, stroke.effort) * signf(shot.target.z)
+	_clean_target = shot.target
+	_clean_clearance = Player.STROKE_NET_CLEARANCE
+	shot.target.z += FEEL.drop_mistimed_longer * mistimed * signf(shot.target.z)
 	var spread: ShotRisk.Spread = RISK.spread(shot)
 	spread.widen(lerpf(FEEL.overhit_spread, 1.0, fit))
 	if absf(timing) >= FEEL.mistimed:
@@ -192,15 +205,15 @@ func quality(stroke: Stroke) -> float:
 	return minf(fit, timing_quality())
 
 
-## The shot `stroke` as it would fly now if the racket met the ball cleanly, without the random
-## error.
+## The shot `stroke` as it would fly if the racket met the ball cleanly, without the random error:
+## where it is aimed as long as its timing is open, then as it was timed.
 func planned(stroke: Stroke) -> Stroke:
 	var shot := Stroke.new()
 	shot.stroke_type = stroke.stroke_type
 	shot.step = stroke.step
 	shot.take_shot_from(stroke)
-	shot.stroke_target = _planned_target
-	shot.net_clearance = _planned_clearance
+	shot.stroke_target = _planned_target if is_timed else _clean_target
+	shot.net_clearance = _planned_clearance if is_timed else _clean_clearance
 	shot.net_miss = 0.0
 	return shot
 
@@ -235,6 +248,8 @@ func apply_serve(stroke: Stroke, target: Vector3, speed: float, precision: float
 	offset.y += long
 	_planned_target = target + Vector3(0.0, 0.0, long)
 	_planned_clearance = stroke.net_clearance
+	_clean_target = target
+	_clean_clearance = _planned_clearance
 	stroke.stroke_power = speed * FEEL.at(FEEL.serve_speed, stroke.effort)
 	if is_high:
 		stroke.stroke_power *= FEEL.serve_high_speed
@@ -254,6 +269,7 @@ func serve_radius(precision: float) -> float:
 	radius *= FEEL.at(FEEL.serve_precision, precision)
 	if is_high:
 		radius *= FEEL.serve_high_risk
+	radius *= lerpf(FEEL.serve_clean_risk, 1.0, absf(timing))
 	return radius * (1.0 + FEEL.serve_mistimed_spread * absf(timing))
 
 
@@ -265,6 +281,7 @@ func serve_safety(precision: float) -> float:
 func _serve_net_chance(precision: float) -> float:
 	var chance: float = FEEL.at(FEEL.serve_net_chance, load01())
 	chance *= FEEL.at(FEEL.serve_precision, precision)
+	chance *= lerpf(FEEL.serve_clean_risk, 1.0, absf(timing))
 	return chance * (FEEL.serve_high_risk if is_high else 1.0)
 
 
@@ -314,7 +331,8 @@ func _cause(stroke: Stroke, beyond: float) -> ShotRisk.Cause:
 		return _timing_cause()
 	if beyond <= 0.0:
 		return ShotRisk.Cause.NONE
-	var fits_straight: bool = LIMITS.demand(stroke, reading, 0.0) <= reading.limit
+	var allowed: float = reading.limit + FEEL.clean_bonus * timing_quality()
+	var fits_straight: bool = LIMITS.demand(stroke, reading, 0.0) <= allowed
 	if reading.kind == BallLimits.Kind.NEUTRAL and fits_straight:
 		return ShotRisk.Cause.DIRECTION_CHANGE
 	return CAUSES[reading.kind]

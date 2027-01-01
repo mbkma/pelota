@@ -7,7 +7,7 @@ enum Layout {
 	## WASD moves the player, the mouse aims; left click topspin, right click slice,
 	## Q or middle click drop shot, F lob.
 	KEYBOARD_AND_MOUSE,
-	## WASD moves, and during a shot picks the aim zone; J topspin, K slice, L drop shot,
+	## WASD moves, and during a shot moves the aim; J topspin, K slice, L drop shot,
 	## I lob.
 	KEYBOARD_ONLY,
 }
@@ -66,7 +66,7 @@ func get_display_name() -> String:
 
 
 func get_aim_mode() -> AimMode:
-	return AimMode.POINTER if _uses_mouse() else AimMode.ZONES
+	return AimMode.POINTER if _uses_mouse() else AimMode.KEYS
 
 
 func handle_input_event(event: InputEvent) -> void:

@@ -88,8 +88,6 @@ var _aiming_at: Vector3 = Vector3.ZERO
 ## Sign of the server's x position, i.e. which half of the baseline it serves from.
 var _serve_side: float = 1.0
 var _serve_type: HumanStrokes.ServeType = HumanStrokes.ServeType.FLAT
-## Whether the serve being swung was timed by pressing a button
-var _is_serve_timed: bool = false
 
 ## Stroke handed to the player (queued by the controller, executed by the player).
 var _pending_stroke: Stroke = null
@@ -161,7 +159,7 @@ func update(delta: float) -> void:
 		Mode.SERVE_AIM:
 			_update_serve_aim(delta)
 		Mode.SERVE_SWING:
-			_update_serve_swing()
+			_update_serve_swing(delta)
 
 
 func request_serve() -> void:
@@ -357,7 +355,7 @@ func _begin_shot(action: InputDevice.Action) -> void:
 	_spread = null
 	_shot.is_loading = false
 	_shot.press(action)
-	_aim.begin_flick(_device.get_aim_mode(), get_direction(), true)
+	_aim.begin(_device.get_aim_mode(), get_direction(), true)
 	_aiming_at = _rally_aim_target()
 
 
@@ -370,7 +368,7 @@ func _begin_reflex() -> void:
 	_shot.action = InputDevice.Action.STRIKE
 	_block_error = Vector2.from_angle(randf() * TAU) * sqrt(randf()) * BLOCK_ERROR_RADIUS
 	_block_flight_time = randf_range(BLOCK_FLIGHT_TIME.x, BLOCK_FLIGHT_TIME.y)
-	_aim.begin_flick(_device.get_aim_mode(), get_direction(), true)
+	_aim.begin(_device.get_aim_mode(), get_direction(), true)
 	_aiming_at = _rally_aim_target()
 
 
@@ -419,7 +417,7 @@ func _update_shot(delta: float) -> void:
 		# As long as the button is held, the timing is the one letting go now would give.
 		_shot.time(player, _seconds_to_contact(step))
 	_shot.guide(_aim)
-	_flick_aim()
+	_move_aim(delta)
 	_aiming_at = _rally_aim_target()
 
 	# During the swing the stroke still follows aim, load and timing until the racket meets the ball.
@@ -443,11 +441,11 @@ func _seconds_to_contact(step: TrajectoryStep) -> float:
 	return step.time if seconds == INF and step else seconds
 
 
-func _flick_aim() -> void:
+func _move_aim(delta: float) -> void:
 	var pointer_motion: Vector2 = ShotAim.screen_to_player(
 		player, view_camera, _device.get_pointer_motion()
 	)
-	_aim.flick(_device.get_aim_mode(), get_direction(), pointer_motion)
+	_aim.move(_device.get_aim_mode(), get_direction(), pointer_motion, delta)
 
 
 ## Where the shot meets the ball: in the net zone the player steps in and volleys it before the
@@ -566,17 +564,17 @@ func _begin_serve_aim(action: InputDevice.Action) -> void:
 	player.cancel_movement()
 	_shot.is_loading = false
 	_shot.press(action)
-	_aim.begin_flick(_device.get_aim_mode(), get_direction(), false)
+	_aim.begin(_device.get_aim_mode(), get_direction(), false)
 
 
 func _update_serve_aim(delta: float) -> void:
-	_flick_aim()
+	_move_aim(delta)
 	_aiming_at = _serve_aim_target()
 	if not _shot.hold(_device, delta):
 		return
 
 	# Letting go of the serve button tosses the ball.
-	_is_serve_timed = false
+	_shot.is_timed = false
 	_pending_stroke = STROKES.create_serve(player, _serve_type)
 	_base_speed = _pending_stroke.stroke_power
 	_shot.time(player, INF)
@@ -584,13 +582,13 @@ func _update_serve_aim(delta: float) -> void:
 	_mode = Mode.SERVE_SWING
 
 
-func _update_serve_swing() -> void:
-	_flick_aim()
+func _update_serve_swing(delta: float) -> void:
+	_move_aim(delta)
 	_aiming_at = _serve_aim_target()
-	if not _is_serve_timed:
+	if not _shot.is_timed:
 		var seconds: float = player.get_seconds_to_contact()
 		_shot.time(player, seconds)
-		_is_serve_timed = just_pressed_action() >= 0 and seconds < SERVE_PRESS_TIME
+		_shot.is_timed = just_pressed_action() >= 0 and seconds < SERVE_PRESS_TIME
 	_apply_serve(_pending_stroke)
 
 

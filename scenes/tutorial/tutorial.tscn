@@ -8,8 +8,7 @@
 [ext_resource type="Script" path="res://scenes/tutorial/tutorial_runner.gd" id="6_runner"]
 [ext_resource type="PackedScene" uid="uid://bubqqh738tdao" path="res://scenes/training/drills/drill_zone.tscn" id="7_zone"]
 [ext_resource type="Script" path="res://scenes/tutorial/tutorial_camera.gd" id="8_camera"]
-[ext_resource type="PackedScene" path="res://scenes/tutorial/ball_trail.tscn" id="9_trail"]
-[ext_resource type="Script" path="res://scenes/tutorial/flight_preview.gd" id="9_preview"]
+[ext_resource type="PackedScene" path="res://scenes/ball/ball_trail.tscn" id="9_trail"]
 [ext_resource type="PackedScene" path="res://scenes/tutorial/tutorial_hud.tscn" id="10_hud"]
 [ext_resource type="PackedScene" uid="uid://fnykupeneorb" path="res://scenes/windows/pause_menu.tscn" id="11_pause"]
 [ext_resource type="Script" path="res://scenes/tutorial/tutorial_lesson.gd" id="12_lesson"]
@@ -102,13 +101,6 @@ transform = Transform3D(0, -0.2756, 0.9613, 0, 0.9613, 0.2756, -1, 0, 0, 13.6, 4
 fov = 66.0
 
 [node name="BallTrail" parent="." instance=ExtResource("9_trail")]
-
-[node name="FlightPreview" type="Node" parent="." node_paths=PackedStringArray("player", "trail")]
-script = ExtResource("9_preview")
-player = NodePath("../Player")
-trail = NodePath("Trail")
-
-[node name="Trail" parent="FlightPreview" instance=ExtResource("9_trail")]
 
 [node name="Hud" type="Control" parent="."]
 layout_mode = 3

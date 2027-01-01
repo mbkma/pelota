@@ -24,6 +24,8 @@
 [ext_resource type="Script" path="res://scenes/player/step_sounds.gd" id="step_sounds"]
 [ext_resource type="Script" uid="uid://xfigm1jst5rn" path="res://scenes/player/shot_rating_label.gd" id="rating_label"]
 [ext_resource type="Script" uid="uid://184fqf3xotky" path="res://scenes/player/controller_markers.gd" id="markers"]
+[ext_resource type="Script" path="res://scenes/player/flight_preview/flight_preview.gd" id="flight_preview"]
+[ext_resource type="PackedScene" path="res://scenes/ball/ball_trail.tscn" id="ball_trail"]
 [ext_resource type="Script" path="res://scenes/player/reactions/player_reaction.gd" id="reaction_script"]
 [ext_resource type="Script" path="res://scenes/player/reactions/player_reactions.gd" id="reactions"]
 [ext_resource type="Resource" path="res://scenes/player/reactions/reactions/roar.tres" id="reaction_roar"]
@@ -159,3 +161,10 @@ player = NodePath("..")
 ball_aim_marker = NodePath("../BallAimMarker")
 ideal_position_marker = NodePath("../IdealPositionMarker")
 stroke_indicator = NodePath("../StrokeIndicator")
+
+[node name="FlightPreview" type="Node" parent="." node_paths=PackedStringArray("player", "trail")]
+script = ExtResource("flight_preview")
+player = NodePath("..")
+trail = NodePath("Trail")
+
+[node name="Trail" parent="FlightPreview" instance=ExtResource("ball_trail")]

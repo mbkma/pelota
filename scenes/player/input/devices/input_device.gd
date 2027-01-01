@@ -14,12 +14,12 @@ enum Action {
 
 ## How the device aims a shot or serve (see HumanController).
 enum AimMode {
-	## A push of the direction aims, kept while a stick springs back.
+	## The aim is where the stick is, and stays when it springs back.
 	STICK,
 	## A pointer (the mouse) moves the aim.
 	POINTER,
-	## A push of the direction picks one of nine zones: left, middle or right, short, middle or deep.
-	ZONES,
+	## Held directions move the aim.
+	KEYS,
 }
 
 ## Device id meaning "no device": the player is AI controlled.

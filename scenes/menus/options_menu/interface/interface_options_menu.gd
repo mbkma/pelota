@@ -6,6 +6,7 @@ extends MarginContainer
 @onready var _controls: Dictionary[UiSettings.Element, OptionControl] = {
 	UiSettings.Element.STROKE_INDICATOR: %StrokeIndicatorControl,
 	UiSettings.Element.AIM_MARKER: %AimMarkerControl,
+	UiSettings.Element.FLIGHT_PREVIEW: %FlightPreviewControl,
 	UiSettings.Element.AI_AIM_MARKER: %AiAimMarkerControl,
 	UiSettings.Element.POSITION_MARKER: %PositionMarkerControl,
 	UiSettings.Element.SHOT_RATING: %ShotRatingControl,

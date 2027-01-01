@@ -169,6 +169,7 @@ var _controller_change_pending: bool = false
 @onready var first_person_camera: PlayerEyes = $FirstPersonCamera
 @onready var label_3d: Label3D = $Label3D
 @onready var shot_rating_label: ShotRatingLabel = $ShotRatingLabel
+@onready var flight_preview: FlightPreview = $FlightPreview
 @onready var reactions: PlayerReactions = $PlayerReactions
 @onready var stroke_sounds: StrokeSounds = $StrokeSounds
 @onready var _gestures: PlayerGestures = $PlayerGestures

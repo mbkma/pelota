@@ -128,6 +128,9 @@ func test_a_drop_volley_lives_from_its_timing() -> void:
 	var clean_target: float = absf(_shot.planned(clean).stroke_target.z)
 	_shot.timing = -1.0
 	_apply_touch(clean)
+	var aimed: Stroke = _shot.planned(clean)
+	check_near(absf(aimed.stroke_target.z), clean_target, 0.01, "shown where aimed until let go")
+	_shot.is_timed = true
 	var mistimed: Stroke = _shot.planned(clean)
 	check(absf(mistimed.stroke_target.z) > clean_target + 2.0, "goes longer")
 	check(mistimed.net_clearance > Player.STROKE_NET_CLEARANCE + 0.5, "sits up")

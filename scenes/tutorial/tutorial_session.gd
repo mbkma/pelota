@@ -39,6 +39,7 @@ func _enter_tree() -> void:
 func _ready() -> void:
 	curtain.color.a = 1.0
 	stadium.show_bench_equipment([player])
+	player.flight_preview.is_always_shown = true
 	cameras.register_player_view(player)
 	cameras.show_from_behind(player)
 	cameras.track_players(player, null)

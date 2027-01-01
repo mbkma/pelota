@@ -1674,6 +1674,9 @@ msgstr "Schlaganzeige:"
 msgid "Aim Marker :"
 msgstr "Zielmarkierung:"
 
+msgid "Shot Line :"
+msgstr "Fluglinie des Schlags:"
+
 msgid "AI Aim Marker :"
 msgstr "Zielmarkierung der CPU:"
 

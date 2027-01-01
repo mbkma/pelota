@@ -52,8 +52,15 @@
   the body, too late pushes it out. A serve is timed by pressing again as the racket meets the ball.
 - **Feel at the net.** Holding sets the pace of volleys, smashes and drop shots, too. A drop shot or drop volley timed well
   dies right behind the net; timed badly it sits up and goes long.
-- **See your shot before you hit it.** In the tutorial a line shows how the ball would fly if you let go now. It changes
-  while you hold the button and aim, and turns green when it is time to let go.
+- **See your shot before you hit it.** In the tutorial a line shows where the ball will fly. It changes while you hold the
+  button and aim, and turns green when it is time to let go.
+- **Aim anywhere.** The shot goes where the stick points, from the first moment: left, right, deep, short and everything in
+  between, and it stays there when you let go of the stick. On the keyboard, held keys move the aim. Holding the button
+  longer no longer moves it.
+- **Hit hard and still well.** A normal ball can be hit with full pace if you let go in time, and there is more time to do
+  so. A hard ball, deep, fast or far out wide, still allows less. A serve timed well goes in more often.
+- **The line in a match, too.** Options, Interface, Shot Line: the line along which your shot will fly, as in the tutorial,
+  in matches and in the training.
 - **Every ball allows only so much.** Watch the incoming ball and judge its speed, spin and depth. A slow, short ball
   can be hit with full pace, a deep and fast one goes back high and cross court. Nothing on the court points at
   anything.

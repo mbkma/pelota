@@ -1674,6 +1674,9 @@ msgstr "Indicateur de frappe :"
 msgid "Aim Marker :"
 msgstr "Repère de visée :"
 
+msgid "Shot Line :"
+msgstr "Ligne du coup :"
+
 msgid "AI Aim Marker :"
 msgstr "Visée de l'ordinateur :"
 

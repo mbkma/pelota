@@ -1674,6 +1674,9 @@ msgstr "Indicador de golpe:"
 msgid "Aim Marker :"
 msgstr "Marcador de puntería:"
 
+msgid "Shot Line :"
+msgstr "Línea del golpe:"
+
 msgid "AI Aim Marker :"
 msgstr "Puntería de la CPU:"
 

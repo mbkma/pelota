@@ -61,6 +61,14 @@ option_section = 4
 key = "ShowAimMarker"
 section = "GameSettings"
 
+[node name="FlightPreviewControl" parent="VBoxContainer" instance=ExtResource("3_toggle")]
+unique_name_in_owner = true
+layout_mode = 2
+option_name = "Shot Line"
+option_section = 4
+key = "ShowFlightPreview"
+section = "GameSettings"
+
 [node name="AiAimMarkerControl" parent="VBoxContainer" unique_id=919858047 instance=ExtResource("3_toggle")]
 unique_name_in_owner = true
 layout_mode = 2

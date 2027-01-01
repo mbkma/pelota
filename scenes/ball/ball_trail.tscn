@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://scenes/tutorial/ball_trail.gd" id="1_trail"]
+[ext_resource type="Script" path="res://scenes/ball/ball_trail.gd" id="1_trail"]
 
 [sub_resource type="Gradient" id="Gradient_line"]
 offsets = PackedFloat32Array(0, 0.75, 1)
